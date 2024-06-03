@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Trip;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class ActivityRequest extends FormRequest
 {
@@ -15,7 +16,9 @@ class ActivityRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'slug' => ['string', 'min:1'],
+            'slug'             => ['required', 'string', 'max:255', Rule::unique("trip_activities")
+                ->where("user_id", auth()->id())
+                ->ignore($this->activity, 'slug')],
             'description' => ['nullable'],
             'is_active' => ['boolean'],
             'gallery_id' => ['nullable'],

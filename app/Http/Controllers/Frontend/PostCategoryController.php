@@ -18,18 +18,22 @@ class PostCategoryController extends Controller
 
     public function index(Request $request): View|RedirectResponse
     {
-        $slug = $request->route('slug');
-        $category = PostCategory::whereSlug($slug)->first();
-        if (!$category) {
-            abort(404);
-        }
-
         $agency = Agency::with([
             'defaultOfManyMenu' => fn($q) => $q->with([
                 'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id'),
             ]),
         ])->filterByDomain()->first();
         $domain = $agency->domain;
+        $slug = $request->route('slug');
+        $category = PostCategory::query()
+            ->whereSlug($slug)
+            ->whereUserId($agency->user_id)
+            ->first();
+
+        if (!$category) {
+            abort(404);
+        }
+        $category->featured_image = $category->galleries->count() ? GalleryService::getFullImagePathWithUser($category->galleries->first()->image, $category->user_id) : null;
 
         $navigations = $agency->navigationMenuProvider();
         $seo = $agency->user->seo;
@@ -49,11 +53,15 @@ class PostCategoryController extends Controller
             ->whereHas("postCategories", function ($q) use ($category) {
                 $q->where("post_categories.id", $category->id);
             })
+            ->wherePublished(true)
             ->where("user_id", $agency->user_id)
             ->paginate(config('travel-sass.search_per_page'));
+
         $posts = collect($paginated_posts->items())->map(function ($post) use ($agency) {
             $description = json_decode($post->description, true);
             $post->blocks = is_array($description) ? $description["blocks"] : [];
+//            remove html tags and get first 55 characters for short description
+            $post->short_description =  strip_tags(substr(collect($post->blocks)->where("type", "paragraph")->first()["data"]["text"] ?? "", 0, 55)) ;
             $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $agency->user_id) : null;
 
             return $post;

@@ -30,11 +30,20 @@ window.addEventListener("DOMContentLoaded", (event) => {
             link: LinkTool,
             raw: RawTool,
             quote: Quote,
-            table: Table,
+            table: {
+                class: Table,
+                inlineToolbar: true,
+            },
             checklist: Checklist,
             image: ImageTool,
             nestedList: NestedList,
-            list: List,
+            list: {
+                class: NestedList,
+                inlineToolbar: true,
+                config: {
+                    defaultStyle: "unordered",
+                },
+            },
             embed: Embed
         }
     });

@@ -48,7 +48,7 @@ class Agency extends Model
     public function defaultOfManyMenu(): HasOne
     {
         return $this->hasOne(AgencyNavigation::class)
-            ->oldestOfMany();
+            ->latestOfMany();
     }
 
     public function navigationMenuProvider(): array | Collection

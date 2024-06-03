@@ -3,8 +3,10 @@
 namespace App\Livewire;
 
 use App\Models\Agency;
+use App\Models\AgencyNavigation;
 use App\Models\UserPageBlock;
 use Illuminate\Support\Facades\Blade;
+use App\Services\Navigations\ShowService as NavigationShowService;
 use Livewire\Component;
 
 class Header extends Component
@@ -13,12 +15,13 @@ class Header extends Component
     public $pageToRender="header_default";
     public $isOpen = false;
     public $navigations = [];
-    public $siteLogo = '/images/TravelSassLogoMain.svg';
+    public $siteLogo = null;
     public $siteTitle = 'TravelSass';
-    public $siteTagling = 'Awesome Travels';
+    public $siteTagline = 'Awesome Travels';
     public $showSiteTitle = false;
     public $showSiteTagline = false;
     public $siteFavicon = '/images/travelLogo.svg';
+    public $menu_id = 'default';
     public $stickyMenu = false;
     public $contact_email = 'email@domain.com';
     public $contact_phone = '+1234567890';
@@ -56,12 +59,13 @@ class Header extends Component
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
         if ($layout_settings) {
-            $this->siteLogo = $layout_settings && $layout_settings[0]->options && $layout_settings[0]->options->image && $layout_settings[0]->options->image->value?$layout_settings[0]->options->image->value->path:'/images/TravelSassLogoMain.svg';
+            $this->siteLogo = $layout_settings && $layout_settings[0]->options && $layout_settings[0]->options->image && $layout_settings[0]->options->image->value?$layout_settings[0]->options->image->value->path:null;
             $this->siteTitle = $layout_settings && $layout_settings[1]->value?$layout_settings[1]->value:null;
-            $this->siteTagling = $layout_settings && $layout_settings[2]->value?$layout_settings[2]->value:null;
+            $this->siteTagline = $layout_settings && $layout_settings[2]->value?$layout_settings[2]->value:null;
             $this->showSiteTitle = $layout_settings && $layout_settings[3]->value?$layout_settings[3]->value:false;
             $this->showSiteTagline = $layout_settings && $layout_settings[4]->value?$layout_settings[4]->value:false;
             $this->siteFavicon = $layout_settings && $layout_settings[5]->options && $layout_settings[5]->options->image && $layout_settings[5]->options->image->value?$layout_settings[5]->options->image->value->path:'/images/travelLogo.svg';
+            $this->menu_id = $layout_settings && $layout_settings[6] && $layout_settings[6]->menu_id && $layout_settings[6]->menu_id->slug?$layout_settings[6]->menu_id->slug:null;
             $this->stickyMenu = $layout_settings && $layout_settings[7]->value?$layout_settings[7]->value:false;
             $this->contact_email = $layout_settings && $layout_settings[8]->fields && $layout_settings[8]->fields[0]->value?$layout_settings[8]->fields[0]->value:null;
             $this->contact_phone = $layout_settings && $layout_settings[8]->fields && $layout_settings[8]->fields[1]->value?$layout_settings[8]->fields[1]->value:null;
@@ -86,8 +90,19 @@ class Header extends Component
             $this->buttonBackgroundColor = $style_settings && $style_settings[10] && $style_settings[10]->value? $this->hexToRgb($style_settings[10]->value) :'42, 133, 255';
             $this->buttonTextColor = $style_settings && $style_settings[11] && $style_settings[11]->value? $this->hexToRgb($style_settings[11]->value) :'255, 255, 255';
         }
-        //convert background color from hex to rgb
-        $this->navigations = $navigations;
+        if ($this->menu_id === 'default' || $this->menu_id===null) {
+            $this->navigations = $navigations;
+        }else{
+            $menu = AgencyNavigation::with([
+                'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+            ])
+                ->where('slug', $this->menu_id)
+                ->where('agency_id', $agency->id)
+                ->first(['title', 'id']);
+            $showService = new NavigationShowService($menu->menus);
+            $slugs = $showService->flatten()->group()->slugify(auth()->id())->generate();
+            $this->navigations = $slugs;
+        }
     }
 
     public function toggleMenu()
@@ -104,7 +119,7 @@ class Header extends Component
                     'navigations'=>$this->navigations,
                     'isOpen'=>$this->isOpen,
                     'siteTitle'=>$this->siteTitle,
-                    'siteTagling'=>$this->siteTagling,
+                    'siteTagline'=>$this->siteTagline,
                     'showSiteTitle'=>$this->showSiteTitle,
                     'showSiteTagline'=>$this->showSiteTagline,
                     'siteFavicon'=>$this->siteFavicon,

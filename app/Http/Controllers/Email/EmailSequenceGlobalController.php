@@ -41,7 +41,7 @@ class EmailSequenceGlobalController extends Controller
             GalleryService::storeGalleryAssociations($request->gallery_id, $email_sequence_global->id, EmailSequenceGlobal::class);
         }
 
-        return ApiResponse::successObject(new EmailSequenceGlobalResource($email_sequence_global), 'Email sequence global updated successfully');
+        return ApiResponse::successObject(new EmailSequenceGlobalResource($email_sequence_global), 'Settings saved successfully');
     }
     public function deleteHeaderImage(Request $request): void
     {

@@ -64,7 +64,6 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::prefix('auth')->group(function () {
     Route::post('password-change', [AuthController::class, 'changePassword']);
     Route::post('check-username', [AuthController::class, 'checkUsername']);
-    Route::post('upload-avatar', [AuthController::class, 'uploadAvatar']);
     Route::post('update-profile', [AuthController::class, 'updateProfile']);
     Route::get('get-agency-profile', [AuthController::class, 'getAgencyProfile']);
     Route::post('update-agency-profile', [AuthController::class, 'updateAgencyProfile']);
@@ -210,26 +209,26 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/', [PageSocialSeoSettingController::class, 'store']);
   });
 
-  Route::get('/pages', [PageController::class, 'index']);
+  Route::get('/pages', [PageController::class, 'index'])->middleware('can:manage pages');
   Route::get('/blocks', [BlockController::class, 'index']);
 
-  Route::get('/post-category/get-parent-post-categories', [PostCategoryController::class, 'getParentPostCategories']);
-  Route::post('delete-selected-post-categories', [PostCategoryController::class, 'deleteSelectedPostCategories']);
-  Route::post('delete-post-category-image', [PostCategoryController::class, 'deleteImage']);
-  Route::apiResource('post-categories', PostCategoryController::class);
+  Route::get('/post-category/get-parent-post-categories', [PostCategoryController::class, 'getParentPostCategories'])->middleware('can:manage posts');
+  Route::post('delete-selected-post-categories', [PostCategoryController::class, 'deleteSelectedPostCategories'])->middleware('can:manage posts');
+  Route::post('delete-post-category-image', [PostCategoryController::class, 'deleteImage'])->middleware('can:manage posts');
+  Route::apiResource('post-categories', PostCategoryController::class)->middleware('can:manage posts');
 
-  Route::post('delete-selected-posts', [PostController::class, 'deleteSelectedPosts']);
-  Route::post('delete-post-image', [PostController::class, 'deletePostImage']);
-  Route::post('post/clone', [PostController::class, 'clone']);
-  Route::post('post/get-parent-data', [PostController::class, 'getParentData']);
-  Route::apiResource('/posts', PostController::class);
+  Route::post('delete-selected-posts', [PostController::class, 'deleteSelectedPosts'])->middleware('can:manage posts');
+  Route::post('delete-post-image', [PostController::class, 'deletePostImage'])->middleware('can:manage posts');
+  Route::post('post/clone', [PostController::class, 'clone'])->middleware('can:manage posts');
+  Route::post('post/get-parent-data', [PostController::class, 'getParentData'])->middleware('can:manage posts');
+  Route::apiResource('/posts', PostController::class)->middleware('can:manage posts');
 
 
-  Route::post('delete-selected-blog-pages', [BlogPageController::class, 'deleteSelectedPages']);
-  Route::post('delete-blog-page-image', [BlogPageController::class, 'deleteBlogPageImage']);
-  Route::post('blog-page/clone', [BlogPageController::class, 'clone']);
-  Route::post('blog-page/get-parent-data', [BlogPageController::class, 'getParentData']);
-  Route::apiResource('/blog-pages', BlogPageController::class);
+  Route::post('delete-selected-blog-pages', [BlogPageController::class, 'deleteSelectedPages'])->middleware('can:manage posts');
+  Route::post('delete-blog-page-image', [BlogPageController::class, 'deleteBlogPageImage'])->middleware('can:manage posts');
+  Route::post('blog-page/clone', [BlogPageController::class, 'clone'])->middleware('can:manage posts');
+  Route::post('blog-page/get-parent-data', [BlogPageController::class, 'getParentData'])->middleware('can:manage posts');
+  Route::apiResource('/blog-pages', BlogPageController::class)->middleware('can:manage posts');
 
 
   Route::post('/user-page-blocks/{page}', [UserPageBlockController::class, 'store']);

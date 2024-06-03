@@ -39,9 +39,7 @@ Route::group(['middleware' => 'sub-domain'], function () {
     });
     if ($agency = agency()) {
         Route::get('/', [PageController::class, 'customDomainIndex'])->name('agency.custom.home');
-        Route::get('/blog', [PostController::class, 'blog'])->name('agency.blog');
-        Route::get('/archive/{slug}', [PostCategoryController::class, 'customDomainShow'])->name('archive.show');
-        Route::get('/category/{slug}', [PostCategoryController::class, 'index'])->name('category.index');
+//        Route::get('/archive/{slug}', [PostCategoryController::class, 'customDomainShow'])->name('archive.show');
 
         Route::get('/checkout', [CheckoutController::class, 'customDomainIndex'])->name('custom.checkout');
         Route::post('/checkout', [CheckoutController::class, 'customDomainStore']);
@@ -58,20 +56,24 @@ Route::group(['middleware' => 'sub-domain'], function () {
             $seoTrip = $seo->trip;
             $seoDestination = $seo->destination;
             $seoActivity = $seo->activity;
+            $seoCategory = $seo->post_category;
+            $seoPost = $seo->post;
 
             $searchClass = "App\Livewire\Search";
 
             Route::get("/explore/$seoTrip", $searchClass);
 
+            Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
             Route::get("/explore/$seoActivity", [ActivityController::class, 'customDomainIndex']);
             Route::get("/explore/$seoDestination", [DestinationFrontController::class, 'customDomainIndex']);
             Route::get("/explore/$seoActivity/{activitySlug}", $searchClass);
-
             Route::get("/explore/$seoDestination/{destinationSlug}", $searchClass);
-            Route::get("/explore/{slug}", [PageController::class, 'customDomainShow'])->name('page.show');
-            Route::get("/explore/{trip}/{slug}", [TripFrontController::class, 'customDomainTripDetail'])->name('trip.custom.detail');
+            Route::get("/explore/$seoCategory/{slug}", [PostCategoryController::class, 'index'])->name('category.index');
+            Route::get("/explore/$seoPost", [PostController::class, 'blog'])->name('agency.blog');
+            Route::get('/explore/{slug}', [PageController::class, 'customDomainShow'])->name('page.show');
         }
-    } else {
+        Route::get('/explore/{trip}/{slug}', [TripFrontController::class, 'customDomainTripDetail'])->name('trip.custom.detail');
+    }else{
         if (!app()->runningInConsole()) {
             //SEO dynamic routing
             $agency = agency();
@@ -84,17 +86,21 @@ Route::group(['middleware' => 'sub-domain'], function () {
             $seoTrip = $seo->trip;
             $seoDestination = $seo->destination;
             $seoActivity = $seo->activity;
+            $seoCategory = $seo->post_category;
+            $seoPost = $seo->post;
 
             $searchClass = "App\Livewire\Search";
 
-            Route::get("/explore/$seoTrip", $searchClass);
+            Route::get("/$seoTrip", $searchClass);
+
+            Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
             Route::get("/explore/$seoActivity", [ActivityController::class, 'index']);
             Route::get("/explore/$seoDestination", [DestinationFrontController::class, 'index']);
             Route::get("/explore/$seoActivity/{activitySlug}", $searchClass);
             Route::get("/explore/$seoDestination/{destinationSlug}", $searchClass);
-            Route::get("/explore/{slug}", [PageController::class, 'show'])->name('page.show');
-            // Route::get('/{destination}', [DestinationFrontController::class, 'index']);
-            Route::get("/explore/{trip}/{slug}", [TripFrontController::class, 'tripDetail'])->name('trip.detail');
-        }
-    }
+            Route::get("/explore/$seoCategory/{slug}", [PostCategoryController::class, 'index'])->name('category.index');
+            Route::get("/explore/$seoPost", [PostController::class, 'blog'])->name('agency.blog');
+            Route::get('/explore/{slug}', [PageController::class, 'show'])->name('page.show');
+        }        
+    }    
 });

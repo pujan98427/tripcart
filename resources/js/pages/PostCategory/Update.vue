@@ -34,6 +34,8 @@ import {
     updatePostCategoryData
 } from "@/services/post";
 import { getSeoData } from "@/services/seo";
+import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 
 const ErrorModal = ref(false);
 const clickedImage = ref(null);
@@ -183,7 +185,7 @@ const fetchSeo = async (): void => {
     try {
         const response = await getSeoData();
         seoData.value = response.data.data;
-    }catch (e) {
+    }catch (error) {
         console.log(error.message)
     }
 };
@@ -380,7 +382,7 @@ function closeFeaturedImageModal() {
                                         type="text"
                                     />
                                     <div class="flex items-center gap-4">
-                                       
+
                                        <a
                                           :href="`${
                                               authStore.user.agency_domain
@@ -391,7 +393,7 @@ function closeFeaturedImageModal() {
                                           target="_blank"
                                       >
                                           <PreviewSvg />
-                                      </a> 
+                                      </a>
                                       <button
                                           class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
                                           @click.prevent="toggleSeoModal"
@@ -411,7 +413,7 @@ function closeFeaturedImageModal() {
                             <div class="flex gap-8 mt-6">
                                 <div class="space-y-6 flex-1">
                                     <div
-                                        class="flex flex-col tablet-md:flex-row gap-10 w-full"
+                                        class="flex flex-col tablet-md:flex-row gap-4 w-full"
                                     >
                                         <div
                                             class="basis-[248px] inline-flex items-center gap-1.5"
@@ -419,7 +421,7 @@ function closeFeaturedImageModal() {
                                             <label
                                                 class="text-sm font-semibold text-base-100"
                                                 for="email_address"
-                                                >URL</label
+                                                >Slug</label
                                             >
                                         </div>
                                         <div class="flex-1">
@@ -525,9 +527,15 @@ function closeFeaturedImageModal() {
                                                 Featured Image</label
                                             >
                                             <span
-                                                class="inline-block text-base-50"
+                                                class="inline-block group text-base-50 relative"
                                             >
                                                 <HelpToolSvg />
+                                                <ToolTip
+                                                    class="max-w-[200px!important]"
+                                                    :centerMode="true"
+                                                >Recommended image size
+                                                1920px x 350px</ToolTip
+                                                >
                                             </span>
                                         </div>
                                         <div class="mt-1" v-if="!selectedImage">
@@ -557,7 +565,7 @@ function closeFeaturedImageModal() {
                                         <div class="mt-2">
                                             <div
                                                 v-if="selectedImage"
-                                                class="group mx-auto relative max-h-[198px] rounded-lg overflow-hidden"
+                                                class="group mx-auto relative h-[198px] rounded-lg overflow-hidden"
                                             >
                                                 <img
                                                     :src="selectedImage.path"

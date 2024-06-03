@@ -24,12 +24,11 @@ class BlockSeeder extends Seeder
                             "text" => "Site Logo",
                             "name"=>"site_logo",
                             "options" => [
-                                "image" => ["text" => "Image", "value" => null]
+                                "image" => ["text" => "Image", "value" => null, "allow_opacity"=>false],
                             ],
                             "value"=>'image',
                             "classes"=>'border-b my-4',
                         ],
-                     
                         [
                             "type"=>"text",
                             "name"=>"site_title",
@@ -65,7 +64,7 @@ class BlockSeeder extends Seeder
                             "text" => "Site Favicon",
                             "name"=>"site_favicon",
                             "options" => [
-                                "image" => ["text" => "Image", "value" => null]
+                                "image" => ["text" => "Image", "value" => null, "allow_opacity"=>false]
                             ],
                             "value"=>'image',
                             "classes"=>'border-b my-4',
@@ -117,7 +116,7 @@ class BlockSeeder extends Seeder
                             "name"=>"header_social_network",
                             "options" => [
                                 'facebook',
-                                'x',
+                                'twitter(X)',
                                 'instagram',
                                 'linkedin',
                                 'youtube',
@@ -133,10 +132,10 @@ class BlockSeeder extends Seeder
                                     "value" => null,
                                     "classes"=>'my-2',
                                 ],
-                                'x'=>[
+                                'twitter(X)'=>[
                                     "type"=>"url",
                                     "name"=>"x_url",
-                                    "text" => "X",
+                                    "text" => "Twitter(X)",
                                     "value" => null,
                                     "classes"=>'my-2',
                                 ],
@@ -376,7 +375,7 @@ class BlockSeeder extends Seeder
                         "text" => "Banner Type",
                         "name"=>"banner_type",
                         "options" => [
-                            "image" => ["text" => "Image", "value" => null,"opacity"=>'0.8'],
+                            "image" => ["text" => "Image", "value" => null,"opacity"=>'0.8',"allow_opacity"=>true],
                             "video" => ["text" => "Video", "value" => null]
                         ],
                         "value"=>'image',       //url or image based on condition above
@@ -875,7 +874,7 @@ class BlockSeeder extends Seeder
                             "text" => "Banner Image",
                             "name"=>"banner_image",
                             "options" => [
-                                "image" => ["text" => "Image", "value" => null]
+                                "image" => ["text" => "Image", "value" => null, "opacity"=>'0.8',"allow_opacity"=>true],
                             ],
                             "value"=>'image',
                             "classes"=>'border-b my-4',

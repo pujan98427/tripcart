@@ -7,7 +7,6 @@ use App\Http\Requests\Blog\PageRequest;
 use App\Http\Resources\Blog\PageResource;
 use App\Models\BlogPage;
 use App\Models\Galleryable;
-use App\Models\Post;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
@@ -50,8 +49,6 @@ class PageController extends Controller
 
         } catch (\Exception $exception) {
             DB::rollBack();
-            dd($exception);
-
             return ApiResponse::error([], 'Error Occurred, try contact system admin.');
         }
 
@@ -125,7 +122,10 @@ class PageController extends Controller
 
     public function clone(Request $request)
     {
-        $oldBlogPage = BlogPage::whereSlug($request["slug"])->first();
+        $oldBlogPage = BlogPage::query()
+            ->whereUserId(auth()->id())
+            ->whereSlug($request["slug"])
+            ->first();
         if ($oldBlogPage) {
             try {
                 DB::beginTransaction();
@@ -137,7 +137,7 @@ class PageController extends Controller
                 $page->save();
 
                 if ($oldBlogPage->galleries->count()) {
-                    GalleryService::storeGalleryAssociations($oldBlogPage->galleries->first()->id, $page->id, Post::class);
+                    GalleryService::storeGalleryAssociations($oldBlogPage->galleries->first()->id, $page->id, BlogPage::class);
                 }
                 DB::commit();
 

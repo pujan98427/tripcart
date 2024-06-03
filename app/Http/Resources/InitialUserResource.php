@@ -23,6 +23,7 @@ class InitialUserResource extends JsonResource
         $agency = Agency::where('user_id', $this->id)->first();
 
         return [
+            'slug' => $this->slug,
             'username' => $this->username,
             'name' => $this->first_name . ' ' . $this->last_name,
             'first_name' => $this->first_name,

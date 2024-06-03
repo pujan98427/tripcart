@@ -31,6 +31,8 @@ import {
     patchDestination,
     removeDestinationImage,
 } from "@/services/trip";
+import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 
 const ErrorModal = ref(false);
 const clickedImage = ref(null);
@@ -416,12 +418,12 @@ function closeFeaturedImageModal() {
                                             <label
                                                 class="text-sm font-semibold text-base-100"
                                                 for="email_address"
-                                                >URL</label
+                                                >Slug</label
                                             >
                                         </div>
                                         <div class="flex-1">
                                             <Input
-                                                :value="`${formData.slug}/`"
+                                                :value="formData.slug"
                                                 @change="
                                                     updateSlug(
                                                         $event.target.value,
@@ -519,9 +521,15 @@ function closeFeaturedImageModal() {
                                                 Featured Image</label
                                             >
                                             <span
-                                                class="inline-block text-base-50"
+                                                class="inline-block group text-base-50 relative"
                                             >
                                                 <HelpToolSvg />
+                                                <ToolTip
+                                                    class="max-w-[200px!important]"
+                                                    :centerMode="true"
+                                                >Recommended image size
+                                                    425px x 425px</ToolTip
+                                                >
                                             </span>
                                         </div>
                                         <div class="mt-1" v-if="!selectedImage">
@@ -551,7 +559,7 @@ function closeFeaturedImageModal() {
                                         <div class="mt-2">
                                             <div
                                                 v-if="selectedImage"
-                                                class="group mx-auto relative max-h-[198px] rounded-md overflow-hidden"
+                                                class="group mx-auto relative h-[198px] rounded-md overflow-hidden"
                                             >
                                                 <img
                                                     :src="selectedImage.path"

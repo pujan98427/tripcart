@@ -491,7 +491,7 @@ function removeImage(block) {
                         class="block gap-2 py-3.5 cursor-pointer text-sm font-semibold peer-checked:bg-primary-10 border-b-2 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-500 hover:bg-primary-10 transition-all duration-300 w-full text-center ease-in-out px-6"
                         for="travel-layout"
                     >
-                        Layout
+                        Content
                     </label>
                 </span>
                 <span class="flex-1">
@@ -631,7 +631,7 @@ function removeImage(block) {
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="">
+                                    <div class="" v-if="block.options.image.allow_opacity">
                                         <label class="text-sm font-medium"
                                             >Overlay opacity</label
                                         >
@@ -1473,7 +1473,7 @@ function removeImage(block) {
                                         class="w-full border border-base-30 text-sm placeholder:text-base-40 rounded-lg shadow-1 py-2.5 px-4 resize-none min-h-[150px] font-mono"
                                         v-model="block.value"
                                         cols="50"
-                                        placeholder="Enter css here"
+                                        placeholder="Add CSS here"
                                         :name="block.name"
                                         v-autoResize
                                     ></textarea>

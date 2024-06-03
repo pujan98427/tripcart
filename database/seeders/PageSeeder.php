@@ -16,11 +16,11 @@ class PageSeeder extends Seeder
             [
                 'name' => 'Home page',
                 'identifier' => 'home',
-            ],
-            [
-                'name' => 'Blog page',
-                'identifier' => 'blog',
-            ],
+            ]
+            // [
+            //     'name' => 'Blog page',
+            //     'identifier' => 'blog',
+            // ],
         ];
 
         array_walk($pages, fn($page) => Page::create($page));

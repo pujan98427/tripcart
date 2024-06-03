@@ -3,6 +3,9 @@ import { onMounted, reactive, ref } from "vue";
 import TableLoader from "@/components/TableLoader.vue";
 import Modal from "@/components/Modal.vue";
 import Input from "@/components/Input.vue";
+import ToolTip from "@/components/ToolTip.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import UploadSvg from "@/svgs/UploadSvg.vue";
 import { Quill, QuillEditor } from "@vueup/vue-quill";
 import "@vueup/vue-quill/dist/vue-quill.snow.css";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
@@ -28,7 +31,7 @@ interface SequenceGlobalError {
 const isLoading = ref(false);
 const emailGlobal = ref<EmailGlobal>({
     image: "",
-    footer_note: "",
+    footer_note: "<p>This is an automated email. You are receiving this email because you booked a tour on our website.</p><p>© 2024 TripCart. All rights reserved.</p>",
     previous_image_id: "",
 });
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
@@ -134,6 +137,7 @@ const uploadInGalleryEmail = (): void => {
  */
 
 const toggleImageModalEmail = (): void => {
+    clickedImage.value = null;
     imageUrls.value = [];
     toggleImageModal();
 };
@@ -240,10 +244,20 @@ const previewImagesGallery = () => {
                     >
                         Header Image</label
                     >
+                    <span
+                        class="inline-block group text-base-50 relative"
+                    >
+                        <HelpToolSvg />
+                        <ToolTip
+                            class="max-w-[200px!important]"
+                            :centerMode="true"
+                        >Recommended image size is 526x150px.</ToolTip
+                        >
+                    </span>
                 </div>
                 <div class="max-w-[352px] w-full">
                     <div class="">
-                        <div class="mt-1">
+                        <div class="mt-1" v-if="!selectedImage">
                             <div
                                 class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                 @click="
@@ -263,20 +277,31 @@ const previewImagesGallery = () => {
                                 </p>
                             </div>
                         </div>
-
-                        <div
-                            class="grid tablet-md:grid-cols-4 mt-4 gap-2"
-                        >
+                        <div class="mt-2">
                             <div
                                 v-if="selectedImage"
-                                class="w-[82px] h-[58px] group mx-auto relative"
+                                class="group mx-auto relative max-h-[198px] rounded-lg overflow-hidden"
                             >
                                 <img
                                     :src="selectedImage.path"
-                                    class="rounded-md w-full h-full object-cover"
+                                    class="rounded-lg w-full h-full object-cover"
                                 />
-                                <button
-                                    class="bg-white opacity-0 group-hover:opacity-100 absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                            </div>
+                            <div
+                                class="mt-4 flex items-center justify-center gap-4"
+                                v-if="selectedImage"
+                            >
+                                <Button
+                                    class="py-2.5 px-6"
+                                    @click="
+                                        toggleImageModalEmail()
+                                    "
+                                >
+                                    Replace
+                                </Button>
+
+                                <Button
+                                    :danger="true"
                                     type="button"
                                     @click="
                                         removeSelectedImageEmail(
@@ -284,8 +309,8 @@ const previewImagesGallery = () => {
                                         )
                                     "
                                 >
-                                    <DeleteSvg />
-                                </button>
+                                    Delete
+                                </Button>
                             </div>
                         </div>
                     </div>
@@ -690,6 +715,7 @@ const previewImagesGallery = () => {
                             v-if="galleryDirective.selectedOption === 'library'">
                                 <Button
                                         classes="py-[7px] px-6 inline-flex"
+                                        :disabled="!clickedImage"
                                         @click="
                                             selectThisImage(
                                                 galleryFormData

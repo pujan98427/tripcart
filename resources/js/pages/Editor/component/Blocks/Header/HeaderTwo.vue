@@ -55,20 +55,20 @@ interface Styles {
     buttonTextColor: string;
 }
 const styles = reactive<Styles>({
-    siteTitleFont: "26px",
-    siteTaglineFont: "14px",
-    siteNavigationMenuFont: "16px",
-    siteTitleColor: "0,0,0",
-    siteTaglineColor: "0,0,0",
-    navigationMenuColor: "0,0,0",
-    topBackgroundColor:"48, 55, 79",
-    topTextColor:"255,255,255",
-    topIconColor:"42, 133, 255",
-    topSocialColor:"217, 217, 217",
-    mainBackgroundColor:"217, 217, 217",
-    mainBackgroundTextColor:"0,0,0",
-    buttonBackgroundColor:"42, 133, 255",
-    buttonTextColor:"255,255,255",
+    siteTitleFont:props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['site_title_font'].value+'px':'26px',
+    siteTaglineFont: props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['site_tagline_font'].value+'px':'14px',
+    siteNavigationMenuFont: props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].options['navigation_menu_font'].value+'px':'16px',
+    siteTitleColor:props.style_settings && props.style_settings[1] && props.style_settings[1].value?hexToRgb(props.style_settings[1].value):"0 ,0 ,0",
+    siteTaglineColor: props.style_settings && props.style_settings[2] && props.style_settings[2].value?hexToRgb(props.style_settings[2].value):"0,0,0",
+    navigationMenuColor: props.style_settings && props.style_settings[3] && props.style_settings[3].value?hexToRgb(props.style_settings[3].value):"0,0,0",
+    topBackgroundColor:props.style_settings && props.style_settings[4] && props.style_settings[4].value?hexToRgb(props.style_settings[4].value):"48, 55, 79",
+    topTextColor: props.style_settings && props.style_settings[5] && props.style_settings[5].value?hexToRgb(props.style_settings[5].value):"255,255,255",
+    topIconColor:props.style_settings && props.style_settings[6] && props.style_settings[6].value?hexToRgb(props.style_settings[6].value):"42, 133, 255",
+    topSocialColor:props.style_settings && props.style_settings[7] && props.style_settings[7].value?hexToRgb(props.style_settings[7].value):"217, 217, 217",
+    mainBackgroundColor:props.style_settings && props.style_settings[8] && props.style_settings[8].value?hexToRgb(props.style_settings[8].value):"217, 217, 217",
+    mainBackgroundTextColor:props.style_settings && props.style_settings[9] && props.style_settings[9].value?hexToRgb(props.style_settings[9].value):"0,0,0",
+    buttonBackgroundColor:props.style_settings && props.style_settings[10] && props.style_settings[10].value?hexToRgb(props.style_settings[10].value):"42, 133, 255",
+    buttonTextColor: props.style_settings && props.style_settings[11] && props.style_settings[11].value?hexToRgb(props.style_settings[11].value):"255,255,255",
 
 });
 
@@ -105,7 +105,7 @@ watch( props, () => {
             --socialIconColor: {{ styles.topSocialColor}};
             --mainHeaderBackgroundColor:{{ styles.mainBackgroundColor }};
             --mainHeaderTextColor:{{ styles.mainBackgroundTextColor }};
-            --header-nav-text-color:{{ styles.mainBackgroundTextColor }};
+            --header-nav-text-color:{{ styles.navigationMenuColor }};
             --headerButtonBackgroundColor:{{ styles.buttonBackgroundColor }};
             --headerButtonTextColor:{{ styles.buttonTextColor }};
         }

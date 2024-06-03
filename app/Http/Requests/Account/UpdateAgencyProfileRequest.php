@@ -25,12 +25,12 @@ class UpdateAgencyProfileRequest extends FormRequest
             'title' => 'required|string',
             'phone_code' => 'required|string',
             'phone_number' => 'required|string',
-            'address1' => 'required|string',
-            'address2' => 'required|string',
-            'city' => 'required|string',
-            'state' => 'required|string',
-            'country_id' => 'required',
-            'zipcode' => 'required',
+            'address1' => 'nullable|string',
+            'address2' => 'nullable|string',
+            'city' => 'nullable|string',
+            'state' => 'nullable|string',
+            'country_id' => 'nullable',
+            'zipcode' => 'nullable',
         ];
     }
 }

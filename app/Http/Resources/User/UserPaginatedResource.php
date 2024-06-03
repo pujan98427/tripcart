@@ -16,9 +16,6 @@ class UserPaginatedResource extends ResourceCollection
     {
         return [
             'data' => UserResource::collection($this->collection),
-            'links' => [
-                'self' => 'link-value',
-            ],
         ];
     }
 }
