@@ -36,7 +36,7 @@ async function getUsers(page = 1){
 }
 async function init(){
     loading.value = true;
-    const response = await store.dispatchGetAgencyUsers(meta.value);
+    await store.dispatchGetAgencyUsers(meta.value);
     loading.value = false;
 }
 
@@ -102,7 +102,7 @@ watch(
 
             <div class="flex justify-center items-center gap-3">
                 <SearchField v-model="meta.filter" class="max-w-[320px]"/>
-                <router-link :to="{name: 'team-management-create',}" class="group relative overflow-hidden rounded-lg border font-medium transition-all text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100 hover:border-primary-100 py-[11px] gap-2 inline-flex px-6 text-sm">
+                <router-link :to="{name: 'team-management-create',}" class="group relative overflow-hidden rounded border font-medium transition-all text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100 hover:border-primary-100 py-[11px] gap-2 inline-flex px-6 text-sm">
                     <span class="inline-flex"><AddSvg /></span>Add User
                 </router-link>
             </div>
@@ -112,7 +112,7 @@ watch(
             <TableLoader />
         </div>
         <template v-else>
-            <EmptyCase v-if="store.users.data.length < 1 && !loading" title="You don't have any users yet"/>
+            <EmptyCase v-if="store.users.data?.length < 1 && !loading" title="You don't have any users yet"/>
             <div v-else class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden">
                 <table class="w-full rounded-lg">
                     <thead class="w-full">
@@ -165,7 +165,7 @@ watch(
                                 <span class="whitespace-nowrap">{{ items.email }}</span>
                             </td>
                             <td class="px-6 py-4 text-sm text-base-60">
-                                <span class="whitespace-nowrap"> {{ items.user_type.toUpperCase() }} </span>
+                                <span class="whitespace-nowrap"> {{ items.designation }} </span>
                             </td>
                             <td class="px-6 py-4 text-sm text-base-60">
                                 <span class="whitespace-nowrap">{{ items.created_at }}</span>
