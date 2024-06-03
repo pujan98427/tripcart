@@ -3,7 +3,7 @@
         <div
             x-data="{ showScrollTop: false }"
             @scroll.window="showScrollTop = window.scrollY > 300 ? true : false"
-            @scroll-to-top.window="window.scrollTo({ top: 0, behavior: 'smooth' })"
+            @click="scrollToTop"
         >
             <div
                 x-show="showScrollTop"
@@ -24,5 +24,10 @@
                 </span>
             </div>
         </div>
+        <script>
+            function scrollToTop() {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        </script>
     @endif
 </div>
