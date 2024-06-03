@@ -175,8 +175,11 @@ class PostController extends Controller
                 ->get(),
 
             'authors'       => User::query()
-                ->select(['id', 'first_name as label', 'slug'])
-                ->whereId(auth()->id())
+                ->selectRaw('id, CONCAT(first_name, " ", last_name) as label, slug')
+                    ->where(function($q){
+                        $q->where('agency_id', auth()->user()->agency_id)
+                            ->orWhere('agency_id', null);
+                    })
                 ->where("is_active", true)
                 ->latest()
                 ->get(),

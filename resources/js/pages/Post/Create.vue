@@ -218,14 +218,20 @@ onMounted(() => {
     }
 });
 
-const generateSlug = (name) => {
-    return name
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/[^a-z0-9-]/g, "");
-};
+// const generateSlug = (name) => {
+//     return name
+//         .trim()
+//         .toLowerCase()
+//         .replace(/\s+/g, "-")
+//         .replace(/[^a-z0-9-]/g, "");
+// };
 
+const generateSlug = (title: string): string => {
+    return title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+};
 watch(
     () => formData.value.title,
     debounce((newTitle) => {
@@ -259,6 +265,7 @@ const fetchPost = async (slug: string): void => {
     try{
         const response = await getPost(slug);
         formData.value = response.data.data.post;
+        console.log(formData.value.description);
         loaded.value = true;
         if (response.data.data.post.image_id) {
             const imageId = response.data.data.post.image_id;
@@ -309,6 +316,8 @@ const updatePost = async () => {
         }
 
         const response = await modifyPost(slug.value, { ...formData.value });
+        fetchPost(slug.value);
+        // formData.value.description = JSON.parse(formData.value.description);
         toast.success("Updated successfully");
     }catch (error) {
         validationErrors.value = error.response.data.errors;

@@ -44,8 +44,8 @@
             <div
                 class="w-[min(calc(100%_-_32px),_873px)] mx-auto text-center pt-8 pb-16 md:pt-14 md:pb-24"
             >
-                <h1 class="text-6xl title ">{{ $category->title }}</h1>
-                <p class="mt-4 description">Welcome to the gateway of unforgettable journeys! Discover a curated selection of meticulously crafted tour packages designed to fulfill every traveler's wanderlust dreams.</p>
+                <h1 class="text-6xl  ">{{ $category->title }}</h1>
+                <p class="mt-4 ">{{ $category->description }}</p>
             </div>
         </div>
 
@@ -86,14 +86,14 @@
                              @endforeach
                              </span>
                              </div>
-                            <h2 class="text-xl mt-4">
+                            <h3 class="text-xl mt-4">
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug]) }}/"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                 >
                                     {{ $post->title }}
                                 </a>
-                            </h2>
+                            </h3>
                             <p class="mt-2 text-lg">
                                 @if ($post->short_description)
                                     {!! $post->short_description !!}...
