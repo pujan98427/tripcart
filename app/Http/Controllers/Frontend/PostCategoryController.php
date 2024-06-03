@@ -30,6 +30,8 @@ class PostCategoryController extends Controller
             ->whereSlug($slug)
             ->whereUserId($agency->user_id)
             ->first();
+        $category->description = json_decode($category->description, true);
+        $category->description = ($category->description['blocks'][0]['data']['text']) ??  '';
 
         if (!$category) {
             abort(404);

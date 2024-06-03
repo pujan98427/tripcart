@@ -55,16 +55,15 @@
                 class="mt-4 inline-flex items-center flex-col md:flex-row gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-40),1)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2">
                 @if ($post->author)
                     <span>
-                        Written by: <a
-                                    class="author text-[rgba(var(--base-color-80),1)] hover:text-[rgba(var(--primary-color-100),1)]"
-                                    href="{{ route("author.index", ["account"=> $domain, "username" => $post->author->username ??
-                            $post->author->id]) }}/">{{ $post->author->username ?? ($post->author->first_name . ' '.
-                            $post->author->last_name) }}</a>
-                    </span>
+                Written by: <a
+                            class="author text-[rgba(var(--base-color-80),1)] hover:text-[rgba(var(--primary-color-100),1)]"
+                            href="{{ route("author.index", ["account"=> $domain, "username" => $post->author->username ??
+                    $post->author->id]) }}/">{{ $post->author->full_name }}</a>
+            </span>
                 @endif
                 <span>
-                    Updated on {{ $post->updated_at->format("M d, Y") }}
-                </span>
+                Updated on {{ $post->updated_at->format("M d, Y") }}
+            </span>
 
             </div>
             </span>
@@ -96,18 +95,18 @@
             <div class="flex ">
                 @if($previous_post)
                     <div class=" flex-1 ">
-                       
+
                         <a href="{{ route("page.show", ["account" => $domain, "slug" => $previous_post->slug]) }}"
                            class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ">
                             <x-svgs.ArrowLeftSvg />
                             Previous
                         </a>
-                      
+
                             <a class="font-semibold text-[rgb(var(--base-color-100))] text-xl max-w-[356px] mt-6 block" href="{{ route("page.show", ["account" => $domain, "slug" => $previous_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $previous_post->title }}
                             </a>
-                     
+
                     </div>
                 @endif
                 @if($next_post)
@@ -119,14 +118,14 @@
                                 <x-svgs.ArrowLeftSvg />
                             </span>
                         </a>
-                      
-                        
+
+
                             <a class="font-semibold text-[rgb(var(--base-color-100))] text-xl  max-w-[356px] mt-6 ml-auto block" href="{{ route("page.show", ["account" => $domain, "slug" => $next_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $next_post->title}}
                             </a>
-    
-                        
+
+
                     </div>
                 @endif
             </div>
@@ -152,6 +151,7 @@
                     @endif
                 </figure>
                 <div class="flex-1 text-center md:text-left">
+                    <h3 class="text-3xl"> {{ $post->author->full_name ?? $post->author->username }}</h3>
                     <h2 class="text-3xl"> <a href=""
                         target="_blank" class="hover:text-[rgb(var(--primary-color-100))]"
                         href="{{ $post->author->facebook_link }}"> {{ $post->author->username ?? $post->author->firstname }} </a></h2>

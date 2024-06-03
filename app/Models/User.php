@@ -170,4 +170,9 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->user_type;
     }
+
+    public function getFullNameAttribute(): string
+    {
+        return $this->first_name . ' ' . $this->last_name;
+    }
 }

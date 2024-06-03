@@ -12,7 +12,6 @@ import AddSvg from "@/svgs/AddSvg.vue";
 import { onMounted, ref, watch } from "vue";
 import EyeSvg from "@/svgs/EyeSvg.vue";
 import Pagination from "@/components/Pagination.vue";
-import { AxiosError, AxiosResponse } from "axios";
 import { useDebounceFn } from "@vueuse/core";
 import MultiDelete from "@/components/MultiDelete.vue";
 import DeleteModal from "@/components/DeleteModal.vue";

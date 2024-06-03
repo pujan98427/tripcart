@@ -131,6 +131,8 @@ class PageController extends Controller
                 ->wherePublished(true)
                 ->first();
 
+
+
             if (!$post) {
                 abort(404);
             }

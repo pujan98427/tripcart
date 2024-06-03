@@ -16,7 +16,7 @@ class DestinationRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'slug'             => ['required', 'string', 'max:255', Rule::unique("trip_destinations")
+            'slug'             => ['sometimes', 'string', 'max:255', Rule::unique("trip_destinations")
                 ->where("user_id", auth()->id())
                 ->ignore($this->destination, 'slug')],
             'parent_id' => ['nullable'],

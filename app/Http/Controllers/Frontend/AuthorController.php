@@ -51,7 +51,7 @@ class AuthorController extends Controller
             ],
             [
                 'url'   => route("author.index", ["account" => $domain, "username" => $author->username ?? $author->id]),
-                'label' => $author->username ?? $author->first_name,
+                'label' => $author->full_name ?? $author->username,
             ],
         ];
         $paginated_posts = Post::with(["galleries"])

@@ -16,7 +16,7 @@
 </style>
 
 @section("title")
-    {{ $author->username ?? $author->first_name }}
+    {{ $author->full_name ?? $author->user_name }}
 @endsection
 
 @section("content")
@@ -56,7 +56,7 @@
                     </figure>
                     <div class="flex-1 text-center md:text-left">
                         <h1 class="text-[28px] md:text-[48px]">
-                            {{ $author->username ?? $author->first_name }}
+                            {{ $author->full_name ?? $author->username }}
                         </h1>
                         <p class="mt-4">
                             {{ $author->bio }}
