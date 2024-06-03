@@ -45,7 +45,7 @@
             <h2 class="text-[clamp(28px,45.07vw,_var(--titleFontSize))]/[1.3]">
                 {{$layout_settings && $layout_settings[3] && $layout_settings[3]->value ? $layout_settings[3]->value : "Unleashing the Power of Your Wanderlust"}}
             </h2>
-            <div class="space-y-6 mt-6 text-base-80 text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]">
+            <div class="space-y-6 mt-6  text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]">
                 @if($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                     <p>{{$layout_settings[4]->value}}</p>
                 @else
@@ -62,9 +62,7 @@
                     $style_settings &&
                     $style_settings[1] &&
                     $style_settings[1]->value &&
-                    $style_settings[1]->value == 'filled'
-                    ? 'text-white bg-gradient-custom'
-                    : 'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100'
+                    $style_settings[1]->value == 'filled'?'border-2 text-[rgba(var(--button-font-color),1)] bg-[rgba(var(--button-bg-color),1)] border-[rgba(var(--button-border-color),1)] hover:bg-[rgba(var(--button-hover-bg-color),1)] hover:text-[rgba(var(--button-hover-font-color),1)] hover:border-[rgba(var(--button-hover-border-color),1)]':'border-2 text-[rgba(var(--button-hover-font-color),1)] bg-[rgba(var(--button-hover-bg-color),1)] border-[rgba(var(--button-hover-border-color),1)] hover:bg-[rgba(var(--button-bg-color),1)] hover:text-[rgba(var(--button-font-color),1)] hover:border-[rgba(var(--button-border-color),1)]'
                 }}"
             >{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value : "More About Us"}}</a
             >

@@ -301,9 +301,9 @@ async function fetchPriceCategory() {
  * Remove date
  */
 async function removeDateFromList(index: string | number) {
+    const date = dates.value[index];
     if (date.hasOwnProperty("slug") && date.slug.trim() !== "") {
         try{
-            const date = dates.value[index];
 
             const response = await removeTripDate(useTrip.getOldSlug, date.slug);
             toast.success("Date deleted successfully");
