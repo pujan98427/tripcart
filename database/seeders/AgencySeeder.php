@@ -45,7 +45,7 @@ class AgencySeeder extends Seeder
                         'title' => "Travel Engine",
                         'travel_category_id' => $category->id,
                         'domain' => 'travel-engine',
-                        'custom_domain' => 'http://saas.prod',
+                        'custom_domain' => 'http://tripcart.prod',
                         'currency' => '$'
                     ]);
                     Artisan::call('app:initial-resource-command', ['email' => $user->email]);
@@ -54,7 +54,7 @@ class AgencySeeder extends Seeder
                         foreach ($layout->blockLayouts as $index => $blockLayout) {
                             $settings = [
                                 ['layout_settings' => json_decode($blockLayout->block->layout_settings, true)],
-                                ['style_settings' => json_decode($blockLayout->block->style_settings, true)]
+                                ['style_settings' => json_decode($bloagencyckLayout->block->style_settings, true)]
                             ];
                             UserPageBlock::create(['user_id' => $user->id, 'page_id' => $page->id, 'block_layout_id' => $blockLayout->id, 'order' => ++$index, 'settings' => json_encode($settings)]);
                         }
