@@ -347,7 +347,7 @@ const requireSeo = ref(false);
                                             <label
                                                 for="email_address"
                                                 class="text-sm font-semibold text-base-100"
-                                                >URL</label
+                                                >Slug</label
                                             >
                                         </div>
                                         <div class="flex-1">
@@ -458,7 +458,7 @@ const requireSeo = ref(false);
                                                     class="max-w-[200px!important]"
                                                     :centerMode="true"
                                                 >Recommended image size
-                                                    425px x 425px</ToolTip
+                                                    1920px x 350px</ToolTip
                                                 >
                                             </span>
                                         </div>
