@@ -44,7 +44,7 @@ const clicked = () => {
         />
         <button
             type="button"
-            class="absolute top-[14px] left-4 text-base-50 hover:text-primary-100"
+            class="admin absolute top-[14px] left-4 text-base-50 hover:text-primary-100"
             @click.prevent="clicked"
         >
             <SearchSvg />
