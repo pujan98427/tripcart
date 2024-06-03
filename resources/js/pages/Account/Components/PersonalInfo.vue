@@ -107,7 +107,14 @@ const confirmDelete = async () => {
 };
 
 onMounted(() => {
+    console.log(authStore.user.name)
     profile.value = authStore.user;
+    if(!profile.value.timezone_id){
+        profile.value.timezone_id = 38;
+    }
+    if(!profile.value.username){
+        profile.value.username = authStore.user.slug;
+    }
 })
 </script>
 
@@ -225,6 +232,7 @@ onMounted(() => {
             </div>
             <!-- form field -->
             <div class="flex md:items-center flex-col md:flex-row gap-4">
+<!--                <pre>{{store.timezones}}</pre>-->
                 <div class="basis-[248px]">
                     <label for="trip" class="text-sm font-semibold text-base-100">Timezone</label>
                 </div>
