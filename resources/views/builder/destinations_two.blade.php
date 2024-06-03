@@ -32,21 +32,19 @@
     >
         @foreach ($destinations as $destination)
             <div
-                class="relative group overflow-hidden  max-h-[450px] rounded-3xl {{ $destination->defaultImage ? '' : 'w-full h-full' }}">
+                class="relative group overflow-hidden  max-h-[450px] rounded-3xl h-full w-full">
 
-                <figure class="{{ $destination->defaultImage ? '' : 'rounded-3xl h-full' }}">
+                <figure class=" w-full h-full {{ $destination->defaultImage ? '' : 'rounded-3xl ' }}">
                     @if ($destination->defaultImage)
                         <a  href="{{ ' /' . $seoDestinationSlug . '/' . $destination->slug }}">
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
-                            class="rounded-3xl aspect-[auto_4/3] object-cover"
+                            class="rounded-lg aspect-video md:aspect-square w-full h-full object-cover"
                         />
                         </a>
                     @else
-                    <div class="rounded-lg w-full  h-full  ">
-                            <x-svgs.placeholder class="w-full h-full rounded-3xl" />
-                    </div>
+                    <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)] h-[250px] w-full md:h-auto aspect-video md:aspect-square" v-else></div>
                     @endif
                 </figure>
                 <div class="absolute bottom-0  left-0 right-0">
