@@ -654,6 +654,15 @@ const styles = reactive<Styles>({
     },
 });
 
+const convertHexToRgb = (color) => {
+        color = color.replace('#', '');
+        let r = parseInt(color.substring(0, 2), 16);
+        let g = parseInt(color.substring(2, 4), 16);
+        let b = parseInt(color.substring(4, 6), 16);
+        let result = r + ',' + g + ',' + b ;
+        return result;
+};
+
 const updateColorSettings = (colorSetting) => {
     globalSettings.value.color_setting = colorSetting;
 };
@@ -670,25 +679,22 @@ const updateScrollToTopSettings = (scrollToTopSetting) => {
 watch(globalSettings, (newData) => {
     if (newData) {
         styles.colorSettings.brand.color =
-            globalSettings?.value?.color_setting?.brand?.color ??
+        globalSettings?.value?.color_setting?.brand?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.color_setting?.brand?.color) :
             "42, 133, 255";
         styles.colorSettings.heading.color =
-            globalSettings?.value?.color_setting?.heading?.color ?? "0,0,0";
+        globalSettings?.value?.color_setting?.heading?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.color_setting?.heading?.color) : "0,0,0";
         styles.colorSettings.body_text.color =
-            globalSettings?.value?.color_setting?.body_text?.color ?? "0,0,0";
+        globalSettings?.value?.color_setting?.body_text?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.color_setting?.body_text?.color) : "0,0,0";
         styles.buttonSetting.font_size.value =
             globalSettings?.value?.button_setting?.font_size?.value ?? "48";
         styles.buttonSetting.font_size.unit =
             globalSettings?.value?.button_setting?.font_size?.unit ?? "px";
         styles.buttonSetting.button_type_settings.normal.text_color.color =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
-                ?.text_color.color ?? "42, 133, 255";
+        globalSettings?.value?.button_setting?.button_type_settings?.normal?.text_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.button_setting?.button_type_settings?.normal?.text_color?.color) : "42, 133, 255";
         styles.buttonSetting.button_type_settings.normal.bg_color.color =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
-                ?.bg_color.color ?? "255, 255, 255";
+        globalSettings?.value?.button_setting?.button_type_settings?.normal?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.button_setting?.button_type_settings?.normal?.bg_color?.color) : "255, 255, 255";
         styles.buttonSetting.button_type_settings.normal.border_color.color =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
-                ?.border_color.color ?? "42, 133, 255";
+        globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_color?.color) : "42, 133, 255";
         styles.buttonSetting.button_type_settings.normal.border_radius.top =
             globalSettings?.value?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.top ?? "8";
@@ -705,14 +711,11 @@ watch(globalSettings, (newData) => {
             globalSettings?.value?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.unit ?? "px";
         styles.buttonSetting.button_type_settings.hover.text_color.color =
-            globalSettings?.value?.button_setting?.button_type_settings?.hover
-                ?.text_color.color ?? "42, 133, 255";
+        globalSettings?.value?.button_setting?.button_type_settings?.hover?.text_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.button_setting?.button_type_settings?.hover?.text_color?.color) : "42, 133, 255";
         styles.buttonSetting.button_type_settings.hover.bg_color.color =
-            globalSettings?.value?.button_setting?.button_type_settings?.hover
-                ?.bg_color.color ?? "255, 255, 255";
+        globalSettings?.value?.button_setting?.button_type_settings?.hover?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.button_setting?.button_type_settings?.hover?.bg_color?.color) : "255, 255, 255";
         styles.buttonSetting.button_type_settings.hover.border_color.color =
-            globalSettings?.value?.button_setting?.button_type_settings?.hover
-                ?.border_color.color ?? "42, 133, 255";
+        globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_color?.color) : "42, 133, 255";
         styles.buttonSetting.button_type_settings.hover.border_radius.top =
             globalSettings?.value?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.top ?? "8";
@@ -729,8 +732,8 @@ watch(globalSettings, (newData) => {
             globalSettings?.value?.scroll_to_top_setting?.enable_scroll_to_top
                 ?.value ?? true;
         styles.scrollToTopSetting.bg_color.color =
-            globalSettings?.value?.scroll_to_top_setting?.bg_color?.color ??
-            "42, 133, 255";
+        globalSettings?.value?.scroll_to_top_setting?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.scroll_to_top_setting?.bg_color?.color) : "42, 133, 255";
+        styles.scrollToTopSetting.enable_scroll_to_top.value = globalSettings?.value?.scroll_to_top_setting?.enable_scroll_to_top?.value ?? true;
         styles.scrollToTopSetting.size.value =
             globalSettings?.value?.scroll_to_top_setting?.size?.value ?? 48;
         styles.scrollToTopSetting.size.unit =
