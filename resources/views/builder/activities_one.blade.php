@@ -40,7 +40,7 @@
                     <h3 class="text-xl">
                         <a
                             class="hover:text-primary-100"
-                            href="{{ ' /' . $seoActivitySlug . '/' . $activity->slug }}"
+                            href="{{ '/explore/' . $seoActivitySlug . '/' . $activity->slug }}"
                         >{{ $activity->name }}
                         </a>
                     </h3>

@@ -22,7 +22,7 @@
                 class="relative group overflow-hidden rounded-lg">
                 <figure class="rounded-lg w-full h-full flex items-center justify-center min-h-[280px]">
                     @if ($destination->defaultImage)
-                    <a  href="{{ ' /' . $seoDestinationSlug . '/' . $destination->slug }}">
+                    <a  href="{{ '/explore/' . $seoDestinationSlug . '/' . $destination->slug }}">
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
@@ -45,7 +45,7 @@
                             <h3 class="text-2xl text-white">
                                 <a
                                     class="hover:text-primary-100"
-                                    href="{{ ' /' . $seoDestinationSlug . '/' . $destination->slug }}"
+                                    href="{{ '/explore/' . $seoDestinationSlug . '/' . $destination->slug }}"
                                 >{{ $destination->name }}</a
                                 >
                             </h3>
@@ -59,7 +59,7 @@
                         >
                             <a
                                 class="inline-block rounded-lg py-[7px] px-6 group text-white font-medium transition-all bg-gradient-custom"
-                                href="{{ ' /' . $seoDestinationSlug . '/' . $destination->slug }}"
+                                href="{{ '/explore/' . $seoDestinationSlug . '/' . $destination->slug }}"
                             >
                             {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:"Explore All Tours" }}</a
                             >
