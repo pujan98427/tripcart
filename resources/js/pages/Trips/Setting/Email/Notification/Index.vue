@@ -65,6 +65,11 @@ const fetchMailTemplate = (mailType: Object, index: number) => {
 
 const fetchMailOwner= (mailOwner: string) => {
     notificationType.value = mailOwner;
+    if (mailOwner === "admin") {
+        notification.value = notifications.value.admin_email_notifications[0];
+    } else {
+        notification.value = notifications.value.customer_email_notifications[0];
+    }
 };
 
 interface NotificationError {

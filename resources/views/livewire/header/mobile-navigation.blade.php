@@ -1,0 +1,98 @@
+<div class="" x-data="{ activeNav: false }">
+    <div class="flex items-center justify-between py-4 lg:hidden">
+        @if ($siteLogo || $siteTitle || $siteTagline)
+            <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" />
+        @endif
+        <div class=""></div>
+        <button type="button"
+            class=" inline-flex items-center justify-center rounded-md p-2.5 text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] "
+            x-on:click="activeNav = !activeNav">
+            <span class="sr-only">Open main menu</span>
+            <x-svgs.Bars3IconSvg />
+        </button>
+    </div>
+    <div class="lg:hidden transition-all overflow-y-auto ease-in-out duration-300" :class="activeNav ? 'translate-x-100' : 'translate-x-0'">
+        <div
+            class="fixed inset-y-0 right-0 z-[9999] w-full  bg-[rgb(var(--white-color))] px-6 py-6 sm:max-w-sm  sm:ring-1 sm:ring-gray-900/10" >
+            <div class="flex items-center justify-end">
+                <button type="button" class="-m-2.5 rounded-md p-2.5 text-[rgb(var(--base-color-100))]" x-on:click="activeNav = !activeNav">
+                    <span class="sr-only">Close menu</span>
+                    <x-svgs.CrossSvg aria-hidden="true" />
+                </button>
+            </div>
+            <div class="mt-6 flow-root">
+                <div class="-my-6 divide-y divide-[rgb(var(--base-color-20))]">
+                    <div class="space-y-2 py-6">
+                        <ul class="mobile-menu">
+                            @foreach ($mobileNavigations as $navigation)
+                                <li class="relative group text-[rgb(var(--header-nav-text-color))] {{ count($navigation['links']) ? 'has-children' : '' }}"
+                                    @if (count($navigation['links'])) x-data="{ showSubmenu: false }" @endif>
+                                    @if (count($navigation['links']) < 1)
+                                        <a href="{{ $navigation['link'] }}"
+                                            class="inline-block py-2 group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]">{{ $navigation['name'] }}</a>
+                                    @else
+                                        <span
+                                            class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer"
+                                            x-on:click="showSubmenu = !showSubmenu">
+                                            {{ $navigation['name'] }}
+                                            <span class="inline-block rotate-180 menu-toggle">
+                                                <x-svgs.ChevronDownSvg />
+                                            </span>
+                                        </span>
+                                        <ul class="sub-menu" :class="showSubmenu ? 'show-list' : ''">
+                                            @foreach ($navigation['links'] as $secondLevel)
+                                                <li class="relative group  {{ count($secondLevel['links']) ? 'has-children' : '' }}"
+                                                    @if (count($secondLevel['links'])) x-data="{ secondSubmenu: false }" @endif>
+                                                    @if (count($secondLevel['links']) > 0)
+                                                        <span
+                                                            class="py-2 flex items-center justify-between gap-1 hover:text-[rgb(var(--primary-color-100))] cursor-pointer"
+                                                            x-on:click="secondSubmenu = !secondSubmenu">
+                                                            {{ $secondLevel['name'] }}
+                                                            <span class="inline-block rotate-180 menu-toggle">
+                                                                <x-svgs.ChevronDownSvg />
+                                                            </span>
+                                                        </span>
+                                                        <ul class="sub-menu"
+                                                            :class="secondSubmenu ? 'show-list' : ''">
+                                                            @foreach ($secondLevel['links'] as $thirdLevel)
+                                                                <li class="relative group">
+                                                                    <a href="{{ $thirdLevel['link'] }}"
+                                                                        class=" py-2 inline-block hover:text-[rgb(var(--primary-color-100))]">{{ $thirdLevel['name'] }}</a>
+                                                                </li>
+                                                            @endforeach
+                                                        </ul>
+                                                    @else
+                                                        <a href="{{ $secondLevel['link'] }}"
+                                                            class=" py-2 inline-block hover:text-[rgb(var(--primary-color-100))]">{{ $secondLevel['name'] }}</a>
+                                                    @endif
+                                                </li>
+                                            @endforeach
+                                        </ul>
+                                    @endif
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
+                </div>
+            </div>
+            <div class="mt-10 space-y-8">
+
+                <div class="">
+                    @if ($contactEmail || $contactPhone)
+                        <livewire:header.contact :contact_email="$contactEmail" :contact_phone="$contactPhone" />
+                    @endif
+    
+                </div>
+                <div class="">
+                @if ($buttonLabel)
+                    <livewire:header.button :button_label="$buttonLabel" :button_url="$buttonUrl" :mobile_button='true'/>
+                @endif
+                </div>
+                <div class="">
+    
+                    <livewire:header.social-icon :mobile_button='true' :social_icons="$socialIcons" :social_icon_urls="$socialIconUrls"/>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -29,7 +29,7 @@ const getComponent = (icon: string) => {
             return TrustpilotSvgVue;
         case "facebook":
             return FacebookSvgVue;
-        case "x":
+        case "twitter(X)":
             return TwitterSvgVue;
         case "instagram":
             return InstagramSvgVue;

@@ -105,7 +105,7 @@ watch( props, () => {
             --socialIconColor: {{ styles.topSocialColor}};
             --mainHeaderBackgroundColor:{{ styles.mainBackgroundColor }};
             --mainHeaderTextColor:{{ styles.mainBackgroundTextColor }};
-            --header-nav-text-color:{{ styles.mainBackgroundTextColor }};
+            --header-nav-text-color:{{ styles.navigationMenuColor }};
             --headerButtonBackgroundColor:{{ styles.buttonBackgroundColor }};
             --headerButtonTextColor:{{ styles.buttonTextColor }};
         }

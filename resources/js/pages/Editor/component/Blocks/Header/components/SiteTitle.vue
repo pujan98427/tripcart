@@ -19,7 +19,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 });
 </script>
 <template>
-    <div class="trip_cart_Title" :class="props.centered ? 'text-center':''" >
+    <div class="trip_cart_Title  gap-4" :class="props.centered ? 'text-center':'flex flex-col md:flex-row'" >
         <a class="inline-block" href="#" v-if="props.site_logo">
             <img
                 alt="Travel SaaS Logo"
@@ -29,13 +29,16 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                 width="246"
             />
         </a>
-        <h1 class="text-5xl">
-            <a class="text-[rgb(var(--siteTitleColor))] text-[clamp(32px,45.07vw,var(--siteTitleFontSize))]"
-            v-if="props.show_title">
-                {{ props.site_title }}
-            </a>
-        </h1>
-        <p class="mt-1.5 text-[rgb(var(--siteTaglineColor))] text-[clamp(14px,45.07vw,var(--siteTaglineFontSize))]" v-if="props.show_tagline">{{ props.site_tagline }}</p>
+        <div class="">
+            <h1 class="text-5xl">
+                <a class="text-[rgb(var(--siteTitleColor))] text-[clamp(32px,45.07vw,var(--siteTitleFontSize))]"
+                v-if="props.show_title">
+                    {{ props.site_title }}
+                </a>
+            </h1>
+            <p class="mt-1.5 text-[rgb(var(--siteTaglineColor))] text-[clamp(14px,45.07vw,var(--siteTaglineFontSize))]" v-if="props.show_tagline">{{ props.site_tagline }}</p>
+
+        </div>
     </div>
 </template>
 

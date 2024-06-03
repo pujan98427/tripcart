@@ -362,6 +362,12 @@
             .w-2\/4 {
                 width: 50%;
             }
+            .max-h-\[150px\] {
+                max-height: 150px;
+            }
+            .overflow-hidden {
+                overflow: hidden;
+            }
         </style>
     </head>
 
@@ -382,7 +388,7 @@
                         cellspacing="0"
                         role="presentation"
                     >
-                        <header class="mt-10">
+                        <header class="mt-10 mb-6 max-w-[526px] mx-auto max-h-[150px] overflow-hidden">
                             <h1 class="text-center">
                                 <a
                                     href=""
@@ -393,7 +399,7 @@
                                 @if ($email_header_footer_setting['header_image'] != null)
                                     <img
                                         width="auto"
-                                        height="32"
+                                        height="auto"
                                         class=""
                                         src="{{ $email_header_footer_setting['header_image'] }}"
                                         alt="Tripcart logo"
@@ -401,7 +407,7 @@
                                 @else
                                     <img
                                         width="auto"
-                                        height="32"
+                                        height="auto"
                                         class=""
                                         src="https://saas.codewingproducts.com/images/TravelSassLogoMain.svg"
                                         alt="Tripcart logo"

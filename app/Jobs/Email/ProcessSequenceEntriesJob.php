@@ -43,6 +43,7 @@ class ProcessSequenceEntriesJob implements ShouldQueue
     public function handle(): void
     {
         $user = User::where('id', $this->userId)->first();
+        $booking = Booking::where('id', $this->resourceId)->first();
         $sequences = EmailSequenceEmail::where('user_id', $this->userId)->where('is_active',1)->get();
         foreach ($sequences as $key=>$sequence) {
             if ($sequence->is_active === 0) {
@@ -68,7 +69,7 @@ class ProcessSequenceEntriesJob implements ShouldQueue
                         ->specifyTime($sequence->trigger_duration)
                         ->generate(Str::lower(Str::upper($sequence->trigger_unit)));
             }else{
-                if ($sequence->name=="Payment Pending" && $this->paymentProcessor!=="Book Now & Pay Later") {
+                if ($sequence->name=="Payment Pending" && $this->paymentProcessor!=="Book Now & Pay Later" && ($booking && $booking->amount !== $booking->paid_amount)) {
                     $time = DelayDateTimeService::timestamp($time)
                         ->specifyTime(30)
                         ->generate('minutes');

@@ -112,6 +112,7 @@ class PageController extends Controller
             $description = json_decode($page->description, true);
             $page->blocks = (is_array($description) && count($description)) ? $description["blocks"] : [];
             $page->featured_image = $page->galleries->count() ? GalleryService::getFullImagePathWithUser($page->galleries->first()->image, $agency->user_id) : null;
+
             return view(
                 'frontend.pages.show',
                 [

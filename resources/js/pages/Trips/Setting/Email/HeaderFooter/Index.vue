@@ -137,6 +137,7 @@ const uploadInGalleryEmail = (): void => {
  */
 
 const toggleImageModalEmail = (): void => {
+    clickedImage.value = null;
     imageUrls.value = [];
     toggleImageModal();
 };
@@ -256,7 +257,7 @@ const previewImagesGallery = () => {
                 </div>
                 <div class="max-w-[352px] w-full">
                     <div class="">
-                        <div class="mt-1">
+                        <div class="mt-1" v-if="!selectedImage">
                             <div
                                 class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
                                 @click="
@@ -714,6 +715,7 @@ const previewImagesGallery = () => {
                             v-if="galleryDirective.selectedOption === 'library'">
                                 <Button
                                         classes="py-[7px] px-6 inline-flex"
+                                        :disabled="!clickedImage"
                                         @click="
                                             selectThisImage(
                                                 galleryFormData

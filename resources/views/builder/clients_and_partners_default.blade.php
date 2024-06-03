@@ -23,7 +23,7 @@
                     <div class="basis-[245px]">
                         @if ($brand[0] && $brand[0]->value)
                             <figure class="">
-                                <a href="{{ $brand[2]->value? :'#'}}">
+                                <a href="{{ $brand[2]->value? :'#'}}" target="_blank">
                                     <img src="{{ $brand[0]->value->path }}"
                                         class="" alt="{{ $brand[1]->value }}" srcset="">
                                 </a>

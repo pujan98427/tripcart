@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, PropType, ref } from "vue";
+import { onBeforeMount, onMounted, PropType, ref } from "vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
 import UserCheckSvg from "@/svgs/UserCheckSvg.vue";
@@ -17,13 +17,6 @@ const toast = createToaster();
 const store = useAccountStore();
 const route = useRoute();
 const router = useRouter();
-
-defineProps({
-    user: {
-        type: Object as PropType<Profile>,
-        required: false
-    },
-})
 
 const adminAccess = ref(false);
 const userAccess = ref<UserAccess>(<UserAccess>{});
@@ -62,7 +55,7 @@ function setAdminAccess(value: boolean){
     }
 }
 
-onMounted(async () => {
+onBeforeMount(async () => {
     if(route.params.id){
         userResponse.value = await store.getUserById(route.params.id);
         userData.value = userResponse.value.user;
@@ -97,11 +90,11 @@ onMounted(async () => {
                 <div class="flex-1 space-y-6 border border-base-30 p-6 shadow-1 rounded-xl">
                     <div class="">
                         <label for="trip" class="text-sm font-medium text-base-100">First Name</label>
-                        <Input v-model="userData.first_name" type="text" class="mt-1.5" placeholder="Enter first name" />
+                        <Input v-model="userData.first_name" type="text" class="mt-1.5" placeholder="Enter first name" name="first_name"/>
                     </div>
                     <div class="">
                         <label for="trip" class="text-sm font-medium text-base-100">Last Name</label>
-                        <Input v-model="userData.last_name" type="text" class="mt-1.5" placeholder="Enter last name" />
+                        <Input v-model="userData.last_name" type="text" class="mt-1.5" placeholder="Enter last name" name="last_name"/>
                     </div>
                     <div class="">
                         <label for="trip" class="text-sm font-medium text-base-100">Email</label>
@@ -109,7 +102,7 @@ onMounted(async () => {
                     </div>
                     <div class="">
                         <label for="trip" class="text-sm font-medium text-base-100">Designation (Optional)</label>
-                        <Input v-model="userData.designation" type="text" class="mt-1.5" placeholder="Enter designation" />
+                        <Input v-model="userData.designation" type="text" class="mt-1.5" placeholder="Enter designation" name="designation"/>
                     </div>
                 </div>
             </div>

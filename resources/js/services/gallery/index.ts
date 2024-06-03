@@ -5,6 +5,12 @@ export async function getGalleryImages(filter)
 {
     return await Api().get("/gallery/get-uploaded-images-for-gallery?filter="+filter);
 }
+
+export async function uploadGalleryImage(formData)
+{
+    return await Api().post("/gallery/upload-image", formData, {headers: { "Content-Type": "multipart/form-data" }});
+}
+
 export async function deleteGalleryImages(formData) {
     return await Api().post("/gallery/delete-selected-images", formData);
 }

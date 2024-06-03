@@ -85,7 +85,7 @@ const cancelDelete = (): void => {
 async function clonePage(slug:string) {
     try{
         const response = await cloneBlogPage(slug);
-        fetchPages();
+        await fetchPages();
         toast.success("Cloned successfully");
     }catch (e){
         toast.error("Can not clone contact system admin");
