@@ -11,17 +11,13 @@
         @vite("resources/scss/app.scss")
         @vite("resources/scss/frontend.scss")
 
-        @stack("styles")
-    </head>
-
-    <body class="antialiased">
-        <div class="min-h-full relative">
-            <div id="main ">
-                @yield("content")
-            </div>
-            @livewire("scroll-to-top")
-            @livewire("footer")
+<body class="antialiased {{$class??""}}" >
+    <div class=" min-h-full  relative ">
+        <div id="main ">
+            @yield('content')
         </div>
+        @livewire("scroll-to-top")
+        @livewire("footer")
         @livewireScripts
         @stack("scripts")
     </body>

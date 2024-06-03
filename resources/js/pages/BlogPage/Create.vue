@@ -72,9 +72,9 @@ const pageUrl = computed(() => {
     const parentSlugValue = parentSlug.value;
 
     if (parentSlugValue != null) {
-        return `${agency_domain}/${parentSlugValue}/${slug}`;
+        return `${agency_domain}/${parentSlugValue}/${slug}/`;
     } else {
-        return `${agency_domain}/${slug}`;
+        return `${agency_domain}/${slug}/`;
     }
 });
 
@@ -92,6 +92,7 @@ interface FormDataInterface {
 
 interface ValidationErrorsInterface {
     title?: Array<string>;
+    slug?: Array<string>;
     description?: Array<string>;
     parent_id?: Array<string>;
     images?: Array<string>;
@@ -138,6 +139,7 @@ const formData = ref<FormDataInterface>({
 
 const validationErrors = ref<ValidationErrorsInterface>({
     title: [],
+    slug: [],
     description: [],
     parent_id: [],
     images: []
@@ -158,14 +160,13 @@ onMounted(() => {
     }
 });
 
-const generateSlug = (name) => {
-    return name
-        .trim()
+// generate slug from title and skip other characters than alphabets, numbers and hyphen
+const generateSlug = (title: string): string => {
+    return title
         .toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/[^a-z0-9-]/g, "");
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
 };
-
 
 watch(
     () => formData.value.title,
@@ -175,6 +176,13 @@ watch(
         }
     }, 600)
 );
+
+// watch(
+//     () => formData.value.parent_id,
+//     debounce((parentId) => {
+//             parentSlug.value = pages.value.find((page) => page.id == parentId).slug;
+//     }, 600)
+// );
 
 watch(
     () => formData.value.slug,
@@ -221,6 +229,7 @@ const createPage = (): void => {
             });
             createMode.value = false;
             slug.value = formData.value.slug;
+            fetchBlogPage(slug.value);
             btnText.value = "Update";
         })
         .catch((error: AxiosError) => {
@@ -243,6 +252,7 @@ const updatePage = (): void => {
     Api()
         .put(`/blog-pages/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
+            fetchBlogPage(slug.value);
             toast.success("Updated successfully");
         })
         .catch((error: AxiosError) => {
@@ -260,6 +270,7 @@ const saveNote = (note) => {
 
 const submitForm = (publishedVal) => {
     formData.value.published = publishedVal;
+    validationErrors.value = [];
     if (typeof route.params.slug != "undefined") {
         updatePage();
     } else {
@@ -535,7 +546,7 @@ function closeModal2() {
                         />
                         <p class="text-base-50 mt-6 font-medium"><strong>{{ authStore.user.name }}</strong> published
                             this on <strong>{{ formData.published_on }}.</strong></p>
-                        <div class="mt-14">
+                        <div class="py-14">
                             <PostEditor
                                 v-if="loaded"
                                 :note="formData.description"

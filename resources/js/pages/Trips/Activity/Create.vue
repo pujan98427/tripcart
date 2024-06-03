@@ -24,6 +24,9 @@ import CrossSvg from "@/svgs/CrossSvg.vue";
 import { createTripActivity, updateTripActivity, getTripActivity, deleteTripActivityImage} from "@/services/trip";
 import { getSeoData } from "@/services/seo";
 import { updateImageInfo } from "@/services/gallery";
+import PreviewSvg from "@/svgs/PreviewSvg.vue";
+import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 
 const authStore = useAuthStore();
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
@@ -153,7 +156,10 @@ const createActivity = async (): void => {
         formData.value.description = JSON.stringify(formData.value.description);
         formData.value.gallery_id = selectedImage.value?.id ?? "";
         const response = await createTripActivity({ ...formData.value })
+        createMode.value = false;
+        btnText.value = "Update";
         toast.success("Created successfully");
+        validationErrors.value = [];
     }catch (error) {
         if (error.response?.status === 422) {
             // @ts-expect-error
@@ -397,15 +403,28 @@ function closeFeaturedImageModal() {
                                     placeholder="Activity Name"
                                     type="text"
                                 />
-                                <button
-                                    class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
-                                    @click.prevent="toggleSeoModal"
-                                >
-                                    <span>
-                                        <RankSvg />
-                                    </span>
-                                    SEO
-                                </button>
+                                <div class="flex items-center gap-4" v-if="!createMode">
+                                    <a
+                                        :href="`${
+                                            authStore.user.agency_domain
+                                        }/${seoData.activity ?? ''}/${
+                                            formData.slug
+                                        }/`"
+                                        class="inline-block text-base-100 hover:text-primary-100 ml-1.5 cursor-pointer"
+                                        target="_blank"
+                                    >
+                                        <PreviewSvg />
+                                    </a>
+                                    <button
+                                        class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
+                                        @click.prevent="toggleSeoModal"
+                                    >
+                                        <span>
+                                            <RankSvg />
+                                        </span>
+                                        SEO
+                                    </button>
+                                </div>
                             </div>
 
                             <ValidationError :errors="validationErrors.name" />
@@ -422,7 +441,7 @@ function closeFeaturedImageModal() {
                                         <label
                                             class="text-sm font-semibold text-base-100"
                                             for="email_address"
-                                        >URL</label
+                                        >Slug</label
                                         >
                                     </div>
                                     <div class="flex-1">
@@ -497,10 +516,16 @@ function closeFeaturedImageModal() {
                                                     Featured Image</label
                                                 >
                                                 <span
-                                                    class="inline-block text-base-50"
+                                                    class="inline-block group text-base-50 relative"
                                                 >
-                                                    <HelpToolSvg />
-                                                </span>
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="max-w-[200px!important]"
+                                                    :centerMode="true"
+                                                >Recommended image size
+                                                    425px x 425px</ToolTip
+                                                >
+                                            </span>
                                             </div>
                                             <div
                                                 class="mt-1"
@@ -532,7 +557,7 @@ function closeFeaturedImageModal() {
                                             <div class="mt-2">
                                                 <div
                                                     v-if="selectedImage"
-                                                    class="group mx-auto relative max-h-[198px] rounded-md overflow-hidden"
+                                                    class="group mx-auto relative h-[198px] rounded-md overflow-hidden"
                                                 >
                                                     <img
                                                         :src="

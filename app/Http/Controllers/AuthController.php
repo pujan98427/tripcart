@@ -7,6 +7,7 @@ use App\Http\Requests\Account\UpdateAgencyProfileRequest;
 use App\Http\Requests\Account\UpdateProfileRequest;
 use App\Http\Requests\AgencyUserRequest;
 use App\Http\Resources\User\AgencyResource;
+use App\Http\Resources\User\PermissionResource;
 use App\Http\Resources\User\UserPaginatedResource;
 use App\Http\Resources\User\UserResource;
 use App\Response\ApiResponse;
@@ -56,7 +57,10 @@ class AuthController extends Controller
         ]);
 
         try {
-            if (User::where('username', $request->username)->where('id', '<>', auth()->user()->id)->exists()) {
+            $authUser = auth()->user();
+            $agency = $authUser->agency;
+
+            if (User::where('username', $request->username)->where('agency_id', $agency->id)->where('id', '<>', auth()->user()->id)->exists()) {
                 return ApiResponse::error([], 'Username is already taken.', 200);
             }
 
@@ -68,30 +72,6 @@ class AuthController extends Controller
         }
     }
 
-    public function uploadAvatar(Request $request): JsonResponse
-    {
-        $request->validate([
-            'avatar' => 'required'
-        ]);
-
-        try{
-            $authUser = auth()->user();
-
-            $path = $request->file('avatar')->store('avatar', 'public');
-
-            if (!blank($authUser->avatar)) {
-                Storage::delete($authUser->avatar);
-            }
-
-            $authUser->avatar = $path;
-            $authUser->save();
-
-            return ApiResponse::success([], 'Avatar uploaded successfully.', 200);
-        }catch (ModelNotFoundException|\Exception $exception){
-            DB::rollBack();
-            return ApiResponse::error([], $exception->getMessage(), 200);
-        }
-    }
 
     public function updateProfile(UpdateProfileRequest $request): JsonResponse
     {
@@ -127,6 +107,9 @@ class AuthController extends Controller
         $authUser = auth()->user();
         $agency = $authUser->agency;
 
+        if ($authUser->getUserType() != UserType::TRAVELADMIN->value){
+            // return
+        }
         try{
             if ($request->security_key === $agency->title) {
                 //delete account
@@ -144,9 +127,19 @@ class AuthController extends Controller
 
     public function getAgencyProfile(): JsonResponse
     {
-        $authUser = auth()->user();
-        $agency = new AgencyResource($authUser->agency);
-        return ApiResponse::successObject($agency, 'success', 200);
+        try{
+            $authUser = auth()->user();
+            $agencyData = $authUser->agency;
+            if (!blank($agencyData)){
+                $agency = new AgencyResource($agencyData);
+                return ApiResponse::successObject($agency, 'success', 200);
+            }else{
+                throw new \Exception('Agency profile not available');
+            }
+
+        }catch (\Exception $exception){
+            return ApiResponse::error([],$exception->getMessage());
+        }
     }
 
     public function updateAgencyProfile(UpdateAgencyProfileRequest $request): JsonResponse
@@ -181,8 +174,10 @@ class AuthController extends Controller
             $authUser = auth()->user();
             $agency = $authUser->agency;
 
+            $returnMessage = 'User added successfully.';
             if (isset($request->id) AND !blank($request->id)){
                 $user = User::findOrFail($request->id);
+                $returnMessage = 'User updated successfully.';
             }else{
                 $user = new User();
             }
@@ -197,11 +192,20 @@ class AuthController extends Controller
             $user->save();
 
             // store user permission
-
+            $userPermissionInput = $request->permission;
+            if (!blank($userPermissionInput)){
+                foreach ($userPermissionInput as $key => $value){
+                    if ($value){
+                        $user->givePermissionTo($key);
+                    }else{
+                        $user->revokePermissionTo($key);
+                    }
+                }
+            }
 
             $user = new UserResource($user);
             DB::commit();
-            return ApiResponse::successObject($user, 'User added successfully.', 200);
+            return ApiResponse::successObject($user, $returnMessage, 200);
         }
         catch (ModelNotFoundException|\Exception $exception){
             DB::rollBack();
@@ -220,12 +224,18 @@ class AuthController extends Controller
 
             $query = User::query();
             $query->where('agency_id', $agency->id);
+            $query->where('user_type','<>', UserType::TRAVELADMIN->value);
             if (!blank($filter)){
-                $query->where('first_name', 'LIKE', '%'.$filter.'%');
-                $query->orWhere('last_name', 'LIKE', '%'.$filter.'%');
+                $query->where(function($q) use ($filter) {
+                    $q->orWhere('first_name', 'LIKE', '%'.$filter.'%');
+                    $q->orWhere('last_name', 'LIKE', '%'.$filter.'%');
+                });
+
             }
-            $result = $query->paginate($perPage);
-            $users = new UserPaginatedResource($result);
+            $result = $query->paginate($perPage)->withQueryString();
+
+            $users = (new UserPaginatedResource($result))->response()->getData(true);
+
             return ApiResponse::successObject($users, 'success', 200);
         }
         catch (ModelNotFoundException|\Exception $exception){
@@ -245,7 +255,9 @@ class AuthController extends Controller
             $result = $query->firstOrFail();
             $user = new UserResource($result);
 
-            return ApiResponse::successObject($user, 'success', 200);
+            $permission = PermissionResource::collection($result->getAllPermissions());
+
+            return ApiResponse::successObject((object)compact('user', 'permission'), 'success', 200);
         }
         catch (ModelNotFoundException|\Exception $exception){
             return ApiResponse::error([], $exception->getMessage(), 200);

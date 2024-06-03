@@ -30,21 +30,17 @@ class PostCategoryController extends Controller
 
     public function index(Request $request): AnonymousResourceCollection
     {
-        return PostCategoryResource::collection(
-            PostCategory::query()
-                ->select(['id', 'title', 'slug', 'description', 'status', 'created_at', 'parent_id'])
-                ->with(['galleries', 'childPostCategories.galleries', 'parentPostCategory'])
-                ->withCount('posts')
-                ->whereUserId(auth()->id())
-                ->orderBy('created_at', 'asc')
-                ->paginate($request->perPage)
-        );
+        return PostCategoryResource::collection(PostCategory::filteredPostCategoryList());
     }
 
     public function store(PostCategoryRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
-        $validatedData['slug'] = Str::slugify(PostCategory::class, $validatedData['title']);
+        if (!$request->filled('slug')) {
+            $validatedData['slug'] = Str::slugify(PostCategory::class, $validatedData['title']);
+        }
+
+//        $validatedData['slug'] = Str::slugify(PostCategory::class, $validatedData['title']);
         $validatedData["user_id"] = auth()->id();
         $postCategory = PostCategory::create($validatedData);
 

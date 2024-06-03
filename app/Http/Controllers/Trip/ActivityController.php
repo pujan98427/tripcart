@@ -39,7 +39,10 @@ class ActivityController extends Controller
     public function store(ActivityRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
-        $validatedData['slug'] = Str::slugify(TripActivity::class, $validatedData['name']);
+        if (!$request->filled('slug')) {
+            $validatedData['slug'] = Str::slugify(TripActivity::class, $validatedData['name']);
+        }
+//        $validatedData['slug'] = Str::slugify(TripActivity::class, $validatedData['name']);
 
         if ($request->has('slug')) {
             $userActivitySlugs = TripActivity::where('user_id', auth()->id())->pluck('slug')->toArray();

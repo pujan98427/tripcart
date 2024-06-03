@@ -46,7 +46,7 @@ watch( props, () => {
                     <div class="basis-[245px]" v-for="(brand, index) in props.layout_settings[1].features" :key="index"
                         >
                         <figure class="" v-if="brand[0].value">
-                            <a :href="brand[2].value?brand[2].value:'#'">
+                            <a :href="brand[2].value?brand[2].value:'#'" target="_blank">
                                 <img :src="brand[0].value.path"
                                     class=" " :alt="brand[1].value" srcset="">
                             </a>

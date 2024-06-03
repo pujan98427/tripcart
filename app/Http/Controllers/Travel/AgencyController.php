@@ -39,13 +39,18 @@ class AgencyController extends Controller
             }
         }
 
-        Agency::create([
-            'user_id' => auth()->id(),
+        $authUser = auth()->user();
+        $agency = Agency::create([
+            'user_id' => $authUser->id,
             'title' => $request->title,
             'travel_category_id' => $category->id,
             'domain' => $domain,
             'currency' => '$' // saving currency as USD in default
         ]);
+//dd($agency->id);
+        // add agencyId to user
+        $authUser->agency_id = $agency->id;
+        $authUser->save();
 
         return ApiResponse::noContent();
     }

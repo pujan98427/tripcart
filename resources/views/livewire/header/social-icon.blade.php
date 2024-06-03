@@ -3,7 +3,7 @@
         @php
             $iconMapping = [
                 'facebook' => 'FacebookSvg',
-                'x' => 'TwitterSvg',
+                'twitter(X)' => 'TwitterSvg',
                 'instagram' => 'InstagramSvg',
                 'linkedin' => 'LinkedinSvg',
                 'youtube' => 'YoutubeSvg',

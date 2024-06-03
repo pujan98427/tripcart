@@ -5,7 +5,7 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Heading from "@/components/Header.vue";
 import Notification from "./Notification/Index.vue";
 import Settings from "./Settings/Index.vue";
-import EmailLog from "./Log/Index.vue";
+// import EmailLog from "./Log/Index.vue";
 import EmailHeaderFooter from "./HeaderFooter/Index.vue";
 import { computed } from "vue";
 
@@ -22,11 +22,11 @@ const tabNavigation = [
         value: "settings",
         file: Settings,
     },
-    {
-        label: "Email Log",
-        value: "emailLog",
-        file: EmailLog,
-    },
+    // {
+    //     label: "Email Log",
+    //     value: "emailLog",
+    //     file: EmailLog,
+    // },
     {
         label: "Email Header/Footer",
         value: "emailHeaderFooter",

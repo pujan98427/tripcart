@@ -112,7 +112,7 @@ const createPostCategory = async (): void => {
         fetchParentData();
         formData.value.post_category_id.push(response.data.data.id);
         toast.success("Created successfully");
-    }catch (e) {
+    }catch (error) {
         destinationValidationErrors.value = error.response.data.errors;
     }
 };
@@ -126,7 +126,7 @@ const fetchParentData = async () => {
         formData.value.author_id = response.data.data.author_id;
         fileUploadUrl.value = response.data.data.fileUploadUrl;
 
-    }catch (e) {
+    }catch (error) {
         toast.error(error.response.data.message);
     }
 };
@@ -218,14 +218,20 @@ onMounted(() => {
     }
 });
 
-const generateSlug = (name) => {
-    return name
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/[^a-z0-9-]/g, "");
-};
+// const generateSlug = (name) => {
+//     return name
+//         .trim()
+//         .toLowerCase()
+//         .replace(/\s+/g, "-")
+//         .replace(/[^a-z0-9-]/g, "");
+// };
 
+const generateSlug = (title: string): string => {
+    return title
+        .toLowerCase()
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
+};
 watch(
     () => formData.value.title,
     debounce((newTitle) => {
@@ -251,7 +257,7 @@ watch(
     }, 600)
 );
 
-const postUrl = computed(() => authStore.user.agency_domain + "/" + formData.value.slug);
+const postUrl = computed(() => authStore.user.agency_domain + "/" + formData.value.slug+"/");
 
 
 const fetchPost = async (slug: string): void => {
@@ -259,6 +265,7 @@ const fetchPost = async (slug: string): void => {
     try{
         const response = await getPost(slug);
         formData.value = response.data.data.post;
+        console.log(formData.value.description);
         loaded.value = true;
         if (response.data.data.post.image_id) {
             const imageId = response.data.data.post.image_id;
@@ -268,7 +275,7 @@ const fetchPost = async (slug: string): void => {
             };
             originalImageId.value = imageId;
         }
-    }catch (e) {
+    }catch (error) {
         toast.error("Unable to fetch data");
     }finally {
         loaded.value = true;
@@ -289,7 +296,7 @@ const createPost = async (): void => {
         createMode.value = false;
 
         btnText.value = "Update";
-    }catch (e) {
+    }catch (error) {
         if (error.response?.status === 422) {
             // @ts-expect-error
             validationErrors.value = error.response.data.errors;
@@ -309,6 +316,8 @@ const updatePost = async () => {
         }
 
         const response = await modifyPost(slug.value, { ...formData.value });
+        fetchPost(slug.value);
+        // formData.value.description = JSON.parse(formData.value.description);
         toast.success("Updated successfully");
     }catch (error) {
         validationErrors.value = error.response.data.errors;
@@ -330,6 +339,7 @@ const saveNote = (note) => {
 
 const submitForm = (publishedVal) => {
     formData.value.published = publishedVal;
+    validationErrors.value = [];
     if (typeof route.params.slug != "undefined") {
         updatePost();
     } else {
@@ -346,7 +356,7 @@ const removeImageFromGallery = async (id): void => {
         }
         removeSelectedImage();
         validationErrors.value.images = [];
-    }catch (e) {
+    }catch (error) {
         toast.error("Unable to delete image");
     }
 
@@ -583,7 +593,7 @@ function closeModal2() {
                         />
                         <p class="text-base-50 mt-6 font-medium"><strong>{{ authStore.user.name }}</strong> published
                             this on <strong>{{ formData.published_on }}.</strong></p>
-                        <div class="mt-14">
+                        <div class="py-14">
                             <PostEditor
                                 v-if="loaded"
                                 :note="formData.description"

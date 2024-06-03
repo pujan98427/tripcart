@@ -5,12 +5,12 @@ export type Profile = {
     first_name: string | null;
     last_name: string | null;
     email: string | null;
-    email_verified: string | null;
+    email_verified: boolean | null;
     avatar: string | null;
-    agency_configured: string | null;
+    agency_configured: boolean | null;
     signature: string | null;
     domain: string | null;
-    has_custom_domain: string | null;
+    has_custom_domain: boolean | null;
     custom_domain: string | null;
     currency: string | null;
     agency_domain: string | null;
@@ -43,41 +43,60 @@ export type UpdateProfileValidation = {
 }
 
 export type Agency = {
-    id: number|null;
-    user_id: number|null;
-    title: string|null;
-    description: string|null;
-    travel_category_id: number|null;
-    custom_domain: string|null;
-    currency: string|null;
-    domain: string|null;
-    has_custom_domain: boolean|null;
-    country_id: number|null;
-    phone_code: number|null;
-    phone_number: number|null;
-    address1: string|null;
-    address2: string|null;
-    city: string|null;
-    state: string|null;
-    zipcode: string|null;
-    created_at: string|null;
-    updated_at: string|null;
+    id?: number|null;
+    user_id?: number|null;
+    title?: string|null;
+    description?: string|null;
+    travel_category_id?: number|null;
+    custom_domain?: string|null;
+    currency?: string|null;
+    domain?: string|null;
+    has_custom_domain?: boolean|null;
+    country_id?: number|null;
+    phone_code?: string|null;
+    phone_number?: string|null;
+    address1?: string|null;
+    address2?: string|null;
+    city?: string|null;
+    state?: string|null;
+    zipcode?: string|null;
+    created_at?: string|null;
+    updated_at?: string|null;
 }
 
 export type UpdateAgencyValidation = {
-    title: string|null;
-    country_id: number|null;
-    phone_code: number|null;
-    phone_number: number|null;
-    address1: string|null;
-    address2: string|null;
-    city: string|null;
-    state: string|null;
-    zipcode: string|null;
+    title: [];
+    country_id: [];
+    phone_code: [];
+    phone_number: [];
+    address1: [];
+    address2: [];
+    city: [];
+    state: [];
+    zipcode: [];
+}
+
+export type AgencyUserValidation = {
+    first_name: [];
+    last_name: [];
+    email: [];
+    designation: [];
 }
 
 export type PasswordUpdate = {
     old_password: string;
     new_password: string;
     new_password_confirmation: string;
+}
+
+export type UserAccess = {
+    manage_posts: boolean,
+    manage_pages: boolean,
+    manage_tours: boolean
+}
+
+export type ListRequestPayload = {
+    page: Number,
+    filter: String,
+    perPage: Number
 }

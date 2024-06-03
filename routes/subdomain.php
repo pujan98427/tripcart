@@ -25,9 +25,7 @@ if ($agency) {
     $domain = "$agency->custom_domain";
     Route::group(['domain' => "$domain"], function () {
         Route::get('/', [PageController::class, 'customDomainIndex'])->name('agency.custom.home');
-        Route::get('/blog', [PostController::class, 'blog'])->name('agency.blog');
-        Route::get('/archive/{slug}', [PostCategoryController::class, 'customDomainShow'])->name('archive.show');
-        Route::get('/category/{slug}', [PostCategoryController::class, 'index'])->name('category.index');
+//        Route::get('/archive/{slug}', [PostCategoryController::class, 'customDomainShow'])->name('archive.show');
 
         Route::get('/checkout', [CheckoutController::class, 'customDomainIndex'])->name('custom.checkout');
         Route::post('/checkout', [CheckoutController::class, 'customDomainStore']);
@@ -54,16 +52,21 @@ if ($agency) {
             $seoTrip = $seo->trip;
             $seoDestination = $seo->destination;
             $seoActivity = $seo->activity;
+            $seoCategory = $seo->post_category;
+            $seoPost = $seo->post;
 
             $searchClass = "App\Livewire\Search";
 
             Route::get("/$seoTrip", $searchClass);
 
+            Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
             Route::get("/$seoActivity", [ActivityController::class, 'customDomainIndex']);
             Route::get("/$seoDestination", [DestinationFrontController::class, 'customDomainIndex']);
             Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
-
             Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
+            Route::get("/" . $seoCategory . "/{slug}", [PostCategoryController::class, 'index'])->name('category.index');
+            Route::get('/'.$seoPost, [PostController::class, 'blog'])->name('agency.blog');
+
             Route::get('{slug}', [PageController::class, 'customDomainShow'])->name('page.show');
         }
 
@@ -74,11 +77,6 @@ if ($agency) {
     $domain = env('HOSTING_DOMAIN_URL');
     Route::group(['domain' => "{account}.$domain"], function () {
         Route::get('/', [PageController::class, 'index'])->name('agency.home');
-        Route::get('/blog', [PostController::class, 'blog'])->name('agency.blog');
-        Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
-        Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
-        Route::get('/category/{slug}', [PostCategoryController::class, 'index'])->name('category.index');
-        Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
 
         Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
         Route::post('/checkout', [CheckoutController::class, 'store']);
@@ -106,16 +104,20 @@ if ($agency) {
             $seoTrip = $seo->trip;
             $seoDestination = $seo->destination;
             $seoActivity = $seo->activity;
+            $seoCategory = $seo->post_category;
+            $seoPost = $seo->post;
 
             $searchClass = "App\Livewire\Search";
 
             Route::get("/$seoTrip", $searchClass);
 
+            Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
             Route::get("/$seoActivity", [ActivityController::class, 'index']);
             Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
             Route::get("/" . $seoActivity . "/{activitySlug}", $searchClass);
-
             Route::get("/" . $seoDestination . "/{destinationSlug}", $searchClass);
+            Route::get("/" . $seoCategory . "/{slug}", [PostCategoryController::class, 'index'])->name('category.index');
+            Route::get('/'.$seoPost, [PostController::class, 'blog'])->name('agency.blog');
             Route::get('{slug}', [PageController::class, 'show'])->name('page.show');
         }
 

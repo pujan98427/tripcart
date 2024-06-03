@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Post;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class PostCategoryRequest extends FormRequest
 {
@@ -23,7 +24,10 @@ class PostCategoryRequest extends FormRequest
     {
         return [
             'title'       => ['required', 'string', 'max:255'],
-            'slug'        => ['sometimes', 'string', 'max:255'],
+//            'slug'        => ['sometimes', 'string', 'max:255'],
+            'slug'             => ['sometimes', 'string', 'max:255', Rule::unique("post_categories")
+                ->where("user_id", auth()->id())
+                ->ignore($this->post_category, 'slug')],
             'description' => ['nullable', 'string'],
             'parent_id'   => ['nullable'],
         ];

@@ -11,10 +11,12 @@ use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use App\Traits\Sluggable;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use LaravelAndVueJS\Traits\LaravelPermissionToVueJS;
+use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
-    use HasApiTokens, HasFactory, Notifiable, Sluggable;
+    use HasApiTokens, HasFactory, Notifiable, Sluggable, HasRoles, LaravelPermissionToVueJS;
 
     /**
      * The attributes that are mass assignable.
@@ -167,5 +169,14 @@ class User extends Authenticatable implements MustVerifyEmail
     public function globalSetting()
     {
         return $this->hasOne(GlobalSetting::class);
+    }
+    public function getUserType()
+    {
+        return $this->user_type;
+    }
+
+    public function getFullNameAttribute(): string
+    {
+        return $this->first_name . ' ' . $this->last_name;
     }
 }

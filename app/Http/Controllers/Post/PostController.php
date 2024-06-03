@@ -105,7 +105,6 @@ class PostController extends Controller
             $post->delete();
         }
         return ApiResponse::noContent();
-//        what i actually need is when user clicks on image tool of editor js instead of opening image upload window just append the image with as it was uploaded with default tool and you do not need to check if image is available or not as image is always available
     }
 
     public function deletePostImage(Request $request): void
@@ -114,7 +113,7 @@ class PostController extends Controller
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, Post::class);
         }
         Cache::forget("posts_list_" . auth()->user()->slug);
-json_encode();
+
         ApiResponse::noContent();
     }
 
@@ -130,7 +129,10 @@ json_encode();
 
     public function clone(Request $request)
     {
-        $oldPost = Post::whereSlug($request["slug"])->first();
+        $oldPost = Post::query()
+            ->whereUserId(auth()->id())
+            ->whereSlug($request["slug"])
+            ->first();
         if ($oldPost) {
             try {
                 DB::beginTransaction();
@@ -173,8 +175,11 @@ json_encode();
                 ->get(),
 
             'authors'       => User::query()
-                ->select(['id', 'first_name as label', 'slug'])
-                ->whereId(auth()->id())
+                ->selectRaw('id, CONCAT(first_name, " ", last_name) as label, slug')
+                    ->where(function($q){
+                        $q->where('agency_id', auth()->user()->agency_id)
+                            ->orWhere('agency_id', null);
+                    })
                 ->where("is_active", true)
                 ->latest()
                 ->get(),

@@ -24,6 +24,7 @@ import CrossSvg from "@/svgs/CrossSvg.vue";
 import { getParentDestination, saveDestination } from "@/services/trip";
 import { getSeoData } from "@/services/seo";
 import { updateImageInfo } from "@/services/gallery";
+import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
 const ErrorModal = ref(false);
 const imageId = ref(null);
 const clickedImage = ref(null);
@@ -131,6 +132,10 @@ const createDestination = async () => {
         form.append("gallery_id", selectedImage.value?.id ?? "");
 
         const response = await saveDestination(form);
+        router.push({
+            name: "update-destination",
+            params: { slug: formData.value.slug },
+        });
         toast.success("Created successfully");
     }catch (error){
         validationErrors.value = error.response.data.errors;
@@ -305,7 +310,7 @@ const dropImagesGallery = ($event) => {
                                             <label
                                                 for="email_address"
                                                 class="text-sm font-semibold text-base-100"
-                                                >URL</label
+                                                >Slug</label
                                             >
                                         </div>
                                         <div class="flex-1">
@@ -424,9 +429,15 @@ const dropImagesGallery = ($event) => {
                                                 Featured Image</label
                                             >
                                             <span
-                                                class="inline-block text-base-50"
+                                                class="inline-block group text-base-50 relative"
                                             >
                                                 <HelpToolSvg />
+                                                <ToolTip
+                                                    class="max-w-[200px!important]"
+                                                    :centerMode="true"
+                                                >Recommended image size
+                                                    425px x 425px</ToolTip
+                                                >
                                             </span>
                                         </div>
                                         <div class="mt-1" v-if="!selectedImage">
@@ -456,11 +467,11 @@ const dropImagesGallery = ($event) => {
                                         <div class="mt-2">
                                             <div
                                                 v-if="selectedImage"
-                                                class="group mx-auto relative max-h-[198px] rounded-md overflow-hidden"
+                                                class="group mx-auto relative h-[198px] rounded-md overflow-hidden"
                                             >
                                                 <img
                                                     :src="selectedImage.path"
-                                                    class="rounded-lg w-full h-full object-cover"
+                                                    class="rounded-lg w-full h-full object-cover object-center"
                                                 />
                                             </div>
                                             <div

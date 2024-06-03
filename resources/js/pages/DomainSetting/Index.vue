@@ -44,15 +44,15 @@ onMounted(() => {
     getDomain();
 });
 const updateDomain = async (): void => {
-   try {
-       const response = await updateDomainData(agencyData.value);
-       is_saved.value = !is_saved.value;
-       toast.success("Updated successfully");
-   }catch (error) {
-       if (error.response.status == 422) {
-           toast.error(error.response.data.message);
-       }
-   }
+    try {
+        const response = await updateDomainData(agencyData.value);
+        is_saved.value = !is_saved.value;
+        toast.success("Updated successfully");
+    }catch (error) {
+        if (error.response.status == 422) {
+            toast.error(error.response.data.message);
+        }
+    }
 };
 const getDomain = async (): void => {
     try {
@@ -67,17 +67,17 @@ const getDomain = async (): void => {
 
 const testConnection = async (): void => {
     if (agencyData.value.custom_domain) {
-       try{
-           let url = agencyData.value.custom_domain.replace(/(^\w+:|^)\/\//, "");
-           const response = await checkDomainConnection({ url: url });
-           if (response){
-               connectionStatus.value = true;
-           }
-       }catch (error) {
-           if (error.response.status == 418) {
-               connectionStatus.value = false;
-           }
-       }
+        try{
+            let url = agencyData.value.custom_domain.replace(/(^\w+:|^)\/\//, "");
+            const response = await checkDomainConnection({ url: url });
+            if (response){
+                connectionStatus.value = true;
+            }
+        }catch (error) {
+            if (error.response.status == 418) {
+                connectionStatus.value = false;
+            }
+        }
     }
 };
 
@@ -100,72 +100,67 @@ function SaveCustomDomain() {
 </script>
 
 <template>
-    <Layout>
-        <Header />
-        <main class="flex h-full relative">
-            <AsideMenu />
-            <section class="pl-[298px] flex-1 h-full relative overflow-hidden">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
-                    <h2 class="text-3xl text-base-90 leading-[1.5]">
-                        Custom Domain
-                    </h2>
-                    <p class="text-base-70 text-sm mt-1">
-                        Your site receives a free Excurlo subdomain by default.
-                        You can enhance branding by adding your own domain.
-                    </p>
-                    <div class="border-t border-base-20 my-6"></div>
-                    <div class="space-y-6">
-                        <div
-                            class="flex flex-col tablet-md:flex-row gap-4 mt-4"
-                        >
-                            <div
-                                class="basis-[248px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    for="email_address"
-                                    class="text-sm font-semibold text-base-100"
-                                >
-                                    Your Subdomain</label
-                                >
-                                <span
-                                    class="inline-block text-base-50 hoverElement relative cursor-pointer"
-                                >
+    <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+        <h2 class="text-3xl text-base-90 leading-[1.5]">
+            Custom Domain
+        </h2>
+        <p class="text-base-70 text-sm mt-1">
+            Your site receives a free Excurlo subdomain by default.
+            You can enhance branding by adding your own domain.
+        </p>
+        <div class="border-t border-base-20 my-6"></div>
+        <div class="space-y-6">
+            <div
+                class="flex flex-col tablet-md:flex-row gap-4 mt-4"
+            >
+                <div
+                    class="basis-[248px] inline-flex items-center gap-1.5"
+                >
+                    <label
+                        for="email_address"
+                        class="text-sm font-semibold text-base-100"
+                    >
+                        Your Subdomain</label
+                    >
+                    <span
+                        class="inline-block text-base-50 hoverElement relative cursor-pointer"
+                    >
                                     <HelpToolSvg />
                                     <ToolTip>this is tooltip</ToolTip>
                                 </span>
-                            </div>
+                </div>
 
-                            <div class="flex-1 flex items-center gap-3">
-                                <div
-                                    class="relative flex-1 transition-all duration-200 ease-in-out"
-                                >
-                                    <Input
-                                        type="text"
-                                        placeholder="subdomain"
-                                        class="w-full"
-                                        v-model="agencyData.subdomain"
-                                        :disabled="agencyData.has_sub_domain"
-                                    />
+                <div class="flex-1 flex items-center gap-3">
+                    <div
+                        class="relative flex-1 transition-all duration-200 ease-in-out"
+                    >
+                        <Input
+                            type="text"
+                            placeholder="subdomain"
+                            class="w-full"
+                            v-model="agencyData.subdomain"
+                            :disabled="agencyData.has_sub_domain"
+                        />
 
-                                    <a
-                                        :href="siteDomain"
-                                        target="_blank"
-                                        class="py-[11px] absolute top-2/4 -translate-y-2/4 right-0 text-primary-100 hover:bg-primary-100 hover:text-white border border-primary-40 bg-white inline-flex gap-2 items-center font-normal text-sm px-6 rounded-r-lg"
-                                    >
-                                        Preview
-                                        <span>
+                        <a
+                            :href="siteDomain"
+                            target="_blank"
+                            class="py-[11px] absolute top-2/4 -translate-y-2/4 right-0 text-primary-100 hover:bg-primary-100 hover:text-white border border-primary-40 bg-white inline-flex gap-2 items-center font-normal text-sm px-6 rounded-r-lg"
+                        >
+                            Preview
+                            <span>
                                             <ExternalLinkSvg />
                                         </span>
-                                    </a>
-                                </div>
-                                <transition
-                                    enter-active-class="transition ease-out duration-100"
-                                    enter-from-class="transform opacity-0 scale-95"
-                                    enter-to-class="transform opacity-100 scale-100"
-                                    leave-active-class="transition ease-in duration-75"
-                                    leave-from-class="transform opacity-100 scale-100"
-                                    leave-to-class="transform opacity-0 scale-95"
-                                >
+                        </a>
+                    </div>
+                    <transition
+                        enter-active-class="transition ease-out duration-100"
+                        enter-from-class="transform opacity-0 scale-95"
+                        enter-to-class="transform opacity-100 scale-100"
+                        leave-active-class="transition ease-in duration-75"
+                        leave-from-class="transform opacity-100 scale-100"
+                        leave-to-class="transform opacity-0 scale-95"
+                    >
                                     <span
                                         class="cursor-pointer text-base-50 hover:text-primary-100"
                                         @click="
@@ -176,86 +171,86 @@ function SaveCustomDomain() {
                                     >
                                         <EditSvg />
                                     </span>
-                                </transition>
-                                <transition
-                                    enter-active-class="transition ease-out duration-100"
-                                    enter-from-class="transform opacity-0 scale-95"
-                                    enter-to-class="transform opacity-100 scale-100"
-                                    leave-active-class="transition ease-in duration-75"
-                                    leave-from-class="transform opacity-100 scale-100"
-                                    leave-to-class="transform opacity-0 scale-95"
-                                >
-                                    <div
-                                        class="flex items-center gap-2"
-                                        v-if="!agencyData.has_sub_domain"
-                                    >
-                                        <button
-                                            class="text-alert-green"
-                                            @click="
+                    </transition>
+                    <transition
+                        enter-active-class="transition ease-out duration-100"
+                        enter-from-class="transform opacity-0 scale-95"
+                        enter-to-class="transform opacity-100 scale-100"
+                        leave-active-class="transition ease-in duration-75"
+                        leave-from-class="transform opacity-100 scale-100"
+                        leave-to-class="transform opacity-0 scale-95"
+                    >
+                        <div
+                            class="flex items-center gap-2"
+                            v-if="!agencyData.has_sub_domain"
+                        >
+                            <button
+                                class="text-alert-green"
+                                @click="
                                                 (agencyData.has_sub_domain =
                                                     !agencyData.has_sub_domain),
                                                     updateDomain()
                                             "
-                                        >
-                                            <CheckedCircleSvg />
-                                        </button>
-                                        <button
-                                            class="text-alert-red"
-                                            @click="
+                            >
+                                <CheckedCircleSvg />
+                            </button>
+                            <button
+                                class="text-alert-red"
+                                @click="
                                                 agencyData.has_sub_domain =
                                                     !agencyData.has_sub_domain
                                             "
-                                        >
-                                            <CancelCircleSvg />
-                                        </button>
-                                    </div>
-                                </transition>
-                            </div>
-                        </div>
-                        <div
-                            class="flex flex-col tablet-md:flex-row gap-4 mt-4"
-                        >
-                            <div
-                                class="basis-[248px] inline-flex items-center gap-1.5"
                             >
-                                <label
-                                    for="email_address"
-                                    class="text-sm font-semibold text-base-100"
-                                >
-                                    Custom Domain</label
-                                >
-                                <span
-                                    class="inline-block text-base-50 hoverElement relative cursor-pointer"
-                                >
+                                <CancelCircleSvg />
+                            </button>
+                        </div>
+                    </transition>
+                </div>
+            </div>
+            <div
+                class="flex flex-col tablet-md:flex-row gap-4 mt-4"
+            >
+                <div
+                    class="basis-[248px] inline-flex items-center gap-1.5"
+                >
+                    <label
+                        for="email_address"
+                        class="text-sm font-semibold text-base-100"
+                    >
+                        Custom Domain</label
+                    >
+                    <span
+                        class="inline-block text-base-50 hoverElement relative cursor-pointer"
+                    >
                                     <HelpToolSvg />
                                     <ToolTip>this is tooltip</ToolTip>
                                 </span>
-                            </div>
-                            <div class="flex-1 flex items-center gap-3">
-                                <div class="flex-1">
-                                    <Input
-                                        type="text"
-                                        placeholder="Custom domain..."
-                                        class="w-full"
-                                        v-model="agencyData.custom_domain"
-                                        :disabled="
+                </div>
+                <div class="flex-1 flex items-center gap-3">
+                    <div class="flex-1">
+                        <Input
+                            type="text"
+                            placeholder="Custom domain..."
+                            class="w-full"
+                            v-model="agencyData.custom_domain"
+                            :disabled="
                                             agencyData.check_custom_domain
                                         "
-                                    />
-                                </div>
+                        />
+                    </div>
 
-                                <!-- <transition name="slide" >
+                    <!-- <transition name="slide" >
 
-                                    <Button   @click="updateDomain" class="px-6 py-1.5"> {{ agencyData.has_custom_domain ? 'Edit' : 'Save' }} </Button>
-                                </transition> -->
-                                <transition
-                                    enter-active-class="transition ease-out duration-100"
-                                    enter-from-class="transform opacity-0 scale-95"
-                                    enter-to-class="transform opacity-100 scale-100"
-                                    leave-active-class="transition ease-in duration-75"
-                                    leave-from-class="transform opacity-100 scale-100"
-                                    leave-to-class="transform opacity-0 scale-95"
-                                >
+                        <Button   @click="updateDomain" class="px-6 py-1.5"> {{ agencyData.has_custom_domain ? 'Edit' : 'Save' }} </Button>
+                    </transition> -->
+                    <transition
+                        enter-active-class="transition ease-out duration-100"
+                        enter-from-class="transform opacity-0 scale-95"
+                        enter-to-class="transform opacity-100 scale-100"
+                        leave-active-class="transition ease-in duration-75"
+                        leave-from-class="transform opacity-100 scale-100"
+                        leave-to-class="transform opacity-0 scale-95"
+                    >
                                     <span
                                         class="cursor-pointer text-base-50 hover:text-primary-100"
                                         @click="
@@ -266,103 +261,103 @@ function SaveCustomDomain() {
                                     >
                                         <EditSvg />
                                     </span>
-                                </transition>
-                                <transition
-                                    enter-active-class="transition ease-out duration-100"
-                                    enter-from-class="transform opacity-0 scale-95"
-                                    enter-to-class="transform opacity-100 scale-100"
-                                    leave-active-class="transition ease-in duration-75"
-                                    leave-from-class="transform opacity-100 scale-100"
-                                    leave-to-class="transform opacity-0 scale-95"
-                                >
-                                    <div
-                                        class="flex items-center gap-2"
-                                        v-if="!agencyData.check_custom_domain"
-                                    >
-                                        <button
-                                            class="text-alert-green"
-                                            @click="SaveCustomDomain"
-                                        >
-                                            <CheckedCircleSvg />
-                                        </button>
-                                        <button
-                                            class="text-alert-red"
-                                            @click="
+                    </transition>
+                    <transition
+                        enter-active-class="transition ease-out duration-100"
+                        enter-from-class="transform opacity-0 scale-95"
+                        enter-to-class="transform opacity-100 scale-100"
+                        leave-active-class="transition ease-in duration-75"
+                        leave-from-class="transform opacity-100 scale-100"
+                        leave-to-class="transform opacity-0 scale-95"
+                    >
+                        <div
+                            class="flex items-center gap-2"
+                            v-if="!agencyData.check_custom_domain"
+                        >
+                            <button
+                                class="text-alert-green"
+                                @click="SaveCustomDomain"
+                            >
+                                <CheckedCircleSvg />
+                            </button>
+                            <button
+                                class="text-alert-red"
+                                @click="
                                                 agencyData.check_custom_domain =
                                                     !agencyData.check_custom_domain
                                             "
-                                        >
-                                            <CancelCircleSvg />
-                                        </button>
-                                    </div>
-                                </transition>
-                            </div>
+                            >
+                                <CancelCircleSvg />
+                            </button>
                         </div>
+                    </transition>
+                </div>
+            </div>
 
-                        <div
-                            class="bg-[rgba(247,_144,_9,_0.06)] border border-[#F79009] py-3 px-4 rounded-lg"
-                        >
-                            <div class="space-y-1">
-                                <label
-                                    class="font-semibold text-base-100 pl-9 relative"
-                                >
+            <div
+                class="bg-[rgba(247,_144,_9,_0.06)] border border-[#F79009] py-3 px-4 rounded-lg"
+            >
+                <div class="space-y-1">
+                    <label
+                        class="font-semibold text-base-100 pl-9 relative"
+                    >
                                     <span
                                         class="inline-block mr-4 align-text-bottom absolute left-0 -top-[3px]"
                                     >
                                         <WarningSvg />
                                     </span>
-                                    Instructions
-                                </label>
-                                <p class="text-base-80 pl-9">
-                                    Set the following DNS records to activate
-                                    your domain.
-                                </p>
-                                <div class="flex gap-6 mt-4 pl-9">
-                                    <div class="basis-[120px]">
+                        Instructions
+                    </label>
+                    <p class="text-base-80 pl-9">
+                        Set the following DNS records to activate
+                        your domain.
+                    </p>
+                    <div class="flex gap-6 mt-4 pl-9">
+                        <div class="basis-[120px]">
                                         <span for="" class="font-semibold"
-                                            >Type</span
+                                        >Type</span
                                         >
-                                        <p class="mt-3 text-base-80">CNAME</p>
-                                    </div>
-                                    <div class="">
-                                        <span for="" class="font-semibold"
-                                            >Answer</span
-                                        >
-                                        <p class="mt-3 text-base-80">
-                                            Your domain name here
-                                        </p>
-                                    </div>
-                                </div>
-                            </div>
+                            <p class="mt-3 text-base-80">CNAME</p>
                         </div>
-                        <div
-                            class="flex flex-col tablet-md:flex-row gap-4 mt-4"
-                            v-if="agencyData.custom_domain"
-                        >
-                            <div
-                                class="basis-[248px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    for="email_address"
-                                    class="text-sm font-semibold text-base-100"
-                                >
-                                    Domain Status
-                                </label>
-                            </div>
-                            <div class="flex items-center gap-4 flex-1">
-                                <!-- if not active class="text-base-50"-->
-                                <div
-                                    class="flex items-center gap-10 border-r border-base-30 pr-4"
-                                    v-if="connectionStatus !== null"
-                                >
-                                    <div
-                                        class="inline-flex items-center gap-1.5"
-                                        v-if="connectionStatus"
-                                    >
-                                        <!-- if not active class="text-base-50"-->
-                                        <span
-                                            class="inline-block text-alert-green"
+                        <div class="">
+                                        <span for="" class="font-semibold"
+                                        >Answer</span
                                         >
+                            <p class="mt-3 text-base-80">
+                                Your domain name here
+                            </p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div
+                class="flex flex-col tablet-md:flex-row gap-4 mt-4"
+                v-if="agencyData.custom_domain"
+            >
+                <div
+                    class="basis-[248px] inline-flex items-center gap-1.5"
+                >
+                    <label
+                        for="email_address"
+                        class="text-sm font-semibold text-base-100"
+                    >
+                        Domain Status
+                    </label>
+                </div>
+                <div class="flex items-center gap-4 flex-1">
+                    <!-- if not active class="text-base-50"-->
+                    <div
+                        class="flex items-center gap-10 border-r border-base-30 pr-4"
+                        v-if="connectionStatus !== null"
+                    >
+                        <div
+                            class="inline-flex items-center gap-1.5"
+                            v-if="connectionStatus"
+                        >
+                            <!-- if not active class="text-base-50"-->
+                            <span
+                                class="inline-block text-alert-green"
+                            >
                                             <svg
                                                 width="20"
                                                 height="20"
@@ -376,12 +371,12 @@ function SaveCustomDomain() {
                                                 />
                                             </svg>
                                         </span>
-                                        Pinging
-                                    </div>
-                                    <div
-                                        class="inline-flex items-center gap-1.5"
-                                        v-else
-                                    >
+                            Pinging
+                        </div>
+                        <div
+                            class="inline-flex items-center gap-1.5"
+                            v-else
+                        >
                                         <span
                                             class="inline-block text-alert-red"
                                         >
@@ -398,13 +393,13 @@ function SaveCustomDomain() {
                                                 />
                                             </svg>
                                         </span>
-                                        Outage
-                                    </div>
-                                </div>
-                                <ButtonOutline
-                                    class="px-4 py-[7px] text-sm"
-                                    @click="testConnection"
-                                >
+                            Outage
+                        </div>
+                    </div>
+                    <ButtonOutline
+                        class="px-4 py-[7px] text-sm"
+                        @click="testConnection"
+                    >
                                     <span>
                                         <svg
                                             width="20"
@@ -422,13 +417,10 @@ function SaveCustomDomain() {
                                             />
                                         </svg>
                                     </span>
-                                    Refresh</ButtonOutline
-                                >
-                            </div>
-                        </div>
-                    </div>
+                        Refresh</ButtonOutline
+                    >
                 </div>
-            </section>
-        </main>
-    </Layout>
+            </div>
+        </div>
+    </div>
 </template>

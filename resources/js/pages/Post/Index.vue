@@ -58,12 +58,12 @@ const fetchPosts = async () => {
             filters.value.page = response.data.meta.current_page;
             loading.value = false;
         }
-    }catch (e) {
+    }catch (error) {
         toast.error(error.response.data.message);
     }finally {
         loading.value = false;
         if (
-            posts.value.data.length < 1 &&
+            posts.value.data?.length < 1 &&
             filters.value.search_post.length > 0
         ) {
             emptyMessage.value.title = `${filters.value.search_post} doesn't exist`;
@@ -288,7 +288,7 @@ const fetchSeo = async (): void => {
                                             class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
                                         >
                                             <td
-                                                class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                                class="px-6 py-4 tablet-md:min-w-[300px] tablet-md:max-w-[400px]  relative font-medium text-sm text-base-100 text-left align-middle"
                                             >
                                                 <span
                                                     class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
@@ -313,7 +313,7 @@ const fetchSeo = async (): void => {
                                                 </span>
 
                                                 <span
-                                                    class="inline-block overflow-hidden pl-8"
+                                                    class="inline-block  pl-8"
                                                 >
                                                     <router-link
                                                         :to="{
@@ -322,7 +322,7 @@ const fetchSeo = async (): void => {
                                                                 slug: post.slug,
                                                             },
                                                         }"
-                                                        class="line-clamp-1 hover:text-primary-100 cursor-pointer"
+                                                        class=" hover:text-primary-100 cursor-pointer"
                                                     >
                                                         {{ post.title }}
                                                     </router-link>

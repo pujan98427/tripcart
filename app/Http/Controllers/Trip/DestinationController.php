@@ -40,7 +40,10 @@ class DestinationController extends Controller
     public function store(DestinationRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
-        $validatedData['slug'] = Str::slugify(TripDestination::class, $validatedData['name']);
+        if (!$request->filled('slug')) {
+            $validatedData['slug'] = Str::slugify(TripDestination::class, $validatedData['name']);
+        }
+//        $validatedData['slug'] = Str::slugify(TripDestination::class, $validatedData['name']);
 
         if ($request->has('slug')) {
             $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->pluck('slug')->toArray();

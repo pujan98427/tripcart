@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->string('username')->after('email')->nullable()->unique();
+            $table->string('username')->after('email')->nullable();
             $table->foreignId('agency_id')->nullable()->constrained('agencies')->cascadeOnUpdate()->cascadeOnDelete();
             $table->string('designation')->nullable();
             $table->text('bio')->nullable();

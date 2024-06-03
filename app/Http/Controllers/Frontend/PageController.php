@@ -99,6 +99,7 @@ class PageController extends Controller
         $page = BlogPage::query()
             ->with(["parent:id,slug"])
             ->whereSlug($slug)
+            ->whereUserId($agency->user_id)
             ->wherePublished(true)
             ->first();
 
@@ -111,6 +112,7 @@ class PageController extends Controller
             $description = json_decode($page->description, true);
             $page->blocks = (is_array($description) && count($description)) ? $description["blocks"] : [];
             $page->featured_image = $page->galleries->count() ? GalleryService::getFullImagePathWithUser($page->galleries->first()->image, $agency->user_id) : null;
+
             return view(
                 'frontend.pages.show',
                 [
@@ -125,23 +127,33 @@ class PageController extends Controller
             $post = Post::query()
                 ->with(["author", "postCategories:id,title,slug"])
                 ->whereSlug($slug)
+                ->whereUserId($agency->user_id)
                 ->wherePublished(true)
                 ->first();
 
+
+
+            if (!$post) {
+                abort(404);
+            }
+
             $previousPost = Post::query()
                 ->wherePublished(true)
+                ->whereUserId($agency->user_id)
                 ->where("created_at", "<", $post->created_at)
                 ->latest("created_at")
                 ->first();
 
             $nextPost = Post::query()
                 ->wherePublished(true)
+                ->whereUserId($agency->user_id)
                 ->where("created_at", ">", $post->created_at)
                 ->oldest("created_at")
                 ->first();
 
             $relatedPosts = Post::query()
                 ->wherePublished(true)
+                ->whereUserId($agency->user_id)
                 ->whereHas('postCategories', function ($q) use ($post) {
                     $q->whereIn('post_categories.id', $post->postCategories->pluck('id'));
                 })

@@ -22,6 +22,8 @@ body {
     @apply bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))];
 }
 
+
+
 .openInput {
 
     &:focus,
@@ -200,6 +202,15 @@ input {
         td {
             @apply py-4;
         }
+    }
+}
+.tc-wrap{
+    height: auto;
+}
+.editor-content {
+    a{
+        @apply text-[rgb(var(--primary-color-100))] underline hover:no-underline;
+
     }
 }
 

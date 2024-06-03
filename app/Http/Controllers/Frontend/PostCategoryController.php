@@ -18,12 +18,6 @@ class PostCategoryController extends Controller
 
     public function index(Request $request, string $domain): View|RedirectResponse
     {
-        $slug = $request->route('slug');
-        $category = PostCategory::whereSlug($slug)->first();
-        if (!$category) {
-            abort(404);
-        }
-
         $domain = $request->route('account');
         $agency = Agency::with([
             'defaultOfManyMenu' => fn($q) => $q->with([
@@ -31,7 +25,20 @@ class PostCategoryController extends Controller
             ]),
         ])->where('domain', $domain)->first();
 
-        if (is_null($domain)){
+        $slug = $request->route('slug');
+        $category = PostCategory::query()
+            ->whereSlug($slug)
+            ->whereUserId($agency->user_id)
+            ->first();
+        $category->description = json_decode($category->description, true);
+        $category->description = ($category->description['blocks'][0]['data']['text']) ??  '';
+
+        if (!$category) {
+            abort(404);
+        }
+        $category->featured_image = $category->galleries->count() ? GalleryService::getFullImagePathWithUser($category->galleries->first()->image, $category->user_id) : null;
+
+        if (is_null($domain)) {
             $url = request()->getHttpHost();
             $agency = Agency::where('custom_domain', "https://$url")->first();
             $domain = $agency->domain;
@@ -55,11 +62,15 @@ class PostCategoryController extends Controller
             ->whereHas("postCategories", function ($q) use ($category) {
                 $q->where("post_categories.id", $category->id);
             })
+            ->wherePublished(true)
             ->where("user_id", $agency->user_id)
             ->paginate(config('travel-sass.search_per_page'));
+
         $posts = collect($paginated_posts->items())->map(function ($post) use ($agency) {
             $description = json_decode($post->description, true);
             $post->blocks = is_array($description) ? $description["blocks"] : [];
+//            remove html tags and get first 55 characters for short description
+            $post->short_description =  strip_tags(substr(collect($post->blocks)->where("type", "paragraph")->first()["data"]["text"] ?? "", 0, 55)) ;
             $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $agency->user_id) : null;
 
             return $post;

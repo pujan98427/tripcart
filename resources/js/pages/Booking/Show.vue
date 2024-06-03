@@ -77,7 +77,7 @@ async function fetchBooking(): void {
     try{
         const response = await getBookingBySlug(location.params.slug);
         booking.value = response.data.data;
-    }catch (e) {
+    }catch (error) {
         toast.error(error.response.data.message);
     }
 }

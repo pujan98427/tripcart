@@ -28,7 +28,7 @@
 
 <div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative about-section" alignment="{{$style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : 'left'}}">
     <div
-        class="container-1320 mx-auto flex items-center  gap-10 md:gap-24 about-alignment"
+        class="container-1320 mx-auto flex flex-col md:flex-row items-center flex-wrap gap-10 md:gap-24 about-alignment"
     >
         <figure class="md:basis-[572px]">
             @if($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
