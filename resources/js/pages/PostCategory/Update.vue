@@ -421,7 +421,7 @@ function closeFeaturedImageModal() {
                                             <label
                                                 class="text-sm font-semibold text-base-100"
                                                 for="email_address"
-                                                >URL</label
+                                                >Slug</label
                                             >
                                         </div>
                                         <div class="flex-1">
@@ -534,7 +534,7 @@ function closeFeaturedImageModal() {
                                                     class="max-w-[200px!important]"
                                                     :centerMode="true"
                                                 >Recommended image size
-                                                    425px x 425px</ToolTip
+                                                1920px x 350px</ToolTip
                                                 >
                                             </span>
                                         </div>

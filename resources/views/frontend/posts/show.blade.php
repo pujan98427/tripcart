@@ -52,25 +52,25 @@
         </span>
             <h1 class="text-48">{{ $post->title }}</h1>
             <div
-                class="mt-4 inline-flex items-center gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-40),1)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2">
+                class="mt-4 inline-flex items-center flex-col md:flex-row gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-40),1)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2">
                 @if ($post->author)
                     <span>
-                Written by: <a
-                            class="author text-[rgba(var(--base-color-80),1)] hover:text-[rgba(var(--primary-color-100),1)]"
-                            href="{{ route("author.index", ["account"=> $domain, "username" => $post->author->username ??
-                    $post->author->id]) }}/">{{ $post->author->username ?? ($post->author->first_name . ' '.
-                    $post->author->last_name) }}</a>
-            </span>
+                        Written by: <a
+                                    class="author text-[rgba(var(--base-color-80),1)] hover:text-[rgba(var(--primary-color-100),1)]"
+                                    href="{{ route("author.index", ["account"=> $domain, "username" => $post->author->username ??
+                            $post->author->id]) }}/">{{ $post->author->username ?? ($post->author->first_name . ' '.
+                            $post->author->last_name) }}</a>
+                    </span>
                 @endif
                 <span>
-                Updated on {{ $post->updated_at->format("M d, Y") }}
-            </span>
+                    Updated on {{ $post->updated_at->format("M d, Y") }}
+                </span>
 
             </div>
             </span>
         </div>
         @if ($post->featured_image)
-            <figure class="container-1320 mx-auto mt-10 md:mt-24 text-center">
+            <figure class="container-1320 mx-auto mt-10 md:mt-14 text-center">
 
                 <img src="{{ $post->featured_image }}" class="rounded-[32px] mx-auto" alt="" srcset="">
                 {{-- @else
@@ -80,13 +80,14 @@
         @endif
 
     </div>
-    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-14 ">
-        <div class="editor-content text-lg">
-            <div id="editorjs"></div>
-            <textarea type="hidden" id="blocks" class="hidden" name="blocks"
-                      hidden>{{ old('blocks', $post->description ?? '') }}</textarea>
-        </div>
-
+    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-11 ">
+        @if($post->description)
+            <div class="editor-content text-lg">
+                <div id="editorjs"></div>
+                <textarea type="hidden" id="blocks" class="hidden" name="blocks"
+                        hidden>{{ old('blocks', $post->description ?? '') }}</textarea>
+            </div>
+        @endif
         {{-- @include('frontend.partials.editor_content', ['editorData' => $post->blocks])--}}
         {{-- <editor-js-read-only :editor-data="{{ json_encode($post->blocks) }}"></editor-js-read-only>--}}
         {{-- pagination --}}
@@ -134,11 +135,16 @@
         {{-- show author section if bio is available--}}
         @if($post->author && $post->author->bio)
             <div
-                class="bg-[rgb(var(--primary-color-10))] mt-12 rounded-2xl p-12 flex flex-col md:flex-row gap-4 md:gap-8 w-full">
-                <figure>
+                class="bg-[rgb(var(--primary-color-10))] mt-12 rounded-2xl p-6  md:p-12  flex flex-col md:flex-row gap-4 md:gap-8 w-full">
+                <figure class='max-h-[284px] overflow-hidden mx-auto'>
                     @if($post->author->avatar)
+                    <a href=""
+                    target="_blank"
+                    href="{{ $post->author->facebook_link }}">
                         <img class="rounded-full border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px]"
                              src="{{ $post->author->avatar }}" alt="">
+
+                    </a>
                     @else
                         <img class="rounded-full border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px]"
                              src="https://img.freepik.com/free-photo/three-woman-tourists-friends-travel-around-khao-sok-national-park-vacation-thailand-sailing-asian-boat-lake-sunny-day-with-amazing-view_343596-1252.jpg?t=st=1715579290~exp=1715582890~hmac=a0054a19eec3356bb0e333d9077743d50b4ec34734963fe4ab52f6b4ba4ff752&w=1380"
@@ -146,7 +152,9 @@
                     @endif
                 </figure>
                 <div class="flex-1 text-center md:text-left">
-                    <h3 class="text-3xl"> {{ $post->author->username ?? $post->author->firstname }}</h3>
+                    <h3 class="text-3xl"> <a href=""
+                        target="_blank" class="hover:text-[rgb(var(--primary-color-100))]"
+                        href="{{ $post->author->facebook_link }}"> {{ $post->author->username ?? $post->author->firstname }} </a></h3>
                     <p class="mt-2 text-lg">{{ $post->author->bio }}</p>
                     <div
                         class="flex items-center justify-center md:justify-start gap-2 mt-6"

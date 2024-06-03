@@ -230,11 +230,11 @@ function paginationData(pagination_param, page_no) {
                                             <span
                                                 class="align-middle inline-flex items-center gap-1"
                                                 >Title
-                                                <span
+                                                <!-- <span
                                                     class="inline-block transition-all"
                                                 >
                                                     <ArrowDownSvg />
-                                                </span>
+                                                </span> -->
                                             </span>
                                         </th>
                                         <th
