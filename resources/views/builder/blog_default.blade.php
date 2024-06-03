@@ -1,6 +1,6 @@
 <div class="mt-10 md:mt-24 ">
     <h2 class=" text-center text-6xl ">Travelling With Our Thoughts</h2>
-    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]">Recent Articles</p>
+    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium">Recent Articles</p>
     <div class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
         @for($i=0; $i<3; $i++)
             <div class=" ">
@@ -59,7 +59,7 @@
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         <a href=""
-           class=" inline-block group relative w-full overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 px-6 ">View
+        class=" inline-block group relative w-full overflow-hidden  rounded-lg border-2 text-[rgba(var(--button-hover-font-color),1)] bg-[rgba(var(--button-hover-bg-color),1)] border-[rgba(var(--button-hover-border-color),1)] hover:bg-[rgba(var(--button-bg-color),1)] hover:text-[rgba(var(--button-font-color),1)] hover:border-[rgba(var(--button-border-color),1)] font-medium transition-all py-3.5 px-6 ">View
             All Articles</a>
     </div>
 </div>
