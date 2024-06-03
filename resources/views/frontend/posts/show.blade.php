@@ -223,7 +223,6 @@
                     <div class="md:max-w-[420px] w-full ">
                         <figure>
                             <a
-                                target="_blank"
                                 href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}/"
                             >
                                 @if ($post->featured_image)
@@ -253,15 +252,14 @@
                                 @endforeach
                             </span>
                             </div>
-                            <h2 class="text-xl mt-4">
+                            <h3 class="text-xl mt-4">
                                 <a
                                     href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug])}}/"
-                                    target="_blank"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                 >
                                     {{ $post->title }}
                                 </a>
-                            </h2>
+                            </h3>
 
                             <a
                                 href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}/"
