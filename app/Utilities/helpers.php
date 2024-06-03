@@ -1,6 +1,8 @@
 <?php
 
 use App\Models\Agency;
+use Illuminate\Support\Facades\Schema;
+
 
 if (!function_exists('defaultHeaderLink')) {
     function defaultHeaderLink($link = '')
@@ -59,7 +61,9 @@ if (!function_exists('isDomain')) {
 if (!function_exists('agency')) {
     function agency()
     {
-        return Agency::filterByDomain()->first();
+        if (Schema::hasTable('agencies')) {
+            return Agency::filterByDomain()->first();
+        }
     }
 }
 if (!function_exists('agencyDomain')) {
