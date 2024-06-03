@@ -58,7 +58,7 @@
                             class="relative mt-4 translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
                         >
                             <a
-                                class="inline-block rounded-lg py-[7px] px-6 group text-[rgba(var(--button-hover-font-color),1)] bg-[rgba(var(--button-hover-bg-color),1)] border-[rgba(var(--button-hover-border-color),1)] hover:bg-[rgba(var(--button-bg-color),1)] hover:text-[rgba(var(--button-font-color),1)] hover:border-[rgba(var(--button-border-color),1)] font-medium transition-all"
+                                class="inline-block rounded-lg py-[7px] px-6 group text-[rgb(var(--button-font-color))] bg-[rgb(var(--button-bg-color))] border-[rgb(var(--button-border-color))] hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))] hover:border-[rgb(var(--button-hover-border-color))] border-2 font-medium transition-all"
                                 href="{{ ' /' . $seoDestinationSlug . '/' . $destination->slug }}"
                             >
                             {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:"Explore All Tours" }}</a
