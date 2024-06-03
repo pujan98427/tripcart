@@ -179,16 +179,16 @@ const getDestinationsData = async () => {
             <template v-else>
                 <div
                     v-for="(destination,index) in destinationsData" :key="index"
-                    class="relative group overflow-hidden grid-item max-h-[450px] rounded-3xl"
+                    class="relative group overflow-hidden grid-item max-h-[450px] h-full rounded-3xl"
                 >
                     <figure class="w-full h-full ">
                         <img
                             :src="destination.image"
                             alt=""
                             v-if="destination.image"
-                            class="rounded-lg aspect-video md:aspect-square object-cover "
+                            class="rounded-lg aspect-video md:aspect-square w-full h-full object-cover "
                         />
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)]  aspect-video md:aspect-square" v-else></div>
+                        <div class="rounded-lg bg-[rgb(var(--primary-color-20))]  aspect-video md:aspect-square" v-else></div>
                     </figure>
                     <div class="absolute bottom-0  left-0 right-0">
                         <div
@@ -199,7 +199,7 @@ const getDestinationsData = async () => {
                             >
                                 <h3 class="text-lg text-white">
                                     <a
-                                        class="hover:text-primary-100"
+                                        class="hover:text-[rgb(var(--primary-color-100))"
                                         href="javascript:void()"
                                     >{{ destination.name }}</a
                                     >

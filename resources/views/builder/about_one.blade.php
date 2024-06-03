@@ -7,7 +7,7 @@
         flex-direction: column-reverse;
     }
     #userBlockLayout-{{$componentIndex}}[alignment="left"] .about-alignment{
-        flex-direction: column-reverse;
+        flex-direction: column;
     }
     @media(min-width:767px){
             #userBlockLayout-{{$componentIndex}}[alignment="right"] .about-alignment{
@@ -30,7 +30,7 @@
     <div
         class="container-1320 mx-auto flex flex-col md:flex-row items-center flex-wrap gap-10 md:gap-24 about-alignment"
     >
-        <figure class="md:basis-[572px]">
+        <figure class="md:basis-[572px] w-full">
             @if($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
                 <img
                     class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover rounded-full"
@@ -38,7 +38,7 @@
                     alt="{{$layout_settings[0]->options->image->value->alt_text}}"
                 />
             @else
-                <div class=" bg-[rgba(var(--primary-color-20),1)] md:h-[672px] w-[426px]  object-cover rounded-full" ></div>
+                <div class=" bg-[rgb(var(--primary-color-20))] max-w-[426px] h-[500px] md:h-[672px]  w-full  object-cover rounded-full" ></div>
             @endif
             <div class="border-8 border-white max-w-[256px] relative rounded-full h-[354px] ml-auto  -mt-[50%]">
                 @if($layout_settings && $layout_settings[1] && $layout_settings[1]->options->image->value)
@@ -48,7 +48,7 @@
                         alt="{{$layout_settings[1]->options->image->value->alt_text}}"
                     />
                 @else
-                    <div class="bg-[rgba(var(--primary-color-20),1)] w-full h-full object-cover rounded-full" ></div>
+                    <div class="bg-[rgb(var(--primary-color-20))] w-full h-full object-cover rounded-full" ></div>
                 @endif
             </div>
         </figure>

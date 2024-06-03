@@ -54,12 +54,12 @@ watch(props, () => {
               <div class="relative container-1320 mx-auto    py-32 text-center">
                 <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                 <div class="relative   max-w-[874px]    cta-alignment " style="">
-                    <h2 class="text-[clamp(28px,0.7896rem_+_2.0033vw,_var(--titleFontSize))]/[1.3] text-[rgb(var(--white-color))]">
+                    <h2 class="text-[clamp(28px,45.07vw,_var(--titleFontSize))]/[1.3] text-[rgb(var(--white-color))]">
                         {{ props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value ? props.layout_settings[2].value : "Embark on Your Next Adventure: Where Every Journey Begins!" }}
                     </h2>
                     <div class="space-y-6 mt-6 text-[rgb(var(--white-color))]  text-lg">
-                        <p class="text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))]" v-if="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value">{{ props.layout_settings[3].value }}</p>
-                        <p class="text-[clamp(16px,0.284vw_+_0.898rem,_var(--descriptionFontSize))]" v-else>Start your next adventure with Travel Engine – your ultimate travel companion. Let your wanderlust soar! Start exploring today and let unforgettable experiences await!</p>
+                        <p class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]" v-if="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value">{{ props.layout_settings[3].value }}</p>
+                        <p class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]" v-else>Start your next adventure with Travel Engine – your ultimate travel companion. Let your wanderlust soar! Start exploring today and let unforgettable experiences await!</p>
                     </div>
                     <a :href="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value ? props.layout_settings[5].value : '#'"
                     class=" inline-block  rounded-lg  mt-8     font-medium transition-all  bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))]  py-3.5 px-6  ">
