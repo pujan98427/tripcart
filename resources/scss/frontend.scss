@@ -252,7 +252,6 @@ blockquote {
 
     h1 {
         font-size: clamp(1.75rem, 45.07vw, var(--heading-h1-size, 4.5rem));
-        @apply text-7xl;
     }
 
     h2 {
