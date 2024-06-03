@@ -74,14 +74,14 @@ class Stripe extends Payment
                     'mode' => 'payment',
                     'success_url' => urldecode(
                         route(
-                            'payments.custom.success',
+                            'payments.success',
                             [
                                 'paymentId' => encrypt($payment->id),
                                 'session_id' => '{CHECKOUT_SESSION_ID}',
                             ]
                         )
                     ),
-                    'cancel_url' => route('payments.custom.cancel', ['paymentId' => encrypt($payment->id)]
+                    'cancel_url' => route('payments.cancel', ['paymentId' => encrypt($payment->id)]
                     ),
                 ]);
             }

@@ -62,11 +62,11 @@ class Paypal extends Payment
                     "intent" => "CAPTURE",
                     "application_context" => [
                         "return_url" => route(
-                            'payments.custom.success',
+                            'payments.success',
                             ['paymentId' => encrypt($payment->id)]
                         ),
                         "cancel_url" => route(
-                            'payments.custom.cancel',
+                            'payments.cancel',
                             ['paymentId' => encrypt($payment->id)]
                         ),
                     ],

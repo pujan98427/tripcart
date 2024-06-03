@@ -33,7 +33,7 @@ class BookNowAndPayLater extends Payment
             if (Route::current()->parameter('account')) {
                 return route('payments.success', ['paymentId' => encrypt($payment->id)]);
             }else{
-                return route('payments.custom.success', ['paymentId' => encrypt($payment->id)]);
+                return route('payments.success', ['paymentId' => encrypt($payment->id)]);
             }
         } catch (Exception $exception) {
             throw new PaymentException($exception->getMessage());
