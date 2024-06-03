@@ -45,7 +45,7 @@ class AgencySeeder extends Seeder
                         'title' => "Travel Engine",
                         'travel_category_id' => $category->id,
                         'domain' => 'travel-engine',
-                        'custom_domain' => 'http://tripcart.prod',
+                        'custom_domain' => env('HOSTING_DOMAIN','http://tripcart.prod'),
                         'currency' => '$'
                     ]);
                     Artisan::call('app:initial-resource-command', ['email' => $user->email]);
