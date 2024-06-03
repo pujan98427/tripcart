@@ -93,8 +93,9 @@ class CheckoutController extends Controller
         }
 
         $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
+        $navigations = Agency::where('domain', $domain)->first()->navigationMenuProvider();
 
-        return view('frontend.checkout', compact('paymentGateways', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency'));
+        return view('frontend.checkout', compact('paymentGateways', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations'));
     }
 
     public function customDomainIndex(Request $request)
@@ -162,8 +163,9 @@ class CheckoutController extends Controller
         }
 
         $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
+        $navigations = Agency::where('domain', $domain)->first()->navigationMenuProvider();
 
-        return view('frontend.checkout', compact('paymentGateways', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency'));
+        return view('frontend.checkout', compact('paymentGateways', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations'));
     }
 
     public function store(string $domain, StoreBookingRequest $request)

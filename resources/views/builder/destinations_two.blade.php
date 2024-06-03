@@ -40,7 +40,7 @@
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
-                            class="rounded-3xl aspect-[auto_4/3] object-cover"
+                            class="rounded-3xl aspect-[auto_4/3] w-full h-full object-cover"
                         />
                         </a>
                     @else
