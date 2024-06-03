@@ -151,10 +151,7 @@
                     @endif
                 </figure>
                 <div class="flex-1 text-center md:text-left">
-                    <h3 class="text-3xl"> {{ $post->author->full_name ?? $post->author->username }}</h3>
-                    <h2 class="text-3xl"> <a href=""
-                        target="_blank" class="hover:text-[rgb(var(--primary-color-100))]"
-                        href="{{ $post->author->facebook_link }}"> {{ $post->author->username ?? $post->author->firstname }} </a></h2>
+                    <h2 class="text-3xl"> {{ $post->author->full_name ?? $post->author->username }} </h2>
                     <p class="mt-2 text-lg">{{ $post->author->bio }}</p>
                     <div
                         class="flex items-center justify-center md:justify-start gap-2 mt-6"
