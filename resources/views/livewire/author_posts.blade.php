@@ -127,7 +127,7 @@
             >
                 @foreach ($posts as $post)
                     <div>
-                        <figure>
+                        <figure class='max-h-[284px] overflow-hidden'>
                             @if ($post->featured_image)
                                 <a
                                     href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}/"

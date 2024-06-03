@@ -13,6 +13,12 @@
     .header-bg {
         background: url(/images/background.png) lightgray 50% / cover no-repeat;
     }
+    .has-featured-image :is(.title,.description,.breadcrumb span a){
+        color:rgb(var(--white-color))
+    }
+    .has-featured-image :is(.breadcrumb span a:hover){
+        color:rgb(var(--primary-color-100))
+    }
 </style>
 
 @section("title")
@@ -24,7 +30,7 @@
 
     <div class="">
         <div
-            class="header-bg has-featured-image"
+            class="header-bg {{$category->featured_image ? 'has-featured-image' :''}} "
             style="{{ $category->featured_image ? "background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.30) 100%),url( $category->featured_image );  " : "" }}"
         >
             <div class="container-1320 mx-auto pt-6">
@@ -38,8 +44,8 @@
             <div
                 class="w-[min(calc(100%_-_32px),_873px)] mx-auto text-center pt-8 pb-16 md:pt-14 md:pb-24"
             >
-                <h1 class="text-6xl  ">{{ $category->title }}</h1>
-                <p class="mt-4 ">Welcome to the gateway of unforgettable journeys! Discover a curated selection of meticulously crafted tour packages designed to fulfill every traveler's wanderlust dreams.</p>
+                <h1 class="text-6xl title ">{{ $category->title }}</h1>
+                <p class="mt-4 description">Welcome to the gateway of unforgettable journeys! Discover a curated selection of meticulously crafted tour packages designed to fulfill every traveler's wanderlust dreams.</p>
             </div>
         </div>
 
@@ -50,7 +56,7 @@
             >
                 @foreach ($posts as $post)
                     <div>
-                        <figure>
+                        <figure class='max-h-[284px] overflow-hidden'>
                             @if ($post->featured_image)
                                 <a
                                     href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}/"
