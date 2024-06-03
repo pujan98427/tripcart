@@ -102,12 +102,12 @@
                             <x-svgs.ArrowLeftSvg />
                             Previous
                         </a>
-                        <h2 class="text-[rgb(var(--base-color-100))] text-xl max-w-[356px] mt-6 ">
-                            <a href="{{ route("page.show", ["account" => $domain, "slug" => $previous_post->slug]) }}"
+                      
+                            <a class="font-semibold text-[rgb(var(--base-color-100))] text-xl max-w-[356px] mt-6 block" href="{{ route("page.show", ["account" => $domain, "slug" => $previous_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $previous_post->title }}
                             </a>
-                        </h2>
+                     
                     </div>
                 @endif
                 @if($next_post)
@@ -120,13 +120,13 @@
                             </span>
                         </a>
                       
-                        <h2 class="text-[rgb(var(--base-color-100))] text-xl  max-w-[356px] mt-6 ml-auto">
-                            <a href="{{ route("page.show", ["account" => $domain, "slug" => $next_post->slug]) }}"
+                        
+                            <a class="font-semibold text-[rgb(var(--base-color-100))] text-xl  max-w-[356px] mt-6 ml-auto block" href="{{ route("page.show", ["account" => $domain, "slug" => $next_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $next_post->title}}
                             </a>
     
-                        </h2>
+                        
                     </div>
                 @endif
             </div>
@@ -152,9 +152,9 @@
                     @endif
                 </figure>
                 <div class="flex-1 text-center md:text-left">
-                    <h3 class="text-3xl"> <a href=""
+                    <h2 class="text-3xl"> <a href=""
                         target="_blank" class="hover:text-[rgb(var(--primary-color-100))]"
-                        href="{{ $post->author->facebook_link }}"> {{ $post->author->username ?? $post->author->firstname }} </a></h3>
+                        href="{{ $post->author->facebook_link }}"> {{ $post->author->username ?? $post->author->firstname }} </a></h2>
                     <p class="mt-2 text-lg">{{ $post->author->bio }}</p>
                     <div
                         class="flex items-center justify-center md:justify-start gap-2 mt-6"

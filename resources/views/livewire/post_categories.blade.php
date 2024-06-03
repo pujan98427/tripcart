@@ -86,14 +86,14 @@
                              @endforeach
                              </span>
                              </div>
-                            <h2 class="text-xl mt-4">
+                            <h3 class="text-xl mt-4">
                                 <a
                                     href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}/"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                 >
                                     {{ $post->title }}
                                 </a>
-                            </h2>
+                            </h3>
                             <p class="mt-2 text-lg">
                                 @if ($post->short_description)
                                     {!! $post->short_description !!}...
