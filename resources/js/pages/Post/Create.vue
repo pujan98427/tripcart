@@ -242,15 +242,6 @@ watch(
 );
 
 watch(
-    () => formData.value.title,
-    debounce((newTitle) => {
-        if (typeof slug.value == "undefined") {
-            formData.value.slug = generateSlug(newTitle);
-        }
-    }, 600)
-);
-
-watch(
     () => formData.value.slug,
     debounce((newTitle) => {
         formData.value.slug = generateSlug(newTitle);
@@ -265,7 +256,6 @@ const fetchPost = async (slug: string): void => {
     try{
         const response = await getPost(slug);
         formData.value = response.data.data.post;
-        console.log(formData.value.description);
         loaded.value = true;
         if (response.data.data.post.image_id) {
             const imageId = response.data.data.post.image_id;
@@ -316,6 +306,12 @@ const updatePost = async () => {
         }
 
         const response = await modifyPost(slug.value, { ...formData.value });
+        //slug might have changed so update url
+        router.push({
+            name: "update-post",
+            params: {slug: formData.value.slug}
+        });
+        slug.value = formData.value.slug;
         fetchPost(slug.value);
         // formData.value.description = JSON.parse(formData.value.description);
         toast.success("Updated successfully");
