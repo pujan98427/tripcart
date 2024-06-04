@@ -381,12 +381,26 @@ const uploadInGalleryPost = (): void => {
 /**
  * Modal functions
  */
-
-const toggleImageModalPost = (socialType = null): void => {
-    seoSocialType = socialType;
+const toggleImageModalPost = (args = null): void => {
+    //check if socialType is object
+    if (typeof args == "object" && args != null) {
+        console.log(args, typeof args);
+        seoSocialType = args.socialType;
+        watch(() => clickedImage.value, (newValue) => {
+            if (newValue) {
+                args.showImage(clickedImage.value.path);
+            }
+        },{ once: true });
+    }else{
+        seoSocialType = args
+    }
     imageUrls.value = [];
     validationErrors.value.images = [];
     toggleImageModal();
+
+    // setTimeout(() => {
+    //     args.showImage(selectedImage.value.path);
+    // }, 7000);
 };
 
 function closeSeoModal() {
@@ -590,20 +604,21 @@ function closeModal2() {
                         <p class="text-base-50 mt-6 font-medium"><strong>{{ authStore.user.name }}</strong> published
                             this on <strong>{{ formData.published_on }}.</strong></p>
                         <div class="py-14">
-                            <PostEditor
-                                v-if="loaded"
-                                :note="formData.description"
-                                :fileUploadUrl="fileUploadUrl"
-                                @save-note="saveNote"
-                                @toggleImageModalPost="toggleImageModalPost"
-                            />
-
-<!--                            <NewPostEditor-->
+<!--                            <PostEditor-->
 <!--                                v-if="loaded"-->
 <!--                                :note="formData.description"-->
+<!--                                :fileUploadUrl="fileUploadUrl"-->
 <!--                                @save-note="saveNote"-->
 <!--                                @toggleImageModalPost="toggleImageModalPost"-->
 <!--                            />-->
+
+                            <NewPostEditor
+                                v-if="loaded"
+                                :note="formData.description"
+                                @save-note="saveNote"
+                                :selectedImage="selectedImage"
+                                @toggleImageModalPost="toggleImageModalPost"
+                            />
 
                         </div>
                         <transition
