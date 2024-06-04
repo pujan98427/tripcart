@@ -494,9 +494,9 @@ function removeImage(block) {
         leave-to-class="transform opacity-0 scale-95"
     >
         <div v-if="builderStore.openSettingTab" class="">
-            <h2 class="text-xl px-6 py-4 inline-flex items-center">
+            <h2 class="admin text-xl px-6 py-4 inline-flex items-center">
                 <button
-                    class="-rotate-90 inline-block"
+                    class="admin -rotate-90 inline-block"
                     @click="collapseSetting"
                 >
                     <ChevronDownSvg />
