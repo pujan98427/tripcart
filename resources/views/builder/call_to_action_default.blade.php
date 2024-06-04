@@ -42,7 +42,7 @@
                         @endif
                     </div>
                     <a href="{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value : '#'}}"
-                    class=" inline-block  rounded-lg  mt-8     font-medium transition-all  bg-[rgb(var(--white-color))] text-base-70 hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))]  py-3.5 px-6 ">
+                    class=" inline-block  rounded-lg  mt-8     font-medium transition-all  bg-[rgb(var(--white-color))] text-base-70 hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))] border-2 py-3.5 px-6 ">
                         {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value ? $layout_settings[4]->value : "Plan Your Trip" }}
                     </a>
                 </div>
