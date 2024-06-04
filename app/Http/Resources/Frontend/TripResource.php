@@ -61,6 +61,7 @@ class TripResource extends JsonResource
             'other_info' => $this->other_info,
             'galleries' => $galleries,
             'slide_galleries' => $galleries->slice(0, 5),
+            'duration_type'=>$this->duration_type,
             'dates' => $pricing ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
                 ->setBufferTime($this->buffer_time)
                 ->setTripSlug($this->slug)

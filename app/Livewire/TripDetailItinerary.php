@@ -9,13 +9,15 @@ class TripDetailItinerary extends Component
 {
     public $itineraries = [];
     public $tripItineraryTitle = '';
+    public $durationType = '';
     public $expandItinerary = false;
 
 
-    public function mount($itineraries, $tripItineraryTitle): void
+    public function mount($itineraries, $tripItineraryTitle, $durationType): void
     {
         $this->itineraries = $itineraries;
         $this->tripItineraryTitle = $tripItineraryTitle;
+        $this->durationType = $durationType;
     }
 
 
