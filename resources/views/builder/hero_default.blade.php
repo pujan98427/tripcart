@@ -58,7 +58,7 @@
                     <img
                         src="/images/static/hero_bg.jpg"
                         alt="excurlo static hero banner image"
-                        class="object-cover mx-auto"
+                        class="object-cover w-full h-full mx-auto"
                     />
                 </div>
             @endif
@@ -67,20 +67,20 @@
                 <img
                     src="{{ $layout_settings[0]->options->image->value->path }}"
                     alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
-                    class="object-cover mx-auto"
+                    class="object-cover w-full h-full mx-auto"
                 />
             @else
             <img
             src="/images/static/hero_bg.jpg"
             alt="excurlo static hero banner image"
-            class="object-cover mx-auto"
+            class="object-cover w-full h-full mx-auto"
         />
             @endif
         @else
         <img
         src="/images/static/hero_bg.jpg"
         alt="excurlo static hero banner image"
-        class="object-cover mx-auto"
+        class="object-cover w-full h-full mx-auto"
     />
         @endif
       </div>
@@ -115,7 +115,7 @@
                         {{ $layout_settings && $layout_settings[2] && $layout_settings[2]->value?$layout_settings[2]->value:"Explore and book a great experience." }}
                     </p>
                     <a
-                    class="inline-block px-10 py-3.5 bg-white mt-8 rounded-lg font-semibold hover:bg-primary-100 hover:text-white"
+                    class="inline-block px-10 py-3.5 text-base-70 bg-white mt-8 rounded-lg font-semibold hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))]"
                     href="{{$layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:'#'}}"
                     >
                         {{ $layout_settings && $layout_settings[3] && $layout_settings[3]->value?$layout_settings[3]->value:"Explore Now" }}

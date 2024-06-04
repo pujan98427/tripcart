@@ -44,22 +44,21 @@
         <div class=" w-[min(calc(100%_-_32px),_873px)]  mx-auto pt-8  md:pt-20  text-center">
         <span class="inline-flex items-center justify-center gap-2 mb-2">
             @foreach ($post->postCategories as $postCategory)
-                <a href="{{ route("category.index", ["account"=> $domain, "slug" => $postCategory->slug]) }}/"
+                <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
                    class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm
                 font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{
                 $postCategory->title }}</a>
             @endforeach
         </span>
-            <h1 class="text-48">{{ $post->title }}</h1>
+            <h1 class="text-48  ">{{ $post->title }}</h1>
             <div
-                class="mt-4 inline-flex items-center gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-40),1)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2">
+                class="mt-4 inline-flex items-center flex-col md:flex-row gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-40),1)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2">
                 @if ($post->author)
                     <span>
                 Written by: <a
                             class="author text-[rgba(var(--base-color-80),1)] hover:text-[rgba(var(--primary-color-100),1)]"
-                            href="{{ route("author.index", ["account"=> $domain, "username" => $post->author->username ??
-                    $post->author->id]) }}/">{{ $post->author->username ?? ($post->author->first_name . ' '.
-                    $post->author->last_name) }}</a>
+                            href="{{ route("author.index", ["username" => $post->author->username ??
+                    $post->author->id]) }}/">{{ $post->author->full_name }}</a>
             </span>
                 @endif
                 <span>
@@ -70,7 +69,7 @@
             </span>
         </div>
         @if ($post->featured_image)
-            <figure class="container-1320 mx-auto mt-10 md:mt-24 text-center">
+            <figure class="container-1320 mx-auto mt-10 md:mt-14 text-center">
 
                 <img src="{{ $post->featured_image }}" class="rounded-[32px] mx-auto" alt="" srcset="">
                 {{-- @else
@@ -80,13 +79,14 @@
         @endif
 
     </div>
-    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-14 ">
-        <div class="editor-content text-lg">
-            <div id="editorjs"></div>
-            <textarea type="hidden" id="blocks" class="hidden" name="blocks"
-                      hidden>{{ old('blocks', $post->description ?? '') }}</textarea>
-        </div>
-
+    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-11 ">
+        @if($post->description)
+            <div class="editor-content text-lg">
+                <div id="editorjs"></div>
+                <textarea type="hidden" id="blocks" class="hidden" name="blocks"
+                        hidden>{{ old('blocks', $post->description ?? '') }}</textarea>
+            </div>
+        @endif
         {{-- @include('frontend.partials.editor_content', ['editorData' => $post->blocks])--}}
         {{-- <editor-js-read-only :editor-data="{{ json_encode($post->blocks) }}"></editor-js-read-only>--}}
         {{-- pagination --}}
@@ -95,37 +95,37 @@
             <div class="flex ">
                 @if($previous_post)
                     <div class=" flex-1 ">
-                       
-                        <a href="{{ route("page.show", ["account" => $domain, "slug" => $previous_post->slug]) }}"
+
+                        <a href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
                            class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ">
                             <x-svgs.ArrowLeftSvg />
                             Previous
                         </a>
-                        <h2 class="text-[rgb(var(--base-color-100))] text-xl max-w-[356px] mt-6 ">
-                            <a href="{{ route("page.show", ["account" => $domain, "slug" => $previous_post->slug]) }}"
+
+                            <a class="font-semibold text-[rgb(var(--base-color-100))] text-xl max-w-[356px] mt-6 block" href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $previous_post->title }}
                             </a>
-                        </h2>
+
                     </div>
                 @endif
                 @if($next_post)
                     <div class="text-right flex-1 ">
-                        <a href="{{ route("page.show", ["account" => $domain, "slug" => $next_post->slug]) }}"
+                        <a href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
                            class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ml-auto">
                             Next
                             <span class="rotate-180">
                                 <x-svgs.ArrowLeftSvg />
                             </span>
                         </a>
-                      
-                        <h2 class="text-[rgb(var(--base-color-100))] text-xl  max-w-[356px] mt-6 ml-auto">
-                            <a href="{{ route("page.show", ["account" => $domain, "slug" => $next_post->slug]) }}"
+
+
+                            <a class="font-semibold text-[rgb(var(--base-color-100))] text-xl  max-w-[356px] mt-6 ml-auto block" href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $next_post->title}}
                             </a>
-    
-                        </h2>
+
+
                     </div>
                 @endif
             </div>
@@ -134,19 +134,24 @@
         {{-- show author section if bio is available--}}
         @if($post->author && $post->author->bio)
             <div
-                class="bg-[rgb(var(--primary-color-10))] mt-12 rounded-2xl p-12 flex flex-col md:flex-row gap-4 md:gap-8 w-full">
-                <figure>
+                class="bg-[rgb(var(--primary-color-10))] mt-12 rounded-2xl p-6  md:p-12  flex flex-col md:flex-row gap-4 md:gap-8 w-full">
+                <figure class='max-h-[284px] overflow-hidden mx-auto'>
                     @if($post->author->avatar)
-                        <img class="rounded-full border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px]"
+                    <a href=""
+                    target="_blank"
+                    href="{{ $post->author->facebook_link }}">
+                        <img class="rounded-full border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px] object-cover"
                              src="{{ $post->author->avatar }}" alt="">
+
+                    </a>
                     @else
-                        <img class="rounded-full border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px]"
+                        <img class="rounded-full border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px] "
                              src="https://img.freepik.com/free-photo/three-woman-tourists-friends-travel-around-khao-sok-national-park-vacation-thailand-sailing-asian-boat-lake-sunny-day-with-amazing-view_343596-1252.jpg?t=st=1715579290~exp=1715582890~hmac=a0054a19eec3356bb0e333d9077743d50b4ec34734963fe4ab52f6b4ba4ff752&w=1380"
                              alt="">
                     @endif
                 </figure>
                 <div class="flex-1 text-center md:text-left">
-                    <h3 class="text-3xl"> {{ $post->author->username ?? $post->author->firstname }}</h3>
+                    <h2 class="text-3xl"> {{ $post->author->full_name ?? $post->author->username }} </h2>
                     <p class="mt-2 text-lg">{{ $post->author->bio }}</p>
                     <div
                         class="flex items-center justify-center md:justify-start gap-2 mt-6"
@@ -216,10 +221,9 @@
             >
                 @foreach ($related_posts as $post)
                     <div class="md:max-w-[420px] w-full ">
-                        <figure>
+                        <figure class="max-h-[284px] overflow-hidden">
                             <a
-                                target="_blank"
-                                href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}/"
+                                href="{{ route("page.show", ["slug" => $post->slug]) }}/"
                             >
                                 @if ($post->featured_image)
                                     <img
@@ -243,23 +247,22 @@
                             <div class="">
                             <span class="inline-flex items-center gap-2">
                                  @foreach ($post->postCategories as $postCategory)
-                                    <a href="{{ route("category.index", ["account"=> $domain, "slug" => $postCategory->slug]) }}/"
+                                    <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
                                        class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
                                 @endforeach
                             </span>
                             </div>
-                            <h2 class="text-xl mt-4">
+                            <h3 class="text-xl mt-4">
                                 <a
-                                    href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug])}}/"
-                                    target="_blank"
+                                    href="{{ route("page.show", ["slug" => $post->slug])}}/"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                 >
                                     {{ $post->title }}
                                 </a>
-                            </h2>
+                            </h3>
 
                             <a
-                                href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}/"
+                                href="{{ route("page.show", ["slug" => $post->slug]) }}/"
                                 class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group"
                             >
                                 Read more

@@ -131,6 +131,7 @@ function addPostCategory() {
 const filters = ref({
     perPage: 10,
     page: 1,
+    search_post_category: "",
 });
 watch(
     filters,
@@ -174,7 +175,9 @@ function paginationData(pagination_param, page_no) {
                         </h2>
 
                         <div class="flex justify-center items-center gap-3">
-                            <SearchField class="max-w-[320px]" />
+                            <SearchField class="max-w-[320px]"
+                                         v-model="filters.search_post_category"
+                            />
 
                             <Button
                                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
@@ -230,11 +233,11 @@ function paginationData(pagination_param, page_no) {
                                             <span
                                                 class="align-middle inline-flex items-center gap-1"
                                                 >Title
-                                                <span
+                                                <!-- <span
                                                     class="inline-block transition-all"
                                                 >
                                                     <ArrowDownSvg />
-                                                </span>
+                                                </span> -->
                                             </span>
                                         </th>
                                         <th
@@ -272,7 +275,7 @@ function paginationData(pagination_param, page_no) {
                                             class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
                                         >
                                             <td
-                                                class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                                class="px-6 py-4 tablet-md:min-w-[300px] tablet-md:max-w-[400px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                             >
                                                 <span
                                                     class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
@@ -322,10 +325,10 @@ function paginationData(pagination_param, page_no) {
                                                 </span>
 
                                                 <span
-                                                    class="align-middle inline-block overflow-hidden"
+                                                    class="align-middle inline-block "
                                                 >
                                                     <router-link
-                                                        class="line-clamp-1 hover:text-primary-100"
+                                                        class=" hover:text-primary-100"
                                                         :to="{
                                                             name: 'update-post-category',
                                                             params: {
@@ -386,6 +389,7 @@ function paginationData(pagination_param, page_no) {
                                             >
                                                 <span class="space-x-6">
                                                     <a
+                                                        target="_blank"
                                                         class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                         :href="`${authStore.user.agency_domain}/category/${postCategory.slug}/`"
                                                     >

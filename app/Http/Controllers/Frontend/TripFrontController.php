@@ -21,26 +21,23 @@ class TripFrontController extends Controller
 {
     use AgencyHomePage;
 
-    public function tripDetail(Request $request, $domain, $trip_url, $slug)
+    public function tripDetail(Request $request, $trip_url, $slug)
     {
         if (BlogPage::whereSlug($slug)->first()){
-            return app(PageController::class)->show($domain, $slug);
+            return app(PageController::class)->show($slug);
 //            return redirect()->action([PageController::class, "show"], ["slug" => $slug, "account" => $domain]);
         }
-
-        $domain = $request->route('account');
 
         $agency = Agency::with([
             'defaultOfManyMenu' => fn ($q) => $q->with([
                 'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
             ])
-        ])->where('domain', $domain)->first();
+        ])->filterByDomain()->first();
 
         $seo = $agency->user->seo;
         $currency = $agency->currency;
-        $url = env('HOSTING_DOMAIN_URL');
         if ($trip_url === $seo->trip) {
-            $trip = Trip::whereSlug($slug)->first();
+            $trip = Trip::whereSlug($slug)->where('is_active', 1)->first();
             if ($trip) {
                 $seoData = $trip->seoSetting;
                 $seoFbData = $trip->seoSocialSetting()->whereType('facebook')->first();
@@ -49,7 +46,7 @@ class TripFrontController extends Controller
                 $seoFbData = $seoFbData ? (new FrontPageSocialSeoSettingResource($seoFbData))->resolve() : null;
                 $seoTwitterData = $seoTwitterData ? (new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve() : null;
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-                $home_page_url = $this->useAgencyHomePage('', $agency);
+                $home_page_url = $this->useAgencyHomePage($agency);
                 $decodedDescription = null;
                 if ($trip->description !== "" && $trip->description !== '""' && $trip->description !== null && $trip->description !== 'null' && count(json_decode($trip->description)->blocks) > 0) {
                     $decodedDescription = json_decode($trip->description)->blocks[0]->data->text;
@@ -132,19 +129,14 @@ class TripFrontController extends Controller
 
     public function customDomainTripDetail(Request $request, $trip_url, $slug)
     {
-        $url = request()->getHttpHost();
-        $agency = Agency::where('custom_domain',"https://$url")->first();
-        $domain = $agency->domain;
-
         $agency = Agency::with([
             'defaultOfManyMenu' => fn ($q) => $q->with([
                 'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
             ])
-        ])->where('domain', $domain)->first();
+        ])->filterByDomain()->first();
 
         $seo = $agency->user->seo;
         $currency = $agency->currency;
-        $url = env('HOSTING_DOMAIN_URL');
         if ($trip_url === $seo->trip) {
             $trip = Trip::whereSlug($slug)->first();
             if ($trip) {
@@ -155,7 +147,7 @@ class TripFrontController extends Controller
                 $seoFbData = $seoFbData ? (new FrontPageSocialSeoSettingResource($seoFbData))->resolve() : null;
                 $seoTwitterData = $seoTwitterData ? (new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve() : null;
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-                $home_page_url = $this->useAgencyHomePage('', $agency);
+                $home_page_url = $this->useAgencyHomePage($agency);
                 $decodedDescription = null;
                 if ($trip->description !== "" && $trip->description !== '""' && $trip->description !== null && $trip->description !== 'null' && count(json_decode($trip->description)->blocks) > 0) {
                     $decodedDescription = json_decode($trip->description)->blocks[0]->data->text;

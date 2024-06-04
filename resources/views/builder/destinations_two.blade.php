@@ -23,7 +23,7 @@
         {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"Next Travel Destinations" }}
     </h2>
     <p
-        class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60"
+        class="mt-2 md:mt-4 text-center lg:text-xl font-medium"
     >
         {{ $layout_settings && $layout_settings[2] && $layout_settings[2]->value?$layout_settings[2]->value:"Popular Destinations" }}
     </p>
@@ -32,21 +32,19 @@
     >
         @foreach ($destinations as $destination)
             <div
-                class="relative group overflow-hidden  max-h-[450px] rounded-3xl {{ $destination->defaultImage ? '' : 'w-full h-full' }}">
+                class="relative group overflow-hidden  max-h-[450px] rounded-3xl h-full w-full">
 
-                <figure class="{{ $destination->defaultImage ? '' : 'rounded-3xl h-full' }}">
+                <figure class=" w-full h-full {{ $destination->defaultImage ? '' : 'rounded-3xl ' }}">
                     @if ($destination->defaultImage)
-                        <a  href="{{ ' /' . $seoDestinationSlug . '/' . $destination->slug }}">
+                        <a  href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}">
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
-                            class="rounded-3xl aspect-[auto_4/3] object-cover"
+                            class="rounded-lg aspect-video md:aspect-square w-full h-full object-cover"
                         />
                         </a>
                     @else
-                    <div class="rounded-lg w-full  h-full  ">
-                            <x-svgs.placeholder class="w-full h-full rounded-3xl" />
-                    </div>
+                    <div class="rounded-lg bg-[rgb(var(--primary-color-20))] h-[250px] w-full md:h-auto aspect-video md:aspect-square" v-else></div>
                     @endif
                 </figure>
                 <div class="absolute bottom-0  left-0 right-0">
@@ -58,8 +56,8 @@
                         >
                             <h3 class="text-lg text-white">
                                 <a
-                                    class="hover:text-primary-100"
-                                    href="{{ ' /' . $seoDestinationSlug . '/' . $destination->slug }}"
+                                    class="hover:text-[rgb(var(--primary-color-100))]"
+                                    href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}"
                                 >{{ $destination->name }}</a
                                 >
                             </h3>
@@ -81,7 +79,7 @@
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         <a
             class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6
-            {{ $style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value=='filled'?'text-white bg-gradient-custom':'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100' }}"
+            {{ $style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value=='filled'?'border-2 text-[rgba(var(--button-font-color),1)] bg-[rgba(var(--button-bg-color),1)] border-[rgba(var(--button-border-color),1)] hover:bg-[rgba(var(--button-hover-bg-color),1)] hover:text-[rgba(var(--button-hover-font-color),1)] hover:border-[rgba(var(--button-hover-border-color),1)]':'border-2 text-[rgba(var(--button-hover-font-color),1)] bg-[rgba(var(--button-hover-bg-color),1)] border-[rgba(var(--button-hover-border-color),1)] hover:bg-[rgba(var(--button-bg-color),1)] hover:text-[rgba(var(--button-font-color),1)] hover:border-[rgba(var(--button-border-color),1)]' }}"
             href="{{ $layout_settings && $layout_settings[6] && $layout_settings[6]->value?$layout_settings[6]->value:'#' }}"
         >
             {{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:"View All Destinations" }}

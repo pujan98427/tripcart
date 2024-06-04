@@ -166,8 +166,17 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->belongsTo(Timezone::class);
     }
 
+    public function globalSetting()
+    {
+        return $this->hasOne(GlobalSetting::class);
+    }
     public function getUserType()
     {
         return $this->user_type;
+    }
+
+    public function getFullNameAttribute(): string
+    {
+        return $this->first_name . ' ' . $this->last_name;
     }
 }

@@ -61,6 +61,8 @@ const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
 const isPostCategoryDraft = ref(false);
 const isParentPostCategory = ref(false);
+const originalImageId = ref(null);
+
 let seoSelectedImage = ref({
     facebook: null,
     twitter: null,
@@ -174,6 +176,7 @@ const updatePostCategory = async (): void => {
         }
 
         const response = await updatePostCategoryData(routeSlug.value, form);
+        fetchSinglePostCategory();
         toast.success("Updated successfully");
         routeSlug.value = formData.value.slug;
     }catch (error) {
@@ -194,9 +197,9 @@ const fetchSeo = async (): void => {
  * Destination image handling
  */
 
-const originalImageId = ref(null);
 
 const removeImageFromGallery = async (id): void => {
+    console.log(originalImageId.value, id);
     if (originalImageId.value && originalImageId.value == id) {
         try {
             const response = await deletePostCategoryImage({
@@ -208,8 +211,8 @@ const removeImageFromGallery = async (id): void => {
         }catch (e) {
             toast.error("Unable to delete image");
         }
+        removeSelectedImage();
     }
-    removeSelectedImage();
     validationErrors.value.images = [];
 };
 
@@ -421,7 +424,7 @@ function closeFeaturedImageModal() {
                                             <label
                                                 class="text-sm font-semibold text-base-100"
                                                 for="email_address"
-                                                >URL</label
+                                                >Slug</label
                                             >
                                         </div>
                                         <div class="flex-1">
@@ -534,7 +537,7 @@ function closeFeaturedImageModal() {
                                                     class="max-w-[200px!important]"
                                                     :centerMode="true"
                                                 >Recommended image size
-                                                    425px x 425px</ToolTip
+                                                1920px x 350px</ToolTip
                                                 >
                                             </span>
                                         </div>

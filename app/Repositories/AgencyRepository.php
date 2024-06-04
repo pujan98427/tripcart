@@ -8,8 +8,8 @@ use App\Models\Agency;
 
 class AgencyRepository
 {
-    public function findByDomain(string $domain): Agency
+    public function findByDomain(): Agency
     {
-        return Agency::whereDomain($domain)->first();
+        return agency();
     }
 }

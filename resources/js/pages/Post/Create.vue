@@ -218,23 +218,20 @@ onMounted(() => {
     }
 });
 
-const generateSlug = (name) => {
-    return name
-        .trim()
+// const generateSlug = (name) => {
+//     return name
+//         .trim()
+//         .toLowerCase()
+//         .replace(/\s+/g, "-")
+//         .replace(/[^a-z0-9-]/g, "");
+// };
+
+const generateSlug = (title: string): string => {
+    return title
         .toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/[^a-z0-9-]/g, "");
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
 };
-
-watch(
-    () => formData.value.title,
-    debounce((newTitle) => {
-        if (typeof slug.value == "undefined") {
-            formData.value.slug = generateSlug(newTitle);
-        }
-    }, 600)
-);
-
 watch(
     () => formData.value.title,
     debounce((newTitle) => {
@@ -309,6 +306,14 @@ const updatePost = async () => {
         }
 
         const response = await modifyPost(slug.value, { ...formData.value });
+        //slug might have changed so update url
+        router.push({
+            name: "update-post",
+            params: {slug: formData.value.slug}
+        });
+        slug.value = formData.value.slug;
+        fetchPost(slug.value);
+        // formData.value.description = JSON.parse(formData.value.description);
         toast.success("Updated successfully");
     }catch (error) {
         validationErrors.value = error.response.data.errors;

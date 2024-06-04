@@ -418,7 +418,7 @@ function closeFeaturedImageModal() {
                                             <label
                                                 class="text-sm font-semibold text-base-100"
                                                 for="email_address"
-                                                >URL</label
+                                                >Slug</label
                                             >
                                         </div>
                                         <div class="flex-1">

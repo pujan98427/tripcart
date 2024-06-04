@@ -29,13 +29,13 @@
 <div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative about-section" alignment="{{$style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : 'left'}}">
     <div class="bg-primary-10 mx-5 rounded-[32px] py-6 md:py-14">
         <div
-            class="container-1320 mx-auto flex items-center about-section-alignment  gap-10 md:gap-24"
+            class="container-1320 mx-auto flex items-center about-section-alignment flex-col md:flex-row  gap-10 md:gap-24"
         >
             <div class="flex-1">
                 <h2 class="text-[clamp(28px,45.07vw,_var(--titleFontSize))]/[1.3]">
                     {{$layout_settings && $layout_settings[3] && $layout_settings[3]->value ? $layout_settings[3]->value : " Embark on Your Next Adventure: Where Every Journey Begins!"}}
                 </h2>
-                <div class="space-y-6 mt-6 text-base-80 text-lg">
+                <div class="space-y-6 mt-6  text-lg">
                     @if($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                         <p>{{$layout_settings[4]->value}}</p>
                     @else
@@ -56,9 +56,7 @@
                         $style_settings &&
                         $style_settings[1] &&
                         $style_settings[1]->value &&
-                        $style_settings[1]->value == 'filled'
-                        ? 'text-white bg-gradient-custom'
-                        : 'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100'
+                        $style_settings[1]->value == 'filled'?'border-2 text-[rgba(var(--button-font-color),1)] bg-[rgba(var(--button-bg-color),1)] border-[rgba(var(--button-border-color),1)] hover:bg-[rgba(var(--button-hover-bg-color),1)] hover:text-[rgba(var(--button-hover-font-color),1)] hover:border-[rgba(var(--button-hover-border-color),1)]':'border-2 text-[rgba(var(--button-hover-font-color),1)] bg-[rgba(var(--button-hover-bg-color),1)] border-[rgba(var(--button-hover-border-color),1)] hover:bg-[rgba(var(--button-bg-color),1)] hover:text-[rgba(var(--button-font-color),1)] hover:border-[rgba(var(--button-border-color),1)]'
                     }}"
                 >{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value : "Plan Your Trip"}}</a
                 >
@@ -71,7 +69,7 @@
                         alt="{{$layout_settings[0]->options->image->value->alt_text}}"
                     />
                 @else
-                    <div class=" bg-[rgba(var(--primary-color-20),1)] md:h-[450px] w-full  object-cover rounded-3xl" ></div>
+                    <div class=" bg-[rgb(var(--primary-color-20))] md:h-[450px] w-full  object-cover rounded-3xl" ></div>
                 @endif
 
             </figure>

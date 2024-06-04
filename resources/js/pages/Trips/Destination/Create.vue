@@ -310,7 +310,7 @@ const dropImagesGallery = ($event) => {
                                             <label
                                                 for="email_address"
                                                 class="text-sm font-semibold text-base-100"
-                                                >URL</label
+                                                >Slug</label
                                             >
                                         </div>
                                         <div class="flex-1">

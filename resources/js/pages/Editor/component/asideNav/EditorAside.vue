@@ -27,6 +27,7 @@ import Button from "@/components/Button.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import EditorHeaderAside from "./EditorHeaderAside.vue";
+import EditorGlobalSettingAside from "./EditorGlobalSettingAside.vue";
 import EditorContentAside from "./EditorContentAside.vue";
 import EditorFooterAside from "./EditorFooterAside.vue";
 import IconList from "@/components/IconList.vue";
@@ -100,6 +101,7 @@ const expandDropdown = ref();
 
 const selectedOption = ref("layout");
 const tripsData = ref({});
+const clickedImage = ref(null);
 const destinationsData = ref({});
 const activitiesData = ref({});
 const navigationData = ref({});
@@ -330,6 +332,7 @@ const validationError = ref<validationErrorInterface>({
     image: [],
 });
 function toggleGallery(index = 0) {
+    clickedImage.value = null;
     repeatorImage.value = false;
     imageIndex.value = index;
     secondaryImage.value = index == 0 ? false : true;
@@ -338,6 +341,7 @@ function toggleGallery(index = 0) {
     toggleImageModal();
 }
 function toggleRepeaterGallery(index) {
+    clickedImage.value = null;
     repeatorImage.value = true;
     repeatorIndex.value = index;
     imageUrls.value = [];
@@ -409,6 +413,33 @@ const dropImagesGallery = ($event) => {
     imageDrop($event);
     uploadInEditor();
 };
+
+const emits = defineEmits([
+    "updateColorSettings",
+    "updateTypographySettings",
+    "updateButtonSettings",
+    "updateScrollToTopSettings",
+]);
+
+const updateColorSettings = (colorSetting) =>{
+    emits("updateColorSettings", colorSetting);
+};
+
+const updateTypographySettings = (colorSetting) =>{
+    emits("updateTypographySettings", colorSetting);
+};
+
+const updateButtonSettings = (colorSetting) =>{
+    emits("updateButtonSettings", colorSetting);
+};
+
+const updateScrollToTopSettings = (colorSetting) =>{
+    emits("updateScrollToTopSettings", colorSetting);
+};
+
+
+
+
 const uploadInEditor = (): void => {
     uploadInGallery()
         .then((response) => {
@@ -584,7 +615,8 @@ function removeImage(block) {
                                             </span>
                                         </span>
                                         <div class="mt-4">
-                                            <label for="gallery-upload">
+                                            <label for="gallery-upload" v-if="!block.options.image.value"
+                                            >
                                                 <div
                                                     class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
                                                     @click.prevent="
@@ -608,26 +640,38 @@ function removeImage(block) {
                                                     </p>
                                                 </div>
                                             </label>
-                                        </div>
-                                        <div class="mt-4">
-                                            <div
-                                                v-if="block.options.image.value"
-                                                class="w-[82px] group h-[58px] mx-auto relative"
-                                            >
-                                                <img
-                                                    :src="
-                                                        block.options.image
-                                                            .value.path
-                                                    "
-                                                    class="rounded-md w-full h-full object-cover"
-                                                />
-                                                <button
-                                                    class="bg-white group-hover:opacity-100 opacity-0 absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
-                                                    type="button"
-                                                    @click="removeImage(block)"
+                                            <div class="mt-2">
+                                                <div
+                                                    v-if="block.options.image.value"
+                                                    class="group mx-auto relative max-h-[198px] rounded-lg overflow-hidden"
                                                 >
-                                                    <DeleteSvg />
-                                                </button>
+                                                    <img
+                                                        :src="
+                                                            block.options.image
+                                                                .value.path
+                                                        "
+                                                        class="rounded-lg w-full h-full object-cover"
+                                                    />
+                                                </div>
+                                                <div
+                                                    class="mt-4 flex items-center justify-center gap-4"
+                                                    v-if="block.options.image.value"
+                                                >
+                                                    <Button
+                                                        class="py-2.5 px-6"
+                                                        @click.prevent="toggleGallery(index)"
+                                                    >
+                                                        Replace
+                                                    </Button>
+
+                                                    <Button
+                                                        :danger="true"
+                                                        type="button"
+                                                        @click="removeImage(block)"
+                                                    >
+                                                        Delete
+                                                    </Button>
+                                                </div>
                                             </div>
                                         </div>
                                     </div>
@@ -1029,8 +1073,53 @@ function removeImage(block) {
                                                                         >
                                                                     </span>
                                                                 </span>
+                                                                <div class="mt-2">
+                                                                    <div
+                                                                        v-if="
+                                                                                field.value
+                                                                            "
+                                                                        class="group mx-auto relative max-h-[198px] rounded-lg overflow-hidden"
+                                                                    >
+                                                                        <img
+                                                                            :src="
+                                                                                    field
+                                                                                        .value
+                                                                                        .path
+                                                                                "
+                                                                            class="rounded-lg w-full h-full object-cover"
+                                                                        />
+                                                                    </div>
+                                                                    <div
+                                                                        class="mt-4 flex items-center justify-center gap-4"
+                                                                        v-if="
+                                                                            field.value
+                                                                        "
+                                                                    >
+                                                                        <Button
+                                                                            class="py-2.5 px-6"
+                                                                            @click.prevent="
+                                                                                toggleRepeaterGallery(
+                                                                                    featureindex,
+                                                                                )
+                                                                            "
+                                                                        >
+                                                                            Replace
+                                                                        </Button>
+
+                                                                        <Button
+                                                                            :danger="true"
+                                                                            type="button"
+                                                                            @click.prevent="
+                                                                                field.value = null
+                                                                            "
+                                                                        >
+                                                                            Delete
+                                                                        </Button>
+                                                                    </div>
+                                                                </div>
                                                                 <div
                                                                     class="mt-4"
+                                                                    v-if="!field.value"
                                                                 >
                                                                     <label
                                                                         for="gallery-upload"
@@ -1064,36 +1153,6 @@ function removeImage(block) {
                                                                             </p>
                                                                         </div>
                                                                     </label>
-                                                                </div>
-                                                                <div
-                                                                    class="mt-4"
-                                                                >
-                                                                    <div
-                                                                        v-if="
-                                                                            field.value
-                                                                        "
-                                                                        class="w-[82px] group h-[58px] mx-auto relative"
-                                                                    >
-                                                                        <img
-                                                                            :src="
-                                                                                field
-                                                                                    .value
-                                                                                    .path
-                                                                            "
-                                                                            class="rounded-lg w-full h-full object-cover"
-                                                                        />
-                                                                        <button
-                                                                            class="bg-white group-hover:opacity-100 opacity-0 absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
-                                                                            type="button"
-                                                                            @click="
-                                                                                removeImage(
-                                                                                    field,
-                                                                                )
-                                                                            "
-                                                                        >
-                                                                            <DeleteSvg />
-                                                                        </button>
-                                                                    </div>
                                                                 </div>
                                                             </div>
                                                         </template>
@@ -1489,20 +1548,21 @@ function removeImage(block) {
             </div>
         </div>
         <div v-else class="">
-            <h2 class="text-xl px-6 py-4">
-                {{ builderStore.selectedPageName }}
-            </h2>
-            <div class="border-b border-base-20"></div>
-            <div class="pt-6">
-                <EditorHeaderAside />
+            <div class="">
+                <EditorGlobalSettingAside @updateColorSettings="updateColorSettings" @updateTypographySettings="updateTypographySettings" @updateButtonSettings="updateButtonSettings" @updateScrollToTopSettings="updateScrollToTopSettings" />
             </div>
-            <div class="border-b border-base-30"></div>
-            <div class="pt-6">
-                <EditorContentAside />
-            </div>
-            <div class="border-b border-base-30"></div>
-            <div class="pt-6">
-                <EditorFooterAside />
+            <div v-if="builderStore.showPageSettingTab">
+                <div class="pt-6">
+                    <EditorHeaderAside />
+                </div>
+                <div class="border-b border-base-30"></div>
+                <div class="pt-6">
+                    <EditorContentAside />
+                </div>
+                <div class="border-b border-base-30"></div>
+                <div class="pt-6">
+                    <EditorFooterAside />
+                </div>
             </div>
         </div>
     </transition>
@@ -1851,6 +1911,7 @@ function removeImage(block) {
             >
                 <Button
                     classes="py-[7px] px-6 inline-flex"
+                    :disabled="!galleryFormData.id"
                     @click="selectThisImage(galleryFormData)"
                     >Insert
                 </Button>

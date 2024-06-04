@@ -2,10 +2,13 @@
 
 namespace App\Models;
 
+use App\QueryFilters\SearchPost;
+use App\QueryFilters\SearchPostCategory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Routing\Pipeline;
 
 class PostCategory extends Model
 {
@@ -13,6 +16,23 @@ class PostCategory extends Model
 
     protected $guarded = ["id"];
 
+    public static function filteredPostCategoryList()
+    {
+        $posts = PostCategory::query()
+            ->select(['id', 'title', 'slug', 'description', 'status', 'created_at', 'parent_id'])
+            ->with(['galleries', 'childPostCategories.galleries', 'parentPostCategory'])
+            ->withCount('posts')
+            ->whereUserId(auth()->id())
+            ->latest();
+
+        return app(Pipeline::class)
+            ->send($posts)
+            ->through([
+                SearchPostCategory::class,
+            ])
+            ->thenReturn()
+            ->paginate(request()->input('perPage', 10));
+    }
     public function user()
     {
         return $this->belongsTo(User::class);

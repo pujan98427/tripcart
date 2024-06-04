@@ -22,13 +22,6 @@ class Stripe extends Payment
     public function processPayment(): string | int
     {
         try {
-            if (Route::current()->parameter('account')) {
-                $subdomain = Route::current()->parameter('account');
-            }else{
-                $url = request()->getHttpHost();
-                $agency = Agency::where('custom_domain',"https://$url")->first();
-                $subdomain = $agency->domain;
-            }
             $this->setConfig();
             \Stripe\Stripe::setApiKey($this->config['secret_key']);
 
@@ -58,11 +51,10 @@ class Stripe extends Payment
                             [
                                 'paymentId' => encrypt($payment->id),
                                 'session_id' => '{CHECKOUT_SESSION_ID}',
-                                'account' => $subdomain,
                             ]
                         )
                     ),
-                    'cancel_url' => route('payments.cancel', ['paymentId' => encrypt($payment->id), 'account' => $subdomain]
+                    'cancel_url' => route('payments.cancel', ['paymentId' => encrypt($payment->id)]
                     ),
                 ]);
             }else{
@@ -82,15 +74,14 @@ class Stripe extends Payment
                     'mode' => 'payment',
                     'success_url' => urldecode(
                         route(
-                            'payments.custom.success',
+                            'payments.success',
                             [
                                 'paymentId' => encrypt($payment->id),
                                 'session_id' => '{CHECKOUT_SESSION_ID}',
-                                'account' => $subdomain,
                             ]
                         )
                     ),
-                    'cancel_url' => route('payments.custom.cancel', ['paymentId' => encrypt($payment->id), 'account' => $subdomain]
+                    'cancel_url' => route('payments.cancel', ['paymentId' => encrypt($payment->id)]
                     ),
                 ]);
             }

@@ -160,14 +160,13 @@ onMounted(() => {
     }
 });
 
-const generateSlug = (title) => {
+// generate slug from title and skip other characters than alphabets, numbers and hyphen
+const generateSlug = (title: string): string => {
     return title
-        .trim()
         .toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/[^a-z0-9-]/g, "");
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
 };
-
 
 watch(
     () => formData.value.title,
@@ -230,6 +229,7 @@ const createPage = (): void => {
             });
             createMode.value = false;
             slug.value = formData.value.slug;
+            fetchBlogPage(slug.value);
             btnText.value = "Update";
         })
         .catch((error: AxiosError) => {
@@ -252,6 +252,11 @@ const updatePage = (): void => {
     Api()
         .put(`/blog-pages/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
+            router.push({
+                name: "update-blog-page",
+                params: { slug: formData.value.slug }
+            });
+            slug.value = formData.value.slug;
             fetchBlogPage(slug.value);
             toast.success("Updated successfully");
         })
@@ -497,6 +502,7 @@ function closeModal2() {
                         <span class="inline-flex items-center gap-4">
                             <span>
                                 <a
+                                    target="_blank"
                                     class="text-base-50"
                                     :href="pageUrl"
                                 >
