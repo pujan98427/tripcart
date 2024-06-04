@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { ref, onMounted, onUnmounted } from "vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
 import SelectField from "@/components/SelectField.vue";
@@ -287,7 +287,9 @@ onMounted(() => {
         (category) => (categoryToObject[category.slug] = category.name),
     );
 });
-
+onUnmounted(() => {
+    saveDate();
+});
 async function fetchPriceCategory() {
     try{
         const response = await getTripPriceCategory(useTrip.getOldSlug);

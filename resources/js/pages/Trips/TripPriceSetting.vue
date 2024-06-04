@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { onMounted,onUnmounted, ref } from "vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
 import SelectField from "@/components/SelectField.vue";
@@ -162,7 +162,9 @@ onMounted(() => {
     fetchPriceCategoryAndCheckIfItIsEditPage();
     getCurrencies();
 });
-
+onUnmounted(() => {
+    savePricing()
+});
 const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();

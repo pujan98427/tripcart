@@ -11,7 +11,7 @@ import { createToaster } from '@/toast';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { useAuthStore } from "@/store/useAuthStore";
 import { debounce } from "lodash";
-import { onMounted, ref, watch } from 'vue';
+import { onMounted,onUnmounted, ref, watch } from 'vue';
 import { useRoute, useRouter } from 'vue-router';
 import vSelect from "vue-select";
 import 'vue-select/dist/vue-select.css';
@@ -105,6 +105,10 @@ onMounted(() => {
             selectExtraServices.value.map((data) => data.slug),
         );
     }
+});
+
+onUnmounted(() => {
+    createTripExtraService();
 });
 
 const emits = defineEmits<{

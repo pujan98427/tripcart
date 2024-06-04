@@ -9,7 +9,7 @@ import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
-import { onMounted, ref, reactive } from "vue";
+import { onMounted,onUnmounted, ref, reactive } from "vue";
 import Modal from "@/components/Modal.vue";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
@@ -61,6 +61,10 @@ const emits = defineEmits<{
 onMounted(() => {
     fetchTripMap();
     getGalleryImages();
+});
+
+onUnmounted(() => {
+    createMapSetting();
 });
 
 const saveChangedData = () => {

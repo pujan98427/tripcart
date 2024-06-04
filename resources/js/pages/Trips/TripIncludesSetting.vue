@@ -5,7 +5,7 @@ import { storeToRefs } from "pinia";
 import { useTripStore } from "@/store/useTripStore";
 import ValidationError from "@/components/ValidationError.vue";
 import { createToaster } from "@/toast";
-import { onMounted, ref } from "vue";
+import { onMounted,onUnmounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import Editor from "@/components/ListEditor.vue";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
@@ -73,6 +73,9 @@ const getIncludesExcludes = async (): void => {
 
 onMounted(() => {
     getIncludesExcludes();
+});
+onUnmounted(() => {
+    createIncludeExcludes();
 });
 </script>
 <template>

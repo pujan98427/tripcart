@@ -11,7 +11,7 @@ import { storeToRefs } from "pinia";
 import draggable from "vuedraggable";
 import { useTripStore } from "@/store/useTripStore.js";
 import { createToaster } from "@/toast";
-import { ref, onMounted } from "vue";
+import { ref, onMounted,onUnmounted } from "vue";
 import messages from "@/lang/tripFaq.json";
 import useLocalization from "@/composables/useLocalization";
 import Editor from "@/components/Editor.vue";
@@ -163,6 +163,9 @@ onMounted(() => {
             fetchSavedFaqs();
         }
     }
+});
+onUnmounted(() => {
+    save();
 });
 
 function deleteFaq(index: number | string): void {

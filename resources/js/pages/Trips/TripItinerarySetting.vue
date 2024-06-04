@@ -10,7 +10,7 @@ import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import { createToaster } from "@/toast";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import { storeToRefs } from "pinia";
-import { onMounted, ref, watch, reactive } from "vue";
+import { onMounted,onUnmounted, ref, watch, reactive } from "vue";
 import { useRouter } from "vue-router";
 import Modal from "@/components/Modal.vue";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
@@ -121,6 +121,10 @@ onMounted(() => {
     getGalleryImages();
     const itineraryTitle = document.getElementById("itinerary_title");
     itineraryTitle.focus();
+});
+
+onUnmounted(() => {
+    saveItineraries();    
 });
 const addItinerary = (): void => {
     const itinerariesListLength = itinerariesList.value.length;

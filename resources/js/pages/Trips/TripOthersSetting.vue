@@ -7,7 +7,7 @@ import { storeToRefs } from "pinia";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import { useRouter } from "vue-router";
 import { updateTripOtherInfo } from "@/services/trip";
-
+import { onUnmounted } from "vue";
 const toast = createToaster();
 const router = useRouter();
 const tripStore = useTripStore();
@@ -28,7 +28,9 @@ const saveNote = (note) => {
 const saveChangedData = () => {
     updateOtherInfo(false);
 };
-
+onUnmounted(() => {
+    updateOtherInfo();
+});
 const updateOtherInfo = async (showToast = true) => {
     if (!tripStore.isTripSaved) {
         toast.warning("Please save the tour first");

@@ -541,6 +541,7 @@ const emitAfterClickOutside = (event) => {
 };
 
 onUnmounted(() => {
+    updateTrip();
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
 const saveNote = (note) => {

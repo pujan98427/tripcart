@@ -10,7 +10,7 @@ import { useTripStore } from "@/store/useTripStore.js";
 import AddSvg from "@/svgs/AddSvg.vue";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
-import { onMounted, ref } from "vue";
+import { onMounted,onUnmounted, ref } from "vue";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import { useRouter } from "vue-router";
 import { createTripInfo } from "@/services/trip";
@@ -33,7 +33,9 @@ const newTripInfoModal = ref(false);
 onMounted(() => {
     useTrip.fetchInfos();
 });
-
+onUnmounted(() => {
+    save();
+});
 interface InfoError {
     value?: Array<string>;
     order?: Array<string>;
