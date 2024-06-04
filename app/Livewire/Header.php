@@ -3,6 +3,7 @@
 namespace App\Livewire;
 
 use App\Models\Agency;
+use App\Models\GlobalSetting;
 use App\Models\AgencyNavigation;
 use App\Models\UserPageBlock;
 use Illuminate\Support\Facades\Blade;
@@ -33,6 +34,46 @@ class Header extends Component
     public $siteTitleFont='26px';
     public $siteTaglineFont='14px';
     public $siteNavigationMenuFont='16px';
+
+    // Color setting variables
+
+    public $bodyColor = '0, 0, 0';
+    public $headingColor = '0, 0, 0';
+    public $brandColor = '42, 133, 255';
+
+    // Button setting varibales
+    
+    public $btnFontSize = '16px';
+    public $btnBorderRadiusTop = '8px';
+    public $btnBorderRadiusRight = '8px';
+    public $btnBorderRadiusBottom = '8px';
+    public $btnBorderRadiusLeft = '8px';
+    public $btnFontColor = '255, 255, 255';
+    public $btnBgColor = '42, 133, 255';
+    public $btnBorderColor = '42, 133, 255';
+    public $btnHoverFontColor = '42, 133, 255';
+    public $btnHoverBgColor = '255, 255, 255';
+    public $btnHoverBorderColor = '42, 133, 255';
+    
+    // Typography setting variables
+    
+    public $bodyFontFamily = "Inter, sans-serif";
+    public $bodyTextSize = '1rem';
+    public $headingFontFamily = "Inter, sans-serif";
+    public $h1Size = '4.5rem';
+    public $h2Size = '2.5rem';
+    public $h3Size = '2rem';
+    public $h4Size = '1.5rem';
+    public $h5Size = '1.375rem';
+    public $h6Size = '1.25rem';
+
+    // Scroll to top setting variables
+
+    public $isScrollToTopEnabled = 'true';
+    public $scrollToTopBgColor = '42, 133, 255';
+    public $scrollToTopSize = '1.3rem';
+    public $scrollToTopRightOffset = '2.5rem';
+    public $scrollToTopBottomOffset = '2.5rem';
     public $siteTitleColor='rgb(255, 255, 255)';
     public $siteTaglineColor='rgb(255, 255, 255)';
     public $navigationMenuColor='rgb(255, 255, 255)';
@@ -55,6 +96,12 @@ class Header extends Component
             $agency = Agency::where('custom_domain', "https://$url")->first();
         }
         //query to get userpageblock where user id is of auth user and blocklayout is of footer
+        $globalSetting = GlobalSetting::where('agency_id', $agency->id)->first();
+
+        $typographySetting = $globalSetting ? json_decode($globalSetting->typography_setting) : null;
+        $buttonSetting = $globalSetting ? json_decode($globalSetting->button_setting) : null;
+        $colorSetting = $globalSetting ? json_decode($globalSetting->color_setting) : null;
+        $scrollToTopSetting = $globalSetting ? json_decode($globalSetting->scroll_to_top_setting) : null;
         $userPageBlock = UserPageBlock::where('user_id', $agency->user_id)
             ->whereHas('blockLayout', function ($query) {
                 $query->where('identifier','like', '%header%');
@@ -96,6 +143,38 @@ class Header extends Component
             $this->buttonBackgroundColor = $style_settings && $style_settings[10] && $style_settings[10]->value? $this->hexToRgb($style_settings[10]->value) :'42, 133, 255';
             $this->buttonTextColor = $style_settings && $style_settings[11] && $style_settings[11]->value? $this->hexToRgb($style_settings[11]->value) :'255, 255, 255';
         }
+        if ($globalSetting) {
+            $this->bodyTextSize = $globalSetting && $typographySetting && $typographySetting->base_font && $typographySetting->base_font->font_size? $typographySetting->base_font->font_size->value . $typographySetting->base_font->font_size->unit : '1rem';
+            $this->bodyFontFamily = $globalSetting && $typographySetting && $typographySetting->base_font && $typographySetting->base_font->font_family ? $typographySetting->base_font->font_family->value : 'Inter, sans-serif';
+            $this->headingFontFamily = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->font_family ? $typographySetting->heading_font->font_family->value : 'Inter, sans-serif';
+            $this->h1Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h1 ? $typographySetting->heading_font->heading_type->h1->font_size->value . $typographySetting->heading_font->font->unit : '4.5rem';
+            $this->h2Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h2 ? $typographySetting->heading_font->heading_type->h2->font_size->value . $typographySetting->heading_font->font->unit : '2.5rem';
+            $this->h3Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h3 ? $typographySetting->heading_font->heading_type->h3->font_size->value . $typographySetting->heading_font->font->unit : '2rem';
+            $this->h4Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h4 ? $typographySetting->heading_font->heading_type->h4->font_size->value . $typographySetting->heading_font->font->unit : '1.5rem';
+            $this->h5Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h5 ? $typographySetting->heading_font->heading_type->h5->font_size->value . $typographySetting->heading_font->font->unit : '1.375rem';
+            $this->h6Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h6 ? $typographySetting->heading_font->heading_type->h6->font_size->value . $typographySetting->heading_font->font->unit : '1.25rem';
+            $this->btnFontSize = $globalSetting && $buttonSetting && $buttonSetting->font_size ? $buttonSetting->font_size->value . $buttonSetting->font_size->unit : '16px';
+            $this->btnBorderRadiusTop = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->border_radius ? $buttonSetting->button_type_settings->normal->border_radius->top . $buttonSetting->button_type_settings->normal->border_radius->unit : '8px';
+            $this->btnBorderRadiusRight = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->border_radius ? $buttonSetting->button_type_settings->normal->border_radius->right . $buttonSetting->button_type_settings->normal->border_radius->unit : '8px';
+            $this->btnBorderRadiusBottom = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->border_radius ? $buttonSetting->button_type_settings->normal->border_radius->bottom . $buttonSetting->button_type_settings->normal->border_radius->unit : '8px';
+            $this->btnBorderRadiusLeft = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->border_radius ? $buttonSetting->button_type_settings->normal->border_radius->left . $buttonSetting->button_type_settings->normal->border_radius->unit : '8px';
+            $this->btnFontColor = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->text_color ? $this->hexToRgb($buttonSetting->button_type_settings->normal->text_color->color) : '255, 255, 255';
+            $this->btnBgColor = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->bg_color ? $this->hexToRgb($buttonSetting->button_type_settings->normal->bg_color->color) : ($globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->brand->color) : '42, 133, 255');
+            $this->btnBorderColor = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->border_color ? $this->hexToRgb($buttonSetting->button_type_settings->normal->border_color->color) : '42, 133, 255';
+            $this->btnHoverFontColor = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->hover && $buttonSetting->button_type_settings->hover->text_color ? $this->hexToRgb($buttonSetting->button_type_settings->hover->text_color->color) : ($globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->brand->color) : '42, 133, 255');
+            $this->btnHoverBgColor = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->hover && $buttonSetting->button_type_settings->hover->bg_color ? $this->hexToRgb($buttonSetting->button_type_settings->hover->bg_color->color) : '255, 255, 255';
+            $this->btnHoverBorderColor = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->hover && $buttonSetting->button_type_settings->hover->border_color ? $this->hexToRgb($buttonSetting->button_type_settings->hover->border_color->color) : ($globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->brand->color) : '42, 133, 255');
+            $this->brandColor = $globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->brand->color) : '42, 133, 255';
+            $this->bodyColor = $globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->body_text->color) : '0, 0, 0';
+            $this->headingColor = $globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->heading->color) : '0, 0, 0';
+            $this->isScrollToTopEnabled = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->enable_scroll_to_top ? ($scrollToTopSetting->enable_scroll_to_top ? 'true' : 'false') : 'false';
+            $this->scrollToTopBgColor = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->bg_color ? $this->hexToRgb($scrollToTopSetting->bg_color->color) : '255, 255, 255';
+            $this->scrollToTopSize = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->size ? $scrollToTopSetting->size->value . $scrollToTopSetting->size->unit : '1.3rem';
+            $this->scrollToTopRightOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->right_offset ? $scrollToTopSetting->right_offset->value . $scrollToTopSetting->right_offset->unit : '2.5rem';
+            $this->scrollToTopBottomOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->bottom_offset ? $scrollToTopSetting->bottom_offset->value . $scrollToTopSetting->bottom_offset->unit : '2.5rem';
+        }
+        //convert background color from hex to rgb
+        $this->navigations = $navigations;
         if ($this->menu_id === 'default' || $this->menu_id===null) {
             $this->navigations = $navigations;
         }else{
@@ -151,6 +230,34 @@ class Header extends Component
                     'buttonBackgroundColor'=>$this->buttonBackgroundColor,
                     'buttonTextColor'=>$this->buttonTextColor,
                     'render_page'=>$this->pageToRender,
+                    'h1Size' => $this->h1Size,
+                    'h2Size' => $this->h2Size,
+                    'h3Size' => $this->h3Size,
+                    'h4Size' => $this->h4Size,
+                    'h5Size' => $this->h5Size,
+                    'h6Size' => $this->h6Size,
+                    'bodyTextSize' => $this->bodyTextSize,
+                    'bodyFontFamily' => $this->bodyFontFamily,
+                    'headingFontFamily' => $this->headingFontFamily,
+                    'btnFontSize' => $this->btnFontSize,
+                    'btnBorderRadiusTop' => $this->btnBorderRadiusTop,
+                    'btnBorderRadiusRight' => $this->btnBorderRadiusRight,
+                    'btnBorderRadiusBottom' => $this->btnBorderRadiusBottom,
+                    'btnBorderRadiusLeft' => $this->btnBorderRadiusLeft,
+                    'btnFontColor' => $this->btnFontColor,
+                    'btnBgColor' => $this->btnBgColor,
+                    'btnBorderColor' => $this->btnBorderColor,
+                    'btnHoverFontColor' => $this->btnHoverFontColor,
+                    'btnHoverBgColor' => $this->btnHoverBgColor,
+                    'btnHoverBorderColor' => $this->btnHoverBorderColor,
+                    'headingColor' => $this->headingColor,
+                    'brandColor' => $this->brandColor,
+                    'bodyColor' => $this->bodyColor,
+                    'isScrollToTopEnabled' => $this->isScrollToTopEnabled,
+                    'scrollToTopBgColor' => $this->scrollToTopBgColor,
+                    'scrollToTopSize' => $this->scrollToTopSize,
+                    'scrollToTopRightOffset' => $this->scrollToTopRightOffset,
+                    'scrollToTopBottomOffset' => $this->scrollToTopBottomOffset,
                 ]
         );
         // return view('livewire.header');

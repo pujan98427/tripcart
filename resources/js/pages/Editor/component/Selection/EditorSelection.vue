@@ -109,7 +109,7 @@ const deleteHandler = (index, id) => {
                 v-if="props.userBlockType === 'content'"
                 class="absolute -bottom-2.5 left-2/4 -translate-x-2/4 z-[2]"
                 ><button
-                    class="bg-primary rounded-full text-white hover:text-white/80 flex items-center justify-center w-5 h-5"
+                    class="admin bg-primary rounded-full text-white hover:text-white/80 flex items-center justify-center w-5 h-5"
                     @click="handleToggle('bottom')"
                 >
                     <AddSvg class="w-4 h-4" />
@@ -123,7 +123,7 @@ const deleteHandler = (index, id) => {
                     <li class="inline-flex">
                         <button
                             :disabled="props.blockLayoutCount < 2"
-                            class="hover:opacity-80 rotate-180"
+                            class="admin hover:opacity-80 rotate-180"
                         >
                             <ChevronRightDoubleSvg
                                 @click="changeBlockLayout('previous')"
@@ -132,7 +132,7 @@ const deleteHandler = (index, id) => {
                     </li>
                     <li class="inline-flex">
                         <button
-                            class="hover:opacity-80"
+                            class="admin hover:opacity-80"
                             @click="settingClick()"
                         >
                             <EditSvg />
@@ -141,7 +141,7 @@ const deleteHandler = (index, id) => {
                     <li class="inline-flex">
                         <button
                             :disabled="props.blockLayoutCount < 2"
-                            class="hover:opacity-80"
+                            class="admin hover:opacity-80"
                         >
                             <ChevronRightDoubleSvg
                                 @click="changeBlockLayout('next')"
@@ -158,7 +158,7 @@ const deleteHandler = (index, id) => {
                     <li
                         class="h-9 px-4 py-1 bg-alert-red rounded-bl-lg flex items-center"
                     >
-                        <button class="text-white hover:opacity-80">
+                        <button class="admin text-white hover:opacity-80">
                             <DeleteSvg
                                 @click.prevent="
                                     deleteHandler(index, userBlockId)
@@ -167,7 +167,7 @@ const deleteHandler = (index, id) => {
                         </button>
                     </li>
                     <li class="h-9 px-4 py-1 bg-base-30 flex items-center">
-                        <button class="hover:opacity-80">
+                        <button class="admin hover:opacity-80">
                             <CopySvg
                                 @click="builderStore.copyUserBlockLayout(index)"
                             />

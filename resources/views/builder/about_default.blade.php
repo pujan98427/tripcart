@@ -7,7 +7,7 @@
         flex-direction: column-reverse;
     }
     #userBlockLayout-{{$componentIndex}}[alignment="left"] .about-alignment{
-        flex-direction: column-reverse;
+        flex-direction: column;
     }
     @media(min-width:767px){
             #userBlockLayout-{{$componentIndex}}[alignment="right"] .about-alignment{
@@ -28,7 +28,7 @@
 
 <div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative about-section" alignment="{{$style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : 'left'}}">
     <div
-        class="container-1320 mx-auto flex items-center  gap-10 md:gap-24 about-alignment"
+        class="container-1320 mx-auto flex   gap-10 md:gap-24 about-alignment"
     >
         <figure class="md:basis-[572px]">
             @if($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
@@ -38,14 +38,14 @@
                     alt="{{$layout_settings[0]->options->image->value->alt_text}}"
                 />
             @else
-                <div class="bg-[rgba(var(--primary-color-20),1)] md:h-[672px]  object-cover rounded-3xl"></div>
+                <div class="bg-[rgb(var(--primary-color-20))] h-[300px] md:h-[672px] w-full  object-cover rounded-3xl"></div>
             @endif
         </figure>
         <div class="flex-1">
             <h2 class="text-[clamp(28px,45.07vw,_var(--titleFontSize))]/[1.3]">
                 {{$layout_settings && $layout_settings[3] && $layout_settings[3]->value ? $layout_settings[3]->value : "Unleashing the Power of Your Wanderlust"}}
             </h2>
-            <div class="space-y-6 mt-6 text-base-80 text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]">
+            <div class="space-y-6 mt-6  text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]">
                 @if($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                     <p>{{$layout_settings[4]->value}}</p>
                 @else
@@ -62,9 +62,7 @@
                     $style_settings &&
                     $style_settings[1] &&
                     $style_settings[1]->value &&
-                    $style_settings[1]->value == 'filled'
-                    ? 'text-white bg-gradient-custom'
-                    : 'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100'
+                    $style_settings[1]->value == 'filled'?'border-2 text-[rgb(var(--button-font-color))] bg-[rgb(var(--button-bg-color))] border-[rgb(var(--button-border-color))] hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgba(var(--button-hover-font-color),1)] hover:border-[rgba(var(--button-hover-border-color),1)]':'border-2 text-[rgb(var(--button-hover-font-color))] bg-[rgb(var(--button-hover-bg-color))] border-[rgb(var(--button-hover-border-color))] hover:bg-[rgb(var(--button-bg-color))] hover:text-[rgb(var(--button-font-color))] hover:border-[rgb(var(--button-border-color))]'
                 }}"
             >{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value : "More About Us"}}</a
             >

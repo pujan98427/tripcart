@@ -1,4 +1,4 @@
-@extends("layouts.master")
+@extends("layouts.master", ['class' => 'pages'])
 @section("title")
     Page
 @endsection
@@ -23,16 +23,21 @@
         -webkit-transition: background-color 0.15s ease;
         transition: background-color 0.15s ease;
     }
+    .has-featured-image :is(.title,.breadcrumb span a){
+        color:rgb(var(--white-color))
+    }
+    .has-featured-image :is(.breadcrumb span a:hover){
+        color:rgb(var(--primary-color-100))
+    }
 </style>
 @section("content")
     <div class="shadow-11">
         @livewire('header', ['navigations' => $navigations])
     </div>
     <div
-        class="header-bg"
-        style="background-image:
-    linear-gradient(0deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.30) 100%),
-    url({{$page->featured_image}});
+        class="header-bg {{$page->featured_image ? 'has-featured-image' :''}} "
+        
+    style="{{ $page->featured_image ? "background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.30) 100%),url( $page->featured_image );  " : "" }}
 "
 {{--        style="{{ $page->featured_image ? "background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.30) 100%)),url('$page->featured_image');" :''  }}"--}}
     >
@@ -45,7 +50,7 @@
             @endif
         </div>
         <div class="w-[min(calc(100%_-_32px),_873px)] mx-auto pt-5 pb-16">
-            <h1 class="text-6xl text-center">{{ $page->title }}</h1>
+            <h1 class="text-48 text-center title">{{ $page->title }}</h1>
         </div>
     </div>
 

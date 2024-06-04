@@ -160,14 +160,13 @@ onMounted(() => {
     }
 });
 
-const generateSlug = (title) => {
+// generate slug from title and skip other characters than alphabets, numbers and hyphen
+const generateSlug = (title: string): string => {
     return title
-        .trim()
         .toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/[^a-z0-9-]/g, "");
+        .replace(/[^a-z0-9]+/g, "-")
+        .replace(/^-+|-+$/g, "");
 };
-
 
 watch(
     () => formData.value.title,
@@ -230,6 +229,7 @@ const createPage = (): void => {
             });
             createMode.value = false;
             slug.value = formData.value.slug;
+            fetchBlogPage(slug.value);
             btnText.value = "Update";
         })
         .catch((error: AxiosError) => {
@@ -497,6 +497,7 @@ function closeModal2() {
                         <span class="inline-flex items-center gap-4">
                             <span>
                                 <a
+                                    target="_blank"
                                     class="text-base-50"
                                     :href="pageUrl"
                                 >
@@ -546,7 +547,7 @@ function closeModal2() {
                         />
                         <p class="text-base-50 mt-6 font-medium"><strong>{{ authStore.user.name }}</strong> published
                             this on <strong>{{ formData.published_on }}.</strong></p>
-                        <div class="mt-14">
+                        <div class="py-14">
                             <PostEditor
                                 v-if="loaded"
                                 :note="formData.description"

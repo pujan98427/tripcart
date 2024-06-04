@@ -145,7 +145,7 @@ const getDestinationsData = async () => {
                 >
                 <!-- group-hover:h-[calc(100%_-_50px)] h-full -->
                     <figure class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out">
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)]  aspect-video md:aspect-square"></div>
+                        <div class="rounded-lg bg-[rgb(var(--primary-color-20))]  aspect-video md:aspect-square"></div>
                     </figure>
                     <div class="translate-y-0 group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out">
                         <div

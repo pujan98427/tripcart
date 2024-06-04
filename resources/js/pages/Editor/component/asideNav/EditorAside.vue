@@ -27,6 +27,7 @@ import Button from "@/components/Button.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import EditorHeaderAside from "./EditorHeaderAside.vue";
+import EditorGlobalSettingAside from "./EditorGlobalSettingAside.vue";
 import EditorContentAside from "./EditorContentAside.vue";
 import EditorFooterAside from "./EditorFooterAside.vue";
 import IconList from "@/components/IconList.vue";
@@ -412,6 +413,33 @@ const dropImagesGallery = ($event) => {
     imageDrop($event);
     uploadInEditor();
 };
+
+const emits = defineEmits([
+    "updateColorSettings",
+    "updateTypographySettings",
+    "updateButtonSettings",
+    "updateScrollToTopSettings",
+]);
+
+const updateColorSettings = (colorSetting) =>{
+    emits("updateColorSettings", colorSetting);
+};
+
+const updateTypographySettings = (colorSetting) =>{
+    emits("updateTypographySettings", colorSetting);
+};
+
+const updateButtonSettings = (colorSetting) =>{
+    emits("updateButtonSettings", colorSetting);
+};
+
+const updateScrollToTopSettings = (colorSetting) =>{
+    emits("updateScrollToTopSettings", colorSetting);
+};
+
+
+
+
 const uploadInEditor = (): void => {
     uploadInGallery()
         .then((response) => {
@@ -1520,20 +1548,21 @@ function removeImage(block) {
             </div>
         </div>
         <div v-else class="">
-            <h2 class="text-xl px-6 py-4">
-                {{ builderStore.selectedPageName }}
-            </h2>
-            <div class="border-b border-base-20"></div>
-            <div class="pt-6">
-                <EditorHeaderAside />
+            <div class="">
+                <EditorGlobalSettingAside @updateColorSettings="updateColorSettings" @updateTypographySettings="updateTypographySettings" @updateButtonSettings="updateButtonSettings" @updateScrollToTopSettings="updateScrollToTopSettings" />
             </div>
-            <div class="border-b border-base-30"></div>
-            <div class="pt-6">
-                <EditorContentAside />
-            </div>
-            <div class="border-b border-base-30"></div>
-            <div class="pt-6">
-                <EditorFooterAside />
+            <div v-if="builderStore.showPageSettingTab">
+                <div class="pt-6">
+                    <EditorHeaderAside />
+                </div>
+                <div class="border-b border-base-30"></div>
+                <div class="pt-6">
+                    <EditorContentAside />
+                </div>
+                <div class="border-b border-base-30"></div>
+                <div class="pt-6">
+                    <EditorFooterAside />
+                </div>
             </div>
         </div>
     </transition>

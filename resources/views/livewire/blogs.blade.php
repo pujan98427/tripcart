@@ -43,12 +43,12 @@
                 <div class=" grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
                     @foreach($posts as $post)
                         <div>
-                            <figure>
+                            <figure class='max-h-[284px] overflow-hidden'>
                                 @if ($post->featured_image)
                                 <a href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}/">
                                     <img src="{{ $post->featured_image }}"
                                          width="100%"
-                                         class="rounded-t-2xl" alt="" srcset="">
+                                         class="rounded-t-2xl  object-cover" alt="" srcset="">
                                         </a>
                                 @else
                                     <div
