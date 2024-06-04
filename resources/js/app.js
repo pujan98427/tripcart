@@ -25,7 +25,7 @@ app.directive("autoResize", autoResize);
 app.directive("numericOnly", numericOnly);
 
 app.use(VueLazyLoad, {
-    loading: "/images/imagePlaceholder.svg",
+    loading: "/images/imageLoading.webp",
     error: "",
     lifecycle: {
         loading: (el) => {},
