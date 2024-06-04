@@ -50,7 +50,7 @@
                 $postCategory->title }}</a>
             @endforeach
         </span>
-            <h1 class="text-48">{{ $post->title }}</h1>
+            <h1 class="text-48  ">{{ $post->title }}</h1>
             <div
                 class="mt-4 inline-flex items-center flex-col md:flex-row gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-40),1)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2">
                 @if ($post->author)
@@ -145,7 +145,7 @@
 
                     </a>
                     @else
-                        <img class="rounded-full border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px]"
+                        <img class="rounded-full border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px] "
                              src="https://img.freepik.com/free-photo/three-woman-tourists-friends-travel-around-khao-sok-national-park-vacation-thailand-sailing-asian-boat-lake-sunny-day-with-amazing-view_343596-1252.jpg?t=st=1715579290~exp=1715582890~hmac=a0054a19eec3356bb0e333d9077743d50b4ec34734963fe4ab52f6b4ba4ff752&w=1380"
                              alt="">
                     @endif
@@ -221,7 +221,7 @@
             >
                 @foreach ($related_posts as $post)
                     <div class="md:max-w-[420px] w-full ">
-                        <figure>
+                        <figure class="max-h-[284px] overflow-hidden">
                             <a
                                 href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}/"
                             >
