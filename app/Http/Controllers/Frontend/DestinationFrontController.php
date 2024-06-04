@@ -31,7 +31,7 @@ class DestinationFrontController extends Controller
         $seo = $agency->user->seo;
 
         $agencyDomainURL = agencyDomainURL();
-        $site_url = "$agencyDomainURL/explore/$seo->destination";
+        $site_url = "$agencyDomainURL/$seo->destination";
         $homeUrl = $this->useAgencyHomePage($agency);
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $breadcrumbs = [
@@ -47,7 +47,7 @@ class DestinationFrontController extends Controller
                 'destinations' => $destinations,
                 'breadcrumbs' => $breadcrumbs,
                 'breadcrumb_settings' => $breadcrumb_settings,
-                'prefixUrl' => "$homeUrl/explore/$seo->destination",
+                'prefixUrl' => "$homeUrl/$seo->destination",
                 'navigations' => $agency->navigationMenuProvider()
             ]);
         } else {
@@ -84,7 +84,7 @@ class DestinationFrontController extends Controller
                 'destinations' => $formatted_destinations->resolve(),
                 'breadcrumbs' => $breadcrumbs,
                 'breadcrumb_settings' => $breadcrumb_settings,
-                'prefixUrl' => $homeUrl . '/explore/' . $seo->destination,
+                'prefixUrl' => $homeUrl . '/' . $seo->destination,
                 'navigations' => $agency->navigationMenuProvider()
             ]);
         }
@@ -114,7 +114,7 @@ class DestinationFrontController extends Controller
                 $destination = Cache::get($destintation_slug);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/explore/$seo->destination", 'label' => 'Destinations'],
+                    ['url' => "$agencyDomainURL/$seo->destination", 'label' => 'Destinations'],
                     ['url' => "#", 'label' => $destination->name],
                 ];
                 return view('frontend.destinations.show', ['destination' => $destination, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
@@ -122,7 +122,7 @@ class DestinationFrontController extends Controller
                 $destination = new DestinationIndexResource($destination);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/explore/$seo->destination", 'label' => 'Destinations'],
+                    ['url' => "$agencyDomainURL/$seo->destination", 'label' => 'Destinations'],
                     ['url' => "#", 'label' => $destination->name],
                 ];
                 Cache::put($destination->slug, $destination);
@@ -135,7 +135,7 @@ class DestinationFrontController extends Controller
                 $activity = Cache::get($destintation_slug);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/explore/$seo->activity", 'label' => 'Activities'],
+                    ['url' => "$agencyDomainURL/$seo->activity", 'label' => 'Activities'],
                     ['url' => "#", 'label' => $activity->name],
                 ];
                 return view('frontend.activities.show', ['activity' => $activity, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
@@ -143,7 +143,7 @@ class DestinationFrontController extends Controller
                 $activity = new ActivityIndexResource($activity);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/explore/$seo->activity", 'label' => 'Activities'],
+                    ['url' => "$agencyDomainURL/$seo->activity", 'label' => 'Activities'],
                     ['url' => "#", 'label' => $activity->name],
                 ];
                 Cache::put($activity->slug, $activity);
@@ -178,7 +178,7 @@ class DestinationFrontController extends Controller
                 $destination = Cache::get($destintation_slug);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/explore/$seo->destination", 'label' => 'Destinations'],
+                    ['url' => "$agencyDomainURL/$seo->destination", 'label' => 'Destinations'],
                     ['url' => "#", 'label' => $destination->name],
                 ];
                 return view('frontend.destinations.show', ['destination' => $destination, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
@@ -186,7 +186,7 @@ class DestinationFrontController extends Controller
                 $destination = new DestinationIndexResource($destination);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/explore/$seo->destination", 'label' => 'Destinations'],
+                    ['url' => "$agencyDomainURL/$seo->destination", 'label' => 'Destinations'],
                     ['url' => "#", 'label' => $destination->name],
                 ];
                 Cache::put($destination->slug, $destination);
@@ -199,7 +199,7 @@ class DestinationFrontController extends Controller
                 $activity = Cache::get($destintation_slug);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/explore/$seo->activity", 'label' => 'Activities'],
+                    ['url' => "$agencyDomainURL/$seo->activity", 'label' => 'Activities'],
                     ['url' => "#", 'label' => $activity->name],
                 ];
                 return view('frontend.activities.show', ['activity' => $activity, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
@@ -207,7 +207,7 @@ class DestinationFrontController extends Controller
                 $activity = new ActivityIndexResource($activity);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => "$agencyDomainURL/explore/$seo->activity", 'label' => 'Activities'],
+                    ['url' => "$agencyDomainURL/$seo->activity", 'label' => 'Activities'],
                     ['url' => "#", 'label' => $activity->name],
                 ];
                 Cache::put($activity->slug, $activity);

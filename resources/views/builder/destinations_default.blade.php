@@ -22,7 +22,7 @@
                 class="relative group overflow-hidden rounded-lg">
                 <figure class="rounded-lg w-full h-full flex items-center justify-center min-h-[280px]">
                     @if ($destination->defaultImage)
-                    <a  href="{{ '/explore/' . $seoDestinationSlug . '/' . $destination->slug }}">
+                    <a  href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}">
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
@@ -45,7 +45,7 @@
                             <h3 class="text-2xl text-white">
                                 <a
                                     class="hover:text-[rgb(var(--primary-color-100))]"
-                                    href="{{ '/explore/' . $seoDestinationSlug . '/' . $destination->slug }}"
+                                    href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}"
                                 >{{ $destination->name }}</a
                                 >
                             </h3>
@@ -59,7 +59,7 @@
                         >
                             <a
                                 class="inline-block rounded-lg py-[7px] px-6 group text-[rgba(var(--button-hover-font-color),1)] bg-[rgba(var(--button-hover-bg-color),1)] border-[rgba(var(--button-hover-border-color),1)] hover:bg-[rgba(var(--button-bg-color),1)] hover:text-[rgba(var(--button-font-color),1)] hover:border-[rgba(var(--button-border-color),1)] font-medium transition-all"
-                                href="{{ '/explore/' . $seoDestinationSlug . '/' . $destination->slug }}"
+                                href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}"
                             >
                             {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:"Explore All Tours" }}</a
                             >

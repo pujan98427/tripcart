@@ -29,7 +29,7 @@
                     class="bg-white border border-base-30  rounded-2xl transition-all ease-in-out">
                     <figure class="relative px-4 rounded-2xl -mt-6">
                         @if ($trip->defaultImage)
-                        <a href="{{ '/explore/' . $seoTripSlug . '/' . $trip->slug }}">
+                        <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}">
                             <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
                             class="rounded-t-2xl aspect-video object-cover" alt="" srcset="">
@@ -61,7 +61,7 @@
                                 :key="'destinations-' . $trip->destinations" />
                         </div>
                         <h3 class="text-xl mt-2">
-                            <a class="hover:text-primary-100" href="{{ '/explore/' . $seoTripSlug . '/' . $trip->slug }}"
+                            <a class="hover:text-primary-100" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
                             >{{ $trip->name }}</a
                             >
                         </h3>
@@ -169,7 +169,7 @@
                         </div>
                         <div class="border-t border-base-20 my-6"></div>
                         <div class="">
-                            <a href="{{ '/explore/' . $seoTripSlug . '/' . $trip->slug }}" class="inline-block group rounded-lg  block w-full border-2 text-center text-[rgba(var(--button-font-color),1)] bg-[rgba(var(--button-bg-color),1)] border-[rgba(var(--button-border-color),1)] hover:bg-[rgba(var(--button-hover-bg-color),1)] hover:text-[rgba(var(--button-hover-font-color),1)] hover:border-[rgba(var(--button-hover-border-color),1)] font-medium transition-all py-3.5 px-6">
+                            <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}" class="inline-block group rounded-lg  block w-full border-2 text-center text-[rgba(var(--button-font-color),1)] bg-[rgba(var(--button-bg-color),1)] border-[rgba(var(--button-border-color),1)] hover:bg-[rgba(var(--button-hover-bg-color),1)] hover:text-[rgba(var(--button-hover-font-color),1)] hover:border-[rgba(var(--button-hover-border-color),1)] font-medium transition-all py-3.5 px-6">
                                 View Details
                             </a>
                         </div>
