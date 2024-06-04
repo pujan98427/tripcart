@@ -28,7 +28,7 @@
 
 <div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative about-section" alignment="{{$style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : 'left'}}">
     <div
-        class="container-1320 mx-auto flex flex-col md:flex-row items-center flex-wrap gap-10 md:gap-24 about-alignment"
+        class="container-1320 mx-auto flex flex-col-reverse md:flex-row items-center flex-wrap gap-10 md:gap-24 about-alignment"
     >
         <figure class="md:basis-[572px] w-full">
             @if($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
@@ -40,7 +40,7 @@
             @else
                 <div class=" bg-[rgb(var(--primary-color-20))] max-w-[426px] h-[500px] md:h-[672px]  w-full  object-cover rounded-full" ></div>
             @endif
-            <div class="border-8 border-white max-w-[256px] relative rounded-full h-[354px] ml-auto  -mt-[50%]">
+            <div class=" hidden md:block border-8 border-white max-w-[256px] relative rounded-full h-[354px] ml-auto  ">
                 @if($layout_settings && $layout_settings[1] && $layout_settings[1]->options->image->value)
                     <img
                         class=" w-full h-full object-cover rounded-full"

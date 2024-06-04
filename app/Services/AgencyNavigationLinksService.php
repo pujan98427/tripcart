@@ -13,11 +13,6 @@ class AgencyNavigationLinksService
 {
     use AgencyHomePage;
 
-    public function __construct(
-        public string $domain
-    ) {
-    }
-
     /**
      * Generate navigation links for tours.
      *
@@ -30,7 +25,7 @@ class AgencyNavigationLinksService
         $links = [
             [
                 'label' => 'Tours',
-                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $trip),
+                'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $trip),
                 'gid' => ':id/trip'
             ]
         ];
@@ -43,7 +38,7 @@ class AgencyNavigationLinksService
         $trips->each(function ($t) use (&$links, $trip) {
             $links[] = [
                 'label' => $t->name,
-                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $trip . URL_SEPARATOR . $t->slug),
+                'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $trip . URL_SEPARATOR . $t->slug),
                 'gid' => ':id/trip/' . $t->id
             ];
         });
@@ -64,7 +59,7 @@ class AgencyNavigationLinksService
         $links = [
             [
                 'label' => 'Activities',
-                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $activity),
+                'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $activity),
                 'gid' => ':id/activity'
             ]
         ];
@@ -76,7 +71,7 @@ class AgencyNavigationLinksService
         $activities->each(function ($a) use (&$links, $activity) {
             $links[] = [
                 'label' => $a->name,
-                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $activity . URL_SEPARATOR . $a->slug),
+                'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $activity . URL_SEPARATOR . $a->slug),
                 'gid' => ':id/activity/' . $a->id
             ];
         });
@@ -96,7 +91,7 @@ class AgencyNavigationLinksService
         $links = [
             [
                 'label' => 'Destinations',
-                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $destination),
+                'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $destination),
                 'gid' => ':id/destination'
             ]
         ];
@@ -108,7 +103,7 @@ class AgencyNavigationLinksService
         $destinations->each(function ($d) use (&$links, $destination) {
             $links[] = [
                 'label' => $d->name,
-                'link' => $this->urlPath($this->useAgencyHomePage($this->domain) . URL_SEPARATOR . $destination . URL_SEPARATOR . $d->slug),
+                'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $destination . URL_SEPARATOR . $d->slug),
                 'gid' => ':id/destination/' . $d->id,
                 'hasParent' => (bool)$d->parent_id,
             ];

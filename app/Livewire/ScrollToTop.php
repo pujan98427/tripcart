@@ -13,13 +13,7 @@ class ScrollToTop extends Component
     public $scrollTopEnabled = true;
     
     public function isScrollTopEnabled(){
-        $domain = request()->route('account');
-        if ($domain) {
-            $agency = Agency::where('domain', $domain)->first();
-        }else{
-            $url = request()->getHttpHost();
-            $agency = Agency::where('custom_domain', "https://$url")->first();
-        }
+        $agency = agency();
         $globalSetting = GlobalSetting::where('agency_id', $agency->id)->first();
         $scrollToTopSetting = $globalSetting && $globalSetting->scroll_to_top_setting ? json_decode($globalSetting->scroll_to_top_setting) : null;
         $this->scrollTopEnabled = $globalSetting && $scrollToTopSetting ? $scrollToTopSetting->enable_scroll_to_top->value : true;

@@ -37,7 +37,7 @@ class InitialUserResource extends JsonResource
             'has_custom_domain' => $agency ? $agency->has_custom_domain : 0,
             'custom_domain' => $agency ? $agency->custom_domain : '',
             'currency' => $agency ? $agency->currency : '',
-            'agency_domain' => $this->useAgencyHomePage('', $agency),
+            'agency_domain' => $this->useAgencyHomePage($agency),
             'bio' => $this->bio,
             'facebook_link' => $this->facebook_link,
             'instagram_link' => $this->instagram_link,
