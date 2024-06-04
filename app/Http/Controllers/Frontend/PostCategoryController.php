@@ -29,12 +29,11 @@ class PostCategoryController extends Controller
             ->whereSlug($slug)
             ->whereUserId($agency->user_id)
             ->first();
-        $category->description = json_decode($category->description, true);
-        $category->description = ($category->description['blocks'][0]['data']['text']) ??  '';
-
         if (!$category) {
             abort(404);
         }
+        $category->description = json_decode($category->description, true);
+        $category->description = ($category->description['blocks'][0]['data']['text']) ??  '';
         $category->featured_image = $category->galleries->count() ? GalleryService::getFullImagePathWithUser($category->galleries->first()->image, $category->user_id) : null;
 
         $navigations = $agency->navigationMenuProvider();

@@ -34,10 +34,11 @@ class PaymentController extends Controller
 
     public function fail(): View
     {
-        return view('frontend.payment.fail', ['home' => route('agency.home')]);
+        $navigations = agency()->navigationMenuProvider();
+        return view('frontend.payment.fail', ['home' => route('agency.home', ['account' => $domain]),'navigations' => $navigations]);
     }
 
-    public function cancel(Payment $payment, Request $request): View
+    public function cancel(string $domain, Payment $payment, Request $request): View
     {
         $domain = agencyDomain();
         $checkoutURI = route('trip.detail', [
@@ -51,12 +52,14 @@ class PaymentController extends Controller
         } elseif ($this->paymentService->cancelPayment($payment)) {
             $message = 'Your payment has been cancelled';
         }
+        $navigations = agency()->navigationMenuProvider();
 
         return view('frontend.payment.cancel', [
             'payment' => $payment,
             'message' => $message,
             'checkout' => $checkoutURI,
-            'home' => $this->useAgencyHomePage()
+            'home' => $this->useAgencyHomePage(),
+            'navigations' => $navigations
         ]);
     }
     
@@ -106,6 +109,7 @@ class PaymentController extends Controller
         $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->first('name');
 
         $currency = $agency->currency;
+        $navigations = $agency->navigationMenuProvider();
 
         if ($paymentDetail) {
             ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentProcessor->name,$booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $currency);
@@ -118,6 +122,7 @@ class PaymentController extends Controller
                 'travellerSum' => $travellerSumAmount,
                 'extraServiceSum' => $extraServiceSumAmount,
                 'currency' => $currency,
+                'navigations' => $navigations
             ]);
         }
         return redirect()->to(route('payments.fail'));

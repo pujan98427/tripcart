@@ -497,6 +497,7 @@ function closeModal2() {
                         <span class="inline-flex items-center gap-4">
                             <span>
                                 <a
+                                    target="_blank"
                                     class="text-base-50"
                                     :href="pageUrl"
                                 >

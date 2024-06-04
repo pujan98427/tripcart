@@ -58,7 +58,7 @@
                     <img
                         src="/images/static/hero_bg.jpg"
                         alt="excurlo static hero banner image"
-                        class="object-cover mx-auto"
+                        class="object-cover w-full h-full mx-auto"
                     />
                 </div>
             @endif
@@ -67,20 +67,20 @@
                 <img
                     src="{{ $layout_settings[0]->options->image->value->path }}"
                     alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
-                    class="object-cover mx-auto"
+                    class="object-cover w-full h-full mx-auto"
                 />
             @else
             <img
             src="/images/static/hero_bg.jpg"
             alt="excurlo static hero banner image"
-            class="object-cover mx-auto"
+            class="object-cover w-full h-full mx-auto"
         />
             @endif
         @else
         <img
         src="/images/static/hero_bg.jpg"
         alt="excurlo static hero banner image"
-        class="object-cover mx-auto"
+        class="object-cover w-full h-full mx-auto"
     />
         @endif
       </div>

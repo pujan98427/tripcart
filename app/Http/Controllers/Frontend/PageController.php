@@ -87,17 +87,40 @@ class PageController extends Controller
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
 
         $page = BlogPage::query()
-            ->with(["parent:id,slug"])
+            ->with(["parent:id,slug,title"])
             ->whereSlug($slug)
             ->whereUserId($agency->user_id)
             ->wherePublished(true)
             ->first();
 
         if ($page) {
+<<<<<<< HEAD
             $breadcrumbs = [
                 ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
                 ['url' => '#', 'label' => $page->title],
             ];
+=======
+            if ($page->parent){
+                //check if url has parent slug/child slug format
+                if (!\request()->route("trip")){
+                    abort(404);
+                }
+                $breadcrumbs = [
+                    ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
+                    ['url' => route("page.show", [$domain, $page->parent->slug]), 'label' => $page->parent->title],
+                    ['url' => '#', 'label' => $page->title],
+                ];
+            } else {
+                //check if url has is correct
+                if (\request()->route("trip")){
+                    abort(404);
+                }
+                $breadcrumbs = [
+                    ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
+                    ['url' => '#', 'label' => $page->title],
+                ];
+            }
+>>>>>>> a226e92e834df737d4cb57b524b1ad4888086de5
 
             $description = json_decode($page->description, true);
             $page->blocks = (is_array($description) && count($description)) ? $description["blocks"] : [];
@@ -120,8 +143,6 @@ class PageController extends Controller
                 ->whereUserId($agency->user_id)
                 ->wherePublished(true)
                 ->first();
-
-
 
             if (!$post) {
                 abort(404);
@@ -150,7 +171,12 @@ class PageController extends Controller
                 ->where('posts.id', '!=', $post->id)
                 ->latest('created_at')
                 ->limit(3)
-                ->get();
+                ->get()
+                ->map(function ($post) use ($agency) {
+                    $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $agency->user_id) : null;
+
+                    return $post;
+                });
 
             if (!$post) {
                 abort(404);

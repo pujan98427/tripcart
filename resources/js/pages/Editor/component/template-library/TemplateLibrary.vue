@@ -114,7 +114,7 @@ function onImgLoad(index) {
                                     </span>
                                 </div>
                                 <button
-                                    class="text-base-90 hover:text-alert-red"
+                                    class="admin text-base-90 hover:text-alert-red"
                                     @click.prevent="closeModal"
                                 >
                                     <CrossSvg class="w-4 h-4" />
@@ -150,7 +150,7 @@ function onImgLoad(index) {
                                                             ? 'bg-primary-100 text-white'
                                                             : ''
                                                     "
-                                                    class="text-medium w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:text-white rounded-lg"
+                                                    class="admin text-medium w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:text-white rounded-lg"
                                                     @click="
                                                         setSelectedBlockId(null)
                                                     "
@@ -175,7 +175,7 @@ function onImgLoad(index) {
                                                             ? 'bg-primary-100 text-white'
                                                             : ''
                                                     "
-                                                    class="text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white rounded-lg"
+                                                    class="admin text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white rounded-lg"
                                                     @click="
                                                         setSelectedBlockId(
                                                             block.id,
@@ -233,7 +233,7 @@ function onImgLoad(index) {
                                                         {{ blockLayout.name }}
                                                     </div>
                                                     <Button
-                                                        class="py-1.5 px-4 group text-sm flex item-center gap-2"
+                                                        class="admin py-1.5 px-4 group text-sm flex item-center gap-2"
                                                         @click="
                                                             builderStore.addUserPageBlockLayout(
                                                                 blockLayout,
@@ -269,46 +269,46 @@ function onImgLoad(index) {
                                     class="max-w-[250px] xl:max-w-[328px] w-full"
                                 >
                                     <div class="p-6 space-y-6 sticky top-20">
-                                        <SearchField class="!w-full" />
+                                        <SearchField class="!w-full " />
                                         <ul class="space-y-1">
                                             <li>
                                                 <button
-                                                    class="text-medium w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:text-white bg-primary-100 text-white rounded-lg"
+                                                    class="admin text-medium w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:text-white bg-primary-100 text-white rounded-lg"
                                                 >
                                                     All
                                                 </button>
                                             </li>
                                             <li>
                                                 <button
-                                                    class="text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white rounded-lg"
+                                                    class="admin text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white rounded-lg"
                                                 >
                                                     Header
                                                 </button>
                                             </li>
                                             <li>
                                                 <button
-                                                    class="text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white rounded-lg"
+                                                    class="admin text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white rounded-lg"
                                                 >
                                                     Hero
                                                 </button>
                                             </li>
                                             <li>
                                                 <button
-                                                    class="text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white rounded-lg"
+                                                    class="admin text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white rounded-lg"
                                                 >
                                                     Featured Services
                                                 </button>
                                             </li>
                                             <li>
                                                 <button
-                                                    class="text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white rounded-lg"
+                                                    class="admin text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white rounded-lg"
                                                 >
                                                     Trip Collection
                                                 </button>
                                             </li>
                                             <li>
                                                 <button
-                                                    class="text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white rounded-lg"
+                                                    class="admin text-medium font-normal w-full text-left px-4 py-2.5 hover:bg-primary-100 hover:font-medium hover:text-white rounded-lg"
                                                 >
                                                     About
                                                 </button>
@@ -342,7 +342,7 @@ function onImgLoad(index) {
                                                         {Page Name}
                                                     </div>
                                                     <Button
-                                                        class="py-1.5 px-4 group text-sm flex item-center gap-2"
+                                                        class="admin !py-1.5 px-4 group text-sm flex item-center gap-2"
                                                     >
                                                         <span>
                                                             <AddSvg />

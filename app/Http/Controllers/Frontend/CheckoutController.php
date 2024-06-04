@@ -94,8 +94,9 @@ class CheckoutController extends Controller
         }
 
         $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
+        $navigations = agency()->navigationMenuProvider();
 
-        return view('frontend.checkout', compact('paymentGateways', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency'));
+        return view('frontend.checkout', compact('paymentGateways', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations'));
     }
 
     public function store(StoreBookingRequest $request)

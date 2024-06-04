@@ -140,7 +140,7 @@
                     <a href=""
                     target="_blank"
                     href="{{ $post->author->facebook_link }}">
-                        <img class="rounded-full border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px]"
+                        <img class="rounded-full border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px] object-cover"
                              src="{{ $post->author->avatar }}" alt="">
 
                     </a>
