@@ -190,7 +190,7 @@ const fetchTripData = async () => {
 
 watchEffect(() => {
     if (authStore.user.agency_domain && generalTrip.value.slug) {
-        generalTrip.value.tripLink = `${authStore.user.agency_domain}/explore/${
+        generalTrip.value.tripLink = `${authStore.user.agency_domain}/${
             seoData.value.trip ?? ""
         }/${generalTrip.value.slug}/`;
     }
@@ -663,7 +663,7 @@ const dropImagesGallery = ($event) => {
                 <div class="flex-1">
                     <div class="flex items-center">
                         <Input
-                            :value="`${authStore.user.agency_domain}/explore/${
+                            :value="`${authStore.user.agency_domain}/${
                                 seoData.trip ?? ''
                             }/`"
                             class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
@@ -678,7 +678,7 @@ const dropImagesGallery = ($event) => {
                             @change="updateSlugDirectly($event.target.value)"
                         />
                         <a
-                            :href="`${authStore.user.agency_domain}/explore/${
+                            :href="`${authStore.user.agency_domain}/${
                                 seoData.trip ?? ''
                             }/${generalTrip.slug}/`"
                             class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"

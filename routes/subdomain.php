@@ -48,17 +48,17 @@ Route::group(['middleware' => 'sub-domain'], function () {
 
             $searchClass = "App\Livewire\Search";
 
-            Route::get("/explore/$seoTrip", $searchClass);
+            Route::get("/$seoTrip", $searchClass);
 
-            Route::get("/explore/$seoActivity", [ActivityController::class, 'index']);
-            Route::get("/explore/$seoDestination", [DestinationFrontController::class, 'index']);
-            Route::get("/explore/$seoActivity/{activitySlug}", $searchClass);
-            Route::get("/explore/$seoDestination/{destinationSlug}", $searchClass);
-            Route::get("/explore/$seoCategory/{slug}", [PostCategoryController::class, 'index'])->name('category.index');
-            Route::get("/explore/$seoPost", [PostController::class, 'blog'])->name('agency.blog');
-            Route::get('/explore/{slug}', [PageController::class, 'show'])->name('page.show');
+            Route::get("/$seoActivity", [ActivityController::class, 'index']);
+            Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
+            Route::get("/$seoActivity/{activitySlug}", $searchClass);
+            Route::get("/$seoDestination/{destinationSlug}", $searchClass);
+            Route::get("/$seoCategory/{slug}", [PostCategoryController::class, 'index'])->name('category.index');
+            Route::get("/$seoPost", [PostController::class, 'blog'])->name('agency.blog');
+            Route::get('/{slug}', [PageController::class, 'show'])->name('page.show');
         }
-        Route::get('/explore/{trip}/{slug}', [TripFrontController::class, 'customDomainTripDetail'])->name('trip.custom.detail');
+        Route::get('/{trip}/{slug}', [TripFrontController::class, 'customDomainTripDetail'])->name('trip.custom.detail');
     }else{
         if (!app()->runningInConsole()) {
             $agency = agency();
