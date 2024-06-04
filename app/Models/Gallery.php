@@ -22,6 +22,7 @@ class Gallery extends Model
         'width',
         'height',
         'size',
+        'full_path',
     ];
 
     public function user(): BelongsTo

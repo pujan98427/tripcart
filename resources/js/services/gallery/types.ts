@@ -10,6 +10,17 @@ export type Image = {
     created_at: string;
 }
 
+export type ImageValidation = {
+    id: [];
+    title: [];
+    caption: [];
+    alt_text: [];
+    width: [];
+    height: [];
+    size: [];
+    path: [];
+}
+
 export type MediaLayout = {
     grid: boolean;
     list: boolean;
@@ -17,9 +28,9 @@ export type MediaLayout = {
 }
 
 export type ValidationErrorType = {
-    title: Array<string>;
-    caption: Array<string>;
-    path: Array<string>;
-    alt_text: Array<string>;
+    title: [];
+    caption: [];
+    path: [];
+    alt_text: [];
 }
 

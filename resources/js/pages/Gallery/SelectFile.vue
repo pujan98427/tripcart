@@ -9,25 +9,73 @@ import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
 import { computed, onMounted, reactive, ref } from "vue";
 import { useGalleryStore } from "@/store/gallery.store.ts";
-import { Image } from "@/services/gallery/types.ts";
-import useGalleryFunctions from "@/composables/useGalleryFunctions";
+import { Image, ImageValidation } from "@/services/gallery/types.ts";
 import {createToaster} from "@/toast";
-import axios from "axios";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 const toast = createToaster();
 const store = useGalleryStore();
+
+const selectedImages = reactive([]);
+const galleryDirective = reactive({
+    attachmentDetail: false,
+    selectedOption: "library",
+});
 const imageModal = ref(false);
-
-
+const imageInfoSubmitting = ref(false);
+const insertingImage = ref(false);
 const upload_in_progress = ref(false);
 const fileInput = ref(null);
 const growth = ref(0);
 const filesArray = ref([]);
-
 const imageId = ref(null);
-const props = defineProps(["title", "fullHeight"]);
 const imageUrls = ref([]);
 const selectedImage = ref<Image>(null);
+const validationErrors = ref<ImageValidation>(<ImageValidation>{});
+const clickedImage = ref(null);
+const galleryFormData = ref<Image>(<Image>{});
+const galleryImages = computed(() => {
+    return store.getGalleryImages;
+});
+const props = defineProps({
+    title: {
+        type: String,
+        default(){
+            return 'Select Image'
+        }
+    },
+    selectMultiple: {
+        type: Boolean,
+        default(){
+            return false
+        }
+    },
+    fullHeight: {
+        type: Boolean,
+        default(){
+            return true
+        }
+    },
+});
+const emit = defineEmits(["fileSelected"]);
+defineExpose({ openDialog });
+
+function openDialog() {
+    imageModal.value = true;
+}
+
+function closeModal() {
+    document.body.classList.remove("overflow-hidden");
+    imageModal.value = false;
+}
+
+function handleTabChange(event: any) {
+    galleryDirective.selectedOption = event.target.value;
+}
+
+function closeFeaturedImageModal(){
+    closeModal();
+}
 
 const previewImages = () => {
     upload_in_progress.value = true;
@@ -44,42 +92,48 @@ const previewImages = () => {
     }
 };
 
-const removeUploadedImage = (index) => {
+const removeUploadedImage = (index: number) => {
     imageUrls.value.splice(index, 1);
     filesArray.value.splice(index, 1);
 };
 
-const removeUploadedImageDestination = (index) => {
+const removeUploadedImageDestination = (index: number) => {
     selectedImage.value = null;
     removeUploadedImage(index);
-    validationErrors.value.images = [];
+    validationErrors.value = <ImageValidation>{};
 };
 
-const uploadInGallery = () => {
-    return new Promise((resolve, reject) => {
-        const imageFormData = new FormData();
-        filesArray.value.forEach((file) => {
-            imageFormData.append("images[]", file);
-        });
+async function updateImageInformation(){
+    try{
+        imageInfoSubmitting.value = true;
+        const response = await store.dispatchUpdateImageInfo(imageId.value, galleryFormData.value);
+        if(response){
+            await store.dispatchGetGalleryImages();
+            toggleAttachmentDetail(galleryFormData.value);
+            toast.success(response.data.message);
+        }
+    }catch (error) {
+        validationErrors.value = error.response.data.errors;
+    }finally {
+        imageInfoSubmitting.value = false;
+    }
+}
 
-        axios({
-            method: "POST",
-            url: "/gallery/upload-image",
-            data: imageFormData,
-            headers: { "Content-Type": "multipart/form-data" },
-        })
-            .then((response) => {
-                imageUrls.value = [];
-                filesArray.value = [];
-                fileInput.value.value = "";
-                upload_in_progress.value = false;
-                resolve(response);
-            })
-            .catch((error) => {
-                reject(error);
-            });
-    });
+const dropImagesGallery = async (event: DragEvent) => {
+    await imageDrop(event);
+    await uploadFilesInGallery();
 };
+
+async function imageDrop(event: DragEvent) {
+    const files = event.dataTransfer.files;
+
+    for (let i = 0; i < files.length; i++) {
+        if (["image/jpeg", "image/png", "image/jpg"].includes(files[i].type)) {
+            imageUrls.value.push(URL.createObjectURL(files[i]));
+            filesArray.value.push(files[i]);
+        }
+    }
+}
 
 const uploadFilesInGallery = async () => {
     try{
@@ -101,58 +155,21 @@ const uploadFilesInGallery = async () => {
     }
 };
 
-
-function openDialog() {
-    imageModal.value = true;
-}
-
-defineExpose({
-    openDialog
-});
-
-const validationErrors = ref({
-    name: [],
-    is_active: [],
-    description: [],
-    slug: [],
-    images: [],
-});
-function closeModal() {
-    document.body.classList.remove("overflow-hidden");
-    imageModal.value = false;
-}
-
-const galleryDirective = reactive({
-    attachmentDetail: false,
-    selectedOption: "library",
-});
-const galleryImages = computed(() => {
-    return store.getGalleryImages;
-});
-function handleTabChange(event) {
-    galleryDirective.selectedOption = event.target.value;
-}
-const clickedImage = ref(null);
-const galleryFormData = ref<Image>({
-    id: null,
-    title: "",
-    caption: "",
-    alt_text: "",
-    height: "",
-    width: "",
-    size: "",
-    path: "",
-    created_at: "",
-});
-const emit = defineEmits(["fileSelected"]);
-function selectThisImage(image) {
+async function selectThisImage(image: Image) {
+    insertingImage.value = true;
     selectedImage.value = image;
     imageModal.value = false;
     galleryFormData.value = <Image>{};
 
-    emit("fileSelected", selectedImage.value);
+    if (props.selectMultiple){
+        emit("fileSelected", selectedImages);
+    }else{
+        emit("fileSelected", selectedImage.value);
+    }
+    insertingImage.value = false;
 }
-const toggleAttachmentDetail = (image) => {
+
+const toggleAttachmentDetail = (image: Image) => {
     galleryFormData.value.id = image.id;
     galleryFormData.value.title = image.title;
     galleryFormData.value.caption = image.caption;
@@ -163,15 +180,19 @@ const toggleAttachmentDetail = (image) => {
     galleryFormData.value.size = image.size;
     galleryFormData.value.created_at = image.created_at;
     galleryDirective.attachmentDetail = true;
-    imageId.value = image.id;
+
+    const imageIds = image.id;
+    if (props.selectMultiple){
+        if (selectedImages.map((img) => img.id).includes(imageIds)) {
+            let i = selectedImages.map(item => item.id).indexOf(imageIds) // find index of your object
+            selectedImages.splice(i, 1)
+        }else{
+            selectedImages.push(image)
+        }
+    }else{
+        imageId.value = image.id;
+    }
 };
-
-onMounted(() => {
-
-});
-function closeFeaturedImageModal(){
-    closeModal();
-}
 </script>
 
 <template>
@@ -211,20 +232,28 @@ function closeFeaturedImageModal(){
                         <ul class="flex flex-wrap gap-4">
                             <li v-for="(image, key) in galleryImages"
                                 :key="key"
-                                class="  h-full w-full cursor-pointer rounded-xl"
+                                class="h-full w-full cursor-pointer rounded-xl"
                                 :class="galleryDirective.attachmentDetail && imageModal ? 'flex-[1_0_calc(100%_/_8)] max-w-[calc(100%_/_7)]' : 'flex-[1_0_calc(100%_/_10)] max-w-[calc(100%_/_10)]'">
                                 <div class="relative rounded-lg" @click="toggleAttachmentDetail(image)">
-                                    <div class="absolute top-0 right-0 left-0 bottom-0 z-10">
+                                    <div v-if="!props.selectMultiple" class="absolute top-0 right-0 left-0 bottom-0 z-10">
                                         <input name="destinationImage"
-                                               :id="image.id"
+                                               :id="image.id.toString()"
                                                :value="image"
                                                v-model="clickedImage"
                                                class="peer hidden"
                                                type="radio" />
-                                        <label :for="image.id"
+                                        <label :for="image.id.toString()"
                                                class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0"
                                                :class="clickedImage == image.id ? 'border-primary-100 border-[5px] ' : ''"></label>
                                     </div>
+                                    <input
+                                        :id="image.id.toString()"
+                                        :checked="selectedImages.map((img) => img.id).includes(image.id)"
+                                        :value="image"
+                                        class="hidden peer" type="checkbox"
+                                    />
+                                    <label :for="image.id.toString()" class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0"></label>
+
                                     <div class="before:content-[''] before:block before:pt-[70%] rounded-lg">
                                         <div class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden">
                                             <div class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
@@ -274,7 +303,7 @@ function closeFeaturedImageModal(){
                                 </div>
                             </div>
                             <div class="my-6 border-base-30 border-b"></div>
-                            <form @submit.prevent="updateImageInfo">
+                            <form @submit.prevent="updateImageInformation">
                                 <div class="">
                                     <div class="space-y-4">
                                         <div class="">
@@ -283,7 +312,7 @@ function closeFeaturedImageModal(){
                                                    placeholder="Enter Image Alt Text"
                                                    class="w-full mt-1.5"
                                                    v-model="galleryFormData.title" />
-                                            <ValidationError :errors="validationErrors.title" />
+                                            <ValidationError v-if="validationErrors.title" :errors="validationErrors.title" />
                                         </div>
                                         <div class="">
                                             <label for="title" class="text-sm font-medium text-base-100">Alternative Text</label>
@@ -301,7 +330,7 @@ function closeFeaturedImageModal(){
                                                 v-autoResize></textarea>
                                         </div>
                                         <div class="text-right">
-                                            <Button classes="py-[7px] px-6 inline-flex" type="submit">Update</Button>
+                                            <Button classes="py-[7px] px-6 inline-flex" type="submit"><spinner-svg1 class="mr-1 mt-1" v-if="imageInfoSubmitting"/>Update</Button>
                                         </div>
                                     </div>
                                 </div>
@@ -358,7 +387,7 @@ function closeFeaturedImageModal(){
                                         <div class="before:content-[''] before:block before:pt-[70%] rounded-lg">
                                             <div class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden">
                                                 <div class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
-                                                    <img :alt="Preview" v-lazy="{ src: url}" class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"/>
+                                                    <img alt="Preview" v-lazy="{ src: url}" class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"/>
                                                 </div>
                                             </div>
                                         </div>
@@ -373,7 +402,7 @@ function closeFeaturedImageModal(){
         <div class="fixed w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
              v-if="galleryDirective.selectedOption === 'library'">
             <Button classes="py-[7px] px-6 inline-flex"
-                    @click="selectThisImage(galleryFormData)">Insert</Button>
+                    @click="selectThisImage(galleryFormData)"><spinner-svg1 class="mr-1 mt-1" v-if="insertingImage"/>Insert</Button>
         </div>
         <div class="fixed  w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
              v-if="galleryDirective.selectedOption === 'upload' && imageUrls.length > 0">
