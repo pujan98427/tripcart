@@ -4,7 +4,6 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Input from "@/components/Input.vue";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
-import ButtonOutline from "@/components/ButtonOutline.vue";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import Button from "@/components/Button.vue";
 import MultiDelete from "@/components/MultiDelete.vue";
@@ -26,16 +25,14 @@ import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import { useDebounceFn } from "@vueuse/core";
-import { updateImageInfo } from '@/services/gallery';
 import { useGalleryStore } from "@/store/gallery.store.ts";
 import { onMounted, ref, reactive, watch, computed } from "vue";
-import type { Image, MediaLayout, ValidationErrorType } from "@/services/gallery/types.ts";
+import { Image, MediaLayout, ValidationErrorType } from "@/services/gallery/types.ts";
 
 const store = useGalleryStore();
 const toast = createToaster();
 const { imageModal, closeModal, toggleImageModal } = useImageModal();
 const { fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery, imageDrop, upload_in_progress} = useGalleryFunctions();
-
 
 const loading = ref(true);
 const ErrorModal = ref(false);
@@ -44,31 +41,15 @@ const show_delete_modal = ref(false);
 const isAllSelected = ref(false);
 const toggleMedia = ref(false);
 const ImageValidationErrors = ref({});
-const ValidationErrors = ref<ValidationErrorType>({
-    title: [],
-    caption: [],
-    path: [],
-    alt_text: [],
-});
-const formData = ref<Image>({
-    id: null,
-    title: "",
-    caption: "",
-    path: "",
-    size: "",
-    alt_text: "",
-    created_at: "",
-    height: "",
-    width: "",
-});
+const ValidationErrors = ref<ValidationErrorType>(<ValidationErrorType>{});
+const formData = ref<Image>(<Image>{});
 const mediaLayout = reactive<MediaLayout>({
     grid: true,
     list: false,
     bulkSelect: false,
 });
 const gallery_search = ref("");
-const checkedImages = ref([]);
-
+const checkedImages = ref(<Image>[]);
 const galleryImages = computed(() => {
     return store.getGalleryImages;
 });
@@ -79,6 +60,7 @@ async function initData() {
     await store.dispatchGetGalleryImages();
     loading.value = false;
 }
+
 const uploadInGalleryIndex = (): void => {
     uploadInGallery()
         .then((response) => {
@@ -110,7 +92,7 @@ const deleteSelected = (async () => {
     }
 });
 
-const updateImageInfo = (async () => {
+const updateImageInformation = (async () => {
     try{
         await store.dispatchUpdateImageInfo(imageId.value, formData.value)
         toast.success("Image Info updated successfully");
@@ -119,10 +101,12 @@ const updateImageInfo = (async () => {
         toast.error("Unable to update image info.");
     }
 });
+
 const removeUploadedImageIndex = (index): void => {
     removeUploadedImage(index);
     ImageValidationErrors.value = {};
 };
+
 const toggleModalGallery = (image): void => {
     formData.value.title = image.title;
     formData.value.caption = image.caption;
@@ -141,6 +125,7 @@ const toggleModalGallery = (image): void => {
         alt_text: [],
     };
 };
+
 function checkAllGallery() {
     isAllSelected.value = !isAllSelected.value;
 
@@ -154,18 +139,22 @@ function checkAllGallery() {
 const debounceFn = useDebounceFn(() => {
     store.dispatchGetGalleryImages(gallery_search.value);
 });
+
 const cancelDeleteSelected = () => {
     checkedImages.value = [];
     isAllSelected.value = false;
     mediaLayout.bulkSelect = !mediaLayout.bulkSelect;
 };
+
 const toggleDeleteModal = (slug: string): void => {
     show_delete_modal.value = !show_delete_modal.value;
 };
+
 const cancelDelete = (): void => {
     checkedImages.value = [];
     show_delete_modal.value = false;
 };
+
 const confirmDelete = (): void => {
     show_delete_modal.value = false;
     isAllSelected.value = false;
@@ -174,46 +163,56 @@ const confirmDelete = (): void => {
         checkedImages.value = [];
     }
 };
+
 function deleteThisImageFromGallery(imageId) {
     checkedImages.value = [imageId];
     imageModal.value = false;
     show_delete_modal.value = true;
 }
+
 function closeModal2(index) {
     document.body.classList.remove("overflow-hidden");
     removeUploadedImageIndex(index);
     ErrorModal.value = false;
 }
+
 function toggleMediaUpload() {
     toggleMedia.value = true;
 }
+
 function closeUploadModal() {
     toggleMedia.value = false;
 }
+
 const handleMediaBulk = () => {
     mediaLayout.bulkSelect = !mediaLayout.bulkSelect;
     checkedImages.value = [];
 };
+
 function copyUrl() {
     const copyText = document.getElementById("galleryUrl") as HTMLInputElement;
     copyText.select();
     document.execCommand("copy");
     toast.success("URL Copied");
 }
+
 const previewImagesGallery = () => {
     previewImages();
     uploadInGalleryIndex();
 };
+
 const handleListLayout = () => {
     cancelDeleteSelected();
     mediaLayout.grid = false;
     mediaLayout.bulkSelect = false;
     mediaLayout.list = true;
 };
+
 const handleGridLayout = () => {
     mediaLayout.grid = true;
     mediaLayout.list = false;
 };
+
 const dropImagesGallery = ($event) => {
     imageDrop($event);
     uploadInGalleryIndex();
@@ -229,7 +228,6 @@ watch(
 );
 
 </script>
-
 <template>
     <layout>
         <heading />
@@ -254,7 +252,7 @@ watch(
                         </div>
                         <div class="flex items-center gap-3">
                             <Button
-                            :outline="true"
+                                :outline="true"
                                 v-if="mediaLayout.grid"
                                 class="py-[11px] px-5 text-sm min-w-[124px] !inline-block"
                                 :class="mediaLayout.bulkSelect ? 'bg-primary-100 border-primary-100 text-white' : ''"
@@ -262,13 +260,13 @@ watch(
                                 Bulk Select
                             </Button>
                             <Button :outline="true"
-                                class="w-11 h-11 !p-0 flex items-center justify-center !bg-white hover:!text-primary-100"
-                                :class="mediaLayout.list? 'text-primary-100 border-primary-100' : ''"
-                                @click="handleListLayout">
+                                    class="w-11 h-11 !p-0 flex items-center justify-center !bg-white hover:!text-primary-100"
+                                    :class="mediaLayout.list? 'text-primary-100 border-primary-100' : ''"
+                                    @click="handleListLayout">
                                 <ListSvg />
                             </Button>
                             <Button
-                            :outline="true"
+                                :outline="true"
                                 class="w-11 h-11 !p-0 flex items-center justify-center !bg-white hover:!text-primary-100"
                                 :class="mediaLayout.grid ? 'text-primary-100 border-primary-100' : ''"
                                 @click="handleGridLayout">
@@ -583,7 +581,7 @@ watch(
                                     </div>
                                 </div>
                                 <div class="my-6 border-base-30 border-b"></div>
-                                <form @submit.prevent="updateImageInfo">
+                                <form @submit.prevent="updateImageInformation">
                                     <div class="">
                                         <div class="space-y-4">
                                             <div class="">
@@ -768,7 +766,6 @@ watch(
 .pulse-alert {
     -webkit-animation: pulse-shadow-alert 1.5s infinite;
 }
-
 @keyframes pulse-shadow-alert {
     0% {
         -moz-transform: scale(0.9);

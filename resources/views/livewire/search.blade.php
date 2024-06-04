@@ -776,7 +776,7 @@
 
                                                 <div class="md:max-w-[340px] flex-1">
                                                     <h3 class="text-3xl"><a
-                                                            href="{{ '/explore/' . $seoTripSlug . '/' . $trip->slug }}"
+                                                            href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
                                                             class="hover:text-[rgb(var(--primary-color-100))]">{{ $trip->name }}</a>
                                                     </h3>
                                                     {{-- <div class="flex gap-2 items-center mt-2">
@@ -867,7 +867,7 @@
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    <a href="{{ '/explore/' . $seoTripSlug . '/' . $trip->slug }}"
+                                                    <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
                                                        class="mt-4 block w-full text-center py-2.5 group rounded-lg border-2
                                                        text-[rgb(var(--button-font-color))] bg-[rgb(var(--button-bg-color))] border-[rgb(var(--button-border-color))] hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))] hover:border-[rgb(var(--button-hover-border-color))] font-medium transition-all
                                                 ">

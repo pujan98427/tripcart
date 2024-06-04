@@ -4,7 +4,7 @@ import routes from "./routes";
 import { useAuthStore } from "@/store/useAuthStore";
 
 const router = createRouter({
-    history: createWebHistory(),
+    history: createWebHistory("/trip/cart"),
     routes,
 });
 

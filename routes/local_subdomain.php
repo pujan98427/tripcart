@@ -49,13 +49,13 @@ Route::group(['middleware' => 'sub-domain'], function () {
     $searchClass = "App\Livewire\Search";
 
     Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
-    Route::get("/explore/$seoDestination", [DestinationFrontController::class, 'index']);
-    Route::get("/explore/$seoActivity", [ActivityController::class, 'index']);
-    Route::get("/explore/$seoActivity/{activitySlug}", $searchClass);
-    Route::get("/explore/$seoDestination/{destinationSlug}", $searchClass);
-    Route::get("/explore/$seoCategory/{slug}", [PostCategoryController::class, 'index'])->name('category.index');
-    Route::get("/explore/$seoPost", [PostController::class, 'blog'])->name('agency.blog');
+    Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
+    Route::get("/$seoActivity", [ActivityController::class, 'index']);
+    Route::get("/$seoActivity/{activitySlug}", $searchClass);
+    Route::get("/$seoDestination/{destinationSlug}", $searchClass);
+    Route::get("/$seoCategory/{slug}", [PostCategoryController::class, 'index'])->name('category.index');
+    Route::get("/$seoPost", [PostController::class, 'blog'])->name('agency.blog');
 
-    Route::get('/explore/{slug}', [PageController::class, 'show'])->name('page.show'); //it works as route for page and post both
-    Route::get('/explore/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name("trip_and_blog.show");
+    Route::get('/{slug}', [PageController::class, 'show'])->name('page.show'); //it works as route for page and post both
+    Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name("trip_and_blog.show");
 });
