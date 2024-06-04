@@ -38,10 +38,8 @@ export const useAuthStore = defineStore("useAuthStore", () => {
 
     const getUser = () => {
         return new Promise((resolve, reject) => {
-            // eslint-disable-next-line no-undef
             try{
-                fetchData();
-                resolve(user);
+                fetchData().then(r => resolve(user));
             }catch(error){
                 reject(error);
             }

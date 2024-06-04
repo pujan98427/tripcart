@@ -77,6 +77,7 @@ async function updateProfile(){
         usernameResponseMessage.value = null;
         usernameAvailable.value = false;
         toast.success(response.data.message);
+        await authStore.fetchUser();
     }catch (error){
         validationErrors.value = error.response.data.errors;
         toast.error(error.response.data.message);
@@ -153,7 +154,7 @@ onMounted(() => {
         </div>
 
 
-        <select-file ref="selectAvatar" title="Select Avatar" :full-height="true" @file-selected="fileSelection"/>
+        <select-file ref="selectAvatar" title="Select Avatar" @file-selected="fileSelection"/>
         <h2 class="text-3xl text-base-90">Profile</h2>
         <p class="text-base-70 text-sm mt-2">
             Manage settings for your personal profile.

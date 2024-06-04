@@ -11,11 +11,19 @@ import { computed, onMounted, reactive, ref } from "vue";
 import { useGalleryStore } from "@/store/gallery.store.ts";
 import { Image, ImageValidation } from "@/services/gallery/types.ts";
 import {createToaster} from "@/toast";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 const toast = createToaster();
 const store = useGalleryStore();
 
+const selectedImages = reactive([]);
+const galleryDirective = reactive({
+    attachmentDetail: false,
+    selectedOption: "library",
+});
 const imageModal = ref(false);
+const imageInfoSubmitting = ref(false);
+const insertingImage = ref(false);
 const upload_in_progress = ref(false);
 const fileInput = ref(null);
 const growth = ref(0);
@@ -26,14 +34,29 @@ const selectedImage = ref<Image>(null);
 const validationErrors = ref<ImageValidation>(<ImageValidation>{});
 const clickedImage = ref(null);
 const galleryFormData = ref<Image>(<Image>{});
-const galleryDirective = reactive({
-    attachmentDetail: false,
-    selectedOption: "library",
-});
 const galleryImages = computed(() => {
     return store.getGalleryImages;
 });
-const props = defineProps(["title", "fullHeight"]);
+const props = defineProps({
+    title: {
+        type: String,
+        default(){
+            return 'Select Image'
+        }
+    },
+    selectMultiple: {
+        type: Boolean,
+        default(){
+            return false
+        }
+    },
+    fullHeight: {
+        type: Boolean,
+        default(){
+            return true
+        }
+    },
+});
 const emit = defineEmits(["fileSelected"]);
 defineExpose({ openDialog });
 
@@ -46,7 +69,7 @@ function closeModal() {
     imageModal.value = false;
 }
 
-function handleTabChange(event: Event) {
+function handleTabChange(event: any) {
     galleryDirective.selectedOption = event.target.value;
 }
 
@@ -82,12 +105,17 @@ const removeUploadedImageDestination = (index: number) => {
 
 async function updateImageInformation(){
     try{
+        imageInfoSubmitting.value = true;
         const response = await store.dispatchUpdateImageInfo(imageId.value, galleryFormData.value);
-        await store.dispatchGetGalleryImages();
-        toggleAttachmentDetail(galleryFormData.value);
-        toast.success("Image Info updated successfully");
+        if(response){
+            await store.dispatchGetGalleryImages();
+            toggleAttachmentDetail(galleryFormData.value);
+            toast.success(response.data.message);
+        }
     }catch (error) {
         validationErrors.value = error.response.data.errors;
+    }finally {
+        imageInfoSubmitting.value = false;
     }
 }
 
@@ -127,12 +155,18 @@ const uploadFilesInGallery = async () => {
     }
 };
 
-function selectThisImage(image: Image) {
+async function selectThisImage(image: Image) {
+    insertingImage.value = true;
     selectedImage.value = image;
     imageModal.value = false;
     galleryFormData.value = <Image>{};
 
-    emit("fileSelected", selectedImage.value);
+    if (props.selectMultiple){
+        emit("fileSelected", selectedImages);
+    }else{
+        emit("fileSelected", selectedImage.value);
+    }
+    insertingImage.value = false;
 }
 
 const toggleAttachmentDetail = (image: Image) => {
@@ -146,7 +180,18 @@ const toggleAttachmentDetail = (image: Image) => {
     galleryFormData.value.size = image.size;
     galleryFormData.value.created_at = image.created_at;
     galleryDirective.attachmentDetail = true;
-    imageId.value = image.id;
+
+    const imageIds = image.id;
+    if (props.selectMultiple){
+        if (selectedImages.map((img) => img.id).includes(imageIds)) {
+            let i = selectedImages.map(item => item.id).indexOf(imageIds) // find index of your object
+            selectedImages.splice(i, 1)
+        }else{
+            selectedImages.push(image)
+        }
+    }else{
+        imageId.value = image.id;
+    }
 };
 </script>
 
@@ -187,10 +232,10 @@ const toggleAttachmentDetail = (image: Image) => {
                         <ul class="flex flex-wrap gap-4">
                             <li v-for="(image, key) in galleryImages"
                                 :key="key"
-                                class="  h-full w-full cursor-pointer rounded-xl"
+                                class="h-full w-full cursor-pointer rounded-xl"
                                 :class="galleryDirective.attachmentDetail && imageModal ? 'flex-[1_0_calc(100%_/_8)] max-w-[calc(100%_/_7)]' : 'flex-[1_0_calc(100%_/_10)] max-w-[calc(100%_/_10)]'">
                                 <div class="relative rounded-lg" @click="toggleAttachmentDetail(image)">
-                                    <div class="absolute top-0 right-0 left-0 bottom-0 z-10">
+                                    <div v-if="!props.selectMultiple" class="absolute top-0 right-0 left-0 bottom-0 z-10">
                                         <input name="destinationImage"
                                                :id="image.id.toString()"
                                                :value="image"
@@ -201,6 +246,14 @@ const toggleAttachmentDetail = (image: Image) => {
                                                class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0"
                                                :class="clickedImage == image.id ? 'border-primary-100 border-[5px] ' : ''"></label>
                                     </div>
+                                    <input
+                                        :id="image.id.toString()"
+                                        :checked="selectedImages.map((img) => img.id).includes(image.id)"
+                                        :value="image"
+                                        class="hidden peer" type="checkbox"
+                                    />
+                                    <label :for="image.id.toString()" class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0"></label>
+
                                     <div class="before:content-[''] before:block before:pt-[70%] rounded-lg">
                                         <div class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden">
                                             <div class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
@@ -277,7 +330,7 @@ const toggleAttachmentDetail = (image: Image) => {
                                                 v-autoResize></textarea>
                                         </div>
                                         <div class="text-right">
-                                            <Button classes="py-[7px] px-6 inline-flex" type="submit">Update</Button>
+                                            <Button classes="py-[7px] px-6 inline-flex" type="submit"><spinner-svg1 class="mr-1 mt-1" v-if="imageInfoSubmitting"/>Update</Button>
                                         </div>
                                     </div>
                                 </div>
@@ -349,7 +402,7 @@ const toggleAttachmentDetail = (image: Image) => {
         <div class="fixed w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
              v-if="galleryDirective.selectedOption === 'library'">
             <Button classes="py-[7px] px-6 inline-flex"
-                    @click="selectThisImage(galleryFormData)">Insert</Button>
+                    @click="selectThisImage(galleryFormData)"><spinner-svg1 class="mr-1 mt-1" v-if="insertingImage"/>Insert</Button>
         </div>
         <div class="fixed  w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
              v-if="galleryDirective.selectedOption === 'upload' && imageUrls.length > 0">
