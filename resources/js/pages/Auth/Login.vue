@@ -67,8 +67,8 @@ const loginSubmit = async (): Promise<void> => {
                     baseURL: '/',
                 })
                     .then((res: AxiosResponse) => {
-                        router.push({ name: "dashboard" });
                         authStore.fetchUser();
+                        router.push({ name: "dashboard" });
                         router.go(0);
                     })
                     .catch((err: AxiosError) => {

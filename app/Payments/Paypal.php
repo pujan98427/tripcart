@@ -26,13 +26,6 @@ class Paypal extends Payment
 
             $currency = BookingService::getCurrencyCode($this->booking, true);
 
-            if (Route::current()->parameter('account')) {
-                $subdomain = Route::current()->parameter('account');
-            }else{
-                $url = request()->getHttpHost();
-                $agency = Agency::where('custom_domain',"https://$url")->first();
-                $subdomain = $agency->domain;
-            }
             $this->setConfig();
             $this->setProvider();
 
@@ -48,11 +41,11 @@ class Paypal extends Payment
                     "application_context" => [
                         "return_url" => route(
                             'payments.success',
-                            ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
+                            ['paymentId' => encrypt($payment->id)]
                         ),
                         "cancel_url" => route(
                             'payments.cancel',
-                            ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
+                            ['paymentId' => encrypt($payment->id)]
                         ),
                     ],
                     "purchase_units" => [
@@ -69,12 +62,12 @@ class Paypal extends Payment
                     "intent" => "CAPTURE",
                     "application_context" => [
                         "return_url" => route(
-                            'payments.custom.success',
-                            ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
+                            'payments.success',
+                            ['paymentId' => encrypt($payment->id)]
                         ),
                         "cancel_url" => route(
-                            'payments.custom.cancel',
-                            ['account' => $subdomain, 'paymentId' => encrypt($payment->id)]
+                            'payments.cancel',
+                            ['paymentId' => encrypt($payment->id)]
                         ),
                     ],
                     "purchase_units" => [

@@ -36,7 +36,7 @@
 
                 <figure class=" w-full h-full {{ $destination->defaultImage ? '' : 'rounded-3xl ' }}">
                     @if ($destination->defaultImage)
-                        <a  href="{{ ' /' . $seoDestinationSlug . '/' . $destination->slug }}">
+                        <a  href="{{ '/explore/' . $seoDestinationSlug . '/' . $destination->slug }}">
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
@@ -57,7 +57,7 @@
                             <h3 class="text-lg text-white">
                                 <a
                                     class="hover:text-[rgb(var(--primary-color-100))]"
-                                    href="{{ ' /' . $seoDestinationSlug . '/' . $destination->slug }}"
+                                    href="{{ '/explore/' . $seoDestinationSlug . '/' . $destination->slug }}"
                                 >{{ $destination->name }}</a
                                 >
                             </h3>

@@ -55,7 +55,7 @@ class RepeatDateService
             'price' => static::$datePrice,
             'available' => $availability,
             'booking' => static::checkoutURIUsingStatic(
-                static::useStaticAgencyHomePage('', static::$agency),
+                static::useStaticAgencyHomePage(static::$agency),
                 static::$tripSlug,
                 $dateSlug,
                 $startingDate->format('Y-m-d')

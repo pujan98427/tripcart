@@ -44,7 +44,7 @@
         <div class=" w-[min(calc(100%_-_32px),_873px)]  mx-auto pt-8  md:pt-20  text-center">
         <span class="inline-flex items-center justify-center gap-2 mb-2">
             @foreach ($post->postCategories as $postCategory)
-                <a href="{{ route("category.index", ["account"=> $domain, "slug" => $postCategory->slug]) }}/"
+                <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
                    class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm
                 font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{
                 $postCategory->title }}</a>
@@ -57,7 +57,7 @@
                     <span>
                 Written by: <a
                             class="author text-[rgba(var(--base-color-80),1)] hover:text-[rgba(var(--primary-color-100),1)]"
-                            href="{{ route("author.index", ["account"=> $domain, "username" => $post->author->username ??
+                            href="{{ route("author.index", ["username" => $post->author->username ??
                     $post->author->id]) }}/">{{ $post->author->full_name }}</a>
             </span>
                 @endif
@@ -96,13 +96,13 @@
                 @if($previous_post)
                     <div class=" flex-1 ">
 
-                        <a href="{{ route("page.show", ["account" => $domain, "slug" => $previous_post->slug]) }}"
+                        <a href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
                            class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ">
                             <x-svgs.ArrowLeftSvg />
                             Previous
                         </a>
 
-                            <a class="font-semibold text-[rgb(var(--base-color-100))] text-xl max-w-[356px] mt-6 block" href="{{ route("page.show", ["account" => $domain, "slug" => $previous_post->slug]) }}"
+                            <a class="font-semibold text-[rgb(var(--base-color-100))] text-xl max-w-[356px] mt-6 block" href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $previous_post->title }}
                             </a>
@@ -111,7 +111,7 @@
                 @endif
                 @if($next_post)
                     <div class="text-right flex-1 ">
-                        <a href="{{ route("page.show", ["account" => $domain, "slug" => $next_post->slug]) }}"
+                        <a href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
                            class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ml-auto">
                             Next
                             <span class="rotate-180">
@@ -120,7 +120,7 @@
                         </a>
 
 
-                            <a class="font-semibold text-[rgb(var(--base-color-100))] text-xl  max-w-[356px] mt-6 ml-auto block" href="{{ route("page.show", ["account" => $domain, "slug" => $next_post->slug]) }}"
+                            <a class="font-semibold text-[rgb(var(--base-color-100))] text-xl  max-w-[356px] mt-6 ml-auto block" href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $next_post->title}}
                             </a>
@@ -223,7 +223,7 @@
                     <div class="md:max-w-[420px] w-full ">
                         <figure>
                             <a
-                                href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}/"
+                                href="{{ route("page.show", ["slug" => $post->slug]) }}/"
                             >
                                 @if ($post->featured_image)
                                     <img
@@ -247,14 +247,14 @@
                             <div class="">
                             <span class="inline-flex items-center gap-2">
                                  @foreach ($post->postCategories as $postCategory)
-                                    <a href="{{ route("category.index", ["account"=> $domain, "slug" => $postCategory->slug]) }}/"
+                                    <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
                                        class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
                                 @endforeach
                             </span>
                             </div>
                             <h3 class="text-xl mt-4">
                                 <a
-                                    href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug])}}/"
+                                    href="{{ route("page.show", ["slug" => $post->slug])}}/"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                 >
                                     {{ $post->title }}
@@ -262,7 +262,7 @@
                             </h3>
 
                             <a
-                                href="{{ route("page.show", ["account" => $domain, "slug" => $post->slug]) }}/"
+                                href="{{ route("page.show", ["slug" => $post->slug]) }}/"
                                 class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group"
                             >
                                 Read more

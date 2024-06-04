@@ -18,24 +18,35 @@ class SubdomainValidation
      */
     public function handle(Request $request, Closure $next): Response
     {
+        $domain = domainName();
+        if (isDevEnv()) {
+            return $next($request);
+        }
+        $available_domains = [];
         if (Cache::has('available_domains')) {
             $available_domains = Cache::get('available_domains');
-        } else {
-            $available_domains = Agency::pluck('domain')->toArray();
-            Cache::put('available_domains', $available_domains);
         }
-        if (Cache::has('available_custom_domains')) {
-            $available_custom_domains = Cache::get('available_custom_domains');
-        } else {
-            $available_custom_domains = Agency::pluck('custom_domain')->toArray();
-            Cache::put('available_custom_domains', $available_custom_domains);
-        }
-        $domain = $request->route('account');
-        $custom_domain =$request->getHttpHost();
-        if (in_array($domain, $available_domains) || in_array($custom_domain, $available_custom_domains)) {
+
+        if (in_array($domain, $available_domains)) {
             return $next($request);
         } else {
-            return Redirect::to(env('APP_URL'));
+            $agency = Agency::select('domain', 'custom_domain')->filterByDomain()->first();
+            if ($agency) {
+                if ($agency->domain && !empty($agency->domain)) {
+                    array_push($available_domains, trim($agency->domain));
+                }
+                if ($agency->custom_domain && !empty($agency->custom_domain)) {
+                    $protocols = array("http://", "https://");
+                    $custom_domain = str_replace($protocols, "", $agency->custom_domain);
+                    array_push($available_domains, trim($custom_domain));
+                }
+                Cache::put('available_domains', $available_domains);
+                return $next($request);
+            }
+            if (Agency::count()) {
+                return Redirect::to(env('APP_URL'));
+            }
+            return Redirect::to('/login');
         }
     }
 }

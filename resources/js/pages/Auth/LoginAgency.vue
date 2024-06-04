@@ -38,10 +38,11 @@ const agencyError = ref<AgencyErrorInterface>({});
 async function storeAgency(){
     try{
         const response = await storeUserAgency(agency.value);
-        useAuth.fetchUser();
-        router.push({
-            name: 'dashboard',
-        });
+        window.location.href='/dashboard';
+        // useAuth.fetchUser();
+        // router.push({
+        //     name: 'dashboard',
+        // });
     }catch (error){
         if (error.response.status === 422) {
             // @ts-expect-error
