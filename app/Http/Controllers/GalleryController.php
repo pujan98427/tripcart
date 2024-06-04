@@ -62,7 +62,7 @@ class GalleryController extends Controller
             'alt_text'=>$request->alt_text,
         ]);
 
-        return ApiResponse::created();
+        return ApiResponse::success([], "Image information updated");
     }
 
     public function deleteSelectedImages(Request $request): JsonResponse

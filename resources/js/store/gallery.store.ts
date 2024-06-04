@@ -27,6 +27,7 @@ export const useGalleryStore = defineStore("gallery", {
 
         async dispatchUpdateImageInfo(imageId: number, formData: Image) {
             const response = await updateImageInfo(imageId, formData);
+            return response;
             if (response) {
                 toggleImageModal();
             }

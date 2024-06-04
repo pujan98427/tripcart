@@ -8,6 +8,7 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Redirect;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\Route;
 
 class SubdomainValidation
 {
@@ -19,6 +20,10 @@ class SubdomainValidation
     public function handle(Request $request, Closure $next): Response
     {
         $domain = domainName();
+        $routeParameters = Route::current()->parameters();
+        if (isset($routeParameters['slug']) && $routeParameters['slug'] === 'login') {
+            return Redirect::to('/trip/cart/login');
+        }
         if (isDevEnv()) {
             return $next($request);
         }

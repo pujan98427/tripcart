@@ -17,7 +17,7 @@ class ActivityController extends Controller
         $agency = agency();
         $seo = $agency->user->seo;
         $agencyDomainURL = agencyDomainURL();
-        $site_url = "$agencyDomainURL/explore/$seo->activity";
+        $site_url = "$agencyDomainURL/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
         $breadcrumbs = [
             ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
