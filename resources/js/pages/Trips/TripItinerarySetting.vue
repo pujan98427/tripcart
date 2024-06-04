@@ -409,7 +409,7 @@ const dropImagesGallery = ($event) => {
                                 <label
                                     for="email_address"
                                     class="text-sm font-semibold text-base-100"
-                                    >Day</label
+                                    > {{generalTrip.duration_type}} </label
                                 >
                             </div>
                             <div class="flex items-center gap-1.5">
