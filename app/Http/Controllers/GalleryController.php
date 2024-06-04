@@ -4,7 +4,6 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\GalleryInfoRequest;
 use App\Http\Requests\ImageGalleryRequest;
-use App\Http\Resources\GalleryImageResource;
 use App\Http\Resources\GalleryResource;
 use App\Models\Gallery;
 use App\Response\ApiResponse;
@@ -26,7 +25,7 @@ class GalleryController extends Controller
 
     public function getImages(): AnonymousResourceCollection
     {
-        return GalleryImageResource::collection(
+        return GalleryResource::collection(
             Gallery::query()->select(['id', 'image','caption','title','alt_text','width','height','size','created_at'])->where('user_id', auth()->id())->get()
         );
     }
