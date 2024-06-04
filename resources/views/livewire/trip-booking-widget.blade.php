@@ -12,7 +12,7 @@
     <div class="">
         <div class="">
             <span class="text-xl font-semibold mb-1"> From <del
-                        class="text-[rgb(var(--base-color-40))]">{{$currency}}{{$pricing['starting_price']}}</del></span>
+                        class="text-[rgba(var(--base-color-70),0.4)]">{{$currency}}{{$pricing['starting_price']}}</del></span>
             <strong class="text-5xl block">{{$currency}}{{$pricing['discount_price']}}</strong>
         </div>
         {{-- <div class="">
@@ -46,7 +46,7 @@
         </li>
         {{-- @endfor --}}
     </ul>
-    <a  href='#availability' class="rounded-lg py-3 w-full px-4 mt-6 lg:uppercase capitalize  inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group   text-[rgb(var(--white-color))]  bg-gradient-custom font-medium transition-all   ">
+    <a  href='#availability' class="rounded-lg py-3 w-full px-4 mt-6 lg:uppercase capitalize  inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group  border-2 text-[rgb(var(--button-font-color))] bg-[rgb(var(--button-bg-color))] border-[rgb(var(--button-border-color))] hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))] hover:border-[rgb(var(--button-hover-border-color))] font-medium transition-all   ">
         Choose your date
     </a>
     <x-button-primary-blue type="button" id="trip-inquire"

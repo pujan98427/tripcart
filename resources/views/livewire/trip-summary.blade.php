@@ -52,11 +52,11 @@
             <div class="flex r justify-between gap-4 ">
                 <label class="max-w-[210px] w-full leading-[1.5]" for="">
                     Base Price
-                    <span class="text-base-70">{{ $this->totalTraveller }}</span>
+                    <span>{{ $this->totalTraveller }}</span>
                     @foreach ($initialPriceForReference as $price)
                         @if($travellerDetail[$price['category']] > 0)
                             <div class="text-sm" wire:key="{{ strtolower($price['label']) }}">
-                                <div class="text-base-70 pt-1">
+                                <div>
                                     <span>
                                         {{ $travellerDetail[$price['category']]}}
                                     </span>
