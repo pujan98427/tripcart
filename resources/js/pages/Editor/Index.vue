@@ -1373,7 +1373,7 @@ watch(globalSettings, (newData) => {
                     class="fixed w-full z-10 left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right border-t border-base-30 pr-16"
                     v-if="galleryDirective.selectedOption === 'library'"
                 >
-                    <Button classes="py-[7px] px-6 inline-flex">Insert </Button>
+                    <Button classes="py-[7px] px-6 inline-flex" >Insert </Button>
                 </div>
             </Modal>
         </transition>

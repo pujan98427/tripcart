@@ -34,7 +34,8 @@ class PaymentController extends Controller
 
     public function fail(string $domain): View
     {
-        return view('frontend.payment.fail', ['home' => route('agency.home', ['account' => $domain])]);
+        $navigations = Agency::where('domain', $domain)->first()->navigationMenuProvider();
+        return view('frontend.payment.fail', ['home' => route('agency.home', ['account' => $domain]),'navigations' => $navigations]);
     }
 
     public function customDomainFail(): View
@@ -42,7 +43,8 @@ class PaymentController extends Controller
         $url = request()->getHttpHost();
         $agency = Agency::where('custom_domain',"https://$url")->first();
         $domain = $agency->domain;
-        return view('frontend.payment.fail', ['home' => route('agency.custom.home', ['account' => $domain])]);
+        $navigations = $agency->navigationMenuProvider();
+        return view('frontend.payment.fail', ['home' => route('agency.custom.home', ['account' => $domain]),'navigations' => $navigations]);
     }
 
     public function cancel(string $domain, Payment $payment, Request $request): View
@@ -59,12 +61,14 @@ class PaymentController extends Controller
         } elseif ($this->paymentService->cancelPayment($payment)) {
             $message = 'Your payment has been cancelled';
         }
+        $navigations = Agency::where('domain', $domain)->first()->navigationMenuProvider();
 
         return view('frontend.payment.cancel', [
             'payment' => $payment,
             'message' => $message,
             'checkout' => $checkoutURI,
-            'home' => $this->useAgencyHomePage($domain)
+            'home' => $this->useAgencyHomePage($domain),
+            'navigations' => $navigations
         ]);
     }
     public function customDomainCancel(Payment $payment, Request $request): View
@@ -72,6 +76,7 @@ class PaymentController extends Controller
         $url = request()->getHttpHost();
         $agency = Agency::where('custom_domain',"https://$url")->first();
         $domain = $agency->domain;
+        $navigations = $agency->navigationMenuProvider();
         $checkoutURI = route('trip.custom.detail', [
             'account' => $domain,
             'trip' => $payment->booking->user->seo->trip,
@@ -89,7 +94,8 @@ class PaymentController extends Controller
             'payment' => $payment,
             'message' => $message,
             'checkout' => $checkoutURI,
-            'home' => $this->useAgencyHomePage($domain)
+            'home' => $this->useAgencyHomePage($domain),
+            'navigations' => $navigations
         ]);
     }
 
@@ -139,6 +145,7 @@ class PaymentController extends Controller
         $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->first('name');
 
         $currency = $agency->currency;
+        $navigations = $agency->navigationMenuProvider();
 
         if ($paymentDetail) {
             ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentProcessor->name,$booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $currency);
@@ -151,6 +158,7 @@ class PaymentController extends Controller
                 'travellerSum' => $travellerSumAmount,
                 'extraServiceSum' => $extraServiceSumAmount,
                 'currency' => $currency,
+                'navigations' => $navigations
             ]);
         }
         return redirect()->to(route('payments.fail', ['account' => $domain]));
@@ -205,6 +213,7 @@ class PaymentController extends Controller
         $paymentProcessor = PaymentGateway::where('id', $paymentDetail->payment_gateway_id)->first('name');
 
         $currency = $agency->currency;
+        $navigations =$agency->navigationMenuProvider();
 
         if ($paymentDetail) {
             ProcessSequenceEntriesJob::dispatch($booking->id, Booking::class, $agency->user_id, $booking->travellers->first()->full_name, $booking->travellers->first()->email, $paymentProcessor->name,$booking->starts_at, $endsOn, $trip->toArray(), $travellerSumAmount, $extraServiceSumAmount, $currency);
@@ -217,6 +226,7 @@ class PaymentController extends Controller
                 'travellerSum' => $travellerSumAmount,
                 'extraServiceSum' => $extraServiceSumAmount,
                 'currency' => $currency,
+                'navigations' => $navigations
             ]);
         }
         return redirect()->to(route('payments.custom.fail', ['account' => $domain]));
