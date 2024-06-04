@@ -52,31 +52,6 @@ class PageController extends Controller
         return view('organization.home_builder', compact('domain', 'navigations', 'renderedHtmlComponents'));
     }
 
-    public function customDomainBlog(Request $request): View|RedirectResponse
-    {
-        $agency = Agency::with([
-            'defaultOfManyMenu' => fn ($q) => $q->with([
-                'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id'),
-            ]),
-        ])->filterByDomain()->first();
-        $navigations = $agency->navigationMenuProvider();
-        $seo = $agency->user->seo;
-        $home_page_url = $this->useAgencyHomePage($agency);
-        $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $breadcrumbs = [
-            [
-                'url'   => $home_page_url,
-                'label' => $seo->homepage_label ?: 'Home',
-            ],
-            [
-                'url'   => null,
-                'label' => "Blog",
-            ],
-        ];
-
-        return view('livewire.blogs', compact('navigations', 'breadcrumb_settings', 'breadcrumbs'));
-    }
-
     public function show($slug)
     {
         $agency = agency();
@@ -94,20 +69,14 @@ class PageController extends Controller
             ->first();
 
         if ($page) {
-<<<<<<< HEAD
-            $breadcrumbs = [
-                ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-                ['url' => '#', 'label' => $page->title],
-            ];
-=======
             if ($page->parent){
                 //check if url has parent slug/child slug format
                 if (!\request()->route("trip")){
                     abort(404);
                 }
                 $breadcrumbs = [
-                    ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
-                    ['url' => route("page.show", [$domain, $page->parent->slug]), 'label' => $page->parent->title],
+                    ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
+                    ['url' => route("page.show", [$page->parent->slug]), 'label' => $page->parent->title],
                     ['url' => '#', 'label' => $page->title],
                 ];
             } else {
@@ -116,11 +85,10 @@ class PageController extends Controller
                     abort(404);
                 }
                 $breadcrumbs = [
-                    ['url' => "https://$domain.$url", 'label' => $seo->homepage_label ?: 'Home'],
+                    ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
                     ['url' => '#', 'label' => $page->title],
                 ];
             }
->>>>>>> a226e92e834df737d4cb57b524b1ad4888086de5
 
             $description = json_decode($page->description, true);
             $page->blocks = (is_array($description) && count($description)) ? $description["blocks"] : [];
