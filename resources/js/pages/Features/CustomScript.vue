@@ -1,0 +1,89 @@
+<script setup lang="ts">
+import TableLoader from "@/components/TableLoader.vue";
+import Header from "@/components/Header.vue";
+import Layout from "@/layouts/Layout.vue";
+import { onMounted, ref, watch } from "vue";
+import Button from "@/components/Button.vue";
+import ReverseRightSvg from "@/svgs/ReverseRightSvg.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+</script>
+
+<template>
+    <Layout>
+        <Header />
+        <main class="">
+            <AsideMenu />
+            <section class="pl-[298px]">
+                <div class="max-w-[1200px] p-8 bg-white ml-auto 2xl:mx-auto">
+                    <div class="">
+                        <button>Back to Features</button>
+                        <div
+                            class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "
+                        ></div>
+                        <h2 class="text-3xl text-base-90">Features</h2>
+
+                        <p class="text-base-70 text-sm mt-2">
+                            Add powerful features to your website.
+                        </p>
+                        <div
+                            class="border-t border-base-30 my-6 w-[calc(100%_+_64px)] -ml-[32px]"
+                        ></div>
+
+                        <div class="grid gap-5 lg:grid-cols-3">
+                            <!-- //redirection -->
+                            <div class="border border-base-30  rounded-lg">
+                                <div class="p-4">
+                                    <ReverseRightSvg />
+                                    <h3 class="  mt-2">Redirection</h3>
+                                    <p class="mt-2 text-sm text-base-70">Easily manage the redirection for your website to fix errors and boosts site ranking.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
+                                
+                                <div class="flex items-center justify-between p-4">
+                                    <SwitchToggle /> 
+                                    <Button :outline="true" >Configure</Button>
+
+                                </div>
+                            </div>
+                            <!-- //Custom Scripts -->
+                            <div class="border border-base-30  rounded-lg">
+                                <div class="p-4">
+                                    <ReverseRightSvg />
+                                    <h3 class="  mt-2">Custom Scripts</h3>
+                                    <p class="mt-2 text-sm text-base-70">Add custom scripts to header, body and footer of your website.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
+                                
+                                <div class="flex items-center justify-between p-4">
+                                    <SwitchToggle /> 
+                                    <Button :outline="true" >Configure</Button>
+
+                                </div>
+                            </div>
+                            <!-- //Custom Scripts -->
+                            <div class="border border-base-30  rounded-lg">
+                                <div class="p-4">
+                                    <ReverseRightSvg />
+                                    <h3 class="  mt-2">Custom CSS</h3>
+                                    <p class="mt-2 text-sm text-base-70">Add custom CSS to override your site's default styling.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
+                                
+                                <div class="flex items-center justify-between p-4">
+                                    <SwitchToggle /> 
+                                    <Button :outline="true" >Configure</Button>
+
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </Layout>
+</template>
+<style scoped>
+
+</style>
