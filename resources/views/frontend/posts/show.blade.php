@@ -252,7 +252,7 @@
                                 @endforeach
                             </span>
                             </div>
-                            <h3 class="text-xl mt-4">
+                            <h3 class="text-xl mt-4 break-words">
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug])}}/"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
