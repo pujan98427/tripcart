@@ -252,6 +252,11 @@ const updatePage = (): void => {
     Api()
         .put(`/blog-pages/${slug.value}`, { ...formData.value })
         .then((response: AxiosResponse) => {
+            router.push({
+                name: "update-blog-page",
+                params: { slug: formData.value.slug }
+            });
+            slug.value = formData.value.slug;
             fetchBlogPage(slug.value);
             toast.success("Updated successfully");
         })

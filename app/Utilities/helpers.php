@@ -1,0 +1,101 @@
+<?php
+
+use App\Models\Agency;
+use Illuminate\Support\Facades\Schema;
+
+
+if (!function_exists('defaultHeaderLink')) {
+    function defaultHeaderLink($link = '')
+    {
+        $skipExploreLinks = ['/'];
+        if (!in_array($link, $skipExploreLinks)) {
+            return str_replace('//', '/', "/explore/$link");
+        }
+        return $link;
+    }
+}
+if (!function_exists('hostOrigin')) {
+    function hostOrigin()
+    {
+        return request()->getSchemeAndHttpHost();
+    }
+}
+
+if (!function_exists('domain')) {
+    function domain()
+    {
+        $host = hostOrigin();
+        $protocols = array("http://", "https://");
+        return $host = str_replace($protocols, "", $host);
+    }
+}
+
+if (!function_exists('userDomain')) {
+    function userDomain()
+    {
+        if (auth()->check()) {
+            $agency = auth()->user()->agency;
+            if ($agency->has_custom_domain == true && $agency->custom_domain) {
+                return $agency->custom_domain;
+            }
+            return "https://" . $agency->domain . '.' . env('HOSTING_DOMAIN_URL');
+        }
+        return hostOrigin();
+    }
+}
+
+if (!function_exists('domainName')) {
+    function domainName()
+    {
+        $domaineExploded = explode('.', domain());
+        return count($domaineExploded) === 3 ? $domaineExploded[0] : domain();
+    }
+}
+if (!function_exists('isDomain')) {
+    function isDomain()
+    {
+        return count(explode('.', domain())) === 3;
+    }
+}
+
+if (!function_exists('agency')) {
+    function agency()
+    {
+        if (Schema::hasTable('agencies')) {
+            return Agency::filterByDomain()->first();
+        }
+    }
+}
+if (!function_exists('agencyDomain')) {
+    function agencyDomain($agency = [])
+    {
+        if (!$agency) {
+            $agency =  Agency::filterByDomain()->first();
+        }
+        if ($agency) {
+            return $agency->domain ?? str_replace(array("http://", "https://"), "", $agency->custom_domain);
+        }
+        return domainName();
+    }
+}
+if (!function_exists('agencyDomainURL')) {
+    function agencyDomainURL($agency = [])
+    {
+        $url = hostOrigin();
+        if ($agency = agency()) {
+            if ($agency->has_custom_domain == true && $agency->custom_domain) {
+                $url =  $agency->custom_domain;
+            } else {
+                $url =  "https://" . $agency->domain . '.' . env('HOSTING_DOMAIN_URL');
+            }
+        }
+        return $url;
+    }
+}
+if (!function_exists('isDevEnv')) {
+    function isDevEnv()
+    {
+        $domain = domainName();
+        return str_contains($domain, '127.') || str_contains($domain, 'localhost') || str_contains($domain, '.local') || str_contains($domain, '.test');
+    }
+}

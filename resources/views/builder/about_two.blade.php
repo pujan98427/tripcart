@@ -29,7 +29,7 @@
 <div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative about-section" alignment="{{$style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : 'left'}}">
     <div class="bg-primary-10 mx-5 rounded-[32px] py-6 md:py-14">
         <div
-            class="container-1320 mx-auto flex items-center about-section-alignment  gap-10 md:gap-24"
+            class="container-1320 mx-auto flex items-center about-section-alignment flex-col md:flex-row  gap-10 md:gap-24"
         >
             <div class="flex-1">
                 <h2 class="text-[clamp(28px,45.07vw,_var(--titleFontSize))]/[1.3]">
@@ -69,7 +69,7 @@
                         alt="{{$layout_settings[0]->options->image->value->alt_text}}"
                     />
                 @else
-                    <div class=" bg-[rgba(var(--primary-color-20),1)] md:h-[450px] w-full  object-cover rounded-3xl" ></div>
+                    <div class=" bg-[rgb(var(--primary-color-20))] md:h-[450px] w-full  object-cover rounded-3xl" ></div>
                 @endif
 
             </figure>

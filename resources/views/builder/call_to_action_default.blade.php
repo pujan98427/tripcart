@@ -31,7 +31,7 @@
               <div class="relative container-1320 mx-auto    py-32 text-center">
                 <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                 <div class="relative   max-w-[874px]    cta-alignment " style="">
-                    <h2 class="text-[clamp(28px,0.7896rem_+_2.0033vw,_var(--titleFontSize))]/[1.3] text-[rgb(var(--white-color))]">
+                    <h2 class="text-[clamp(28px,45.07vw,_var(--titleFontSize))]/[1.3] text-[rgb(var(--white-color))]">
                         {{ $layout_settings && $layout_settings[2] && $layout_settings[2]->value ? $layout_settings[2]->value : "Embark on Your Next Adventure: Where Every Journey Begins!" }}
                     </h2>
                     <div class="space-y-6 mt-6 text-[rgb(var(--white-color))]  text-lg">

@@ -49,13 +49,7 @@ class Header extends Component
 
     public function mount($navigations): void
     {
-        $domain = request()->route('account');
-        if ($domain) {
-            $agency = Agency::where('domain', $domain)->first();
-        }else{
-            $url = request()->getHttpHost();
-            $agency = Agency::where('custom_domain', "https://$url")->first();
-        }
+        $agency = agency();
         //query to get userpageblock where user id is of auth user and blocklayout is of footer
         $userPageBlock = UserPageBlock::where('user_id', $agency->user_id)
             ->whereHas('blockLayout', function ($query) {

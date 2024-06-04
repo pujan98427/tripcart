@@ -11,6 +11,9 @@ export const useAuthStore = defineStore("useAuthStore", () => {
     const user = ref<Profile>(<Profile>{});
 
     const isAuthenticated = computed(() => {
+        if (localStorage.getItem('isAuthenticated')) {
+            return [true,'true'].includes(localStorage.getItem('isAuthenticated'));
+        }
         return authenticated.value;
     });
 
@@ -19,10 +22,16 @@ export const useAuthStore = defineStore("useAuthStore", () => {
     });
 
     const isVerified = computed(() => {
+        if (localStorage.getItem('isVerified')) {
+            return [true,'true'].includes(localStorage.getItem('isVerified'));
+        }
         return user.value.email_verified;
     });
 
     const isAgencyConfigured = computed(() => {
+        if (localStorage.getItem('isAgencyConfigured')) {
+            return [true,'true'].includes(localStorage.getItem('isAgencyConfigured'));
+        }
         return user.value.agency_configured;
     });
 
@@ -59,8 +68,16 @@ export const useAuthStore = defineStore("useAuthStore", () => {
                 user.value = response.data.data;
                 authenticated.value = true;
                 fetched.value = true;
+                localStorage.setItem('isAuthenticated','true');
+                let isVerified = response?.data?.data?.email_verified??false;
+                localStorage.setItem('isVerified',isVerified.toString());
+                let isAgencyConfigured = response?.data?.data?.agency_configured??false;
+                localStorage.setItem('isAgencyConfigured',isAgencyConfigured.toString());
+            }else{
+                clearAuthLocalStates();
             }
         }catch (error){
+            clearAuthLocalStates();
             console.log(error);
         }
     }
@@ -75,6 +92,13 @@ export const useAuthStore = defineStore("useAuthStore", () => {
             currency: "",
             agency_domain: "",
         };
+        clearAuthLocalStates();
+    }
+
+    function clearAuthLocalStates(){
+        localStorage.removeItem('isAuthenticated');
+        localStorage.removeItem('isVerified');
+        localStorage.removeItem('isAgencyConfigured');
     }
 
     return {

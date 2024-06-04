@@ -22,7 +22,7 @@
                 class="relative group ">
                 <figure class="md:group-hover:scale-y-[0.9] rounded-lg overflow-hidden md:origin-top md:scale-100 duration-300 transition-all ease-in-out flex items-center justify-center md:min-h-[280px]">
                     @if ($destination->defaultImage)
-                    <a  href="{{ ' /' . $seoDestinationSlug . '/' . $destination->slug }}">
+                    <a  href="{{ '/explore/' . $seoDestinationSlug . '/' . $destination->slug }}">
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
@@ -45,7 +45,7 @@
                             <h3 class="text-2xl text-base-100">
                                 <a
                                     class="hover:text-[rgb(var(--primary-color-100))]"
-                                    href="{{ ' /' . $seoDestinationSlug . '/' . $destination->slug }}"
+                                    href="{{ '/explore/' . $seoDestinationSlug . '/' . $destination->slug }}"
                                 >{{ $destination->name }}</a
                                 >
                             </h3>
@@ -59,7 +59,7 @@
                         >
                             <a
                                 class="inline-block rounded-lg py-[7px] px-6 group text-[rgb(var(--button-font-color))] bg-[rgb(var(--button-bg-color))] border-[rgb(var(--button-border-color))] hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))] hover:border-[rgb(var(--button-hover-border-color))] border-2 font-medium transition-all"
-                                href="{{ ' /' . $seoDestinationSlug . '/' . $destination->slug }}"
+                                href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}"
                             >{{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:"Explore All Tours" }}</a
                             >
                         </div>

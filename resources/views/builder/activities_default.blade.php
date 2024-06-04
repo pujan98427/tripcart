@@ -40,7 +40,7 @@
                     <h3 class="text-2xl">
                         <a
                             class="hover:text-[rgb(var(--primary-color-100))]"
-                            href="{{ ' /' . $seoActivitySlug . '/' . $activity->slug }}"
+                            href="{{ '/explore/' . $seoActivitySlug . '/' . $activity->slug }}"
                         >{{ $activity->name }}
                         </a>
                     </h3>

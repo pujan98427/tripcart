@@ -186,7 +186,7 @@ const getDestinationsData = async () => {
                             :src="destination.image"
                             alt=""
                             v-if="destination.image"
-                            class="rounded-lg aspect-video md:aspect-square w-full h-full object-cover "
+                            class="rounded-lg aspect-video md:aspect-square object-cover w-full h-full"
                         />
                         <div class="rounded-lg bg-[rgb(var(--primary-color-20))]  aspect-video md:aspect-square" v-else></div>
                     </figure>
