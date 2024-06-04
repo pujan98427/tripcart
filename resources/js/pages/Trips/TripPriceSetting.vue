@@ -506,6 +506,7 @@ function errorMessage(
                                                 v-for="(
                                                     discount, discountIndex
                                                 ) in price.discounts"
+                                                :key="discountIndex"
                                             >
                                                 <Input
                                                     v-model="discount.min"
@@ -549,7 +550,8 @@ function errorMessage(
                                         <div class="space-y-4">
                                             <div
                                                 class="flex items-center"
-                                                v-for="discount in price.discounts"
+                                                v-for="(discount, discountIndex) in price.discounts"
+                                                :key="discountIndex"
                                             >
                                                 <Input
                                                     v-model="discount.amount"

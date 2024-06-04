@@ -81,7 +81,7 @@ onUnmounted(() => {
 <template>
     <div class="">
         <div class="  ">
-            <form @submit.prevent="createIncludeExcludes">
+            <form @submit.prevent="createIncludeExcludes" class="include-exclude">
                 <div class="space-y-6">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
@@ -202,3 +202,9 @@ onUnmounted(() => {
         </div>
     </div>
 </template>
+
+<style>
+.include-exclude .ce-toolbar__plus{
+    display: none;
+}
+</style>
