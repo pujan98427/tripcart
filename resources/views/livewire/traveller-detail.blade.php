@@ -28,11 +28,11 @@
                         <input placeholder="First Name" type="text"
                                name="person[{{ $loop->index }}][firstName]"
                                form="checkout-form"
-                               class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-70))] placeholder-[rgb(var(--base-color-70))] w-full text-sm pl-4" />
+                               class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-70))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-sm pl-4" />
                         <input placeholder="Last Name" type="text"
                                name="person[{{ $loop->index }}][lastName]"
                                form="checkout-form"
-                               class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-70))] placeholder-[rgb(var(--base-color-70))] w-full text-sm pl-4" />
+                               class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-70))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-sm pl-4" />
                     </div>
                 </div>
                 @if ($traveller === $this->primary_category && $loop->index == 0)
@@ -43,14 +43,14 @@
                             <input placeholder="Email Address" type="email"
                                    name="person[{{ $loop->index }}][email]"
                                    form="checkout-form"
-                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-70))] placeholder-[rgb(var(--base-color-70))] pl-4" />
+                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-70))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                         </div>
                         <div class="space-y-3 flex-1">
                             <label class="font-semibold ">Phone Number <span class="text-alert-red">*</span></label>
                             <input placeholder="+1 1234567890" type="text"
                                    name="person[{{ $loop->index }}][phone]"
                                    form="checkout-form"
-                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-70))] placeholder-[rgb(var(--base-color-70))] pl-4" />
+                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-70))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                         </div>
                     </div>
                 @endif
@@ -61,15 +61,15 @@
                             <input placeholder="DD" type="number"
                                    name="person[{{ $loop->index }}][dob_day]"
                                    form="checkout-form"
-                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-70))] placeholder-[rgb(var(--base-color-70))] pl-4" />
+                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-70))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                             <input placeholder="MM" type="number"
                                    name="person[{{ $loop->index }}][dob_month]"
                                    form="checkout-form"
-                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-70))] placeholder-[rgb(var(--base-color-70))] pl-4" />
+                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-70))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                             <input placeholder="YYYY" type="number"
                                    name="person[{{ $loop->index }}][dob_year]"
                                    form="checkout-form"
-                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-70))] placeholder-[rgb(var(--base-color-70))] pl-4" />
+                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-70))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                         </div>
 
                     </div>
