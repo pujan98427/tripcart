@@ -280,7 +280,7 @@ const isAllChecked = computed(() => {
                                             Date Added
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-xs"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-right font-medium text-xs"
                                         >
                                             Actions
                                         </th>
@@ -377,7 +377,7 @@ const isAllChecked = computed(() => {
                                                     </span>
                                                 </td>
                                                 <td
-                                                    class="px-6 py-4 whitespace-nowrap text-center"
+                                                    class="px-6 py-4 whitespace-nowrap text-right"
                                                 >
                                                     <span class="space-x-4">
                                                         <a
