@@ -50,22 +50,20 @@
         @endif
         <div class="space-y-8" >
             @foreach ($posts as $index=>$post)
-                <div class="flex items-center ">
-                    @if ($index!==0)
-                       
-                            <figure class="max-w-[202px] h-[135px] rounded-2xl overflow-hidden {{$post->featured_image?'':'w-full'}}">
-                                @if ($post->featured_image)
-                                <img
-                                    src="{{ $post->featured_image }}"
-                                    class="rounded-t-2xl" alt="{{ $post->title }}">
-                                    @else
-                                    <div
-                                    class="w-full rounded-2xl bg-[rgba(var(--primary-color-20),1)] h-full"
-                                   
-                                ></div>
-                                @endif
-                            </figure>
-                        
+                @if ($index!==0)
+                    <div class="flex items-center ">
+                        <figure class="max-w-[202px] h-[135px] rounded-2xl overflow-hidden {{$post->featured_image?'':'w-full'}}">
+                            @if ($post->featured_image)
+                            <img
+                                src="{{ $post->featured_image }}"
+                                class="rounded-t-2xl" alt="{{ $post->title }}">
+                                @else
+                                <div
+                                class="w-full rounded-2xl bg-[rgba(var(--primary-color-20),1)] h-full"
+                                
+                            ></div>
+                            @endif
+                        </figure>
                         <div class="px-6">
                             <div class=" inline-flex items-center gap-6">
                                 <span class="inline-flex items-center gap-2">
@@ -82,8 +80,8 @@
                                 </a>
                             </h2>
                         </div>
-                    @endif
-                </div>
+                    </div>
+                @endif
             @endforeach
         </div>
     </div>
