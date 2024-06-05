@@ -8,6 +8,9 @@ import { ref, onMounted } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 import {getBookingBySlug} from "@/services/booking";
+import VueDatePicker from "@vuepic/vue-datepicker";
+import "@vuepic/vue-datepicker/dist/main.css";
+import Input from "@/components/Input.vue";
 
 const location = useRoute();
 const router = useRouter();
@@ -271,6 +274,18 @@ function goBack(): void {
                         </div>
                     </div>
                     <div class="border-t border-base-30"></div>
+
+
+                    <h3 class="text-xl">Everest Base Camp Trek -  8 Days</h3>
+                    <form action="">
+                        <div class="">
+                            <div class="">
+                                <label for="name" class="text-base-70">Full Name</label>
+                               
+
+                            </div>
+                        </div>
+                    </form>
                 </div>
             </section>
         </main>
