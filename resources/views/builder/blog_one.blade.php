@@ -22,7 +22,7 @@
                                 class="rounded-t-2xl" alt="{{ $posts->first()->title }}">
                         @else
                             <div
-                                class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                                class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
                             ></div>
                         @endif
                         <div class="absolute top-6 left-6">
@@ -50,26 +50,25 @@
         @endif
         <div class="space-y-8" >
             @foreach ($posts as $index=>$post)
-                <div class="flex items-center ">
-                    @if ($index!==0)
-                        @if ($post->featured_image)
-                            <figure class="max-w-[202px]">
-                                <img
-                                    src="{{ $post->featured_image }}"
-                                    class="rounded-t-2xl" alt="{{ $post->title }}">
-                            </figure>
-                        @else
-                            <figure class="max-w-[202px] h-[200px] w-full">
+                @if ($index!==0)
+                    <div class="flex items-center ">
+                        <figure class="max-w-[202px] h-[135px] rounded-2xl overflow-hidden {{$post->featured_image?'':'w-full'}}">
+                            @if ($post->featured_image)
+                            <img
+                                src="{{ $post->featured_image }}"
+                                class="rounded-t-2xl" alt="{{ $post->title }}">
+                                @else
                                 <div
-                                    class="w-full rounded-t-lg bg-[rgba(var(--primary-color-20),1)] h-full"
-                                ></div>
-                            </figure>
-                        @endif
+                                class="w-full rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] h-full"
+                                
+                            ></div>
+                            @endif
+                        </figure>
                         <div class="px-6">
                             <div class=" inline-flex items-center gap-6">
                                 <span class="inline-flex items-center gap-2">
                                     @foreach ($post->postCategories as $category)
-                                        <a href="{{ route("category.index", ["slug" => $category->slug]) }}/" class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">
+                                        <a href="{{ route("category.index", ["slug" => $category->slug]) }}/" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">
                                             {{ $category->title }}
                                         </a>
                                     @endforeach
@@ -81,8 +80,8 @@
                                 </a>
                             </h2>
                         </div>
-                    @endif
-                </div>
+                    </div>
+                @endif
             @endforeach
         </div>
     </div>

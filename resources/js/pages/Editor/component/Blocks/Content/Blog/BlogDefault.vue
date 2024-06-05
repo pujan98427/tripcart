@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, reactive, ref, watch } from "vue";
 import { getPost } from "@/services/editor";
+import ArrowRightSvg from "@/svgs/ArrowRightSvg.vue";
 
 const showDummyData = ref(true);
 const defaultLayoutSettings = ref([
@@ -168,7 +169,7 @@ const getPostsData = async () => {
             v-for="item in 3" >
                 <figure>
                     <div
-                        class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                        class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
                     ></div>
                 </figure>
                 <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
@@ -192,7 +193,7 @@ const getPostsData = async () => {
                         }}
                         <span class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
                             <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M1.66732 5.06641H12.334M12.334 5.06641L8.33399 9.06641M12.334 5.06641L8.33399 1.06641" stroke="#2A85FF" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+                                <path d="M1.66732 5.06641H12.334M12.334 5.06641L8.33399 9.06641M12.334 5.06641L8.33399 1.06641" stroke="currentcolor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
                                 </svg>
                         </span>
                     </a>
@@ -209,7 +210,7 @@ const getPostsData = async () => {
                         class="rounded-t-2xl" alt="" srcset="">
                     <div
                         v-else
-                        class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                        class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
                     ></div>
                 </figure>
                 <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
@@ -235,9 +236,7 @@ const getPostsData = async () => {
                             : "Read More"
                         }}
                         <span class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
-                            <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M1.66732 5.06641H12.334M12.334 5.06641L8.33399 9.06641M12.334 5.06641L8.33399 1.06641" stroke="#2A85FF" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
+                            <ArrowRightSvg />
                         </span>
                     </a>
                 </div>

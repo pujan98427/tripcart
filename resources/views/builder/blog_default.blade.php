@@ -11,14 +11,14 @@
     <div class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
         @foreach ($posts as $post)
             <div class="">
-                <figure>
+                <figure class="max-h-[280px] overflow-hidden">
                     @if ($post->featured_image)
                         <img
                         src="{{ $post->featured_image }}"
                         class="rounded-t-2xl" alt="{{ $post->title }}">
                     @else
                         <div
-                            class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                            class="rounded-t-lg w-full bg-[rgba(var(--primary-color-100),0.2)] h-full aspect-video"
                         ></div>
                     @endif
                 </figure>
@@ -26,7 +26,7 @@
                     <div class=" inline-flex items-center gap-6">
                         <span class="inline-flex items-center gap-2">
                             @foreach ($post->postCategories as $category)
-                                <a href="{{ route("category.index", ["slug" => $category->slug]) }}/" class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">
+                                <a href="{{ route("category.index", ["slug" => $category->slug]) }}/" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">
                                     {{ $category->title }}
                                 </a>
                             @endforeach
@@ -47,9 +47,7 @@
                             : "Read More"
                         }}
                         <span class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
-                            <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                <path d="M1.66732 5.06641H12.334M12.334 5.06641L8.33399 9.06641M12.334 5.06641L8.33399 1.06641" stroke="#2A85FF" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
-                                </svg>
+                            <x-svgs.ArrowRightSvg />
                         </span>
                     </a>
                 </div>

@@ -143,7 +143,7 @@ const getActivitiesData = async () => {
                     class="text-center"
                 >
                     <figure class="pt-[139%] relative">
-                        <div class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-20),1)]  w-full h-full"></div>
+                        <div class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  w-full h-full"></div>
                     </figure>
                     <div class="pt-6">
                         <h3 class="text-2xl">
@@ -173,7 +173,7 @@ const getActivitiesData = async () => {
                             class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
 
                         />
-                        <div v-else class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-20),1)]  w-full h-full"></div>
+                        <div v-else class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  w-full h-full"></div>
                     </figure>
                     <div class="pt-6">
                         <h3 class="text-2xl">

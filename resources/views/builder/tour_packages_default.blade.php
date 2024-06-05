@@ -43,7 +43,7 @@
                             </a>
 
                             @else
-                            <div class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video">
+                            <div class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video">
 
                             </div>
 

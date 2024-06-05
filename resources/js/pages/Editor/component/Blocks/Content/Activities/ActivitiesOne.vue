@@ -143,7 +143,7 @@ const getActivitiesData = async () => {
                 >
                     <figure>
 
-                        <div  class="rounded-2xl  bg-[rgba(var(--primary-color-20),1)] w-[72px] h-[72px]"></div>
+                        <div  class="rounded-2xl  bg-[rgba(var(--primary-color-100),0.2)] w-[72px] h-[72px]"></div>
                     </figure>
                     <div class="pt-6">
                         <h3 class="text-xl">
@@ -173,7 +173,7 @@ const getActivitiesData = async () => {
                             class="rounded-2xl object-cover w-[72px] h-[72px]"
                             srcset=""
                         />
-                        <div v-else  class="rounded-2xl bg-[rgba(var(--primary-color-20),1)] w-[72px] h-[72px]  "></div>
+                        <div v-else  class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] w-[72px] h-[72px]  "></div>
                     </figure>
                     <div class="pt-6">
                         <h3 class="text-xl">

@@ -44,7 +44,7 @@
                         />
                         </a>
                     @else
-                    <div class="rounded-lg bg-[rgb(var(--primary-color-20))] h-[250px] w-full md:h-auto aspect-video md:aspect-square" v-else></div>
+                    <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-[250px] w-full md:h-auto aspect-video md:aspect-square" v-else></div>
                     @endif
                 </figure>
                 <div class="absolute bottom-0  left-0 right-0">
