@@ -28,93 +28,95 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 const tripsData = ref([]);
 const showDummyData = ref(true);
 const currency = ref(null);
-const defaultLayoutSettings =ref(
-    [
-        {
-            "type": "text",
-            "name": "title",
-            "text": "Title",
-            "value": null,
-            "classes": "my-2"
-        },
-        {
-            "type": "description",
-            "name": "description",
-            "text": "Description",
-            "value": null,
-            "classes": "border-b my-4"
-        },
-        {
-            "type": "slider",
-            "name": "no_of_trips",
-            "text": "No of Tours",
-            "value": 6,
-            "default": 6,
-            "classes": "my-4"
-        },
-        {
-            "type": "select",
-            "name": "trips_filter",
-            "text": "Tours Filter",
-            "value": "based_on_discount",
-            "options": [
-                "based_on_discount",
-                "custom"
-            ],
-            "trips_id": null,
-            "classes": "border-b my-4"
-        },
-        {
-            "type": "text",
-            "name": "button_label",
-            "text": "Button Label",
-            "value": null,
-            "classes": "my-2"
-        },
-        {
-            "type": "text",
-            "name": "button_url",
-            "text": "Button URL",
-            "value": null,
-            "classes": "border-b my-4"
-        }
-    ]);
-const defaultStyleSettings = ref(
-    [
-        {
-            "type": "selection_option",
-            "text": "Button Type",
-            "name": "button_type",
-            "value": "ghost",
-            "options": {
-                "filled": {
-                    "text": "Filled",
-                    "value": null
-                },
-                "ghost": {
-                    "text": "Ghost",
-                    "value": null
-                }
+const defaultLayoutSettings = ref([
+    {
+        type: "text",
+        name: "title",
+        text: "Title",
+        value: null,
+        classes: "my-2",
+    },
+    {
+        type: "description",
+        name: "description",
+        text: "Description",
+        value: null,
+        classes: "border-b my-4",
+    },
+    {
+        type: "slider",
+        name: "no_of_trips",
+        text: "No of Tours",
+        value: 6,
+        default: 6,
+        classes: "my-4",
+    },
+    {
+        type: "select",
+        name: "trips_filter",
+        text: "Tours Filter",
+        value: "based_on_discount",
+        options: ["based_on_discount", "choose_tours"],
+        trips_id: null,
+        classes: "border-b my-4",
+    },
+    {
+        type: "text",
+        name: "button_label",
+        text: "Button Label",
+        value: null,
+        classes: "my-2",
+    },
+    {
+        type: "url",
+        name: "button_url",
+        text: "Button URL",
+        value: null,
+        classes: "border-b my-4",
+    },
+]);
+const defaultStyleSettings = ref([
+    {
+        type: "selection_option",
+        text: "Button Type",
+        name: "button_type",
+        value: "ghost",
+        options: {
+            filled: {
+                text: "Filled",
+                value: null,
             },
-            "classes": "border-b my-4"
+            ghost: {
+                text: "Ghost",
+                value: null,
+            },
         },
-        {
-            "type": "color_picker",
-            "text": "Background Color",
-            "name": "background_color",
-            "value": "#F2F7FC",
-            "default": "#F2F7FC",
-            "classes": "py-2"
-        },
-        {
-            "type": "color_picker",
-            "text": "Discount Batch",
-            "name": "discount_batch",
-            "value": "#FF754C",
-            "default": "#FF754C",
-            "classes": "border-b my-4"
-        }
-    ]);
+        classes: "border-b my-4",
+    },
+    {
+        type: "color_picker",
+        text: "Background Color",
+        name: "background_color",
+        value: "#F2F7FC",
+        default: "#F2F7FC",
+        classes: "py-3",
+    },
+    {
+        type: "color_picker",
+        text: "Discount Batch",
+        name: "discount_batch",
+        value: "#FF754C",
+        default: "#FF754C",
+        classes: "border-b my-4",
+    },
+    {
+        name: "custom_css",
+        type: "custom_css",
+        text: "Custom CSS",
+        value: null,
+        classes: "",
+    },
+]);
 
 const styles = reactive<Style>({
     "sectionBackgroundColor": props.style_settings && props.style_settings[1] && props.style_settings[1].value?props.style_settings[1].value:'#f2f7fc',

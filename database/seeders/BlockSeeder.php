@@ -957,7 +957,80 @@ class BlockSeeder extends Seeder
             [
                 'name' => 'Blog',
                 'type' => 'content',
-                'identifier' => 'blog'
+                'identifier' => 'blog',
+                'layout_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"text",
+                            "name"=>"title",
+                            "text" => "Title",
+                            "value" => null,
+                            "classes"=>'my-2',
+                        ],
+                        [
+                            "type"=>"description",
+                            "name"=>"description",
+                            "text" => "Description",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"select",
+                            "name"=>"posts_filter",
+                            "text" => "Posts Filter",
+                            "value"=>"latest_posts",
+                            "options"=>[
+                                "latest_posts",
+                                "choose_posts"
+                            ],
+                            "posts_id"=>null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"text",
+                            "name"=>"read_more_label",
+                            "text" => "Read More Label",
+                            "value" => null,
+                            "classes"=>'my-2',
+                        ],
+                        [
+                            "type"=>"text",
+                            "name"=>"button_label",
+                            "text" => "Button Label",
+                            "value" => null,
+                            "classes"=>'my-2',
+                        ],
+                        [
+                            "type"=>"url",
+                            "name"=>"button_url",
+                            "text" => "Button URL",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                    ]
+                ),
+                'style_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"selection_option",
+                            "text" => "Button Type",
+                            "name" => "button_type",
+                            "value" => "ghost",
+                            "options" => [
+                                "filled" => ["text" => "Filled", "value" => null],
+                                "ghost" => ["text" => "Ghost", "value" => null],
+                            ],
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
+                            "value" => null,
+                            "classes"=>'',
+                        ],
+                    ]
+                )
             ],
             [
                 'name' => 'About',
