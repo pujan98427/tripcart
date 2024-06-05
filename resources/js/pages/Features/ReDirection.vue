@@ -31,13 +31,13 @@ const redirectionTypes = [
         <main class="">
             <AsideMenu />
             <section class="pl-[298px] overflow-hidden">
-                <div class="max-w-[1200px] over p-8 bg-white ml-auto 2xl:mx-auto">
+                <div class="max-w-[1200px] over px-8 py-4 bg-white ml-auto 2xl:mx-auto">
                     <div class="">
                         <GoBackButton @back="router.push({ name: 'features' })"
                             >Back to Features</GoBackButton
                         >
                         <div
-                            class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
+                            class="border-t border-base-30 mt-4 mb-6 mx-[calc(50%_-_50vw)] w-screen"
                         ></div>
                         <h2 class="text-3xl text-base-90">Features</h2>
                         <div class="border-t border-base-30 my-6"></div>
@@ -118,7 +118,7 @@ const redirectionTypes = [
                         </form>
 
                         <div
-                            class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
+                            class="border-t border-base-30 my-8 mx-[calc(50%_-_50vw)] w-screen"
                         ></div>
                         <h2 class="text-3xl">Redirections</h2>
 
