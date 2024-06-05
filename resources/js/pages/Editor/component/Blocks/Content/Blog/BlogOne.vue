@@ -230,28 +230,27 @@ const getPostsData = async () => {
                     </div>
             </div>
             <div class="space-y-8" >
-                    <div class="flex items-center " v-for="(post,index) in postsData" :key="index">
-                        <template v-if="index!==0">
-                            <figure class="max-w-[202px] h-[135px] rounded-2xl overflow-hidden" :class="post.featured_image ? '':'w-full  '" >
-                                <img  :src="post.featured_image" class="rounded-2xl object-cover" alt="" srcset="" v-if="post.featured_image">
-                                <div
-                                    class="w-full rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] h-full"
-                                    v-else
-                                ></div>
-                            </figure>
-                            
-                            <div class="px-6">
-                                <div class=" inline-flex items-center gap-6">
-                                    <span class="inline-flex items-center gap-2">
-                                        <a href="" class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
-                                        v-for="(category,category_index) in postsData[0].post_categories" :key="category_index"
-                                        >{{ category.title }}</a>
-                                    </span>
-                                </div>
-                                <h2 class="text-xl mt-3 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">{{ post.title }}</a></h2>
+                <template v-for="(post,index) in postsData" :key="index">
+                    <div class="flex items-center "  v-if="index!==0">
+                        <figure class="max-w-[202px] h-[135px] rounded-2xl overflow-hidden" :class="post.featured_image ? '':'w-full  '" >
+                            <img  :src="post.featured_image" class="rounded-2xl object-cover" alt="" srcset="" v-if="post.featured_image">
+                            <div
+                                class="w-full rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] h-full"
+                                v-else
+                            ></div>
+                        </figure>
+                        <div class="px-6">
+                            <div class=" inline-flex items-center gap-6">
+                                <span class="inline-flex items-center gap-2">
+                                    <a href="" class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
+                                    v-for="(category,category_index) in postsData[0].post_categories" :key="category_index"
+                                    >{{ category.title }}</a>
+                                </span>
                             </div>
-                        </template>
+                            <h2 class="text-xl mt-3 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">{{ post.title }}</a></h2>
+                        </div>
                     </div>
+                </template>
             </div>
         </template>
     </div>
