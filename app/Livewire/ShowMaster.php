@@ -51,15 +51,8 @@ class ShowMaster extends Component
     
     public function render()
     {
-        $domain = request()->route('account');
-        if ($domain) {
-            $agency = Agency::where('domain', $domain)->first();
-        }else{
-            $url = request()->getHttpHost();
-            $agency = Agency::where('custom_domain', "https://$url")->first();
-        }
         //query to get userpageblock where user id is of auth user and blocklayout is of footer
-        $globalSetting = GlobalSetting::where('agency_id', $agency->id)->first();
+        $globalSetting = GlobalSetting::where('agency_id', agency()->id)->first();
 
         $typographySetting = $globalSetting ? json_decode($globalSetting->typography_setting) : null;
         $buttonSetting = $globalSetting ? json_decode($globalSetting->button_setting) : null;

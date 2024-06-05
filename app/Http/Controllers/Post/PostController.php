@@ -14,6 +14,7 @@ use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
@@ -186,5 +187,68 @@ class PostController extends Controller
             'author_id'     => auth()->id(),
             'fileUploadUrl' => url("/"),
         ], 'Fetched successfully');
+    }
+
+    public function getPostsList()
+    {
+        return ApiResponse::success([
+            'posts' => Post::where('user_id',auth()->user()->id)->select(['id', 'title as label'])->where('published', 1)->get()
+        ]);
+    }
+
+    public function getPostsForPageBuilder(Request $request)
+    {
+        $count = $request->count?($request->count):3;
+        $layout_settings = $request->layout_settings ? ($request->layout_settings) : null;
+
+        if ($layout_settings && $layout_settings[2]) {
+            if ($layout_settings[2]['value'] == 'latest_posts') {
+                $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
+                    ->whereUserId(auth()->user()->id)
+                    ->wherePublished(true)
+                    ->latest()
+                    ->take($count)
+                    ->get();
+            } else {
+                if ($layout_settings[2]['posts_id']) {
+                    $post_ids = Arr::pluck($layout_settings[2]['posts_id'], 'id');
+                    $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
+                    ->whereUserId(auth()->user()->id)
+                    ->wherePublished(true)
+                    ->whereIn('id', $post_ids)
+                    ->take($count)
+                    ->when($post_ids, function ($query) use ($post_ids) {
+                        $order = implode(',', array_map('intval', $post_ids));
+                        return $query->orderByRaw("FIELD(id, $order)");
+                    })
+                    ->get();
+                }else{
+                    $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
+                    ->whereUserId(auth()->user()->id)
+                    ->wherePublished(true)
+                    ->latest()
+                    ->take($count)
+                    ->get();
+                }
+            }
+        } else {
+            $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
+            ->whereUserId(auth()->user()->id)
+            ->wherePublished(true)
+            ->latest()
+            ->take($count)
+            ->get();
+        }
+        $posts = collect($paginated_posts)->map(function ($post) {
+            $description = json_decode($post->description, true);
+            $post->blocks = is_array($description) ? $description["blocks"] : [];
+            //            remove html tags and get first 55 characters for short description
+            $post->short_description =  strip_tags(substr(collect($post->blocks)->where("type", "paragraph")->first()["data"]["text"] ?? "", 0, 55)) ;
+            $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, auth()->user()->id) : null;
+
+            return $post;
+        });
+        return ['posts' => $posts];
+
     }
 }
