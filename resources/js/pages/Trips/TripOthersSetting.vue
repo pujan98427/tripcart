@@ -25,9 +25,6 @@ const saveNote = (note) => {
     generalTrip.value.other_info = note;
 };
 
-const saveChangedData = () => {
-    updateOtherInfo(false);
-};
 onUnmounted(() => {
     updateOtherInfo();
 });

@@ -27,7 +27,6 @@ import { useRoute, useRouter } from "vue-router";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import { useEventBus } from '@/eventBus';
 import {
     checkTripExists, createTripActivity,
@@ -105,8 +104,8 @@ onMounted(() => {
     tripStore.fetchCategories(true);
     getGalleryImages();
     window.addEventListener("click", emitAfterClickOutside, false);
-    onEvent('changeEventHandler', (data) => {
-        console.log('event received',data);
+    onEvent('tripChangeEventHandler', (data) => {
+        updateTrip({...data,is_toster:true});
       });
 });
 
@@ -287,11 +286,8 @@ const resetValidationErrors = () => {
     };
 };
 
-const saveChangedData = () => {
-    updateTrip(false);
-};
-
-const updateTrip = async (showToast = true): void => {
+const updateTrip = async (payload:any): void => {
+    let showToast = true;
     resetValidationErrors();
     const form = new FormData();
     form.append("_method", "PUT");
@@ -310,6 +306,11 @@ const updateTrip = async (showToast = true): void => {
     form.append("activities", JSON.stringify(generalTrip.value.activities));
     form.append("destinations", generalTrip.value.destinations);
     form.append("is_active", generalTrip.value.is_active ? "1" : "0");
+    if(typeof payload=='object'){
+        const objectKeys = Object.keys(payload);
+        showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+        form.append("is_published", objectKeys.includes('is_published')?payload.is_published:generalTrip.value.is_published);
+    }
     form.append("age_range", JSON.stringify(generalTrip.value.age_range));
     if (Array.isArray(generalTrip.value.selectedImages)) {
         form.append(
@@ -331,6 +332,7 @@ const updateTrip = async (showToast = true): void => {
         tripStore.markTripAsSaved();
         resetValidationErrors();
         if (showToast) {
+
             emits("saved", "ItinerarySetting");
             toast.success(message);
         }
@@ -545,7 +547,7 @@ const emitAfterClickOutside = (event) => {
 };
 
 onUnmounted(() => {
-    updateTrip();
+    updateTrip({is_toster:true});
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
 const saveNote = (note) => {
@@ -1142,9 +1144,9 @@ const dropImagesGallery = ($event) => {
         </div>
         <ValidationError :errors="validationErrors.description" />
 
-        <Button button-type="submit" classes=" mt-8">
+        <!-- <Button button-type="submit" classes=" mt-8">
             Save & Continue
-        </Button>
+        </Button> -->
     </form>
     <transition
         enter-active-class="transition ease-out duration-100"

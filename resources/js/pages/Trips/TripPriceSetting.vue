@@ -16,18 +16,18 @@ import messages from "@/lang/tripPrice.json";
 import ValidationError from "@/components/ValidationError.vue";
 import TheDerivedGroupDiscount from "@/pages/Trips/components/TheDerivedGroupDiscount.vue";
 import { useRoute, useRouter } from "vue-router";
-import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getCurrency, getTripPriceCategory } from "@/services/trip";
-
+import { useEventBus } from '@/eventBus';
 const toast = createToaster();
 const useTrip = useTripStore();
+const { generalTrip } = storeToRefs(useTrip);
 const { t } = useLocalization("en", messages);
 const location = useRoute();
 const router = useRouter();
 const useAuth = useAuthStore();
 const currency = ref([]);
-
+const { onEvent } = useEventBus();
 /**
  * Pricing
  */
@@ -161,19 +161,25 @@ function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
 onMounted(() => {
     fetchPriceCategoryAndCheckIfItIsEditPage();
     getCurrencies();
+    onEvent('tripChangeEventHandler', (data) => {
+        savePricing({...data,is_toster:true});
+      });
 });
 onUnmounted(() => {
-    savePricing();
+    savePricing({is_toster:true});
 });
 const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-const saveChangedData = () => {
-    savePricing(false);
-};
-
-function savePricing(showToast = true): void {
+function savePricing(payload:any): void {
+    let showToast = true;
+        let is_published = generalTrip.value?.is_published??false;
+        if(typeof payload=='object'){
+            const objectKeys = Object.keys(payload);
+            showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+            is_published = objectKeys.includes('is_published')?payload.is_published:false;
+        }
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the tour first");
         return;
@@ -182,7 +188,7 @@ function savePricing(showToast = true): void {
     priceError.value = [];
 
     useTrip
-        .savePricing()
+        .savePricing(is_published)
         .then((response: AxiosResponse) => {
             if (showToast) {
                 emits("saved", "DateSetting");
@@ -598,8 +604,8 @@ function errorMessage(
             </template>
         </div>
         <div class="border-b border-base-20 mt-6"></div>
-        <Button classes="py-[7px] px-6 mt-8" @button-clicked="savePricing">
+        <!-- <Button classes="py-[7px] px-6 mt-8" @button-clicked="savePricing">
             {{ t("save") }}
-        </Button>
+        </Button> -->
     </div>
 </template>

@@ -51,6 +51,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         difficulty_level: "",
         itinerary_title: "Itinerary",
         is_active: "1",
+        is_published: false,
         images: [],
         selectedImages: [],
         other_info: "",
@@ -140,11 +141,12 @@ export const useTripStore = defineStore("useTripStore", () => {
      */
     const pricing = ref([]);
 
-    function savePricing() {
+    function savePricing(is_published=false) {
         return new Promise((resolve, reject) => {
             axios
                 .post(`/trip/${oldSlug.value}/prices`, {
                     pricing: pricing.value.filter((p) => p.sellingPrice),
+                    is_published: is_published
                 })
                 .then((response) => resolve(response))
                 .catch((error) => reject(error));
@@ -217,6 +219,7 @@ export const useTripStore = defineStore("useTripStore", () => {
             difficulty_level: "",
             itinerary_title: "Itinerary",
             is_active: "1",
+            is_published: false,
             images: [],
             selectedImages: [],
             other_info: "",

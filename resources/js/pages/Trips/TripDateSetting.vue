@@ -8,7 +8,6 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import Accordion from "@/components/Accordion.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import Warning from "@/components/Warning.vue";
-import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 import { weeks, months } from "@/helpers/dateProvider.ts";
@@ -22,8 +21,10 @@ import TheDiscountModal from "@/pages/Trips/components/TheDiscountModal.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getCurrency, getTripDate, getTripPriceCategory, removeTripDate, saveTripDate } from "@/services/trip";
+import { useEventBus } from '@/eventBus';
 
 const useAuth = useAuthStore();
+const { onEvent } = useEventBus();
 const router = useRouter();
 const currency = ref([]);
 
@@ -146,14 +147,17 @@ function createDate(date: string): void {
     localDate.value = "";
 }
 
-const saveChangedData = () => {
-    saveDate(false);
-};
-
 /**
  * Store date
  */
-async function saveDate(showToast = true): void {
+async function saveDate(payload:any): void {
+    let showToast = true;
+        let is_published = generalTrip.value?.is_published??false;
+        if(typeof payload=='object'){
+            const objectKeys = Object.keys(payload);
+            showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+            is_published = objectKeys.includes('is_published')?payload.is_published:false;
+        }
     if (!useTrip.isTripSaved) {
         toast.warning("Please, save trip first");
         return;
@@ -163,6 +167,7 @@ async function saveDate(showToast = true): void {
             bufferTime: generalTrip.value.bufferTime.time,
             bufferDuration: generalTrip.value.bufferTime.duration,
             dates: dates.value,
+            is_published:is_published
         });
         datesError.value = {};
         if (showToast) {
@@ -286,9 +291,12 @@ onMounted(() => {
     useTrip.priceCategories.forEach(
         (category) => (categoryToObject[category.slug] = category.name),
     );
+    onEvent('tripChangeEventHandler', (data) => {
+        saveDate({...data,is_toster:true});
+      });
 });
 onUnmounted(() => {
-    saveDate();
+    saveDate({is_toster:true});
 });
 async function fetchPriceCategory() {
     try{
@@ -1189,12 +1197,12 @@ function priceChange(
                 </template>
             </div>
             <div class="border-b border-base-20 mt-6"></div>
-            <Button
+            <!-- <Button
                 @button-clicked="saveDate"
                 classes=" mt-8"
             >
                 Save & Continue
-            </Button>
+            </Button> -->
         </div>
         <the-discount-modal
             :price-category-title="discountModalTitle"

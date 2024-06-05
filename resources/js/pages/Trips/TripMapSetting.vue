@@ -67,10 +67,6 @@ onUnmounted(() => {
     createMapSetting();
 });
 
-const saveChangedData = () => {
-    createMapSetting(false);
-}
-
 const createMapSetting = async (showToast = true): void => {
     try{
         const form = new FormData();

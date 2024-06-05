@@ -13,11 +13,11 @@ import { storeToRefs } from "pinia";
 import { onMounted,onUnmounted, ref, watch, reactive } from "vue";
 import { useRouter } from "vue-router";
 import Modal from "@/components/Modal.vue";
-import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import useImageModal from "@/composables/useImageModal.js";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import CrossSvg from "@/svgs/CrossSvg.vue";
+import { useEventBus } from '@/eventBus';
 import {
     getMeals,
     getTripItinerary,
@@ -47,7 +47,7 @@ const tripSlug = tripStore.getOldSlug;
 const router = useRouter();
 const selectedItineraryIndex = ref(null);
 const ErrorModal = ref(false);
-
+const { onEvent } = useEventBus();
 interface validationErrorInterface {
     title: Array<string>;
     day: Array<string>;
@@ -121,10 +121,13 @@ onMounted(() => {
     getGalleryImages();
     const itineraryTitle = document.getElementById("itinerary_title");
     itineraryTitle.focus();
+    onEvent('tripChangeEventHandler', (data) => {
+        saveItineraries({...data,is_toster:true});
+      });
 });
 
 onUnmounted(() => {
-    saveItineraries();    
+    saveItineraries({is_toster:true});
 });
 const addItinerary = (): void => {
     const itinerariesListLength = itinerariesList.value.length;
@@ -191,19 +194,24 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-const saveChangedData = () => {
-    saveItineraries(false);
-};
-
-const saveItineraries = async (showToast = true): void => {
+const saveItineraries = async (payload:any): void => {
     try {
+        let showToast = true;
+        let is_published = generalTrip.value?.is_published??false;
+        if(typeof payload=='object'){
+        const objectKeys = Object.keys(payload);
+        showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+        is_published =  objectKeys.includes('is_published')?payload.is_published:false;
+    }
         await updateItineraryTitle(tripSlug, {
             itinerary_title: generalTrip.value.itinerary_title,
+            is_published:is_published
         });
 
         await updateItinerary(tripSlug, {
             itineraries_title: generalTrip.value.itinerary_title,
             itineraries: itinerariesList.value,
+            is_published:is_published
         });
 
         if (showToast) {
@@ -711,9 +719,9 @@ const dropImagesGallery = ($event) => {
                     Add Itinerary
                 </ButtonOutline>
                 <div class="border-b border-base-20 mt-6 mb-8"></div>
-                <Button classes=" " type="submit">
+                <!-- <Button classes=" " type="submit">
                     Save & Continue
-                </Button>
+                </Button> -->
             </div>
         </form>
         <transition

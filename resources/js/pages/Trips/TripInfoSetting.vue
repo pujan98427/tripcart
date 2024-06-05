@@ -64,10 +64,6 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-const saveChangedData = () => {
-    save(false);
-};
-
 function save(showToast = true): void {
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the tour first");

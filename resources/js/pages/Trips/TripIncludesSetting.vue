@@ -8,7 +8,7 @@ import { createToaster } from "@/toast";
 import { onMounted,onUnmounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import Editor from "@/components/ListEditor.vue";
-import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
+import { useEventBus } from '@/eventBus';
 import {
     createTripIncludesExcludes,
     getTripIncludesExcludes,
@@ -16,9 +16,9 @@ import {
 
 const toast = createToaster();
 const router = useRouter();
-
+const { onEvent } = useEventBus();
 const tripStore = useTripStore();
-const { includesExcludes } = storeToRefs(tripStore);
+const { generalTrip, includesExcludes } = storeToRefs(tripStore);
 const tripSlug = tripStore.getOldSlug;
 const showdescription = ref(false);
 interface validationErrorInterface {
@@ -39,17 +39,21 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-const saveChangedData = () => {
-    createIncludeExcludes(false);
-};
-
-const createIncludeExcludes = async (showToast = true): void => {
+const createIncludeExcludes = async (payload:any): void => {
     try {
+        let showToast = true;
+        let is_published = generalTrip.value?.is_published??false;
+        if(typeof payload=='object'){
+            const objectKeys = Object.keys(payload);
+            showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+            is_published = objectKeys.includes('is_published')?payload.is_published:false;
+        }
         const response = await createTripIncludesExcludes(tripSlug, {
             includes_title: includesExcludes.value.includes_title,
             includes_list: includesExcludes.value.includes_list,
             excludes_title: includesExcludes.value.excludes_title,
             excludes_list: includesExcludes.value.excludes_list,
+            is_published:is_published
         });
         if (showToast) {
             emits("saved", "PriceSetting");
@@ -73,9 +77,12 @@ const getIncludesExcludes = async (): void => {
 
 onMounted(() => {
     getIncludesExcludes();
+    onEvent('tripChangeEventHandler', (data) => {
+        createIncludeExcludes({...data,is_toster:true});
+      });
 });
 onUnmounted(() => {
-    createIncludeExcludes();
+    createIncludeExcludes({is_toster:true});
 });
 </script>
 <template>
@@ -195,9 +202,9 @@ onUnmounted(() => {
                     </div>
                 </div>
                 <div class="border-b border-base-20 my-6"></div>
-                <Button classes=" mt-8" type="submit">
+                <!-- <Button classes=" mt-8" type="submit">
                     Save & Continue
-                </Button>
+                </Button> -->
             </form>
         </div>
     </div>

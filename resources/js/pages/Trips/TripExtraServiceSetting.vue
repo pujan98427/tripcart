@@ -328,13 +328,6 @@ const updateExtraServiceData = async () => {
     }
 };
 
-/*
- *  Add Extra Service in Trip
- */
-
-const saveChangedData = () => {
-    createTripExtraService(false);
-}
 
 const createTripExtraService = (showToast = true) => {
     if (typeof routeSlug.value == 'undefined') {

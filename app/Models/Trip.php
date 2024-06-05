@@ -39,7 +39,8 @@ class Trip extends Model
         'faq_section_title',
         'difficulty_level_id',
         'other_info',
-        'initial_factory'
+        'initial_factory',
+        'is_published'
     ];
 
     protected $hidden = [

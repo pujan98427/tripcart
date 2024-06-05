@@ -54,7 +54,7 @@ const props = defineProps({
 
 async function savedAsPublished() {
     try {
-        emitEvent('changeEventHandler', { is_published:true });
+        emitEvent('tripChangeEventHandler', { is_published:true });
     } catch (error) {
         toast.error(error.response.data.message);
     }
@@ -62,7 +62,7 @@ async function savedAsPublished() {
 
 async function savedAsDraft() {
     try {
-        emitEvent('changeEventHandler', { is_published:false });
+        emitEvent('tripChangeEventHandler', { is_published:false });
     } catch (error) {
         toast.error(error.response.data.message);
     }
