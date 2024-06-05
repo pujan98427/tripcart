@@ -235,7 +235,7 @@
                                     />
                                 @else
                                     <div
-                                        class="rounded-t-2xl bg-[rgba(var(--primary-color-20),1)]"
+                                        class="rounded-t-2xl bg-[rgba(var(--primary-color-100),0.2)]"
                                         style="aspect-ratio: 13.5 / 9"
                                     ></div>
                                 @endif

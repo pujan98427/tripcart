@@ -258,7 +258,7 @@ function showMoreDestinations(index) {
                 >
                     <figure>
                         <div
-                            class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                            class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
                         ></div>
                     </figure>
                     <div
@@ -399,7 +399,7 @@ function showMoreDestinations(index) {
                             v-if="trip.default_image"
                         />
                         <div
-                            class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                            class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
                             v-else
                         ></div>
                     </figure>

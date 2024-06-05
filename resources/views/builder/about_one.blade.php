@@ -38,7 +38,7 @@
                     alt="{{$layout_settings[0]->options->image->value->alt_text}}"
                 />
             @else
-                <div class=" bg-[rgb(var(--primary-color-20))] max-w-[426px] h-[500px] md:h-[672px]  w-full  object-cover rounded-full" ></div>
+                <div class=" bg-[rgba(var(--primary-color-100),0.2)] max-w-[426px] h-[500px] md:h-[672px]  w-full  object-cover rounded-full" ></div>
             @endif
             <div class=" hidden md:block border-8 border-white max-w-[256px] relative rounded-full h-[354px] ml-auto  ">
                 @if($layout_settings && $layout_settings[1] && $layout_settings[1]->options->image->value)
@@ -48,7 +48,7 @@
                         alt="{{$layout_settings[1]->options->image->value->alt_text}}"
                     />
                 @else
-                    <div class="bg-[rgb(var(--primary-color-20))] w-full h-full object-cover rounded-full" ></div>
+                    <div class="bg-[rgba(var(--primary-color-100),0.2)] w-full h-full object-cover rounded-full" ></div>
                 @endif
             </div>
         </figure>
