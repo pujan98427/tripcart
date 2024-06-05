@@ -27,7 +27,7 @@ onMounted(() => {
 async function fetchInvoice(){
     try {
         const response = await fetchInvoices();
-        invoices.value = response.data;
+        invoices.value = response.data.invoices;
     } catch (error) {
         toast.error("Unable to fetch invoices. Please retry after sometime.");
     } finally {

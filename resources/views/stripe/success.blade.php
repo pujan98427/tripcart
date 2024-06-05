@@ -56,7 +56,7 @@
                     <p class="text-base-200 text-sm font-medium">Download The PDF</p>
                 </div>
             </div>
-            <a href="{{ url('trip/cart/invoices') }}" class="text-base-500 hover:text-primary-500">
+            <a href="{{ url('trip/cart/account/payment-history') }}" class="text-base-500 hover:text-primary-500">
                 <svg width="12" height="22" viewBox="0 0 12 22" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M1 21L11 11L1 1" stroke="currentcolor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" />

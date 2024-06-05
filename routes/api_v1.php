@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Billing\BillingController;
 use App\Http\Controllers\Billing\InvoiceController;
 use App\Http\Controllers\Block\BlockController;
 use App\Http\Controllers\BookingController;
@@ -267,6 +268,7 @@ Route::middleware('auth:sanctum')->group(function () {
   });
 
   Route::prefix('billing')->group(function () {
+    Route::get('/', [BillingController::class, 'index']);
     Route::get('invoices',[InvoiceController::class, 'index']);
     Route::get('invoices/{id}',[InvoiceController::class, 'show']);
     Route::get('invoices/download/{id}',[InvoiceController::class, 'pdf'])->middleware('throttle:export');

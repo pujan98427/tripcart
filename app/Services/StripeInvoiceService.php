@@ -27,6 +27,7 @@ class StripeInvoiceService
 
     public static function particular(Invoice $invoice): array
     {
+        // dd($invoice->lines->data[0]->tax_amounts);
         return [
             'id' => $invoice->number,
             'email' => $invoice->customer_email,
@@ -44,14 +45,14 @@ class StripeInvoiceService
                 'method_type' => $invoice->payment_settings->payment_method_types,
                 'unit_price' => Cashier::formatAmount($invoice->lines->data[0]->price->unit_amount, $invoice->currency),
                 'subtotal' => Cashier::formatAmount($invoice->lines->data[0]->amount_excluding_tax, $invoice->currency),
-                'tax' => Cashier::formatAmount(array_reduce($invoice->lines->data[0]->tax_amounts, function ($carry, $tax) {
+                'tax' => Cashier::formatAmount($invoice->lines->data[0]->tax_amounts?array_reduce($invoice->lines->data[0]->tax_amounts, function ($carry, $tax) {
                     $carry += $tax->amount;
                     return $carry;
-                }), $invoice->currency),
-                'discount' => Cashier::formatAmount(array_reduce($invoice->lines->data[0]->discount_amounts, function ($carry, $discount) {
+                }):0, $invoice->currency),
+                'discount' => Cashier::formatAmount($invoice->lines->data[0]->discount_amounts?array_reduce($invoice->lines->data[0]->discount_amounts, function ($carry, $discount) {
                     $carry += $discount->amount;
                     return $carry;
-                }), $invoice->currency),
+                }):0, $invoice->currency),
                 'total' => $invoice->total()
             ]
         ];

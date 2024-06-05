@@ -16,3 +16,8 @@ export async function downloadInvoiceData(id)
         responseType: "blob"
     });
 }
+
+export async function getPlan()
+{
+    return await Api().get("/billing");
+}
