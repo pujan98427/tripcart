@@ -28,7 +28,7 @@ class Blog extends ComponentBuilder
         $pageToRender = $userPageBlock->blockLayout->identifier;
         if ($pageToRender) {
             $count = $pageToRender=='blog_default'?3:5;
-            if ($layout_settings[2] && $layout_settings[2]->value == 'latest_posts') {
+            if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value == 'latest_posts') {
                 $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
                     ->whereUserId($this->userId)
                     ->wherePublished(true)
@@ -36,7 +36,7 @@ class Blog extends ComponentBuilder
                     ->take($count)
                     ->get();
             } else {
-                if ($layout_settings[2] && $layout_settings[2]->posts_id) {
+                if ($layout_settings && $layout_settings[2] && $layout_settings[2]->posts_id) {
                     $post_ids = Arr::pluck($layout_settings[2]->posts_id, 'id');
                     $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
                     ->whereUserId($this->userId)
