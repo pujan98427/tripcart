@@ -22,7 +22,7 @@
                                 class="rounded-t-2xl" alt="{{ $posts->first()->title }}">
                         @else
                             <div
-                                class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                                class="rounded-2xl bg-[rgb(var(--primary-color-20))] aspect-video"
                             ></div>
                         @endif
                         <div class="absolute top-6 left-6">
@@ -52,19 +52,20 @@
             @foreach ($posts as $index=>$post)
                 <div class="flex items-center ">
                     @if ($index!==0)
-                        @if ($post->featured_image)
-                            <figure class="max-w-[202px]">
+                       
+                            <figure class="max-w-[202px] h-[135px] rounded-2xl overflow-hidden {{$post->featured_image?'':'w-full'}}">
+                                @if ($post->featured_image)
                                 <img
                                     src="{{ $post->featured_image }}"
                                     class="rounded-t-2xl" alt="{{ $post->title }}">
-                            </figure>
-                        @else
-                            <figure class="max-w-[202px] h-[200px] w-full">
-                                <div
-                                    class="w-full rounded-t-lg bg-[rgba(var(--primary-color-20),1)] h-full"
+                                    @else
+                                    <div
+                                    class="w-full rounded-2xl bg-[rgba(var(--primary-color-20),1)] h-full"
+                                   
                                 ></div>
+                                @endif
                             </figure>
-                        @endif
+                        
                         <div class="px-6">
                             <div class=" inline-flex items-center gap-6">
                                 <span class="inline-flex items-center gap-2">

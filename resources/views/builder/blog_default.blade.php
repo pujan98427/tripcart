@@ -11,14 +11,14 @@
     <div class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
         @foreach ($posts as $post)
             <div class="">
-                <figure>
+                <figure class="max-h-[280px] overflow-hidden">
                     @if ($post->featured_image)
                         <img
                         src="{{ $post->featured_image }}"
                         class="rounded-t-2xl" alt="{{ $post->title }}">
                     @else
                         <div
-                            class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                            class="rounded-t-lg w-full bg-[rgba(var(--primary-color-20),1)] h-full aspect-video"
                         ></div>
                     @endif
                 </figure>
