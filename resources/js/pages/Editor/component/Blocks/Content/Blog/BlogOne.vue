@@ -166,7 +166,7 @@ const getPostsData = async () => {
                     <div class=" " >
                         <figure class="relative">
                             <div
-                                class="rounded-2xl bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                                class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
                             ></div>
                                 <div class="absolute top-6 left-6">
                                     <span class=" inline-flex items-center gap-2">
@@ -188,7 +188,7 @@ const getPostsData = async () => {
                     <div class="flex items-center " v-for="i in 4" :key="i">
                         <figure class="max-w-[202px] h-[135px] overflow-hidden w-full">
                             <div
-                                class="w-full rounded-2xl bg-[rgba(var(--primary-color-20),1)] h-full"
+                                class="w-full rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] h-full"
                             ></div>
                         </figure>
                         <div class="px-6 flex-1">
@@ -210,7 +210,7 @@ const getPostsData = async () => {
                             <img :src="postsData[0].featured_image" v-if="postsData[0].featured_image" class="rounded-2xl" alt="" srcset="">
                             <div
                                 v-else
-                                class="rounded-2xl bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                                class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
                             ></div>
                                 <div class="absolute top-6 left-6">
                                     <span class=" inline-flex items-center gap-2           ">
@@ -235,7 +235,7 @@ const getPostsData = async () => {
                             <figure class="max-w-[202px] h-[135px] rounded-2xl overflow-hidden" :class="post.featured_image ? '':'w-full  '" >
                                 <img  :src="post.featured_image" class="rounded-2xl object-cover" alt="" srcset="" v-if="post.featured_image">
                                 <div
-                                    class="w-full rounded-2xl bg-[rgba(var(--primary-color-20),1)] h-full"
+                                    class="w-full rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] h-full"
                                     v-else
                                 ></div>
                             </figure>

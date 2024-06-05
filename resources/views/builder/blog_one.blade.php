@@ -22,7 +22,7 @@
                                 class="rounded-t-2xl" alt="{{ $posts->first()->title }}">
                         @else
                             <div
-                                class="rounded-2xl bg-[rgb(var(--primary-color-20))] aspect-video"
+                                class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
                             ></div>
                         @endif
                         <div class="absolute top-6 left-6">
@@ -59,7 +59,7 @@
                                 class="rounded-t-2xl" alt="{{ $post->title }}">
                                 @else
                                 <div
-                                class="w-full rounded-2xl bg-[rgba(var(--primary-color-20),1)] h-full"
+                                class="w-full rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] h-full"
                                 
                             ></div>
                             @endif
@@ -68,7 +68,7 @@
                             <div class=" inline-flex items-center gap-6">
                                 <span class="inline-flex items-center gap-2">
                                     @foreach ($post->postCategories as $category)
-                                        <a href="{{ route("category.index", ["slug" => $category->slug]) }}/" class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">
+                                        <a href="{{ route("category.index", ["slug" => $category->slug]) }}/" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">
                                             {{ $category->title }}
                                         </a>
                                     @endforeach

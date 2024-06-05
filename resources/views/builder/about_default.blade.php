@@ -38,7 +38,7 @@
                     alt="{{$layout_settings[0]->options->image->value->alt_text}}"
                 />
             @else
-                <div class="bg-[rgb(var(--primary-color-20))] h-[300px] md:h-[672px] w-full  object-cover rounded-3xl"></div>
+                <div class="bg-[rgba(var(--primary-color-100),0.2)] h-[300px] md:h-[672px] w-full  object-cover rounded-3xl"></div>
             @endif
         </figure>
         <div class="flex-1">

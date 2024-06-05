@@ -195,7 +195,7 @@ function showMoreDestinations(index) {
                     class="bg-white border border-base-30  rounded-2xl transition-all ease-in-out"
                     >
                         <figure class="relative px-4 rounded-2xl -mt-6">
-                            <div class="rounded-t-2xl bg-[rgba(var(--primary-color-20),1)] aspect-video "></div>
+                            <div class="rounded-t-2xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video "></div>
                             <!-- bg-[linear-gradient(30.59deg,_#E38415_20.8%,_#F59F18_84.66%)] -->
                             <div class="absolute -top-4 right-10">
                                 <p class="pointed-clip rounded-t-lg text-xs font-medium text-center w-16   text-[rgb(var(--white-color))] py-2
@@ -332,7 +332,7 @@ function showMoreDestinations(index) {
                                 v-if="trip.default_image"
                                 :src="trip.default_image"
                                 class="rounded-t-2xl aspect-video object-cover" alt="" srcset="">
-                            <div class="rounded-t-2xl bg-[rgba(var(--primary-color-20),1)] aspect-video " v-else></div>
+                            <div class="rounded-t-2xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video " v-else></div>
                             <div class="absolute -top-4 right-10"
                                 v-if="trip.default_price && trip.default_price.crossed_price && trip.default_price.selling_price">
                                 <p class="pointed-clip rounded-t-lg text-xs font-medium text-center w-16   text-[rgb(var(--white-color))] py-2

@@ -169,7 +169,7 @@ const getPostsData = async () => {
             v-for="item in 3" >
                 <figure>
                     <div
-                        class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                        class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
                     ></div>
                 </figure>
                 <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
@@ -210,7 +210,7 @@ const getPostsData = async () => {
                         class="rounded-t-2xl" alt="" srcset="">
                     <div
                         v-else
-                        class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                        class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
                     ></div>
                 </figure>
                 <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
