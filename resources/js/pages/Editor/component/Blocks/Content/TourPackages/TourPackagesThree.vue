@@ -191,7 +191,7 @@ function showMoreDestinations(index) {
                     >
                         <figure class="relative rounded-3xl z-[2]">
                             <div class="relative overflow-hidden">
-                                <div class="rounded-t-3xl bg-[rgba(var(--primary-color-20),1)] aspect-video "></div>
+                                <div class="rounded-t-3xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video "></div>
                                 <div
                                 class="absolute rotate-45 right-[-3px] bottom-[23px] bg-transparent w-[90px] h-[71px] rounded-full shadow-[27px_0px_0px_-10px_#fff]"
                             ></div>
@@ -324,7 +324,7 @@ function showMoreDestinations(index) {
                                 :src="trip.default_image"
                                 class="rounded-t-2xl aspect-video object-cover" alt="" srcset=""
                                 v-if="trip.default_image">
-                                <div class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video" v-else></div>
+                                <div class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video" v-else></div>
                                 <div
                                 class="absolute rotate-45 right-[-3px] bottom-[23px] bg-transparent w-[90px] h-[71px] rounded-full shadow-[27px_0px_0px_-10px_#fff]"
                             ></div>

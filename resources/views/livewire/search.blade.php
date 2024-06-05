@@ -760,7 +760,7 @@
                                                     @endif
                                                     {{--       Placeholder Image                                             --}}
                                                     @if($trip->galleries->count() < 1)
-                                                        <div class="bg-[rgba(var(--primary-color-20),1)] aspect-video rounded-2xl align-top h-full object-cover block w-full">
+                                                        <div class="bg-[rgba(var(--primary-color-100),0.2)] aspect-video rounded-2xl align-top h-full object-cover block w-full">
                                                         </div>
                                                     @endif
                                                     @if ($trip->defaultPrice !== null)
