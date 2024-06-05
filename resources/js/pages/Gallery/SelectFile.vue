@@ -23,6 +23,7 @@ const galleryDirective = reactive({
 });
 const imageModal = ref(false);
 const imageInfoSubmitting = ref(false);
+const imageUploading = ref(false);
 const insertingImage = ref(false);
 const upload_in_progress = ref(false);
 const fileInput = ref(null);
@@ -137,8 +138,16 @@ async function imageDrop(event: DragEvent) {
 
 const uploadFilesInGallery = async () => {
     try{
+        imageUploading.value = true;
         const formData = { images: filesArray.value}
-        const response = await store.dispatchUploadGalleryImages(formData);
+        const config = {
+            headers: { "Content-Type": "multipart/form-data" },
+            onUploadProgress: function(progressEvent) {
+                var percentCompleted = Math.round((progressEvent.loaded * 100) / progressEvent.total)
+                console.log(percentCompleted)
+            }
+        }
+        const response = await store.dispatchUploadGalleryImages(formData, config);
         if(response){
             toast.success(response.data.message)
             galleryDirective.selectedOption = "library";
@@ -152,6 +161,8 @@ const uploadFilesInGallery = async () => {
         }else{
             toast.error(error.response.data.message);
         }
+    }finally {
+        imageUploading.value = false;
     }
 };
 
@@ -406,8 +417,8 @@ const toggleAttachmentDetail = (image: Image) => {
         </div>
         <div class="fixed  w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
              v-if="galleryDirective.selectedOption === 'upload' && imageUrls.length > 0">
-            <Button classes="py-[7px] px-6 " type="submit" @click="uploadFilesInGallery">
-                Upload
+            <Button classes="py-[7px] px-6 inline-flex" type="submit" @click="uploadFilesInGallery">
+                <spinner-svg1 class="mr-1 mt-0.5" v-if="imageUploading"/>Upload
             </Button>
         </div>
     </Modal>

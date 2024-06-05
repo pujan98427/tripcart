@@ -2,6 +2,7 @@
 
 namespace App\Jobs\Email;
 
+use App\Models\Booking;
 use Illuminate\Support\Str;
 use App\Models\EmailSequenceEmail;
 use App\Models\User;

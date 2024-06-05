@@ -36,16 +36,16 @@
                         <div class="flex justify-between lg:items-center gap-8">
                             <div class="  relative">
                                 <div class="space-y-1 ">
-                                    <span class="text-base-70 block font-semibold ">{{ $date['start']['day'] }}</span>
+                                    <span class="text-[rgb(var(--base-color-70))] block font-semibold ">{{ $date['start']['day'] }}</span>
                                     <strong class="text-2xl block  ">{{ $date['start']['date'] }}</strong>
                                 </div>
                             </div>
-                              <span class="text-[rgb(var(--base-color-40))] ">
+                              <span class="text-[rgb(var(--base-color-70))] ">
                                     <x-svgs.ArrowCircleRightSvg />
                                 </span>
                             <div class="  relative">
                                 <div class="space-y-1 ">
-                                    <span class="text-base-70 block font-semibold ">{{ $date['end']['day'] }}</span>
+                                    <span class="text-[rgb(var(--base-color-70))] block font-semibold ">{{ $date['end']['day'] }}</span>
                                     <strong class="text-2xl block  ">{{ $date['end']['date'] }}</strong>
                                 </div>
                             </div>
@@ -61,7 +61,7 @@
                                 </span>
 </div>
 <div class="space-y-1 md:text-center">
-<span class="text-base-70 block  font-semibold ">{{ $date['available'] }}</span>
+<span class="text-[rgb(var(--base-color-70))] block  font-semibold ">{{ $date['available'] }}</span>
 <span class="block  ">Available</span>
 </div>
 
@@ -69,7 +69,7 @@
 <div class="">
 {{--                            <x-button class="px-6 py-2.5 max-[1024px]:w-full max-[1024px]:mt-5">Book Now</x-button>--}}
 <a
-class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg  text-[rgb(var(--white-color))]  bg-gradient-custom font-medium transition-all  bg-gradient-custom"
+class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg border-2 text-[rgb(var(--button-font-color))] bg-[rgb(var(--button-bg-color))] border-[rgb(var(--button-border-color))] hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))] hover:border-[rgb(var(--button-hover-border-color))] font-medium transition-all"
 href="{{ $date['booking'] }}"
 >
 Book Now

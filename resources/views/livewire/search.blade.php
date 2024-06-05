@@ -109,11 +109,12 @@
         animation-direction: alternate;
     }
 </style>
+@livewire("show-master")
 @endassets
 
 {{-- @extends('layouts.master') --}}
 @section('title')
-    {{ $title }}
+{{ $title }}
 @endsection
 <div>
     <div class="border-b border-[rgb(var(--base-color-30))]">
@@ -137,7 +138,7 @@
                             </h2>
                             <div>
                                 <button onclick="clearFilters()"
-                                        class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">
+                                        class="underline-offset-4 font-normal !bg-white hover:underline-offset-[6px] underline !text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">
                                     Clear all
                                 </button>
                             </div>
@@ -706,7 +707,7 @@
                                                             @if ($trip->galleries->count() >1)
                                                                 <!--Carousel controls - prev item-->
                                                                 <button
-                                                                    class="absolute bottom-0 left-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-[rgb(var(--white-color))] opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-[rgb(var(--white-color))] hover:no-underline hover:opacity-90 hover:outline-none focus:text-[rgb(var(--white-color))] focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
+                                                                    class="absolute bottom-0 left-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-[rgb(var(--white-color))] opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-[rgb(var(--white-color))] hover:no-underline hover:opacity-90 !bg-white hover:outline-none focus:text-[rgb(var(--white-color))] focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
                                                                     type="button"
                                                                     data-te-target="#carouselExampleCaptions{{$trip->id}}"
                                                                     data-te-slide="prev">
@@ -731,7 +732,7 @@
                                                                 </button>
                                                                 <!--Carousel controls - next item-->
                                                                 <button
-                                                                    class="absolute bottom-0 right-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-[rgb(var(--white-color))] opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-[rgb(var(--white-color))] hover:no-underline hover:opacity-90 hover:outline-none focus:text-[rgb(var(--white-color))] focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
+                                                                    class="!bg-white absolute bottom-0 right-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-[rgb(var(--white-color))] opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-[rgb(var(--white-color))] hover:no-underline hover:opacity-90 hover:outline-none focus:text-[rgb(var(--white-color))] focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
                                                                     type="button"
                                                                     data-te-target="#carouselExampleCaptions{{$trip->id}}"
                                                                     data-te-slide="next">
@@ -868,8 +869,8 @@
                                                     @endif
                                                     <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
                                                        class="mt-4 block w-full text-center py-2.5 group rounded-lg border-2
-                                                text-[rgb(var(--white-color))] border-[rgb(var(--primary-color-100))] font-medium transition-all
-                                                bg-gradient-custom">
+                                                       text-[rgb(var(--button-font-color))] bg-[rgb(var(--button-bg-color))] border-[rgb(var(--button-border-color))] hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))] hover:border-[rgb(var(--button-hover-border-color))] font-medium transition-all
+                                                ">
                                                         View Details</a>
                                                 </div>
                                             </div>
