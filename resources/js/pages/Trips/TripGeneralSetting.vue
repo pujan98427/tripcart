@@ -105,7 +105,7 @@ onMounted(() => {
     tripStore.fetchCategories(true);
     getGalleryImages();
     window.addEventListener("click", emitAfterClickOutside, false);
-    onEvent('myEvent', (data) => {
+    onEvent('changeEventHandler', (data) => {
         console.log('event received',data);
       });
 });

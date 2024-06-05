@@ -54,11 +54,7 @@ const props = defineProps({
 
 async function savedAsPublished() {
     try {
-        const response = await savePublishTrip(useTrip.getOldSlug);
-        useTrip.generalTrip.is_active = "1";
-        toast.success("Tour published successfully");
-        emitEvent('myEvent', { message: 'Hello from Component A!' });
-        emits("saveChangedData");
+        emitEvent('changeEventHandler', { is_published:true });
     } catch (error) {
         toast.error(error.response.data.message);
     }
@@ -66,11 +62,7 @@ async function savedAsPublished() {
 
 async function savedAsDraft() {
     try {
-        const response = await saveDraftTrip(useTrip.getOldSlug);
-        useTrip.generalTrip.is_active = "0";
-        toast.success("Tour saved as draft");
-        emitEvent('myEvent', { message: 'Hello from Component A!' });
-        emits("saveChangedData", true);
+        emitEvent('changeEventHandler', { is_published:false });
     } catch (error) {
         toast.error(error.response.data.message);
     }
@@ -89,13 +81,7 @@ const emits = defineEmits([
     "toggleImageModalGeneral",
     "updateSelectedImages",
     "removeSeoSelectedImage",
-    "saveChangedData",
 ]);
-
-const saveChangedData = () => {
-    emitEvent('myEvent', { message: 'Hello from Component A!' });
-    emits("saveChangedData");
-};
 
 const toggleImageModalGeneral = (socialType: string) => {
     emits("toggleImageModalGeneral", socialType);
@@ -202,7 +188,6 @@ function toggleContentEditable() {
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                 :disabled="!useTrip.isTripSaved"
                 @button-clicked="savedAsDraft"
-                @saveChangedData="saveChangedData"
             >
                 Draft
             </ButtonOutlinePrimary>
@@ -210,7 +195,6 @@ function toggleContentEditable() {
                 classes="py-[11px] inline-flex px-6 text-sm"
                 :disabled="!useTrip.isTripSaved"
                 @button-clicked="savedAsPublished"
-                @saveChangedData="saveChangedData"
             >
                 {{ useTrip.generalTrip.is_active == 1 ? "Save" : "Publish" }}
             </Button>
