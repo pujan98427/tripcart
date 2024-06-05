@@ -10,13 +10,14 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use App\Traits\Sluggable;
+use Laravel\Cashier\Billable;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use LaravelAndVueJS\Traits\LaravelPermissionToVueJS;
 use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
-    use HasApiTokens, HasFactory, Notifiable, Sluggable, HasRoles, LaravelPermissionToVueJS;
+    use HasApiTokens, HasFactory, Notifiable, Sluggable, HasRoles, LaravelPermissionToVueJS, Billable;
 
     /**
      * The attributes that are mass assignable.
