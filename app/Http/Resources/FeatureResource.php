@@ -15,21 +15,17 @@ class FeatureResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'is_redirection_enabled' => 0 ?? null,
-            'is_custom_script_enabled' => 0 ?? null,
-            'is_custom_css_enabled' => 0 ?? null,
-            'redirection' => [
-                'from' => '' ?? null,
-                'to' => '' ?? null,
-                'redirectionType' => '' ?? null,
-            ],
+            'is_redirection_enabled' => $this->is_redirection_enabled,
+            'is_custom_script_enabled' => $this->is_custom_script_enabled,
+            'is_custom_css_enabled' => $this->is_custom_css_enabled,
+            'redirection' => $this->redirections,
             'custom_script' => [
-                'header' => '' ?? null,
-                'body' => '' ?? null,
-                'footer' => '' ?? null,
+                'header' => $this->custom_scripts_header,
+                'body' => $this->custom_scripts_body,
+                'footer' => $this->custom_scripts_footer,
             ],
             'custom_css' => [
-                'css' => '' ?? null,
+                'css' => $this->custom_css,
             ],
         ];
     }

@@ -15,7 +15,21 @@ import MultiDelete from "@/components/MultiDelete.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
+import { ref, onMounted } from "vue";
+import {
+    getFeature,
+    storeFeature,
+} from "@/services/features/index.ts";
+import { createToaster } from "@/toast";
 
+const toast = createToaster();
+const redirection = ref({
+        from: "",
+        to: "",
+        type: "",
+});
+
+const allRedirections = ref([]);
 const redirectionTypes = [
     { name: "301 - Permanent Redirect", value: "301" },
     { name: "302 - Temporary Redirect", value: "302" },
@@ -23,6 +37,30 @@ const redirectionTypes = [
     { name: "307 - Temporary Redirect", value: "307" },
     { name: "308 - Permanent Redirect", value: "308" },
 ];
+
+onMounted(() => {
+    getRedirections();
+});
+
+async function getRedirections() {
+    try {
+        const response = await getFeature();
+        allRedirections.value =
+            response.data.redirection ?? allRedirections.value;
+    } catch (error) {}
+}
+
+async function addRedirection() {
+    try {
+        const response = await storeFeature({
+            redirection: redirection.value,
+        });
+        toast.success("Saved successfully");
+    } catch (error) {
+        toast.error("Error while adding redirection setting");
+    }
+}
+
 </script>
 
 <template>
@@ -39,10 +77,10 @@ const redirectionTypes = [
                         <div
                             class="border-t border-base-30 mt-4 mb-6 mx-[calc(50%_-_50vw)] w-screen"
                         ></div>
-                        <h2 class="text-3xl text-base-90">Features</h2>
+                        <h2 class="text-3xl text-base-90">Add New Redirection</h2>
                         <div class="border-t border-base-30 my-6"></div>
 
-                        <form action="" class="space-y-8">
+                        <form @submit.prevent="addRedirection" class="space-y-8">
                             <div
                                 class="flex flex-col md:items-center md:flex-row gap-4"
                             >
@@ -55,6 +93,7 @@ const redirectionTypes = [
                                 </div>
                                 <div class="flex-1">
                                     <Input
+                                        v-model="redirection.from"
                                         type="url"
                                         class=""
                                         placeholder="The URL you want to redirect from"
@@ -73,6 +112,7 @@ const redirectionTypes = [
                                 </div>
                                 <div class="flex-1">
                                     <Input
+                                        v-model="redirection.to"
                                         type="url"
                                         class=""
                                         placeholder="The target URL you want to redirect"
@@ -91,6 +131,7 @@ const redirectionTypes = [
                                 </div>
                                 <div class="flex-1">
                                     <v-select
+                                        v-model="redirection.type"
                                         class="text-sm mt-1"
                                         :options="redirectionTypes"
                                         clearable
@@ -106,6 +147,7 @@ const redirectionTypes = [
                                 <div class="basis-[248px]"></div>
                                 <div class="flex-1">
                                     <Button
+                                        type="submit"
                                         classes=" gap-2 inline-flex    text-sm"
                                     >
                                         <span class="inline-flex">
@@ -175,8 +217,8 @@ const redirectionTypes = [
                                 </thead>
                                 <tbody class="w-full">
                                     <template
-                                        v-for="post in 10"
-                                        :key="post.id"
+                                        v-for="(redirect, index) in allRedirections"
+                                        :key="index"
                                     >
                                         <tr
                                             class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
@@ -208,7 +250,7 @@ const redirectionTypes = [
                                                         to="/"
                                                         class=" hover:text-primary-100 cursor-pointer"
                                                     >
-                                                    http://excurlo.com/old-about-us
+                                                    {{ redirect.from }}
                                                     </router-link>
                                                 </span>
                                             </td>
@@ -217,13 +259,13 @@ const redirectionTypes = [
                                                 <span
                                                   
                                                     class="inline-block  "
-                                                    >http://example.com/about-us</span
+                                                    >{{ redirect.to }}</span
                                                 >
                                                
                                             </td>
                                             <td class="px-6 py-4 text-base-60 text-sm">
                                                 
-                                                    301 Redirect
+                                                   {{ redirect.type  }}
                                                 
                                             </td>
 

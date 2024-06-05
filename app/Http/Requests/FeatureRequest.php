@@ -15,6 +15,8 @@ class FeatureRequest extends FormRequest
     {
         return [
             'params.redirection' => ['nullable', 'array'],
+            'params.redirection.from' => ['nullable', 'url', 'max:150'],
+            'params.redirection.to' => ['nullable', 'url', 'max:150'],
             'params.custom_script' => ['nullable', 'array'],
             'params.custom_css' => ['nullable', 'array'],
         ];

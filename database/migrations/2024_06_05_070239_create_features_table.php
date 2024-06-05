@@ -18,9 +18,6 @@ return new class extends Migration
             $table->boolean('is_redirection_enabled')->default(0);
             $table->boolean('is_custom_script_enabled')->default(0);
             $table->boolean('is_custom_css_enabled')->default(0);
-            $table->string('redirection_from')->nullable();
-            $table->string('redriection_to')->nullable();
-            $table->string('redirection_type')->nullable();
             $table->longText('custom_scripts_header')->nullable();
             $table->longText('custom_scripts_body')->nullable();
             $table->longText('custom_scripts_footer')->nullable();
