@@ -124,4 +124,9 @@ class Agency extends Model
         return $query->whereRaw("REPLACE(custom_domain, 'http://', '') = ?", [$domain])
             ->orWhereRaw("REPLACE(custom_domain, 'https://', '') = ?", [$domain]);
     }
+
+    public function feature()
+    {
+        return $this->hasOne(Feature::class);
+    }
 }
