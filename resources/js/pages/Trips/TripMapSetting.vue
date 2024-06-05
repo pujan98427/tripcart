@@ -13,11 +13,11 @@ import { onMounted,onUnmounted, ref, reactive } from "vue";
 import Modal from "@/components/Modal.vue";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
-import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import {useRouter} from "vue-router";
 import { deleteTripMap, getTripMap, updateTripMap } from "@/services/trip";
 import { updateImageInfo } from "@/services/gallery";
+import { useEventBus } from '@/eventBus';
 
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
     useImageModal();
@@ -39,9 +39,9 @@ const ErrorModal = ref(false);
 const imageId = ref(null);
 const clickedImage = ref(null);
 const tripStore = useTripStore();
-const { map } = storeToRefs(tripStore);
+const { generalTrip, map } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
-
+const { onEvent } = useEventBus();
 interface validationErrorInterface {
     title: Array<string>;
     iframe: Array<string>;
@@ -61,13 +61,16 @@ const emits = defineEmits<{
 onMounted(() => {
     fetchTripMap();
     getGalleryImages();
+    onEvent('tripChangeEventHandler', (data) => {
+        createMapSetting({...data,is_toster:true});
+      });
 });
 
 onUnmounted(() => {
-    createMapSetting();
+    createMapSetting({is_toster:true});
 });
 
-const createMapSetting = async (showToast = true): void => {
+const createMapSetting = async (payload:any): void => {
     try{
         const form = new FormData();
         form.append("_method", "PUT");
@@ -81,6 +84,12 @@ const createMapSetting = async (showToast = true): void => {
             map.value.originalImageId != map.value.selectedImage?.id
         ) {
             form.append("previous_image_id", map.value.originalImageId ?? "");
+        }
+        let showToast = true;
+        if(typeof payload=='object'){
+            const objectKeys = Object.keys(payload);
+            showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+            form.append("is_published", objectKeys.includes('is_published')?payload.is_published:generalTrip.value.is_published);
         }
         const response = await updateTripMap(tripSlug, form, {headers: { "Content-Type": "multipart/form-data" }});
         if(showToast){
@@ -412,9 +421,9 @@ const dropImagesGallery = ($event)=>{
                     </div>
                 </div>
                 <div class="border-b border-base-20 mt-6"></div>
-                <Button classes=" mt-8" type="submit">
+                <!-- <Button classes=" mt-8" type="submit">
                     Save & Continue
-                </Button>
+                </Button> -->
             </div>
         </form>
         <transition

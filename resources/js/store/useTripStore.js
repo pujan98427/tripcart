@@ -124,12 +124,13 @@ export const useTripStore = defineStore("useTripStore", () => {
         },
     ]);
 
-    function saveFaq() {
+    function saveFaq(is_published=false) {
         return new Promise((resolve, reject) => {
             axios
                 .post(`/trip/${oldSlug.value}/faqs`, {
                     faqs: faqs.value,
                     title: faqTitle.value,
+                    is_published:is_published
                 })
                 .then((response) => resolve(response))
                 .catch((error) => reject(error));
@@ -182,11 +183,12 @@ export const useTripStore = defineStore("useTripStore", () => {
             });
     }
 
-    function saveInfo() {
+    function saveInfo(is_published=false) {
         return new Promise((resolve, reject) => {
             try {
                 axios.post(`/trip/${oldSlug.value}/save-trip-info`, {
                     infos: infos.value,
+                    is_published:is_published
                 });
 
                 resolve(true);

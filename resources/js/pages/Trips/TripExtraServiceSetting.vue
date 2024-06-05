@@ -17,8 +17,9 @@ import vSelect from "vue-select";
 import 'vue-select/dist/vue-select.css';
 import { storeToRefs } from 'pinia';
 import ValidationError from '@/components/ValidationError.vue';
-import TheSectionHeader from '@/pages/Trips/components/TheSectionHeader.vue';
 import Input from "@/components/Input.vue";
+import { useEventBus } from '@/eventBus';
+
 import {
     getCurrency,
     getExtraServiceByParent, getExtraServiceBySlug,
@@ -26,7 +27,7 @@ import {
     getTripExtraService,
     saveExtraService, updateExtraService
 } from "@/services/trip";
-
+const { onEvent } = useEventBus();
 const router = useRouter();
 const route = useRoute();
 const useAuth = useAuthStore();
@@ -36,7 +37,7 @@ const showEditModal = ref(false);
 const showData = ref(false);
 const singleExtraService = ref([]);
 const useTrip = useTripStore();
-const { extraService, extraServiceWithItems, selectExtraServices } =
+const { generalTrip,extraService, extraServiceWithItems, selectExtraServices } =
     storeToRefs(useTrip);
 const toast = createToaster();
 const showCreateExtraServiceModal = ref(false);
@@ -105,10 +106,13 @@ onMounted(() => {
             selectExtraServices.value.map((data) => data.slug),
         );
     }
+    onEvent('tripChangeEventHandler', (data) => {
+        createTripExtraService({...data,is_toster:true});
+      });
 });
 
 onUnmounted(() => {
-    createTripExtraService();
+    createTripExtraService({is_toster:true});
 });
 
 const emits = defineEmits<{
@@ -329,7 +333,14 @@ const updateExtraServiceData = async () => {
 };
 
 
-const createTripExtraService = (showToast = true) => {
+const createTripExtraService = (payload:any) => {
+    let showToast = true;
+        let is_published = generalTrip.value?.is_published??false;
+        if(typeof payload=='object'){
+            const objectKeys = Object.keys(payload);
+            showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+            is_published = objectKeys.includes('is_published')?payload.is_published:false;
+        }
     if (typeof routeSlug.value == 'undefined') {
         if (!useTrip.isTripSaved) {
             toast.warning('Please, save trip first');
@@ -338,7 +349,9 @@ const createTripExtraService = (showToast = true) => {
     }
     if (selectExtraServices.value.length) {
         axios
-            .post(`/trip-extra-service/${useTrip.getOldSlug}/${selectExtraServices.value.map((data) => data.slug)}`)
+            .post(`/trip-extra-service/${useTrip.getOldSlug}/${selectExtraServices.value.map((data) => data.slug)}`,{
+                is_published:is_published
+            })
             .then((response: AxiosResponse) => {
                 if(showToast){
                     emits('saved', 'TripInfoSetting');
@@ -508,7 +521,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                 </table>
             </div>
             <div class="border-t border-base-20 my-6"></div>
-            <Button classes="py-[7px] px-6" type="submit">Save & Continue</Button>
+            <!-- <Button classes="py-[7px] px-6" type="submit">Save & Continue</Button> -->
         </form>
 
         <!--        Create Extra Service Modal   -->

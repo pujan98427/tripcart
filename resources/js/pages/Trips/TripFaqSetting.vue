@@ -16,14 +16,16 @@ import messages from "@/lang/tripFaq.json";
 import useLocalization from "@/composables/useLocalization";
 import Editor from "@/components/Editor.vue";
 import { useRoute, useRouter } from "vue-router";
-import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import { getTripFaqs } from "@/services/trip";
-
+import { useEventBus } from '@/eventBus';
 const toast = createToaster();
 const useTrip = useTripStore();
 const { t } = useLocalization("en", messages);
 const location = useRoute();
 const router = useRouter();
+const { onEvent } = useEventBus();
+
+const { generalTrip } = storeToRefs(useTrip);
 
 interface FAQ {
     id?: number;
@@ -68,7 +70,16 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-function save(canEmit = true, showToast = true): void {
+function save(payload:any): void {
+    let canEmit = true;
+    let showToast = true;
+    let is_published = generalTrip.value?.is_published??false;
+    if(typeof payload=='object'){
+        const objectKeys = Object.keys(payload);
+        showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+        canEmit = objectKeys.includes('is_emitable')?payload.is_emitable:true;
+        is_published = objectKeys.includes('is_published')?payload.is_published:false;
+    }
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the tour first");
         return;
@@ -88,7 +99,7 @@ function save(canEmit = true, showToast = true): void {
     });
 
     useTrip
-        .saveFaq()
+        .saveFaq(is_published)
         .then((response) => {
             if (showToast) {
                 if (canEmit) {
@@ -111,8 +122,7 @@ function save(canEmit = true, showToast = true): void {
 }
 
 function arrange(): void {
-    save(false);
-}
+    save({is_toster:false,is_emitable:false});}
 
 const dragConfig = {
     animation: 200,
@@ -159,9 +169,13 @@ onMounted(() => {
             fetchSavedFaqs();
         }
     }
+
+    onEvent('tripChangeEventHandler', (data) => {
+        save({...data,is_toster:true,is_emitable:true});
+      });
 });
 onUnmounted(() => {
-    save();
+    save({is_toster:false,is_emitable:false});
 });
 
 function deleteFaq(index: number | string): void {
@@ -338,9 +352,9 @@ function deleteFaq(index: number | string): void {
             {{ t("add_faqs_section") }}
         </ButtonOutline>
         <div class="border-b border-base-20 mt-6"></div>
-        <Button classes=" mt-8" @button-clicked="save">
+        <!-- <Button classes=" mt-8" @button-clicked="save">
             Save & Continue
-        </Button>
+        </Button> -->
     </div>
 </template>
 <style>

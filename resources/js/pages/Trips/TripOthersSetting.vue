@@ -4,15 +4,15 @@ import Editor from "@/components/Editor.vue";
 import { useTripStore } from "@/store/useTripStore";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
-import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import { useRouter } from "vue-router";
 import { updateTripOtherInfo } from "@/services/trip";
-import { onUnmounted } from "vue";
+import { onMounted, onUnmounted } from "vue";
+import { useEventBus } from '@/eventBus';
 const toast = createToaster();
 const router = useRouter();
 const tripStore = useTripStore();
 const { generalTrip } = storeToRefs(tripStore);
-
+const { onEvent } = useEventBus();
 const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
@@ -24,11 +24,16 @@ function saveOthers(): void {
 const saveNote = (note) => {
     generalTrip.value.other_info = note;
 };
-
-onUnmounted(() => {
-    updateOtherInfo();
+onMounted(() => {
+    onEvent('tripChangeEventHandler', (data) => {
+        updateOtherInfo({...data,is_toster:true});
+      });
 });
-const updateOtherInfo = async (showToast = true) => {
+onUnmounted(() => {
+    updateOtherInfo({is_toster:true});
+});
+const updateOtherInfo = async (payload:any) => {
+    let showToast = true;
     if (!tripStore.isTripSaved) {
         toast.warning("Please save the tour first");
         return;
@@ -36,6 +41,11 @@ const updateOtherInfo = async (showToast = true) => {
     try {
         const form = new FormData();
         form.append("other_info", JSON.stringify(generalTrip.value.other_info));
+        if(typeof payload=='object'){
+            const objectKeys = Object.keys(payload);
+            showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+            form.append("is_published", objectKeys.includes('is_published')?payload.is_published:generalTrip.value.is_published);
+        }
         const response = await updateTripOtherInfo(tripStore.getOldSlug, form);
         tripStore.setOldSlug(generalTrip.value.slug);
         tripStore.setInitialTripSaved();
@@ -54,8 +64,8 @@ const updateOtherInfo = async (showToast = true) => {
     <div>
         <Editor :note="generalTrip.other_info" class="" @save-note="saveNote" />
 
-        <Button classes="py-[7px] px-6 px-6 mt-8" @click="updateOtherInfo">
+        <!-- <Button classes="py-[7px] px-6 px-6 mt-8" @click="updateOtherInfo">
             Save
-        </Button>
+        </Button> -->
     </div>
 </template>

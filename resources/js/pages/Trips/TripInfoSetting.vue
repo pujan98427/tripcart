@@ -11,14 +11,13 @@ import AddSvg from "@/svgs/AddSvg.vue";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
 import { onMounted,onUnmounted, ref } from "vue";
-import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import { useRouter } from "vue-router";
 import { createTripInfo } from "@/services/trip";
-
+import { useEventBus } from '@/eventBus';
 const toast = createToaster();
 const router = useRouter();
 const useTrip = useTripStore();
-
+const { onEvent } = useEventBus();
 interface Info {
     id?: number;
     name: string;
@@ -29,12 +28,16 @@ interface Info {
 }
 
 const { infos }: Info = storeToRefs(useTrip);
+const { generalTrip } = storeToRefs(useTrip);
 const newTripInfoModal = ref(false);
 onMounted(() => {
     useTrip.fetchInfos();
+    onEvent('tripChangeEventHandler', (data) => {
+        save({...data,is_toster:true});
+      });
 });
 onUnmounted(() => {
-    save();
+    save({is_toster:true});
 });
 interface InfoError {
     value?: Array<string>;
@@ -64,14 +67,21 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-function save(showToast = true): void {
+function save(payload:any): void {
+    let showToast = true;
+    let is_published = generalTrip.value?.is_published??false;
+    if(typeof payload=='object'){
+        const objectKeys = Object.keys(payload);
+        showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+        is_published = objectKeys.includes('is_published')?payload.is_published:false;
+    }
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the tour first");
         return;
     }
     infoError.value = [];
     useTrip
-        .saveInfo()
+        .saveInfo(is_published)
         .then((response) => {
             if (showToast) {
                 emits("saved", "TripMapSetting");
@@ -195,9 +205,9 @@ const globalInfos = ref([
                 Add Tour Info
             </ButtonOutline>
             <div class="border-b border-base-20 mt-6"></div>
-            <Button classes=" mt-8" @click="save">
+            <!-- <Button classes=" mt-8" @click="save">
                 Save & Continue
-            </Button>
+            </Button> -->
         </div>
         <transition
             enter-active-class="transition ease-out duration-100"
