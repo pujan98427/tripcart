@@ -59,7 +59,7 @@ class ShowMaster extends Component
             $agency = Agency::where('custom_domain', "https://$url")->first();
         }
         //query to get userpageblock where user id is of auth user and blocklayout is of footer
-        $globalSetting = GlobalSetting::where('agency_id', $agency->id)->first();
+        $globalSetting = $agency ? GlobalSetting::where('agency_id', $agency->id)->first() : null;
 
         $typographySetting = $globalSetting ? json_decode($globalSetting->typography_setting) : null;
         $buttonSetting = $globalSetting ? json_decode($globalSetting->button_setting) : null;
