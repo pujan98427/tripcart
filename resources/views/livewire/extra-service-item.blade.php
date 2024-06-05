@@ -10,7 +10,7 @@
             @else
                 <option value="{{$this->item}}" class="text-base font-semibold mb-2 leading-[1.5]">{{$this->item->title}}</option>
             @endif
-            <p class="mt-2 text-base-90 text-sm leading-[1.73]">{{ $this->item->description }}</p>
+            <p class="mt-2 text-sm leading-[1.73]">{{ $this->item->description }}</p>
         </div>
         <div class="space-y-2 flex-[0_1_100px]">
 
@@ -18,7 +18,7 @@
 
         </div>
         <div class=" flex-[1_0_150px]">
-            <input value="0" wire:model="quantity" type="number" class="rounded-xl shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-100))] placeholder-base-40 py-2.5 px-4 w-full " wire:change='updateQuantity' min="0">
+            <input value="0" wire:model="quantity" type="number" class="rounded-xl shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-70))] placeholder-[rgba(var(--base-color-70),0.6)] py-2.5 px-4  " wire:change='updateQuantity' min="0">
         </div>
     </div>
 </div>

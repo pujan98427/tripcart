@@ -32,7 +32,7 @@
                         </svg>
                     </span>
                     <h2 class="text-6xl mt-6">Thank You!</h2>
-                    <p class="text-base-90 text-lg mt-2">You trip has been booked! 🎉</p>
+                    <p class=" text-lg mt-2">Your trip has been booked! 🎉</p>
 
                 </div>
                 <div class="max-w-[603px] mt-6 md:mt-10 w-full mx-auto   bg-[#F5F6F7]  p-8 rounded-xl ">
@@ -43,7 +43,7 @@
                                 Base Price
                                 @foreach($booking->bookkeepings as $keeping)
                                     @if($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
-                                        <span class="block text-base-70 mt-1">{{ $keeping->quantity }} Travellers ({{ $keeping->accountable->label }}) x {{$currency}}{{ $keeping->base_price - $keeping->discount_amount }}
+                                        <span class="block mt-1">{{ $keeping->quantity }} Travellers ({{ $keeping->accountable->label }}) x {{$currency}}{{ $keeping->base_price - $keeping->discount_amount }}
                                         @if($booking->discount > 0)
                                             <span class="text-alert-green block">
                                                 ({{ abs(ceil(($keeping->discount_amount / $keeping->base_price) * 100))}}% off)
@@ -60,7 +60,7 @@
                                 Add-ons
                                 @foreach($booking->bookkeepings as $keeping)
                                     @if($keeping->accountable_type === 'App\\Models\\ExtraServiceItem')
-                                        <span class="block text-base-70 mt-1">{{ $keeping->quantity }} {{ $keeping->accountable->title }} x {{$currency}}{{ $keeping->base_price }}</span>
+                                        <span class="block mt-1">{{ $keeping->quantity }} {{ $keeping->accountable->title }} x {{$currency}}{{ $keeping->base_price }}</span>
                                     @endif
                                 @endforeach
                             </p>
@@ -85,7 +85,7 @@
                     <div class="space-y-6">
 
                         <div class="flex  justify-between">
-                            <p class="text-base-70 inline-flex items-center gap-3">
+                            <p class=" inline-flex items-center gap-3">
                                 <span class="  ">
                                     <svg width="18" height="20" viewBox="0 0 18 20" fill="none"
                                          xmlns="http://www.w3.org/2000/svg">
@@ -100,7 +100,7 @@
                             <p class="text-lg">{{ $booking->created_at->format('d M, Y') }}</p>
                         </div>
                         <div class="flex  justify-between">
-                            <p class="text-base-70 inline-flex items-center gap-3">
+                            <p class=" inline-flex items-center gap-3">
                                 <span class="  ">
                                     <svg width="16" height="18" viewBox="0 0 16 18" fill="none"
                                          xmlns="http://www.w3.org/2000/svg">
@@ -116,10 +116,10 @@
                             <p class="text-lg">{{$currency}}{{ $booking->amount }}</p>
                         </div>
                         <div class="flex  justify-between">
-                            <p class="text-base-70 inline-flex items-center gap-3">
+                            <p class=" inline-flex items-center gap-3">
                                 <span class="  ">
                                     <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
-                                        <path d="M18.3332 5.33332H1.6665M9.1665 8.66666H4.99984M1.6665 3.83332L1.6665 10.1667C1.6665 11.1001 1.6665 11.5668 1.84816 11.9233C2.00795 12.2369 2.26292 12.4919 2.57652 12.6517C2.93304 12.8333 3.39975 12.8333 4.33317 12.8333L15.6665 12.8333C16.5999 12.8333 17.0666 12.8333 17.4232 12.6517C17.7368 12.4919 17.9917 12.2369 18.1515 11.9233C18.3332 11.5668 18.3332 11.1001 18.3332 10.1667V3.83332C18.3332 2.8999 18.3332 2.43319 18.1515 2.07667C17.9917 1.76307 17.7368 1.5081 17.4232 1.34831C17.0666 1.16666 16.5999 1.16666 15.6665 1.16666L4.33317 1.16666C3.39975 1.16666 2.93304 1.16666 2.57652 1.34831C2.26292 1.5081 2.00795 1.76307 1.84816 2.07667C1.6665 2.43319 1.6665 2.8999 1.6665 3.83332Z" stroke="#4A5578" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+                                        <path d="M18.3332 5.33332H1.6665M9.1665 8.66666H4.99984M1.6665 3.83332L1.6665 10.1667C1.6665 11.1001 1.6665 11.5668 1.84816 11.9233C2.00795 12.2369 2.26292 12.4919 2.57652 12.6517C2.93304 12.8333 3.39975 12.8333 4.33317 12.8333L15.6665 12.8333C16.5999 12.8333 17.0666 12.8333 17.4232 12.6517C17.7368 12.4919 17.9917 12.2369 18.1515 11.9233C18.3332 11.5668 18.3332 11.1001 18.3332 10.1667V3.83332C18.3332 2.8999 18.3332 2.43319 18.1515 2.07667C17.9917 1.76307 17.7368 1.5081 17.4232 1.34831C17.0666 1.16666 16.5999 1.16666 15.6665 1.16666L4.33317 1.16666C3.39975 1.16666 2.93304 1.16666 2.57652 1.34831C2.26292 1.5081 2.00795 1.76307 1.84816 2.07667C1.6665 2.43319 1.6665 2.8999 1.6665 3.83332Z" stroke="currentcolor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
                                         </svg>
                                 </span>
                                 Payment Method:
@@ -135,7 +135,7 @@
                     </h3>
                     <div class="flex items-center justify-between mt-6">
                         <div class="max-w-[156px]">
-                            <span class="text-base-70 ">Starts on:</span>
+                            <span>Starts on:</span>
                             <strong class="mt-2 font-semibold block">{{ $booking->starts_at->format('j M, Y (D)') }}</strong>
                         </div>
                         <div class="">
@@ -162,17 +162,17 @@
                         <div class="flex items-center justify-between mt-6">
                             <div class="space-y-6">
                                 <div>
-                                    <span class="text-base-70 ">Full Name:</span>
+                                    <span class=" ">Full Name:</span>
                                     <strong class="font-semibold block">{{ $traveller->honorific }} {{ $traveller->full_name }}</strong>
                                 </div>
                                 @if($traveller->phone)
                                     <div>
-                                        <span class="text-base-70 ">Phone:</span>
+                                        <span class=" ">Phone:</span>
                                         <strong class="font-semibold block">{{ $traveller->phone }}</h3>
                                     </div>
                                 @endif
                                 <div>
-                                    <span class="text-base-70 mt-6">Date of Birth:</span>
+                                    <span class=" mt-6">Date of Birth:</span>
                                     <strong class="font-semibold block">{{ $traveller->dob->format('j M, Y') }}</strong>
                                 </div>
                             </div>
@@ -180,12 +180,12 @@
                             <div class="space-y-6">
                                 @if ($traveller->email)
                                     <div>
-                                        <span class="text-base-70 ">Email Address:</span>
+                                        <span class=" ">Email Address:</span>
                                         <strong class="font-semibold block">{{ $traveller->email }}</h3>
                                     </div>
                                 @endif
                                 <div>
-                                    <span class="text-base-70 ">Nationality:</span>
+                                    <span class=" ">Nationality:</span>
                                     <strong class="font-semibold block">{{ $traveller->nationality }}</h3>
                                 </div>
                             </div>

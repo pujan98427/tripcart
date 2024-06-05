@@ -2,12 +2,7 @@ body {
     @apply  break-words;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+:is(h1,h2,h3,h4,h5,h6):not(.admin){
     font-family: var(--tripCart-heading-fontFamily, "Inter", "sans-serif");
     @apply font-semibold;
     color: rgb(var(--base-color-100));
@@ -254,7 +249,6 @@ blockquote {
 
     h1 {
         font-size: clamp(1.75rem, 45.07vw, var(--heading-h1-size, 4.5rem));
-        @apply text-7xl;
     }
 
     h2 {
