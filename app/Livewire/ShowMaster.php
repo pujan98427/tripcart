@@ -16,7 +16,7 @@ class ShowMaster extends Component
     public $brandColor = '42, 133, 255';
 
     // Button setting varibales
-    
+
     public $btnFontSize = '16px';
     public $btnBorderRadiusTop = '8px';
     public $btnBorderRadiusRight = '8px';
@@ -28,9 +28,9 @@ class ShowMaster extends Component
     public $btnHoverFontColor = '42, 133, 255';
     public $btnHoverBgColor = '255, 255, 255';
     public $btnHoverBorderColor = '42, 133, 255';
-    
+
     // Typography setting variables
-    
+
     public $bodyFontFamily = "Inter, sans-serif";
     public $bodyTextSize = '1rem';
     public $headingFontFamily = "Inter, sans-serif";
@@ -48,7 +48,7 @@ class ShowMaster extends Component
     public $scrollToTopSize = '1.3rem';
     public $scrollToTopRightOffset = '2.5rem';
     public $scrollToTopBottomOffset = '2.5rem';
-    
+
     public function render()
     {
         $agency = agency();

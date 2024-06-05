@@ -415,3 +415,13 @@ input[type="color"]::-webkit-color-swatch-wrapper {
         @apply space-y-6;
     }
 }
+
+.simple-image.stretched img{
+    max-width: none !important;
+    width: 100%;
+}
+
+.simple-image.withBorder {
+    border: 1px solid #e8e8eb;
+    padding: 1px;
+}
