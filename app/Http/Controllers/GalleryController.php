@@ -67,10 +67,14 @@ class GalleryController extends Controller
 
     public function deleteSelectedImages(Request $request): JsonResponse
     {
-        $galleries = Gallery::where('user_id', auth()->id())->whereIn('id', $request->image_ids)->get();
-        foreach ($galleries as $gallery){
-            $gallery->delete();
+        try{
+            $galleries = Gallery::where('user_id', auth()->id())->whereIn('id', $request->image_ids)->get();
+            foreach ($galleries as $gallery){
+                $gallery->delete();
+            }
+            return ApiResponse::success([], "Images deleted successfully");
+        }catch (\Exception $e){
+            return ApiResponse::error([], "Could not delete images");
         }
-        return ApiResponse::created();
     }
 }

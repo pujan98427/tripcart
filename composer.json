@@ -13,6 +13,7 @@
     "ahmedsaoud31/laravel-permission-to-vuejs": "dev-master",
     "alaminfirdows/laravel-editorjs": "^2.1",
     "guzzlehttp/guzzle": "^7.2",
+    "kornrunner/blurhash": "^1.2",
     "laravel/cashier": "^13.17",
     "laravel/fortify": "^1.19",
     "laravel/framework": "^10.10",

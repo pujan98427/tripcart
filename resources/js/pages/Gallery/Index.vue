@@ -2,16 +2,12 @@
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Input from "@/components/Input.vue";
-import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
-import useImageModal from "@/composables/useImageModal.js";
-import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import Button from "@/components/Button.vue";
 import MultiDelete from "@/components/MultiDelete.vue";
 import { createToaster } from "@/toast";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import Modal from "@/components/Modal.vue";
-import ValidationError from "@/components/ValidationError.vue";
 import Heading from "@/components/Header.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
@@ -28,12 +24,13 @@ import { useDebounceFn } from "@vueuse/core";
 import { useGalleryStore } from "@/store/gallery.store.ts";
 import { onMounted, ref, reactive, watch, computed } from "vue";
 import { Image, MediaLayout, ValidationErrorType } from "@/services/gallery/types.ts";
+import ImagePreview from "@/pages/Gallery/ImagePreview.vue";
+import LinkSvg from "@/svgs/LinkSvg.vue";
 
 const store = useGalleryStore();
 const toast = createToaster();
-const { imageModal, closeModal, toggleImageModal } = useImageModal();
-const { fileInput, imageUrls, filesArray, previewImages, removeUploadedImage, uploadInGallery, imageDrop, upload_in_progress} = useGalleryFunctions();
 
+const growth = ref(0);
 const loading = ref(true);
 const ErrorModal = ref(false);
 const imageId = ref(null);
@@ -49,10 +46,18 @@ const mediaLayout = reactive<MediaLayout>({
     bulkSelect: false,
 });
 const gallery_search = ref("");
-const checkedImages = ref(<Image>[]);
+const checkedImages = ref([]);
+const filesArray = ref([]);
+const images = ref([]);
+const fileInput = ref(null);
+const imageUrls = ref([]);
+const upload_in_progress = ref(false);
 const galleryImages = computed(() => {
     return store.getGalleryImages;
 });
+const imageModal = ref(false);
+const deleteSubmitting = ref(false);
+const selectedImage = ref<Image>(<Image>{});
 
 /* Methods */
 async function initData() {
@@ -61,23 +66,47 @@ async function initData() {
     loading.value = false;
 }
 
-const uploadInGalleryIndex = (): void => {
-    uploadInGallery()
-        .then((response) => {
-            toggleMedia.value = false;
-            store.dispatchGetGalleryImages();
-            ImageValidationErrors.value = {};
-            toast.success("Image uploaded successfully");
-        })
-        .catch((error) => {
-            ImageValidationErrors.value = error.response.data.errors;
-            ErrorModal.value = true;
-            if (error.response.status == 422) {
-                toast.error("Image size must be less than 2MB");
-            } else {
-                toast.error("Unable to upload images");
+const removeUploadedImage = (index) => {
+    imageUrls.value.splice(index, 1);
+    filesArray.value.splice(index, 1);
+};
+function imageDrop(event) {
+    const files = event.dataTransfer.files;
+
+    for (let i = 0; i < files.length; i++) {
+        if (
+            ["image/jpeg", "image/png", "image/jpg"].includes(files[i].type)
+        ) {
+            imageUrls.value.push(URL.createObjectURL(files[i]));
+            filesArray.value.push(files[i]);
+        }
+    }
+}
+
+// WIP
+const uploadFilesInGallery = async () => {
+    try{
+        filesArray.value.map(async (file) => {
+            if (file.size > 2097152) {
+                throw new Error("File size too large. Max size is 2MB");
+            }
+            const formData = { images: file}
+            const response = await store.dispatchUploadGalleryImages(formData);
+            if(response){
+                toast.success(response.data.message)
             }
         });
+    }catch (error){
+        if (error.response.status === 413){
+            toast.error('Failed to upload file. File size too large.');
+        }else{
+            toast.error(error.response.data.message);
+        }
+    }finally {
+        await store.dispatchGetGalleryImages();
+        toggleMedia.value = false;
+        ImageValidationErrors.value = {};
+    }
 };
 
 const deleteSelected = (async () => {
@@ -92,45 +121,20 @@ const deleteSelected = (async () => {
     }
 });
 
-const updateImageInformation = (async () => {
-    try{
-        await store.dispatchUpdateImageInfo(imageId.value, formData.value)
-        toast.success("Image Info updated successfully");
-    }catch (error){
-        ValidationErrors.value = error.response.data.errors;
-        toast.error("Unable to update image info.");
-    }
-});
-
 const removeUploadedImageIndex = (index): void => {
     removeUploadedImage(index);
     ImageValidationErrors.value = {};
 };
 
 const toggleModalGallery = (image): void => {
-    formData.value.title = image.title;
-    formData.value.caption = image.caption;
-    formData.value.path = image.path;
-    formData.value.height = image.height;
-    formData.value.width = image.width;
-    formData.value.alt_text = image.alt_text;
-    formData.value.size = image.size;
-    formData.value.created_at = image.created_at;
-    imageId.value = image.id;
-
-    toggleImageModal();
-    ValidationErrors.value = {
-        title: [],
-        caption: [],
-        alt_text: [],
-    };
+    selectedImage.value = image;
+    imageModal.value = !imageModal.value;
 };
 
 function checkAllGallery() {
     isAllSelected.value = !isAllSelected.value;
-
     if (isAllSelected.value == true) {
-        checkedImages.value = images.value.map((image) => image.id);
+        checkedImages.value = store.galleryImages.map((image) => image.id);
     } else {
         checkedImages.value = [];
     }
@@ -155,12 +159,19 @@ const cancelDelete = (): void => {
     show_delete_modal.value = false;
 };
 
-const confirmDelete = (): void => {
-    show_delete_modal.value = false;
-    isAllSelected.value = false;
-    if (checkedImages.value.length > 0) {
-        deleteSelected();
-        checkedImages.value = [];
+const confirmDelete = async () => {
+    try {
+        deleteSubmitting.value = true;
+        show_delete_modal.value = false;
+        isAllSelected.value = false;
+        if (checkedImages.value.length > 0) {
+            await deleteSelected();
+            checkedImages.value = [];
+        }
+    } catch (e) {
+        toast.error("Unable to delete images");
+    }finally {
+        deleteSubmitting.value = false;
     }
 };
 
@@ -189,16 +200,24 @@ const handleMediaBulk = () => {
     checkedImages.value = [];
 };
 
-function copyUrl() {
-    const copyText = document.getElementById("galleryUrl") as HTMLInputElement;
-    copyText.select();
-    document.execCommand("copy");
-    toast.success("URL Copied");
-}
+const previewImages = () => {
+    upload_in_progress.value = true;
+    const files = fileInput.value.files;
+    growth.value = Math.ceil(100/files.length);
+    imageUrls.value = [];
+    filesArray.value = [];
+
+    for (let i = 0; i < files.length; i++) {
+        const file = files[i];
+        const imageUrl = URL.createObjectURL(file);
+        imageUrls.value.push(imageUrl);
+        filesArray.value.push(file);
+    }
+};
 
 const previewImagesGallery = () => {
     previewImages();
-    uploadInGalleryIndex();
+    uploadFilesInGallery();
 };
 
 const handleListLayout = () => {
@@ -215,8 +234,16 @@ const handleGridLayout = () => {
 
 const dropImagesGallery = ($event) => {
     imageDrop($event);
-    uploadInGalleryIndex();
+    uploadFilesInGallery();
 };
+
+function copyUrl(path) {
+    navigator.clipboard.writeText(path);
+    toast.success("URL copied successfully.");
+}
+function loadingImage(index){
+    console.log('loading..'+index)
+}
 
 onMounted(() => {
     initData()
@@ -249,16 +276,6 @@ watch(
                     <div class="flex items-center justify-between">
                         <div class="flex items-center gap-3">
                             <SearchField class="lg:!w-[320px]" v-model="gallery_search" />
-                        </div>
-                        <div class="flex items-center gap-3">
-                            <Button
-                                :outline="true"
-                                v-if="mediaLayout.grid"
-                                class="py-[11px] px-5 text-sm min-w-[124px] !inline-block"
-                                :class="mediaLayout.bulkSelect ? 'bg-primary-100 border-primary-100 text-white' : ''"
-                                @click="handleMediaBulk">
-                                Bulk Select
-                            </Button>
                             <Button :outline="true"
                                     class="w-11 h-11 !p-0 flex items-center justify-center !bg-white hover:!text-primary-100"
                                     :class="mediaLayout.list? 'text-primary-100 border-primary-100' : ''"
@@ -272,6 +289,17 @@ watch(
                                 @click="handleGridLayout">
                                 <GridSvg />
                             </Button>
+                        </div>
+                        <div class="flex items-center gap-3">
+                            <Button
+                                :outline="true"
+                                v-if="mediaLayout.grid"
+                                class="py-[11px] px-5 text-sm min-w-[124px] !inline-block"
+                                :class="mediaLayout.bulkSelect ? 'bg-primary-100 border-primary-100 text-white' : ''"
+                                @click="handleMediaBulk">
+                                Bulk Select
+                            </Button>
+
                         </div>
                     </div>
                     <div class="mt-8" v-if="loading">
@@ -298,7 +326,6 @@ watch(
 
                                         <span class="align-middle inline-flex items-center gap-1">
                                             Title
-                                            <span class="inline-block transition-all"><ArrowDownSvg /></span>
                                         </span>
                                     </th>
 
@@ -369,7 +396,7 @@ watch(
                                                         </span>
                                                     </span>
                                                     <span class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer">
-                                                        <a :href="image.path" download="image.jpg">
+                                                        <a :href="image.path" download>
                                                             <DownloadSvg />
                                                             <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
                                                                 <span class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
@@ -377,11 +404,11 @@ watch(
                                                             </span>
                                                         </a>
                                                     </span>
-                                                    <a :href="image.path" class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer" target="_blank">
-                                                        <PreviewSvg />
+                                                    <a @click.prevent="copyUrl(image.path)" class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer" target="_blank">
+                                                        <LinkSvg />
                                                         <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
                                                             <span class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
-                                                            Preview
+                                                            Copy Link
                                                         </span>
                                                     </a>
                                                     <span
@@ -419,7 +446,7 @@ watch(
                                             @click="toggleModalGallery(image)">
                                             <div class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden">
                                                 <div class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
-                                                    <img :alt="image.alt_text" v-lazy="{ src: image.path}" class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg" />
+                                                    <img @load="loadingImage(key)" :alt="image.alt_text" v-lazy="{ src: image.path, blurHash: 'LdHfL}oJR$WBKnfi%3ofT0kCM{ay' }"  class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg" />
                                                 </div>
                                             </div>
                                         </div>
@@ -457,203 +484,11 @@ watch(
                     </transition>
                 </template>
 
-                <DeleteModal v-if="show_delete_modal"
-                             @confirmDelete="confirmDelete"
-                             @cancelDelete="cancelDelete"
-                />
+                <DeleteModal v-if="show_delete_modal" @confirmDelete="confirmDelete" @cancelDelete="cancelDelete" :submitting="deleteSubmitting"/>
 
-                <MultiDelete v-if="checkedImages.length > 1"
-                             class="z-[9999]"
-                             :imageIds="checkedImages"
-                             @deleteClicked="toggleDeleteModal"
-                             @deleteCancelled="cancelDeleteSelected"
-                ></MultiDelete>
-                <transition enter-active-class="transition ease-out duration-100"
-                            enter-from-class="transform opacity-0 scale-95"
-                            enter-to-class="transform opacity-100 scale-100"
-                            leave-active-class="transition ease-in duration-75"
-                            leave-from-class="transform opacity-100 scale-100"
-                            leave-to-class="transform opacity-0 scale-95"
-                >
-                    <Modal
-                        v-if="imageModal"
-                        title="Edit File"
-                        :maxHeight="''"
-                        :maxWidth="'max-w-[1063px]'"
-                        @closeModal="closeModal"
-                    >
-                        <div class="my-4 border-t border-base-20"></div>
-                        <div class="flex gap-5">
-                            <div class="flex-1 h-full">
-                                <figure class="">
-                                    <img alt="" v-lazy="{ src: formData.path}" class="rounded-lg max-h-[630px] mx-auto"/>
-                                </figure>
-                                <fieldset class="mt-6 flex items-center gap-4">
-                                    <label
-                                        class="basis-[59px] font-medium text-sm whitespace-nowrap"
-                                    >File URL:</label
-                                    >
-                                    <Input
-                                        type="url"
-                                        id="galleryUrl"
-                                        readonly
-                                        v-model="formData.path"
-                                        class="text-sm text-base-50 bg-base-20 flex-1"
-                                    />
-                                    <ButtonOutlinePrimary
-                                        class="py-[7px] px-6 whitespace-nowrap"
-                                        @click="copyUrl"
-                                    >
-                                        Copy URL
-                                    </ButtonOutlinePrimary>
-                                </fieldset>
-                                <div class="my-6 border-base-30 border-b"></div>
-                                <div class="text-center">
-                                    <a
-                                        :href="formData.path"
-                                        download="image.jpg"
-                                        class="underline-offset-4 text-sm hover:underline-offset-[6px] underline text-base-100 hover:text-base-100/90"
-                                    >
-                                        Download file
-                                    </a>
-                                    <button
-                                        @click="
-                                            deleteThisImageFromGallery(imageId)
-                                        "
-                                        class="underline-offset-4 text-sm hover:underline-offset-[6px] underline text-alert-red hover:text-alert-red-100/90 ml-4 pl-4 border-l border-base-30"
-                                    >
-                                        Delete permanently
-                                    </button>
-                                </div>
-                            </div>
-                            <div
-                                class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6"
-                            >
-                                <h4 class="text-lg text-base-90">Details</h4>
-                                <div class="my-4 border-base-30 border-b"></div>
-                                <div class="space-y-3">
-                                    <div
-                                        class="flex text-sm justify-between gap-3"
-                                    >
-                                        <label class="basis-[102px]"
-                                        >File name:</label
-                                        >
-                                        <strong class="flex-1 text-right">
-                                            {{ formData.title }}</strong
-                                        >
-                                    </div>
-                                    <div
-                                        class="flex text-sm justify-between gap-3"
-                                    >
-                                        <label class="basis-[102px]"
-                                        >File size:</label
-                                        >
-                                        <strong class="flex-1 text-right">
-                                            {{ formData.size }}</strong
-                                        >
-                                    </div>
-                                    <div
-                                        class="flex text-sm justify-between gap-3"
-                                    >
-                                        <label class="basis-[102px]"
-                                        >Uploaded on:</label
-                                        >
-                                        <strong class="flex-1 text-right">
-                                            {{ formData.created_at }}</strong
-                                        >
-                                    </div>
-                                    <div
-                                        class="flex text-sm justify-between gap-3"
-                                    >
-                                        <label class="basis-[102px]"
-                                        >Dimensions:</label
-                                        >
-                                        <strong
-                                            class="flex-1 text-right"
-                                            v-if="
-                                                formData.width &&
-                                                formData.height
-                                            "
-                                        >
-                                            {{ formData.width }} x
-                                            {{ formData.height }}</strong
-                                        >
-                                    </div>
-                                </div>
-                                <div class="my-6 border-base-30 border-b"></div>
-                                <form @submit.prevent="updateImageInformation">
-                                    <div class="">
-                                        <div class="space-y-4">
-                                            <div class="">
-                                                <label
-                                                    for="title"
-                                                    class="text-sm font-medium text-base-100"
-                                                >File Name</label
-                                                >
-                                                <Input
-                                                    type="text"
-                                                    placeholder="Enter Image Alt Text"
-                                                    class="w-full mt-1.5"
-                                                    v-model="formData.title"
-                                                />
-                                                <ValidationError
-                                                    :errors="
-                                                        ValidationErrors.title
-                                                    "
-                                                />
-                                            </div>
-                                            <div class="">
-                                                <label
-                                                    for="title"
-                                                    class="text-sm font-medium text-base-100"
-                                                >Alternative Text</label
-                                                >
-                                                <Input
-                                                    type="text"
-                                                    placeholder="Enter Image Alt Text"
-                                                    class="w-full mt-1.5"
-                                                    v-model="formData.alt_text"
-                                                />
-                                                <ValidationError
-                                                    :errors="
-                                                        ValidationErrors.alt_text
-                                                    "
-                                                />
-                                            </div>
-                                            <div class="">
-                                                <label
-                                                    for="title"
-                                                    class="text-sm font-medium text-base-100"
-                                                >Caption</label
-                                                >
+                <MultiDelete v-if="checkedImages.length > 1" class="z-[9999]" :imageIds="checkedImages" @deleteClicked="toggleDeleteModal" @deleteCancelled="cancelDeleteSelected"/>
 
-                                                <textarea
-                                                    class="mt-1.5 w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
-                                                    v-model="formData.caption"
-                                                    cols="50"
-                                                    placeholder="Enter Image Caption"
-                                                    v-autoResize
-                                                ></textarea>
-                                                <ValidationError
-                                                    :errors="
-                                                        ValidationErrors.caption
-                                                    "
-                                                />
-                                            </div>
-                                            <div class="text-right">
-                                                <Button
-                                                    classes="py-[7px] px-6 inline-flex"
-                                                    type="submit"
-                                                >Update</Button
-                                                >
-                                            </div>
-                                        </div>
-                                    </div>
-                                </form>
-                            </div>
-                        </div>
-                    </Modal>
-                </transition>
+                <image-preview :image-modal="imageModal" v-model:image="selectedImage" v-model:open-dialog="imageModal"/>
                 <transition
                     enter-active-class="transition ease-out duration-100"
                     enter-from-class="transform opacity-0 scale-95"
@@ -668,7 +503,7 @@ watch(
                         :maxHeight="'max-h-auto'"
                         @closeModal="closeUploadModal"
                     >
-                        <form @submit.prevent="uploadInGalleryIndex">
+                        <form @submit.prevent="uploadFilesInGallery">
                             <div class="">
                                 <div class="mt-8">
                                     <input
