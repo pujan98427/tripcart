@@ -24,7 +24,7 @@ import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
-
+import { useEventBus } from '@/eventBus';
 const expandDropdown = ref<boolean>(false);
 let description = ref([]);
 const toast = createToaster();
@@ -32,6 +32,7 @@ const useTrip = useTripStore();
 const route = useRouter();
 const tripSeo = ref(false);
 const toggleTitleContenteditable = ref(false);
+const { emitEvent } = useEventBus();
 const props = defineProps({
     pageId: {
         type: Number,
@@ -56,6 +57,7 @@ async function savedAsPublished() {
         const response = await savePublishTrip(useTrip.getOldSlug);
         useTrip.generalTrip.is_active = "1";
         toast.success("Tour published successfully");
+        emitEvent('myEvent', { message: 'Hello from Component A!' });
         emits("saveChangedData");
     } catch (error) {
         toast.error(error.response.data.message);
@@ -67,6 +69,7 @@ async function savedAsDraft() {
         const response = await saveDraftTrip(useTrip.getOldSlug);
         useTrip.generalTrip.is_active = "0";
         toast.success("Tour saved as draft");
+        emitEvent('myEvent', { message: 'Hello from Component A!' });
         emits("saveChangedData", true);
     } catch (error) {
         toast.error(error.response.data.message);
@@ -90,6 +93,7 @@ const emits = defineEmits([
 ]);
 
 const saveChangedData = () => {
+    emitEvent('myEvent', { message: 'Hello from Component A!' });
     emits("saveChangedData");
 };
 

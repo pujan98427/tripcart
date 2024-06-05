@@ -28,6 +28,7 @@ import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
+import { useEventBus } from '@/eventBus';
 import {
     checkTripExists, createTripActivity,
     getDuration,
@@ -62,7 +63,7 @@ const parentDestinations = ref([]);
 const showDescription = ref(false);
 const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
 const domain = authStore.user.domain;
-
+const { onEvent } = useEventBus();
 const ErrorModal = ref(false);
 const { imageModal, images, toggleImageModal, getGalleryImages } =
     useImageModal();
@@ -104,6 +105,9 @@ onMounted(() => {
     tripStore.fetchCategories(true);
     getGalleryImages();
     window.addEventListener("click", emitAfterClickOutside, false);
+    onEvent('myEvent', (data) => {
+        console.log('event received',data);
+      });
 });
 
 interface createDestinationInterface {
