@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted,onUnmounted, ref } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
 import SelectField from "@/components/SelectField.vue";
@@ -163,7 +163,7 @@ onMounted(() => {
     getCurrencies();
 });
 onUnmounted(() => {
-    savePricing()
+    savePricing();
 });
 const emits = defineEmits<{
     (event: "saved", menu: string);
@@ -210,11 +210,11 @@ function updateDiscounts(
         pricing.value[pricingIndex].discounts[discountIndex].max,
     );
 
-    if (currentMaxValue <= 0) {
-        pricing.value[pricingIndex].discounts.length = discountIndex
-            ? discountIndex
-            : 1;
-    }
+    // if (currentMaxValue <= 0) {
+    //    pricing.value[pricingIndex].discounts.length = discountIndex
+    //        ? discountIndex
+    //        : 1;
+    // }
 
     let priceMaxPax = Number(pricing.value[pricingIndex].maxPax);
     priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
@@ -263,6 +263,22 @@ function updateDiscounts(
             pricing.value[pricingIndex].discounts[discountIndex + 1].min =
                 currentMaxValue + 1;
         }
+    }
+    validateGroupDiscount(pricingIndex, discountIndex);
+}
+function validateGroupDiscount(
+    pricingIndex: number | string,
+    discountIndex: string | number,
+): void {
+    const priceElement= {...pricing.value[pricingIndex]};
+    const discountElement = priceElement.discounts[discountIndex];
+    const sellingPrice = parseFloat(priceElement.sellingPrice);
+    if((discountElement.max=='' || discountElement.max==null) && (discountElement.amount=='' || discountElement.amount==null)){
+        pricing.value[pricingIndex].discounts.splice(discountIndex, 1);
+        return;
+    }
+    if(parseFloat(discountElement.amount)>sellingPrice){
+        pricing.value[pricingIndex].discounts[discountIndex].amount = sellingPrice;
     }
 }
 
@@ -550,13 +566,21 @@ function errorMessage(
                                         <div class="space-y-4">
                                             <div
                                                 class="flex items-center"
-                                                v-for="(discount, discountIndex) in price.discounts"
+                                                v-for="(
+                                                    discount, discountIndex
+                                                ) in price.discounts"
                                                 :key="discountIndex"
                                             >
                                                 <Input
                                                     v-model="discount.amount"
                                                     type="number"
                                                     min="0"
+                                                    @update:model-value="
+                                                        validateGroupDiscount(
+                                                            index,
+                                                            discountIndex,
+                                                        )
+                                                    "
                                                     v-numericOnly
                                                 />
                                             </div>
