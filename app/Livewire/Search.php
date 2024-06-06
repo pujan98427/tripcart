@@ -146,11 +146,15 @@ class Search extends Component
             ->with(
                 [
                     'childDestinations' => function ($query) {
-                        $query->withCount('trips');
+                        $query->withCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }]);
                     }
                 ]
             )
-            ->withCount('trips')
+            ->withCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }])
             ->get()
             ->sortByDesc('created_by');
 
@@ -165,9 +169,13 @@ class Search extends Component
         if ($this->durations->isEmpty()) {
             $this->durations = collect([5]);
         }
-        $this->activities = TripActivity::whereUserId($agency->user->id)->withCount('trips')->get();
+        $this->activities = TripActivity::whereUserId($agency->user->id)->withCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }])->get();
 
-        $this->difficultyLevels = DifficultyLevel::whereUserId($agency->user->id)->withCount('trips')->get();
+        $this->difficultyLevels = DifficultyLevel::whereUserId($agency->user->id)->withCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }])->get();
 
         $prices = TripPrice::whereHas(
             'Trip',
@@ -244,14 +252,22 @@ class Search extends Component
 
     public function hydrate()
     {
-        $this->destinations->loadCount('trips');
+        $this->destinations->loadCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }]);
         foreach ($this->destinations as $destination) {
-            $destination->childDestinations->loadCount('trips');
+            $destination->childDestinations->loadCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }]);
         }
 
-        $this->activities->loadCount('trips');
+        $this->activities->loadCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }]);
 
-        $this->difficultyLevels->loadCount('trips');
+        $this->difficultyLevels->loadCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }]);
     }
 
     public function updated()
