@@ -102,6 +102,12 @@ if (!function_exists('isDevEnv')) {
 if (!function_exists('booleanVal')) {
     function booleanVal($payload)
     {
-        return in_array($payload, ['true', 1, true, '1'])?1:0;
+        if (is_bool($payload)) {
+            return $payload ? 1 : 0;
+        } elseif (is_string($payload)) {
+            return strtolower($payload) === 'true' ? 1 : 0;
+        } else {
+            return 0;
+        }        
     }
 }

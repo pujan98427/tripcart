@@ -85,7 +85,6 @@ class TripController extends Controller
 //            }
             $validatedData['slug'] = $request->slug;
             $validatedData['is_published'] = booleanVal($request->is_published);
-
             if ($request->filled('destinations')) {
                 $destinations = explode(',', $request->destinations);
 
@@ -268,7 +267,7 @@ class TripController extends Controller
         $request->validate(['other_info' => 'nullable']);
         $trip = Trip::whereUserId(auth()->id())->whereSlug($slug)->first();
         if ($trip) {
-            $trip->update(['other_info' => $request->other_info,'is_published'=>booleanVal($request->is_published)]);
+            $trip->fill(['other_info' => $request->other_info,'is_published'=>booleanVal($request->is_published)])->save();
             return ApiResponse::created('Other info stored successfully', Response::HTTP_OK);
         } else {
             return ApiResponse::error([], 'Tour not found');
