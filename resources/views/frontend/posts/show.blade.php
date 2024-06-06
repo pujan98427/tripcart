@@ -235,7 +235,7 @@
                                     />
                                 @else
                                     <div
-                                        class="rounded-t-2xl bg-[rgba(var(--primary-color-20),1)]"
+                                        class="rounded-t-2xl bg-[rgba(var(--primary-color-100),0.2)]"
                                         style="aspect-ratio: 13.5 / 9"
                                     ></div>
                                 @endif
@@ -252,7 +252,7 @@
                                 @endforeach
                             </span>
                             </div>
-                            <h3 class="text-xl mt-4">
+                            <h3 class="text-xl mt-4 break-words">
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug])}}/"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
@@ -269,21 +269,7 @@
                                 <span
                                     class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1"
                                 >
-                            <svg
-                                width="14"
-                                height="10"
-                                viewBox="0 0 14 10"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <path
-                                    d="M1.66732 5.06641H12.334M12.334 5.06641L8.33399 9.06641M12.334 5.06641L8.33399 1.06641"
-                                    stroke="#2A85FF"
-                                    stroke-width="1.67"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                />
-                            </svg>
+                                <x-svgs.ArrowRightSvg />
                         </span>
                             </a>
                         </div>

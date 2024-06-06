@@ -10,6 +10,7 @@ import ImageTool from "@editorjs/image";
 import NestedList from "@editorjs/nested-list";
 import Embed from "@editorjs/embed";
 import List from "@editorjs/list";
+import GalleryImage from "./editorjs/GalleryImage";
 
 window.addEventListener("DOMContentLoaded", (event) => {
     const data = JSON.parse(document.getElementById("blocks").value.replace("&quot;", "") || "{}");
@@ -35,7 +36,7 @@ window.addEventListener("DOMContentLoaded", (event) => {
                 inlineToolbar: true,
             },
             checklist: Checklist,
-            image: ImageTool,
+            image: { class:GalleryImage, config:{readOnly: true} },
             nestedList: NestedList,
             list: {
                 class: NestedList,

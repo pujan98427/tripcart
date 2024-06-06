@@ -16,7 +16,7 @@ class ShowMaster extends Component
     public $brandColor = '42, 133, 255';
 
     // Button setting varibales
-    
+
     public $btnFontSize = '16px';
     public $btnBorderRadiusTop = '8px';
     public $btnBorderRadiusRight = '8px';
@@ -28,9 +28,9 @@ class ShowMaster extends Component
     public $btnHoverFontColor = '42, 133, 255';
     public $btnHoverBgColor = '255, 255, 255';
     public $btnHoverBorderColor = '42, 133, 255';
-    
+
     // Typography setting variables
-    
+
     public $bodyFontFamily = "Inter, sans-serif";
     public $bodyTextSize = '1rem';
     public $headingFontFamily = "Inter, sans-serif";
@@ -48,18 +48,12 @@ class ShowMaster extends Component
     public $scrollToTopSize = '1.3rem';
     public $scrollToTopRightOffset = '2.5rem';
     public $scrollToTopBottomOffset = '2.5rem';
-    
+
     public function render()
     {
-        $domain = request()->route('account');
-        if ($domain) {
-            $agency = Agency::where('domain', $domain)->first();
-        }else{
-            $url = request()->getHttpHost();
-            $agency = Agency::where('custom_domain', "https://$url")->first();
-        }
+        $agency = agency();
         //query to get userpageblock where user id is of auth user and blocklayout is of footer
-        $globalSetting = $agency ? GlobalSetting::where('agency_id', $agency->id)->first() : null;
+        $globalSetting = $agency?GlobalSetting::where('agency_id', $agency->id)->first():null;
 
         $typographySetting = $globalSetting ? json_decode($globalSetting->typography_setting) : null;
         $buttonSetting = $globalSetting ? json_decode($globalSetting->button_setting) : null;

@@ -31,7 +31,7 @@
 
                     </a>
                     @else
-                    <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)] w-full h-full aspect-video md:aspect-square">
+                    <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] w-full h-full aspect-video md:aspect-square">
                     </div>
                     @endif
                 </figure>

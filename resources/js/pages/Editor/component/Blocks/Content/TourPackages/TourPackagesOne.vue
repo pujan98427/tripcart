@@ -55,7 +55,7 @@ const defaultLayoutSettings = ref([
         name: "trips_filter",
         text: "Tours Filter",
         value: "based_on_discount",
-        options: ["based_on_discount", "custom"],
+        options: ["based_on_discount", "choose_tours"],
         trips_id: null,
         classes: "border-b my-4",
     },
@@ -67,7 +67,7 @@ const defaultLayoutSettings = ref([
         classes: "my-2",
     },
     {
-        type: "text",
+        type: "url",
         name: "button_url",
         text: "Button URL",
         value: null,
@@ -90,6 +90,7 @@ const defaultStyleSettings = ref([
                 value: null,
             },
         },
+        classes: "border-b my-4",
     },
     {
         type: "color_picker",
@@ -97,7 +98,7 @@ const defaultStyleSettings = ref([
         name: "background_color",
         value: "#F2F7FC",
         default: "#F2F7FC",
-        classes: "py-2",
+        classes: "py-3",
     },
     {
         type: "color_picker",
@@ -106,6 +107,13 @@ const defaultStyleSettings = ref([
         value: "#FF754C",
         default: "#FF754C",
         classes: "border-b my-4",
+    },
+    {
+        name: "custom_css",
+        type: "custom_css",
+        text: "Custom CSS",
+        value: null,
+        classes: "",
     },
 ]);
 
@@ -250,7 +258,7 @@ function showMoreDestinations(index) {
                 >
                     <figure>
                         <div
-                            class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                            class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
                         ></div>
                     </figure>
                     <div
@@ -391,7 +399,7 @@ function showMoreDestinations(index) {
                             v-if="trip.default_image"
                         />
                         <div
-                            class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                            class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
                             v-else
                         ></div>
                     </figure>

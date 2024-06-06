@@ -33,7 +33,7 @@
 
                         </a>
                     @else
-                    <div  class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-20),1)]  w-full h-full"></div>
+                    <div  class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  w-full h-full"></div>
                     @endif
                 </figure>
                 <div class="pt-6">

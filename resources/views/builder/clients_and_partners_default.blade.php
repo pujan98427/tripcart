@@ -30,7 +30,7 @@
                             </figure>
                         @else
                             <figure class="w-full h-full min-h-[187px]">
-                                <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)] h-full md:aspect-square"></div>
+                                <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-full md:aspect-square"></div>
                             </figure>
                         @endif
                     </div>
@@ -41,7 +41,7 @@
                 @for ($i = 0; $i < 6; $i++)
                     <div>
                         <figure class="w-full h-full min-h-[187px]">
-                            <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)] h-full md:aspect-square"></div>
+                            <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-full md:aspect-square"></div>
                         </figure>
                     </div>
                 @endfor
