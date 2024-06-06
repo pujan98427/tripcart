@@ -4,11 +4,11 @@ import EditSvg from "@/svgs/EditSvg.vue";
 import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
-import {computed, onMounted, reactive, ref, watch} from "vue";
-import {useRoute, useRouter} from "vue-router";
-import {debounce} from "lodash";
-import {createToaster} from "@/toast";
-import {useAuthStore} from "@/store/useAuthStore.js";
+import { computed, onMounted, reactive, ref, watch } from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { debounce } from "lodash";
+import { createToaster } from "@/toast";
+import { useAuthStore } from "@/store/useAuthStore.js";
 import useImageModal from "@/composables/useImageModal.js";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import Input from "@/components/Input.vue";
@@ -19,10 +19,9 @@ import Button from "@/components/Button.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
-import PostEditor from "@/components/PostEditor.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import Api from "@/services/Api.ts";
-import { getParent, savePostCategory, getPost, savePost, modifyPost, deletePostImage } from "@/services/post";
+import { deletePostImage, getParent, getPost, modifyPost, savePost, savePostCategory } from "@/services/post";
 import { updateImageInfo } from "@/services/gallery";
 import NewPostEditor from "@/components/NewPostEditor.vue";
 
@@ -39,7 +38,7 @@ const seoData = ref<Array<any>>([]);
 const authStore = useAuthStore();
 const postSeo = ref(false);
 let seoSocialType = ref(null);
-const {imageModal, images, toggleImageModal, closeModal, getGalleryImages} =
+const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
     useImageModal();
 const {
     selectedImage,
@@ -80,11 +79,11 @@ interface postCategoryValidationErrorsInterface {
 
 const postCategoryFormData = ref<createPostCategoryInterface>({
     title: "",
-    parent_id: "",
+    parent_id: ""
 });
 
 const postCategoryValidationErrors = ref<postCategoryValidationErrorsInterface>({
-    title: [],
+    title: []
 });
 
 
@@ -98,7 +97,7 @@ function closePostCategoryModal() {
 }
 
 const createPostCategory = async (): void => {
-    try{
+    try {
         const form = new FormData();
         form.append("title", postCategoryFormData.value.title);
         form.append("parent_id", postCategoryFormData.value.parent_id.label ?? "");
@@ -107,26 +106,25 @@ const createPostCategory = async (): void => {
         newPostCategoryModal.value = false;
         postCategoryFormData.value = {
             title: "",
-            parent_id: "",
+            parent_id: ""
         };
-        fetchParentData();
         formData.value.post_category_id.push(response.data.data.id);
         toast.success("Created successfully");
-    }catch (error) {
+        fetchParentData();
+    } catch (error) {
         destinationValidationErrors.value = error.response.data.errors;
     }
 };
 
 
 const fetchParentData = async () => {
-    try{
+    try {
         const response = await getParent();
         postCategories.value = response.data.data.postCategories;
         authors.value = response.data.data.authors;
         formData.value.author_id = response.data.data.author_id;
         fileUploadUrl.value = response.data.data.fileUploadUrl;
-
-    }catch (error) {
+    } catch (error) {
         toast.error(error.response.data.message);
     }
 };
@@ -163,7 +161,7 @@ const defaultPublishedDate = () => {
 
     // Extract day, month, and year
     let day = today.getDate();
-    let month = today.toLocaleString("default", {month: "long"});
+    let month = today.toLocaleString("default", { month: "long" });
     let year = today.getFullYear();
 
     // Add "th" to day if it's 1st, 2nd, 3rd, or 21st, 22nd, 23rd, 31st
@@ -248,12 +246,12 @@ watch(
     }, 600)
 );
 
-const postUrl = computed(() => authStore.user.agency_domain + "/" + formData.value.slug+"/");
+const postUrl = computed(() => authStore.user.agency_domain + "/" + formData.value.slug + "/");
 
 
 const fetchPost = async (slug: string): void => {
     loaded.value = false;
-    try{
+    try {
         const response = await getPost(slug);
         formData.value = response.data.data.post;
         loaded.value = true;
@@ -265,28 +263,29 @@ const fetchPost = async (slug: string): void => {
             };
             originalImageId.value = imageId;
         }
-    }catch (error) {
+    } catch (error) {
         toast.error("Unable to fetch data");
-    }finally {
+    } finally {
         loaded.value = true;
     }
 };
 
 const createPost = async (): void => {
-    try{
+    try {
         formData.value.description = JSON.stringify(formData.value.description);
         formData.value.gallery_id = selectedImage.value?.id ?? "";
         const response = await savePost({ ...formData.value });
         toast.success("Created successfully");
         router.push({
             name: "update-post",
-            params: {slug: formData.value.slug}
+            params: { slug: formData.value.slug }
         });
         slug.value = formData.value.slug;
+        fetchPost(slug.value);
         createMode.value = false;
 
         btnText.value = "Update";
-    }catch (error) {
+    } catch (error) {
         if (error.response?.status === 422) {
             // @ts-expect-error
             validationErrors.value = error.response.data.errors;
@@ -295,7 +294,7 @@ const createPost = async (): void => {
 };
 
 const updatePost = async () => {
-    try{
+    try {
         formData.value.description = JSON.stringify(formData.value.description);
         formData.value.gallery_id = selectedImage.value?.id ?? "";
         if (
@@ -309,13 +308,13 @@ const updatePost = async () => {
         //slug might have changed so update url
         router.push({
             name: "update-post",
-            params: {slug: formData.value.slug}
+            params: { slug: formData.value.slug }
         });
         slug.value = formData.value.slug;
         fetchPost(slug.value);
         // formData.value.description = JSON.parse(formData.value.description);
         toast.success("Updated successfully");
-    }catch (error) {
+    } catch (error) {
         validationErrors.value = error.response.data.errors;
     }
 };
@@ -344,7 +343,7 @@ const submitForm = (publishedVal) => {
 };
 
 const removeImageFromGallery = async (id): void => {
-    try{
+    try {
         if (originalImageId.value && originalImageId.value == id) {
             const response = await deletePostImage({ image_id: id, slug: slug.value });
             originalImageId.value = "";
@@ -352,7 +351,7 @@ const removeImageFromGallery = async (id): void => {
         }
         removeSelectedImage();
         validationErrors.value.images = [];
-    }catch (error) {
+    } catch (error) {
         toast.error("Unable to delete image");
     }
 
@@ -381,9 +380,18 @@ const uploadInGalleryPost = (): void => {
 /**
  * Modal functions
  */
+const insertImageToEditor = ref(false);
+let editorImage = ref(null);
 
-const toggleImageModalPost = (socialType = null): void => {
-    seoSocialType = socialType;
+const toggleImageModalPost = (args = null): void => {
+    //check if socialType is object
+    if (typeof args == "object" && args != null) {
+        seoSocialType = args.socialType;
+        editorImage = args;
+        insertImageToEditor.value = true;
+    } else {
+        seoSocialType = args;
+    }
     imageUrls.value = [];
     validationErrors.value.images = [];
     toggleImageModal();
@@ -424,19 +432,25 @@ function selectThisImage(image, socialType = null) {
     if (seoSocialType) {
         seoSelectedImage.value[seoSocialType] = image;
     } else {
-        selectedImage.value = image;
+        // check if image is being inserted to editor
+        if (insertImageToEditor.value) {
+            editorImage.showImage(image.path, image.caption);
+            insertImageToEditor.value = false;
+        } else {
+            selectedImage.value = image;
+            galleryFormData.value = {
+                id: null,
+                title: "",
+                caption: "",
+                alt_text: "",
+                height: "",
+                width: "",
+                size: "",
+                path: "",
+                created_at: ""
+            };
+        }
         imageModal.value = false;
-        galleryFormData.value = {
-            id: null,
-            title: "",
-            caption: "",
-            alt_text: "",
-            height: "",
-            width: "",
-            size: "",
-            path: "",
-            created_at: ""
-        };
     }
 }
 
@@ -460,10 +474,10 @@ const toggleAttachmentDetail = (image): void => {
 };
 const updateImageInformation = async () => {
     try {
-        const response = await updateImageInfo(imageId.value,  galleryFormData.value);
+        const response = await updateImageInfo(imageId.value, galleryFormData.value);
         getGalleryImages();
         toast.success("Image Info updated successfully");
-    }catch (error) {
+    } catch (error) {
         validationErrors.value = error.response.data.errors;
     }
 };
@@ -495,7 +509,7 @@ function closeModal2() {
 }
 </script>
 <template>
-    <TableLoader v-if="!loaded"/>
+    <TableLoader v-if="!loaded" />
     <div v-else class="bg-white min-h-full">
         <Header
             :selectedImage="selectedImage"
@@ -581,7 +595,7 @@ function closeModal2() {
                                 v-if="!editTitle"
                                 @click="editTitle = !editTitle"
                             >
-                                <EditSvg/>
+                                <EditSvg />
                             </span>
                         </span>
                         <ValidationError
@@ -590,20 +604,21 @@ function closeModal2() {
                         <p class="text-base-50 mt-6 font-medium"><strong>{{ authStore.user.name }}</strong> published
                             this on <strong>{{ formData.published_on }}.</strong></p>
                         <div class="py-14">
-                            <PostEditor
+                            <!--                            <PostEditor-->
+                            <!--                                v-if="loaded"-->
+                            <!--                                :note="formData.description"-->
+                            <!--                                :fileUploadUrl="fileUploadUrl"-->
+                            <!--                                @save-note="saveNote"-->
+                            <!--                                @toggleImageModalPost="toggleImageModalPost"-->
+                            <!--                            />-->
+
+                            <NewPostEditor
                                 v-if="loaded"
                                 :note="formData.description"
-                                :fileUploadUrl="fileUploadUrl"
                                 @save-note="saveNote"
+                                :selectedImage="selectedImage"
                                 @toggleImageModalPost="toggleImageModalPost"
                             />
-
-<!--                            <NewPostEditor-->
-<!--                                v-if="loaded"-->
-<!--                                :note="formData.description"-->
-<!--                                @save-note="saveNote"-->
-<!--                                @toggleImageModalPost="toggleImageModalPost"-->
-<!--                            />-->
 
                         </div>
                         <transition
@@ -783,7 +798,7 @@ function closeModal2() {
                                                                 galleryDirective.attachmentDetail = false
                                                             "
                                                         >
-                                                            <CrossSvg/>
+                                                            <CrossSvg />
                                                         </button>
                                                     </div>
                                                     <div
@@ -993,7 +1008,7 @@ function closeModal2() {
                                                             <span
                                                                 class="inline-block text-center text-primary-100"
                                                             >
-                                                                <UploadSvg/>
+                                                                <UploadSvg />
                                                             </span>
                                                             <p
                                                                 class="text-sm mt-3"
@@ -1039,7 +1054,7 @@ function closeModal2() {
                                                                         )
                                                                     "
                                                                 >
-                                                                    <DeleteSvg/>
+                                                                    <DeleteSvg />
                                                                 </button>
                                                                 <div
                                                                     class="before:content-[''] before:block before:pt-[70%] rounded-lg"
@@ -1116,7 +1131,7 @@ function closeModal2() {
                                     <span
                                         class="inline-block p-2.5 rounded-full text-red-500 bg-red-200 pulse-alert shadow-[0_0_8px_8px_#fee2e2]"
                                     >
-                                        <DeleteAlertSvg/>
+                                        <DeleteAlertSvg />
                                     </span>
                                     <ul class="mt-6 space-y-3 inline-block">
                                         <li
@@ -1175,33 +1190,33 @@ function closeModal2() {
                                         </div>
 
                                         <!-- field -->
-<!--                                        <div class="flex flex-col tablet-md:flex-row gap-4">-->
-<!--                                            <div-->
-<!--                                                class="basis-[200px] inline-flex items-center gap-1.5"-->
-<!--                                            >-->
-<!--                                                <label-->
-<!--                                                    class="text-sm font-semibold text-base-100"-->
-<!--                                                    for="parent_dest"-->
-<!--                                                >-->
-<!--                                                    Select Parent</label-->
-<!--                                                >-->
-<!--                                            </div>-->
-<!--                                            <div class="flex items-center gap-1.5 flex-1">-->
-<!--                                                    <v-select-->
-<!--                                                        :options="postCategories"-->
-<!--                                                        clearable-->
-<!--                                                        class=" w-full"-->
-<!--                                                        placeholder="Select Parent Post Category"-->
-<!--                                                        selectOnTab-->
-<!--                                                        v-model="postCategoryFormData.parent_id"-->
-<!--                                                        :reduce="(post_category) => post_category.id"-->
-<!--                                                    >-->
-<!--                                                    <template v-slot:no-options>-->
-<!--                                                        <span></span>-->
-<!--                                                    </template>-->
-<!--                                                </v-select>-->
-<!--                                            </div>-->
-<!--                                        </div>-->
+                                        <!--                                        <div class="flex flex-col tablet-md:flex-row gap-4">-->
+                                        <!--                                            <div-->
+                                        <!--                                                class="basis-[200px] inline-flex items-center gap-1.5"-->
+                                        <!--                                            >-->
+                                        <!--                                                <label-->
+                                        <!--                                                    class="text-sm font-semibold text-base-100"-->
+                                        <!--                                                    for="parent_dest"-->
+                                        <!--                                                >-->
+                                        <!--                                                    Select Parent</label-->
+                                        <!--                                                >-->
+                                        <!--                                            </div>-->
+                                        <!--                                            <div class="flex items-center gap-1.5 flex-1">-->
+                                        <!--                                                    <v-select-->
+                                        <!--                                                        :options="postCategories"-->
+                                        <!--                                                        clearable-->
+                                        <!--                                                        class=" w-full"-->
+                                        <!--                                                        placeholder="Select Parent Post Category"-->
+                                        <!--                                                        selectOnTab-->
+                                        <!--                                                        v-model="postCategoryFormData.parent_id"-->
+                                        <!--                                                        :reduce="(post_category) => post_category.id"-->
+                                        <!--                                                    >-->
+                                        <!--                                                    <template v-slot:no-options>-->
+                                        <!--                                                        <span></span>-->
+                                        <!--                                                    </template>-->
+                                        <!--                                                </v-select>-->
+                                        <!--                                            </div>-->
+                                        <!--                                        </div>-->
 
                                         <div class="">
                                             <Button class="px-6 py-2" type="submit"> Add</Button>
