@@ -45,10 +45,9 @@ class InvoiceController extends Controller
 
         $html = view('stripe.invoice', compact('invoice'))->render();
 
-        $url = config('travel-saas.pdf_generator_url');
-
+        $url = config('travel-sass.pdf_generator_url');
         $pdf = Http::withHeaders([
-            'x-api-key' => config('travel-saas.pdf_generator_key')
+            'x-api-key' => config('travel-sass.pdf_generator_key')
         ])->post($url, [
             'html' => $html,
             'emulateScreenMedia' => false,

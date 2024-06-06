@@ -271,7 +271,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/', [BillingController::class, 'index']);
     Route::get('invoices',[InvoiceController::class, 'index']);
     Route::get('invoices/{id}',[InvoiceController::class, 'show']);
-    Route::get('invoices/download/{id}',[InvoiceController::class, 'pdf'])->middleware('throttle:export');
+    Route::get('invoices/{id}/download',[InvoiceController::class, 'pdf'])->middleware('throttle:export');
     Route::get('upcoming', [InvoiceController::class, 'upcoming']);
   });
 

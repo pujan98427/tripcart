@@ -12,7 +12,7 @@ export async function fetchInvoice(invoiceId)
 
 export async function downloadInvoiceData(id)
 {
-    return await Api().get(`/billing/invoice/${id}/download`, {
+    return await Api().get(`/billing/invoices/${id}/download`, {
         responseType: "blob"
     });
 }
