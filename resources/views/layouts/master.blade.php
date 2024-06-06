@@ -11,7 +11,8 @@
         @vite("resources/scss/app.scss")
         @vite("resources/scss/frontend.scss")
         @livewire("show-master")
-
+        @livewire("custom_script_header")
+    </head>
 <body class="antialiased {{$class??""}}" >
     <div class=" min-h-full  relative ">
         <div id="main ">
