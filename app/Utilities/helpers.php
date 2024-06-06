@@ -99,8 +99,8 @@ if (!function_exists('isDevEnv')) {
         return str_contains($domain, '127.') || str_contains($domain, 'localhost') || str_contains($domain, '.local') || str_contains($domain, '.test');
     }
 }
-if (!function_exists('booleanVal')) {
-    function booleanVal($payload)
+if (!function_exists('booleanValToNum')) {
+    function booleanValToNum($payload)
     {
         if (is_bool($payload)) {
             return $payload ? 1 : 0;

@@ -111,7 +111,7 @@ class ItineraryController extends Controller
             ApiResponse::error([], 'Tour not found');
         }
 
-        $trip->update(['itinerary_title' => $request->itinerary_title,'is_published'=>booleanVal($request->is_published)]);
+        $trip->update(['itinerary_title' => $request->itinerary_title,'is_published'=>booleanValToNum($request->is_published)]);
 
         return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }

@@ -55,7 +55,7 @@ class TripInfoController extends Controller
             ]);
             $index++;
         }
-        $trip->update(['is_published'=>booleanVal($request->is_published)]);
+        $trip->update(['is_published'=>booleanValToNum($request->is_published)]);
         return ApiResponse::created('Created successfully');
     }
 
