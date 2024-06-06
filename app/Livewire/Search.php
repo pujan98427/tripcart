@@ -156,7 +156,7 @@ class Search extends Component
 
         $this->durations = Trip::whereUserId($agency->user->id)
             ->where('duration_value_day', '<>', null)
-            ->where('is_active', true)
+            ->where('is_published', true)
             ->select('duration_value_day')
             ->orderBy('duration_value_day')
             ->groupBy('duration_value_day')
@@ -173,7 +173,7 @@ class Search extends Component
             'Trip',
             function ($query) use ($agency) {
                 $query->whereUserId($agency->user->id);
-                $query->where('is_active', true);
+                $query->where('is_published', true);
             }
 
         )
@@ -201,7 +201,7 @@ class Search extends Component
         return Trip::query()
             ->with(['destinations', 'activities', 'difficultyLevel', 'defaultPrice', 'galleries'])
             ->where('user_id', $this->userId)
-            ->where('is_active', true)
+            ->where('is_published', true)
             ->where('initial_factory', false)
             ->when(!empty($this->filterDestinations) || !empty($this->parentFilterDestinations), function ($query) {
                 $filters = $this->filterDestinations;
