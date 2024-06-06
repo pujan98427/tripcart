@@ -5,7 +5,7 @@
                 'facebook' => 'FacebookSvg',
                 'twitter(X)' => 'TwitterSvg',
                 'instagram' => 'InstagramSvg',
-                'linkedin' => 'LinkedinSvg',
+                'linkedin' => 'LinkedInSvg',
                 'youtube' => 'YoutubeSvg',
                 'tripadvisor' => 'TripadvisorSvg',
                 'trustpilot' => 'TrustpilotSvg'
