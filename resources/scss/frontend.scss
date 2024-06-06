@@ -275,3 +275,31 @@ blockquote {
         @apply space-y-6;
     }
 }
+
+//css for simple image
+.simple-image {
+    padding: 20px 0;
+}
+
+.simple-image img {
+    margin-bottom: 10px;
+}
+
+.simple-image.stretched img{
+    max-width: none !important;
+    width: 100%;
+}
+
+.simple-image.withBorder {
+    border: 1px solid #e8e8eb;
+    padding: 1px;
+}
+
+.simple-image [contenteditable] {
+    padding: 10px;
+    border: 1px solid #e4e4e4;
+    border-radius: 3px;
+    outline: none;
+    font-size: 14px;
+}
+//end css for simple image

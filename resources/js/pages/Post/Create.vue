@@ -108,9 +108,9 @@ const createPostCategory = async (): void => {
             title: "",
             parent_id: ""
         };
-        fetchParentData();
         formData.value.post_category_id.push(response.data.data.id);
         toast.success("Created successfully");
+        fetchParentData();
     } catch (error) {
         destinationValidationErrors.value = error.response.data.errors;
     }
@@ -281,6 +281,7 @@ const createPost = async (): void => {
             params: { slug: formData.value.slug }
         });
         slug.value = formData.value.slug;
+        fetchPost(slug.value);
         createMode.value = false;
 
         btnText.value = "Update";
@@ -394,10 +395,6 @@ const toggleImageModalPost = (args = null): void => {
     imageUrls.value = [];
     validationErrors.value.images = [];
     toggleImageModal();
-
-    // setTimeout(() => {
-    //     args.showImage(selectedImage.value.path);
-    // }, 7000);
 };
 
 function closeSeoModal() {
@@ -437,7 +434,6 @@ function selectThisImage(image, socialType = null) {
     } else {
         // check if image is being inserted to editor
         if (insertImageToEditor.value) {
-            console.log(image);
             editorImage.showImage(image.path, image.caption);
             insertImageToEditor.value = false;
         } else {
