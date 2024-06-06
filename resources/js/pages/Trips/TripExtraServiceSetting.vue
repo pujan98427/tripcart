@@ -19,6 +19,8 @@ import { storeToRefs } from 'pinia';
 import ValidationError from '@/components/ValidationError.vue';
 import Input from "@/components/Input.vue";
 import { useEventBus } from '@/eventBus';
+import { apiResourceStatus } from "@/store/apiResourceStatus";
+const apiResource = apiResourceStatus();
 
 import {
     getCurrency,
@@ -336,13 +338,18 @@ const updateExtraServiceData = async () => {
 
 
 const createTripExtraService = (payload:any) => {
+    if(apiResource.hitStatus('tour-addons-update')){        
+        return;
+    }
+    apiResource.keepHit('tour-addons-update',{timeout:0,state:true})
+
     let showToast = true;
-        let is_published = generalTrip.value?.is_published??false;
-        if(typeof payload=='object'){
-            const objectKeys = Object.keys(payload);
-            showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
-            is_published = objectKeys.includes('is_published')?payload.is_published:false;
-        }
+    let is_published = generalTrip.value?.is_published??false;
+    if(typeof payload=='object'){
+        const objectKeys = Object.keys(payload);
+        showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+        is_published = objectKeys.includes('is_published')?payload.is_published:false;
+    }
     if (typeof routeSlug.value == 'undefined') {
         if (!useTrip.isTripSaved) {
             toast.warning('Please, save trip first');
@@ -358,10 +365,12 @@ const createTripExtraService = (payload:any) => {
                 if(showToast){
                     emits('saved', 'TripInfoSetting');
                     toast.success('Created Successfully');
+                    apiResource.keepHit('tour-addons-update',{timeout:1500,state:false})
                 }
             })
             .catch((error: AxiosError) => {
                 toast.error('Failed to save extra info');
+                apiResource.keepHit('tour-addons-update',{timeout:0,state:false})
             });
     }else{
         axios
@@ -369,9 +378,11 @@ const createTripExtraService = (payload:any) => {
             )
             .then((response: AxiosResponse) => {
                 emits('saved', 'TripInfoSetting');
+                apiResource.keepHit('tour-addons-update',{timeout:1500,state:false})
             })
             .catch((error: AxiosError) => {
                 toast.error('Failed to save extra info');
+                apiResource.keepHit('tour-addons-update',{timeout:0,state:false})
             });
     }
 };

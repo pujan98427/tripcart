@@ -4,6 +4,7 @@ import Editor from "@/components/Editor.vue";
 import Input from "@/components/Input.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import { useTripStore } from "@/store/useTripStore";
+import { apiResourceStatus } from "@/store/apiResourceStatus";
 import AddSvg from "@/svgs/AddSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
@@ -48,6 +49,8 @@ const router = useRouter();
 const selectedItineraryIndex = ref(null);
 const ErrorModal = ref(false);
 const { onEvent } = useEventBus();
+const apiResource = apiResourceStatus();
+
 interface validationErrorInterface {
     title: Array<string>;
     day: Array<string>;
@@ -197,14 +200,18 @@ const emits = defineEmits<{
 }>();
 
 const saveItineraries = async (payload:any): void => {
+    if(apiResource.hitStatus('tour-itinerary-update')){        
+        return;
+    }
+    apiResource.keepHit('tour-itinerary-update',{timeout:0,state:true})
     try {
         let showToast = true;
         let is_published = generalTrip.value?.is_published??false;
         if(typeof payload=='object'){
-        const objectKeys = Object.keys(payload);
-        showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
-        is_published =  objectKeys.includes('is_published')?payload.is_published:false;
-    }
+            const objectKeys = Object.keys(payload);
+            showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+            is_published =  objectKeys.includes('is_published')?payload.is_published:false;
+        }
         await updateItineraryTitle(tripSlug, {
             itinerary_title: generalTrip.value.itinerary_title,
             is_published:is_published
@@ -224,6 +231,7 @@ const saveItineraries = async (payload:any): void => {
         toast.error("Unable to save itineraries");
         validationErrors.value = error.response.data.errors;
     }
+    apiResource.keepHit('tour-itinerary-update',{timeout:1500,state:false})
 };
 
 const getButtonLabel = (itinerary) => {

@@ -22,6 +22,8 @@ import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getCurrency, getTripDate, getTripPriceCategory, removeTripDate, saveTripDate } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
+import { apiResourceStatus } from "@/store/apiResourceStatus";
+const apiResource = apiResourceStatus();
 
 const useAuth = useAuthStore();
 const { onEvent } = useEventBus();
@@ -151,6 +153,11 @@ function createDate(date: string): void {
  * Store date
  */
 async function saveDate(payload:any): void {
+    if(apiResource.hitStatus('tour-date-update')){        
+        return;
+    }
+    apiResource.keepHit('tour-date-update',{timeout:0,state:true})
+
     let showToast = true;
         let is_published = generalTrip.value?.is_published??false;
         if(typeof payload=='object'){
@@ -180,6 +187,7 @@ async function saveDate(payload:any): void {
         }
         toast.error("Unable to save trip date");
     }
+    apiResource.keepHit('tour-date-update',{timeout:1500,state:false})
 }
 
 function formatSelectedDate(

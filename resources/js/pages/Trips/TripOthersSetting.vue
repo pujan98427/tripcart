@@ -8,6 +8,9 @@ import { useRouter } from "vue-router";
 import { updateTripOtherInfo } from "@/services/trip";
 import { onMounted, onUnmounted } from "vue";
 import { useEventBus } from '@/eventBus';
+import { apiResourceStatus } from "@/store/apiResourceStatus";
+const apiResource = apiResourceStatus();
+
 const toast = createToaster();
 const router = useRouter();
 const tripStore = useTripStore();
@@ -35,6 +38,11 @@ onUnmounted(() => {
     updateOtherInfo({is_toster:false});
 });
 const updateOtherInfo = async (payload:any) => {
+    if(apiResource.hitStatus('tour-others-update')){        
+        return;
+    }
+    apiResource.keepHit('tour-others-update',{timeout:0,state:true})
+
     let showToast = true;
     if (!tripStore.isTripSaved) {
         toast.warning("Please save the tour first");
@@ -57,8 +65,10 @@ const updateOtherInfo = async (payload:any) => {
             saveOthers();
             toast.success("Saved successfully");
         }
+        apiResource.keepHit('tour-others-update',{timeout:1500,state:false})
     } catch (error) {
         toast.error("Unable to save other info");
+        apiResource.keepHit('tour-others-update',{timeout:0,state:false})
     }
 };
 </script>

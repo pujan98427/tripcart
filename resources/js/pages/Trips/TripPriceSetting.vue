@@ -19,6 +19,8 @@ import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getCurrency, getTripPriceCategory } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
+import { apiResourceStatus } from "@/store/apiResourceStatus";
+const apiResource = apiResourceStatus();
 const toast = createToaster();
 const useTrip = useTripStore();
 const { generalTrip } = storeToRefs(useTrip);
@@ -175,6 +177,11 @@ const emits = defineEmits<{
 }>();
 
 function savePricing(payload:any): void {
+    if(apiResource.hitStatus('tour-price-update')){        
+        return;
+    }
+    apiResource.keepHit('tour-price-update',{timeout:0,state:true})
+
     let showToast = true;
         let is_published = generalTrip.value?.is_published??false;
         if(typeof payload=='object'){
@@ -196,10 +203,12 @@ function savePricing(payload:any): void {
                 emits("saved", "DateSetting");
                 toast.success(response.data.message);
             }
+            apiResource.keepHit('tour-price-update',{timeout:1500,state:false})
         })
         .catch((error: AxiosError) => {
             priceError.value = error.response.data.errors;
             toast.error("Error while saving price");
+            apiResource.keepHit('tour-price-update',{timeout:0,state:false})
         });
 }
 

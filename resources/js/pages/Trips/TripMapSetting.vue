@@ -18,6 +18,8 @@ import {useRouter} from "vue-router";
 import { deleteTripMap, getTripMap, updateTripMap } from "@/services/trip";
 import { updateImageInfo } from "@/services/gallery";
 import { useEventBus } from '@/eventBus';
+import { apiResourceStatus } from "@/store/apiResourceStatus";
+const apiResource = apiResourceStatus();
 
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
     useImageModal();
@@ -74,6 +76,10 @@ onUnmounted(() => {
 
 const createMapSetting = async (payload:any): void => {
     try{
+        if(apiResource.hitStatus('tour-map-update')){        
+            return;
+        }
+        apiResource.keepHit('tour-map-update',{timeout:0,state:true})
         const form = new FormData();
         form.append("_method", "PUT");
         form.append("title", map.value.title);
@@ -98,8 +104,10 @@ const createMapSetting = async (payload:any): void => {
             emits("saved", "TripFaqSetting");
             toast.success("Saved successfully");
         }
+        apiResource.keepHit('tour-map-update',{timeout:1500,state:false})
     }catch (error) {
         validationError.value = error.response.data.errors;
+        apiResource.keepHit('tour-map-update',{timeout:0,state:false})
     }
 };
 

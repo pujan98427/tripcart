@@ -14,6 +14,9 @@ import { onMounted,onUnmounted, ref } from "vue";
 import { useRouter } from "vue-router";
 import { createTripInfo } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
+import { apiResourceStatus } from "@/store/apiResourceStatus";
+const apiResource = apiResourceStatus();
+
 const toast = createToaster();
 const router = useRouter();
 const useTrip = useTripStore();
@@ -70,6 +73,11 @@ const emits = defineEmits<{
 }>();
 
 function save(payload:any): void {
+    if(apiResource.hitStatus('tour-info-update')){        
+        return;
+    }
+    apiResource.keepHit('tour-info-update',{timeout:0,state:true})
+
     let showToast = true;
     let is_published = generalTrip.value?.is_published??false;
     if(typeof payload=='object'){
@@ -88,6 +96,7 @@ function save(payload:any): void {
             if (showToast) {
                 emits("saved", "TripMapSetting");
                 toast.success("Infos saved successfully");
+                apiResource.keepHit('tour-info-update',{timeout:1500,state:false})
             }
         })
         .catch((error) => {
@@ -97,6 +106,7 @@ function save(payload:any): void {
             } else {
                 toast.error("Unable to save Tour Info.");
             }
+            apiResource.keepHit('tour-info-update',{timeout:0,state:false})
         });
 }
 

@@ -59,7 +59,8 @@ const props = defineProps({
 });
 
 async function savedAsPublished() {
-    try {        
+    try {      
+          generalTrip.value.is_published = true;
         emitEvent('tripChangeEventHandler', { component:props.currentComponent?.__name??'', is_published:true });
     } catch (error) {
         toast.error(error.response.data.message);
@@ -68,6 +69,7 @@ async function savedAsPublished() {
 
 async function savedAsDraft() {
     try {
+        generalTrip.value.is_published = false;
         emitEvent('tripChangeEventHandler', {component:props.currentComponent?.__name??'', is_published:false });
     } catch (error) {
         toast.error(error.response.data.message);

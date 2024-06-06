@@ -18,14 +18,16 @@ import Editor from "@/components/Editor.vue";
 import { useRoute, useRouter } from "vue-router";
 import { getTripFaqs } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
+import { apiResourceStatus } from "@/store/apiResourceStatus";
+
 const toast = createToaster();
 const useTrip = useTripStore();
 const { t } = useLocalization("en", messages);
 const location = useRoute();
 const router = useRouter();
 const { onEvent } = useEventBus();
-
 const { generalTrip } = storeToRefs(useTrip);
+const apiResource = apiResourceStatus();
 
 interface FAQ {
     id?: number;
@@ -71,6 +73,11 @@ const emits = defineEmits<{
 }>();
 
 function save(payload:any): void {
+    if(apiResource.hitStatus('tour-faq-update')){        
+        return;
+    }
+    apiResource.keepHit('tour-faq-update',{timeout:0,state:true})
+
     let canEmit = true;
     let showToast = true;
     let is_published = generalTrip.value?.is_published??false;
@@ -110,6 +117,7 @@ function save(payload:any): void {
                 }
             }
             faqError.value = [];
+            apiResource.keepHit('tour-faq-update',{timeout:1500,state:false})
         })
         .catch((error) => {
             if (error.response.status === 422) {
@@ -118,6 +126,7 @@ function save(payload:any): void {
             } else {
                 toast.error("Unable to save FAQ.");
             }
+            apiResource.keepHit('tour-faq-update',{timeout:0,state:false})
         });
 }
 
