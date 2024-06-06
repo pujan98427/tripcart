@@ -22,7 +22,7 @@
         --button-hover-bg-color: {{$btnHoverBgColor}};
         --button-hover-border-color: {{$btnHoverBorderColor}};
         --base-color-100: {{$headingColor}};
-        --base-color-70: {{$bodyColor}};
+        --base-color-80: {{$bodyColor}};
         --primary-color-100: {{$brandColor}};
         --scroll-to-top-bg: {{$scrollToTopBgColor}};
         --scroll-to-top-size: {{$scrollToTopSize}};

@@ -51,7 +51,9 @@
     </div>
     <div class="container-1320 mx-auto">
         @if ($breadcrumb_settings['enabled'])
+        <div class="mt-6">
             <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
+        </div>
         @endif
         <div class="pt-10 pb-10 lg:pt-14 lg:pb-24 ">
             <h2 class="text-6xl text-center">Destinations</h2>
@@ -72,7 +74,10 @@
                     427px"
                                 src="{{ $destination['image'] }}" alt="{{ $destination['image_title'] }}" />
                         @else
-                            <img src="https://placehold.co/426x550" alt="" class="rounded-lg">
+                            {{-- <img src="https://placehold.co/426x550" alt="" class="rounded-lg"> --}}
+                            <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-[550px] w-full max-w-[426px] aspect-video ">
+
+                            </div>
                         @endif
                     </figure>
                     <div class="absolute bottom-0 text-center left-0 right-0  ">
@@ -111,7 +116,9 @@
                     427px"
                                 src="{{ $destination['image'] }}" alt="{{ $destination['image_title'] }}" />
                         @else
-                            <img src="https://placehold.co/426x550" alt="" class="rounded-lg w-full">
+                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-[550px] w-full  aspect-video ">
+
+                        </div>
                         @endif
                     </figure>
                     <div class="group-hover:opacity-0  absolute top-6 z-10 left-6 duration-200 transition-all ease-in-out">

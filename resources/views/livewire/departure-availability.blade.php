@@ -36,16 +36,16 @@
                         <div class="flex justify-between lg:items-center gap-8">
                             <div class="  relative">
                                 <div class="space-y-1 ">
-                                    <span class="text-[rgb(var(--base-color-70))] block font-semibold ">{{ $date['start']['day'] }}</span>
+                                    <span class="text-[rgb(var(--base-color-80))] block font-semibold ">{{ $date['start']['day'] }}</span>
                                     <strong class="text-2xl block  ">{{ $date['start']['date'] }}</strong>
                                 </div>
                             </div>
-                              <span class="text-[rgb(var(--base-color-70))] ">
+                              <span class="text-[rgb(var(--base-color-80))] ">
                                     <x-svgs.ArrowCircleRightSvg />
                                 </span>
                             <div class="  relative">
                                 <div class="space-y-1 ">
-                                    <span class="text-[rgb(var(--base-color-70))] block font-semibold ">{{ $date['end']['day'] }}</span>
+                                    <span class="text-[rgb(var(--base-color-80))] block font-semibold ">{{ $date['end']['day'] }}</span>
                                     <strong class="text-2xl block  ">{{ $date['end']['date'] }}</strong>
                                 </div>
                             </div>
@@ -61,7 +61,7 @@
                                 </span>
 </div>
 <div class="space-y-1 md:text-center">
-<span class="text-[rgb(var(--base-color-70))] block  font-semibold ">{{ $date['available'] }}</span>
+<span class="text-[rgb(var(--base-color-80))] block  font-semibold ">{{ $date['available'] }}</span>
 <span class="block  ">Available</span>
 </div>
 

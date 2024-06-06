@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, ref, watch } from "vue";
+import { onMounted, ref, watch,onUnmounted } from "vue";
 import { ColorPicker } from "vue-color-kit";
 import {
     fetchGlobalSettings,
@@ -58,9 +58,27 @@ const scrollToTopSettings = ref({
         unit: "px",
     },
 });
+
+const emitAfterClickOutside = (event) => {
+    if (
+        !event.target.closest(".selected-color") &&
+        !event.target.closest(".color-picker--wrapper")
+    ) {
+        for (let key in scrollToTopSettings.value) {
+            scrollToTopSettings.value[key].showColorPicker = false;
+        }
+       
+    }
+};
+
 onMounted(() => {
+    window.addEventListener("click", emitAfterClickOutside, false);
     getSetting();
 });
+onUnmounted(() => {
+    window.removeEventListener("click", emitAfterClickOutside, false);
+});
+
 const emits = defineEmits(["updateScrollToTopSettings"]);
 watch(scrollToTopSettings, (updatedData) => {
     if (updatedData) {

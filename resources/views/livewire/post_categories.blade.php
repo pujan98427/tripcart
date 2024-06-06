@@ -82,7 +82,7 @@
                              <div class="">
                              <span class="inline-flex items-center gap-2">
                              @foreach ($post->postCategories as $postCategory)
-                             <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/" class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
+                             <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
                              @endforeach
                              </span>
                              </div>

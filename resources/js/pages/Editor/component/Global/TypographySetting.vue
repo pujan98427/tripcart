@@ -191,7 +191,7 @@ async function saveSetting() {
 </script>
 
 <template>
-    <div class="relative">
+    <div class="relative pb-24">
         <template
             v-for="(setting, parentKey) in typographySettings"
             :key="parentKey"
@@ -249,7 +249,7 @@ async function saveSetting() {
                         <div
                             v-numericOnly
                             class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
-                            contenteditable="true"
+                            contenteditable="false"
                         >
                             {{ subSetting.value }}
                         </div>

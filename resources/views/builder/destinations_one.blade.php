@@ -50,7 +50,7 @@
                                 >
                             </h3>
 
-                            <p class="text-base-70 mt-2 text-lg">
+                            <p class="[rgb(var(--base-color-80))] mt-2 text-lg">
                                 {{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }} tours
                             </p>
                         </div>

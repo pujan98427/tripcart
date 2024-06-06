@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, onUnmounted } from "vue";
 import { ColorPicker } from "vue-color-kit";
 import {
     fetchGlobalSettings,
@@ -30,9 +30,6 @@ const defaultColors = [
     "#c7c7c7",
 ];
 
-onMounted(() => {
-    getSetting();
-});
 const colorSettings = ref({
     brand: {
         title: "Brand Color",
@@ -50,15 +47,31 @@ const colorSettings = ref({
         showColorPicker: false,
     },
 });
+const emitAfterClickOutside = (event) => {
+    if (
+        !event.target.closest(".selected-color") &&
+        !event.target.closest(".color-picker--wrapper")
+    ) {
+        for (let key in colorSettings.value) {
+            colorSettings.value[key].showColorPicker = false;
+        }
+       
+    }
+};
+
+onMounted(() => {
+    window.addEventListener("click", emitAfterClickOutside, false);
+    getSetting();
+});
+onUnmounted(() => {
+    window.removeEventListener("click", emitAfterClickOutside, false);
+});
 
 const emits = defineEmits(["updateColorSettings"]);
 const changeColor = (colorVal) => {
     colorSettings.value[currentIndex.value].color = colorVal.hex;
     emits("updateColorSettings", colorSettings.value);
 };
-function openSucker(isOpen) {
-    console.log(isOpen);
-}
 
 const showColorPicker = (index) => {
     colorSettings.value[index].showColorPicker =

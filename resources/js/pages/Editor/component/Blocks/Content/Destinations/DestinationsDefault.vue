@@ -134,7 +134,7 @@ const getDestinationsData = async () => {
             {{ props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:"Next Travel Destinations" }}
         </h2>
         <p
-            class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60"
+            class="mt-2 md:mt-4 text-center lg:text-xl font-medium "
         >
             {{ props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:"Popular Destinations" }}
         </p>

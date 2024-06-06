@@ -235,7 +235,7 @@ function showMoreDestinations(index) {
                     : "Our Tour Packages"
             }}
         </h2>
-        <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60">
+        <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium ">
             {{
                 props.layout_settings &&
                 props.layout_settings[1] &&
@@ -264,14 +264,14 @@ function showMoreDestinations(index) {
                     <div
                         class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
                     >
-                        <div class="text-base-80 inline-flex items-center">
-                            <a class="hover:text-primary-100" href=""
+                        <div class=" inline-flex items-center">
+                            <a class="hover:text-[rgb(var(--primary-color-100))]" href=""
                                 >Solukhumbu</a
                             >,
-                            <a class="hover:text-primary-100" href="">Nepal</a>
+                            <a class="hover:text-[rgb(var(--primary-color-100))]" href="">Nepal</a>
                         </div>
                         <h3 class="text-3xl mt-2">
-                            <a class="hover:text-primary-100" href=""
+                            <a class="hover:text-[rgb(var(--primary-color-100))]" href=""
                                 >Everest Base Camp Trek Without Lukla Flight</a
                             >
                         </h3>
@@ -298,7 +298,7 @@ function showMoreDestinations(index) {
                                                 >
                                                     <path
                                                         d="M10.0013 5.00008V10.0001L13.3346 11.6667M18.3346 10.0001C18.3346 14.6025 14.6037 18.3334 10.0013 18.3334C5.39893 18.3334 1.66797 14.6025 1.66797 10.0001C1.66797 5.39771 5.39893 1.66675 10.0013 1.66675C14.6037 1.66675 18.3346 5.39771 18.3346 10.0001Z"
-                                                        stroke="#7D89AF"
+                                                        stroke="currentcolor"
                                                         stroke-linecap="round"
                                                         stroke-linejoin="round"
                                                         stroke-width="1.67"
@@ -336,7 +336,7 @@ function showMoreDestinations(index) {
                                             >
                                                 <path
                                                     d="M13.3346 2.8898C14.5694 3.50343 15.418 4.77762 15.418 6.25C15.418 7.72238 14.5694 8.99657 13.3346 9.6102M15.0013 13.972C16.2608 14.5419 17.3951 15.4708 18.3346 16.6667M1.66797 16.6667C3.29004 14.6021 5.49228 13.3333 7.91797 13.3333C10.3437 13.3333 12.5459 14.6021 14.168 16.6667M11.668 6.25C11.668 8.32107 9.98904 10 7.91797 10C5.8469 10 4.16797 8.32107 4.16797 6.25C4.16797 4.17893 5.8469 2.5 7.91797 2.5C9.98904 2.5 11.668 4.17893 11.668 6.25Z"
-                                                    stroke="#7D89AF"
+                                                    stroke="currentcolor"
                                                     stroke-linecap="round"
                                                     stroke-linejoin="round"
                                                     stroke-width="1.67"
@@ -362,7 +362,7 @@ function showMoreDestinations(index) {
                                             >
                                                 <path
                                                     d="M18.3346 10.0001C18.3346 14.6025 14.6037 18.3334 10.0013 18.3334C5.39893 18.3334 1.66797 14.6025 1.66797 10.0001M18.3346 10.0001C18.3346 5.39771 14.6037 1.66675 10.0013 1.66675M18.3346 10.0001H16.2513M1.66797 10.0001C1.66797 5.39771 5.39893 1.66675 10.0013 1.66675M1.66797 10.0001H3.7513M10.0013 1.66675V3.75008M15.9 4.16675L11.2512 8.75008M15.9 15.8988L15.7301 15.7289C15.1536 15.1523 14.8653 14.8641 14.5289 14.658C14.2307 14.4752 13.9055 14.3405 13.5654 14.2589C13.1818 14.1668 12.7741 14.1668 11.9588 14.1668L8.04377 14.1668C7.22847 14.1668 6.82082 14.1668 6.43719 14.2589C6.09707 14.3405 5.77193 14.4752 5.47369 14.658C5.1373 14.8641 4.84905 15.1524 4.27255 15.7289L4.10266 15.8988M4.10266 4.16675L5.5497 5.61379M11.668 10.0001C11.668 10.9206 10.9218 11.6667 10.0013 11.6667C9.08083 11.6667 8.33464 10.9206 8.33464 10.0001C8.33464 9.07961 9.08083 8.33341 10.0013 8.33341C10.9218 8.33341 11.668 9.07961 11.668 10.0001Z"
-                                                    stroke="#7D89AF"
+                                                    stroke="currentcolor"
                                                     stroke-linecap="round"
                                                     stroke-linejoin="round"
                                                     stroke-width="1.67"
@@ -380,7 +380,7 @@ function showMoreDestinations(index) {
                                 <strong class="text-5xl">$339</strong>
                             </span>
                             <a
-                                class="group relative overflow-hidden rounded-lg border-2 text-primary-100 border-primary-100 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100 px-6 py-3.5"
+                                class="group relative overflow-hidden rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] font-medium transition-all hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))] px-6 py-3.5"
                                 href=""
                                 >View Details</a
                             >
@@ -407,13 +407,13 @@ function showMoreDestinations(index) {
                         class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
                     >
                         <div
-                            class="text-base-80 inline-flex items-center flex-wrap"
+                            class=" inline-flex items-center flex-wrap"
                         >
-                            <!-- <a class="hover:text-primary-100" href="" v-for="(destination,destinationindex) in trip.destinations" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
+                            <!-- <a class="hover:text-[rgb(var(--primary-color-100))]" href="" v-for="(destination,destinationindex) in trip.destinations" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
                                     <a href="">add rest of destinations here</a> -->
 
                             <a
-                                class="hover:text-primary-100"
+                                class="hover:text-[rgb(var(--primary-color-100))]"
                                 href=""
                                 v-for="(
                                     destination, destinationindex
@@ -457,7 +457,7 @@ function showMoreDestinations(index) {
                             </transition>
                         </div>
                         <h3 class="text-3xl mt-2">
-                            <a class="hover:text-primary-100" href="">{{
+                            <a class="hover:text-[rgb(var(--primary-color-100))]" href="">{{
                                 trip.name
                             }}</a>
                         </h3>
@@ -485,7 +485,7 @@ function showMoreDestinations(index) {
                                                 >
                                                     <path
                                                         d="M10.0013 5.00008V10.0001L13.3346 11.6667M18.3346 10.0001C18.3346 14.6025 14.6037 18.3334 10.0013 18.3334C5.39893 18.3334 1.66797 14.6025 1.66797 10.0001C1.66797 5.39771 5.39893 1.66675 10.0013 1.66675C14.6037 1.66675 18.3346 5.39771 18.3346 10.0001Z"
-                                                        stroke="#7D89AF"
+                                                        stroke="currentcolor"
                                                         stroke-linecap="round"
                                                         stroke-linejoin="round"
                                                         stroke-width="1.67"
@@ -530,7 +530,7 @@ function showMoreDestinations(index) {
                                             >
                                                 <path
                                                     d="M13.3346 2.8898C14.5694 3.50343 15.418 4.77762 15.418 6.25C15.418 7.72238 14.5694 8.99657 13.3346 9.6102M15.0013 13.972C16.2608 14.5419 17.3951 15.4708 18.3346 16.6667M1.66797 16.6667C3.29004 14.6021 5.49228 13.3333 7.91797 13.3333C10.3437 13.3333 12.5459 14.6021 14.168 16.6667M11.668 6.25C11.668 8.32107 9.98904 10 7.91797 10C5.8469 10 4.16797 8.32107 4.16797 6.25C4.16797 4.17893 5.8469 2.5 7.91797 2.5C9.98904 2.5 11.668 4.17893 11.668 6.25Z"
-                                                    stroke="#7D89AF"
+                                                    stroke="currentcolor"
                                                     stroke-linecap="round"
                                                     stroke-linejoin="round"
                                                     stroke-width="1.67"
@@ -562,7 +562,7 @@ function showMoreDestinations(index) {
                                             >
                                                 <path
                                                     d="M18.3346 10.0001C18.3346 14.6025 14.6037 18.3334 10.0013 18.3334C5.39893 18.3334 1.66797 14.6025 1.66797 10.0001M18.3346 10.0001C18.3346 5.39771 14.6037 1.66675 10.0013 1.66675M18.3346 10.0001H16.2513M1.66797 10.0001C1.66797 5.39771 5.39893 1.66675 10.0013 1.66675M1.66797 10.0001H3.7513M10.0013 1.66675V3.75008M15.9 4.16675L11.2512 8.75008M15.9 15.8988L15.7301 15.7289C15.1536 15.1523 14.8653 14.8641 14.5289 14.658C14.2307 14.4752 13.9055 14.3405 13.5654 14.2589C13.1818 14.1668 12.7741 14.1668 11.9588 14.1668L8.04377 14.1668C7.22847 14.1668 6.82082 14.1668 6.43719 14.2589C6.09707 14.3405 5.77193 14.4752 5.47369 14.658C5.1373 14.8641 4.84905 15.1524 4.27255 15.7289L4.10266 15.8988M4.10266 4.16675L5.5497 5.61379M11.668 10.0001C11.668 10.9206 10.9218 11.6667 10.0013 11.6667C9.08083 11.6667 8.33464 10.9206 8.33464 10.0001C8.33464 9.07961 9.08083 8.33341 10.0013 8.33341C10.9218 8.33341 11.668 9.07961 11.668 10.0001Z"
-                                                    stroke="#7D89AF"
+                                                    stroke="currentcolor"
                                                     stroke-linecap="round"
                                                     stroke-linejoin="round"
                                                     stroke-width="1.67"
@@ -594,7 +594,7 @@ function showMoreDestinations(index) {
                                 >
                             </span>
                             <a
-                                class="group relative overflow-hidden md:whitespace-nowrap rounded-lg border-2 text-primary-100 border-primary-100 font-medium transition-all hover:bg-primary-100 hover:text-white hover:border-primary-100 px-6 py-3.5"
+                                class="group relative overflow-hidden md:whitespace-nowrap rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] font-medium transition-all hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))] px-6 py-3.5"
                                 href=""
                                 >View Details</a
                             >
@@ -612,7 +612,7 @@ function showMoreDestinations(index) {
                     props.style_settings[0].value &&
                     props.style_settings[0].value == 'filled'
                         ? 'text-white bg-gradient-custom'
-                        : 'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100'
+                        : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
                 "
                 :href="
                     props.layout_settings &&

@@ -18,7 +18,7 @@
 
         </div>
         <div class=" flex-[1_0_150px]">
-            <input value="0" wire:model="quantity" type="number" class="rounded-xl shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-70))] placeholder-[rgba(var(--base-color-70),0.6)] py-2.5 px-4  " wire:change='updateQuantity' min="0">
+            <input value="0" wire:model="quantity" type="number" class="rounded-xl shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] py-2.5 px-4  " wire:change='updateQuantity' min="0">
         </div>
     </div>
 </div>

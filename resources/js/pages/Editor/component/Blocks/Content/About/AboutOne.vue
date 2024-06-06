@@ -66,7 +66,7 @@ watch(props, () => {
                         :alt="props.layout_settings[1].options['image'].value.alt_text"
                         v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options['image'] && props.layout_settings[1].options['image'].value"
                     />
-                    <div class=" bg-[rgba(var(--primary-color-10),1)] w-full h-full object-cover rounded-full" v-else></div>
+                    <div class=" bg-[rgba(var(--primary-color-100),0.2)] w-full h-full object-cover rounded-full" v-else></div>
 
                 </div>
             </figure>
@@ -90,7 +90,7 @@ watch(props, () => {
                             props.style_settings[1].value &&
                             props.style_settings[1].value == 'filled'
                             ? 'text-white bg-gradient-custom'
-                            : 'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100'
+                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
                         "
                 >{{props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value ? props.layout_settings[5].value : "More About Us"}}</a
                 >
