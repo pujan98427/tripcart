@@ -9,8 +9,19 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
 use Laravel\Cashier\Cashier;
 
+use Stripe\Stripe;
+use Stripe\Customer;
+use Stripe\Checkout\Session;
+use Stripe\Subscription;
+use Stripe\InvoiceItem;
+use Stripe\Invoice;
+
 class StripeCheckoutController extends Controller
 {
+    public function __construct()
+    {
+        Stripe::setApiKey(env('STRIPE_SECRET'));
+    }
     public function cancel()
     {
         $subscribed = Auth::user()->subscriptions()->active()->latest()->first();
@@ -35,12 +46,12 @@ class StripeCheckoutController extends Controller
 
     public function create(string $planString)
     {
-        $subscribed = Auth::user()->subscriptions()->active()->latest()->first();
+        $user = Auth::user();
+        $subscribed =$user->subscriptions()->active()->latest()->first();
         if ($subscribed) {
             $subscribedPlan = $this->getPaymentPlan($subscribed->name);
             return view('stripe.subscribed', compact('subscribedPlan'));
         }
-
         $priceKey = "";
         if (str_ends_with($planString, 'monthly')) {
             $plan = PaymentPlan::whereMonthlyStripeString($planString)->first();
@@ -52,15 +63,57 @@ class StripeCheckoutController extends Controller
             abort(404);
         }
 
-        return Auth::user()->newSubscription($planString, $priceKey)
-            ->skipTrial()
-            ->allowPromotionCodes()
-            ->checkout([
-                'billing_address_collection' => 'required',
-                'automatic_tax[enabled]' => false,
-                'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
-                'cancel_url' => route('stripe-checkout-error')
+        $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
+
+        $today = Carbon::now();
+        $endOfMonth = $today->copy()->endOfMonth();
+        // Calculate the number of remaining days in the month
+        $remainingDays = $endOfMonth->diffInDays($today) + 1;
+        // Get the monthly price of the plan
+        $plan = $stripe->plans->retrieve($priceKey);
+        $monthlyPrice = $plan->amount;
+    
+        // Calculate the prorated amount
+        $dailyRate = $monthlyPrice / $today->daysInMonth;
+        $proratedAmount = round($dailyRate * $remainingDays);
+        // Create a Stripe customer if not already created
+        if (!$user->stripe_id) {
+            $customer = $stripe->customers->create([
+                'email' => $user->email,
+                'name' => $user->name,
+                'metadata' => ['user_id' => $user->id],
             ]);
+            $user->stripe_id = $customer->id;
+            $user->save();
+        } else {
+            $customer = $stripe->customers->retrieve($user->stripe_id);
+        }
+        // Create an invoice item for the prorated amount
+        $invoiceItem = $stripe->invoiceItems->create([
+            'customer' => $customer->id,
+            'amount' => $proratedAmount,
+            'currency' => 'usd',
+            'description' => 'Prorated amount for remaining days of the month',
+        ]);
+        // Set the trial end to the end of the current month
+        $trialEnd = $endOfMonth->timestamp;
+        // Create the Stripe Checkout Session
+        $session = Session::create([
+            'payment_method_types' => ['card'],
+            'customer' => $customer->id,
+            'line_items' => [[
+                'price' => $priceKey,
+                'quantity' => 1,
+            ]],
+            'mode' => 'subscription',
+            'subscription_data' => [
+                'billing_cycle_anchor' => $trialEnd,
+                'proration_behavior' => 'create_prorations',
+            ],
+            'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
+            'cancel_url' => route('stripe-checkout-error'),
+        ]);
+        return redirect($session->url);
     }
 
     public function success(Request $request)
