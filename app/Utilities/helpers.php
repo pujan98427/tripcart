@@ -102,17 +102,6 @@ if (!function_exists('isDevEnv')) {
 if (!function_exists('booleanVal')) {
     function booleanVal($payload)
     {
-        if (in_array($payload, ['false', 0, false, '0'])) {
-            return 0;
-        }
-        return in_array($payload, ['true', 1, true, '1']);
+        return in_array($payload, ['true', 1, true, '1'])?1:0;
     }
 }
-
-
-// if (!function_exists('booleanVal')) {
-//     function booleanVal($payload)
-//     {
-//         $status = filter_var($payload, FILTER_VALIDATE_BOOLEAN) ? 1 : 0;
-//     }
-// }
