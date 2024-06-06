@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import { onMounted, ref, onUnmounted } from "vue";
 import Button from "@/components/Button.vue";
+import { storeToRefs } from "pinia";
 import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
 import FacebookSvg from "@/svgs/FacebookSvg.vue";
 import TwitterSvg from "@/svgs/TwitterSvg.vue";
@@ -29,6 +30,7 @@ const expandDropdown = ref<boolean>(false);
 let description = ref([]);
 const toast = createToaster();
 const useTrip = useTripStore();
+const { generalTrip } = storeToRefs(useTrip);
 const route = useRouter();
 const tripSeo = ref(false);
 const toggleTitleContenteditable = ref(false);
@@ -190,17 +192,16 @@ function toggleContentEditable() {
             </button>
             <ButtonOutlinePrimary
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                :disabled="!useTrip.isTripSaved"
+                :disabled="generalTrip.is_published == 0"
                 @button-clicked="savedAsDraft"
             >
                 Draft
             </ButtonOutlinePrimary>
             <Button
                 classes="py-[11px] inline-flex px-6 text-sm"
-                :disabled="!useTrip.isTripSaved"
                 @button-clicked="savedAsPublished"
             >
-                {{ useTrip.generalTrip.is_active == 1 ? "Save" : "Publish" }}
+                {{ generalTrip.is_published == 1 ? "Update" : "Publish" }}
             </Button>
             <span
                 class="border-l border-base-30 pl-4 relative"
