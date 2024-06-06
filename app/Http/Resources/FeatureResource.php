@@ -14,18 +14,27 @@ class FeatureResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $redirections = [];
+
+        foreach ($this->redirections as $redirect) {
+            $redirections[] = [
+                'from' => $redirect->from,
+                'to' => $redirect->to,
+                'type' => json_decode($redirect->type),
+            ];
+        }
         return [
-            'is_redirection_enabled' => $this->is_redirection_enabled,
-            'is_custom_script_enabled' => $this->is_custom_script_enabled,
-            'is_custom_css_enabled' => $this->is_custom_css_enabled,
-            'redirection' => $this->redirections,
+            'is_redirection_enabled' => $this->is_redirection_enabled ?? false,
+            'is_custom_script_enabled' => $this->is_custom_script_enabled ?? false,
+            'is_custom_css_enabled' => $this->is_custom_css_enabled ?? false,
+            'redirection' => $redirections ?? null,
             'custom_script' => [
-                'header' => $this->custom_scripts_header,
-                'body' => $this->custom_scripts_body,
-                'footer' => $this->custom_scripts_footer,
+                'header' => $this->custom_scripts_header ?? null,
+                'body' => $this->custom_scripts_body ?? null,
+                'footer' => $this->custom_scripts_footer ?? null,
             ],
             'custom_css' => [
-                'css' => $this->custom_css,
+                'css' => $this->custom_css ?? null,
             ],
         ];
     }

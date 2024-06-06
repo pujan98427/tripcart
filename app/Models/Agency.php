@@ -125,8 +125,13 @@ class Agency extends Model
             ->orWhereRaw("REPLACE(custom_domain, 'https://', '') = ?", [$domain]);
     }
 
-    public function feature()
+    public function feature(): HasOne
     {
         return $this->hasOne(Feature::class);
+    }
+    
+    public function featureRedirection(): HasOne
+    {
+        return $this->hasOne(FeatureRedirection::class);
     }
 }

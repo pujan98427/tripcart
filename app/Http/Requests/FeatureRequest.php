@@ -3,6 +3,7 @@
 namespace App\Http\Requests;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class FeatureRequest extends FormRequest
 {
@@ -14,11 +15,23 @@ class FeatureRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'params.redirection' => ['nullable', 'array'],
-            'params.redirection.from' => ['nullable', 'url', 'max:150'],
-            'params.redirection.to' => ['nullable', 'url', 'max:150'],
-            'params.custom_script' => ['nullable', 'array'],
-            'params.custom_css' => ['nullable', 'array'],
+            'redirection' => ['nullable', 'array'],
+            'redirection.from' => ['nullable', 'url', 'max:150', Rule::unique("feature_redirections", "from")
+                ->where(function ($query) {
+                    $query->where("agency_id", auth()->user()->agency_id);
+                })
+                ->ignore($this->redirection['from'], "from")
+            ],
+            'redirection.to' => ['nullable', 'url', 'max:150'],
+            'custom_script' => ['nullable', 'array'],
+            'custom_css' => ['nullable', 'array'],
+        ];
+    }
+
+    public function messages(): array
+    {
+        return [
+            'redirection.from' => 'The same from url cannot be used for multiple redirections',
         ];
     }
 }

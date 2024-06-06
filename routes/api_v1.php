@@ -23,6 +23,7 @@ use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\GlobalSettingController;
 use App\Http\Controllers\Email\EmailSequenceGlobalController;
 use App\Http\Controllers\FeatureController;
+use App\Http\Controllers\FeatureRedirectionController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
@@ -266,6 +267,7 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::prefix('features')->group(function() {
     Route::get('/', [FeatureController::class, 'index']);
     Route::post('/', [FeatureController::class, 'store']);
+    Route::post('/redirection/delete', [FeatureRedirectionController::class, 'delete']);
   });
 });
 

@@ -11,6 +11,7 @@ class FeatureRedirection extends Model
     use HasFactory;
 
     protected $fillable = [
+        'agency_id',
         'feature_id',
         'from',
         'to',
@@ -20,5 +21,10 @@ class FeatureRedirection extends Model
     public function feature(): BelongsTo
     {
         return $this->belongsTo(Feature::class);
+    }
+
+    public function agency(): BelongsTo
+    {
+        return $this->belongsTo(Agency::class);
     }
 }

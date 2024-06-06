@@ -13,6 +13,7 @@ return new class extends Migration
     {
         Schema::create('feature_redirections', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('agency_id')->constrained('agencies')->cascadeOnDelete();
             $table->foreignId('feature_id')->constrained('features')->cascadeOnDelete();
             $table->string('from')->nullable();
             $table->string('to')->nullable();
