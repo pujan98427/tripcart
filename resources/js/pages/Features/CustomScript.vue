@@ -5,14 +5,45 @@ import Header from "@/components/Header.vue";
 import Layout from "@/layouts/Layout.vue";
 const router = useRouter();
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
-
 import "vue-select/dist/vue-select.css";
 import GoBackButton from "../Trips/nav/GoBackButton.vue";
-
 import Button from "@/components/Button.vue";
+import { ref, onMounted } from "vue";
+import {
+    getFeature,
+    storeFeature,
+} from "@/services/features/index.ts";
+import { createToaster } from "@/toast";
 
+const toast = createToaster();
+const custom_script = ref({
+    header: "",
+    body: "",
+    footer: "",
+});
 
+onMounted(() => {
+    getRedirections();
+});
 
+async function getRedirections() {
+    try {
+        const response = await getFeature();
+        custom_script.value =
+            response.data.custom_script ?? custom_script.value;
+    } catch (error) {}
+}
+
+async function addCustomScripts() {    
+    try {
+        const response = await storeFeature({
+            custom_script: custom_script.value,
+        });
+            toast.success("Saved successfully");
+    } catch (error) {
+        toast.error("Error while adding custom scripts");
+    }
+}
 </script>
 
 <template>
@@ -35,13 +66,14 @@ import Button from "@/components/Button.vue";
                         </p>
                         <div class="border-t border-base-30 my-6"></div>
 
-                        <form action="" class="space-y-8">
+                        <form class="space-y-8" @submit.prevent="addCustomScripts">
                             <div class="">
                                 <label
                                     class="text-sm font-semibold text-base-100"
                                     >Header</label
                                 >
                                 <textarea
+                                    v-model="custom_script.header"
                                     class="mt-1.5 w-full h-32 border border-base-30 rounded-lg p-4 min-h-[164px]"
                                     placeholder="Custom Scripts/Tags in head tag">
                                 
@@ -54,6 +86,7 @@ import Button from "@/components/Button.vue";
                                     >Body</label
                                 >
                                 <textarea
+                                    v-model="custom_script.body"
                                     class="mt-1.5 w-full h-32 border border-base-30 rounded-lg p-4 min-h-[164px]"
                                     placeholder="Custom Scripts/Tags in body tag">
                                 
@@ -66,13 +99,14 @@ import Button from "@/components/Button.vue";
                                     >Footer</label
                                 >
                                 <textarea
+                                    v-model="custom_script.footer"
                                     class="mt-1.5 w-full h-32 border border-base-30 rounded-lg p-4 min-h-[164px]"
                                     placeholder="Custom Scripts/Tags in body tag">
                                 
                                 </textarea>
                                 <span class="text-sm text-base-60" >These scripts will be printed above the closing &lt;body&gt; tag. </span>
                             </div>
-                           <Button>Save</Button>
+                           <Button type="submit">Save</Button>
                         </form>
 
                       

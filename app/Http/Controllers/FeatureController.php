@@ -26,6 +26,7 @@ class FeatureController extends Controller
             ], 404);
         }
 
+        // For redirection 
         if($request->has('redirection')){
             auth()->user()->feature()->updateOrCreate([
                 'user_id' => auth()->id(),
@@ -49,6 +50,21 @@ class FeatureController extends Controller
                 ]),
             ]);
         }
+
+        // For Custom Scripts
+        if($request->has('custom_script')){
+            auth()->user()->feature()->updateOrCreate([
+                'user_id' => auth()->id(),
+                'agency_id' => $agencyId,
+                            ], [
+                'user_id' => auth()->id(),
+                'agency_id' => $agencyId,
+                'custom_scripts_header' => json_encode($request->custom_script['header']),
+                'custom_scripts_body' => json_encode($request->custom_script['body']),
+                'custom_scripts_footer' => json_encode($request->custom_script['footer']),
+            ]);
+        }
+
         return ApiResponse::success([], "Saved Successfully");
     }
 }

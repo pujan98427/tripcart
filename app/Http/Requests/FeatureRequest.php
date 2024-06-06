@@ -18,9 +18,9 @@ class FeatureRequest extends FormRequest
             'redirection' => ['nullable', 'array'],
             'redirection.from' => ['nullable', 'url', 'max:150', Rule::unique("feature_redirections", "from")
                 ->where(function ($query) {
-                    $query->where("agency_id", auth()->user()->agency_id);
+                    $query->where("agency_id", auth()->user()->agency()->first()->id);
                 })
-                ->ignore($this->redirection['from'], "from")
+                ->ignore($this->input('redirection.from'), "from")
             ],
             'redirection.to' => ['nullable', 'url', 'max:150'],
             'custom_script' => ['nullable', 'array'],

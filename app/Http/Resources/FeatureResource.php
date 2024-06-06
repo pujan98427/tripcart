@@ -29,12 +29,12 @@ class FeatureResource extends JsonResource
             'is_custom_css_enabled' => $this->is_custom_css_enabled ?? false,
             'redirection' => $redirections ?? null,
             'custom_script' => [
-                'header' => $this->custom_scripts_header ?? null,
-                'body' => $this->custom_scripts_body ?? null,
-                'footer' => $this->custom_scripts_footer ?? null,
+                'header' => json_decode($this->custom_scripts_header) ?? null,
+                'body' => json_decode($this->custom_scripts_body) ?? null,
+                'footer' => json_decode($this->custom_scripts_footer) ?? null,
             ],
             'custom_css' => [
-                'css' => $this->custom_css ?? null,
+                'css' => json_decode($this->custom_css) ?? null,
             ],
         ];
     }
