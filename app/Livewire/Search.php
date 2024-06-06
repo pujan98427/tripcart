@@ -147,8 +147,8 @@ class Search extends Component
                 [
                     'childDestinations' => function ($query) {
                         $query->withCount(['trips'=>function($builder){
-                $builder->where('is_published',true);
-            }]);
+                            $builder->where('is_published',true);
+                        }]);
                     }
                 ]
             )
@@ -216,9 +216,7 @@ class Search extends Component
                 $parentFilters = $this->parentFilterDestinations;
                 foreach ($parentFilters as $parentFilterId) {
                     $filters[] = $parentFilterId;
-                    $parentDestination = TripDestination::with(['childDestinations'=>function($builder){
-                        $builder->where('is_published',true);
-                    }])->whereId($parentFilterId)->first();
+                    $parentDestination = TripDestination::with('childDestinations')->whereId($parentFilterId)->first();
                     $filters = array_merge($filters, $parentDestination->childDestinations->pluck('id')->toArray());
                     $filters = array_unique($filters);
                 }
