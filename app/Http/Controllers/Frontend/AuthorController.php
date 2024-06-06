@@ -11,7 +11,6 @@ use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
-
 class AuthorController extends Controller
 {
     use AgencyHomePage;
@@ -59,6 +58,6 @@ class AuthorController extends Controller
             return $post;
         });
 
-        return view('livewire.author_posts', compact('navigations', 'domain', 'breadcrumb_settings', 'breadcrumbs', 'author', 'posts', 'paginated_posts'));
+        return view('livewire.author_posts', compact('navigations', 'breadcrumb_settings', 'breadcrumbs', 'author', 'posts', 'paginated_posts'));
     }
 }
