@@ -216,7 +216,9 @@ class Search extends Component
                 $parentFilters = $this->parentFilterDestinations;
                 foreach ($parentFilters as $parentFilterId) {
                     $filters[] = $parentFilterId;
-                    $parentDestination = TripDestination::with('childDestinations')->whereId($parentFilterId)->first();
+                    $parentDestination = TripDestination::with(['childDestinations'=>function($builder){
+                        $builder->where('is_published',true);
+                    }])->whereId($parentFilterId)->first();
                     $filters = array_merge($filters, $parentDestination->childDestinations->pluck('id')->toArray());
                     $filters = array_unique($filters);
                 }
