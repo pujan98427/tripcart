@@ -104,7 +104,7 @@ class Header extends Component
                 ->where('agency_id', $agency->id)
                 ->first(['title', 'id']);
             $showService = new NavigationShowService($menu->menus);
-            $slugs = $showService->flatten()->group()->slugify(auth()->id())->generate();
+            $slugs = $showService->flatten()->group()->slugify($agency->user_id)->generate();
             $this->navigations = $slugs;
         }
     }
