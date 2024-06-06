@@ -37,7 +37,7 @@ class TripFrontController extends Controller
         $seo = $agency->user->seo;
         $currency = $agency->currency;
         if ($trip_url === $seo->trip) {
-            $trip = Trip::whereSlug($slug)->where('is_active', 1)->first();
+            $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts')])->whereSlug($slug)->where('is_active', 1)->first();
             if ($trip) {
                 $seoData = $trip->seoSetting;
                 $seoFbData = $trip->seoSocialSetting()->whereType('facebook')->first();
@@ -91,7 +91,6 @@ class TripFrontController extends Controller
                     });
                 }
                 $trip = (new TripResource($trip))->resolve();
-                // Cache::put($trip->slug, $trip);
                 return view('frontend.trip_detail2', [
                     'itineraries' => $trip['itineraries'],
                     'decodedtripDescription' => $decodedDescription,
@@ -111,6 +110,7 @@ class TripFrontController extends Controller
                     'faqs' => $trip['faqs'],
                     'other_info' => $trip['other_info'],
                     'dates' => $trip['dates'],
+                    'groupDiscounts' => $trip['groupDiscounts'],
                     'currency' => $currency,
                     'navigations' => $agency->navigationMenuProvider(),
                     'seoData' => $seoData,

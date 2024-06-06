@@ -7,15 +7,17 @@ use Livewire\Component;
 class DepartureAvailability extends Component
 {
     public $dates = [];
+    public $groupDiscounts = [];
     public $selectedIndex = 0;
     public $bookingCardClass = 'hidden';
     public $bookingButtonSelfClass = 'block';
     public $currency = '';
 
-    public function mount($dates, $currency): void
+    public function mount($dates, $currency,$groupDiscounts): void
     {
         $this->dates = $dates;
         $this->$currency = $currency;
+        $this->$groupDiscounts = $groupDiscounts;
     }
 
     public function toggleHandler($index): void
