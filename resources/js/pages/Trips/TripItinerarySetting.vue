@@ -127,7 +127,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-    saveItineraries({is_toster:true});
+    saveItineraries({is_toster:false});
 });
 const addItinerary = (): void => {
     const itinerariesListLength = itinerariesList.value.length;

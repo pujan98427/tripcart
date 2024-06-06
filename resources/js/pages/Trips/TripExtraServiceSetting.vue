@@ -112,7 +112,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-    createTripExtraService({is_toster:true});
+    createTripExtraService({is_toster:false});
 });
 
 const emits = defineEmits<{

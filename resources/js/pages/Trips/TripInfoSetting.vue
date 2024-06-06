@@ -37,7 +37,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    save({is_toster:true});
+    save({is_toster:false});
 });
 interface InfoError {
     value?: Array<string>;

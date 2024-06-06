@@ -67,7 +67,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-    createMapSetting({is_toster:true});
+    createMapSetting({is_toster:false});
 });
 
 const createMapSetting = async (payload:any): void => {

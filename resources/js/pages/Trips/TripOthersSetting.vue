@@ -30,7 +30,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    updateOtherInfo({is_toster:true});
+    updateOtherInfo({is_toster:false});
 });
 const updateOtherInfo = async (payload:any) => {
     let showToast = true;

@@ -82,7 +82,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    createIncludeExcludes({is_toster:true});
+    createIncludeExcludes({is_toster:false});
 });
 </script>
 <template>

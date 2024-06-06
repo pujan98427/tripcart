@@ -296,7 +296,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    saveDate({is_toster:true});
+    saveDate({is_toster:false});
 });
 async function fetchPriceCategory() {
     try{

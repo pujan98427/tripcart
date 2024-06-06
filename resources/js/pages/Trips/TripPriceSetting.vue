@@ -166,7 +166,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    savePricing({is_toster:true});
+    savePricing({is_toster:false});
 });
 const emits = defineEmits<{
     (event: "saved", menu: string);
