@@ -1,13 +1,13 @@
 <script setup>
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import Header from "@/components/Header.vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import TrendUpSvg from "@/svgs/TrendUpSvg.vue";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
-import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import EyeSvg from "@/svgs/EyeSvg.vue";
+import { fetchRecords } from "@/services/dashboard";
 const chart = [
     { label: "Bookings Chart", current: "booking" },
     { label: "Revenue Chart", current: "revenue" },
@@ -16,6 +16,22 @@ const chartInterval = [
     { label: "Upcoming Departures", current: "upcoming" },
     { label: "Recent Bookings", current: "recent" },
 ];
+const records = ref([]);
+
+const fetchData = async () => {
+    try {
+        const response = await fetchRecords();
+        records.value = await response.data.data;
+    } catch (error) {
+        console.error(error);
+    }
+};
+// onMounted get data from api
+onMounted(() => {
+    fetchData();
+});
+
+
 const chartCurrent = ref(chart[0].current);
 const chartIntervalCurrent = ref(chartInterval[0].current);
 function toggleTableHandler(index) {
@@ -42,7 +58,7 @@ function toggleHandler(index) {
                                 <p class="text-sm font-medium">
                                     No. of Booking
                                 </p>
-                                <h2 class="text-5xl mt-4">15,232</h2>
+                                <h2 class="text-5xl mt-4">{{ records.no_of_bookings}}</h2>
                                 <p
                                     class="inline-flex item-center gap-2 text-base-60 mt-2"
                                 >
@@ -64,7 +80,7 @@ function toggleHandler(index) {
                                 <p class="text-sm font-medium">
                                     Completed Tours
                                 </p>
-                                <h2 class="text-5xl mt-4">14,780</h2>
+                                <h2 class="text-5xl mt-4">{{ records.completed_tours}}</h2>
                                 <p
                                     class="inline-flex item-center gap-2 text-base-60 mt-2"
                                 >
@@ -84,7 +100,7 @@ function toggleHandler(index) {
                         >
                             <div class="">
                                 <p class="text-sm font-medium">Booking Value</p>
-                                <h2 class="text-5xl mt-4">$10,102.48</h2>
+                                <h2 class="text-5xl mt-4">${{ records.booking_value}}</h2>
                                 <p
                                     class="inline-flex item-center gap-2 text-base-60 mt-2"
                                 >
@@ -124,8 +140,8 @@ function toggleHandler(index) {
                         </div>
                         <div>
                             <div
-                                class="border border-base-30 rounded-xl"
                                 v-if="chartCurrent === 'booking'"
+                                class="border border-base-30 rounded-xl"
                             >
                                 <div
                                     class="flex items-center justify-between p-4 border-b border-base-30"
@@ -144,8 +160,8 @@ function toggleHandler(index) {
                             </div>
 
                             <div
-                                class="border border-base-30 rounded-xl"
                                 v-if="chartCurrent === 'revenue'"
+                                class="border border-base-30 rounded-xl"
                             >
                                 <div
                                     class="flex items-center justify-between p-4 border-b border-base-30"
@@ -187,7 +203,7 @@ function toggleHandler(index) {
                             </nav>
                         </div>
                         <div>
-                            <div class="" v-if="chartIntervalCurrent === 'upcoming'">
+                            <div v-if="chartIntervalCurrent === 'upcoming'" class="">
                                 <div
                                     class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
                                 >
@@ -241,7 +257,10 @@ function toggleHandler(index) {
                                             </tr>
                                         </thead>
                                         <tbody class="w-full">
-                                            <template v-for="booking in 10">
+                                            <template
+                                                v-for="(departure, key) in records.upcoming_departures"
+                                                :key="key"
+                                            >
                                                 <tr
                                                     class="rounded-2xl border-b border-light last:border-b-0"
                                                 >
@@ -250,31 +269,31 @@ function toggleHandler(index) {
                                                     >
                                                         <router-link
                                                             class="align-middle text-primary-100 inline-block overflow-hidden"
-                                                            to="/"
-                                                            >#12345
+                                                            :to="{ name: 'single-booking-report', params: { slug: departure.booking_id }}"
+                                                            >{{ departure.booking_id}}
                                                         </router-link>
                                                     </td>
 
                                                     <td
                                                         class="px-6 py-4 font-semibold whitespace-nowrap text-sm"
                                                     >
-                                                        Dominic Reynolds
+                                                        {{ departure.lead_traveller}}
                                                     </td>
 
                                                     <td
                                                         class="px-6 py-4 text-sm min-w-[200px] text-base-70"
                                                     >
-                                                        Everest Base Camp...
+                                                       {{ departure.trip_name}}
                                                     </td>
                                                     <td
                                                         class="px-6 py-4 text-sm whitespace-nowrap text-base-70"
                                                     >
-                                                        27 Mar 2024
+                                                        {{ departure.date}}
                                                     </td>
                                                     <td
                                                         class="px-6 py-4 text-sm text-center text-base-70"
                                                     >
-                                                        08
+                                                        {{ departure.travellers}}
                                                     </td>
                                                     <td
                                                         class="px-6 py-4 text-center text-sm"
@@ -282,26 +301,27 @@ function toggleHandler(index) {
                                                         <span
                                                             class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
                                                             :class="
-                                                                booking.status ===
-                                                                'Completed'
+                                                                departure.status ===
+                                                                'Booked'
                                                                     ? 'text-alert-green bg-[#E6F5EE]'
                                                                     : 'text-[#F79009] bg-[#FFF6EB]'
                                                             "
                                                         >
-                                                            Booked
+                                                            {{ departure.status}}
                                                         </span>
                                                     </td>
                                                     <td
                                                         class="px-6 py-4 text-sm text-center whitespace-nowrap text-base-70"
                                                     >
-                                                        $500.00
+                                                        ${{ departure.total_cost}}
                                                     </td>
                                                     <td
                                                         class="px-6 py-4 text-center whitespace-nowrap"
                                                     >
-                                                        <a
+
+                                                        <router-link
                                                             class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                                            target="_blank"
+                                                            :to="{ name: 'single-booking-report', params: { slug: departure.booking_id }}"
                                                         >
                                                             <EyeSvg />
                                                             <span
@@ -312,7 +332,7 @@ function toggleHandler(index) {
                                                                 ></span>
                                                                 Preview
                                                             </span>
-                                                        </a>
+                                                        </router-link>
                                                     </td>
                                                 </tr>
                                             </template>
@@ -322,7 +342,7 @@ function toggleHandler(index) {
                                         class="text-center p-5 border-t border-base-30"
                                     >
                                         <router-link
-                                            to="/"
+                                            :to="{ name: 'booking-report' }"
                                             class="text-primary-100 text-sm font-medium"
                                         >
                                             View All
@@ -332,10 +352,10 @@ function toggleHandler(index) {
                             </div>
 
                             <div
-                                class=""
                                 v-if="chartIntervalCurrent === 'recent'"
+                                class=""
                             >
-                            <div
+                                <div
                                     class="mt-8 border border-base-20 rounded-lg small-v-scroll overflow-x-auto overflow-y-hidden"
                                 >
                                     <table class="w-full rounded-lg">
@@ -388,7 +408,10 @@ function toggleHandler(index) {
                                             </tr>
                                         </thead>
                                         <tbody class="w-full">
-                                            <template v-for="booking in 10">
+                                            <template
+                                                v-for="(booking, key) in records.recent_bookings"
+                                                :key="key"
+                                            >
                                                 <tr
                                                     class="rounded-2xl border-b border-light last:border-b-0"
                                                 >
@@ -397,31 +420,31 @@ function toggleHandler(index) {
                                                     >
                                                         <router-link
                                                             class="align-middle text-primary-100 inline-block overflow-hidden"
-                                                            to="/"
-                                                            >#12345
+                                                            :to="{ name: 'single-booking-report', params: { slug: booking.booking_id }}"
+                                                            >{{ booking.booking_id}}
                                                         </router-link>
                                                     </td>
 
                                                     <td
                                                         class="px-6 py-4 font-semibold whitespace-nowrap text-sm"
                                                     >
-                                                        Dominic Reynolds
+                                                        {{ booking.lead_traveller}}
                                                     </td>
 
                                                     <td
                                                         class="px-6 py-4 text-sm min-w-[200px] text-base-70"
                                                     >
-                                                        Everest Base Camp...
+                                                        {{ booking.trip_name}}
                                                     </td>
                                                     <td
                                                         class="px-6 py-4 text-sm whitespace-nowrap text-base-70"
                                                     >
-                                                        27 Mar 2024
+                                                        {{ booking.date}}
                                                     </td>
                                                     <td
                                                         class="px-6 py-4 text-sm text-center text-base-70"
                                                     >
-                                                        08
+                                                        {{ booking.travellers}}
                                                     </td>
                                                     <td
                                                         class="px-6 py-4 text-center text-sm"
@@ -430,25 +453,25 @@ function toggleHandler(index) {
                                                             class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
                                                             :class="
                                                                 booking.status ===
-                                                                'Completed'
+                                                                'Booked'
                                                                     ? 'text-alert-green bg-[#E6F5EE]'
                                                                     : 'text-[#F79009] bg-[#FFF6EB]'
                                                             "
                                                         >
-                                                            Booked
+                                                            {{ booking.status}}
                                                         </span>
                                                     </td>
                                                     <td
                                                         class="px-6 py-4 text-sm text-center whitespace-nowrap text-base-70"
                                                     >
-                                                        $500.00
+                                                        ${{ booking.total_cost}}
                                                     </td>
                                                     <td
                                                         class="px-6 py-4 text-center whitespace-nowrap"
                                                     >
-                                                        <a
+                                                        <router-link
+                                                            :to="{ name: 'single-booking-report', params: { slug: booking.booking_id }}"
                                                             class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                                            target="_blank"
                                                         >
                                                             <EyeSvg />
                                                             <span
@@ -459,7 +482,7 @@ function toggleHandler(index) {
                                                                 ></span>
                                                                 Preview
                                                             </span>
-                                                        </a>
+                                                        </router-link>
                                                     </td>
                                                 </tr>
                                             </template>
@@ -469,15 +492,13 @@ function toggleHandler(index) {
                                         class="text-center p-5 border-t border-base-30"
                                     >
                                         <router-link
-                                            to="/"
+                                            :to="{ name: 'booking-report' }"
                                             class="text-primary-100 text-sm font-medium"
                                         >
                                             View All
                                         </router-link>
                                     </p>
                                 </div>
-
-                               
                             </div>
                         </div>
                     </div>

@@ -43,8 +43,8 @@ class Booking extends Model
     public function getAllBookings()
     {
         return Booking::with([
-                'completedPayment', 'leadTraveller', 'bookkeepings', 'trip'
-            ]);
+            'completedPayment', 'leadTraveller', 'bookkeepings', 'trip'
+        ]);
     }
 
     public function completedPayment(): HasOne
