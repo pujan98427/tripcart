@@ -10,7 +10,12 @@
             @else
                 <option value="{{$this->item}}" class="text-base font-semibold mb-2 leading-[1.5]">{{$this->item->title}}</option>
             @endif
-            <p class="mt-2 text-sm leading-[1.73]">{{ $this->item->description }}</p>
+            <div class="group relative">
+                <p class="mt-2 text-sm  line-clamp-2 leading-[1.73] ">{{ $this->item->description }}
+                    <x-tooltip>{{ $this->item->description }}</x-tooltip>
+                </p>
+            </div>
+            
         </div>
         <div class="space-y-2 flex-[0_1_100px]">
 
