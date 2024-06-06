@@ -159,11 +159,11 @@ async function saveDate(payload:any): void {
     apiResource.keepHit('tour-date-update',{timeout:0,state:true})
 
     let showToast = true;
-        let is_published = generalTrip.value?.is_published??false;
+        let is_published = generalTrip.value.is_published;
         if(typeof payload=='object'){
             const objectKeys = Object.keys(payload);
             showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
-            is_published = objectKeys.includes('is_published')?payload.is_published:false;
+            is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
         }
     if (!useTrip.isTripSaved) {
         toast.warning("Please, save trip first");
@@ -187,7 +187,7 @@ async function saveDate(payload:any): void {
         }
         toast.error("Unable to save trip date");
     }
-    apiResource.keepHit('tour-date-update',{timeout:1500,state:false})
+    apiResource.keepHit('tour-date-update',{timeout:500,state:false})
 }
 
 function formatSelectedDate(

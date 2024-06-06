@@ -355,7 +355,7 @@ const updateTrip = async (payload:any): void => {
             : "Unable to update trip";
         toast.error(errorMessage);
     }
-    apiResource.keepHit('tour-general-update',{timeout:1500,state:false})
+    apiResource.keepHit('tour-general-update',{timeout:500,state:false})
 };
 
 /**

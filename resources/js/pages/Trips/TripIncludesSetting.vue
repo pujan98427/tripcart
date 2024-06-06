@@ -48,11 +48,11 @@ const createIncludeExcludes = async (payload:any): void => {
     apiResource.keepHit('tour-includes-update',{timeout:0,state:true})
     try {
         let showToast = true;
-        let is_published = generalTrip.value?.is_published??false;
+        let is_published = generalTrip.value.is_published;
         if(typeof payload=='object'){
             const objectKeys = Object.keys(payload);
             showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
-            is_published = objectKeys.includes('is_published')?payload.is_published:false;
+            is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
         }
         const response = await createTripIncludesExcludes(tripSlug, {
             includes_title: includesExcludes.value.includes_title,
@@ -68,7 +68,7 @@ const createIncludeExcludes = async (payload:any): void => {
     } catch (error) {
         validationError.value = error.response.data.errors;
     }
-    apiResource.keepHit('tour-includes-update',{timeout:1500,state:false})
+    apiResource.keepHit('tour-includes-update',{timeout:500,state:false})
 };
 
 const getIncludesExcludes = async (): void => {

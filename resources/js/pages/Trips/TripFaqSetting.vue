@@ -80,12 +80,12 @@ function save(payload:any): void {
 
     let canEmit = true;
     let showToast = true;
-    let is_published = generalTrip.value?.is_published??false;
+    let is_published = generalTrip.value.is_published;
     if(typeof payload=='object'){
         const objectKeys = Object.keys(payload);
         showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
         canEmit = objectKeys.includes('is_emitable')?payload.is_emitable:true;
-        is_published = objectKeys.includes('is_published')?payload.is_published:false;
+        is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
     }
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the tour first");
@@ -117,7 +117,7 @@ function save(payload:any): void {
                 }
             }
             faqError.value = [];
-            apiResource.keepHit('tour-faq-update',{timeout:1500,state:false})
+            apiResource.keepHit('tour-faq-update',{timeout:500,state:false})
         })
         .catch((error) => {
             if (error.response.status === 422) {

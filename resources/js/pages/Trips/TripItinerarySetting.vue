@@ -206,12 +206,13 @@ const saveItineraries = async (payload:any): void => {
     apiResource.keepHit('tour-itinerary-update',{timeout:0,state:true})
     try {
         let showToast = true;
-        let is_published = generalTrip.value?.is_published??false;
+        let is_published = generalTrip.value.is_published;
         if(typeof payload=='object'){
             const objectKeys = Object.keys(payload);
             showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
-            is_published =  objectKeys.includes('is_published')?payload.is_published:false;
+            is_published =  objectKeys.includes('is_published')?payload.is_published:is_published;
         }
+        console.log('payload : ',payload,is_published);
         await updateItineraryTitle(tripSlug, {
             itinerary_title: generalTrip.value.itinerary_title,
             is_published:is_published
@@ -231,7 +232,7 @@ const saveItineraries = async (payload:any): void => {
         toast.error("Unable to save itineraries");
         validationErrors.value = error.response.data.errors;
     }
-    apiResource.keepHit('tour-itinerary-update',{timeout:1500,state:false})
+    apiResource.keepHit('tour-itinerary-update',{timeout:500,state:false})
 };
 
 const getButtonLabel = (itinerary) => {

@@ -344,11 +344,11 @@ const createTripExtraService = (payload:any) => {
     apiResource.keepHit('tour-addons-update',{timeout:0,state:true})
 
     let showToast = true;
-    let is_published = generalTrip.value?.is_published??false;
+    let is_published = generalTrip.value.is_published;
     if(typeof payload=='object'){
         const objectKeys = Object.keys(payload);
         showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
-        is_published = objectKeys.includes('is_published')?payload.is_published:false;
+        is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
     }
     if (typeof routeSlug.value == 'undefined') {
         if (!useTrip.isTripSaved) {
@@ -365,7 +365,7 @@ const createTripExtraService = (payload:any) => {
                 if(showToast){
                     emits('saved', 'TripInfoSetting');
                     toast.success('Created Successfully');
-                    apiResource.keepHit('tour-addons-update',{timeout:1500,state:false})
+                    apiResource.keepHit('tour-addons-update',{timeout:500,state:false})
                 }
             })
             .catch((error: AxiosError) => {
@@ -378,7 +378,7 @@ const createTripExtraService = (payload:any) => {
             )
             .then((response: AxiosResponse) => {
                 emits('saved', 'TripInfoSetting');
-                apiResource.keepHit('tour-addons-update',{timeout:1500,state:false})
+                apiResource.keepHit('tour-addons-update',{timeout:500,state:false})
             })
             .catch((error: AxiosError) => {
                 toast.error('Failed to save extra info');

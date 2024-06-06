@@ -65,7 +65,7 @@ const updateOtherInfo = async (payload:any) => {
             saveOthers();
             toast.success("Saved successfully");
         }
-        apiResource.keepHit('tour-others-update',{timeout:1500,state:false})
+        apiResource.keepHit('tour-others-update',{timeout:500,state:false})
     } catch (error) {
         toast.error("Unable to save other info");
         apiResource.keepHit('tour-others-update',{timeout:0,state:false})

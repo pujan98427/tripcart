@@ -104,7 +104,7 @@ const createMapSetting = async (payload:any): void => {
             emits("saved", "TripFaqSetting");
             toast.success("Saved successfully");
         }
-        apiResource.keepHit('tour-map-update',{timeout:1500,state:false})
+        apiResource.keepHit('tour-map-update',{timeout:500,state:false})
     }catch (error) {
         validationError.value = error.response.data.errors;
         apiResource.keepHit('tour-map-update',{timeout:0,state:false})
