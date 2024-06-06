@@ -38,7 +38,7 @@ import Modal from "@/components/Modal.vue";
 import { createToaster } from "@/toast";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
-import { getAllTrips, getAllDestinations, getAllActivities, getAllNavigations } from "@/services/editor";
+import { getAllTrips, getAllDestinations, getAllActivities, getAllNavigations, getAllPosts } from "@/services/editor";
 
 //image derivatives
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
@@ -101,6 +101,7 @@ const expandDropdown = ref();
 
 const selectedOption = ref("layout");
 const tripsData = ref({});
+const postsData = ref({});
 const clickedImage = ref(null);
 const destinationsData = ref({});
 const activitiesData = ref({});
@@ -136,6 +137,7 @@ onMounted(() => {
     getTrips();
     getDestinations();
     getActivities();
+    getPosts();
     getNavigations();
     getGalleryImages();
 });
@@ -145,6 +147,16 @@ const getTrips = async (): void => {
         const response = await getAllTrips();
         if (response){
             tripsData.value = response.data.data.trips;
+        }
+    }catch (error) {
+        console.log(error);
+    }
+};
+const getPosts = async (): void => {
+    try{
+        const response = await getAllPosts();
+        if (response){
+            postsData.value = response.data.data.posts;
         }
     }catch (error) {
         console.log(error);
@@ -494,9 +506,9 @@ function removeImage(block) {
         leave-to-class="transform opacity-0 scale-95"
     >
         <div v-if="builderStore.openSettingTab" class="">
-            <h2 class="text-xl px-6 py-4 inline-flex items-center">
+            <h2 class="admin text-xl px-6 py-4 inline-flex items-center">
                 <button
-                    class="-rotate-90 inline-block"
+                    class="admin -rotate-90 inline-block"
                     @click="collapseSetting"
                 >
                     <ChevronDownSvg />
@@ -692,7 +704,7 @@ function removeImage(block) {
 
                                             <div
                                                 class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded-lg shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
-                                                contenteditable="true"
+                                                contenteditable="false"
                                                 v-numeric-only
                                                 @input="
                                                     updateAgeRange(
@@ -888,6 +900,31 @@ function removeImage(block) {
                                         </template>
                                     </v-select>
                                 </fieldset>
+                                <fieldset
+                                    class="mt-1.5"
+                                    v-if="block.hasOwnProperty('posts_id')"
+                                >
+                                    <label
+                                        class="text-sm inline-block py-6 font-medium"
+                                        v-if="block.value == 'choose_posts'"
+                                    >
+                                        Choose Posts
+                                    </label>
+                                    <v-select
+                                        v-model="block.posts_id"
+                                        :options="postsData"
+                                        class="w-full text-sm"
+                                        clearable
+                                        multiple
+                                        v-if="block.value == 'choose_posts'"
+                                        placeholder="Select Posts"
+                                        selectOnTab
+                                    >
+                                        <template v-slot:no-options>
+                                            <span></span>
+                                        </template>
+                                    </v-select>
+                                </fieldset>
                             </div>
                             <div
                                 class="px-6 flex items-center justify-between"
@@ -937,7 +974,7 @@ function removeImage(block) {
                                     ></Slider>
                                     <div
                                         class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
-                                        contenteditable="true"
+                                        contenteditable="false"
                                         v-numericOnly
                                         @input="
                                             updateAgeRange(
@@ -1473,7 +1510,7 @@ function removeImage(block) {
                                         ></Slider>
                                         <div
                                             class="text-primary-100 openInput inline-flex items-center text-xs py-1.5 px-1.5 min-w-[40px] rounded-lg shadow-1 border border-primary-100 whitespace-nowrap"
-                                            contenteditable="true"
+                                            contenteditable="false"
                                             @input="
                                                 updateAgeRange(
                                                     $event.target.textContent,

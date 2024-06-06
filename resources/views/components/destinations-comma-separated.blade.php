@@ -13,7 +13,7 @@
                 $remainingCount = $destinations->count()-3;
             @endphp
             <button
-                class="text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-90))] font-normal"
+                class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-90))] font-normal"
                 x-on:click="showMoreData = !showMoreData">
                     +{{ $remainingCount }} more
                 </button>
@@ -29,7 +29,7 @@
 
         @endforeach
             <button
-                class="text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-90))] font-normal"
+                class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-90))] font-normal"
                 x-on:click="showMoreData = !showMoreData">
                 show less
             </button>

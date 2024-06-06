@@ -98,7 +98,7 @@ const deleteHandler = (index, id) => {
                 v-if="props.userBlockType === 'content'"
                 class="absolute -top-2.5 left-2/4 -translate-x-2/4 z-[2]"
                 ><button
-                    class="bg-primary rounded-full text-white hover:text-white/80 flex items-center justify-center w-5 h-5"
+                    class="admin bg-primary rounded-full text-white hover:text-white/80 flex items-center justify-center w-5 h-5"
                     @click="handleToggle('top')"
                 >
                     <AddSvg class="w-4 h-4" />

@@ -58,7 +58,7 @@ watch(props, () => {
                     :alt="props.layout_settings[0].options['image'].value.alt_text"
                     v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options['image'] && props.layout_settings[0].options['image'].value"
                 />
-                <div class=" bg-[rgba(var(--primary-color-20),1)]  md:h-[672px] w-[426px]  object-cover rounded-full" v-else></div>
+                <div class=" bg-[rgba(var(--primary-color-100),0.2)]  md:h-[672px] w-[426px]  object-cover rounded-full" v-else></div>
                 <div class="border-8 border-white max-w-[256px] relative rounded-full h-[354px] ml-auto  -mt-[50%]">
                     <img
                         class=" w-full h-full object-cover rounded-full"

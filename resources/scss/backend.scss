@@ -415,3 +415,44 @@ input[type="color"]::-webkit-color-swatch-wrapper {
         @apply space-y-6;
     }
 }
+//css for simple image
+.simple-image {
+    padding: 20px 0;
+}
+
+.simple-image img {
+    margin-bottom: 10px;
+}
+
+.simple-image.stretched img{
+    max-width: none !important;
+    width: 100%;
+}
+
+.simple-image.withBorder {
+    border: 1px solid #e8e8eb;
+    padding: 1px;
+}
+
+.simple-image [contenteditable] {
+    padding: 10px;
+    border: 1px solid #e4e4e4;
+    border-radius: 3px;
+    outline: none;
+    font-size: 14px;
+}
+
+.image-caption[contentEditable=true][data-placeholder]:before {
+    position: absolute!important;
+    content: attr(data-placeholder);
+    color: #707684;
+    font-weight: 400;
+    display: none;
+}
+
+.image-caption[contentEditable=true][data-placeholder]:empty:before {
+    display: block;
+}
+
+
+//end css for simple image

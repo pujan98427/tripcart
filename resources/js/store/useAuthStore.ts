@@ -47,10 +47,8 @@ export const useAuthStore = defineStore("useAuthStore", () => {
 
     const getUser = () => {
         return new Promise((resolve, reject) => {
-            // eslint-disable-next-line no-undef
             try{
-                fetchData();
-                resolve(user);
+                fetchData().then(r => resolve(user));
             }catch(error){
                 reject(error);
             }
@@ -83,15 +81,7 @@ export const useAuthStore = defineStore("useAuthStore", () => {
     }
     function deAuthenticateUser() {
         authenticated.value = false;
-        user.value = {
-            name: "",
-            email: "",
-            email_verified: false,
-            avatar: "",
-            agency_configured: false,
-            currency: "",
-            agency_domain: "",
-        };
+        user.value = <Profile>{};
         clearAuthLocalStates();
     }
 

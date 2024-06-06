@@ -15,6 +15,16 @@ export async function getAllDestinations()
     return await Api().get("/trip/destinations/all-destinations");
 }
 
+export async function getAllPosts()
+{
+    return await Api().get("/posts/all-posts-list");
+}
+
+export async function getPost(formData)
+{
+    return await Api().post("/posts/post-page-builder", formData);
+}
+
 export async function getDestination(formData)
 {
     return await Api().post("/trip/destinations-page-builder", formData);

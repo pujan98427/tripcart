@@ -31,7 +31,7 @@ const defaultLayoutSettings = ref([
         name: "trips_filter",
         text: "Tours Filter",
         value: "based_on_discount",
-        options: ["based_on_discount", "custom"],
+        options: ["based_on_discount", "choose_tours"],
         trips_id: null,
         classes: "border-b my-4",
     },
@@ -43,7 +43,7 @@ const defaultLayoutSettings = ref([
         classes: "my-2",
     },
     {
-        type: "text",
+        type: "url",
         name: "button_url",
         text: "Button URL",
         value: null,
@@ -74,7 +74,7 @@ const defaultStyleSettings = ref([
         name: "background_color",
         value: "#F2F7FC",
         default: "#F2F7FC",
-        classes: "py-2",
+        classes: "py-3",
     },
     {
         type: "color_picker",
@@ -83,6 +83,13 @@ const defaultStyleSettings = ref([
         value: "#FF754C",
         default: "#FF754C",
         classes: "border-b my-4",
+    },
+    {
+        name: "custom_css",
+        type: "custom_css",
+        text: "Custom CSS",
+        value: null,
+        classes: "",
     },
 ]);
 interface PropsInterface {
@@ -234,7 +241,7 @@ function showMoreDestinations(index) {
                         >
                             <figure class="relative">
                                 <div
-                                    class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                                    class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
                                 ></div>
                                 <div
                                     class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-0 after:border-b-transparent after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)] before:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]"
@@ -385,7 +392,7 @@ function showMoreDestinations(index) {
                                     v-if="trip.default_image"
                                 />
                                 <div
-                                    class="rounded-t-lg bg-[rgba(var(--primary-color-20),1)] aspect-video"
+                                    class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
                                     v-else
                                 ></div>
                                 <div

@@ -14,8 +14,8 @@ export const useGalleryStore = defineStore("gallery", {
         },
     },
     actions: {
-        async dispatchUploadGalleryImages(formData) {
-            return await uploadGalleryImage(formData);
+        async dispatchUploadGalleryImages(formData, config=null) {
+            return await uploadGalleryImage(formData, config);
         },
 
         async dispatchGetGalleryImages(filter:string|null = '') {
@@ -27,6 +27,7 @@ export const useGalleryStore = defineStore("gallery", {
 
         async dispatchUpdateImageInfo(imageId: number, formData: Image) {
             const response = await updateImageInfo(imageId, formData);
+            return response;
             if (response) {
                 toggleImageModal();
             }

@@ -11,7 +11,7 @@
                 $remainingCount = $activities->count()-3;
             @endphp
             <button
-                class="text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90 font-normal"
+                class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90 font-normal"
                 onclick="showMoreActivities({{$tripId}})">
                     +{{ $remainingCount }} more
                 </button>
@@ -24,7 +24,7 @@
                     {{ $activity->name }}</a>{{$loop->last ? '' : ', '}}
         @endforeach
             <button
-                class="text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90 font-normal"
+                class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90 font-normal"
                 onclick="showLessActivities({{$tripId}})">
                 show less
             </button>

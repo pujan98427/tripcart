@@ -89,7 +89,7 @@ watch(props, () => {
                         :alt="props.layout_settings[0].options['image'].value.alt_text"
                         v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options['image'] && props.layout_settings[0].options['image'].value"
                     />
-                    <div class=" bg-[rgba(var(--primary-color-20),1)]  h-[450px] w-full  object-cover rounded-3xl" v-else></div>
+                    <div class=" bg-[rgba(var(--primary-color-100),0.2)]  h-[450px] w-full  object-cover rounded-3xl" v-else></div>
 
                 </figure>
             </div>
