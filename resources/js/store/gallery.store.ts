@@ -14,8 +14,8 @@ export const useGalleryStore = defineStore("gallery", {
         },
     },
     actions: {
-        async dispatchUploadGalleryImages(formData) {
-            return await uploadGalleryImage(formData);
+        async dispatchUploadGalleryImages(formData, config=null) {
+            return await uploadGalleryImage(formData, config);
         },
 
         async dispatchGetGalleryImages(filter:string|null = '') {

@@ -30,12 +30,12 @@ const props = withDefaults(defineProps<PropsInterface>(), {
             />
         </a>
         <div class="">
-            <h1 class="text-5xl">
+            <p class="text-5xl">
                 <a class="text-[rgb(var(--siteTitleColor))] text-[clamp(32px,45.07vw,var(--siteTitleFontSize))]"
                 v-if="props.show_title">
                     {{ props.site_title }}
                 </a>
-            </h1>
+            </p>
             <p class="mt-1.5 text-[rgb(var(--siteTaglineColor))] text-[clamp(14px,45.07vw,var(--siteTaglineFontSize))]" v-if="props.show_tagline">{{ props.site_tagline }}</p>
 
         </div>

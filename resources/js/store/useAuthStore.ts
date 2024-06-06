@@ -81,15 +81,7 @@ export const useAuthStore = defineStore("useAuthStore", () => {
     }
     function deAuthenticateUser() {
         authenticated.value = false;
-        user.value = {
-            name: "",
-            email: "",
-            email_verified: false,
-            avatar: "",
-            agency_configured: false,
-            currency: "",
-            agency_domain: "",
-        };
+        user.value = <Profile>{};
         clearAuthLocalStates();
     }
 

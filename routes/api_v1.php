@@ -224,6 +224,8 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::post('delete-post-image', [PostController::class, 'deletePostImage'])->middleware('can:manage posts');
   Route::post('post/clone', [PostController::class, 'clone'])->middleware('can:manage posts');
   Route::post('post/get-parent-data', [PostController::class, 'getParentData'])->middleware('can:manage posts');
+  Route::get('posts/all-posts-list', [PostController::class, 'getPostsList']);
+  Route::post('posts/post-page-builder', [PostController::class, 'getPostsForPageBuilder']);
   Route::apiResource('/posts', PostController::class)->middleware('can:manage posts');
 
 
