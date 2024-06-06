@@ -9,6 +9,7 @@ import SelectField from "@/components/SelectField.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore";
+import { apiResourceStatus } from "@/store/apiResourceStatus";
 import ChevronFatDownSvg from "@/svgs/ChevronFatDownSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import FatCrossSvg from "@/svgs/FatCrossSvg.vue";
@@ -41,6 +42,9 @@ import { getSeoData } from "@/services/seo";
 const authStore = useAuthStore();
 const tripStore = useTripStore();
 const { generalTrip } = storeToRefs(tripStore);
+
+const apiResource = apiResourceStatus();
+// const { hitList,keepHit,hitStatus } = storeToRefs(tripStore);
 
 const router = useRouter();
 const route = useRoute();
@@ -82,7 +86,7 @@ let seoSelectedImage = ref({
 });
 let seoSocialType = ref(null);
 
-onMounted(() => {
+onMounted(() => {    
     if (route.name === "trips-edit") {
         tripStore.setOldSlug(route.params.slug);
         generalTrip.value.slug = route.params.slug;
@@ -289,6 +293,10 @@ const resetValidationErrors = () => {
 };
 
 const updateTrip = async (payload:any): void => {
+    if(apiResource.hitStatus('tour-general-update')){        
+        return;
+    }
+    apiResource.keepHit('tour-general-update',{timeout:0,state:true})
     let showToast = true;
     resetValidationErrors();
     const form = new FormData();
@@ -347,6 +355,7 @@ const updateTrip = async (payload:any): void => {
             : "Unable to update trip";
         toast.error(errorMessage);
     }
+    apiResource.keepHit('tour-general-update',{timeout:1500,state:false})
 };
 
 /**
