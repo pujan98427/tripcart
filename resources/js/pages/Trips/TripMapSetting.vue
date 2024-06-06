@@ -62,7 +62,9 @@ onMounted(() => {
     fetchTripMap();
     getGalleryImages();
     onEvent('tripChangeEventHandler', (data) => {
-        createMapSetting({...data,is_toster:true});
+        if(data.component== 'TripMapSetting'){
+            createMapSetting({...data,is_toster:true});
+        }
       });
 });
 

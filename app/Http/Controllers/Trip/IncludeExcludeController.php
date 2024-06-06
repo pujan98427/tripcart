@@ -42,7 +42,7 @@ class IncludeExcludeController extends Controller
             'excludes_title' => $request->excludes_title,
             'excludes_list' => json_encode($request->excludes_list, JSON_THROW_ON_ERROR)
         ]);
-
+        $trip->update(['is_published'=>booleanVal($request->is_published)]);
         return ApiResponse::created('Created successfully');
     }
 

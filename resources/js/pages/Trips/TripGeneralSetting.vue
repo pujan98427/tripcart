@@ -105,7 +105,9 @@ onMounted(() => {
     getGalleryImages();
     window.addEventListener("click", emitAfterClickOutside, false);
     onEvent('tripChangeEventHandler', (data) => {
-        updateTrip({...data,is_toster:true});
+        if(data.component== 'TripGeneralSetting'){
+            updateTrip({...data,is_toster:true});
+        }
       });
 });
 

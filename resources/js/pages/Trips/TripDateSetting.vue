@@ -292,7 +292,9 @@ onMounted(() => {
         (category) => (categoryToObject[category.slug] = category.name),
     );
     onEvent('tripChangeEventHandler', (data) => {
-        saveDate({...data,is_toster:true});
+        if(data.component== 'TripDateSetting'){
+            saveDate({...data,is_toster:true});
+        }
       });
 });
 onUnmounted(() => {

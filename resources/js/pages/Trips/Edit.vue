@@ -140,6 +140,7 @@ const updateSelectedImages = (image, socialType = null): void => {
             }/`"
             @toggleImageModalGeneral="toggleImageModalGeneral"
             @updateSelectedImages="updateSelectedImages"
+            :currentComponent="customizeField"
         >
         </the-section-header>
         <main class="">

@@ -84,7 +84,7 @@ class PriceController extends Controller
             }
         }
 
-
+        $trip->update(['is_published'=>booleanVal($request->is_published)]);
         return ApiResponse::created('Tour price and discount created');
     }
 }

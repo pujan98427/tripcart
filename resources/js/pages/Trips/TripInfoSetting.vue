@@ -33,7 +33,9 @@ const newTripInfoModal = ref(false);
 onMounted(() => {
     useTrip.fetchInfos();
     onEvent('tripChangeEventHandler', (data) => {
-        save({...data,is_toster:true});
+        if(data.component== 'TripInfoSetting'){
+            save({...data,is_toster:true});
+        }
       });
 });
 onUnmounted(() => {

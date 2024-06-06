@@ -84,7 +84,7 @@ class TripController extends Controller
 //                }
 //            }
             $validatedData['slug'] = $request->slug;
-
+            $validatedData['is_published'] = booleanVal($request->is_published);
 
             if ($request->filled('destinations')) {
                 $destinations = explode(',', $request->destinations);
@@ -226,6 +226,7 @@ class TripController extends Controller
     public function saveTripExtraService(string $trip, string $service)
     {
         $_trip = Trip::where('user_id', auth()->id())->where('slug', $trip)->first();
+        $_trip->update(['is_published',booleanVal(request()->is_published)]);
         $tripExtraServices = DB::table('trip_extra_services')->where('trip_id', $_trip->id)->delete();
 
         $services = explode(',', $service);
@@ -243,6 +244,7 @@ class TripController extends Controller
     public function clearTripExtraService(string $trip)
     {
         $_trip = Trip::where('user_id', auth()->id())->where('slug', $trip)->first();
+        $_trip->update(['is_published',booleanVal(request()->is_published)]);
         DB::table('trip_extra_services')->where('trip_id', $_trip->id)->delete();
         return ApiResponse::created('Add-on updated successfully', Response::HTTP_OK);
     }
@@ -266,7 +268,7 @@ class TripController extends Controller
         $request->validate(['other_info' => 'nullable']);
         $trip = Trip::whereUserId(auth()->id())->whereSlug($slug)->first();
         if ($trip) {
-            $trip->update(['other_info' => $request->other_info]);
+            $trip->update(['other_info' => $request->other_info,'is_published'=>booleanVal($request->is_published)]);
             return ApiResponse::created('Other info stored successfully', Response::HTTP_OK);
         } else {
             return ApiResponse::error([], 'Tour not found');

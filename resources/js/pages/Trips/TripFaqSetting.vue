@@ -171,7 +171,9 @@ onMounted(() => {
     }
 
     onEvent('tripChangeEventHandler', (data) => {
-        save({...data,is_toster:true,is_emitable:true});
+        if(data.component== 'TripFaqSetting'){
+            save({...data,is_toster:true,is_emitable:true});
+        }
       });
 });
 onUnmounted(() => {

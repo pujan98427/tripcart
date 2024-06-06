@@ -122,7 +122,9 @@ onMounted(() => {
     const itineraryTitle = document.getElementById("itinerary_title");
     itineraryTitle.focus();
     onEvent('tripChangeEventHandler', (data) => {
-        saveItineraries({...data,is_toster:true});
+        if(data.component== 'TripItinerarySetting'){
+            saveItineraries({...data,is_toster:true});
+        }
       });
 });
 

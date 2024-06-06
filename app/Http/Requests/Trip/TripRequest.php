@@ -27,6 +27,7 @@ class TripRequest extends FormRequest
             'age_range' => ['nullable'],
             'description' => ['nullable', 'string'],
             'is_active' => ['boolean'],
+            'is_published' => ['required'],
             'video_url' => ['nullable', 'string', 'url'],
             'activities' => ['nullable'],
             'destinations' => ['nullable'],

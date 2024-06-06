@@ -37,7 +37,7 @@ class DateController extends Controller
         if (!$trip) {
             ApiResponse::error([], 'Trip not found');
         }
-
+        $trip->fill(['is_published'=>booleanVal($request->is_published)])->save();
         $trip->dates()->each(function ($date) {
             $date->prices()->each(function ($price) {
                 $price->groupDiscounts()->delete();
@@ -110,7 +110,6 @@ class DateController extends Controller
                 }
             }
         }
-
         return ApiResponse::created('Created successfully');
     }
 

@@ -78,7 +78,9 @@ const getIncludesExcludes = async (): void => {
 onMounted(() => {
     getIncludesExcludes();
     onEvent('tripChangeEventHandler', (data) => {
-        createIncludeExcludes({...data,is_toster:true});
+        if(data.component== 'TripIncludesSetting'){
+            createIncludeExcludes({...data,is_toster:true});
+        }
       });
 });
 onUnmounted(() => {

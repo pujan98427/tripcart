@@ -26,7 +26,9 @@ const saveNote = (note) => {
 };
 onMounted(() => {
     onEvent('tripChangeEventHandler', (data) => {
-        updateOtherInfo({...data,is_toster:true});
+        if(data.component== 'TripOthersSetting'){
+            updateOtherInfo({...data,is_toster:true});
+        }
       });
 });
 onUnmounted(() => {

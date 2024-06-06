@@ -107,7 +107,9 @@ onMounted(() => {
         );
     }
     onEvent('tripChangeEventHandler', (data) => {
-        createTripExtraService({...data,is_toster:true});
+        if(data.component== 'TripExtraServiceSetting'){
+            createTripExtraService({...data,is_toster:true});
+        }
       });
 });
 

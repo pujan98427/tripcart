@@ -162,7 +162,9 @@ onMounted(() => {
     fetchPriceCategoryAndCheckIfItIsEditPage();
     getCurrencies();
     onEvent('tripChangeEventHandler', (data) => {
-        savePricing({...data,is_toster:true});
+        if(data.component== 'TripPriceSetting'){
+            savePricing({...data,is_toster:true});
+        }
       });
 });
 onUnmounted(() => {

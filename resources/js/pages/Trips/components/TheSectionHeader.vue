@@ -42,6 +42,10 @@ const props = defineProps({
         type: String,
         required: true,
     },
+    currentComponent: {
+        type: String,
+        required: true,
+    },
     seoSelectedImage: {
         type: Object,
         default: null,
@@ -53,8 +57,8 @@ const props = defineProps({
 });
 
 async function savedAsPublished() {
-    try {
-        emitEvent('tripChangeEventHandler', { is_published:true });
+    try {        
+        emitEvent('tripChangeEventHandler', { component:props.currentComponent?.__name??'', is_published:true });
     } catch (error) {
         toast.error(error.response.data.message);
     }
@@ -62,7 +66,7 @@ async function savedAsPublished() {
 
 async function savedAsDraft() {
     try {
-        emitEvent('tripChangeEventHandler', { is_published:false });
+        emitEvent('tripChangeEventHandler', {component:props.currentComponent?.__name??'', is_published:false });
     } catch (error) {
         toast.error(error.response.data.message);
     }
