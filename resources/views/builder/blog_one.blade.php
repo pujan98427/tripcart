@@ -6,10 +6,10 @@
 @endif
 <div id="userBlockLayout-{{$componentIndex}}" class="mt-10 md:mt-24">
     <h2 class=" text-center text-6xl ">
-        {{ $layout_settings && $layout_settings[0] && $layout_settings[0]->value?$layout_settings[0]->value:"Travelling With Our Thoughts" }}
+        {{ $layout_settings && $layout_settings[0] && $layout_settings[0]->value?$layout_settings[0]->value:"Latest Articles" }}
     </h2>
     <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]">
-        {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"Recent Articles" }}
+        {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"" }}
     </p>
     <div class="container-1320 mx-auto grid md:grid-cols-2  gap-5 md:gap-8 lg:gap-14 mt-8 md:mt-14">
         @if ($posts->count()>0)
@@ -89,7 +89,7 @@
         <a
             class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6
             {{ $style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value=='filled'?'border-2 text-[rgba(var(--button-font-color),1)] bg-[rgba(var(--button-bg-color),1)] border-[rgba(var(--button-border-color),1)] hover:bg-[rgba(var(--button-hover-bg-color),1)] hover:text-[rgba(var(--button-hover-font-color),1)] hover:border-[rgba(var(--button-hover-border-color),1)]':'border-2 text-[rgba(var(--button-hover-font-color),1)] bg-[rgba(var(--button-hover-bg-color),1)] border-[rgba(var(--button-hover-border-color),1)] hover:bg-[rgba(var(--button-bg-color),1)] hover:text-[rgba(var(--button-font-color),1)] hover:border-[rgba(var(--button-border-color),1)]' }}"
-            href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}"
+            href='{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:"/$seoPostSlug/" }}'
         >
             {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:"View All Articles" }}
         </a
