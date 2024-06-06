@@ -18,6 +18,8 @@ import { createToaster } from "@/toast";
 import DeleteModal from "@/components/DeleteModal.vue";
 import { deleteBlogPage } from "@/services/page";
 import { usePageStore } from "@/store/page.store.ts";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import { Image } from "@/services/gallery/types.ts";
 
 const toast = createToaster();
 const router = useRouter();
@@ -33,6 +35,7 @@ const emits = defineEmits([
     "removeImageFromGallery",
     "submit",
     "toggleSeoModal",
+    "imageSelected"
 ]);
 
 // Delete
@@ -64,17 +67,17 @@ const deletePage = async (slug: string): void => {
 };
 // end delete
 
-const toggleImageModal = () => {
-    return emits("toggleImageModalPost");
-};
+// const toggleImageModal = () => {
+//     return emits("toggleImageModalPost");
+// };
 
-const toggleSeoModal = () => {
-    return emits("toggleSeoModal");
-};
+// const toggleSeoModal = () => {
+//     return emits("toggleSeoModal");
+// };
 
-const removeImageFromGallery = (imageId) => {
-    return emits("removeImageFromGallery", imageId);
-};
+// const removeImageFromGallery = (imageId) => {
+//     return emits("removeImageFromGallery", imageId);
+// };
 
 const submit = (published) => {
     return emits("submit", published);
@@ -106,7 +109,10 @@ onMounted(() => {
 onUnmounted(() => {
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
-
+function fileSelected(file: Image) {
+    emits('imageSelected', file)
+    // console.log(file)
+}
 
 </script>
 
@@ -114,6 +120,7 @@ onUnmounted(() => {
     <div
         class="flex bg-white items-center justify-between px-8 py-4 sticky top-0 z-[99999] border-b"
     >
+        <select-file ref="blogCover" title="Featured Image" :full-height="true" @file-selected="fileSelected"/>
         <router-link
             :to="{ name: 'blog-page' }"
             class="flex items-center gap-3 text-base-100 hover:text-primary-100"
@@ -206,7 +213,7 @@ onUnmounted(() => {
                                 <div class="mt-1" v-if="!props.selectedImage">
                                     <div
                                         class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
-                                        @click="toggleImageModal"
+                                        @click="$refs.blogCover.openDialog()"
                                     >
                                         <span
                                             class="inline-block text-center text-primary-100"
@@ -237,7 +244,7 @@ onUnmounted(() => {
                                     >
                                         <Button
                                             class="py-[7px] px-6 text-sm"
-                                            @click="toggleImageModal"
+                                            @click="$refs.blogCover.openDialog()"
                                         >
                                             Replace
                                         </Button>

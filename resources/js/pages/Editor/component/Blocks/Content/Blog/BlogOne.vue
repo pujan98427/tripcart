@@ -151,14 +151,14 @@ const getPostsData = async () => {
             props.layout_settings[0] &&
             props.layout_settings[0].value
                 ? props.layout_settings[0].value
-                : "Travelling With Our Thoughts"
+                : "Latest Articles"
         }}</h2>
     <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]">{{
             props.layout_settings &&
             props.layout_settings[1] &&
             props.layout_settings[1].value
                 ? props.layout_settings[1].value
-                : "Recent Articles"
+                : ""
         }}</p>
     <div class="container-1320 mx-auto grid md:grid-cols-2  gap-5 md:gap-8 lg:gap-14 mt-8 md:mt-14">
         <template v-if="showDummyData">
