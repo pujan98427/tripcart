@@ -149,14 +149,13 @@ const cancelModal = () => {
                                         <span
                                                 class="align-middle  inline-block mr-3"
                                             >
-                                                    <!-- <img
-                                                        v-if=""
-                                                        src=""
+                                                    <img v-if="service.image"
+                                                        :src="service.image"
                                                         alt="extra services image"
                                                         class="w-10 h-10 object-cover rounded-lg"
-                                                    /> -->
+                                                    />
 
-                                                    <PlaceholderSvg
+                                                    <PlaceholderSvg v-else
                                                         class="w-10 h-10 rounded-lg"
                                                     />
                                                 </span>
