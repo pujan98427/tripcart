@@ -115,7 +115,7 @@
                         {{ $layout_settings && $layout_settings[2] && $layout_settings[2]->value?$layout_settings[2]->value:"Explore and book a great experience." }}
                     </p>
                     <a
-                    class="inline-block px-10 py-3.5 text-base-70 bg-white mt-8 rounded-lg font-semibold hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))]"
+                    class="inline-block px-10 py-3.5 text-base-70 bg-white mt-8 rounded-lg font-semibold hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))] border-2"
                     href="{{$layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:'#'}}"
                     >
                         {{ $layout_settings && $layout_settings[3] && $layout_settings[3]->value?$layout_settings[3]->value:"Explore Now" }}

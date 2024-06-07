@@ -4,35 +4,6 @@
             opacity: 1;
             visibility: visible;
         }
-        :root{
-            --heading-h1-size: {{$h1Size}};
-            --heading-h2-size: {{$h2Size}};
-            --heading-h3-size: {{$h3Size}};
-            --heading-h4-size: {{$h4Size}};
-            --heading-h5-size: {{$h5Size}};
-            --heading-h6-size: {{$h6Size}};
-            --text-base: {{$bodyTextSize}};
-            --tripCart-fontFamily: {{$bodyFontFamily}};
-            --tripCart-heading-fontFamily: {{$headingFontFamily}};
-            --button-font-size: {{$btnFontSize}};
-            --button-border-radius-top: {{$btnBorderRadiusTop}};
-            --button-border-radius-right: {{$btnBorderRadiusRight}};
-            --button-border-radius-bottom: {{$btnBorderRadiusBottom}};
-            --button-border-radius-left: {{$btnBorderRadiusLeft}};
-            --button-font-color: {{$btnFontColor}};
-            --button-bg-color: {{$btnBgColor}};
-            --button-border-color: {{$btnBorderColor}};
-            --button-hover-font-color: {{$btnHoverFontColor}};
-            --button-hover-bg-color: {{$btnHoverBgColor}};
-            --button-hover-border-color: {{$btnHoverBorderColor}};
-            --base-color-100: {{$headingColor}};
-            --base-color-70: {{$bodyColor}};
-            --primary-color-100: {{$brandColor}};
-            --scroll-to-top-bg: {{$scrollToTopBgColor}};
-            --scroll-to-top-size: {{$scrollToTopSize}};
-            --scroll-to-top-right-offset: {{$scrollToTopRightOffset}};
-            --scroll-to-top-bottom-offset: {{$scrollToTopBottomOffset}};
-        }
         .desktop-menu ul ul {
             left: 100%;
             right: auto;

@@ -4,17 +4,17 @@
             <span class="max-[575px]:order-1 ">No. of Travellers
                 @if($showCategory)
                 <span
-                        class="text-[rgb(var(--base-color-50))]"> ({{ $category->localization ?: $category->label }})</span>
+                    > ({{ $category->localization ?: $category->label }})</span>
                 @endif
             </span>
 
         <div class="max-[575px]:flex-[100%] max-[575px]:order-3 relative inline-block text-left">
             <div class="relative group">
-                <button class="font-normal hover:text-[rgb(var(--primary-color-100))]/90 text-[rgb(var(--primary-color-100))] text-sm flex gap-1 items-center">
+                <button class="admin font-normal hover:text-[rgb(var(--primary-color-100))]/90 text-[rgb(var(--primary-color-100))] text-sm flex gap-1 items-center">
                     @if(count($groupDiscounts) > 0)
                         <x-svgs.GroupDiscountSvg />
                             <span>Group Discount</span>
-                    @endif
+                    @endif 
                 </button>
                 @if(count($groupDiscounts) > 0)
                     <div
@@ -31,10 +31,10 @@
                             <div class="space-y-4">
                                 @foreach($groupDiscounts as $discount)
                                     <div class="flex items-center justify-between ">
-                                        <span class="text-base-90 inline-block ">{{ $discount->min_person }} - {{ $discount->max_person ?: 'Unlimited' }} Pax</span>
+                                        <span class="inline-block">{{ $discount->min_person }} - {{ $discount->max_person ?: 'Unlimited' }} Pax</span>
                                         <span
-                                                class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"></span>
-                                        <span class="text-base-90">{{$currency}}{{ $discount->price }}</span>
+                                                class=" border-b border-base-40 border-dashed max-w-[80px] w-full"></span>
+                                        <span class="">{{$currency}}{{ $discount->price }}</span>
                                     </div>
                                 @endforeach
                             </div>

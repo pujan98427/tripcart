@@ -33,7 +33,7 @@
 
                     </a>
                     @else
-                    <div   class="rounded-2xl bg-[rgba(var(--primary-color-20),1)] w-[72px] h-[72px] object-cover  "></div>
+                    <div   class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] w-[72px] h-[72px] object-cover  "></div>
                     @endif
                 </figure>
                 <div class="pt-6">

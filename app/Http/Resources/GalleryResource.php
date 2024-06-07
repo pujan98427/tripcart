@@ -17,16 +17,15 @@ class GalleryResource extends JsonResource
     public function toArray(Request $request): array
     {
         $image = $this->image;
-
         return [
             'id' => $this->id,
             'title' => $this->title,
-            'caption'=>$this->caption,
-            'alt_text'=>$this->alt_text,
-            'width'=>$this->width,
-            'height'=>$this->height,
-            'size'=>$this->size,
-            'created_at'=>Carbon::parse($this->created_at)->format('j F, Y'),
+            'caption' => $this->caption,
+            'alt_text' => $this->alt_text,
+            'width' => $this->width,
+            'height' => $this->height,
+            'size' => $this->size,
+            'created_at' => Carbon::parse($this->created_at)->format('j F, Y'),
             'path' => GalleryService::getFullImagePath($image),
             'blur_hash' => $this->blur_hash,
         ];

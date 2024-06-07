@@ -10,6 +10,7 @@
         @livewireStyles
         @vite("resources/scss/app.scss")
         @vite("resources/scss/frontend.scss")
+        @livewire("show-master")
 
 <body class="antialiased {{$class??""}}" >
     <div class=" min-h-full  relative ">

@@ -2,12 +2,7 @@ body {
     @apply  break-words;
 }
 
-h1,
-h2,
-h3,
-h4,
-h5,
-h6 {
+:is(h1,h2,h3,h4,h5,h6):not(.admin){
     font-family: var(--tripCart-heading-fontFamily, "Inter", "sans-serif");
     @apply font-semibold;
     color: rgb(var(--base-color-100));
@@ -254,7 +249,6 @@ blockquote {
 
     h1 {
         font-size: clamp(1.75rem, 45.07vw, var(--heading-h1-size, 4.5rem));
-        @apply text-7xl;
     }
 
     h2 {
@@ -281,3 +275,31 @@ blockquote {
         @apply space-y-6;
     }
 }
+
+//css for simple image
+.simple-image {
+    padding: 20px 0;
+}
+
+.simple-image img {
+    margin-bottom: 10px;
+}
+
+.simple-image.stretched img{
+    max-width: none !important;
+    width: 100%;
+}
+
+.simple-image.withBorder {
+    border: 1px solid #e8e8eb;
+    padding: 1px;
+}
+
+.simple-image [contenteditable] {
+    padding: 10px;
+    border: 1px solid #e4e4e4;
+    border-radius: 3px;
+    outline: none;
+    font-size: 14px;
+}
+//end css for simple image

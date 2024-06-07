@@ -145,7 +145,7 @@ const getDestinationsData = async () => {
                     class="relative group overflow-hidden grid-item max-h-[450px] rounded-3xl"
                 >
                     <figure class="w-full h-full ">
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-20),1)]  aspect-video md:aspect-square"></div>
+                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)]  aspect-video md:aspect-square"></div>
                     </figure>
                     <div class="absolute bottom-0  left-0 right-0">
                         <div
@@ -188,7 +188,7 @@ const getDestinationsData = async () => {
                             v-if="destination.image"
                             class="rounded-lg aspect-video md:aspect-square object-cover w-full h-full"
                         />
-                        <div class="rounded-lg bg-[rgb(var(--primary-color-20))]  aspect-video md:aspect-square" v-else></div>
+                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)]  aspect-video md:aspect-square" v-else></div>
                     </figure>
                     <div class="absolute bottom-0  left-0 right-0">
                         <div
