@@ -175,13 +175,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                     <th
                                         class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
                                     >
-                                            <span
-                                                class="align-middle inline-flex items-center gap-1"
-                                            >Title
-                                                <span class="inline-block">
-                                                    <ArrowDownSvg />
-                                                </span>
-                                            </span>
+                                            <span class="align-middle inline-flex items-center gap-1" > Title </span>
                                     </th>
                                     <th
                                         class="px-6 py-3  text-center border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
