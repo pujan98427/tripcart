@@ -1,6 +1,6 @@
 <div class="">
     <h2 class="text-5xl ">Booking</h2>
-    <p class="mt-3">Select a Departure Month</p>
+    {{-- <p class="mt-3">Select a Departure Month</p> --}}
     <div class="mt-8">
         @if(count($dates['selectors']) > 1)
             <div class="lg:grid grid-cols-6 gap-4 hidden">
