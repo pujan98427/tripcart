@@ -27,6 +27,7 @@ class FeatureResource extends JsonResource
             'is_redirection_enabled' => $this->is_redirection_enabled ?? false,
             'is_custom_script_enabled' => $this->is_custom_script_enabled ?? false,
             'is_custom_css_enabled' => $this->is_custom_css_enabled ?? false,
+            'is_reCaptcha_enabled' => $this->is_reCaptcha_enabled ?? false,
             'redirection' => $redirections ?? null,
             'custom_script' => [
                 'header' => json_decode($this->custom_scripts_header) ?? null,
@@ -35,6 +36,11 @@ class FeatureResource extends JsonResource
             ],
             'custom_css' => [
                 'css' => json_decode($this->custom_css) ?? null,
+            ],
+            'reCaptcha' => [
+                'site_key' => json_decode($this->reCaptcha_site_key) ?? null,
+                'version' => json_decode($this->reCaptcha_version) ?? null,
+                'callback' => json_decode($this->reCaptcha_callback) ?? null,
             ],
         ];
     }

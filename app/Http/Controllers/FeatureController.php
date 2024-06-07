@@ -77,6 +77,22 @@ class FeatureController extends Controller
             ]);
         }
 
+        if($request->has('reCaptcha')){
+            auth()->user()->feature()->updateOrCreate([
+                'user_id' => auth()->id(),
+                'agency_id' => $agencyId,
+                            ], [
+                'user_id' => auth()->id(),
+                'agency_id' => $agencyId,
+                'reCaptcha_version' => $request->reCaptcha['version'] ? json_encode([
+                    'name' => $request->reCaptcha['version']['name'],
+                    'value' => $request->reCaptcha['version']['value'],
+                ]) : null,
+                'reCaptcha_site_key' => $request->reCaptcha['site_key'] ? json_encode($request->reCaptcha['site_key']) : null,
+                'reCaptcha_callback' => $request->reCaptcha['callback'] ? json_encode($request->reCaptcha['callback']) : null,
+            ]);
+        }
+
         return ApiResponse::success([], "Saved Successfully");
     }
 }

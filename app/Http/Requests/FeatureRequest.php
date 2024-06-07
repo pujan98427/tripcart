@@ -25,6 +25,8 @@ class FeatureRequest extends FormRequest
             'redirection.to' => ['nullable', 'url', 'max:150'],
             'custom_script' => ['nullable', 'array'],
             'custom_css' => ['nullable', 'array'],
+            'reCaptcha' => ['nullable', 'array'],
+            'reCaptcha.site_key' => ['required', 'string'],
         ];
     }
 

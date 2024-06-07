@@ -17,10 +17,14 @@ class Feature extends Model
         'is_redirection_enabled',
         'is_custom_script_enabled',
         'is_custom_css_enabled',
+        'is_reCaptcha_enabled',
         'custom_scripts_header',
         'custom_scripts_body',
         'custom_scripts_footer',
         'custom_css',
+        'reCaptcha_version',
+        'reCaptcha_site_key',
+        'reCaptcha_callback',
     ];
 
     public function user(): BelongsTo

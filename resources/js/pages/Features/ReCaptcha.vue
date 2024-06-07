@@ -15,14 +15,60 @@ import MultiDelete from "@/components/MultiDelete.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
+import { ref, onMounted } from "vue";
+import ValidationError from '@/components/ValidationError.vue';
+import {
+    getFeature,
+    storeFeature,
+} from "@/services/features/index.ts";
+import { createToaster } from "@/toast";
 
+const toast = createToaster();
 const redirectionTypes = [
-    { name: "301 - Permanent Redirect", value: "301" },
-    { name: "302 - Temporary Redirect", value: "302" },
-    { name: "303 - See Other", value: "303" },
-    { name: "307 - Temporary Redirect", value: "307" },
-    { name: "308 - Permanent Redirect", value: "308" },
+    { name: "reCaptcha v2-checkbox", value: "v2-checkbox" },
+    { name: "reCaptcha v2-invisible", value: "v2-invisible" },
+    { name: "reCaptcha v3", value: "v3" },
 ];
+
+const reCaptcha = ref({
+    version: "",
+    site_key: "",
+    callback: "",
+});
+
+const reCaptchaValidation = ref({
+    version: [],
+    site_key: [],
+    callback: [],
+});
+
+onMounted(() => {
+    getRedirections();
+});
+
+async function getRedirections() {
+    try {
+        const response = await getFeature();
+        reCaptcha.value = response.data.reCaptcha ?? reCaptcha.value;
+    } catch (error) {}
+};
+
+async function storeRedirection() {
+    try {
+        const response = await storeFeature({ reCaptcha: reCaptcha.value });
+        if (response) {
+            toast.success(response.data.message);
+            reCaptchaValidation.value = [];
+        }
+    } catch (error) {
+        if(error.response.status === 422){
+            reCaptchaValidation.value.site_key = ["Site Key is required"];
+        }
+        toast.error("Error while saving reCaptcha");
+    }
+};
+
+
 </script>
 
 <template>
@@ -46,7 +92,7 @@ const redirectionTypes = [
                         </p>
                         <div class="border-t border-base-30 my-6"></div>
 
-                        <form action="" class="space-y-8">
+                        <form class="space-y-8" @submit.prevent="storeRedirection">
                             <div
                                 class="flex flex-col md:items-center md:flex-row gap-4"
                             >
@@ -59,7 +105,8 @@ const redirectionTypes = [
                                 </div>
                                 <div class="flex-1">
                                     <v-select
-                                        class="text-sm mt-1 max-w-[234px]"
+                                        v-model="reCaptcha.version"
+                                        class="text-sm mt-1 max-w-[350px]"
                                         :options="redirectionTypes"
                                         clearable
                                         label="name"
@@ -80,38 +127,41 @@ const redirectionTypes = [
                                 </div>
                                 <div class="flex-1">
                                     <Input
+                                        v-model="reCaptcha.site_key"
                                         type="text"
                                         class=""
                                         placeholder="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
                                     />
+                                    <ValidationError :errors="reCaptchaValidation.site_key"/>
                                 </div>
                             </div>
                             <div
-                                class="flex flex-col md:items-center md:flex-row gap-4"
+                                class="flex flex-col md:items-center md:flex-row gap-4 hidden"
                             >
                                 <div class="basis-[248px]">
                                     <label
                                         for="trip"
                                         class="text-sm font-semibold text-base-100"
-                                        >Secret Key</label
+                                        >Callback</label
                                     >
                                 </div>
                                 <div class="flex-1">
-                                    <Input
-                                        type="url"
-                                        class=""
-                                        placeholder="6LeIxAcTAAAAAGG-vFI1TnRWxMZNFuojJ4WifJWe"
-                                    />
+                                    <textarea
+                                    v-model="reCaptcha.callback"
+                                    class="mt-1.5 w-full h-32 border border-base-30 rounded-lg p-4 min-h-[164px]"
+                                    placeholder="Callback function here">
+                                
+                                    </textarea>
                                 </div>
                             </div>
                             
                             
+                            <div
+                                class="border-t border-base-30 my-6 "
+                            ></div>
+                            <Button class="" type="submit">Save</Button>
                         </form>
 
-                        <div
-                            class="border-t border-base-30 my-6 "
-                        ></div>
-                        <Button class="">Save</Button>
                       
                     
                     </div>
