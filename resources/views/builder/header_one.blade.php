@@ -73,9 +73,9 @@
                 --headerButtonTextColor:{{ $buttonTextColor }};
             }
     </style>
-    @if ($style_settings && $style_settings[12] && $style_settings[12]->value)
+    @if ($customcss && $customcss->value)
         <style>
-            {{ $style_settings[12]->value }}
+            {{ $customcss->value }}
         </style>
     @endif
     <div class="hidden lg:block bg-[rgb(var(--topHeaderBackgroundColor))]">
