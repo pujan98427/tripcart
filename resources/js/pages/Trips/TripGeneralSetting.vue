@@ -316,10 +316,12 @@ const updateTrip = async (payload:any): void => {
     form.append("activities", JSON.stringify(generalTrip.value.activities));
     form.append("destinations", generalTrip.value.destinations);
     form.append("is_active", generalTrip.value.is_active ? "1" : "0");
+    let is_updated = true;
     if(typeof payload=='object'){
         const objectKeys = Object.keys(payload);
         showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
         form.append("is_published", objectKeys.includes('is_published')?payload.is_published:generalTrip.value.is_published);
+        is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
     }
     form.append("age_range", JSON.stringify(generalTrip.value.age_range));
     if (Array.isArray(generalTrip.value.selectedImages)) {
@@ -342,10 +344,14 @@ const updateTrip = async (payload:any): void => {
         tripStore.markTripAsSaved();
         resetValidationErrors();
         if (showToast) {
-
-            emits("saved", "ItinerarySetting");
+            if(is_updated){
+                emits("saved", "ItinerarySetting");
+            }else{
+                checkIfTripExists(generalTrip.value.slug);
+            }
             toast.success(message);
         }
+        apiResource.keepHit('tour-general-update',{timeout:500,state:false})
     }catch (error) {
         if (error.response.status === 422) {
             validationErrors.value = error.response?.data?.errors;
@@ -354,8 +360,8 @@ const updateTrip = async (payload:any): void => {
             ? "Unable to create trip"
             : "Unable to update trip";
         toast.error(errorMessage);
+        apiResource.keepHit('tour-general-update',{timeout:0,state:false})
     }
-    apiResource.keepHit('tour-general-update',{timeout:500,state:false})
 };
 
 /**
