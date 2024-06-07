@@ -49,27 +49,30 @@
             animation-iteration-count: infinite;
             animation-direction: alternate;
         }
-        .site-header {
-            --siteTitleFontSize:{{ $siteTitleFont }};
-            --siteTaglineFontSize:{{$siteTaglineFont}};
-            --siteNavigationMenuFontSize:{{$siteNavigationMenuFont}};
-            --siteTitleColor:{{ $siteTitleColor }};
-            --siteTaglineColor:{{ $siteTaglineColor }};
-            --topHeaderBackgroundColor:{{ $topBackgroundColor }};
-            --headerIconTextColor: {{ $topTextColor}};
-            --headerIconColor: {{ $topIconColor}};
-            --headerIconTextColor: {{ $topTextColor}};
-            --socialIconColor: {{ $topSocialColor}};
-            --mainHeaderBackgroundColor:{{ $mainBackgroundColor }};
-            --mainHeaderTextColor:{{ $mainBackgroundTextColor }};
-            --header-nav-text-color:{{ $navigationMenuColor }};
-            --headerButtonBackgroundColor:{{ $buttonBackgroundColor }};
-            --headerButtonTextColor:{{ $buttonTextColor }};
-        }
     </style>
 @endpush
 
-<header class='site-header' >
+<header id="userBlockLayout-{{$componentIndex}}" class='site-header' >
+    <style>
+        [id="userBlockLayout-{{$componentIndex}}"] {
+                --siteTitleFontSize:{{ $siteTitleFont }};
+                --siteTaglineFontSize:{{$siteTaglineFont}};
+                --siteNavigationMenuFontSize:{{$siteNavigationMenuFont}};
+                --siteTitleColor:{{ $siteTitleColor }};
+                --siteTaglineColor:{{ $siteTaglineColor }};
+                --navigationMenuColor:{{ $navigationMenuColor }};
+                --topHeaderBackgroundColor:{{ $topBackgroundColor }};
+                --headerIconTextColor: {{ $topTextColor}};
+                --headerIconColor: {{ $topIconColor}};
+                --headerIconTextColor: {{ $topTextColor}};
+                --socialIconColor: {{ $topSocialColor}};
+                --mainHeaderBackgroundColor:{{ $mainBackgroundColor }};
+                --mainHeaderTextColor:{{ $mainBackgroundTextColor }};
+                --header-nav-text-color:{{ $navigationMenuColor }};
+                --headerButtonBackgroundColor:{{ $buttonBackgroundColor }};
+                --headerButtonTextColor:{{ $buttonTextColor }};
+            }
+    </style>
     <div class="bg-[rgb(var(--topHeaderBackgroundColor))] hidden lg:block">
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4">

@@ -46,6 +46,7 @@ class Header extends Component
     public $mainBackgroundTextColor = 'rgb(0, 0, 0)';
     public $buttonBackgroundColor = 'rgb(42, 133, 255)';
     public $buttonTextColor = 'rgb(255, 255, 255)';
+    public $componentIndex;
 
     public function mount($navigations): void
     {
@@ -67,7 +68,7 @@ class Header extends Component
             $this->showSiteTitle = $layout_settings && $layout_settings[3]->value?$layout_settings[3]->value:false;
             $this->showSiteTagline = $layout_settings && $layout_settings[4]->value?$layout_settings[4]->value:false;
             $this->siteFavicon = $layout_settings && $layout_settings[5]->options && $layout_settings[5]->options->image && $layout_settings[5]->options->image->value?$layout_settings[5]->options->image->value->path:'/images/travelLogo.svg';
-            $this->menu_id = $layout_settings && $layout_settings[6] && $layout_settings[6]->menu_id && $layout_settings[6]->menu_id->slug?$layout_settings[6]->menu_id->slug:null;
+            $this->menu_id = $layout_settings && $layout_settings[6] && $layout_settings[6]->menu_id && property_exists($layout_settings[6]->menu_id, 'slug') && $layout_settings[6]->menu_id->slug?$layout_settings[6]->menu_id->slug:null;
             $this->stickyMenu = $layout_settings && $layout_settings[7]->value?$layout_settings[7]->value:false;
             $this->contact_email = $layout_settings && $layout_settings[8]->fields && $layout_settings[8]->fields[0]->value?$layout_settings[8]->fields[0]->value:null;
             $this->contact_phone = $layout_settings && $layout_settings[8]->fields && $layout_settings[8]->fields[1]->value?$layout_settings[8]->fields[1]->value:null;
@@ -107,6 +108,7 @@ class Header extends Component
             $slugs = $showService->flatten()->group()->slugify($agency->user_id)->generate();
             $this->navigations = $slugs;
         }
+        $this->componentIndex = base64_encode(strval($userPageBlock->id));
     }
 
     public function toggleMenu()
@@ -149,6 +151,7 @@ class Header extends Component
                     'buttonBackgroundColor'=>$this->buttonBackgroundColor,
                     'buttonTextColor'=>$this->buttonTextColor,
                     'render_page'=>$this->pageToRender,
+                    'componentIndex'=>$this->componentIndex,
                 ]
         );
         // return view('livewire.header');
