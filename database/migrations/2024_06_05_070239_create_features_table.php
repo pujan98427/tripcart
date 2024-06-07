@@ -18,10 +18,14 @@ return new class extends Migration
             $table->boolean('is_redirection_enabled')->default(0);
             $table->boolean('is_custom_script_enabled')->default(0);
             $table->boolean('is_custom_css_enabled')->default(0);
+            $table->boolean('is_reCaptcha_enabled')->default(0);
             $table->longText('custom_scripts_header')->nullable();
             $table->longText('custom_scripts_body')->nullable();
             $table->longText('custom_scripts_footer')->nullable();
             $table->longText('custom_css')->nullable();
+            $table->string('reCaptcha_version')->nullable();
+            $table->text('reCaptcha_site_key')->nullable();
+            $table->text('reCaptcha_callback')->nullable();
             $table->timestamps();
         });
     }
