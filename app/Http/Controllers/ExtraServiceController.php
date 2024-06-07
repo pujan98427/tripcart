@@ -74,7 +74,8 @@ class ExtraServiceController extends Controller
                     $gallery_id = optional(optional($defaultImage)->image)->id;
                     return array_merge($item->toArray(), [
                         'image' => $image ? GalleryService::getFullImagePath($image) : null,
-                        'gallery_id' => $gallery_id
+                        'gallery_id' => $gallery_id,
+                        'image_id' => optional($defaultImage)->id,
                     ]);
                 });
             }
