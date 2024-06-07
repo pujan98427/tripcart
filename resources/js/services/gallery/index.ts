@@ -6,7 +6,7 @@ export async function getGalleryImages(filter)
     return await Api().get("/gallery/get-uploaded-images-for-gallery?filter="+filter);
 }
 
-export async function uploadGalleryImage(formData, config= {headers: { "Content-Type": "multipart/form-data" }})
+export async function uploadGalleryImage(formData, config)
 {
     return await Api().post("/gallery/upload-image", formData, config);
 }
