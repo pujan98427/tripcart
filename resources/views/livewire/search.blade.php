@@ -226,7 +226,8 @@
                                                     </label>
                                                 </div>
                                                 <span class="text-[rgb(var(--base-color-50))]">
-                                                    {{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }}
+                                                    {{ $destination->trips_count }}
+                                                    {{-- {{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }} --}}
                                                 </span>
                                             </div>
                                             @if (isset($destination->childDestinations))

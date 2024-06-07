@@ -39,7 +39,8 @@ class Trip extends Model
         'faq_section_title',
         'difficulty_level_id',
         'other_info',
-        'initial_factory'
+        'initial_factory',
+        'is_published'
     ];
 
     protected $hidden = [
@@ -53,7 +54,7 @@ class Trip extends Model
 
     public static function filteredTripList()
     {
-        $trips = (new Trip())->getAllTrips()->where('user_id', auth()->id())->whereInitialFactory(false)->select(['id', 'name', 'slug', 'duration_type', 'duration_value_day', 'starting_date_time', 'age_range', 'is_active', 'description', 'created_at'])->latest();
+        $trips = (new Trip())->getAllTrips()->where('user_id', auth()->id())->whereInitialFactory(false)->select(['id', 'name', 'slug', 'duration_type', 'duration_value_day', 'starting_date_time', 'age_range', 'is_active','is_published', 'description', 'created_at'])->latest();
         return app(Pipeline::class)
             ->send($trips)
             ->through([

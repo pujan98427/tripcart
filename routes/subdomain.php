@@ -58,7 +58,7 @@ Route::group(['middleware' => 'sub-domain'], function () {
             Route::get("/$seoPost", [PostController::class, 'blog'])->name('agency.blog');
             Route::get('/{slug}', [PageController::class, 'show'])->name('page.show');
         }
-        Route::get('/{trip}/{slug}', [TripFrontController::class, 'customDomainTripDetail'])->name('trip.custom.detail');
+        Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name('trip.detail');
     }else{
         if (!app()->runningInConsole()) {
             $agency = agency();

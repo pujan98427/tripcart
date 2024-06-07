@@ -11,19 +11,23 @@ import { storeToRefs } from "pinia";
 import draggable from "vuedraggable";
 import { useTripStore } from "@/store/useTripStore.js";
 import { createToaster } from "@/toast";
-import { ref, onMounted } from "vue";
+import { ref, onMounted,onUnmounted } from "vue";
 import messages from "@/lang/tripFaq.json";
 import useLocalization from "@/composables/useLocalization";
 import Editor from "@/components/Editor.vue";
 import { useRoute, useRouter } from "vue-router";
-import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
-import { getTripFaqs } from "@/services/trip";
+import { getTripFaqs, checkTripExists } from "@/services/trip";
+import { useEventBus } from '@/eventBus';
+import { apiResourceStatus } from "@/store/apiResourceStatus";
 
 const toast = createToaster();
 const useTrip = useTripStore();
 const { t } = useLocalization("en", messages);
 const location = useRoute();
 const router = useRouter();
+const { onEvent } = useEventBus();
+const { generalTrip } = storeToRefs(useTrip);
+const apiResource = apiResourceStatus();
 
 interface FAQ {
     id?: number;
@@ -67,12 +71,38 @@ function addSubtitle(): void {
 const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
-
-const saveChangedData = () => {
-    save(true, false);
+const checkIfTripExists = async (slug = "") => {
+    try{
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
 };
+function save(payload:any): void {
+    if(apiResource.hitStatus('tour-faq-update')){        
+        return;
+    }
+    apiResource.keepHit('tour-faq-update',{timeout:0,state:true})
 
-function save(canEmit = true, showToast = true): void {
+    let canEmit = true;
+    let showToast = true;
+    let is_published = generalTrip.value.is_published;
+    let is_updated = false;
+    if(typeof payload=='object'){
+        const objectKeys = Object.keys(payload);
+        showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+        canEmit = objectKeys.includes('is_emitable')?payload.is_emitable:true;
+        is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
+        is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+    }
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the tour first");
         return;
@@ -92,17 +122,22 @@ function save(canEmit = true, showToast = true): void {
     });
 
     useTrip
-        .saveFaq()
+        .saveFaq(is_published)
         .then((response) => {
             if (showToast) {
-                if (canEmit) {
+                if(canEmit && is_updated){
                     emits("saved", "TripOthersSetting");
+                }else{
+                    checkIfTripExists(generalTrip.value.slug);
+                }  
+                if (canEmit) {                                      
                     toast.success(response.data.message);
                 } else {
                     toast.success("Faqs arranged successfully");
                 }
             }
             faqError.value = [];
+            apiResource.keepHit('tour-faq-update',{timeout:500,state:false})
         })
         .catch((error) => {
             if (error.response.status === 422) {
@@ -111,12 +146,12 @@ function save(canEmit = true, showToast = true): void {
             } else {
                 toast.error("Unable to save FAQ.");
             }
+            apiResource.keepHit('tour-faq-update',{timeout:0,state:false})
         });
 }
 
 function arrange(): void {
-    save(false);
-}
+    save({is_toster:false,is_emitable:false});}
 
 const dragConfig = {
     animation: 200,
@@ -163,6 +198,15 @@ onMounted(() => {
             fetchSavedFaqs();
         }
     }
+
+    onEvent('tripChangeEventHandler', (data) => {
+        if(data.component== 'TripFaqSetting'){
+            save({...data,is_toster:true,is_emitable:true});
+        }
+      });
+});
+onUnmounted(() => {
+    save({is_toster:false,is_emitable:false});
 });
 
 function deleteFaq(index: number | string): void {
@@ -339,9 +383,9 @@ function deleteFaq(index: number | string): void {
             {{ t("add_faqs_section") }}
         </ButtonOutline>
         <div class="border-b border-base-20 mt-6"></div>
-        <Button classes=" mt-8" @button-clicked="save">
+        <!-- <Button classes=" mt-8" @button-clicked="save">
             Save & Continue
-        </Button>
+        </Button> -->
     </div>
 </template>
 <style>

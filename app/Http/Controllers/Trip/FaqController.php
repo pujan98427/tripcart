@@ -79,6 +79,7 @@ class FaqController extends Controller
             }
 
             $trip->faq_section_title = $request->title;
+            $trip->is_published=booleanValToNum($request->is_published);
             $trip->save();
 
             DB::commit();

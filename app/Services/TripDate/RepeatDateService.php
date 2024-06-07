@@ -92,6 +92,8 @@ class RepeatDateService
         $recurrence = new Recurrence();
         $recurrence->setStartDate($date->starting_at);
         $recurrence->setFrequency($in);
+        $recurrence->setCutoffTime($date->cutoff_time);
+        $recurrence->setCutoffType($date->cutoff_type);
         $recurrence->setFrequencyFrom($when);
 
         if (!$date->repeat_ends_at) {
