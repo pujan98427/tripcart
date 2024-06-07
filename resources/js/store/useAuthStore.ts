@@ -4,11 +4,13 @@ import { decipher } from "@/helpers/decipherhelper.js";
 import { defineStore } from "pinia";
 import { Profile } from "@/services/account/types.ts";
 import { fetchUserData } from "@/services/account/index.ts";
+import { useRouter } from "vue-router";
 
 export const useAuthStore = defineStore("useAuthStore", () => {
     const fetched = ref(false);
     const authenticated = ref(false);
     const user = ref<Profile>(<Profile>{});
+    const router = useRouter();
 
     const isAuthenticated = computed(() => {
         if (localStorage.getItem('isAuthenticated')) {
@@ -89,6 +91,7 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         localStorage.removeItem('isAuthenticated');
         localStorage.removeItem('isVerified');
         localStorage.removeItem('isAgencyConfigured');
+        router.push({ name: "login" });
     }
 
     return {
