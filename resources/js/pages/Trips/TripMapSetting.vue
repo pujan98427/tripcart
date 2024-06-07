@@ -9,15 +9,17 @@ import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
-import { onMounted, ref, reactive } from "vue";
+import { onMounted,onUnmounted, ref, reactive } from "vue";
 import Modal from "@/components/Modal.vue";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
-import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import {useRouter} from "vue-router";
-import { deleteTripMap, getTripMap, updateTripMap } from "@/services/trip";
+import { checkTripExists, deleteTripMap, getTripMap, updateTripMap } from "@/services/trip";
 import { updateImageInfo } from "@/services/gallery";
+import { useEventBus } from '@/eventBus';
+import { apiResourceStatus } from "@/store/apiResourceStatus";
+const apiResource = apiResourceStatus();
 
 const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
     useImageModal();
@@ -39,9 +41,9 @@ const ErrorModal = ref(false);
 const imageId = ref(null);
 const clickedImage = ref(null);
 const tripStore = useTripStore();
-const { map } = storeToRefs(tripStore);
+const { generalTrip, map } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
-
+const { onEvent } = useEventBus();
 interface validationErrorInterface {
     title: Array<string>;
     iframe: Array<string>;
@@ -61,14 +63,37 @@ const emits = defineEmits<{
 onMounted(() => {
     fetchTripMap();
     getGalleryImages();
+    onEvent('tripChangeEventHandler', (data) => {
+        if(data.component== 'TripMapSetting'){
+            createMapSetting({...data,is_toster:true});
+        }
+      });
 });
 
-const saveChangedData = () => {
-    createMapSetting(false);
-}
-
-const createMapSetting = async (showToast = true): void => {
+onUnmounted(() => {
+    createMapSetting({is_toster:false});
+});
+const checkIfTripExists = async (slug = "") => {
     try{
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
+};
+const createMapSetting = async (payload:any): void => {
+    try{
+        if(apiResource.hitStatus('tour-map-update')){        
+            return;
+        }
+        apiResource.keepHit('tour-map-update',{timeout:0,state:true})
         const form = new FormData();
         form.append("_method", "PUT");
         form.append("title", map.value.title);
@@ -82,13 +107,27 @@ const createMapSetting = async (showToast = true): void => {
         ) {
             form.append("previous_image_id", map.value.originalImageId ?? "");
         }
+        let showToast = true;
+        let is_updated = false;
+        if(typeof payload=='object'){
+            const objectKeys = Object.keys(payload);
+            showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+            form.append("is_published", objectKeys.includes('is_published')?payload.is_published:generalTrip.value.is_published);
+            is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+        }
         const response = await updateTripMap(tripSlug, form, {headers: { "Content-Type": "multipart/form-data" }});
-        if(showToast){
+        if(is_updated){
             emits("saved", "TripFaqSetting");
+        }else{
+            checkIfTripExists(generalTrip.value.slug);
+        }
+        if(showToast){            
             toast.success("Saved successfully");
         }
+        apiResource.keepHit('tour-map-update',{timeout:500,state:false})
     }catch (error) {
         validationError.value = error.response.data.errors;
+        apiResource.keepHit('tour-map-update',{timeout:0,state:false})
     }
 };
 
@@ -412,9 +451,9 @@ const dropImagesGallery = ($event)=>{
                     </div>
                 </div>
                 <div class="border-b border-base-20 mt-6"></div>
-                <Button classes=" mt-8" type="submit">
+                <!-- <Button classes=" mt-8" type="submit">
                     Save & Continue
-                </Button>
+                </Button> -->
             </div>
         </form>
         <transition

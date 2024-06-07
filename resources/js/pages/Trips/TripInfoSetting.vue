@@ -10,15 +10,17 @@ import { useTripStore } from "@/store/useTripStore.js";
 import AddSvg from "@/svgs/AddSvg.vue";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
-import { onMounted, ref } from "vue";
-import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
+import { onMounted,onUnmounted, ref } from "vue";
 import { useRouter } from "vue-router";
-import { createTripInfo } from "@/services/trip";
+import { checkTripExists, createTripInfo } from "@/services/trip";
+import { useEventBus } from '@/eventBus';
+import { apiResourceStatus } from "@/store/apiResourceStatus";
+const apiResource = apiResourceStatus();
 
 const toast = createToaster();
 const router = useRouter();
 const useTrip = useTripStore();
-
+const { onEvent } = useEventBus();
 interface Info {
     id?: number;
     name: string;
@@ -29,11 +31,19 @@ interface Info {
 }
 
 const { infos }: Info = storeToRefs(useTrip);
+const { generalTrip } = storeToRefs(useTrip);
 const newTripInfoModal = ref(false);
 onMounted(() => {
     useTrip.fetchInfos();
+    onEvent('tripChangeEventHandler', (data) => {
+        if(data.component== 'TripInfoSetting'){
+            save({...data,is_toster:true});
+        }
+      });
 });
-
+onUnmounted(() => {
+    save({is_toster:false});
+});
 interface InfoError {
     value?: Array<string>;
     order?: Array<string>;
@@ -61,23 +71,52 @@ function errorMessage(index: number, field: string): Array<string | null> {
 const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
-
-const saveChangedData = () => {
-    save(false);
+const checkIfTripExists = async (slug = "") => {
+    try{
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
 };
+function save(payload:any): void {
+    if(apiResource.hitStatus('tour-info-update')){        
+        return;
+    }
+    apiResource.keepHit('tour-info-update',{timeout:0,state:true})
 
-function save(showToast = true): void {
+    let showToast = true;
+    let is_published = generalTrip.value.is_published;
+    let is_updated = false;
+    if(typeof payload=='object'){
+        const objectKeys = Object.keys(payload);
+        showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+        is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
+        is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+    }
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the tour first");
         return;
     }
     infoError.value = [];
     useTrip
-        .saveInfo()
+        .saveInfo(is_published)
         .then((response) => {
-            if (showToast) {
+            if(is_updated){
                 emits("saved", "TripMapSetting");
+            }else{
+                checkIfTripExists(generalTrip.value.slug);
+            }
+            if (showToast) {                
                 toast.success("Infos saved successfully");
+                apiResource.keepHit('tour-info-update',{timeout:500,state:false})
             }
         })
         .catch((error) => {
@@ -87,6 +126,7 @@ function save(showToast = true): void {
             } else {
                 toast.error("Unable to save Tour Info.");
             }
+            apiResource.keepHit('tour-info-update',{timeout:0,state:false})
         });
 }
 
@@ -197,9 +237,9 @@ const globalInfos = ref([
                 Add Tour Info
             </ButtonOutline>
             <div class="border-b border-base-20 mt-6"></div>
-            <Button classes=" mt-8" @click="save">
+            <!-- <Button classes=" mt-8" @click="save">
                 Save & Continue
-            </Button>
+            </Button> -->
         </div>
         <transition
             enter-active-class="transition ease-out duration-100"

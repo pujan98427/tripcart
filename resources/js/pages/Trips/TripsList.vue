@@ -8,7 +8,10 @@ import Pagination from "@/components/Pagination.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import { useAuthStore } from "@/store/useAuthStore";
+import { getSeoData } from "@/services/seo";
 import AddSvg from "@/svgs/AddSvg.vue";
+import EyeSvg from "@/svgs/EyeSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
@@ -20,21 +23,31 @@ import { useRouter } from "vue-router";
 import SearchField from "@/components/SearchField.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
 import { cloneTripData, deleteMultipleTripData, deleteTripData, getTrips } from "@/services/trip";
-
+const authStore = useAuthStore();
 const toast = createToaster();
 const trips = ref<Array<any>>([]);
 const router = useRouter();
 const loading = ref(true);
 const show_delete_modal = ref(false);
 const deleteSlug = ref("");
+const seoData = ref<Array<any>>([]);
 onMounted(() => {
     fetchTripList();
+    fetchSeo();
 });
 
 const emptyMessage = ref({
     title: "You haven't created any tour yet.",
 });
 
+const fetchSeo = async (): void => {
+    try{
+        const response = await getSeoData();
+        seoData.value = response.data.data;
+    }catch (error) {
+        console.log(error)
+    }
+};
 const fetchTripList = async () => {
     try{
         loading.value = true;
@@ -207,7 +220,7 @@ const isAllChecked = computed(() => {
                                     <span class="inline-flex">
                                         <AddSvg />
                                     </span>
-                                    Add New Tours
+                                    Add New Tour
                                 </Button>
                             </div>
                         </div>
@@ -267,7 +280,7 @@ const isAllChecked = computed(() => {
                                             Date Added
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-xs"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-right font-medium text-xs"
                                         >
                                             Actions
                                         </th>
@@ -364,9 +377,25 @@ const isAllChecked = computed(() => {
                                                     </span>
                                                 </td>
                                                 <td
-                                                    class="px-6 py-4 whitespace-nowrap text-center"
+                                                    class="px-6 py-4 whitespace-nowrap text-right"
                                                 >
                                                     <span class="space-x-4">
+                                                        <a
+                                                            v-if="trip.status === 'Published'"
+                                                            :href="`${authStore.user.agency_domain}/${seoData.trip}/${trip.slug}/`"                                                            
+                                                            target="_blank"
+                                                            class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                                                        >
+                                                            <EyeSvg />
+                                                            <span
+                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                            >
+                                                                <span
+                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                                ></span>
+                                                                Preview
+                                                            </span>
+                                                        </a>
                                                         <router-link
                                                             class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                             :to="{
@@ -386,7 +415,24 @@ const isAllChecked = computed(() => {
                                                                 Edit
                                                             </span>
                                                         </router-link>
-
+                                                        <span
+                                                            class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                                                            @click="
+                                                                cloneTrip(
+                                                                    trip.slug,
+                                                                )
+                                                            "
+                                                        >
+                                                            <CopySvg />
+                                                            <span
+                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                            >
+                                                                <span
+                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                                ></span>
+                                                                Duplicate
+                                                            </span>
+                                                        </span>
                                                         <span
                                                             class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
                                                             @click="
@@ -406,24 +452,7 @@ const isAllChecked = computed(() => {
                                                             </span>
                                                         </span>
 
-                                                        <span
-                                                            class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
-                                                            @click="
-                                                                cloneTrip(
-                                                                    trip.slug,
-                                                                )
-                                                            "
-                                                        >
-                                                            <CopySvg />
-                                                            <span
-                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                            >
-                                                                <span
-                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                                ></span>
-                                                                Clone
-                                                            </span>
-                                                        </span>
+                                                        
                                                     </span>
                                                 </td>
                                             </tr>

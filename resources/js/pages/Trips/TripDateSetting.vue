@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from "vue";
+import { ref, onMounted, onUnmounted } from "vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
 import SelectField from "@/components/SelectField.vue";
@@ -8,7 +8,6 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import Accordion from "@/components/Accordion.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import Warning from "@/components/Warning.vue";
-import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
 import { weeks, months } from "@/helpers/dateProvider.ts";
@@ -21,9 +20,13 @@ import { DateInterface } from "@/helpers/tripDateTypes.ts";
 import TheDiscountModal from "@/pages/Trips/components/TheDiscountModal.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
-import { getCurrency, getTripDate, getTripPriceCategory, removeTripDate, saveTripDate } from "@/services/trip";
+import { checkTripExists, getCurrency, getTripDate, getTripPriceCategory, removeTripDate, saveTripDate } from "@/services/trip";
+import { useEventBus } from '@/eventBus';
+import { apiResourceStatus } from "@/store/apiResourceStatus";
+const apiResource = apiResourceStatus();
 
 const useAuth = useAuthStore();
+const { onEvent } = useEventBus();
 const router = useRouter();
 const currency = ref([]);
 
@@ -91,7 +94,21 @@ function __formatLocalDate(selectedDate: string): string {
         "0",
     )}-${String(date.getDate()).padStart(2, "0")}`;
 }
-
+const checkIfTripExists = async (slug = "") => {
+    try{
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
+};
 function datePricingGenerator(): Array<T> {
     const filteredPricingDate = useTrip.pricing.filter(
         (price) => price.sellingPrice,
@@ -146,14 +163,24 @@ function createDate(date: string): void {
     localDate.value = "";
 }
 
-const saveChangedData = () => {
-    saveDate(false);
-};
-
 /**
  * Store date
  */
-async function saveDate(showToast = true): void {
+async function saveDate(payload:any): void {
+    if(apiResource.hitStatus('tour-date-update')){        
+        return;
+    }
+    apiResource.keepHit('tour-date-update',{timeout:0,state:true})
+
+    let showToast = true;
+    let is_published = generalTrip.value.is_published;
+    let is_updated = false;
+    if(typeof payload=='object'){
+        const objectKeys = Object.keys(payload);
+        showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+        is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
+        is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+    }
     if (!useTrip.isTripSaved) {
         toast.warning("Please, save trip first");
         return;
@@ -163,10 +190,15 @@ async function saveDate(showToast = true): void {
             bufferTime: generalTrip.value.bufferTime.time,
             bufferDuration: generalTrip.value.bufferTime.duration,
             dates: dates.value,
+            is_published:is_published
         });
         datesError.value = {};
-        if (showToast) {
+        if(is_updated){
             emits("saved", "ExtraService");
+        }else{
+            checkIfTripExists(generalTrip.value.slug);
+        }
+        if (showToast) {            
             toast.success("Saved successfully");
         }
     }catch (error) {
@@ -175,6 +207,7 @@ async function saveDate(showToast = true): void {
         }
         toast.error("Unable to save trip date");
     }
+    apiResource.keepHit('tour-date-update',{timeout:500,state:false})
 }
 
 function formatSelectedDate(
@@ -286,8 +319,15 @@ onMounted(() => {
     useTrip.priceCategories.forEach(
         (category) => (categoryToObject[category.slug] = category.name),
     );
+    onEvent('tripChangeEventHandler', (data) => {
+        if(data.component== 'TripDateSetting'){
+            saveDate({...data,is_toster:true});
+        }
+      });
 });
-
+onUnmounted(() => {
+    saveDate({is_toster:false});
+});
 async function fetchPriceCategory() {
     try{
         const response = await getTripPriceCategory(useTrip.getOldSlug);
@@ -1187,12 +1227,12 @@ function priceChange(
                 </template>
             </div>
             <div class="border-b border-base-20 mt-6"></div>
-            <Button
+            <!-- <Button
                 @button-clicked="saveDate"
                 classes=" mt-8"
             >
                 Save & Continue
-            </Button>
+            </Button> -->
         </div>
         <the-discount-modal
             :price-category-title="discountModalTitle"

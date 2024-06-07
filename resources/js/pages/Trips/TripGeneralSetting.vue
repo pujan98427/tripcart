@@ -9,6 +9,7 @@ import SelectField from "@/components/SelectField.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore";
+import { apiResourceStatus } from "@/store/apiResourceStatus";
 import ChevronFatDownSvg from "@/svgs/ChevronFatDownSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import FatCrossSvg from "@/svgs/FatCrossSvg.vue";
@@ -27,7 +28,7 @@ import { useRoute, useRouter } from "vue-router";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
+import { useEventBus } from '@/eventBus';
 import {
     checkTripExists, createTripActivity,
     getDuration,
@@ -41,6 +42,9 @@ import { getSeoData } from "@/services/seo";
 const authStore = useAuthStore();
 const tripStore = useTripStore();
 const { generalTrip } = storeToRefs(tripStore);
+
+const apiResource = apiResourceStatus();
+// const { hitList,keepHit,hitStatus } = storeToRefs(tripStore);
 
 const router = useRouter();
 const route = useRoute();
@@ -62,7 +66,7 @@ const parentDestinations = ref([]);
 const showDescription = ref(false);
 const redirectUrl = import.meta.env.VITE_HOSTING_DOMAIN.slice(8);
 const domain = authStore.user.domain;
-
+const { onEvent } = useEventBus();
 const ErrorModal = ref(false);
 const { imageModal, images, toggleImageModal, getGalleryImages } =
     useImageModal();
@@ -82,7 +86,7 @@ let seoSelectedImage = ref({
 });
 let seoSocialType = ref(null);
 
-onMounted(() => {
+onMounted(() => {    
     if (route.name === "trips-edit") {
         tripStore.setOldSlug(route.params.slug);
         generalTrip.value.slug = route.params.slug;
@@ -104,6 +108,11 @@ onMounted(() => {
     tripStore.fetchCategories(true);
     getGalleryImages();
     window.addEventListener("click", emitAfterClickOutside, false);
+    onEvent('tripChangeEventHandler', (data) => {
+        if(data.component== 'TripGeneralSetting'){
+            updateTrip({...data,is_toster:true});
+        }
+      });
 });
 
 interface createDestinationInterface {
@@ -283,11 +292,12 @@ const resetValidationErrors = () => {
     };
 };
 
-const saveChangedData = () => {
-    updateTrip(false);
-};
-
-const updateTrip = async (showToast = true): void => {
+const updateTrip = async (payload:any): void => {
+    if(apiResource.hitStatus('tour-general-update')){        
+        return;
+    }
+    apiResource.keepHit('tour-general-update',{timeout:0,state:true})
+    let showToast = true;
     resetValidationErrors();
     const form = new FormData();
     form.append("_method", "PUT");
@@ -306,6 +316,13 @@ const updateTrip = async (showToast = true): void => {
     form.append("activities", JSON.stringify(generalTrip.value.activities));
     form.append("destinations", generalTrip.value.destinations);
     form.append("is_active", generalTrip.value.is_active ? "1" : "0");
+    let is_updated = false;
+    if(typeof payload=='object'){
+        const objectKeys = Object.keys(payload);
+        showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+        form.append("is_published", objectKeys.includes('is_published')?payload.is_published:generalTrip.value.is_published);
+        is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+    }
     form.append("age_range", JSON.stringify(generalTrip.value.age_range));
     if (Array.isArray(generalTrip.value.selectedImages)) {
         form.append(
@@ -326,10 +343,15 @@ const updateTrip = async (showToast = true): void => {
         tripStore.setInitialTripSaved();
         tripStore.markTripAsSaved();
         resetValidationErrors();
-        if (showToast) {
+        if(is_updated){
             emits("saved", "ItinerarySetting");
+        }else{
+            checkIfTripExists(generalTrip.value.slug);
+        }
+        if (showToast) {            
             toast.success(message);
         }
+        apiResource.keepHit('tour-general-update',{timeout:500,state:false})
     }catch (error) {
         if (error.response.status === 422) {
             validationErrors.value = error.response?.data?.errors;
@@ -338,6 +360,7 @@ const updateTrip = async (showToast = true): void => {
             ? "Unable to create trip"
             : "Unable to update trip";
         toast.error(errorMessage);
+        apiResource.keepHit('tour-general-update',{timeout:0,state:false})
     }
 };
 
@@ -541,6 +564,7 @@ const emitAfterClickOutside = (event) => {
 };
 
 onUnmounted(() => {
+    updateTrip({is_toster:false});
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
 const saveNote = (note) => {
@@ -1137,9 +1161,9 @@ const dropImagesGallery = ($event) => {
         </div>
         <ValidationError :errors="validationErrors.description" />
 
-        <Button button-type="submit" classes=" mt-8">
+        <!-- <Button button-type="submit" classes=" mt-8">
             Save & Continue
-        </Button>
+        </Button> -->
     </form>
     <transition
         enter-active-class="transition ease-out duration-100"
