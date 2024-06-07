@@ -14,6 +14,8 @@ import { useRoute } from "vue-router";
 import ValidationError from "@/components/ValidationError.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { deleteExtraServiceItem, getCurrency, getExtraServiceBySlug, updateExtraService } from "@/services/trip";
+import AddSvg from "@/svgs/AddSvg.vue";
+import UploadSvg from "@/svgs/UploadSvg.vue";
 
 const toast = createToaster();
 const route = useRoute();
@@ -148,38 +150,43 @@ function errorMessage(index: number, field: string): Array<string | null> {
                             <table class="w-full rounded-lg">
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
-                                        <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
-                                        >
+                                    <th
+                                        class="px-6 py-3 border-b w-[202px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                    >
+                                        Uploads
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
+                                    >
                                             <span
                                                 class="align-middle inline-flex items-center gap-1"
-                                                >Title
+                                            >Title
                                                 <span class="inline-block">
                                                     <ArrowDownSvg />
                                                 </span>
                                             </span>
-                                        </th>
-                                        <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                    </th>
+                                    <th
+                                        class="px-6 py-3  text-center border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                    >
+                                        Price
+                                        <span v-if="currency.length > 0"
+                                        >({{ currency }})</span
                                         >
-                                            Price
-                                            <span v-if="currency.length > 0"
-                                                >({{ currency }})</span
-                                            >
-                                        </th>
+                                    </th>
 
-                                        <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
-                                        >
-                                            Description
-                                        </th>
+                                    <th
+                                        class="px-6 py-3 border-b w-[400px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                    >
+                                        Description
+                                    </th>
 
-                                        <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
-                                        >
-                                            Actions
-                                        </th>
-                                    </tr>
+                                    <th
+                                        class="px-6 py-3 text-center w-[150px] border-b border-base-20 text-base-70 font-medium text-sm"
+                                    >
+                                        Actions
+                                    </th>
+                                </tr>
                                 </thead>
                                 <tbody class="w-full">
                                     <transition-group name="slide-up" appear>
@@ -190,6 +197,24 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                             :key="index"
                                             class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
                                         >
+                                        <td class="px-6 py-4 text-sm">
+                                        <div
+                                                class="rounded-lg  cursor-pointer text-center  w-full"
+                                                
+                                            >
+                                                <span
+                                                    class="inline-block text-center text-primary-100"
+                                                >
+                                                    <UploadSvg />
+                                                </span>
+                                                <p class="text-sm">
+                                                    <span
+                                                        class="font-semibold text-primary-100"
+                                                        >Click to upload</span
+                                                    >
+                                                </p>
+                                            </div>
+                                    </td>
                                             <td
                                                 class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                             >
@@ -209,10 +234,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 />
                                             </td>
 
-                                            <td class="px-6 py-4 text-sm">
+                                            <td class="px-6 py-4  text-center text-sm">
                                                 <input
                                                     type="text"
-                                                    class="openInput text-sm font-medium"
+                                                    class="openInput text-sm text-center font-medium"
                                                     placeholder="250"
                                                     v-model="service.price"
                                                     v-numericOnly
@@ -228,14 +253,14 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                             </td>
 
                                             <td class="px-6 py-4 text-sm">
-                                                <input
+                                                <textarea
                                                     type="text"
-                                                    class="openInput text-sm font-medium"
+                                                    class="w-full openInput text-sm "
                                                     placeholder="Description here"
                                                     v-model="
                                                         service.description
                                                     "
-                                                />
+                                                ></textarea>
                                                 <ValidationError
                                                     :errors="
                                                         errorMessage(
@@ -246,7 +271,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 />
                                             </td>
 
-                                            <td class="px-6 py-4">
+                                            <td class="px-6 py-4 text-center">
                                                 <span
                                                     class="inline-block relative hoverElement text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                     @click="
@@ -273,14 +298,15 @@ function errorMessage(index: number, field: string): Array<string | null> {
                             </table>
                         </div>
                         <ButtonOutline
-                            class="py-[7px] px-6 mt-4"
+                            class="py-[11px] px-6 mt-4"
                             @click="addExtraService"
                         >
+                        <AddSvg />
                             Add More Options
                         </ButtonOutline>
                         <div class="border-t border-base-20 mb-6 mt-6"></div>
                         <div class="flex gap-4 mt-4">
-                            <Button type="submit" class="py-[7px] px-6">
+                            <Button type="submit" class="py-2.5 px-6">
                                 Save
                             </Button>
 
@@ -290,7 +316,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                     name: 'trip-extra-services',
                                 }"
                             >
-                                <ButtonOutline class="py-[7px] px-6">
+                                <ButtonOutline class="py-2.5 px-6">
                                     Cancel
                                 </ButtonOutline>
                             </router-link>
