@@ -47,6 +47,7 @@ class Header extends Component
     public $buttonBackgroundColor = 'rgb(42, 133, 255)';
     public $buttonTextColor = 'rgb(255, 255, 255)';
     public $componentIndex;
+    public $customcss;
 
     public function mount($navigations): void
     {
@@ -92,6 +93,7 @@ class Header extends Component
             $this->mainBackgroundTextColor = $style_settings && $style_settings[9] && $style_settings[9]->value? $this->hexToRgb($style_settings[9]->value) :'0, 0, 0';
             $this->buttonBackgroundColor = $style_settings && $style_settings[10] && $style_settings[10]->value? $this->hexToRgb($style_settings[10]->value) :'42, 133, 255';
             $this->buttonTextColor = $style_settings && $style_settings[11] && $style_settings[11]->value? $this->hexToRgb($style_settings[11]->value) :'255, 255, 255';
+            $this->customcss = $style_settings && $style_settings[12] ? $style_settings[12] : null;
         }
         //convert background color from hex to rgb
         $this->navigations = $navigations;
@@ -152,6 +154,7 @@ class Header extends Component
                     'buttonTextColor'=>$this->buttonTextColor,
                     'render_page'=>$this->pageToRender,
                     'componentIndex'=>$this->componentIndex,
+                    'customcss'=>$this->customcss,
                 ]
         );
         // return view('livewire.header');
