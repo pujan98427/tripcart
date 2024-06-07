@@ -13,7 +13,7 @@ import { onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
 import ValidationError from "@/components/ValidationError.vue";
 import { useAuthStore } from "@/store/useAuthStore";
-import { deleteExtraServiceItem, getCurrency, getExtraServiceBySlug, updateExtraService } from "@/services/trip";
+import { deleteExtraServiceItem,deleteExtraServiceItemImage, getCurrency, getExtraServiceBySlug, updateExtraService } from "@/services/trip";
 import AddSvg from "@/svgs/AddSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
@@ -55,6 +55,17 @@ const addExtraService = (): void => {
 function selectThisImage(image, socialType = null) {
     extraService.value.extra_service_items[serviceIndex.value].gallery_id=image.id;
     extraService.value.extra_service_items[serviceIndex.value].image=image.path;
+}
+
+const deleteImage= async (index, image_id): void => {
+    try{
+        await deleteExtraServiceItemImage(image_id);
+        extraService.value.extra_service_items[index].gallery_id=null;
+        extraService.value.extra_service_items[index].image=null;
+        toast.success("Deleted Successfully");
+    }catch (error) {
+        toast.error("Error while deleting extra service item");
+    }
 }
 const getCurrencies = async () => {
     try{
@@ -164,13 +175,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                     <th
                                         class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
                                     >
-                                            <span
-                                                class="align-middle inline-flex items-center gap-1"
-                                            >Title
-                                                <span class="inline-block">
-                                                    <ArrowDownSvg />
-                                                </span>
-                                            </span>
+                                            <span class="align-middle inline-flex items-center gap-1" > Title </span>
                                     </th>
                                     <th
                                         class="px-6 py-3  text-center border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
@@ -205,15 +210,19 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         >
 
                                         <td class="px-6 py-4 text-sm">  
-                                            <div
+                                            <div class="w-16 h-16 overflow-hidden group rounded-lg relative" v-if="service?.image">
+                                                <img  class="w-full h-full " :src="service.image" alt="" srcset="">
+                                                <span @click="deleteImage(index, service.image_id)" class="absolute opacity-0 group-hover:opacity-100  transition-all duration-300 ease-in-out top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 bg-white rounded-full p-1 text-alert-red hover:text-alert-red/90 cursor-pointer"><DeleteSvg  /></span>
+                                            </div>
+                                            <div v-else
                                                     class="rounded-lg  cursor-pointer text-center  w-full"
                                                     @click="$refs.featuredImage.openDialog(); serviceIndex = index"
                                                 >
                                                     <span
                                                         class="inline-block text-center text-primary-100"
                                                     >
-                                                        <img v-if="service.image" :src="service.image" alt="" srcset="">
-                                                        <UploadSvg v-else/>
+                                                        
+                                                        <UploadSvg />
                                                     </span>
                                                     <p class="text-sm">
                                                         <span class="font-semibold text-primary-100"> Click to upload </span>
