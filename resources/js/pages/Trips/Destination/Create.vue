@@ -259,35 +259,15 @@ const galleryDirective = reactive({
                                 </div>
                             </div>
                         </form>
-                        <template
-                            v-for="(
-                                errors, index, position
-                            ) in validationErrors.images"
-                        >
-                            <Modal
-                                v-if="ErrorModal"
-                                title=""
-                                @closeModal="closeModal2"
-                                :maxHeight="'max-h-auto'"
-                                :max-width="'max-w-[444px]'"
-                            >
+                        <template v-for="(errors, index, position) in validationErrors.images">
+                            <Modal v-if="ErrorModal" title="" @closeModal="closeModal2" :maxHeight="'max-h-auto'" :max-width="'max-w-[444px]'">
                                 <div class="text-center">
-                                    <span
-                                        class="inline-block p-2.5 rounded-full text-red-500 bg-red-200 pulse-alert shadow-[0_0_8px_8px_#fee2e2]"
-                                    >
+                                    <span class="inline-block p-2.5 rounded-full text-red-500 bg-red-200 pulse-alert shadow-[0_0_8px_8px_#fee2e2]">
                                         <DeleteAlertSvg />
                                     </span>
                                     <ul class="mt-6 space-y-3 inline-block">
-                                        <li
-                                            class=""
-                                            v-for="error in errors"
-                                            :key="error"
-                                        >
-                                            <span
-                                                class="border-b font-medium border-alert-red"
-                                            >
-                                                -{{ error }}</span
-                                            >
+                                        <li class="" v-for="error in errors" :key="error">
+                                            <span class="border-b font-medium border-alert-red">-{{ error }}</span>
                                         </li>
                                     </ul>
                                 </div>
