@@ -205,15 +205,19 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         >
 
                                         <td class="px-6 py-4 text-sm">  
-                                            <div
+                                            <div class="w-16 h-16 overflow-hidden group rounded-lg relative" v-if="service.image">
+                                                <img  class="w-full h-full " :src="service.image" alt="" srcset="">
+                                                <span class="absolute opacity-0 group-hover:opacity-100  transition-all duration-300 ease-in-out top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 bg-white rounded-full p-1 text-alert-red hover:text-alert-red/90"><DeleteSvg  /></span>
+                                            </div>
+                                            <div v-else
                                                     class="rounded-lg  cursor-pointer text-center  w-full"
                                                     @click="$refs.featuredImage.openDialog(); serviceIndex = index"
                                                 >
                                                     <span
                                                         class="inline-block text-center text-primary-100"
                                                     >
-                                                        <img v-if="service.image" :src="service.image" alt="" srcset="">
-                                                        <UploadSvg v-else/>
+                                                        
+                                                        <UploadSvg />
                                                     </span>
                                                     <p class="text-sm">
                                                         <span class="font-semibold text-primary-100"> Click to upload </span>
