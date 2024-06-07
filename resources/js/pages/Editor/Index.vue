@@ -793,55 +793,26 @@ watch(globalSettings, (newData) => {
         --base-color-100:{{ styles.colorSettings.heading.color }};
         --base-color-80:{{ styles.colorSettings.body_text.color }};
         --button-font-size:
-        {{
+        <!-- {{
             styles.buttonSetting.font_size.value +
             styles.buttonSetting.font_size.unit
-        }}; --button-font-color:
-        {{ styles.buttonSetting.button_type_settings.normal.text_color.color }};
+        }} -->
+         --button-font-color:--white-color;
+        
         --button-bg-color:{{
-            styles.buttonSetting.button_type_settings.normal.bg_color.color
+            styles.colorSettings.brand.color 
         }}; --button-border-color:{{
-            styles.buttonSetting.button_type_settings.normal.border_color.color
-        }}; --button-border-radius-top:{{
-            styles.buttonSetting.button_type_settings.normal.border_radius.top +
-            styles.buttonSetting.button_type_settings.normal.border_radius.unit
-        }}; --button-border-radius-right:{{
-            styles.buttonSetting.button_type_settings.normal.border_radius
-                .right +
-            styles.buttonSetting.button_type_settings.normal.border_radius.unit
-        }}; --button-border-radius-bottom:{{
-            styles.buttonSetting.button_type_settings.normal.border_radius
-                .bottom +
-            styles.buttonSetting.button_type_settings.normal.border_radius.unit
-        }}; --button-border-radius-left:{{
-            styles.buttonSetting.button_type_settings.normal.border_radius
-                .left +
-            styles.buttonSetting.button_type_settings.normal.border_radius.unit
-        }}; --button-hover-font-color:
-        {{ styles.buttonSetting.button_type_settings.hover.text_color.color }};
-        --button-hover-bg-color:{{
-            styles.buttonSetting.button_type_settings.hover.bg_color.color
-        }}; --button-hover-border-color:{{
-            styles.buttonSetting.button_type_settings.hover.border_color.color
-        }}; --button-hover-border-radius-top:{{
-            styles.buttonSetting.button_type_settings.normal.border_radius.top +
-            styles.buttonSetting.button_type_settings.normal.border_radius.unit
-        }}; --button-hover-border-radius-right:{{
-            styles.buttonSetting.button_type_settings.normal.border_radius
-                .right +
-            styles.buttonSetting.button_type_settings.normal.border_radius.unit
-        }}; --button-hover-border-radius-bottom:{{
-            styles.buttonSetting.button_type_settings.normal.border_radius
-                .bottom +
-            styles.buttonSetting.button_type_settings.normal.border_radius.unit
-        }}; --button-hover-border-radius-left:{{
-            styles.buttonSetting.button_type_settings.normal.border_radius
-                .left +
-            styles.buttonSetting.button_type_settings.normal.border_radius.unit
+            styles.colorSettings.brand.color 
         }}; 
-        <!-- --tripCart-fontFamily:{{
-            styles.typographySetting.base_font.font_family.value
-        }}; -->
+        
+         --button-hover-font-color:
+        {{  styles.colorSettings.brand.color  }};
+        --button-hover-bg-color:--white-color;
+         --button-hover-border-color:{{
+            styles.buttonSetting.button_type_settings.hover.border_color.color
+        }}; 
+        --button-border-radius:8px ;
+        
         --text-base:{{
             styles.typographySetting.base_font.font_size.value +
             styles.typographySetting.base_font.font_size.unit
