@@ -73,6 +73,11 @@
                 --headerButtonTextColor:{{ $buttonTextColor }};
             }
     </style>
+    @if ($style_settings && $style_settings[12] && $style_settings[12]->value)
+        <style>
+            {{ $style_settings[12]->value }}
+        </style>
+    @endif
     <div class="bg-[rgb(var(--topHeaderBackgroundColor))] hidden lg:block">
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4">
