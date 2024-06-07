@@ -65,6 +65,18 @@ class FeatureController extends Controller
             ]);
         }
 
+        // For Custom CSS
+        if($request->has('custom_css')){
+            auth()->user()->feature()->updateOrCreate([
+                'user_id' => auth()->id(),
+                'agency_id' => $agencyId,
+                            ], [
+                'user_id' => auth()->id(),
+                'agency_id' => $agencyId,
+                'custom_css' => json_encode($request->custom_css['css']),
+            ]);
+        }
+
         return ApiResponse::success([], "Saved Successfully");
     }
 }

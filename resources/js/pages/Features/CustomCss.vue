@@ -7,9 +7,37 @@ const router = useRouter();
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import GoBackButton from "../Trips/nav/GoBackButton.vue";
 import Button from "@/components/Button.vue";
-// import ReCaptcha from "./ReCaptcha.vue";
+import { ref, onMounted } from "vue";
+import {
+    getFeature,
+    storeFeature,
+} from "@/services/features/index.ts";
+import { createToaster } from "@/toast";
 
 
+const toast = createToaster();
+const custom_css = ref({
+    css: "",
+});
+
+onMounted(() => {
+    getRedirections();
+});
+
+async function getRedirections() {
+    try {
+        const response = await getFeature();
+        custom_css.value =
+            response.data.custom_css ?? custom_css.value;
+    } catch (error) {}
+};
+
+async function storeCustomCss() {
+    try {
+        const response = await storeFeature({custom_css: custom_css.value});
+        toast.success(response.data.message);
+    } catch (error) {}
+};
 
 </script>
 
@@ -33,25 +61,25 @@ import Button from "@/components/Button.vue";
                         </p>
                         <div class="border-t border-base-30 my-6"></div>
 
-                        <form action="" class="space-y-8">
+                        <form class="space-y-8" @submit.prevent="storeCustomCss">
                             <div class="">
                                 <label
                                     class="text-sm font-semibold text-base-100"
                                     >Add Your CSS</label
                                 >
                                 <textarea
+                                    v-model="custom_css.css"
                                     class="mt-1.5 w-full h-32 border border-base-30 rounded-lg p-4 min-h-[380px]"
                                     placeholder="Custom Css">
                                 
                                 </textarea>
                             </div>
                            
-                           <Button>Save</Button>
+                           <Button type="submit">Save</Button>
                         </form>
 
                       
                     </div>
-                    <!-- <ReCaptcha /> -->
                 </div>
             </section>
         </main>
