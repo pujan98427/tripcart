@@ -129,6 +129,7 @@ const goBack = (): void => {
         <the-section-header
             :page-id="generalTrip.id ? generalTrip.id : null"
             :showPostCategory="false"
+            :currentComponent="customizeField"
         >
             General
         </the-section-header>
