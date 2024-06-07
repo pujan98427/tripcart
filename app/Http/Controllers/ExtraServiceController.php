@@ -7,6 +7,7 @@ use App\Http\Resources\ExtraServiceResource;
 use App\Models\ExtraService;
 use App\Models\ExtraServiceItem;
 use App\Response\ApiResponse;
+use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Str;
 use \Illuminate\Http\Resources\Json\AnonymousResourceCollection;
@@ -18,7 +19,7 @@ class ExtraServiceController extends Controller
     {
         return ExtraServiceResource::collection(
             ExtraService::query()
-                ->with('extra_service_items')
+                ->with('extra_service_items.defaultImage')
                 ->where('user_id', auth()->id())
                 ->get()
         );
@@ -61,44 +62,63 @@ class ExtraServiceController extends Controller
 
     public function show(string $slug)
     {
-        return ExtraService::query()
-            ->with('extra_service_items')
+        $extraService = ExtraService::query()
+            ->with('extra_service_items.defaultImage')
             ->where('slug', $slug)
             ->where('user_id', auth()->id())
             ->first();
+            if ($extraService) {
+                $extraService->extra_service_items->transform(function ($item) {
+                    $defaultImage = $item->defaultImage;
+                    $image = optional(optional($defaultImage)->image)->image;
+                    $gallery_id = optional(optional($defaultImage)->image)->id;
+                    return array_merge($item->toArray(), [
+                        'image' => $image ? GalleryService::getFullImagePath($image) : null,
+                        'gallery_id' => $gallery_id
+                    ]);
+                });
+            }
+            
+        return $extraService;
     }
 
     public function update(ExtraServiceItemRequest $request, string $slug)
     {
-        $validatedData = $request->validated();
-        if ($extraService = ExtraService::where('user_id', auth()->id())->where('slug', $slug)->first()) {
-            $extraServiceNames = ExtraService::where('user_id', auth()->id())->whereNot('slug', $slug)->pluck('title')->toArray();
-            if (in_array($validatedData['title'], $extraServiceNames, true)) {
-                return response()->json(['errors' => ['title' => ['Same title cannot be used in multiple services']]], 422);
+        try {
+            $validatedData = $request->validated();
+            if ($extraService = ExtraService::where('user_id', auth()->id())->where('slug', $slug)->first()) {
+                $extraServiceNames = ExtraService::where('user_id', auth()->id())->whereNot('slug', $slug)->pluck('title')->toArray();
+                if (in_array($validatedData['title'], $extraServiceNames, true)) {
+                    return response()->json(['errors' => ['title' => ['Same title cannot be used in multiple services']]], 422);
+                }
+
+                $extraService->updateOrCreate([
+                    'slug' => $slug
+                ], [
+                    'title' => $validatedData['title'],
+                ]);
+
+                $extraService->extra_service_items()->delete();
+                foreach ($request->serviceItems as $item) {
+                    $item_slug = Str::slugify(ExtraServiceItem::class, $item['title']);
+                    $serviceItem = $extraService->extra_service_items()->create(
+                        [
+                            'title' => $item['title'],
+                            'slug' => $item_slug,
+                            'price' => $item['price'],
+                            'user_id' => auth()->user()->id,
+                            'description' => $item['description'],
+                        ]
+                    );
+                    if (isset($item['gallery_id']) && !empty($item['gallery_id'])) {
+                        GalleryService::storeGalleryAssociations($item['gallery_id'], $serviceItem->id, ExtraServiceItem::class);
+                    }
+                }
+                return ApiResponse::created('Updated successfully');
             }
-
-            $extraService->updateOrCreate([
-                'slug' => $slug
-            ], [
-                'title' => $validatedData['title'],
-            ]);
-
-            $extraService->extra_service_items()->delete();
-            foreach ($request->serviceItems as $item) {
-                $item_slug = Str::slugify(ExtraServiceItem::class, $item['title']);
-                $extraService->extra_service_items()->create(
-                    [
-                        'title' => $item['title'],
-                        'slug' => $item_slug,
-                        'price' => $item['price'],
-                        'user_id' => auth()->user()->id,
-                        'description' => $item['description'],
-                    ]
-                );
-            }
-
-            return ApiResponse::created('Updated successfully');
-        }
+        } catch (\Exception $e) {
+            return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        }        
     }
 
     public function updateStatus(string $slug)

@@ -16,13 +16,14 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { deleteExtraServiceItem, getCurrency, getExtraServiceBySlug, updateExtraService } from "@/services/trip";
 import AddSvg from "@/svgs/AddSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
-
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
 const toast = createToaster();
 const route = useRoute();
 const useAuth = useAuthStore();
 const routeSlug = ref(null);
 const extraService = ref([]);
 const currency = ref("");
+const serviceIndex = ref("");
 
 interface extraServiceItemValidationError {
     title: Array<string>;
@@ -44,12 +45,17 @@ const extraServiceItemValidationErrors = ref<extraServiceItemValidationError>({
 
 const addExtraService = (): void => {
     extraService.value.extra_service_items.push({
+        gallery_id:"",
+        image:"",
         title: "",
         price: "",
-        description: "",
+        description: ""
     });
 };
-
+function selectThisImage(image, socialType = null) {
+    extraService.value.extra_service_items[serviceIndex.value].gallery_id=image.id;
+    extraService.value.extra_service_items[serviceIndex.value].image=image.path;
+}
 const getCurrencies = async () => {
     try{
         const response = await getCurrency();
@@ -197,24 +203,23 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                             :key="index"
                                             class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
                                         >
-                                        <td class="px-6 py-4 text-sm">
-                                        <div
-                                                class="rounded-lg  cursor-pointer text-center  w-full"
-                                                
-                                            >
-                                                <span
-                                                    class="inline-block text-center text-primary-100"
+
+                                        <td class="px-6 py-4 text-sm">  
+                                            <div
+                                                    class="rounded-lg  cursor-pointer text-center  w-full"
+                                                    @click="$refs.featuredImage.openDialog(); serviceIndex = index"
                                                 >
-                                                    <UploadSvg />
-                                                </span>
-                                                <p class="text-sm">
                                                     <span
-                                                        class="font-semibold text-primary-100"
-                                                        >Click to upload</span
+                                                        class="inline-block text-center text-primary-100"
                                                     >
-                                                </p>
-                                            </div>
-                                    </td>
+                                                        <img v-if="service.image" :src="service.image" alt="" srcset="">
+                                                        <UploadSvg v-else/>
+                                                    </span>
+                                                    <p class="text-sm">
+                                                        <span class="font-semibold text-primary-100"> Click to upload </span>
+                                                    </p>
+                                                </div>
+                                            </td>
                                             <td
                                                 class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                             >
@@ -325,5 +330,6 @@ function errorMessage(index: number, field: string): Array<string | null> {
                 </div>
             </section>
         </main>
+        <select-file ref="featuredImage" title="Featured Image apple" @file-selected="selectThisImage"/>
     </layout>
 </template>
