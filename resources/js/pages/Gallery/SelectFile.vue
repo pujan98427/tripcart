@@ -1,10 +1,5 @@
 <script setup lang="ts">
-
-import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import Button from "@/components/Button.vue";
-import UploadSvg from "@/svgs/UploadSvg.vue";
-import CrossSvg from "@/svgs/CrossSvg.vue";
-import ValidationError from "@/components/ValidationError.vue";
 import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
 import { computed, onMounted, reactive, ref } from "vue";
@@ -12,8 +7,9 @@ import { useGalleryStore } from "@/store/gallery.store.ts";
 import { Image, ImageValidation } from "@/services/gallery/types.ts";
 import {createToaster} from "@/toast";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import UploadForm from "@/pages/Gallery/UploadForm.vue";
+import UpdateImage from "@/pages/Gallery/UpdateImage.vue";
 
-const toast = createToaster();
 const store = useGalleryStore();
 
 const selectedImages = reactive([]);
@@ -22,16 +18,11 @@ const galleryDirective = reactive({
     selectedOption: "library",
 });
 const imageModal = ref(false);
-const imageInfoSubmitting = ref(false);
 const insertingImage = ref(false);
-const upload_in_progress = ref(false);
-const fileInput = ref(null);
-const growth = ref(0);
 const filesArray = ref([]);
 const imageId = ref(null);
 const imageUrls = ref([]);
 const selectedImage = ref<Image>(null);
-const validationErrors = ref<ImageValidation>(<ImageValidation>{});
 const clickedImage = ref(null);
 const galleryFormData = ref<Image>(<Image>{});
 const galleryImages = computed(() => {
@@ -77,51 +68,9 @@ function closeFeaturedImageModal(){
     closeModal();
 }
 
-const previewImages = () => {
-    upload_in_progress.value = true;
-    const files = fileInput.value.files;
-    growth.value = Math.ceil(100/files.length);
-    imageUrls.value = [];
-    filesArray.value = [];
-
-    for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        const imageUrl = URL.createObjectURL(file);
-        imageUrls.value.push(imageUrl);
-        filesArray.value.push(file);
-    }
-};
-
 const removeUploadedImage = (index: number) => {
     imageUrls.value.splice(index, 1);
     filesArray.value.splice(index, 1);
-};
-
-const removeUploadedImageDestination = (index: number) => {
-    selectedImage.value = null;
-    removeUploadedImage(index);
-    validationErrors.value = <ImageValidation>{};
-};
-
-async function updateImageInformation(){
-    try{
-        imageInfoSubmitting.value = true;
-        const response = await store.dispatchUpdateImageInfo(imageId.value, galleryFormData.value);
-        if(response){
-            await store.dispatchGetGalleryImages();
-            toggleAttachmentDetail(galleryFormData.value);
-            toast.success(response.data.message);
-        }
-    }catch (error) {
-        validationErrors.value = error.response.data.errors;
-    }finally {
-        imageInfoSubmitting.value = false;
-    }
-}
-
-const dropImagesGallery = async (event: DragEvent) => {
-    await imageDrop(event);
-    await uploadFilesInGallery();
 };
 
 async function imageDrop(event: DragEvent) {
@@ -134,26 +83,6 @@ async function imageDrop(event: DragEvent) {
         }
     }
 }
-
-const uploadFilesInGallery = async () => {
-    try{
-        const formData = { images: filesArray.value}
-        const response = await store.dispatchUploadGalleryImages(formData);
-        if(response){
-            toast.success(response.data.message)
-            galleryDirective.selectedOption = "library";
-            await store.dispatchGetGalleryImages();
-            filesArray.value = []
-            imageUrls.value = []
-        }
-    }catch (error){
-        if (error.response.status === 413){
-            toast.error('Failed to upload file. File size too large.');
-        }else{
-            toast.error(error.response.data.message);
-        }
-    }
-};
 
 async function selectThisImage(image: Image) {
     insertingImage.value = true;
@@ -271,144 +200,18 @@ const toggleAttachmentDetail = (image: Image) => {
                                 leave-active-class="transition ease-in duration-75"
                                 leave-from-class="transform opacity-100 scale-100"
                                 leave-to-class="transform opacity-0 scale-95">
-
-                        <div class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6" v-if="galleryDirective.attachmentDetail &&imageModal">
-                            <div class="flex items-center justify-between">
-                                <h4 class="text-lg text-base-90">
-                                    Details
-                                </h4>
-                                <button class="text-alert-red hover:opacity-70 " @click="galleryDirective.attachmentDetail = false">
-                                    <CrossSvg />
-                                </button>
-                            </div>
-                            <div class="my-4 border-base-30 border-b"></div>
-                            <div class="space-y-3">
-                                <div class="flex text-sm justify-between gap-3">
-                                    <label class="basis-[102px]">File name:</label>
-                                    <strong class="flex-1 text-right">{{galleryFormData.title }}</strong>
-                                </div>
-                                <div class="flex text-sm justify-between gap-3">
-                                    <label class="basis-[102px]">File size:</label>
-                                    <strong class="flex-1 text-right">{{galleryFormData.size }}</strong>
-                                </div>
-                                <div class="flex text-sm justify-between gap-3">
-                                    <label class="basis-[102px]">Uploaded on:</label>
-                                    <strong class="flex-1 text-right">{{galleryFormData.created_at }}</strong>
-                                </div>
-                                <div class="flex text-sm justify-between gap-3">
-                                    <label class="basis-[102px]">Dimensions:</label>
-                                    <strong class="flex-1 text-right" v-if="galleryFormData.width && galleryFormData.height">
-                                        {{galleryFormData.width }} x {{galleryFormData.height }}
-                                    </strong>
-                                </div>
-                            </div>
-                            <div class="my-6 border-base-30 border-b"></div>
-                            <form @submit.prevent="updateImageInformation">
-                                <div class="">
-                                    <div class="space-y-4">
-                                        <div class="">
-                                            <label for="title" class="text-sm font-medium text-base-100">File Name</label>
-                                            <Input type="text"
-                                                   placeholder="Enter Image Alt Text"
-                                                   class="w-full mt-1.5"
-                                                   v-model="galleryFormData.title" />
-                                            <ValidationError v-if="validationErrors.title" :errors="validationErrors.title" />
-                                        </div>
-                                        <div class="">
-                                            <label for="title" class="text-sm font-medium text-base-100">Alternative Text</label>
-                                            <Input type="text" placeholder="Enter Image Alt Text" class="w-full mt-1.5"
-                                                   v-model="galleryFormData.alt_text" />
-                                        </div>
-                                        <div class="">
-                                            <label for="title" class="text-sm font-medium text-base-100">Caption</label>
-
-                                            <textarea
-                                                class="mt-1.5 w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
-                                                v-model="galleryFormData.caption"
-                                                cols="50"
-                                                placeholder="Enter Image Caption"
-                                                v-autoResize></textarea>
-                                        </div>
-                                        <div class="text-right">
-                                            <Button classes="py-[7px] px-6 inline-flex" type="submit"><spinner-svg1 class="mr-1 mt-1" v-if="imageInfoSubmitting"/>Update</Button>
-                                        </div>
-                                    </div>
-                                </div>
-                            </form>
-                        </div>
+                        <update-image v-if="galleryDirective.attachmentDetail && imageModal" v-model:image="galleryFormData"/>
                     </transition>
                 </div>
             </template>
         </div>
         <div v-if="galleryDirective.selectedOption === 'upload'" class="">
-            <form>
-                <div class="">
-                    <div class="">
-                        <div class="mt-4">
-                            <input
-                                id="gallery-upload"
-                                ref="fileInput"
-                                accept="image/*"
-                                multiple
-                                name="gallery-upload"
-                                style="display: none"
-                                type="file"
-                                @change="previewImages"
-                            />
-
-                            <label for="gallery-upload"
-                                   @dragover.prevent="() => {}"
-                                   @dragleave.prevent="() => {}"
-                                   @drop.prevent="dropImagesGallery($event)">
-                                <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full">
-                                                <span class="inline-block text-center text-primary-100">
-                                                    <UploadSvg />
-                                                </span>
-                                    <p class="text-sm mt-3">
-                                        <span class="font-semibold text-primary-100">Click to upload</span>
-                                        or drag and drop
-                                    </p>
-                                    <p class="text-xs mt-1">
-                                        PNG, JPG, Max
-                                        upload size 2MB.
-                                    </p>
-                                </div>
-                            </label>
-                        </div>
-                        <template v-if="imageUrls.length > 0">
-                            <ul class="flex flex-wrap gap-4 mt-4">
-                                <li v-for="(url, index) in imageUrls" :key="url" class="flex-[0_0_165px] h-full w-full cursor-pointer rounded-xl">
-                                    <div class="relative rounded-lg">
-                                        <button class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90"
-                                                type="button"
-                                                @click="removeUploadedImageDestination(index)">
-                                            <DeleteSvg />
-                                        </button>
-                                        <div class="before:content-[''] before:block before:pt-[70%] rounded-lg">
-                                            <div class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden">
-                                                <div class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
-                                                    <img alt="Preview" v-lazy="{ src: url}" class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"/>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </div>
-                                </li>
-                            </ul>
-                        </template>
-                    </div>
-                </div>
-            </form>
+            <upload-form/>
         </div>
         <div class="fixed w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
              v-if="galleryDirective.selectedOption === 'library'">
             <Button classes="py-[7px] px-6 inline-flex"
                     @click="selectThisImage(galleryFormData)"><spinner-svg1 class="mr-1 mt-1" v-if="insertingImage"/>Insert</Button>
-        </div>
-        <div class="fixed  w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
-             v-if="galleryDirective.selectedOption === 'upload' && imageUrls.length > 0">
-            <Button classes="py-[7px] px-6 " type="submit" @click="uploadFilesInGallery">
-                Upload
-            </Button>
         </div>
     </Modal>
 </template>

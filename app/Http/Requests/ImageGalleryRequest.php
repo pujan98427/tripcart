@@ -29,10 +29,10 @@ class ImageGalleryRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'images.*.required' => ' :attribute field at position :position is required',
-            'images.*.image' => ' :attribute field at position :position must be an image',
-            'images.*.mimes' => ' :attribute field at position :position must be a file of type: jpeg, png, jpg',
-            'images.*.max' => ' :attribute field at position :position must be less than 2MB',
+            'images.*.required' => ' :attribute field is required',
+            'images.*.image' => ' :attribute field must be an image',
+            'images.*.mimes' => ' :attribute field must be a file of type: jpeg, png, jpg',
+            'images.*.max' => ' :attribute field must be less than 2MB',
         ];
     }
 

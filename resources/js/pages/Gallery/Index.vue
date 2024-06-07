@@ -6,7 +6,6 @@ import Button from "@/components/Button.vue";
 import MultiDelete from "@/components/MultiDelete.vue";
 import { createToaster } from "@/toast";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
-import UploadSvg from "@/svgs/UploadSvg.vue";
 import Modal from "@/components/Modal.vue";
 import Heading from "@/components/Header.vue";
 import TableLoader from "@/components/TableLoader.vue";
@@ -17,29 +16,24 @@ import DownloadSvg from "@/svgs/DownloadSvg.vue";
 import SearchField from "@/components/SearchField.vue";
 import GridSvg from "@/svgs/GridSvg.vue";
 import ListSvg from "@/svgs/ListSvg.vue";
-import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
-import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import { useDebounceFn } from "@vueuse/core";
 import { useGalleryStore } from "@/store/gallery.store.ts";
-import { onMounted, ref, reactive, watch, computed } from "vue";
-import { Image, MediaLayout, ValidationErrorType } from "@/services/gallery/types.ts";
+import { computed, onMounted, reactive, ref, watch } from "vue";
+import { Image, MediaLayout } from "@/services/gallery/types.ts";
 import ImagePreview from "@/pages/Gallery/ImagePreview.vue";
 import LinkSvg from "@/svgs/LinkSvg.vue";
+import UploadForm from "@/pages/Gallery/UploadForm.vue";
 
 const store = useGalleryStore();
 const toast = createToaster();
 
-const growth = ref(0);
 const loading = ref(true);
 const ErrorModal = ref(false);
-const imageId = ref(null);
-const show_delete_modal = ref(false);
+const deleteDialog = ref(false);
 const isAllSelected = ref(false);
 const toggleMedia = ref(false);
 const ImageValidationErrors = ref({});
-const ValidationErrors = ref<ValidationErrorType>(<ValidationErrorType>{});
-const formData = ref<Image>(<Image>{});
 const mediaLayout = reactive<MediaLayout>({
     grid: true,
     list: false,
@@ -48,10 +42,7 @@ const mediaLayout = reactive<MediaLayout>({
 const gallery_search = ref("");
 const checkedImages = ref([]);
 const filesArray = ref([]);
-const images = ref([]);
-const fileInput = ref(null);
 const imageUrls = ref([]);
-const upload_in_progress = ref(false);
 const galleryImages = computed(() => {
     return store.getGalleryImages;
 });
@@ -66,60 +57,43 @@ async function initData() {
     loading.value = false;
 }
 
-const removeUploadedImage = (index) => {
-    imageUrls.value.splice(index, 1);
-    filesArray.value.splice(index, 1);
-};
-function imageDrop(event) {
-    const files = event.dataTransfer.files;
-
-    for (let i = 0; i < files.length; i++) {
-        if (
-            ["image/jpeg", "image/png", "image/jpg"].includes(files[i].type)
-        ) {
-            imageUrls.value.push(URL.createObjectURL(files[i]));
-            filesArray.value.push(files[i]);
-        }
-    }
+function closeModal2(index) {
+    document.body.classList.remove("overflow-hidden");
+    removeUploadedImageIndex(index);
+    ErrorModal.value = false;
 }
 
-// WIP
-const uploadFilesInGallery = async () => {
-    try{
-        filesArray.value.map(async (file) => {
-            if (file.size > 2097152) {
-                throw new Error("File size too large. Max size is 2MB");
-            }
-            const formData = { images: file}
-            const response = await store.dispatchUploadGalleryImages(formData);
-            if(response){
-                toast.success(response.data.message)
-            }
-        });
-    }catch (error){
-        if (error.response.status === 413){
-            toast.error('Failed to upload file. File size too large.');
-        }else{
-            toast.error(error.response.data.message);
-        }
-    }finally {
-        await store.dispatchGetGalleryImages();
-        toggleMedia.value = false;
-        ImageValidationErrors.value = {};
-    }
+function toggleMediaUpload() {
+    toggleMedia.value = true;
+}
+
+function closeUploadModal() {
+    toggleMedia.value = false;
+    filesArray.value = [];
+    imageUrls.value = [];
+}
+
+const handleMediaBulk = () => {
+    mediaLayout.bulkSelect = !mediaLayout.bulkSelect;
+    checkedImages.value = [];
 };
 
-const deleteSelected = (async () => {
-    try{
-        const formData = { image_ids: checkedImages.value, };
-        await store.dispatchDeleteGalleryImage(formData)
-        toast.success("Image deleted successfully");
-        await store.dispatchGetGalleryImages();
-        cancelDelete();
-    }catch (e){
-        toast.error("Unable to delete images");
-    }
-});
+const handleListLayout = () => {
+    clearMultipleDelete();
+    mediaLayout.grid = false;
+    mediaLayout.bulkSelect = false;
+    mediaLayout.list = true;
+};
+
+const handleGridLayout = () => {
+    mediaLayout.grid = true;
+    mediaLayout.list = false;
+};
+
+function copyUrl(path) {
+    navigator.clipboard.writeText(path);
+    toast.success("URL copied successfully.");
+}
 
 const removeUploadedImageIndex = (index): void => {
     removeUploadedImage(index);
@@ -144,106 +118,45 @@ const debounceFn = useDebounceFn(() => {
     store.dispatchGetGalleryImages(gallery_search.value);
 });
 
-const cancelDeleteSelected = () => {
-    checkedImages.value = [];
-    isAllSelected.value = false;
+const removeUploadedImage = (index) => {
+    imageUrls.value.splice(index, 1);
+    filesArray.value.splice(index, 1);
+};
+
+
+function showDeleteDialog(imageId) {
+    checkedImages.value = [imageId];
+    imageModal.value = false;
+    deleteDialog.value = true;
+}
+
+const clearMultipleDelete = () => {
     mediaLayout.bulkSelect = !mediaLayout.bulkSelect;
+    clearDelete();
 };
 
-const toggleDeleteModal = (slug: string): void => {
-    show_delete_modal.value = !show_delete_modal.value;
-};
-
-const cancelDelete = (): void => {
+const clearDelete = (): void => {
     checkedImages.value = [];
-    show_delete_modal.value = false;
+    deleteDialog.value = false;
+    isAllSelected.value = false;
 };
 
 const confirmDelete = async () => {
-    try {
+    try{
         deleteSubmitting.value = true;
-        show_delete_modal.value = false;
-        isAllSelected.value = false;
+        const formData = { image_ids: checkedImages.value };
         if (checkedImages.value.length > 0) {
-            await deleteSelected();
-            checkedImages.value = [];
+            await store.dispatchDeleteGalleryImage(formData);
         }
-    } catch (e) {
+        await store.dispatchGetGalleryImages();
+        clearDelete();
+        toast.success("Image deleted successfully");
+    }catch (e){
         toast.error("Unable to delete images");
     }finally {
         deleteSubmitting.value = false;
     }
 };
-
-function deleteThisImageFromGallery(imageId) {
-    checkedImages.value = [imageId];
-    imageModal.value = false;
-    show_delete_modal.value = true;
-}
-
-function closeModal2(index) {
-    document.body.classList.remove("overflow-hidden");
-    removeUploadedImageIndex(index);
-    ErrorModal.value = false;
-}
-
-function toggleMediaUpload() {
-    toggleMedia.value = true;
-}
-
-function closeUploadModal() {
-    toggleMedia.value = false;
-}
-
-const handleMediaBulk = () => {
-    mediaLayout.bulkSelect = !mediaLayout.bulkSelect;
-    checkedImages.value = [];
-};
-
-const previewImages = () => {
-    upload_in_progress.value = true;
-    const files = fileInput.value.files;
-    growth.value = Math.ceil(100/files.length);
-    imageUrls.value = [];
-    filesArray.value = [];
-
-    for (let i = 0; i < files.length; i++) {
-        const file = files[i];
-        const imageUrl = URL.createObjectURL(file);
-        imageUrls.value.push(imageUrl);
-        filesArray.value.push(file);
-    }
-};
-
-const previewImagesGallery = () => {
-    previewImages();
-    uploadFilesInGallery();
-};
-
-const handleListLayout = () => {
-    cancelDeleteSelected();
-    mediaLayout.grid = false;
-    mediaLayout.bulkSelect = false;
-    mediaLayout.list = true;
-};
-
-const handleGridLayout = () => {
-    mediaLayout.grid = true;
-    mediaLayout.list = false;
-};
-
-const dropImagesGallery = ($event) => {
-    imageDrop($event);
-    uploadFilesInGallery();
-};
-
-function copyUrl(path) {
-    navigator.clipboard.writeText(path);
-    toast.success("URL copied successfully.");
-}
-function loadingImage(index){
-    console.log('loading..'+index)
-}
 
 onMounted(() => {
     initData()
@@ -413,7 +326,7 @@ watch(
                                                     </a>
                                                     <span
                                                         class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
-                                                        @click="deleteThisImageFromGallery(image.id)">
+                                                        @click="showDeleteDialog(image.id)">
                                                         <DeleteSvg />
                                                         <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
                                                             <span class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
@@ -446,7 +359,7 @@ watch(
                                             @click="toggleModalGallery(image)">
                                             <div class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden">
                                                 <div class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
-                                                    <img @load="loadingImage(key)" :alt="image.alt_text" v-lazy="{ src: image.path, blurHash: 'LdHfL}oJR$WBKnfi%3ofT0kCM{ay' }"  class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg" />
+                                                    <img :alt="image.alt_text" v-lazy="{ src: image.path, blurHash: 'LdHfL}oJR$WBKnfi%3ofT0kCM{ay' }"  class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg" />
                                                 </div>
                                             </div>
                                         </div>
@@ -457,6 +370,7 @@ watch(
                     </template>
 
                 </div>
+
                 <template v-for="(errors, index, position) in ImageValidationErrors">
                     <transition enter-active-class="transition ease-out duration-100"
                                 enter-from-class="transform opacity-0 scale-95"
@@ -484,88 +398,24 @@ watch(
                     </transition>
                 </template>
 
-                <DeleteModal v-if="show_delete_modal" @confirmDelete="confirmDelete" @cancelDelete="cancelDelete" :submitting="deleteSubmitting"/>
+                <DeleteModal v-if="deleteDialog" @confirmDelete="confirmDelete" @cancelDelete="clearDelete" :submitting="deleteSubmitting"/>
 
-                <MultiDelete v-if="checkedImages.length > 1" class="z-[9999]" :imageIds="checkedImages" @deleteClicked="toggleDeleteModal" @deleteCancelled="cancelDeleteSelected"/>
+                <MultiDelete v-if="checkedImages.length > 1" class="z-[9999]"
+                             :imageIds="checkedImages"
+                             @deleteClicked="deleteDialog = !deleteDialog;"
+                             @deleteCancelled="clearMultipleDelete"/>
 
-                <image-preview :image-modal="imageModal" v-model:image="selectedImage" v-model:open-dialog="imageModal"/>
+                <image-preview  v-model:image="selectedImage" v-model:open-dialog="imageModal"/>
+
                 <transition
                     enter-active-class="transition ease-out duration-100"
                     enter-from-class="transform opacity-0 scale-95"
                     enter-to-class="transform opacity-100 scale-100"
                     leave-active-class="transition ease-in duration-75"
                     leave-from-class="transform opacity-100 scale-100"
-                    leave-to-class="transform opacity-0 scale-95"
-                >
-                    <Modal
-                        v-if="toggleMedia"
-                        title="Upload Your Media"
-                        :maxHeight="'max-h-auto'"
-                        @closeModal="closeUploadModal"
-                    >
-                        <form @submit.prevent="uploadFilesInGallery">
-                            <div class="">
-                                <div class="mt-8">
-                                    <input
-                                        type="file"
-                                        name="gallery-upload"
-                                        ref="fileInput"
-                                        id="gallery-upload"
-                                        accept="image/*"
-                                        style="display: none"
-                                        multiple
-                                        @change="previewImagesGallery"
-                                    />
-
-                                    <label
-                                        for="gallery-upload"
-                                        @dragover.prevent="() => {}"
-                                        @dragleave.prevent="() => {}"
-                                        @drop.prevent="
-                                            dropImagesGallery($event)
-                                        "
-                                    >
-                                        <div
-                                            class="rounded-lg py-6 py-14 cursor-pointer text-center border border-base-30 w-full"
-                                        >
-                                            <span
-                                                class="inline-block text-center text-primary-100"
-                                            >
-                                                <UploadSvg />
-                                            </span>
-                                            <p class="text-sm mt-3">
-                                                <span
-                                                    class="font-semibold text-primary-100"
-                                                >Click to upload</span
-                                                >
-                                                or drag and drop
-                                            </p>
-                                            <p class="text-xs mt-1">
-                                                PNG, JPG, Max upload size 2MB.
-                                            </p>
-                                        </div>
-                                    </label>
-                                </div>
-                                <template v-if="imageUrls.length > 0">
-                                    <ul class="mt-4 space-y-6">
-                                        <li v-for="(url, index) in imageUrls" :key="url" class="">
-                                            <div class="relative flex items-center gap-16">
-                                                <div class="flex items-center gap-4">
-                                                    <figure class="w-8 h-8">
-                                                        <img alt="Preview" v-lazy="{ src: url}" class="rounded-full w-full h-full object-cover text-sm"/>
-                                                    </figure>
-                                                    <h3>{{filesArray[index].name}}</h3>
-                                                </div>
-                                                <div
-                                                    v-if="upload_in_progress"
-                                                    class="h-2 flex-1 w-full bg-primary-100 rounded-lg"
-                                                ></div>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </template>
-                            </div>
-                        </form>
+                    leave-to-class="transform opacity-0 scale-95">
+                    <Modal v-if="toggleMedia" title="Upload Your Media" :maxHeight="'max-h-auto'" @closeModal="closeUploadModal">
+                        <upload-form />
                     </Modal>
                 </transition>
             </section>
