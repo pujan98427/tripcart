@@ -1,9 +1,7 @@
 import { defineStore } from "pinia";
 import { deleteGalleryImages, getGalleryImages, updateImageInfo, uploadGalleryImage } from "../services/gallery";
-import type { Image } from '../services/gallery/types';
-import useImageModal from "@/composables/useImageModal";
+import type { Image } from "../services/gallery/types";
 
-const { imageModal, closeModal, toggleImageModal } = useImageModal();
 export const useGalleryStore = defineStore("gallery", {
     state: () => ({
         galleryImages: [] as Image[],
@@ -14,7 +12,7 @@ export const useGalleryStore = defineStore("gallery", {
         },
     },
     actions: {
-        async dispatchUploadGalleryImages(formData, config=null) {
+        async dispatchUploadGalleryImages(formData, config) {
             return await uploadGalleryImage(formData, config);
         },
 
@@ -26,15 +24,11 @@ export const useGalleryStore = defineStore("gallery", {
         },
 
         async dispatchUpdateImageInfo(imageId: number, formData: Image) {
-            const response = await updateImageInfo(imageId, formData);
-            return response;
-            if (response) {
-                toggleImageModal();
-            }
+            return await updateImageInfo(imageId, formData);
         },
 
         async dispatchDeleteGalleryImage(formData) {
-            const response = await deleteGalleryImages(formData);
+            return await deleteGalleryImages(formData);
         },
     },
 });
