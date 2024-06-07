@@ -11,7 +11,7 @@ const filesArray = ref([]);
 const progressArray = reactive([]);
 const cancelArray = reactive([]);
 const canceledIndex = reactive([]);
-const uploadErrors = reactive([]);
+let uploadErrors = reactive([]);
 const imageUrls = ref([]);
 const ImageValidationErrors = ref({});
 const upload_in_progress = ref(false);
@@ -59,14 +59,15 @@ function formatBytes(bytes) {
 }
 const uploadFilesInGallery = async () => {
     try{
-        filesArray.value.map(async (file, index) => {
+        uploadErrors = [];
+        const requests = filesArray.value.map(async (file, index) => {
             if (file.size > 2097152) {
-                uploadErrors[index] = "File size too large. Max size is 2MB";
+                uploadErrors[index] = "File size too large. Max size is 2MB.";
                 return;
             }
             let cancelTokenSource = axios.CancelToken.source();
             cancelArray[index] = cancelTokenSource;
-            const formData = { images: [file]};
+            const formData = { images: [file] };
             let config = {
                 onUploadProgress: function(progressEvent) {
                     progressArray[index] = Math.round((progressEvent.loaded * 100) / progressEvent.total);
@@ -75,15 +76,18 @@ const uploadFilesInGallery = async () => {
                 cancelToken: cancelTokenSource.token
             };
 
-            try{
+            try {
                 await store.dispatchUploadGalleryImages(formData, config);
-            }catch (error){
+            } catch (error) {
                 uploadErrors[index] = error.response.data.message;
             }
         });
-        await store.dispatchGetGalleryImages();
-        ImageValidationErrors.value = {};
-        toast.success("Upload complete.");
+
+        Promise.all(requests).then(async () => {
+            await store.dispatchGetGalleryImages();
+            ImageValidationErrors.value = {};
+            toast.success("Upload complete.");
+        });
     }catch (error){
         console.log("Error uploading files", error.message);
     }
