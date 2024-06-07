@@ -31,12 +31,5 @@ export default defineConfig({
         alias: {
             "@": path.resolve(__dirname, "resources/js/"),
         },
-    },
-    server: {
-        https: {
-            key: "C:/laragon/etc/ssl/laragon.key",
-            cert: "C:/laragon/etc/ssl/laragon.crt",
-        },
-        host: "travel-saas.test",
     }
 });
