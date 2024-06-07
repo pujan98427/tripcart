@@ -5,6 +5,7 @@ import CrossSvg from "@/svgs/CrossSvg.vue";
 import axios from "axios";
 import { reactive, ref } from "vue";
 import { useGalleryStore } from "@/store/gallery.store.ts";
+import { createToaster } from "@/toast";
 
 const filesArray = ref([]);
 const progressArray = reactive([]);
@@ -18,6 +19,7 @@ const growth = ref(0);
 const fileInput = ref(null);
 
 const store = useGalleryStore();
+const toast = createToaster();
 
 const dropImagesGallery = ($event) => {
     imageDrop($event);
@@ -75,12 +77,13 @@ const uploadFilesInGallery = async () => {
 
             try{
                 await store.dispatchUploadGalleryImages(formData, config);
-                await store.dispatchGetGalleryImages();
             }catch (error){
                 uploadErrors[index] = error.response.data.message;
             }
         });
+        await store.dispatchGetGalleryImages();
         ImageValidationErrors.value = {};
+        toast.success("Upload complete.");
     }catch (error){
         console.log("Error uploading files", error.message);
     }
