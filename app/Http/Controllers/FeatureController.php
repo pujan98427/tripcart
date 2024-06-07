@@ -13,6 +13,9 @@ class FeatureController extends Controller
     public function index()
     {
         $feature = Feature::where('user_id', auth()->id())->with('redirections')->first();
+        if(!$feature){
+            return ApiResponse::error([], 'Feature not found');
+        }
         return response()->json(new FeatureResource($feature));
     }
 
@@ -26,8 +29,7 @@ class FeatureController extends Controller
             ], 404);
         }
 
-        // For redirection 
-        if($request->has('redirection')){
+        if($request->has('redirection') || $request->has('custom_script') || $request->has('custom_css') || $request->has('reCaptcha')){
             auth()->user()->feature()->updateOrCreate([
                 'user_id' => auth()->id(),
                 'agency_id' => $agencyId,
@@ -35,6 +37,10 @@ class FeatureController extends Controller
                 'user_id' => auth()->id(),
                 'agency_id' => $agencyId,
             ]);
+        }
+
+        // For redirection 
+        if($request->has('redirection')){
             auth()->user()->feature->redirections()->updateOrCreate([
                 'agency_id' => $agencyId,
                 'feature_id' => auth()->user()->feature->id,
@@ -56,13 +62,6 @@ class FeatureController extends Controller
             auth()->user()->feature()->updateOrCreate([
                 'user_id' => auth()->id(),
                 'agency_id' => $agencyId,
-                        ], [
-                'user_id' => auth()->id(),
-                'agency_id' => $agencyId,
-            ]);
-            auth()->user()->feature()->updateOrCreate([
-                'user_id' => auth()->id(),
-                'agency_id' => $agencyId,
                             ], [
                 'user_id' => auth()->id(),
                 'agency_id' => $agencyId,
@@ -77,13 +76,6 @@ class FeatureController extends Controller
             auth()->user()->feature()->updateOrCreate([
                 'user_id' => auth()->id(),
                 'agency_id' => $agencyId,
-                        ], [
-                'user_id' => auth()->id(),
-                'agency_id' => $agencyId,
-            ]);
-            auth()->user()->feature()->updateOrCreate([
-                'user_id' => auth()->id(),
-                'agency_id' => $agencyId,
                             ], [
                 'user_id' => auth()->id(),
                 'agency_id' => $agencyId,
@@ -92,13 +84,6 @@ class FeatureController extends Controller
         }
 
         if($request->has('reCaptcha')){
-            auth()->user()->feature()->updateOrCreate([
-                'user_id' => auth()->id(),
-                'agency_id' => $agencyId,
-                        ], [
-                'user_id' => auth()->id(),
-                'agency_id' => $agencyId,
-            ]);
             auth()->user()->feature()->updateOrCreate([
                 'user_id' => auth()->id(),
                 'agency_id' => $agencyId,
@@ -132,19 +117,19 @@ class FeatureController extends Controller
         switch($request->section){
             case 'redirect': 
                 $dbField = 'is_redirection_enabled';
-                $value = !auth()->user()->feature->is_redirection_enabled;
+                $value = auth()->user()->feature ? !auth()->user()->feature->is_redirection_enabled : true;
                 break;
             case 'custom_script':
                 $dbField = 'is_custom_script_enabled';
-                $value = !auth()->user()->feature->is_custom_script_enabled;
+                $value = auth()->user()->feature ? !auth()->user()->feature->is_custom_script_enabled : true;
                 break;
             case 'custom_css':
                 $dbField = 'is_custom_css_enabled';
-                $value = !auth()->user()->feature->is_custom_css_enabled;
+                $value = auth()->user()->feature ? !auth()->user()->feature->is_custom_css_enabled : true;
                 break;
             case 'reCaptcha':
                 $dbField = 'is_reCaptcha_enabled';
-                $value = !auth()->user()->feature->is_reCaptcha_enabled;
+                $value = auth()->user()->feature ? !auth()->user()->feature->is_reCaptcha_enabled : true;
                 break;
             default: 
                 break;

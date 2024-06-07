@@ -26,7 +26,7 @@ class FeatureRequest extends FormRequest
             'custom_script' => ['nullable', 'array'],
             'custom_css' => ['nullable', 'array'],
             'reCaptcha' => ['nullable', 'array'],
-            'reCaptcha.site_key' => ['required', 'string'],
+            'reCaptcha.site_key' => ['nullable', 'string'],
         ];
     }
 

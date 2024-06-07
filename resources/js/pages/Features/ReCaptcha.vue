@@ -54,6 +54,10 @@ async function getRedirections() {
 };
 
 async function storeRedirection() {
+    if(!reCaptcha.value.site_key){
+        reCaptchaValidation.value.site_key = ["Site Key is required"];
+        return;
+    }
     try {
         const response = await storeFeature({ reCaptcha: reCaptcha.value });
         if (response) {
