@@ -49,7 +49,9 @@
         }
     </style>
 @endpush
-
+@section('meta')
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ $siteFavicon }}">
+@endsection
 <header  id="userBlockLayout-{{$componentIndex}}" class="relative site-header">
     <style>
         [id="userBlockLayout-{{$componentIndex}}"] {
