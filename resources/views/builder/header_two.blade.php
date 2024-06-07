@@ -50,27 +50,35 @@
             animation-iteration-count: infinite;
             animation-direction: alternate;
         }
-        .site-header {
-            --siteTitleFontSize:{{ $siteTitleFont }};
-            --siteTaglineFontSize:{{$siteTaglineFont}};
-            --siteNavigationMenuFontSize:{{$siteNavigationMenuFont}};
-            --siteTitleColor:{{ $siteTitleColor }};
-            --siteTaglineColor:{{ $siteTaglineColor }};
-            --topHeaderBackgroundColor:{{ $topBackgroundColor }};
-            --headerIconTextColor: {{ $topTextColor}};
-            --headerIconColor: {{ $topIconColor}};
-            --headerIconTextColor: {{ $topTextColor}};
-            --socialIconColor: {{ $topSocialColor}};
-            --mainHeaderBackgroundColor:{{ $mainBackgroundColor }};
-            --mainHeaderTextColor:{{ $mainBackgroundTextColor }};
-            --header-nav-text-color:{{ $navigationMenuColor }};
-            --headerButtonBackgroundColor:{{ $buttonBackgroundColor }};
-            --headerButtonTextColor:{{ $buttonTextColor }};
-        }
     </style>
 @endpush
 
-<header class="relative site-header">
+<header id="userBlockLayout-{{$componentIndex}}" class="relative site-header">
+    <style>
+        [id="userBlockLayout-{{$componentIndex}}"] {
+                --siteTitleFontSize:{{ $siteTitleFont }};
+                --siteTaglineFontSize:{{$siteTaglineFont}};
+                --siteNavigationMenuFontSize:{{$siteNavigationMenuFont}};
+                --siteTitleColor:{{ $siteTitleColor }};
+                --siteTaglineColor:{{ $siteTaglineColor }};
+                --navigationMenuColor:{{ $navigationMenuColor }};
+                --topHeaderBackgroundColor:{{ $topBackgroundColor }};
+                --headerIconTextColor: {{ $topTextColor}};
+                --headerIconColor: {{ $topIconColor}};
+                --headerIconTextColor: {{ $topTextColor}};
+                --socialIconColor: {{ $topSocialColor}};
+                --mainHeaderBackgroundColor:{{ $mainBackgroundColor }};
+                --mainHeaderTextColor:{{ $mainBackgroundTextColor }};
+                --header-nav-text-color:{{ $navigationMenuColor }};
+                --headerButtonBackgroundColor:{{ $buttonBackgroundColor }};
+                --headerButtonTextColor:{{ $buttonTextColor }};
+            }
+    </style>
+    @if ($customcss && $customcss->value)
+        <style>
+            {{ $customcss->value }}
+        </style>
+    @endif
     <div class="hidden lg:block bg-[rgb(var(--topHeaderBackgroundColor))]">
         <div class="container-1320 mx-auto">
             <div
