@@ -134,7 +134,10 @@ class Trip extends Model
     {
         return $this->hasOne(TripPrice::class)->where('is_default', true);
     }
-
+    public function cutOfDetail(): HasOne
+    {
+        return $this->hasOne(TripDate::class)->select('trip_id','cutoff_time','cutoff_type');
+    }
     public function dates(): HasMany
     {
         return $this->hasMany(TripDate::class);

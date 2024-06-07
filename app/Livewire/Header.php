@@ -110,7 +110,7 @@ class Header extends Component
             $slugs = $showService->flatten()->group()->slugify($agency->user_id)->generate();
             $this->navigations = $slugs;
         }
-        $this->componentIndex = base64_encode(strval($userPageBlock->id));
+        $this->componentIndex = base64_encode(strval($userPageBlock? $userPageBlock->id:'104812'));
     }
 
     public function toggleMenu()
