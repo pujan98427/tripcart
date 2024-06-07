@@ -235,6 +235,10 @@ function selectThisImage(image, socialType = null) {
     }
 }
 
+/*
+ * callback function from PageSeoSetting component. Returns Tab Key *socialType* (facebook, twitter)
+ * to open the image gallery dialog
+ */
 function toggleSeoImageDialog(socialType) {
     seoImage.value.openDialog(socialType)
 }

@@ -75,6 +75,7 @@ const uploadFilesInGallery = async () => {
 
             try{
                 await store.dispatchUploadGalleryImages(formData, config);
+                await store.dispatchGetGalleryImages();
             }catch (error){
                 uploadErrors[index] = error.response.data.message;
             }
@@ -82,8 +83,6 @@ const uploadFilesInGallery = async () => {
         ImageValidationErrors.value = {};
     }catch (error){
         console.log("Error uploading files", error.message);
-    }finally {
-        await store.dispatchGetGalleryImages();
     }
 };
 

@@ -166,11 +166,12 @@ const toggleAttachmentDetail = (image: Image) => {
             </div>
             <div class="border-b border-base-30 mb-6"></div>
             <div v-if="galleryDirective.selectedOption ==='library'">
-                <template v-if="galleryImages.length > 0">
+                <pre>{{store.getGalleryImages}}</pre>
+                <template v-if="store.galleryImages.length > 0">
                     <div class="flex gap-6">
                         <div class="flex-1">
                             <ul class="flex flex-wrap gap-4">
-                                <li v-for="(image, key) in galleryImages"
+                                <li v-for="(image, key) in store.galleryImages"
                                     :key="key"
                                     class="h-full w-full cursor-pointer rounded-xl"
                                     :class="galleryDirective.attachmentDetail && imageModal ? 'flex-[1_0_calc(100%_/_8)] max-w-[calc(100%_/_7)]' : 'flex-[1_0_calc(100%_/_10)] max-w-[calc(100%_/_10)]'">
