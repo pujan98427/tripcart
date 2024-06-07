@@ -15,7 +15,7 @@ import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import {useRouter} from "vue-router";
-import { deleteTripMap, getTripMap, updateTripMap } from "@/services/trip";
+import { checkTripExists, deleteTripMap, getTripMap, updateTripMap } from "@/services/trip";
 import { updateImageInfo } from "@/services/gallery";
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
@@ -73,7 +73,21 @@ onMounted(() => {
 onUnmounted(() => {
     createMapSetting({is_toster:false});
 });
-
+const checkIfTripExists = async (slug = "") => {
+    try{
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
+};
 const createMapSetting = async (payload:any): void => {
     try{
         if(apiResource.hitStatus('tour-map-update')){        
@@ -94,14 +108,20 @@ const createMapSetting = async (payload:any): void => {
             form.append("previous_image_id", map.value.originalImageId ?? "");
         }
         let showToast = true;
+        let is_updated = false;
         if(typeof payload=='object'){
             const objectKeys = Object.keys(payload);
             showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
             form.append("is_published", objectKeys.includes('is_published')?payload.is_published:generalTrip.value.is_published);
+            is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
         }
         const response = await updateTripMap(tripSlug, form, {headers: { "Content-Type": "multipart/form-data" }});
-        if(showToast){
+        if(is_updated){
             emits("saved", "TripFaqSetting");
+        }else{
+            checkIfTripExists(generalTrip.value.slug);
+        }
+        if(showToast){            
             toast.success("Saved successfully");
         }
         apiResource.keepHit('tour-map-update',{timeout:500,state:false})

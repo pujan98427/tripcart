@@ -12,7 +12,7 @@ import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
 import { onMounted,onUnmounted, ref } from "vue";
 import { useRouter } from "vue-router";
-import { createTripInfo } from "@/services/trip";
+import { checkTripExists, createTripInfo } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
 const apiResource = apiResourceStatus();
@@ -71,7 +71,21 @@ function errorMessage(index: number, field: string): Array<string | null> {
 const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
-
+const checkIfTripExists = async (slug = "") => {
+    try{
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
+};
 function save(payload:any): void {
     if(apiResource.hitStatus('tour-info-update')){        
         return;
@@ -80,10 +94,12 @@ function save(payload:any): void {
 
     let showToast = true;
     let is_published = generalTrip.value.is_published;
+    let is_updated = false;
     if(typeof payload=='object'){
         const objectKeys = Object.keys(payload);
         showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
         is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
+        is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
     }
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the tour first");
@@ -93,8 +109,12 @@ function save(payload:any): void {
     useTrip
         .saveInfo(is_published)
         .then((response) => {
-            if (showToast) {
+            if(is_updated){
                 emits("saved", "TripMapSetting");
+            }else{
+                checkIfTripExists(generalTrip.value.slug);
+            }
+            if (showToast) {                
                 toast.success("Infos saved successfully");
                 apiResource.keepHit('tour-info-update',{timeout:500,state:false})
             }

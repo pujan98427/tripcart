@@ -5,7 +5,7 @@ import { useTripStore } from "@/store/useTripStore";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
 import { useRouter } from "vue-router";
-import { updateTripOtherInfo } from "@/services/trip";
+import { checkTripExists, updateTripOtherInfo } from "@/services/trip";
 import { onMounted, onUnmounted } from "vue";
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
@@ -37,6 +37,22 @@ onMounted(() => {
 onUnmounted(() => {
     updateOtherInfo({is_toster:false});
 });
+
+const checkIfTripExists = async (slug = "") => {
+    try{
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
+};
 const updateOtherInfo = async (payload:any) => {
     if(apiResource.hitStatus('tour-others-update')){        
         return;
@@ -51,18 +67,23 @@ const updateOtherInfo = async (payload:any) => {
     try {
         const form = new FormData();
         form.append("other_info", JSON.stringify(generalTrip.value.other_info));
+        let is_updated = false;
         if(typeof payload=='object'){
             const objectKeys = Object.keys(payload);
             showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
             form.append("is_published", objectKeys.includes('is_published')?payload.is_published:generalTrip.value.is_published);
+            is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
         }
         const response = await updateTripOtherInfo(tripStore.getOldSlug, form);
         tripStore.setOldSlug(generalTrip.value.slug);
         tripStore.setInitialTripSaved();
         tripStore.markTripAsSaved();
-
-        if (showToast) {
+        if(is_updated){
             saveOthers();
+        }else{
+            checkIfTripExists(generalTrip.value.slug);
+        }
+        if (showToast) {            
             toast.success("Saved successfully");
         }
         apiResource.keepHit('tour-others-update',{timeout:500,state:false})

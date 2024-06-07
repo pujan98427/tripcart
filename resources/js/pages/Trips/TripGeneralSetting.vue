@@ -316,7 +316,7 @@ const updateTrip = async (payload:any): void => {
     form.append("activities", JSON.stringify(generalTrip.value.activities));
     form.append("destinations", generalTrip.value.destinations);
     form.append("is_active", generalTrip.value.is_active ? "1" : "0");
-    let is_updated = true;
+    let is_updated = false;
     if(typeof payload=='object'){
         const objectKeys = Object.keys(payload);
         showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
@@ -343,12 +343,12 @@ const updateTrip = async (payload:any): void => {
         tripStore.setInitialTripSaved();
         tripStore.markTripAsSaved();
         resetValidationErrors();
-        if (showToast) {
-            if(is_updated){
-                emits("saved", "ItinerarySetting");
-            }else{
-                checkIfTripExists(generalTrip.value.slug);
-            }
+        if(is_updated){
+            emits("saved", "ItinerarySetting");
+        }else{
+            checkIfTripExists(generalTrip.value.slug);
+        }
+        if (showToast) {            
             toast.success(message);
         }
         apiResource.keepHit('tour-general-update',{timeout:500,state:false})

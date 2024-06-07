@@ -17,7 +17,7 @@ import ValidationError from "@/components/ValidationError.vue";
 import TheDerivedGroupDiscount from "@/pages/Trips/components/TheDerivedGroupDiscount.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
-import { getCurrency, getTripPriceCategory } from "@/services/trip";
+import { checkTripExists, getCurrency, getTripPriceCategory } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
 const apiResource = apiResourceStatus();
@@ -93,7 +93,21 @@ const getCurrencies = async () => {
         console.log(error);
     }
 };
-
+const checkIfTripExists = async (slug = "") => {
+    try{
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
+};
 function populatePriceAndDiscount(): void {
     useTrip.priceCategories.forEach((category) => {
         pricing.value.push({
@@ -183,12 +197,14 @@ function savePricing(payload:any): void {
     apiResource.keepHit('tour-price-update',{timeout:0,state:true})
 
     let showToast = true;
-        let is_published = generalTrip.value.is_published;
-        if(typeof payload=='object'){
-            const objectKeys = Object.keys(payload);
-            showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
-            is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
-        }
+    let is_published = generalTrip.value.is_published;
+    let is_updated = false;
+    if(typeof payload=='object'){
+        const objectKeys = Object.keys(payload);
+        showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+        is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
+        is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+    }
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the tour first");
         return;
@@ -199,8 +215,12 @@ function savePricing(payload:any): void {
     useTrip
         .savePricing(is_published)
         .then((response: AxiosResponse) => {
-            if (showToast) {
+            if(is_updated){
                 emits("saved", "DateSetting");
+            }else{
+                checkIfTripExists(generalTrip.value.slug);
+            }
+            if (showToast) {                
                 toast.success(response.data.message);
             }
             apiResource.keepHit('tour-price-update',{timeout:500,state:false})

@@ -11,6 +11,7 @@ import { useRouter } from "vue-router";
 import Editor from "@/components/ListEditor.vue";
 import { useEventBus } from '@/eventBus';
 import {
+    checkTripExists,
     createTripIncludesExcludes,
     getTripIncludesExcludes,
 } from "@/services/trip";
@@ -49,10 +50,12 @@ const createIncludeExcludes = async (payload:any): void => {
     try {
         let showToast = true;
         let is_published = generalTrip.value.is_published;
+        let is_updated = false;
         if(typeof payload=='object'){
             const objectKeys = Object.keys(payload);
             showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
             is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
+            is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
         }
         const response = await createTripIncludesExcludes(tripSlug, {
             includes_title: includesExcludes.value.includes_title,
@@ -61,8 +64,12 @@ const createIncludeExcludes = async (payload:any): void => {
             excludes_list: includesExcludes.value.excludes_list,
             is_published:is_published
         });
-        if (showToast) {
+        if(is_updated){
             emits("saved", "PriceSetting");
+        }else{
+            checkIfTripExists(generalTrip.value.slug);
+        }  
+        if (showToast) {                      
             toast.success("Saved successfully");
         }
     } catch (error) {
@@ -70,7 +77,21 @@ const createIncludeExcludes = async (payload:any): void => {
     }
     apiResource.keepHit('tour-includes-update',{timeout:500,state:false})
 };
-
+const checkIfTripExists = async (slug = "") => {
+    try{
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
+};
 const getIncludesExcludes = async (): void => {
     try {
         const response = await getTripIncludesExcludes(tripSlug);

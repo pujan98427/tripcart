@@ -23,6 +23,7 @@ import { apiResourceStatus } from "@/store/apiResourceStatus";
 const apiResource = apiResourceStatus();
 
 import {
+    checkTripExists,
     getCurrency,
     getExtraServiceByParent, getExtraServiceBySlug,
     getExtraServiceWithItem,
@@ -126,7 +127,21 @@ const emits = defineEmits<{
 /*
 For getting the list of all currencies
  */
-
+ const checkIfTripExists = async (slug = "") => {
+    try{
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
+};
 const getCurrencies = async () => {
     try{
         const response = await getCurrency();
@@ -345,10 +360,12 @@ const createTripExtraService = (payload:any) => {
 
     let showToast = true;
     let is_published = generalTrip.value.is_published;
+    let is_updated = false;
     if(typeof payload=='object'){
         const objectKeys = Object.keys(payload);
         showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
         is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
+        is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
     }
     if (typeof routeSlug.value == 'undefined') {
         if (!useTrip.isTripSaved) {
@@ -362,8 +379,12 @@ const createTripExtraService = (payload:any) => {
                 is_published:is_published
             })
             .then((response: AxiosResponse) => {
-                if(showToast){
+                if(is_updated){
                     emits('saved', 'TripInfoSetting');
+                }else{
+                    checkIfTripExists(generalTrip.value.slug);
+                }
+                if(showToast){                    
                     toast.success('Created Successfully');
                     apiResource.keepHit('tour-addons-update',{timeout:500,state:false})
                 }
@@ -377,7 +398,11 @@ const createTripExtraService = (payload:any) => {
             .post(`/clear-trip-extra-service/${useTrip.getOldSlug}`,
             )
             .then((response: AxiosResponse) => {
-                emits('saved', 'TripInfoSetting');
+                if(is_updated){
+                    emits('saved', 'TripInfoSetting');
+                }else{
+                    checkIfTripExists(generalTrip.value.slug);
+                }
                 apiResource.keepHit('tour-addons-update',{timeout:500,state:false})
             })
             .catch((error: AxiosError) => {

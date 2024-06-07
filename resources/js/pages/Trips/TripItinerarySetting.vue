@@ -20,6 +20,7 @@ import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import { useEventBus } from '@/eventBus';
 import {
+    checkTripExists,
     getMeals,
     getTripItinerary,
     updateItinerary,
@@ -85,7 +86,21 @@ const tempSelectedImages = ref([]);
 /**
  * Mounted hooks
  */
-
+ const checkIfTripExists = async (slug = "") => {
+    try{
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
+};
 const fetchTripItineraries = async () => {
     try {
         const response = await getTripItinerary(tripSlug);
@@ -207,10 +222,12 @@ const saveItineraries = async (payload:any): void => {
     try {
         let showToast = true;
         let is_published = generalTrip.value.is_published;
+        let is_updated = false;
         if(typeof payload=='object'){
             const objectKeys = Object.keys(payload);
             showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
             is_published =  objectKeys.includes('is_published')?payload.is_published:is_published;
+            is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
         }
         console.log('payload : ',payload,is_published);
         await updateItineraryTitle(tripSlug, {
@@ -223,10 +240,13 @@ const saveItineraries = async (payload:any): void => {
             itineraries: itinerariesList.value,
             is_published:is_published
         });
-
-        if (showToast) {
-            toast.success("Saved successfully");
+        if(is_updated){
             emits("saved", "IncludesSetting");
+        }else{
+            checkIfTripExists(generalTrip.value.slug);
+        }
+        if (showToast) {            
+            toast.success("Saved successfully");            
         }
     } catch (error) {
         toast.error("Unable to save itineraries");
