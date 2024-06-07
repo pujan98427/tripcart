@@ -18,6 +18,7 @@ import {
     getExtraService,
     updateExtraServiceStatus
 } from "@/services/trip";
+import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
 
 const showModal = ref(false);
 const serviceSlug = ref([]);
@@ -97,7 +98,8 @@ const cancelModal = () => {
                             Add New Add-ons
                         </Button>
                     </div>
-                    <div class="mt-8" v-if="loading">
+                    <div class="border-b mt-8 mb-9 border-base-30" ></div>
+                    <div class="" v-if="loading">
                         <TableLoader />
                     </div>
                     <template v-else>
@@ -107,23 +109,25 @@ const cancelModal = () => {
                         >
                         </EmptyCase>
                         <div
-                            class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                            class="text-left  border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
                             v-if="extraService.length > 0"
                         >
                             <table class="w-full rounded-lg">
                                 <thead class="w-full">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-xs"
+                                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-sm"
                                     >
                                             <span
                                                 class="align-middle inline-flex items-center gap-1 cursor-pointer"
-                                            >Title
+                                            >
+                                            
+                                            Name
                                             </span>
                                     </th>
 
                                     <th
-                                        class="px-6 py-3 border-b text-center border-base-20 w-24 text-base-70 font-medium text-xs"
+                                        class="px-6 py-3 border-b text-center border-base-20 w-24 text-base-70 font-medium text-sm"
                                     >
                                         Action
                                     </th>
@@ -139,8 +143,27 @@ const cancelModal = () => {
                                         class="border-b border-light last:border-b-0"
                                     >
                                         <td
-                                            class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle"
+                                            class="px-6 py-4 font-medium  text-sm text-base-100 text-left align-middle"
                                         >
+
+                                        <span
+                                                class="align-middle  inline-block mr-3"
+                                            >
+                                                    <!-- <img
+                                                        v-if=""
+                                                        src=""
+                                                        alt="extra services image"
+                                                        class="w-10 h-10 object-cover rounded-lg"
+                                                    /> -->
+
+                                                    <PlaceholderSvg
+                                                        class="w-10 h-10 rounded-lg"
+                                                    />
+                                                </span>
+
+                                            <span
+                                                class="align-middle inline-block overflow-hidden"
+                                            >
                                             <router-link
                                                 class="inline-block relative hoverElement text-base-100 hover:text-primary-100 cursor-pointer"
                                                 :to="{
@@ -152,6 +175,9 @@ const cancelModal = () => {
                                             >
                                                 {{ service.title }}
                                             </router-link>
+                                                </span>
+
+                                        
                                         </td>
 
                                         <td
