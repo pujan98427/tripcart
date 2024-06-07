@@ -56,6 +56,13 @@ class FeatureController extends Controller
             auth()->user()->feature()->updateOrCreate([
                 'user_id' => auth()->id(),
                 'agency_id' => $agencyId,
+                        ], [
+                'user_id' => auth()->id(),
+                'agency_id' => $agencyId,
+            ]);
+            auth()->user()->feature()->updateOrCreate([
+                'user_id' => auth()->id(),
+                'agency_id' => $agencyId,
                             ], [
                 'user_id' => auth()->id(),
                 'agency_id' => $agencyId,
@@ -70,6 +77,13 @@ class FeatureController extends Controller
             auth()->user()->feature()->updateOrCreate([
                 'user_id' => auth()->id(),
                 'agency_id' => $agencyId,
+                        ], [
+                'user_id' => auth()->id(),
+                'agency_id' => $agencyId,
+            ]);
+            auth()->user()->feature()->updateOrCreate([
+                'user_id' => auth()->id(),
+                'agency_id' => $agencyId,
                             ], [
                 'user_id' => auth()->id(),
                 'agency_id' => $agencyId,
@@ -78,6 +92,13 @@ class FeatureController extends Controller
         }
 
         if($request->has('reCaptcha')){
+            auth()->user()->feature()->updateOrCreate([
+                'user_id' => auth()->id(),
+                'agency_id' => $agencyId,
+                        ], [
+                'user_id' => auth()->id(),
+                'agency_id' => $agencyId,
+            ]);
             auth()->user()->feature()->updateOrCreate([
                 'user_id' => auth()->id(),
                 'agency_id' => $agencyId,
@@ -94,5 +115,50 @@ class FeatureController extends Controller
         }
 
         return ApiResponse::success([], "Saved Successfully");
+    }
+
+    public function updateStatus(Request $request)
+    {
+        $agencyId = auth()->user()->agency()->first()->id;
+
+        if(!$agencyId){
+            return response()->json([
+                'message' => "Agency not found"
+            ], 404);
+        }
+
+        $dbField = '';
+        $value = '';
+        switch($request->section){
+            case 'redirect': 
+                $dbField = 'is_redirection_enabled';
+                $value = !auth()->user()->feature->is_redirection_enabled;
+                break;
+            case 'custom_script':
+                $dbField = 'is_custom_script_enabled';
+                $value = !auth()->user()->feature->is_custom_script_enabled;
+                break;
+            case 'custom_css':
+                $dbField = 'is_custom_css_enabled';
+                $value = !auth()->user()->feature->is_custom_css_enabled;
+                break;
+            case 'reCaptcha':
+                $dbField = 'is_reCaptcha_enabled';
+                $value = !auth()->user()->feature->is_reCaptcha_enabled;
+                break;
+            default: 
+                break;
+        }
+        
+        auth()->user()->feature()->updateOrCreate([
+            'user_id' => auth()->id(),
+            'agency_id' => $agencyId,
+                    ], [
+            'user_id' => auth()->id(),
+            'agency_id' => $agencyId,
+            $dbField => $value,
+        ]);
+
+        return ApiResponse::success([], "Status updated successfully");
     }
 }

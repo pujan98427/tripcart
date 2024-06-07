@@ -9,6 +9,46 @@ import CodeBrowserSvg from "@/svgs/CodeBrowserSvg.vue";
 import CssSvg from "@/svgs/CssSvg.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
+import {
+    getFeature,
+    updateStatus,
+} from "@/services/features/index.ts";
+import { createToaster } from "@/toast";
+
+const toast = createToaster();
+const enabledFeatures = ref({
+    redirection: false,
+    custom_script: false,
+    custom_css: false,
+    recaptcha: false,
+});
+
+onMounted(() => {
+    getFeaturesStatus();
+});
+
+async function getFeaturesStatus() {
+    try {
+        const response = await getFeature();
+        enabledFeatures.value = response.data.is_feature_enabled;
+    } catch (error) {}
+}
+
+async function changeStatus(section) {
+    try {
+        const response = await updateStatus({ section: section });
+        if (response) {
+            toast.success(response.data.message);
+        }
+    } catch (error) {
+        toast.error("Error while updating status");
+    }
+};
+
+const updateFeatureStatus = (section) => {
+    changeStatus(section);
+};
+
 </script>
 
 <template>
@@ -28,7 +68,7 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
                             class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "
                         ></div>
 
-                        <div class="grid gap-5 lg:grid-cols-3">
+                        <div class="grid gap-5 grid-cols-3">
                             <!-- //redirection -->
                             <div class="border border-base-30  rounded-lg">
                                 <div class="p-4">
@@ -39,9 +79,8 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
                                 <div class="border-t border-base-30 "></div>
                                 
                                 <div class="flex items-center justify-between p-4">
-                                    <SwitchToggle /> 
+                                    <SwitchToggle v-model="enabledFeatures.redirection" @update:model-value="updateFeatureStatus('redirect')" /> 
                                     <router-link :to="{ name: 'redirection' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
-
                                 </div>
                             </div>
                             <!-- //Custom Scripts -->
@@ -54,12 +93,12 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
                                 <div class="border-t border-base-30 "></div>
                                 
                                 <div class="flex items-center justify-between p-4">
-                                    <SwitchToggle /> 
+                                    <SwitchToggle v-model="enabledFeatures.custom_script" @update:model-value="updateFeatureStatus('custom_script')" />
                                     <router-link :to="{ name: 'custom-scripts' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
 
                                 </div>
                             </div>
-                            <!-- //Custom Scripts -->
+                            <!-- //Custom Css -->
                             <div class="border border-base-30  rounded-lg">
                                 <div class="p-4">
                                     <CssSvg class="text-primary-100"/>
@@ -69,8 +108,23 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
                                 <div class="border-t border-base-30 "></div>
                                 
                                 <div class="flex items-center justify-between p-4">
-                                    <SwitchToggle /> 
+                                    <SwitchToggle v-model="enabledFeatures.custom_css" @update:model-value="updateFeatureStatus('custom_css')" /> 
                                     <router-link :to="{ name: 'custom-css' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                </div>
+                            </div>
+                            
+                            <!-- //ReCaptcha -->
+                            <div class="border border-base-30  rounded-lg">
+                                <div class="p-4">
+                                    <CssSvg class="text-primary-100"/>
+                                    <h3 class="  mt-2">reCaptcha Integration</h3>
+                                    <p class="mt-2 text-sm text-base-70">Add reCaptcha.</p>
+                                </div>
+                                <div class="border-t border-base-30 "></div>
+                                
+                                <div class="flex items-center justify-between p-4">
+                                    <SwitchToggle v-model="enabledFeatures.reCaptcha" @update:model-value="updateFeatureStatus('reCaptcha')" /> 
+                                    <router-link :to="{ name: 'recaptcha' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
                                 </div>
                             </div>
 

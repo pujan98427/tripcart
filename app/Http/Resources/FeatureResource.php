@@ -24,10 +24,12 @@ class FeatureResource extends JsonResource
             ];
         }
         return [
-            'is_redirection_enabled' => $this->is_redirection_enabled ?? false,
-            'is_custom_script_enabled' => $this->is_custom_script_enabled ?? false,
-            'is_custom_css_enabled' => $this->is_custom_css_enabled ?? false,
-            'is_reCaptcha_enabled' => $this->is_reCaptcha_enabled ?? false,
+            'is_feature_enabled' => [
+                'redirection' => $this->is_redirection_enabled ?? false,
+                'custom_script' => $this->is_custom_script_enabled ?? false,
+                'custom_css' => $this->is_custom_css_enabled ?? false,
+                'reCaptcha' => $this->is_reCaptcha_enabled ?? false,
+            ],
             'redirection' => $redirections ?? null,
             'custom_script' => [
                 'header' => json_decode($this->custom_scripts_header) ?? null,
