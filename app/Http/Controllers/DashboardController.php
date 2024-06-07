@@ -4,10 +4,8 @@ namespace App\Http\Controllers;
 
 use App\Http\Resources\Dashboard\DashboardResource;
 use App\Models\Booking;
-use App\Models\Trip;
 use App\Response\ApiResponse;
 use Exception;
-use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\JsonResponse;
 
@@ -17,19 +15,32 @@ class DashboardController extends Controller
     {
         $data = [];
         try {
-            $bookings_for_last_month = $this->getBookings(now()->subMonth()->startOfMonth(), now()->subMonth()->endOfMonth());
-            $bookings_for_current_month = $this->getBookings(now()->startOfMonth(), now()->endOfMonth());
+//            bookings
+            $bookings = Booking::query()
+                ->whereHas("user", function ($query) {
+                    $query->where("agency_id", auth()->user()->agency_id);
+                })->get();
+            $last_month_bookings = $this->filterBookings($bookings, now()->subMonth()->startOfMonth(), now()->subMonth()->endOfMonth());
+            $current_month_bookings = $this->filterBookings($bookings, now()->startOfMonth(), now()->endOfMonth());
+            $data["total_bookings"] = $bookings->count();
+            $data["booking_difference"] = $this->getDifferenceVsLastMonth($last_month_bookings->count(), $current_month_bookings->count());
 
-//            find out the difference of bookings between last month and current month in percentage
-            $data["booking_difference"] = $this->getDifferenceVsLastMonth($bookings_for_last_month->count(), $bookings_for_current_month->count());
-            $last_month_completed_tours = $this->getCompletedTours(now()->subMonth()->startOfMonth(), now()->subMonth()->endOfMonth());
+//            completed tours
+            $completed_tours = $bookings->where("ends_at", ">=", now()->format("Y-m-d"));
+            $last_month_completed_tours = $this->filterCompletedTours($completed_tours, now()->subMonth()->format("Y-m-d"), now()->subMonth()->endOfMonth());
+            $current_month_completed_tours = $this->filterCompletedTours($completed_tours, now()->startOfMonth(), now()->endOfMonth());
+            $data["completed_tours_difference"] = $this->getDifferenceVsLastMonth($last_month_completed_tours->count(), $current_month_completed_tours->count());
+            $data["completed_tours"] = $completed_tours->count();
 
-            $data["no_of_bookings"] = $bookings_for_current_month->count();
-            $data["booking_value"] = $bookings_for_current_month->sum("amount");
-            $data["completed_tours"] = $this->getCompletedTours(now()->startOfMonth(), now()->endOfMonth());
+//            booking value
+            $data["booking_value"] = $bookings->sum("amount");
+            $data["booking_value_difference"] = $this->getDifferenceVsLastMonth($last_month_bookings->sum("amount"), $current_month_bookings->sum("amount"));
 
-            $data["recent_bookings"] = DashboardResource::collection($this->getBookings()->sortByDesc("created_at"));
-            $data["upcoming_departures"] = DashboardResource::collection($this->getBookings(now()->format("Y-m-d"))->sortBy("starts_at"));
+            $data["recent_bookings"] = DashboardResource::collection($bookings->sortByDesc("created_at")->take(10));
+            $data["upcoming_departures"] = DashboardResource::collection($bookings->where("starts_at", ">=", now()->format("Y-m-d"))->sortBy("starts_at"));
+
+//            get array of year to date bookings
+            $data = $this->getBookingsAndRevenues($data, $bookings);
 
             return ApiResponse::success($data, 'success', 200);
         } catch (Exception $exception) {
@@ -37,37 +48,17 @@ class DashboardController extends Controller
         }
     }
 
-    /**
-     * @return Builder[]|Collection
-     */
-    public function getBookings($startDate = null, $endDate = null): array|Collection
-    {
-        $BookingQuery = Booking::query()
-            ->whereHas("trip", function ($query) use ($startDate, $endDate) {
-                $query->whereHas("user", function ($q) use ($startDate, $endDate) {
-                    $q->where("agency_id", auth()->user()->agency_id);
-                });
-            });
-        if ($startDate) {
-            $BookingQuery->whereDate("starts_at", ">=", $startDate);
-        }
-        if ($endDate){
-            $BookingQuery->whereDate("starts_at", "<=", $endDate);
-        }
-        return $BookingQuery->get();
-    }
 
-    /**
-     * @return int
-     */
-    public function getCompletedTours($startDate, $endDate): int
+    public function filterBookings(Collection $bookings, $startDate = null, $endDate = null): array|Collection
     {
-        return Trip::query()
-            ->whereDate("starting_date_time", ">=", $startDate)
-            ->whereDate("starting_date_time", "<=", $endDate)
-            ->whereHas("user", function ($query) {
-                $query->where("agency_id", auth()->user()->agency_id);
-            })->count();
+        $filteredBookings = "";
+        if ($startDate) {
+            $filteredBookings = $bookings->where("created_at", ">=", $startDate);
+        }
+        if ($endDate) {
+            $filteredBookings = $bookings->where("created_at", "<=", $endDate);
+        }
+        return $filteredBookings;
     }
 
     /**
@@ -78,5 +69,87 @@ class DashboardController extends Controller
     public function getDifferenceVsLastMonth(float|int $last_month_total, float|int $this_month_total): int|float
     {
         return $last_month_total > 0 ? (($this_month_total - $last_month_total) / $last_month_total) * 100 : 0;
+    }
+
+    /**
+     * @return Collection
+     */
+    public function filterCompletedTours($tours, $startDate = null, $endDate = null): Collection
+    {
+        if ($startDate) {
+            $tours->where("ends_at", ">=", $startDate);
+        }
+        if ($endDate) {
+            $tours->where("ends_at", "<=", $endDate);
+        }
+        return $tours;
+    }
+
+    /**
+     * @param array $data
+     * @param Collection|array $bookings
+     * @return array
+     */
+    public function getBookingsAndRevenues(array $data, Collection|array $bookings, $period = null): array
+    {
+        $data["chart_bookings"] = [];
+        $data["chart_labels"] = [];
+        $data["chart_revenues"] = [];
+//        if ($period == "day"){
+//            $endPeriod = 24;
+//        }elseif ($period == "week"){
+//            $endPeriod = 7;
+//        }elseif ($period == "month"){
+////            weeks in current month
+//            $endPeriod = now()->endOfMonth()->weekOfMonth;
+//        }elseif ($period == "year"){
+//            $endPeriod = 12;
+//        }else{
+//            $endPeriod = 0;
+//        }
+        for ($i = 1; $i <= now()->month; $i++) {
+            $month = now()->startOfYear()->addMonths($i - 1);
+            $filteredBookings = $this->filterBookings($bookings, $month->startOfMonth(), $month->endOfMonth());
+            $data["chart_bookings"][] = $filteredBookings->count();
+            $data["chart_labels"][] = now()->startOfYear()->addMonths($i - 1)->format("F");
+            $data["chart_revenues"][] = $filteredBookings->sum("amount");
+        }
+        return $data;
+    }
+
+    public function getDashboardBookingsRevenues($period)
+    {
+        $bookings = Booking::query()
+            ->whereHas("user", function ($query) {
+                $query->where("agency_id", auth()->user()->agency_id);
+            })->get();
+        if ($period == "today") {
+            $filteredBookings = $this->filterBookings($bookings, $period->startOfDay(), $period->endOfDay());
+            $data["chart_bookings"][] = $filteredBookings->count();
+            $data["chart_months"][] = $period->format("F");
+            $data["chart_revenues"][] = $filteredBookings->sum("amount");
+        }
+        if ($period == "yesterday") {
+            $filteredBookings = $this->filterBookings($bookings, $period->startOfDay(), $period->endOfDay());
+        }
+        if ($period == "this_week") {
+            $filteredBookings = $this->filterBookings($bookings, now()->startOfWeek(), now()->endOfWeek());
+        }
+        if ($period == "last_week") {
+            $filteredBookings = $this->filterBookings($bookings, now()->subWeek()->startOfWeek(), now()->subWeek()->endOfWeek());
+        }
+        if ($period == "this_month") {
+            $filteredBookings = $this->filterBookings($bookings, now()->startOfMonth(), now()->endOfMonth());
+        }
+        if ($period == "last_month") {
+            $filteredBookings = $this->filterBookings($bookings, now()->subMonth()->startOfMonth(), now()->subMonth()->endOfMonth());
+        }
+        if ($period == "this_year") {
+            $filteredBookings = $this->filterBookings($bookings, now()->startOfYear(), now()->endOfYear());
+        }
+        if ($period == "last_year") {
+            $filteredBookings = $this->filterBookings($bookings, now()->subYear()->startOfYear(), now()->subYear()->endOfYear());
+        }
+
     }
 }

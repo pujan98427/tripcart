@@ -65,6 +65,7 @@ Route::get('/fetch-url', [FileController::class, 'authUser']);
 Route::middleware('auth:sanctum')->group(function () {
     Route::get('/user', [AuthController::class, 'authUser']);
     Route::get('/get-dashboard-records', [DashboardController::class, 'getRecords']);
+    Route::get('/get-dashboard-bookings/{period}', [DashboardController::class, 'getDashboardBookingsRevenues']);
 
   Route::prefix('auth')->group(function () {
     Route::post('password-change', [AuthController::class, 'changePassword']);
