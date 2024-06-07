@@ -32,9 +32,6 @@ class TripResource extends JsonResource
                 });
             });
         }
-
-
-
         return [
             'title' => $title,
             'description' => $this->description,
@@ -79,6 +76,7 @@ class TripResource extends JsonResource
             'slide_galleries' => $galleries->slice(0, 5),
             'duration_type'=>$this->duration_type,
             'groupDiscounts'=>$groupDiscounts,
+            'cutOfDetail'=>$this->cutOfDetail,
             'dates' => $pricing ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
                 ->setBufferTime($this->buffer_time)
                 ->setTripSlug($this->slug)
