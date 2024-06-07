@@ -306,7 +306,7 @@ const galleryDirective = reactive({
                                     </button>
                                 </div>
                             </div>
-                            <ValidationError :errors="validationErrors.name" />
+                            <ValidationError v-if="validationErrors" :errors="validationErrors.name" />
                             <div class="border-b border-base-20 my-6"></div>
                             <div class="flex gap-6">
                                 <div class="space-y-6 flex-1">
@@ -318,7 +318,7 @@ const galleryDirective = reactive({
                                             <Input :value="formData.slug" @change="updateSlug($event.target.value)" class=" flex-1 " type="text" />
 
                                             <div>
-                                                <ValidationError :errors="validationErrors.slug" />
+                                                <ValidationError v-if="validationErrors" :errors="validationErrors.slug" />
                                             </div>
                                         </div>
                                     </div>

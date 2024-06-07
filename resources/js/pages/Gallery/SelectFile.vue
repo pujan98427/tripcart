@@ -2,7 +2,7 @@
 import Button from "@/components/Button.vue";
 import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
-import { computed, onMounted, reactive, ref } from "vue";
+import { computed, onBeforeMount, onMounted, reactive, ref } from "vue";
 import { useGalleryStore } from "@/store/gallery.store.ts";
 import { Image } from "@/services/gallery/types.ts";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
@@ -32,22 +32,17 @@ const props = defineProps({
 
 const store = useGalleryStore();
 
-const selectedImages = reactive([]);
+let selectedImages = reactive([]);
 const galleryDirective = reactive({
     attachmentDetail: false,
     selectedOption: "library",
 });
 const imageModal = ref(false);
 const insertingImage = ref(false);
-const filesArray = ref([]);
 const imageId = ref(null);
-const imageUrls = ref([]);
 const selectedImage = ref<Image>(null);
 const clickedImage = ref(null);
 const galleryFormData = ref<Image>(<Image>{});
-const galleryImages = computed(() => {
-    return store.getGalleryImages;
-});
 const galleryKey = ref(null);
 const emit = defineEmits(["fileSelected"]);
 defineExpose({ openDialog });
@@ -60,6 +55,9 @@ function openDialog(key=null) {
 }
 
 function closeModal() {
+    selectedImage.value = null;
+    clickedImage.value = null;
+    selectedImages = [];
     document.body.classList.remove("overflow-hidden");
     imageModal.value = false;
 }
@@ -68,30 +66,8 @@ function handleTabChange(event: any) {
     galleryDirective.selectedOption = event.target.value;
 }
 
-function closeFeaturedImageModal(){
-    closeModal();
-}
-
-const removeUploadedImage = (index: number) => {
-    imageUrls.value.splice(index, 1);
-    filesArray.value.splice(index, 1);
-};
-
-async function imageDrop(event: DragEvent) {
-    const files = event.dataTransfer.files;
-
-    for (let i = 0; i < files.length; i++) {
-        if (["image/jpeg", "image/png", "image/jpg"].includes(files[i].type)) {
-            imageUrls.value.push(URL.createObjectURL(files[i]));
-            filesArray.value.push(files[i]);
-        }
-    }
-}
-
-async function selectThisImage(image: Image) {
+async function selectThisImage() {
     insertingImage.value = true;
-    selectedImage.value = image;
-    imageModal.value = false;
     galleryFormData.value = <Image>{};
 
     if (props.selectMultiple){
@@ -100,6 +76,7 @@ async function selectThisImage(image: Image) {
         emit("fileSelected", selectedImage.value, galleryKey.value);
     }
     insertingImage.value = false;
+    closeModal();
 }
 
 const toggleAttachmentDetail = (image: Image) => {
@@ -124,8 +101,18 @@ const toggleAttachmentDetail = (image: Image) => {
         }
     }else{
         imageId.value = image.id;
+        selectedImage.value = image;
     }
 };
+
+function imageUploadCallback(image: Image) {
+    if(props.selectMultiple) {
+        selectedImages.push(image);
+    }else{
+        selectedImage.value = image[0];
+    }
+}
+
 </script>
 
 <template>
@@ -142,7 +129,7 @@ const toggleAttachmentDetail = (image: Image) => {
             :max-width="'max-w-screen relative bg-white rounded-2xl'"
             :max-height="'!static pb-24'"
             :full-height="fullHeight"
-            @close-modal="closeFeaturedImageModal">
+            @close-modal="closeModal">
             <div class="flex mt-6">
             <span class="">
                 <input id="galleryLibrary"
@@ -217,12 +204,14 @@ const toggleAttachmentDetail = (image: Image) => {
                 </template>
             </div>
             <div v-if="galleryDirective.selectedOption === 'upload'" class="">
-                <upload-form/>
+                <upload-form :select-multiple="props.selectMultiple" @file-uploaded="imageUploadCallback"/>
             </div>
-            <div class="fixed w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16"
-                 v-if="galleryDirective.selectedOption === 'library'">
-                <Button classes="py-[7px] px-6 inline-flex"
-                        @click="selectThisImage(galleryFormData)"><spinner-svg1 class="mr-1 mt-1" v-if="insertingImage"/>Insert</Button>
+            <div class="fixed w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16">
+                <span class="mr-2" v-if="selectMultiple && selectedImages.length">{{ selectedImages.length }} image selected</span>
+                <span class="mr-2" v-else-if="!selectMultiple && selectedImage">1 image selected</span>
+                <Button :disabled="!selectedImage || selectedImages.length > 0" classes="py-[7px] px-6 inline-flex" @click.prevent="selectThisImage()">
+                    <spinner-svg1 class="mr-1 mt-1" v-if="insertingImage"/>Insert
+                </Button>
             </div>
         </Modal>
     </transition>
