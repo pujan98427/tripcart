@@ -247,7 +247,7 @@ function errorMessage(
                             </div>
                         </div>
                         <ButtonOutline
-                            class="py-[7px] px-6 mt-6"
+                            class="py-[11px] px-6 mt-6"
                             @click="toggleMenu"
                         >
                             <AddSvg />
