@@ -113,7 +113,7 @@ watch( props, () => {
     </component>
     <header id="userBlockLayout-{{index }}" class="relative" >
         <div class="bg-[rgb(var(--topHeaderBackgroundColor))] hidden md:block"
-        :class="(props.layout_settings && props.layout_settings[12] && props.layout_settings[12].fields && props.layout_settings[12].fields[1] && props.layout_settings[12].fields[1].value)? '':'py-3'"
+        :class="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1] && props.layout_settings[11].fields[1].value)? '':'py-3'"
         >
             <div class="container-1320 mx-auto">
                 <div class="flex items-center justify-between flex-wrap gap-4">

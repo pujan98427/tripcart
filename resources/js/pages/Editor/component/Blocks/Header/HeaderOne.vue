@@ -128,7 +128,7 @@ watch( props, () => {
 
                     <div class="flex items-center gap-8">
                         <SocialIcon :social_icons="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].value)?props.layout_settings[10].value:null" :urls="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].url)?props.layout_settings[10].url:null"/>
-                        <HeaderButton :button_text="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields)?props.layout_settings[11].fields[0].value:'Departure Calendar'" :button_link="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields)?props.layout_settings[11].fields[1].value:'#'"/>
+                        <HeaderButton :radius="true" :button_text="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields)?props.layout_settings[11].fields[0].value:'Departure Calendar'" :button_link="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields)?props.layout_settings[11].fields[1].value:'#'"/>
                     </div>
                 </div>
             </div>

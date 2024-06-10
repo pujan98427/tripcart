@@ -3,7 +3,6 @@ import { ref, computed, defineAsyncComponent, onMounted } from "vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Header from "@/components/Header.vue";
-import ButtonOutline from "@/components/ButtonOutline.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import Input from "@/components/Input.vue";
@@ -252,13 +251,14 @@ function errorMessage(
                                 Menu doesn't have any items.
                             </div>
                         </div>
-                        <ButtonOutline
+                        <Button
+                            :outline="true"
                             class="py-[11px] px-6 mt-6"
                             @click="toggleMenu"
                         >
                             <AddSvg />
                             Add Menu Item
-                        </ButtonOutline>
+                        </Button>
                     </div>
                     <div class="border-b border-base-20 mt-6 mb-8"></div>
                     <Button class="px-6 py-2" @button-clicked="storeMenu"
