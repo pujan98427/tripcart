@@ -36,7 +36,7 @@
             >
                 <!-- logo -->
                 @if ($siteLogo || $siteTitle || $siteTagline)
-                    <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" />
+                    <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
                 @endif
                 <!-- contact & social icon -->
                 <div
@@ -65,6 +65,7 @@
             <livewire:header.mobile-navigation
                 :mobileNavigations="$navigations"
                 :site_logo="$siteLogo"
+                :site_logo_width="$siteLogoWidth"
                 :site_title="$siteTitle"
                 :site_tagline="$siteTagline"
                 :show_site_title="$showSiteTitle"

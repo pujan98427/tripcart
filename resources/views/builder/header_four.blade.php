@@ -32,7 +32,7 @@
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4 py-5">
                 @if ($siteLogo || $siteTitle || $siteTagline)
-                    <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" />
+                    <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
                 @endif
                 <div class="flex items-center gap-4">
                     @if ($contact_email || $contact_phone)
@@ -58,6 +58,7 @@
             <livewire:header.mobile-navigation
                 :mobileNavigations="$navigations"
                 :site_logo="$siteLogo"
+                :site_logo_width="$siteLogoWidth"
                 :site_title="$siteTitle"
                 :site_tagline="$siteTagline"
                 :show_site_title="$showSiteTitle"

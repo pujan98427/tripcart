@@ -49,7 +49,7 @@
                 class="hidden lg:flex items-center justify-between py-5"
             >
                 @if ($siteLogo || $siteTitle || $siteTagline)
-                    <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" />
+                    <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
                 @endif
                 <livewire:header.navigation :navigations="$navigations" :layout="$render_page"/>
                 <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
@@ -57,6 +57,7 @@
             <livewire:header.mobile-navigation
                 :mobileNavigations="$navigations"
                 :site_logo="$siteLogo"
+                :site_logo_width="$siteLogoWidth"
                 :site_title="$siteTitle"
                 :site_tagline="$siteTagline"
                 :show_site_title="$showSiteTitle"

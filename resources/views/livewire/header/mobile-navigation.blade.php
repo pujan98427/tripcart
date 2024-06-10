@@ -1,7 +1,7 @@
 <div class="" x-data="{ activeNav: false }">
     <div class="flex items-center justify-between py-4 lg:hidden">
         @if ($siteLogo || $siteTitle || $siteTagline)
-            <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" />
+            <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth"/>
         @endif
         <div class=""></div>
         <button type="button"
