@@ -4,16 +4,20 @@ import Tooltip from "@/components/Tooltip.vue";
 import Button from "@/components/Button.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
+import CheckedSmallSvg from "@/svgs/CheckedSmallSvg.vue";
+import SendSvg from "@/svgs/SendSvg.vue";
+import PlaneSvg from "@/svgs/PlaneSvg.vue";
+import PlaneUpSvg from "@/svgs/PlaneUpSvg.vue";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getPlan } from "@/services/invoice";
 const activePlan = ref("free_annual");
 let plans = ref([]);
-let paymentActive = ref(0);
+const displayPlan = ref(false);
+let paymentActive = ref(displayPlan.value == true ? 1 : 0);
 
 onMounted(getPlans);
-const displayPlan =  ref(false)
 const activate = (index) => {
     paymentActive.value = index;
 };
@@ -32,1470 +36,345 @@ const useAuth = useAuthStore();
 const yourPlan = ref([
     {
         name: "Standard Free",
-        value:"standard"
+        value: "standard",
     },
     {
         name: "plus",
-        value:"plus"
+        value: "plus",
     },
 ]);
 </script>
 
 <template>
-<div class="">
-    <h2 class="text-3xl">Plans</h2>
+    <div class="">
+        <h2 class="text-3xl">Plans</h2>
         <div
             class="border-t border-base-30 mt-6 mb-8 mx-[calc(50%_-_50vw)] w-screen"
         ></div>
 
-        <div class="grid gap-4 grid-cols-2">
-            <div class="border border-base-30 rounded-lg ">
+        <div class="grid gap-5 grid-cols-2">
+            <div class="border border-base-30 rounded-lg">
                 <div class="p-6">
-                    <span class="font-semibold ">Your Plan</span>
+                    <span class="font-semibold">Your Plan</span>
                     <h3 class="mt-1 text-3xl">Standard Free</h3>
                     <p class="mt-1 text-base-60">3 days left</p>
                 </div>
                 <div class="border-b border-base-30"></div>
                 <div class="p-6">
                     <v-select
-                                class="w-full text-sm mt-1 "
-                                :options="yourPlan"
-                                clearable
-                                label="name"
-                                placeholder="Change Plan"
-                               >
-                            
-                            </v-select>
+                        class="w-full text-sm mt-1"
+                        :options="yourPlan"
+                        clearable
+                        label="name"
+                        placeholder="Change Plan"
+                    >
+                    </v-select>
                 </div>
             </div>
-            <div class="border border-base-30 rounded-lg ">
+            <div class="border border-base-30 rounded-lg">
                 <div class="p-6">
-                    <span class="font-semibold ">Next Bill</span>
+                    <span class="font-semibold">Next Bill</span>
                     <h3 class="mt-1 text-3xl">$120.00</h3>
                     <p class="mt-1 text-base-60">on 15 may, 2025</p>
                 </div>
                 <div class="border-b border-base-30"></div>
                 <div class="p-6">
-                    <Button :outline="true" class="w-full">View Transaction History</Button>
+                    <Button :outline="true" class="w-full"
+                        >View Transaction History</Button
+                    >
                 </div>
             </div>
-        
         </div>
-          <h2 class="text-3xl text-center mt-12">Simple and Transparent Pricing</h2>
-          <p class="text-sm mt-2 text-center text-base-80">
+        <h2 class="text-3xl text-center mt-12">
+            Simple and Transparent Pricing
+        </h2>
+        <p class="text-sm mt-2 text-center text-base-80">
             Simple Pricing. No Hidden Fees. Advanced Features for your Agency.
-          </p>
-          <div class="text-center mt-6  ">
-            <div class="flex item-center justify-center ">
+        </p>
+        <div class="mt-6">
+            <div class="flex item-center text-center justify-center">
                 <div class="relative">
-                    <div class="flex items-center text-sm justify-center font-medium text-base-80 gap-4">
-                        <span :class="!displayPlan ? 'text-primary-100':''">Monthly</span>
-                    <SwitchToggle 
-                        v-model="displayPlan"
-                    />
-                    <span :class="displayPlan ? 'text-primary-100':''">Yearly</span>
-                   
+                    <div
+                        class="flex items-center text-sm justify-center font-medium text-base-80 gap-4"
+                    >
+                        <span :class="!displayPlan ? 'text-primary-100' : ''"
+                            >Monthly</span
+                        >
+                        <SwitchToggle v-model="displayPlan" />
+                        <span :class="displayPlan ? 'text-primary-100' : ''"
+                            >Yearly</span
+                        >
                     </div>
 
-                <div class="flex items-center gap-2 absolute left-[calc(100%_+_16px)] -top-1 w-[160px]" :class="displayPlan ? 'block':' hidden'">
-                    <img src="/images/arrow.png" alt="">
-                    <p class="text-sm font-medium text-primary-100">Save up to 25%</p>
+                    <div
+                        class="flex items-center gap-2 absolute left-[calc(100%_+_16px)] -top-1 w-[160px]"
+                        :class="displayPlan ? 'block' : ' hidden'"
+                    >
+                        <img src="/images/arrow.png" alt="" />
+                        <p class="text-sm font-medium text-primary-100">
+                            Save up to 25%
+                        </p>
+                    </div>
                 </div>
-                </div>
-
             </div>
-            <div
-              class="p-1 rounded-lg inline-block bg-[#EBF1F7] space-x-1 border border-[#E1E8F2]"
-            >
-              <span class="inline-block">
-                <input
-                  type="radio"
-                  name="wheel-status"
-                  id="Public"
-                  checked
-                  class="hidden peer"
-                  @click="activate(0)"
-                />
-                <label
-                  for="Public"
-                  class="inline-block py-2 px-3 rounded-md cursor-pointer text-base-200 text-sm font-semibold peer-checked:text-primary-500 peer-checked:shadow-8 peer-checked:bg-white hover:text-primary-500 hover:shadow-8 hover:bg-white transition-all duration-300 ease-in-out"
+
+            <div v-if="paymentActive === 0" class="mt-10 grid gap-5 grid-cols-3"  >
+                <!-- grid item -->
+                <div
+                    class="border border-base-30 pt-8 px-8 pb-4 rounded-lg flex flex-col justify-between"
                 >
-                  Monthly
-                </label>
-              </span>
-              <span class="inline-block">
-                <input
-                  type="radio"
-                  name="wheel-status"
-                  id="Private"
-                  class="hidden peer"
-                  @click="activate(1)"
-                />
-                <label
-                  for="Private"
-                  class="inline-block py-2 px-3 rounded-md cursor-pointer text-base-200 text-sm font-semibold peer-checked:bg-white peer-checked:text-primary-500 peer-checked:shadow-8 hover:text-primary-500 hover:shadow-8 hover:bg-white transition-all duration-300 ease-in-out"
+                    <div class="">
+                        <span class="text-primary-100 inline-block">
+                            <SendSvg />
+                        </span>
+                        <h2 class="text-3xl font-semibold mt-4">{{ starterPlans.name }}</h2>
+                        <p class="text-base-80 text-sm mt-1">
+                            Perfect plan for Starters
+                        </p>
+                        <div class="inline-flex items-stretch mt-6">
+                            <span class="text-base-50 inline-block mr-2"
+                                >$</span
+                            >
+                            <strong class="text-[60px] leading-[60px]"
+                                >{{ starterPlans.monthly_charge }}</strong
+                            >
+                            <span class="text-base-80 text-sm ml-2 self-end">
+                                /month</span
+                            >
+                        </div>
+                        <div class="border-b border-base-30 my-6"></div>
+                        <div class="">
+                            <p class="text-sm">Featured Include:</p>
+                            <ul class="text-sm space-y-4 mt-4">
+                                <li>
+                                    <CheckedCircleSvg
+                                        class="inline-flex w-5 h-5 mr-4 text-alert-green/40"
+                                    />
+                                    <del class="text-base-50"
+                                        >Unlimited Tours</del
+                                    >
+                                </li>
+                                <li>
+                                    <CheckedCircleSvg
+                                        class="inline-flex w-5 h-5 mr-4 text-alert-green"
+                                    />
+                                    Unlimited Bookings
+                                </li>
+                                <li>
+                                    <CheckedCircleSvg
+                                        class="inline-flex w-5 h-5 mr-4 text-alert-green"
+                                    />
+                                    200/emails per month
+                                </li>
+                                <li>
+                                    <CheckedCircleSvg
+                                        class="inline-flex w-5 h-5 mr-4 text-alert-green"
+                                    />
+                                    10GB Storage
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <a
+                            :href="`/${starterPlans.monthly_string}/stripe/checkout`"
+                            class="rounded-lg block mt-3 w-full border shadow-1  text-sm  cursor-pointer font-semibold    py-3 px-8 text-center"
+                            :class="useAuth.user.subscription ? 'border-base-30  rounded text-base-40 hover:bg-primary-100 hover:border-primary-100 hover:text-white' : 'border-primary-100 bg-primary-100 text-white hover:bg-transparent hover:text-primary-100'"
+                        >
+                            Get Started
+                           {{ useAuth.user.subscription ? 'Your Current Plan' : 'Get Started' }}
+                        </a>
+                </div>
+                <!-- grid item -->
+                <div class="border border-base-30 pt-8 px-8 pb-4 rounded-lg">
+                    <span class="text-primary-100 inline-block">
+                        <PlaneSvg />
+                    </span>
+                    <h2 class="text-3xl font-semibold mt-4">Plus</h2>
+                    <p class="text-base-80 text-sm mt-1">
+                        Perfect plan for Advanced Users
+                    </p>
+                    <div class="inline-flex items-stretch mt-6">
+                        <span class="text-base-50 inline-block mr-2">$</span>
+                        <strong class="text-[60px] leading-[60px]">79</strong>
+                        <span class="text-base-80 text-sm ml-2 self-end">
+                            /month</span
+                        >
+                    </div>
+                    <div class="border-b border-base-30 my-6"></div>
+                    <div class="">
+                        <p class="text-sm">Featured Include:</p>
+                        <ul class="text-sm space-y-4 mt-4">
+                            <li>
+                                <CheckedCircleSvg
+                                    class="inline-flex w-5 h-5 mr-4 text-alert-green"
+                                />
+                                Unlimited Tours
+                            </li>
+                            <li>
+                                <CheckedCircleSvg
+                                    class="inline-flex w-5 h-5 mr-4 text-alert-green"
+                                />
+                                Unlimited bookings
+                            </li>
+                            <li>
+                                <CheckedCircleSvg
+                                    class="inline-flex w-5 h-5 mr-4 text-alert-green"
+                                />
+                                500/emails per month
+                            </li>
+                            <li>
+                                <CheckedCircleSvg
+                                    class="inline-flex w-5 h-5 mr-4 text-alert-green"
+                                />
+                                20GB Storage
+                            </li>
+                            <li>
+                                <CheckedCircleSvg
+                                    class="inline-flex w-5 h-5 mr-4 text-alert-green"
+                                />
+                                3 additional team members
+                            </li>
+                        </ul>
+                    </div>
+
+                    <Button class="w-full mt-6">Get Started</Button>
+                </div>
+                <!-- grid item -->
+                <div
+                    class="border border-base-30 text-white pt-8 px-8 pb-4 rounded-lg bg-primary-100"
                 >
-                  Annually (Save 25%)
-                </label>
-              </span>
+                    <span class="inline-block">
+                        <PlaneUpSvg />
+                    </span>
+                    <h2 class="text-3xl font-semibold mt-4 text-white">Plus</h2>
+                    <p class="text-sm mt-1">Perfect plan for Advanced Users</p>
+                    <div class="inline-flex items-stretch mt-6">
+                        <span class="opacity-60 inline-block mr-2">$</span>
+                        <strong class="text-[60px] leading-[60px]">79</strong>
+                        <span class="opacity-60 text-sm ml-2 self-end">
+                            /month</span
+                        >
+                    </div>
+                    <div class="border-b border-base-30 my-6"></div>
+                    <div class="">
+                        <p class="text-sm">Featured Include:</p>
+                        <ul class="text-sm space-y-4 mt-4">
+                            <li>
+                                <CheckedCircleSvg
+                                    class="inline-flex w-5 h-5 mr-4 text-white"
+                                />
+                                Unlimited Tours
+                            </li>
+                            <li>
+                                <CheckedCircleSvg
+                                    class="inline-flex w-5 h-5 mr-4 text-white"
+                                />
+                                Unlimited bookings
+                            </li>
+                            <li>
+                                <CheckedCircleSvg
+                                    class="inline-flex w-5 h-5 mr-4 text-white"
+                                />
+                                500/emails per month
+                            </li>
+                            <li>
+                                <CheckedCircleSvg
+                                    class="inline-flex w-5 h-5 mr-4 text-white"
+                                />
+                                20GB Storage
+                            </li>
+                            <li>
+                                <CheckedCircleSvg
+                                    class="inline-flex w-5 h-5 mr-4 text-white"
+                                />
+                                3 additional team members
+                            </li>
+                        </ul>
+                    </div>
+
+                    <Button
+                        class="w-full mt-6 bg-white !text-primary-100 hover:!bg-primary-100 hover:!border-white hover:!text-white"
+                        >Get Started</Button
+                    >
+                </div>
             </div>
-          </div>
-
-          <!-- pricing table -->
-
-          <div
-            class="mt-[34px] max-2xl:rounded-tl-2xl max-2xl:rounded-bl-2xl 2xl:rounded-2xl max-2xl:w-[calc(100%_+_32px)] bg-white mx-auto px-8 pt-4 pb-8"
-            v-if="plans.length > 0"
-          >
-            <div
-              class="grid mx-auto gap-8 tablet-md:gap-0 tablet-md:grid-cols-[1fr_1fr] tablet-lg:grid-cols-[1fr_220px_220px] laptop-md:grid-cols-[1fr_310px_310px]"
-              v-if="paymentActive === 0"
-            >
-              <div class="flex flex-col justify-between max-tablet-lg:hidden">
-                <div class="mt-16 border-b border-light"></div>
-
-                <ul class="mt-6">
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Create Wheel of Life Assessment
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 p-5 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          Thank you for your interest in my work! I would love
-                          to hear from you. Whether you have a question, a
-                          collaboration opportunity, or simply want to say
-                          hello, please don't hesitate to reach out.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Submissions / Prospects Across all Assessments
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 p-5 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          It shows the number of responses or prospects you can
-                          access across all your assessments.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Email Opt-in / Lead Capture
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 p-5 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          It allows you to collect the email addresses of your
-                          prospects before they take the assessment or view
-                          their results. This serves as a powerful tool for lead
-                          generation, enabling you to grow your email list and
-                          expand your client base.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Call to Action (CTA) on Assessment Result Page
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 p-5 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          It allows you to direct your prospects to take a
-                          specific action—like booking a call, subscribing to a
-                          newsletter, or purchasing a service—right after they
-                          view their assessment results.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Branding Customization
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 p-5 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          It allows you to adjust the color scheme to match your
-                          brand's identity, enhancing brand consistency across
-                          all platforms
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Export Email
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 p-5 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          It allows the export of prospect emails collected
-                          during the Wheel of Life assessment.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Zapier Integration
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 p-5 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          Zapier is a powerful online automation tool that
-                          connects your favorite apps, such as Gmail,
-                          Convertkit, Slack, and over 1,500 more, streamlining
-                          your tasks and boosting productivity.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    MailChimp Integration
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 py-5 px-6 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          Mailchimp is a leading email marketing platform that
-                          helps you design, automate, and manage your email
-                          campaigns.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Brevo Integration
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 py-5 px-6 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          Brevo is an email marketing tool for designing,
-                          automating, and managing campaigns easily.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Email Sequence
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 py-5 px-6 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          Send a strategic automated email campaign to
-                          effectively engage your prospects.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Create a Coach Public Profile
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 py-5 px-6 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          It allows you to develop a web page to establish your
-                          public profile. Use it to display your expertise,
-                          certifications, and accomplishments to attract
-                          potential clients.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Visibility on Profile Listing Page
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 py-5 px-6 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          It allows you to display your profile on the profile
-                          listing page, allowing prospects to discover and
-                          connect with you.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Remove CoachPodium Branding
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 py-5 px-6 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          It allows you to remove the &quot;Powered by
-                          CoachPodium&quot; label from the assessment page.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    24/7 Email support
-                  </li>
-                </ul>
-              </div>
-              <div class="text-center relative">
-                <div class="px-5">
-                  <button
-                    type="button"
-                    class="rounded-lg mt-3 w-full border shadow-1 border-primary-500 text-sm bg-primary-500 cursor-pointer font-semibold text-white hover:bg-transparent hover:text-primary-500 py-3 px-8 text-center"
-                    :disabled="useAuth.user.subscription ? '' : 'disabled'"
-                  >
-                    Sign Up Now
-                  </button>
-                </div>
-
-                <ul class="mt-6">
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Create Create Wheel of Life Assessment</span
-                    >
-                    Unlimited
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Submissions / Prospects Across all Assessments
-                    </span>
-                    10
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Email Opt-in / Lead Capture
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Call to Action (CTA) on Assessment Result Page
-                    </span>
-                    <span
-                      class="inline-flex items-center justify-center w-5 h-5 text-alert-green"
-                    >
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Branding Customization
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Export Email
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-red">
-                      <CrossCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Zapier Integration
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-red">
-                      <CrossCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >MailChimp Integration
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-red">
-                      <CrossCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Brevo Integration
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-red">
-                      <CrossCircleSvg />
-                    </span>
-                  </li>
-
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Email Sequence</span
-                    >
-                    <span class="inline-flex w-5 h-5 text-alert-red">
-                      <CrossCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Create a Coach Public Profile</span
-                    >
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Visibility on Profile Listing Page
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-red">
-                      <CrossCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Remove CoachPodium Branding
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-red">
-                      <CrossCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >24/7 Email support</span
-                    >
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              <div
-                class="text-center relative rounded-2xl outline outline-2 outline-primary-500"
-              >
-                <span
-                  class="absolute w-[202px] -top-7 left-2/4 -translate-x-2/4 inline-block text-white text-xs font-medium px-3 py-0.5 rounded-2xl bg-primary-500"
-                  v-if="activePlan === starterPlans.monthly_string"
-                  >You are currently on this plan
-                </span>
-                <h3 class="text-xl pt-5 pb-3 border-b border-light">
-                  {{ starterPlans.name }}
-                </h3>
-                <h4 class="text-4xl pt-4 pb-2">
-                  ${{ starterPlans.monthly_charge }}
-                  <span class="text-sm font-medium text-base-300">/ month</span>
-                </h4>
-                <p class="font-medium text-sm">billed monthly</p>
-                <div class="px-5">
-                  <a
-                    :href="`/${starterPlans.monthly_string}/stripe/checkout`"
-                    class="rounded-lg block mt-3 w-full border shadow-1 border-primary-500 text-sm bg-primary-500 cursor-pointer font-semibold text-white hover:bg-transparent hover:text-primary-500 py-3 px-8 text-center"
-                    :class="useAuth.user.subscription ? 'disabled' : ''"
-                  >
-                    Get Started
-                    <span class="inline-block ml-2.5">
-                      <svg
-                        width="18"
-                        height="8"
-                        viewBox="0 0 18 8"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M-1.31134e-07 3L14.175 3L12.6 1.4L14 -1.74846e-07L18 4L14 8L12.6 6.6L14.175 5L-2.18557e-07 5L-1.31134e-07 3Z"
-                          fill="currentcolor"
-                        />
-                      </svg>
-                    </span>
-                  </a>
-                </div>
-
-                <ul class="mt-6">
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Create Create Wheel of Life Assessment</span
-                    >
-                    Unlimited
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Submissions / Prospects Across all Assessments
-                    </span>
-                    Unlimited
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Email Opt-in / Lead Capture
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Call to Action (CTA) on Assessment Result Page
-                    </span>
-                    <span
-                      class="inline-flex items-center justify-center w-5 h-5 text-alert-green"
-                    >
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Branding Customization
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Export Email
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Zapier Integration
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >MailChimp Integration
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Brevo Integration
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Email Sequence</span
-                    >
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Create a Coach Public Profile</span
-                    >
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Visibility on Profile Listing Page
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Remove CoachPodium Branding
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >24/7 Email support</span
-                    >
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-            <div
-              class="grid mx-auto gap-8 tablet-md:gap-0 tablet-md:grid-cols-[1fr_1fr] tablet-lg:grid-cols-[1fr_220px_220px] laptop-md:grid-cols-[1fr_310px_310px]"
-              v-if="paymentActive === 1"
-            >
-              <div class="flex flex-col justify-between max-tablet-lg:hidden">
-                <div class="mt-16 border-b border-light"></div>
-
-                <ul class="mt-6">
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Create Wheel of Life Assessment
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 p-5 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          Thank you for your interest in my work! I would love
-                          to hear from you. Whether you have a question, a
-                          collaboration opportunity, or simply want to say
-                          hello, please don't hesitate to reach out.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Submissions / Prospects Across all Assessments
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 p-5 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          It shows the number of responses or prospects you can
-                          access across all your assessments.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Email Opt-in / Lead Capture
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 p-5 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          It allows you to collect the email addresses of your
-                          prospects before they take the assessment or view
-                          their results. This serves as a powerful tool for lead
-                          generation, enabling you to grow your email list and
-                          expand your client base.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Call to Action (CTA) on Assessment Result Page
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 p-5 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          It allows you to direct your prospects to take a
-                          specific action—like booking a call, subscribing to a
-                          newsletter, or purchasing a service—right after they
-                          view their assessment results.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Branding Customization
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 p-5 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          It allows you to adjust the color scheme to match your
-                          brand's identity, enhancing brand consistency across
-                          all platforms
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Export Email
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 p-5 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          It allows the export of prospect emails collected
-                          during the Wheel of Life assessment.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Zapier Integration
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 p-5 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          Zapier is a powerful online automation tool that
-                          connects your favorite apps, such as Gmail,
-                          Convertkit, Slack, and over 1,500 more, streamlining
-                          your tasks and boosting productivity.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    MailChimp Integration
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 py-5 px-6 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          Mailchimp is a leading email marketing platform that
-                          helps you design, automate, and manage your email
-                          campaigns.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Brevo Integration
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 py-5 px-6 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          Brevo is an email marketing tool for designing,
-                          automating, and managing campaigns easily.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Email Sequence
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 py-5 px-6 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          Send a strategic automated email campaign to
-                          effectively engage your prospects.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Create a Coach Public Profile
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 py-5 px-6 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          It allows you to develop a web page to establish your
-                          public profile. Use it to display your expertise,
-                          certifications, and accomplishments to attract
-                          potential clients.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Visibility on Profile Listing Page
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 py-5 px-6 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          It allows you to display your profile on the profile
-                          listing page, allowing prospects to discover and
-                          connect with you.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    Remove CoachPodium Branding
-                    <span
-                      class="inline-block ml-1 cursor-pointer relative hoverElement align-middle"
-                    >
-                      <Tooltip />
-                      <span
-                        class="invisible z-10 absolute -left-[28px] -translate-y-[30px] w-max max-w-[300px] shadow-9 py-5 px-6 hoveringElement bg-white text-base-500 text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg transition-all duration-300 block"
-                      >
-                        <span
-                          class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-white"
-                        ></span>
-                        <span>
-                          It allows you to remove the &quot;Powered by
-                          CoachPodium&quot; label from the assessment page.
-                        </span>
-                      </span>
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    24/7 Email support
-                  </li>
-                </ul>
-              </div>
-              <div class="text-center relative">
-                <div class="px-5">
-                  <button
-                    type="button"
-                    class="rounded-lg mt-3 w-full border shadow-1 border-primary-500 text-sm bg-primary-500 cursor-pointer font-semibold text-white hover:bg-transparent hover:text-primary-500 py-3 px-8 text-center"
-                    :disabled="useAuth.user.subscription ? '' : 'disabled'"
-                  >
-                    Sign Up Now
-                  </button>
-                </div>
-
-                <ul class="mt-6">
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Create Create Wheel of Life Assessment</span
-                    >
-                    Unlimited
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Submissions / Prospects Across all Assessments
-                    </span>
-                    10
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Email Opt-in / Lead Capture
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Call to Action (CTA) on Assessment Result Page
-                    </span>
-                    <span
-                      class="inline-flex items-center justify-center w-5 h-5 text-alert-green"
-                    >
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Branding Customization
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Export Email
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-red">
-                      <CrossCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Zapier Integration
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-red">
-                      <CrossCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >MailChimp Integration
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-red">
-                      <CrossCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Brevo Integration
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-red">
-                      <CrossCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Email Sequence
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-red">
-                      <CrossCircleSvg />
-                    </span>
-                  </li>
-
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Create a Coach Public Profile</span
-                    >
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Visibility on Profile Listing Page
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-red">
-                      <CrossCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Remove CoachPodium Branding
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-red">
-                      <CrossCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >24/7 Email support</span
-                    >
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                </ul>
-              </div>
-
-              <div
-                class="text-center relative rounded-2xl outline outline-2 outline-primary-500"
-              >
-                <span
-                  class="absolute w-[202px] -top-7 left-2/4 -translate-x-2/4 inline-block text-white text-xs font-medium px-3 py-0.5 rounded-2xl capitalize bg-primary-500"
-                  v-if="activePlan === starterPlans.annual_string"
-                  >You are currently on this plan
-                </span>
-                <h3 class="text-xl pt-5 pb-3 border-b border-light">
-                  {{ starterPlans.name }}
-                </h3>
-                <h4 class="text-4xl pt-4 pb-2">
-                  ${{ starterPlans.annual_charge }}
-                  <span class="text-sm font-medium text-base-300">/ month</span>
-                </h4>
-                <p class="font-medium text-sm">billed annually</p>
-                <div class="px-5">
-                  <a
-                    :href="`/${starterPlans.annual_string}/stripe/checkout`"
-                    class="rounded-lg mt-3 w-full border shadow-1 border-primary-500 text-sm bg-primary-500 cursor-pointer font-semibold text-white hover:bg-transparent hover:text-primary-500 py-3 px-8 text-center block"
-                    :class="useAuth.user.subscription ? 'disabled' : ''"
-                  >
-                    Get Started
-                    <span class="inline-block ml-2.5">
-                      <svg
-                        width="18"
-                        height="8"
-                        viewBox="0 0 18 8"
-                        fill="none"
-                        xmlns="http://www.w3.org/2000/svg"
-                      >
-                        <path
-                          d="M-1.31134e-07 3L14.175 3L12.6 1.4L14 -1.74846e-07L18 4L14 8L12.6 6.6L14.175 5L-2.18557e-07 5L-1.31134e-07 3Z"
-                          fill="currentcolor"
-                        />
-                      </svg>
-                    </span>
-                  </a>
-                </div>
-
-                <ul class="mt-6">
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Create Create Wheel of Life Assessment</span
-                    >
-                    Unlimited
-                  </li>
-                  <li
-                    class="font-medium text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Submissions / Prospects Across all Assessments
-                    </span>
-                    Unlimited
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Email Opt-in / Lead Capture
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Call to Action (CTA) on Assessment Result Page
-                    </span>
-                    <span
-                      class="inline-flex items-center justify-center w-5 h-5 text-alert-green"
-                    >
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Branding Customization
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Export Email
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Zapier Integration
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >MailChimp Integration
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Brevo Integration
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Email Sequence</span
-                    >
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Create a Coach Public Profile</span
-                    >
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Visibility on Profile Listing Page
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >Remove CoachPodium Branding
-                    </span>
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                  <li
-                    class="font-medium flex items-center justify-center text-sm py-[22px] px-[24px] odd:bg-base-150"
-                  >
-                    <span
-                      class="font-medium text-sm text-base-300 mr-2 tablet-lg:hidden"
-                      >24/7 Email support</span
-                    >
-                    <span class="inline-flex w-5 h-5 text-alert-green">
-                      <CheckedCircleSvg />
-                    </span>
-                  </li>
-                </ul>
-              </div>
-            </div>
-          </div>
-
-          <p class="mt-6 max-w-[588px] font-medium text-center mx-auto">
-            Reach out to our
-            <a
-              href="#"
-              target="_blank"
-              class="text-primary-500 underline hover:text-primary-500 underline-offset-4 hover:underline-offset-[6px] hover:underline"
-              >customer support</a
-            >
-            team with any questions you may have.
-          </p>
+          
         </div>
+
+      
+
+        <div class="border rounded-lg border-base-30 flex items-center justify-between py-3  px-4  mt-6">
+            <div class="flex items-center ">
+                <span class="inline-block mr-4">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="25"
+                        viewBox="0 0 24 25"
+                        fill="none"
+                    >
+                        <g clip-path="url(#clip0_4181_2560)">
+                            <path
+                                d="M12 0.133545L11.43 0.403545L0.93 4.81354L0 5.20355V6.13354C0 11.1135 2.01 15.4935 4.41 18.7035C5.61 20.2935 6.9 21.6135 8.16 22.5435C9.42 23.4735 10.65 24.1335 12 24.1335C13.38 24.1335 14.58 23.4735 15.84 22.5435C17.1 21.6135 18.39 20.2935 19.59 18.7035C21.99 15.4935 24 11.1135 24 6.13354V5.20355L23.07 4.81354L12.57 0.403545L12 0.133545ZM12 3.40354V21.1335C11.88 21.1335 11.01 20.9235 10.02 20.2035C9.03 19.4835 7.89 18.3135 6.84 16.9335C4.70935 14.0682 3.43974 10.6548 3.18 7.09354L12 3.43355V3.40354Z"
+                                fill="#12B76A"
+                            />
+                        </g>
+                        <defs>
+                            <clipPath id="clip0_4181_2560">
+                                <rect
+                                    width="24"
+                                    height="24"
+                                    fill="white"
+                                    transform="translate(0 0.133545)"
+                                />
+                            </clipPath>
+                        </defs>
+                    </svg>
+                </span>
+                <span class="text-lg font-semibold ">Secure payments provided by</span>
+                <img class="ml-2" src="/images/dimstripe.png" alt="">
+            </div>
+            <figure>
+                <img src="/images/payment-support.png" alt="">
+            </figure>
+        </div>
+
+        <div class="text-center mt-8">
+            <a href="" class="underline-offset-4  font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90"> View Comparison Table</a>
+        </div>
+        <h2 class="text-center relative before:content-[''] mt-12 before:absolute before:top-4 before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:z-[0]"><span class="bg-white relative text-3xl inline-block px-6">All Plans Include:</span></h2>
+        <div class="mt-6 grid gap-5 grid-cols-3">
+            <div class="">
+                <ul class="space-y-4">
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>SEO Settings </li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Website </li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Unlimited Posts </li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Unlimited Pages </li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Redirection </li>
+                </ul>
+
+            </div>
+            <div class="">
+                <ul class="space-y-4">
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Custom Scripts </li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Custom CSS</li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Payment Gateways</li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Site Builder </li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Email Notifications </li>
+                </ul>
+
+            </div>
+            <div class="">
+                <ul class="space-y-4">
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Custom Domain </li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Translation</li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Group Discount</li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Tour Add-ons</li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>reCaptcha Integration</li>
+                </ul>
+
+            </div>
+        </div>
+    </div>
 </template>
