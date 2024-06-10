@@ -303,3 +303,10 @@ blockquote {
     font-size: 14px;
 }
 //end css for simple image
+// sticky menu
+.is_sticky {
+    position: sticky;
+    top: 0;
+    z-index: 99999;
+    
+}
