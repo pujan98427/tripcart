@@ -21,6 +21,7 @@ class PaymentPlanResource extends JsonResource
             'monthly_charge' => $this->monthly_charge,
             'annual_string' => $this->annual_stripe_string,
             'annual_charge' => $this->annual_charge,
+            'features' => $this->features
         ];
     }
 }

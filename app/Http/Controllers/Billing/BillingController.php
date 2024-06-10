@@ -14,7 +14,7 @@ class BillingController extends Controller
         $subscription = auth()->user()->subscriptions()->active()->latest()->first();
         return response()->json([
             'active_plan' => $subscription ? $subscription->name : null,
-            'plans' => PaymentPlanResource::collection(PaymentPlan::all())
+            'plans' => PaymentPlanResource::collection(PaymentPlan::orderBy('plan_order')->get())
         ], 200);
     }
 }

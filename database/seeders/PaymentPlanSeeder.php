@@ -29,6 +29,7 @@ class PaymentPlanSeeder extends Seeder
                     'annual_stripe_string' => 'starter_annual',
                     'annual_charge' => '9',
                     'annual_price_key' => 'price_1MvwIoA2ufBBpFciZcrXd3OK',
+                    'plan_order'=> 1,
                     'features' =>
                     [
                         [
@@ -59,6 +60,7 @@ class PaymentPlanSeeder extends Seeder
                     'annual_stripe_string' => 'standard_annual',
                     'annual_charge' => '9',
                     'annual_price_key' => 'price_1MvwIoAnufBBpFciZcrXd3OK',
+                    'plan_order'=> 2,
                     'features' =>
                     [
                         [
@@ -93,6 +95,7 @@ class PaymentPlanSeeder extends Seeder
                     'annual_stripe_string' => 'pro_annual',
                     'annual_charge' => '9',
                     'annual_price_key' => 'price_1MvwIoApufBBpFciZcrXd3OK',
+                    'plan_order'=> 3,
                     'features' =>
                     [
                         [
