@@ -7,11 +7,20 @@ import { reactive, ref } from "vue";
 import { useGalleryStore } from "@/store/gallery.store.ts";
 import { createToaster } from "@/toast";
 
+const props = defineProps({
+    selectMultiple: {
+        type: Boolean,
+        default(){
+            return false;
+        }
+    }
+});
 const filesArray = ref([]);
 const progressArray = reactive([]);
 const cancelArray = reactive([]);
 const canceledIndex = reactive([]);
 let uploadErrors = reactive([]);
+let uploadedImages = reactive([]);
 const imageUrls = ref([]);
 const ImageValidationErrors = ref({});
 const upload_in_progress = ref(false);
@@ -21,6 +30,7 @@ const fileInput = ref(null);
 const store = useGalleryStore();
 const toast = createToaster();
 
+const emits = defineEmits(["fileUploaded"]);
 const dropImagesGallery = ($event) => {
     imageDrop($event);
     uploadFilesInGallery();
@@ -77,7 +87,10 @@ const uploadFilesInGallery = async () => {
             };
 
             try {
-                await store.dispatchUploadGalleryImages(formData, config);
+                const response = await store.dispatchUploadGalleryImages(formData, config);
+                if(response){
+                    uploadedImages.push(response.data.data);
+                }
             } catch (error) {
                 uploadErrors[index] = error.response.data.message;
             }
@@ -87,6 +100,7 @@ const uploadFilesInGallery = async () => {
             await store.dispatchGetGalleryImages();
             ImageValidationErrors.value = {};
             toast.success("Upload complete.");
+            emits("fileUploaded", uploadedImages);
         });
     }catch (error){
         console.log("Error uploading files", error.message);
@@ -97,7 +111,6 @@ const previewImagesGallery = () => {
     previewImages();
     uploadFilesInGallery();
 };
-
 
 const previewImages = () => {
     upload_in_progress.value = true;
@@ -119,7 +132,7 @@ const previewImages = () => {
     <form @submit.prevent="uploadFilesInGallery">
         <div class="">
             <div class="mt-8">
-                <input id="gallery-upload" ref="fileInput" type="file" name="gallery-upload" accept="image/*" style="display: none" multiple @change="previewImagesGallery" />
+                <input id="gallery-upload" ref="fileInput" type="file" name="gallery-upload" accept="image/*" style="display: none" :multiple="props.selectMultiple" @change="previewImagesGallery" />
 
                 <label for="gallery-upload" @dragover.prevent="() => {}"
                        @dragleave.prevent="() => {}" @drop.prevent="dropImagesGallery($event)">

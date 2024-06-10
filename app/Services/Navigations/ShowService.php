@@ -180,7 +180,7 @@ class ShowService
                                 'name' => $lastMenu->name,
                                 'custom_link' => $lastMenu->custom_link,
                                 'gid' => $lastMenu->general_id,
-                                'link' => $this->nullToSlugChanger($this->slugged[md5($lastMenu->resource_type . '-' . $lastMenu->resource_id)], $lastMenu->initial_slug),
+                                'link' => $lastMenu->initial_slug ? $this->nullToSlugChanger($this->slugged[md5($lastMenu->resource_type . '-' . $lastMenu->resource_id)], $lastMenu->initial_slug): null,
                                 'links' => []
                             ];
                         })
@@ -207,17 +207,19 @@ class ShowService
                 'name' => $menu->name,
                 'gid' => $menu->general_id,
                 'custom_link' => $menu->custom_link,
-                'link' => $this->linkProvider($menu, $linkService, $homePath),
+                'link' => $menu->initial_slug?$this->linkProvider($menu, $linkService, $homePath):null,
                 'links' => $menu->submenus->map(function ($secondMenu) use ($linkService, $homePath) {
                     return [
                         'name' => $secondMenu->name,
                         'gid' => $secondMenu->general_id,
-                        'link' => $this->linkProvider($secondMenu, $linkService, $homePath),
+                        'link' => $secondMenu->initial_slug?$this->linkProvider($secondMenu, $linkService, $homePath):null,
+                        'custom_link' => $secondMenu->custom_link,
                         'links' => $secondMenu->submenus->map(function ($lastMenu) use ($linkService, $homePath) {
                             return [
                                 'name' => $lastMenu->name,
                                 'gid' => $lastMenu->general_id,
-                                'link' => $this->linkProvider($lastMenu, $linkService, $homePath),
+                                'custom_link' => $lastMenu->custom_link,
+                                'link' => $lastMenu->initial_slug?$this->linkProvider($lastMenu, $linkService, $homePath):null,
                                 'links' => []
                             ];
                         })

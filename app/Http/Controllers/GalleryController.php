@@ -18,8 +18,8 @@ class GalleryController extends Controller
     public function uploadImage(ImageGalleryRequest $request): JsonResponse
     {
         if ($request->hasfile('images')) {
-            GalleryService::storeBlobImages($request);
-            return ApiResponse::success([], 'Files uploaded successfully.');
+            $image = GalleryService::storeBlobImages($request);
+            return ApiResponse::successObject(new GalleryResource($image), 'Files uploaded successfully.');
         }
         return ApiResponse::error([], 'Could not upload files.');
     }
