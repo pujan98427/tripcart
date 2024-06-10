@@ -1,54 +1,4 @@
-@push("styles")
-    <style>
-        .has-children:hover > .sub-menu {
-            opacity: 1;
-            visibility: visible;
-        }
 
-        .desktop-menu ul ul {
-            left: 100%;
-            right: auto;
-            top: 0;
-        }
-
-        .mobile-menu,
-        .mobile-menu ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .mobile-menu ul {
-            margin-left: 15px;
-            transition: max-height 0.3s ease-in-out;
-        }
-
-        .mobile-menu ul ul {
-            margin-left: 15px;
-            transition: max-height 0.3s ease-in-out;
-        }
-
-        .mobile-menu li ul {
-            max-height: 0 !important;
-            transition: max-height 0.5s ease-in-out;
-            animation-iteration-count: infinite;
-            animation-direction: alternate;
-        }
-
-        .mobile-menu ul ul ul {
-            margin-left: 15px;
-            transition: max-height 0.3s ease-out;
-        }
-
-        .mobile-menu .sub-menu.show-list {
-            max-height: 500px !important;
-            transition: max-height 0.5s ease-in-out;
-            animation-iteration-count: infinite;
-            animation-direction: alternate;
-        }
-    </style>
-@endpush
 @section('meta')
     <link rel="icon" type="image/png" sizes="32x32" href="{{ $siteFavicon }}">
 @endsection
@@ -82,7 +32,7 @@
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4 py-5">
                 @if ($siteLogo || $siteTitle || $siteTagline)
-                    <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" />
+                    <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
                 @endif
                 <div class="flex items-center gap-4">
                     @if ($contact_email || $contact_phone)
@@ -108,6 +58,7 @@
             <livewire:header.mobile-navigation
                 :mobileNavigations="$navigations"
                 :site_logo="$siteLogo"
+                :site_logo_width="$siteLogoWidth"
                 :site_title="$siteTitle"
                 :site_tagline="$siteTagline"
                 :show_site_title="$showSiteTitle"
