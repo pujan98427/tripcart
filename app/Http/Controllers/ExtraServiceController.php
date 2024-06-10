@@ -46,13 +46,17 @@ class ExtraServiceController extends Controller
         foreach ($request->serviceItems as $item) {
             $slug = Str::slugify(ExtraServiceItem::class, $item['title']);
 
-            auth()->user()?->extra_service_items()->create([
+            $serviceItem = auth()->user()?->extra_service_items()->create([
                 'extra_service_id' => $extraService->id,
                 'title' => $item['title'],
                 'slug' => $slug,
                 'price' => $item['price'],
                 'description' => $item['description'],
             ]);
+
+            if (isset($item['gallery_id']) && !empty($item['gallery_id'])) {
+                GalleryService::storeGalleryAssociations($item['gallery_id'], $serviceItem->id, ExtraServiceItem::class);
+            }
         }
 
         return ApiResponse::success([

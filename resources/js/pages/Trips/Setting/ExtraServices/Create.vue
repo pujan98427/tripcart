@@ -16,12 +16,14 @@ import AddSvg from "@/svgs/AddSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getCurrency, saveExtraService } from "@/services/trip";
 import UploadSvg from "@/svgs/UploadSvg.vue";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
 
 const router = useRouter();
 const toast = createToaster();
 const useAuth = useAuthStore();
 const formData = ref<extraServiceItemInterface>([]);
 const currency = ref("");
+const serviceIndex = ref("");
 
 interface ExtraServiceInterface {
     title: string;
@@ -66,12 +68,26 @@ const extraServiceItemValidationErrors = ref<extraServiceItemValidationError>({
 
 const addExtraService = (): void => {
     formData.value.push({
+        gallery_id:"",
+        image:"",
         title: "",
         price: "",
         description: "",
     });
 };
-
+function selectThisImage(image, socialType = null) {
+    formData.value[serviceIndex.value].gallery_id=image.id;
+    formData.value[serviceIndex.value].image=image.path;
+}
+const deleteImage= async (index): void => {
+    try{
+        formData.value[index].gallery_id=null;
+        formData.value[index].image=null;
+        toast.success("Deleted Successfully");
+    }catch (error) {
+        toast.error("Error while deleting extra service item");
+    }
+}
 const getCurrencies = async () => {
     try{
         const response = await getCurrency();
@@ -199,22 +215,24 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
                                     >
                                     <td class="px-6 py-4 text-sm">
-                                        <div
-                                                class="rounded-lg  cursor-pointer text-center  w-full"
-                                                
-                                            >
-                                                <span
-                                                    class="inline-block text-center text-primary-100"
-                                                >
-                                                    <UploadSvg />
-                                                </span>
-                                                <p class="text-sm">
-                                                    <span
-                                                        class="font-semibold text-primary-100"
-                                                        >Click to upload</span
-                                                    >
-                                                </p>
+                                        <div class="w-16 h-16 overflow-hidden group rounded-lg relative" v-if="service?.image">
+                                                <img  class="w-full h-full " :src="service.image" alt="" srcset="">
+                                                <span @click="deleteImage(index, service.image_id)" class="absolute opacity-0 group-hover:opacity-100  transition-all duration-300 ease-in-out top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 bg-white rounded-full p-1 text-alert-red hover:text-alert-red/90 cursor-pointer"><DeleteSvg  /></span>
                                             </div>
+                                            <div v-else
+                                                    class="rounded-lg  cursor-pointer text-center  w-full"
+                                                    @click="$refs.featuredImage.openDialog(); serviceIndex = index"
+                                                >
+                                                    <span
+                                                        class="inline-block text-center text-primary-100"
+                                                    >
+                                                        
+                                                        <UploadSvg />
+                                                    </span>
+                                                    <p class="text-sm">
+                                                        <span class="font-semibold text-primary-100"> Click to upload </span>
+                                                    </p>
+                                                </div>
                                     </td>
                                         <td
                                             class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
@@ -326,6 +344,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                 </div>
             </section>
         </main>
+        <select-file ref="featuredImage" title="Featured Image apple" @file-selected="selectThisImage"/>
     </layout>
 </template>
 <style>
