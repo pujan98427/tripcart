@@ -11,9 +11,11 @@ import Button from "@/components/Button.vue";
 import TheNestedDraggable from "./component/TheNestedDraggable.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import Subdued from "@/components/Subdued.vue";
+import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 import { getNavigationList, saveMenu } from "@/services/navigation";
 
+const router = useRouter();
 const asyncOffcanvas = defineAsyncComponent(
     () => import("@/pages/Navigation/component/TheOffcanvas.vue"),
 );
@@ -163,6 +165,10 @@ async function storeMenu(): void {
             items: menuItems.value,
         };
         const response = await saveMenu(formData);
+        router.push({
+            name: "navigation-update",
+            params: { slug: response.data.slug },
+        });
         toast.success("Menu saved successfully");
     }catch (e){
         toast.error("Unable to fetch items please save your seo first.");

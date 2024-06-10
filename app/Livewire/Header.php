@@ -106,9 +106,13 @@ class Header extends Component
                 ->where('slug', $this->menu_id)
                 ->where('agency_id', $agency->id)
                 ->first(['title', 'id']);
-            $showService = new NavigationShowService($menu->menus);
-            $slugs = $showService->flatten()->group()->slugify($agency->user_id)->generate();
-            $this->navigations = $slugs;
+            if ($menu) {
+                $showService = new NavigationShowService($menu->menus);
+                $slugs = $showService->flatten()->group()->slugify($agency->user_id)->generate();
+                $this->navigations = $slugs;
+            }else{
+                $this->navigations = $navigations;
+            }
         }
         $this->componentIndex = base64_encode(strval($userPageBlock? $userPageBlock->id:'104812'));
     }

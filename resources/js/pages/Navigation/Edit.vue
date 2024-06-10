@@ -168,6 +168,7 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
             name: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].name,
             link: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].link,
             gid: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].gid,
+            custom_link: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].custom_link,
         };
     }
 
@@ -182,6 +183,9 @@ function updateImplementation(arrayIndexes: Array<number | string>): void {
             gid: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[
                 arrayIndexes[2]
                 ].gid,
+            custom_link: menuItems.value[arrayIndexes[0]].links[arrayIndexes[1]].links[
+                arrayIndexes[2]
+                ].custom_link,
         };
     }
 
