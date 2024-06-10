@@ -3,6 +3,7 @@ import { reactive } from "vue";
 
 interface PropsInterface {
     site_logo: string;
+    site_logo_width: string;
     site_title: string;
     site_tagline: string;
     show_title: boolean;
@@ -12,10 +13,12 @@ interface PropsInterface {
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     site_logo: "/images/TravelSassLogoMain.svg",
+    site_logo_width: "120",
     site_title: "Travel SaaS",
     site_tagline: "Awesome Site",
     show_title: false,
     show_tagline: false,
+    centered: false,
 });
 </script>
 <template>
@@ -26,7 +29,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                 class="mx-auto w-full"
                 height="56"
                 :src="props.site_logo"
-                width="246"
+                :width="props.site_logo_width"
             />
         </a>
         <div class="">

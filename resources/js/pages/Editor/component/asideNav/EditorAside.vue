@@ -969,7 +969,7 @@ function removeImage(block) {
                                         :tooltips="false"
                                         :name="block.name"
                                         :min="3"
-                                        :max="12"
+                                        :max="block.max?block.max:12"
                                         :step="3"
                                     ></Slider>
                                     <div
