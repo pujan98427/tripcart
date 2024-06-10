@@ -17,10 +17,10 @@ import { createToaster } from "@/toast";
 
 const toast = createToaster();
 const enabledFeatures = ref({
-    redirection: false,
-    custom_script: false,
-    custom_css: false,
-    recaptcha: false,
+    redirection: true,
+    custom_script: true,
+    custom_css: true,
+    reCaptcha: true,
 });
 
 onMounted(() => {
@@ -34,9 +34,9 @@ async function getFeaturesStatus() {
     } catch (error) {}
 }
 
-async function changeStatus(section) {
+async function changeStatus(section, value) {
     try {
-        const response = await updateStatus({ section: section });
+        const response = await updateStatus({ section: section, value: value });
         if (response) {
             toast.success(response.data.message);
         }
@@ -45,8 +45,8 @@ async function changeStatus(section) {
     }
 };
 
-const updateFeatureStatus = (section) => {
-    changeStatus(section);
+const updateFeatureStatus = (section, value) => {
+    changeStatus(section, value);
 };
 
 </script>
@@ -79,8 +79,8 @@ const updateFeatureStatus = (section) => {
                                 <div class="border-t border-base-30 "></div>
                                 
                                 <div class="flex items-center justify-between p-4">
-                                    <SwitchToggle v-model="enabledFeatures.redirection" @update:model-value="updateFeatureStatus('redirect')" /> 
-                                    <router-link :to="{ name: 'redirection' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <SwitchToggle v-model="enabledFeatures.redirection" @update:model-value="updateFeatureStatus('redirect', enabledFeatures.redirection)" /> 
+                                    <router-link v-if="enabledFeatures.redirection" :to="{ name: 'redirection' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
                                 </div>
                             </div>
                             <!-- //Custom Scripts -->
@@ -93,8 +93,8 @@ const updateFeatureStatus = (section) => {
                                 <div class="border-t border-base-30 "></div>
                                 
                                 <div class="flex items-center justify-between p-4">
-                                    <SwitchToggle v-model="enabledFeatures.custom_script" @update:model-value="updateFeatureStatus('custom_script')" />
-                                    <router-link :to="{ name: 'custom-scripts' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <SwitchToggle v-model="enabledFeatures.custom_script" @update:model-value="updateFeatureStatus('custom_script', enabledFeatures.custom_script)" />
+                                    <router-link v-if="enabledFeatures.custom_script" :to="{ name: 'custom-scripts' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
 
                                 </div>
                             </div>
@@ -108,8 +108,8 @@ const updateFeatureStatus = (section) => {
                                 <div class="border-t border-base-30 "></div>
                                 
                                 <div class="flex items-center justify-between p-4">
-                                    <SwitchToggle v-model="enabledFeatures.custom_css" @update:model-value="updateFeatureStatus('custom_css')" /> 
-                                    <router-link :to="{ name: 'custom-css' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <SwitchToggle v-model="enabledFeatures.custom_css" @update:model-value="updateFeatureStatus('custom_css', enabledFeatures.custom_css)" /> 
+                                    <router-link v-if="enabledFeatures.custom_css" :to="{ name: 'custom-css' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
                                 </div>
                             </div>
                             
@@ -123,8 +123,8 @@ const updateFeatureStatus = (section) => {
                                 <div class="border-t border-base-30 "></div>
                                 
                                 <div class="flex items-center justify-between p-4">
-                                    <SwitchToggle v-model="enabledFeatures.reCaptcha" @update:model-value="updateFeatureStatus('reCaptcha')" /> 
-                                    <router-link :to="{ name: 'recaptcha' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <SwitchToggle v-model="enabledFeatures.reCaptcha" @update:model-value="updateFeatureStatus('reCaptcha', enabledFeatures.reCaptcha)" /> 
+                                    <router-link v-if="enabledFeatures.reCaptcha" :to="{ name: 'recaptcha' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
                                 </div>
                             </div>
 

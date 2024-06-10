@@ -112,37 +112,27 @@ class FeatureController extends Controller
             ], 404);
         }
 
-        $dbField = '';
-        $value = '';
-        switch($request->section){
-            case 'redirect': 
-                $dbField = 'is_redirection_enabled';
-                $value = auth()->user()->feature ? !auth()->user()->feature->is_redirection_enabled : true;
-                break;
-            case 'custom_script':
-                $dbField = 'is_custom_script_enabled';
-                $value = auth()->user()->feature ? !auth()->user()->feature->is_custom_script_enabled : true;
-                break;
-            case 'custom_css':
-                $dbField = 'is_custom_css_enabled';
-                $value = auth()->user()->feature ? !auth()->user()->feature->is_custom_css_enabled : true;
-                break;
-            case 'reCaptcha':
-                $dbField = 'is_reCaptcha_enabled';
-                $value = auth()->user()->feature ? !auth()->user()->feature->is_reCaptcha_enabled : true;
-                break;
-            default: 
-                break;
-        }
+        $sections = [
+            'redirect' => 'is_redirection_enabled',
+            'custom_script' => 'is_custom_script_enabled',
+            'custom_css' => 'is_custom_css_enabled',
+            'reCaptcha' => 'is_reCaptcha_enabled',
+        ];
         
-        auth()->user()->feature()->updateOrCreate([
-            'user_id' => auth()->id(),
-            'agency_id' => $agencyId,
-                    ], [
-            'user_id' => auth()->id(),
-            'agency_id' => $agencyId,
-            $dbField => $value,
-        ]);
+        $dbField = $sections[$request->section] ?? null;
+
+        if($dbField){
+            auth()->user()->feature()->updateOrCreate([
+                'user_id' => auth()->id(),
+                'agency_id' => $agencyId,
+                        ], [
+                'user_id' => auth()->id(),
+                'agency_id' => $agencyId,
+                $dbField => $request->value,
+            ]);
+        } else{
+            return ApiResponse::error([], "Section not found");
+        }
 
         return ApiResponse::success([], "Status updated successfully");
     }
