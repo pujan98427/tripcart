@@ -39,7 +39,7 @@ class GalleryService
         return "";
     }
 
-    public static function storeBlobImages(Request $request): void
+    public static function storeBlobImages(Request $request)
     {
         foreach ($request->file('images') as $image) {
 
@@ -65,7 +65,7 @@ class GalleryService
                 imagewebp($im, $new_webp, 50);
             }
             $imageHash = self::getImageHash($imageName);
-            Gallery::create([
+            $image = Gallery::create([
                 'image' => $imageName,
                 'user_id' => auth()->id(),
                 'title' => $originalName,
@@ -76,6 +76,8 @@ class GalleryService
                 'full_path' => $fullPath,
                 'blur_hash' => $imageHash,
             ]);
+
+            return $image;
         }
     }
 

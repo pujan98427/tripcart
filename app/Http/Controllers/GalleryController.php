@@ -6,6 +6,7 @@ use App\Http\Requests\GalleryInfoRequest;
 use App\Http\Requests\ImageGalleryRequest;
 use App\Http\Resources\GalleryResource;
 use App\Models\Gallery;
+use App\Models\Galleryable;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
@@ -17,8 +18,8 @@ class GalleryController extends Controller
     public function uploadImage(ImageGalleryRequest $request): JsonResponse
     {
         if ($request->hasfile('images')) {
-            GalleryService::storeBlobImages($request);
-            return ApiResponse::success([], 'Files uploaded successfully.');
+            $image = GalleryService::storeBlobImages($request);
+            return ApiResponse::successObject(new GalleryResource($image), 'Files uploaded successfully.');
         }
         return ApiResponse::error([], 'Could not upload files.');
     }
@@ -50,6 +51,13 @@ class GalleryController extends Controller
     public function deleteImage($id): JsonResponse
     {
         Gallery::where('user_id', auth()->id())->where('id', $id)->first()->delete();
+        return ApiResponse::noContent();
+    }
+    public function deletegalleryableImage($id): JsonResponse
+    {
+        if($galleryable = Galleryable::find($id)){
+            $galleryable->delete();
+        }
         return ApiResponse::noContent();
     }
 

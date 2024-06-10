@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources;
 
+use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -14,18 +15,30 @@ class ExtraServiceResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return [
-            'extra_service_items'=> $this->extra_service_items->map(function ($items) {
-                return [
-                    'title' => $items->title,
-                    'description' => $items->description,
-                    'price' => $items->price,
-                ];
+        $data = [
+            'extra_service_items' => $this->extra_service_items->transform(function ($item) {
+                $defaultImage = $item->defaultImage;
+                $image = optional(optional($defaultImage)->image)->image;
+                $gallery_id = optional(optional($defaultImage)->image)->id;
+                return array_merge(
+                    [
+                        'title' => $item->title,
+                        'description' => $item->description,
+                        'price' => $item->price
+                    ],
+                    [
+                        'image' => $image ? GalleryService::getFullImagePath($image) : null,
+                        'gallery_id' => $gallery_id,
+                        'image_id' => optional($defaultImage)->id,
+                    ]
+                );
             }),
             'title' => $this->title,
             'slug' => $this->slug,
-            'status'=>$this->status
+            'status' => $this->status
         ];
-
+        $firstImageRecord = collect($data['extra_service_items'])->whereNotNull('image')->first();
+        $data['image'] = $firstImageRecord ? $firstImageRecord['image'] : null;
+        return $data;
     }
 }
