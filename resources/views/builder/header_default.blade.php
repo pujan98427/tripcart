@@ -2,7 +2,7 @@
 @section('meta')
     <link rel="icon" type="image/png" sizes="32x32" href="{{ $siteFavicon }}">
 @endsection
-<header id="userBlockLayout-{{$componentIndex}}" class="relative site-header" >
+<header id="userBlockLayout-{{$componentIndex}}" class="relative site-header" x-ref="header" >
     <style>
         [id="userBlockLayout-{{$componentIndex}}"] {
                 --siteTitleFontSize:{{ $siteTitleFont }};
@@ -96,6 +96,6 @@
                 :social_icons="$social_icons"
                 :social_icon_urls="$social_icon_urls"
             />
-        </x-sticky-header>
-    @endif
+            </x-sticky-header>
+        @endif
 </header>
