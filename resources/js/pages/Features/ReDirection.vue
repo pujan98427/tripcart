@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import TableLoader from "@/components/TableLoader.vue";
-import ValidationError from '@/components/ValidationError.vue';
+import ValidationError from "@/components/ValidationError.vue";
 import { useRouter } from "vue-router";
 import Header from "@/components/Header.vue";
 import Layout from "@/layouts/Layout.vue";
@@ -17,11 +17,11 @@ import DeleteModal from "@/components/DeleteModal.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
-import { ref, onMounted } from "vue";
+import { ref, onMounted, computed } from "vue";
 import {
     getFeature,
     storeFeature,
-    deleteRedirection,
+    deleteMultiRedirection,
 } from "@/services/features/index.ts";
 import { createToaster } from "@/toast";
 
@@ -32,7 +32,8 @@ const redirection = ref({
     to: "",
     type: "",
 });
-
+const showDeleteModal = ref(false);
+const isAllSelected = ref(false);
 const addBtnLabel = ref("Add Redirection");
 
 const redirectionValidation = ref({
@@ -49,21 +50,40 @@ const redirectionTypes = [
     { name: "307 - Temporary Redirect", value: "307" },
     { name: "308 - Permanent Redirect", value: "308" },
 ];
+const checkedIndex = ref([]);
 
 onMounted(() => {
     getRedirections();
-    currentIndex.value = allRedirections.value.length;
 });
 
 async function getRedirections() {
     try {
         const response = await getFeature();
-        allRedirections.value =
-            response.data.redirection ?? allRedirections.value;
+        allRedirections.value = response.data.redirection ?? allRedirections.value;
+        currentIndex.value = allRedirections.value.length;
     } catch (error) {}
 }
 
+const resetData = () => {
+    redirection.value = {
+        from: "",
+        to: "",
+        type: "",
+    };
+    redirectionValidation.value = {
+        from: [],
+        to: [],
+        type: [],
+    };
+    addBtnLabel.value = "Add Redirection";
+    checkedIndex.value = [];
+};
+
 async function addRedirection() {    
+    if (!redirection.value.from) {
+        redirectionValidation.value.from = ["The from field is required"];
+        return;
+    }
     try {
         const response = await storeFeature({
             redirection: redirection.value,
@@ -85,20 +105,6 @@ async function addRedirection() {
     }
 }
 
-const resetData = () => {
-    redirection.value = {
-        from: "",
-        to: "",
-        type: "",
-    };
-    redirectionValidation.value = {
-        from: [],
-        to: [],
-        type: [],
-    };
-    addBtnLabel.value = "Add Redirection";
-};
-
 const checkIndex = () => {
     allRedirections.value.map((redirect) => {
         if(redirect.from === redirection.value.from ){
@@ -112,19 +118,60 @@ const updateRedirectionData = (index) => {
     redirection.value = allRedirections.value[index];
 };
 
-async function deleteOneRedirection(redirect, index) {
+async function deleteMultipleRedirection() {
+    let multiRedirects = [];
+    checkedIndex.value.forEach((index) => {
+        multiRedirects.push(allRedirections.value[index].from);
+    });
     try {
-        const response = await deleteRedirection(redirect);
-        allRedirections.value.splice(index,1);
+        const response = await deleteMultiRedirection(multiRedirects);
+        checkedIndex.value.sort((a, b) => b - a).forEach((index) => {
+            allRedirections.value.splice(index, 1);
+        });
         resetData();
+        currentIndex.value = allRedirections.value.length;
+        showDeleteModal.value = !showDeleteModal.value;
         toast.success("Deleted successfully");
     } catch (error) {
-        toast.error("Error while adding deleting redirection");
+        toast.error("Error while deleting redirection");
     }
 };
-const deleteSingleRedirection = (index) => {
-    currentIndex.value = index;
-    deleteOneRedirection(allRedirections.value[index].from, index);
+
+const initiateDelete = (hasIndex = false, index = 0) => {
+    if(hasIndex){
+        checkedIndex.value.push(index);
+    }
+    showDeleteModal.value = !showDeleteModal.value;
+};
+
+const redirectionDelete = () => {
+    deleteMultipleRedirection();
+};
+
+const cancelDelete = () => {
+    showDeleteModal.value = false;
+    currentIndex.value = allRedirections.value.length;
+    isAllSelected.value = false;
+    checkedIndex.value = [];
+};
+
+const checkAllRedirections = () => {
+    isAllSelected.value = !isAllSelected.value;
+
+    if (isAllSelected.value == true) {
+        checkedIndex.value = allRedirections.value.map((redirect, index) => index);
+    } else {
+        checkedIndex.value = [];
+    }
+};
+
+const isAllChecked = computed(() => {
+    return checkedIndex.value.length === allRedirections.value?.length;
+});
+
+const cancelDeleteSelected = () => {
+    checkedIndex.value = [];
+    isAllSelected.value = false;
 };
 
 </script>
@@ -248,13 +295,15 @@ const deleteSingleRedirection = (index) => {
                                                     class="inline-flex items-center"
                                                 >
                                                     <input
+                                                        id="checkAllRedirections"
+                                                        v-model="isAllSelected"
                                                         class="hidden select-all-checkbox"
                                                         type="checkbox"
-                                                        id="checkAllPosts"
-                                                        
+                                                        :checked="isAllChecked"
+                                                        @click="checkAllRedirections"
                                                     />
                                                     <label
-                                                        for="checkAllPosts"
+                                                        for="checkAllRedirections"
                                                         class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                     ></label>
                                                 </span>
@@ -299,12 +348,12 @@ const deleteSingleRedirection = (index) => {
                                                         <span
                                                             class="inline-flex items-center"
                                                         >
-                                                            <input
-                                                                class="hidden simple-checkbox"
-                                                                type="checkbox"
-                                                            />
+                                                        <input
+                                                            :id="index.toString()" v-model="checkedIndex" :value="index.toString()" class="hidden simple-checkbox"
+                                                            type="checkbox"
+                                                        />
                                                             <label
-                                                            
+                                                                :for="index.toString()"
                                                                 class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                             ></label>
                                                         </span>
@@ -357,7 +406,7 @@ const deleteSingleRedirection = (index) => {
 
                                                         <span
                                                             class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
-                                                            @click="deleteSingleRedirection(index)"
+                                                            @click="initiateDelete(true, index)"
                                                         >
                                                             <DeleteSvg />
                                                             <span
@@ -374,18 +423,18 @@ const deleteSingleRedirection = (index) => {
                                             </tr>
                                         </template>
                                     </tbody>
-                                    <!-- <DeleteModal
+                                    <DeleteModal
                                         v-if="showDeleteModal"
-                                        @confirmDelete="confirmDelete"
+                                        @confirmDelete="redirectionDelete"
                                         @cancelDelete="cancelDelete"
-                                    /> -->
+                                    />
 
-                                    <!-- <MultiDelete
-                                        
-                                    
-                                        @deleteClicked="toggleDeleteModal"
+                                    <MultiDelete
+                                        v-if="checkedIndex.length > 0"
+                                        :image-ids="checkedIndex"
+                                        @deleteClicked="initiateDelete(false)"
                                         @deleteCancelled="cancelDeleteSelected"
-                                    ></MultiDelete> -->
+                                    ></MultiDelete>
                                 </table>
                             </div>
                         </template>

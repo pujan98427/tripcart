@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Resources\FeatureRedirectionResource;
 use App\Models\FeatureRedirection;
+use App\Response\ApiResponse;
 use Illuminate\Http\Request;
 
 class FeatureRedirectionController extends Controller
@@ -15,9 +16,13 @@ class FeatureRedirectionController extends Controller
         return response()->json(new FeatureRedirectionResource($redirections));
     }
 
-    public function delete(Request $request)
+    public function multiDelete(Request $request)
     {
-        $redirection = auth()->user()->feature->redirections()->where('from', $request->redirect)->first();
-        $redirection->delete();
+        foreach ($request->redirect as $redirect) {
+            $redirection = auth()->user()->feature->redirections()->where('from', $redirect)->first();
+            $redirection->delete();
+        }
+
+        return ApiResponse::success([], "Deleted Successfully");
     }
 }

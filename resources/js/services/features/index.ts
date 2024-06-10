@@ -15,7 +15,7 @@ export async function updateStatus(type)
     return await Api().post("/features/status", type);
 }
 
-export async function deleteRedirection(redirect)
+export async function deleteMultiRedirection(redirects)
 {
-    return await Api().post('/features/redirection/delete', { redirect: redirect });
+    return await Api().post("/features/redirection/multi-delete", { redirect: redirects });
 }

@@ -270,7 +270,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/', [FeatureController::class, 'index']);
     Route::post('/', [FeatureController::class, 'store']);
     Route::post('/status', [FeatureController::class, 'updateStatus']);
-    Route::post('/redirection/delete', [FeatureRedirectionController::class, 'delete']);
+    Route::post('/redirection/multi-delete', [FeatureRedirectionController::class, 'multiDelete']);
   });
 });
 
