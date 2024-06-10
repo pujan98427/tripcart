@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { onMounted, onUnmounted, ref } from "vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
 import SelectField from "@/components/SelectField.vue";
@@ -16,18 +16,20 @@ import messages from "@/lang/tripPrice.json";
 import ValidationError from "@/components/ValidationError.vue";
 import TheDerivedGroupDiscount from "@/pages/Trips/components/TheDerivedGroupDiscount.vue";
 import { useRoute, useRouter } from "vue-router";
-import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import { useAuthStore } from "@/store/useAuthStore";
-import { getCurrency, getTripPriceCategory } from "@/services/trip";
-
+import { checkTripExists, getCurrency, getTripPriceCategory } from "@/services/trip";
+import { useEventBus } from '@/eventBus';
+import { apiResourceStatus } from "@/store/apiResourceStatus";
+const apiResource = apiResourceStatus();
 const toast = createToaster();
 const useTrip = useTripStore();
+const { generalTrip } = storeToRefs(useTrip);
 const { t } = useLocalization("en", messages);
 const location = useRoute();
 const router = useRouter();
 const useAuth = useAuthStore();
 const currency = ref([]);
-
+const { onEvent } = useEventBus();
 /**
  * Pricing
  */
@@ -91,7 +93,21 @@ const getCurrencies = async () => {
         console.log(error);
     }
 };
-
+const checkIfTripExists = async (slug = "") => {
+    try{
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
+};
 function populatePriceAndDiscount(): void {
     useTrip.priceCategories.forEach((category) => {
         pricing.value.push({
@@ -161,17 +177,34 @@ function fetchPriceCategoryAndCheckIfItIsEditPage(): void {
 onMounted(() => {
     fetchPriceCategoryAndCheckIfItIsEditPage();
     getCurrencies();
+    onEvent('tripChangeEventHandler', (data) => {
+        if(data.component== 'TripPriceSetting'){
+            savePricing({...data,is_toster:true});
+        }
+      });
 });
-
+onUnmounted(() => {
+    savePricing({is_toster:false});
+});
 const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-const saveChangedData = () => {
-    savePricing(false);
-};
+function savePricing(payload:any): void {
+    if(apiResource.hitStatus('tour-price-update')){        
+        return;
+    }
+    apiResource.keepHit('tour-price-update',{timeout:0,state:true})
 
-function savePricing(showToast = true): void {
+    let showToast = true;
+    let is_published = generalTrip.value.is_published;
+    let is_updated = false;
+    if(typeof payload=='object'){
+        const objectKeys = Object.keys(payload);
+        showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+        is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
+        is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+    }
     if (!useTrip.isTripSaved) {
         toast.warning("Please save the tour first");
         return;
@@ -180,16 +213,22 @@ function savePricing(showToast = true): void {
     priceError.value = [];
 
     useTrip
-        .savePricing()
+        .savePricing(is_published)
         .then((response: AxiosResponse) => {
-            if (showToast) {
+            if(is_updated){
                 emits("saved", "DateSetting");
+            }else{
+                checkIfTripExists(generalTrip.value.slug);
+            }
+            if (showToast) {                
                 toast.success(response.data.message);
             }
+            apiResource.keepHit('tour-price-update',{timeout:500,state:false})
         })
         .catch((error: AxiosError) => {
             priceError.value = error.response.data.errors;
             toast.error("Error while saving price");
+            apiResource.keepHit('tour-price-update',{timeout:0,state:false})
         });
 }
 
@@ -208,11 +247,11 @@ function updateDiscounts(
         pricing.value[pricingIndex].discounts[discountIndex].max,
     );
 
-    if (currentMaxValue <= 0) {
-        pricing.value[pricingIndex].discounts.length = discountIndex
-            ? discountIndex
-            : 1;
-    }
+    // if (currentMaxValue <= 0) {
+    //    pricing.value[pricingIndex].discounts.length = discountIndex
+    //        ? discountIndex
+    //        : 1;
+    // }
 
     let priceMaxPax = Number(pricing.value[pricingIndex].maxPax);
     priceMaxPax = Number.isNaN(priceMaxPax) ? 0 : priceMaxPax;
@@ -261,6 +300,22 @@ function updateDiscounts(
             pricing.value[pricingIndex].discounts[discountIndex + 1].min =
                 currentMaxValue + 1;
         }
+    }
+    validateGroupDiscount(pricingIndex, discountIndex);
+}
+function validateGroupDiscount(
+    pricingIndex: number | string,
+    discountIndex: string | number,
+): void {
+    const priceElement= {...pricing.value[pricingIndex]};
+    const discountElement = priceElement.discounts[discountIndex];
+    const sellingPrice = parseFloat(priceElement.sellingPrice);
+    if((discountElement.max=='' || discountElement.max==null) && (discountElement.amount=='' || discountElement.amount==null)){
+        pricing.value[pricingIndex].discounts.splice(discountIndex, 1);
+        return;
+    }
+    if(parseFloat(discountElement.amount)>sellingPrice){
+        pricing.value[pricingIndex].discounts[discountIndex].amount = sellingPrice;
     }
 }
 
@@ -504,6 +559,7 @@ function errorMessage(
                                                 v-for="(
                                                     discount, discountIndex
                                                 ) in price.discounts"
+                                                :key="discountIndex"
                                             >
                                                 <Input
                                                     v-model="discount.min"
@@ -547,12 +603,21 @@ function errorMessage(
                                         <div class="space-y-4">
                                             <div
                                                 class="flex items-center"
-                                                v-for="discount in price.discounts"
+                                                v-for="(
+                                                    discount, discountIndex
+                                                ) in price.discounts"
+                                                :key="discountIndex"
                                             >
                                                 <Input
                                                     v-model="discount.amount"
                                                     type="number"
                                                     min="0"
+                                                    @update:model-value="
+                                                        validateGroupDiscount(
+                                                            index,
+                                                            discountIndex,
+                                                        )
+                                                    "
                                                     v-numericOnly
                                                 />
                                             </div>
@@ -570,8 +635,8 @@ function errorMessage(
             </template>
         </div>
         <div class="border-b border-base-20 mt-6"></div>
-        <Button classes="py-[7px] px-6 mt-8" @button-clicked="savePricing">
+        <!-- <Button classes="py-[7px] px-6 mt-8" @button-clicked="savePricing">
             {{ t("save") }}
-        </Button>
+        </Button> -->
     </div>
 </template>

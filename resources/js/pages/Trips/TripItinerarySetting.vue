@@ -4,21 +4,23 @@ import Editor from "@/components/Editor.vue";
 import Input from "@/components/Input.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import { useTripStore } from "@/store/useTripStore";
+import { apiResourceStatus } from "@/store/apiResourceStatus";
 import AddSvg from "@/svgs/AddSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import { createToaster } from "@/toast";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import { storeToRefs } from "pinia";
-import { onMounted, ref, watch, reactive } from "vue";
+import { onMounted,onUnmounted, ref, watch, reactive } from "vue";
 import { useRouter } from "vue-router";
 import Modal from "@/components/Modal.vue";
-import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import useImageModal from "@/composables/useImageModal.js";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import CrossSvg from "@/svgs/CrossSvg.vue";
+import { useEventBus } from '@/eventBus';
 import {
+    checkTripExists,
     getMeals,
     getTripItinerary,
     updateItinerary,
@@ -47,6 +49,8 @@ const tripSlug = tripStore.getOldSlug;
 const router = useRouter();
 const selectedItineraryIndex = ref(null);
 const ErrorModal = ref(false);
+const { onEvent } = useEventBus();
+const apiResource = apiResourceStatus();
 
 interface validationErrorInterface {
     title: Array<string>;
@@ -82,7 +86,21 @@ const tempSelectedImages = ref([]);
 /**
  * Mounted hooks
  */
-
+ const checkIfTripExists = async (slug = "") => {
+    try{
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
+};
 const fetchTripItineraries = async () => {
     try {
         const response = await getTripItinerary(tripSlug);
@@ -121,6 +139,15 @@ onMounted(() => {
     getGalleryImages();
     const itineraryTitle = document.getElementById("itinerary_title");
     itineraryTitle.focus();
+    onEvent('tripChangeEventHandler', (data) => {
+        if(data.component== 'TripItinerarySetting'){
+            saveItineraries({...data,is_toster:true});
+        }
+      });
+});
+
+onUnmounted(() => {
+    saveItineraries({is_toster:false});
 });
 const addItinerary = (): void => {
     const itinerariesListLength = itinerariesList.value.length;
@@ -187,29 +214,45 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-const saveChangedData = () => {
-    saveItineraries(false);
-};
-
-const saveItineraries = async (showToast = true): void => {
+const saveItineraries = async (payload:any): void => {
+    if(apiResource.hitStatus('tour-itinerary-update')){        
+        return;
+    }
+    apiResource.keepHit('tour-itinerary-update',{timeout:0,state:true})
     try {
+        let showToast = true;
+        let is_published = generalTrip.value.is_published;
+        let is_updated = false;
+        if(typeof payload=='object'){
+            const objectKeys = Object.keys(payload);
+            showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+            is_published =  objectKeys.includes('is_published')?payload.is_published:is_published;
+            is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+        }
+        console.log('payload : ',payload,is_published);
         await updateItineraryTitle(tripSlug, {
             itinerary_title: generalTrip.value.itinerary_title,
+            is_published:is_published
         });
 
         await updateItinerary(tripSlug, {
             itineraries_title: generalTrip.value.itinerary_title,
             itineraries: itinerariesList.value,
+            is_published:is_published
         });
-
-        if (showToast) {
-            toast.success("Saved successfully");
+        if(is_updated){
             emits("saved", "IncludesSetting");
+        }else{
+            checkIfTripExists(generalTrip.value.slug);
+        }
+        if (showToast) {            
+            toast.success("Saved successfully");            
         }
     } catch (error) {
         toast.error("Unable to save itineraries");
         validationErrors.value = error.response.data.errors;
     }
+    apiResource.keepHit('tour-itinerary-update',{timeout:500,state:false})
 };
 
 const getButtonLabel = (itinerary) => {
@@ -405,7 +448,7 @@ const dropImagesGallery = ($event) => {
                                 <label
                                     for="email_address"
                                     class="text-sm font-semibold text-base-100"
-                                    >Day</label
+                                    > {{generalTrip.duration_type}} </label
                                 >
                             </div>
                             <div class="flex items-center gap-1.5">
@@ -707,9 +750,9 @@ const dropImagesGallery = ($event) => {
                     Add Itinerary
                 </ButtonOutline>
                 <div class="border-b border-base-20 mt-6 mb-8"></div>
-                <Button classes=" " type="submit">
+                <!-- <Button classes=" " type="submit">
                     Save & Continue
-                </Button>
+                </Button> -->
             </div>
         </form>
         <transition

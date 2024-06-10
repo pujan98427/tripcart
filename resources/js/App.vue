@@ -1,4 +1,16 @@
-<script setup></script>
+<script setup lang="ts">
+import { useGalleryStore } from "@/store/gallery.store.ts";
+import { onMounted } from "vue";
+
+const galleryStore = useGalleryStore();
+function init() {
+    galleryStore.dispatchGetGalleryImages();
+}
+
+onMounted(() => {
+    init();
+});
+</script>
 
 <template>
    <router-view v-slot="{ Component }">

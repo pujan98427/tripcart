@@ -146,17 +146,21 @@ class Search extends Component
             ->with(
                 [
                     'childDestinations' => function ($query) {
-                        $query->withCount('trips');
+                        $query->withCount(['trips'=>function($builder){
+                            $builder->where('is_published',true);
+                        }]);
                     }
                 ]
             )
-            ->withCount('trips')
+            ->withCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }])
             ->get()
             ->sortByDesc('created_by');
 
         $this->durations = Trip::whereUserId($agency->user->id)
             ->where('duration_value_day', '<>', null)
-            ->where('is_active', true)
+            ->where('is_published', true)
             ->select('duration_value_day')
             ->orderBy('duration_value_day')
             ->groupBy('duration_value_day')
@@ -165,15 +169,19 @@ class Search extends Component
         if ($this->durations->isEmpty()) {
             $this->durations = collect([5]);
         }
-        $this->activities = TripActivity::whereUserId($agency->user->id)->withCount('trips')->get();
+        $this->activities = TripActivity::whereUserId($agency->user->id)->withCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }])->get();
 
-        $this->difficultyLevels = DifficultyLevel::whereUserId($agency->user->id)->withCount('trips')->get();
+        $this->difficultyLevels = DifficultyLevel::whereUserId($agency->user->id)->withCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }])->get();
 
         $prices = TripPrice::whereHas(
             'Trip',
             function ($query) use ($agency) {
                 $query->whereUserId($agency->user->id);
-                $query->where('is_active', true);
+                $query->where('is_published', true);
             }
 
         )
@@ -201,7 +209,7 @@ class Search extends Component
         return Trip::query()
             ->with(['destinations', 'activities', 'difficultyLevel', 'defaultPrice', 'galleries'])
             ->where('user_id', $this->userId)
-            ->where('is_active', true)
+            ->where('is_published', true)
             ->where('initial_factory', false)
             ->when(!empty($this->filterDestinations) || !empty($this->parentFilterDestinations), function ($query) {
                 $filters = $this->filterDestinations;
@@ -244,14 +252,22 @@ class Search extends Component
 
     public function hydrate()
     {
-        $this->destinations->loadCount('trips');
+        $this->destinations->loadCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }]);
         foreach ($this->destinations as $destination) {
-            $destination->childDestinations->loadCount('trips');
+            $destination->childDestinations->loadCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }]);
         }
 
-        $this->activities->loadCount('trips');
+        $this->activities->loadCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }]);
 
-        $this->difficultyLevels->loadCount('trips');
+        $this->difficultyLevels->loadCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }]);
     }
 
     public function updated()
