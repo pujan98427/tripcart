@@ -49,6 +49,7 @@ class RepeatDateService
             'start' => [
                 'day' => static::$daysInWeek[$startingDate->format('w')],
                 'date' => $startingDate->format('d M Y'),
+                'start_at' => $startingDate->format('Y-m-d H:i:s'),
                 'arrange' => $startingDate->format('M Y')
             ],
             'end' => static::endDateGenerator(clone $startingDate),

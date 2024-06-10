@@ -63,11 +63,11 @@ class Recurrence
      */
     public function getOccurrences(bool $onlyNowOrFuture = true): array
     {
-        if($this->cutoffType === 'day'){
-            $this->startFrom = $this->startFrom->addDays($this->cutoffTime);
-        }else if($this->cutoffType === 'hour'){
-            $this->startFrom = $this->startFrom->addHours($this->cutoffTime);
-        }
+        // if($this->cutoffType === 'day'){
+        //     $this->startFrom = $this->startFrom->addDays($this->cutoffTime);
+        // }else if($this->cutoffType === 'hour'){
+        //     $this->startFrom = $this->startFrom->addHours($this->cutoffTime);
+        // }
         if ($this->frequency === DateRepeatInEnum::DAILY->value) {
             $this->dailyDateGenerator($this->startFrom, $onlyNowOrFuture);
         }
