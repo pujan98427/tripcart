@@ -20,3 +20,4 @@ yarn-error.log
 /public/vendor
 .backlog.txt
 /resources/js/.idea
+/vite.config.js

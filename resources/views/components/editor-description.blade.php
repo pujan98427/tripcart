@@ -23,6 +23,15 @@
                         <h2>{!! $block->data->text !!}</h2>
                     @elseif($block->data->level === 3)
                         <h3>{!! $block->data->text !!}</h3>
+                    
+                    @elseif($block->data->level === 4)
+                        <h4>{!! $block->data->text !!}</h4>
+                   
+                    @elseif($block->data->level === 5)
+                        <h5>{!! $block->data->text !!}</h5>
+                   
+                    @elseif($block->data->level === 6)
+                        <h6>{!! $block->data->text !!}</h6>
                     @endif
                 @elseif($block->type === 'list')
                     @if($block->data->style === 'ordered')
