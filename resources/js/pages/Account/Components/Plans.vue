@@ -117,188 +117,46 @@ const yourPlan = ref([
                 </div>
             </div>
 
-            <div v-if="paymentActive === 0" class="mt-10 grid gap-5 grid-cols-3"  >
-                <!-- grid item -->
-                <div
-                    class="border border-base-30 pt-8 px-8 pb-4 rounded-lg flex flex-col justify-between"
+            <div class="mt-10 grid gap-5 grid-cols-3"  >
+                <div v-for="(plan, index) in plans" :key="index"
+                    class="border border-base-30 pt-8 px-8 pb-4 rounded-lg"
+                    :class="plans.length-1===index ? 'text-white  bg-primary-100' : 'flex flex-col justify-between'"
                 >
                     <div class="">
-                        <span class="text-primary-100 inline-block">
-                            <SendSvg />
+                        <span class="inline-block" :class="plans.length-1===index ? '' : 'text-primary-100'">
+                            <SendSvg v-if="index===0"/>
+                            <PlaneSvg v-else-if="index===1"/>
+                            <PlaneUpSvg v-else-if="index===2"/>
                         </span>
-                        <h2 class="text-3xl font-semibold mt-4">{{ starterPlans?.name }}</h2>
-                        <p class="text-base-80 text-sm mt-1">
-                            Perfect plan for Starters
-                        </p>
+                        <h2 class="text-3xl font-semibold mt-4" :class="plans.length-1===index ? 'text-white' : ''">{{ plan?.name }}</h2>
+                        <p class="text-sm mt-1" :class="plans.length-1===index ? '' : 'text-base-80'">{{ plan?.description }}</p>
                         <div class="inline-flex items-stretch mt-6">
-                            <span class="text-base-50 inline-block mr-2"
-                                >$</span
-                            >
-                            <strong class="text-[60px] leading-[60px]"
-                                >{{ starterPlans?.monthly_charge }}</strong
-                            >
-                            <span class="text-base-80 text-sm ml-2 self-end">
-                                /month</span
-                            >
+                            <span class="inline-block mr-2" :class="plans.length-1===index ? '' : 'text-base-50'">$</span>
+                            <strong class="text-[60px] leading-[60px]">{{ plan?.monthly_charge }}</strong>
+                            <span class="text-sm ml-2 self-end" :class="plans.length-1===index ? '' : 'text-base-80'">/month</span>
                         </div>
                         <div class="border-b border-base-30 my-6"></div>
                         <div class="">
                             <p class="text-sm">Featured Include:</p>
                             <ul class="text-sm space-y-4 mt-4">
-                                <li>
-                                    <CheckedCircleSvg
-                                        class="inline-flex w-5 h-5 mr-4 text-alert-green/40"
-                                    />
-                                    <del class="text-base-50"
-                                        >Unlimited Tours</del
-                                    >
-                                </li>
-                                <li>
-                                    <CheckedCircleSvg
-                                        class="inline-flex w-5 h-5 mr-4 text-alert-green"
-                                    />
-                                    Unlimited Bookings
-                                </li>
-                                <li>
-                                    <CheckedCircleSvg
-                                        class="inline-flex w-5 h-5 mr-4 text-alert-green"
-                                    />
-                                    200/emails per month
-                                </li>
-                                <li>
-                                    <CheckedCircleSvg
-                                        class="inline-flex w-5 h-5 mr-4 text-alert-green"
-                                    />
-                                    10GB Storage
+                                <li v-for="(feature,fIndex) in plan.features" :key="fIndex">
+                                    <CheckedCircleSvg class="inline-flex w-5 h-5 mr-4 text-alert-green" v-if="feature.is_available"/>
+                                    <CheckedCircleSvg class="inline-flex w-5 h-5 mr-4 text-alert-green/40" v-else/>
+                                    <span v-if="feature.is_available">{{feature.title}}</span>
+                                    <del class="text-base-50" v-else>{{feature.title}}</del>
                                 </li>
                             </ul>
                         </div>
                     </div>
 
-                    <a
-                            :href="`/${starterPlans?.monthly_string}/stripe/checkout`"
-                            class="rounded-lg block mt-3 w-full border shadow-1  text-sm  cursor-pointer font-semibold    py-3 px-8 text-center"
-                            :class="useAuth.user.subscription ? 'border-base-30  rounded text-base-40 hover:bg-primary-100 hover:border-primary-100 hover:text-white' : 'border-primary-100 bg-primary-100 text-white hover:bg-transparent hover:text-primary-100'"
-                        >
-                            Get Started
-                           {{ useAuth.user.subscription ? 'Your Current Plan' : 'Get Started' }}
-                        </a>
-                </div>
-                <!-- grid item -->
-                <div class="border border-base-30 pt-8 px-8 pb-4 rounded-lg">
-                    <span class="text-primary-100 inline-block">
-                        <PlaneSvg />
-                    </span>
-                    <h2 class="text-3xl font-semibold mt-4">Plus</h2>
-                    <p class="text-base-80 text-sm mt-1">
-                        Perfect plan for Advanced Users
-                    </p>
-                    <div class="inline-flex items-stretch mt-6">
-                        <span class="text-base-50 inline-block mr-2">$</span>
-                        <strong class="text-[60px] leading-[60px]">79</strong>
-                        <span class="text-base-80 text-sm ml-2 self-end">
-                            /month</span
-                        >
-                    </div>
-                    <div class="border-b border-base-30 my-6"></div>
-                    <div class="">
-                        <p class="text-sm">Featured Include:</p>
-                        <ul class="text-sm space-y-4 mt-4">
-                            <li>
-                                <CheckedCircleSvg
-                                    class="inline-flex w-5 h-5 mr-4 text-alert-green"
-                                />
-                                Unlimited Tours
-                            </li>
-                            <li>
-                                <CheckedCircleSvg
-                                    class="inline-flex w-5 h-5 mr-4 text-alert-green"
-                                />
-                                Unlimited bookings
-                            </li>
-                            <li>
-                                <CheckedCircleSvg
-                                    class="inline-flex w-5 h-5 mr-4 text-alert-green"
-                                />
-                                500/emails per month
-                            </li>
-                            <li>
-                                <CheckedCircleSvg
-                                    class="inline-flex w-5 h-5 mr-4 text-alert-green"
-                                />
-                                20GB Storage
-                            </li>
-                            <li>
-                                <CheckedCircleSvg
-                                    class="inline-flex w-5 h-5 mr-4 text-alert-green"
-                                />
-                                3 additional team members
-                            </li>
-                        </ul>
-                    </div>
-
-                    <Button class="w-full mt-6">Get Started</Button>
-                </div>
-                <!-- grid item -->
-                <div
-                    class="border border-base-30 text-white pt-8 px-8 pb-4 rounded-lg bg-primary-100"
-                >
-                    <span class="inline-block">
-                        <PlaneUpSvg />
-                    </span>
-                    <h2 class="text-3xl font-semibold mt-4 text-white">Plus</h2>
-                    <p class="text-sm mt-1">Perfect plan for Advanced Users</p>
-                    <div class="inline-flex items-stretch mt-6">
-                        <span class="opacity-60 inline-block mr-2">$</span>
-                        <strong class="text-[60px] leading-[60px]">79</strong>
-                        <span class="opacity-60 text-sm ml-2 self-end">
-                            /month</span
-                        >
-                    </div>
-                    <div class="border-b border-base-30 my-6"></div>
-                    <div class="">
-                        <p class="text-sm">Featured Include:</p>
-                        <ul class="text-sm space-y-4 mt-4">
-                            <li>
-                                <CheckedCircleSvg
-                                    class="inline-flex w-5 h-5 mr-4 text-white"
-                                />
-                                Unlimited Tours
-                            </li>
-                            <li>
-                                <CheckedCircleSvg
-                                    class="inline-flex w-5 h-5 mr-4 text-white"
-                                />
-                                Unlimited bookings
-                            </li>
-                            <li>
-                                <CheckedCircleSvg
-                                    class="inline-flex w-5 h-5 mr-4 text-white"
-                                />
-                                500/emails per month
-                            </li>
-                            <li>
-                                <CheckedCircleSvg
-                                    class="inline-flex w-5 h-5 mr-4 text-white"
-                                />
-                                20GB Storage
-                            </li>
-                            <li>
-                                <CheckedCircleSvg
-                                    class="inline-flex w-5 h-5 mr-4 text-white"
-                                />
-                                3 additional team members
-                            </li>
-                        </ul>
-                    </div>
-
-                    <Button
-                        class="w-full mt-6 bg-white !text-primary-100 hover:!bg-primary-100 hover:!border-white hover:!text-white"
-                        >Get Started</Button
+                    <a :href="`/${plan?.monthly_string}/stripe/checkout`" 
+                        class="rounded-lg block mt-3 w-full border shadow-1 text-sm cursor-pointer font-semibold py-3 px-8 text-center"
+                        :class="[useAuth.user.is_subscribed ? 'border-base-30 rounded text-base-40 hover:bg-primary-100 hover:border-primary-100 hover:text-white' : 'border-primary-100 bg-primary-100 text-white hover:bg-transparent hover:text-primary-100', plans.length-1===index ? 'mt-6 bg-white text-primary-100 hover:bg-primary-100 hover:border-white hover:text-white' : '']"
                     >
+                        Get Started {{ useAuth.user.is_subscribed ? 'Your Current Plan' : 'Get Started' }}
+                    </a>
                 </div>
-            </div>
-          
+            </div>          
         </div>
 
       
