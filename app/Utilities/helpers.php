@@ -4,6 +4,15 @@ use App\Models\Agency;
 use Illuminate\Support\Facades\Schema;
 
 
+if (!function_exists('issetVal')) {
+    function issetVal($check)
+    {
+        if(isset($check)){
+            return $check?$check:'';
+        }
+        return '';
+    }
+}
 if (!function_exists('defaultHeaderLink')) {
     function defaultHeaderLink($link = '')
     {
