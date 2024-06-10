@@ -44,16 +44,11 @@ let seoSelectedImage = ref({
 const selectedImage = ref(null);
 const postCategories = ref();
 const authors = ref();
-
+const destinationValidationErrors = ref();
 
 const newPostCategoryModal = ref(false);
 
-interface createPostCategoryInterface {
-    title?: string;
-    parent_id?: string | number | null;
-}
-
-const postCategoryFormData = ref<createPostCategoryInterface>({
+const postCategoryFormData = ref({
     title: "",
     parent_id: ""
 });
@@ -81,7 +76,7 @@ const createPostCategory = async (): void => {
         };
         formData.value.post_category_id.push(response.data.data.id);
         toast.success("Created successfully");
-        fetchParentData();
+        await fetchParentData();
     } catch (error) {
         destinationValidationErrors.value = error.response.data.errors;
     }
@@ -112,7 +107,7 @@ interface FormDataInterface {
     published: boolean;
     description: string;
     gallery_id: string;
-    author_id: number;
+    author_id: number | null;
     post_category_id: [];
     published_on: string;
 }
@@ -159,7 +154,7 @@ const formData = ref<FormDataInterface>({
     published: false,
     description: "",
     gallery_id: "",
-    author_id: "",
+    author_id: null,
     post_category_id: [],
     published_on: defaultPublishedDate()
 });
@@ -345,30 +340,6 @@ function closeSeoModal() {
     postSeo.value = false;
 }
 
-interface galleryFormDataInterface {
-    id: number | null;
-    title: string;
-    caption: string;
-    alt_text: string;
-    size: string;
-    height: string;
-    width: string;
-    path: string;
-    created_at: string;
-}
-
-const galleryFormData = ref<galleryFormDataInterface>({
-    id: null,
-    title: "",
-    caption: "",
-    alt_text: "",
-    height: "",
-    width: "",
-    size: "",
-    path: "",
-    created_at: ""
-});
-
 function selectThisImage(image: Image, socialType = null) {
     seoSocialType = socialType;
 
@@ -381,19 +352,7 @@ function selectThisImage(image: Image, socialType = null) {
             insertImageToEditor.value = false;
         } else {
             selectedImage.value = image;
-            galleryFormData.value = {
-                id: null,
-                title: "",
-                caption: "",
-                alt_text: "",
-                height: "",
-                width: "",
-                size: "",
-                path: "",
-                created_at: ""
-            };
         }
-        // imageModal.value = false;
     }
 }
 

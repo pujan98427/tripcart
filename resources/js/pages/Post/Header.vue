@@ -68,7 +68,6 @@ const deletePost = async (slug: string): void => {
 // end delete
 
 const toggleImageModal = () => {
-    alert("toggleImageModal")
     return emits("toggleImageModalPost");
 };
 
