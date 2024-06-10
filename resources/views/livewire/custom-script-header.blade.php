@@ -1,5 +1,5 @@
 <div>
     @if($customScriptHeader)
-        {!! $customScriptHeader !!}
+        <script>{!! $customScriptHeader !!}</script>
     @endif
 </div>

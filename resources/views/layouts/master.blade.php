@@ -10,12 +10,12 @@
         @livewireStyles
         @vite("resources/scss/app.scss")
         @vite("resources/scss/frontend.scss")
-        @livewire("show-master")
         @livewire("custom_script_header")
+        @livewire("show-master")
     </head>
-<body class="antialiased {{$class??""}}" >
-    <div class=" min-h-full  relative ">
-        <div id="main ">
+    <body class="antialiased {{$class??""}}" >
+        <div class=" min-h-full  relative ">
+            <div id="main ">
             @yield('content')
         </div>
         @livewire("scroll-to-top")
