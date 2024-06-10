@@ -12,7 +12,7 @@ class CustomScriptFooter extends Component
     {
         $agency = agency();
         $feature = Feature::where('agency_id', $agency->id)->first();
-        $this->customScriptFooter = $agency && $feature->is_custom_script_enabled && $feature->custom_scripts_footer ? json_decode($feature->custom_scripts_footer) : null;
+        $this->customScriptFooter = $agency && $feature && $feature->is_custom_script_enabled && $feature->custom_scripts_footer ? json_decode($feature->custom_scripts_footer) : null;
         return view('livewire.custom-script-footer');
     }
 }

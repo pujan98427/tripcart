@@ -12,6 +12,7 @@
         @vite("resources/scss/frontend.scss")
         @livewire("custom_script_header")
         @livewire("show-master")
+        @livewire("custom-css")
     </head>
     <body class="antialiased {{$class??""}}" >
         @livewire("custom_script_body")

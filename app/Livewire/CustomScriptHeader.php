@@ -14,7 +14,7 @@ class CustomScriptHeader extends Component
     {
         $agency = agency();
         $feature = Feature::where('agency_id', $agency->id)->first();
-        $this->customScriptHeader = $agency && $feature->is_custom_script_enabled && $feature->custom_scripts_header ? json_decode($feature->custom_scripts_header) : null;
+        $this->customScriptHeader = $agency && $feature && $feature->is_custom_script_enabled && $feature->custom_scripts_header ? json_decode($feature->custom_scripts_header) : null;
         return view('livewire.custom-script-header');
     }
 }
