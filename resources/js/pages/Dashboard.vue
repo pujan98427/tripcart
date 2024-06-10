@@ -10,11 +10,18 @@ import EyeSvg from "@/svgs/EyeSvg.vue";
 import { fetchRecords, getBookingsAndRevenues } from "@/services/dashboard";
 import LineChart from "@/chart/LineChart.vue";
 import VSelect from "vue-select";
+import "vue-select/dist/vue-select.css";
+
 
 const chartBookings = ref([]);
 const chartRevenues = ref([]);
-const chartLabels = ref([]);
+const chartBookingLabels = ref([]);
+const chartRevenueLabels = ref([]);
 
+const filters = ref({
+    booking_chart : "",
+    revenue_chart : "",
+});
 const chart = [
     { label: "Bookings Chart", current: "booking" },
     { label: "Revenue Chart", current: "revenue" }
@@ -32,7 +39,7 @@ const dateFilters = [
     { label: "Last Month", key: "last_month" },
     { label: "Year to Date", key: "year_to_date" },
     { label: "Last Year", key: "last_year" },
-    { label: "Custom", key: "custom" },
+    { label: "Custom", key: "custom" }
 ];
 const records = ref([]);
 
@@ -40,7 +47,8 @@ const fetchData = async () => {
     try {
         const response = await fetchRecords();
         records.value = await response.data.data;
-        chartLabels.value = records.value.chart_labels;
+        chartBookingLabels.value = records.value.chart_labels;
+        chartRevenueLabels.value = records.value.chart_labels;
         chartBookings.value = records.value.chart_bookings;
         chartRevenues.value = records.value.chart_revenues;
     } catch (error) {
@@ -64,8 +72,15 @@ function toggleHandler(index) {
     chartCurrent.value = index;
 }
 
-async function handleDateFilter(date) {
+async function handleDateFilter(date, type) {
     const response = await getBookingsAndRevenues(date);
+    if (type === "booking") {
+        chartBookings.value = response.data.chart_bookings;
+        chartBookingLabels.value = response.data.chart_labels;
+    } else {
+        chartRevenues.value = response.data.chart_revenues;
+        chartRevenueLabels.value = response.data.chart_labels;
+    }
 }
 
 </script>
@@ -211,33 +226,37 @@ async function handleDateFilter(date) {
                 >
                   <h3 class="text-xl">Bookings</h3>
 
-<!--                  <vue-date-picker-->
-<!--                    placeholder="Select dates"-->
-<!--                    :enable-time-picker="false"-->
-<!--                    class="w-full max-w-[150px]"-->
-<!--                    format="yyyy-MM-dd"-->
-<!--                  />-->
-<!--                  v-model="formData.author_id"-->
-<!--                  selectOnTab-->
+                  <!--                  <vue-date-picker-->
+                  <!--                    placeholder="Select dates"-->
+                  <!--                    :enable-time-picker="false"-->
+                  <!--                    class="w-full max-w-[150px]"-->
+                  <!--                    format="yyyy-MM-dd"-->
+                  <!--                  />-->
+                  <!--                  v-model="formData.author_id"-->
+                  <!--                  selectOnTab-->
 
-<!--                  when changes call handleDateFilter with changed value-->
-                                                    <v-select
-                                                      :options="dateFilters"
-                                                      class="w-full max-w-[250px] text-sm"
-                                                      placeholder="Select Filter"
-                                                      :reduce="(date) => date.key"
-                                                      @update:model-value="handleDateFilter"
-                                                    >
-                                                      <template #no-options>
-                                                        <span></span>
-                                                      </template>
-                                                    </v-select>
+                  <!--                  when changes call handleDateFilter with changed value-->
+                  <v-select
+                    v-model="filters.booking_chart"
+                    :options="dateFilters"
+                    class="w-full max-w-[250px] text-sm"
+                    placeholder="Select Filter"
+                    :reduce="(date) => date.key"
+                    @update:model-value="handleDateFilter($event, 'booking')"
+                  >
+
+                    <template #no-options>
+                      <span></span>
+                    </template>
+                  </v-select>
                 </div>
 
                 <div class="p-6">
                   <LineChart
-v-if="chartBookings.length && chartLabels.length" :data="chartBookings"
-                             :labels="chartLabels" />
+                    v-if="chartBookings.length && chartBookingLabels.length"
+                    chart-id="bookingChart"
+                    :data="chartBookings"
+                    :labels="chartBookingLabels" />
                 </div>
               </div>
 
@@ -250,18 +269,34 @@ v-if="chartBookings.length && chartLabels.length" :data="chartBookings"
                 >
                   <h3 class="text-xl">Revenue</h3>
 
-                  <vue-date-picker
-                    placeholder="Select dates"
-                    :enable-time-picker="false"
-                    class="w-full max-w-[150px]"
-                    format="yyyy-MM-dd"
-                  />
+<!--                  <vue-date-picker-->
+<!--                    placeholder="Select dates"-->
+<!--                    :enable-time-picker="false"-->
+<!--                    class="w-full max-w-[150px]"-->
+<!--                    format="yyyy-MM-dd"-->
+<!--                  />-->
+
+                  <v-select
+                    v-model="filters.revenue_chart"
+                    :options="dateFilters"
+                    class="w-full max-w-[250px] text-sm"
+                    placeholder="Select Filter"
+                    :reduce="(date) => date.key"
+                    @update:model-value="handleDateFilter($event, 'revenue')"
+                  >
+
+                    <template #no-options>
+                      <span></span>
+                    </template>
+                  </v-select>
                 </div>
 
                 <div class="p-6">
                   <LineChart
-v-if="chartRevenues.length && chartLabels.length" :data="chartRevenues"
-                             :labels="chartLabels" />
+                    v-if="chartRevenues.length && chartRevenueLabels.length"
+                    chart-id="revenueChart"
+                    :data="chartRevenues"
+                    :labels="chartRevenueLabels" />
                 </div>
               </div>
             </div>

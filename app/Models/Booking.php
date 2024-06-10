@@ -21,6 +21,7 @@ class Booking extends Model
         'amount',
         'paid_amount',
         'starts_at',
+        'ends_at',
         'is_payment_settled'
     ];
 
