@@ -128,8 +128,9 @@ function imageUploadCallback(image: Image) {
             :title="props.title"
             :max-width="'max-w-screen relative bg-white rounded-2xl'"
             :max-height="'!static pb-24'"
-            :full-height="fullHeight"
-            @close-modal="closeModal">
+            :full-height="fullHeight" style="z-index: 999999"
+            @close-modal="closeFeaturedImageModal">
+
             <div class="flex mt-6">
             <span class="">
                 <input id="galleryLibrary"

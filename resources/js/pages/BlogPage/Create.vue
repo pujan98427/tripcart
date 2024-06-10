@@ -3,13 +3,11 @@ import Header from "./Header.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
-import { computed, onMounted, reactive, ref, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import {useRoute, useRouter} from "vue-router";
 import {debounce} from "lodash";
 import {createToaster} from "@/toast";
 import {useAuthStore} from "@/store/useAuthStore";
-import useImageModal from "@/composables/useImageModal.js";
-import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import Input from "@/components/Input.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
@@ -17,6 +15,7 @@ import PostEditor from "@/components/PostEditor.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import { useSeoStore } from "@/store/seo.store.ts";
 import Api from "@/services/Api.ts";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
 
 const editTitle = ref(false);
 const slug = ref(null);
@@ -33,20 +32,8 @@ const authStore = useAuthStore();
 const seoStore = useSeoStore();
 const pageSeo = ref(false);
 let seoSocialType = ref(null);
-const {closeModal, getGalleryImages } =
-    useImageModal();
-const {
-    selectedImage,
-    removeSelectedImage,
-} = useGalleryFunctions();
-
-const clickedImage = ref(null);
-const ErrorModal = ref(false);
 const originalImageId = ref(null);
-const galleryDirective = reactive({
-    attachmentDetail: false,
-    selectedOption: "library"
-});
+const selectedImage = ref(null);
 let seoSelectedImage = ref({
     facebook: null,
     twitter: null
@@ -55,7 +42,9 @@ let seoSelectedImage = ref({
 function toggleSeoModal() {
     pageSeo.value = !pageSeo.value;
 }
-
+const removeSelectedImage = () => {
+    selectedImage.value = null;
+};
 const pageUrl = computed(() => {
     const { agency_domain } = authStore.user;
     const { slug } = formData.value;
@@ -132,7 +121,6 @@ const validationErrors = ref<ValidationErrorsInterface>(<ValidationErrorsInterfa
 onMounted(() => {
     slug.value = route.params.slug;
     fetchSeo();
-    getGalleryImages();
     if (typeof slug.value != "undefined") {
         fetchParentData(slug.value);
         fetchBlogPage(slug.value);
@@ -302,36 +290,15 @@ const removeImageFromGallery = (id): void => {
     validationErrors.value.images = [];
 };
 
-// const removeUploadedImagePostCategory = (index): void => {
-//     removeSelectedImage();
-//     removeUploadedImage(index);
-//     validationErrors.value.images = [];
-// };
-
-// const uploadInGalleryDestination = (): void => {
-//     uploadInGallery()
-//         .then((response) => {
-//             galleryDirective.selectedOption = "library";
-//             getGalleryImages();
-//             toast.success("Image uploaded successfully");
-//         })
-//         .catch((error) => {
-//             validationErrors.value.images = error.response.data.errors;
-//             ErrorModal.value = true;
-//             toast.error("Unable to upload images");
-//         });
-// };
-
 /**
  * Modal functions
  */
-
-// const toggleImageModalPost = (socialType = null): void => {
-//     seoSocialType = socialType;
-//     imageUrls.value = [];
-//     validationErrors.value.images = [];
-//     toggleImageModal();
-// };
+const pageCover = ref(null);
+const toggleImageModalPost = (socialType = null): void => {
+    seoSocialType = socialType;
+    validationErrors.value.images = [];
+    pageCover.value.openDialog(seoSocialType);
+};
 
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
@@ -369,7 +336,6 @@ function selectThisImage(image, socialType = null) {
         seoSelectedImage.value[seoSocialType] = image;
     } else {
         selectedImage.value = image;
-        // imageModal.value = false;
         galleryFormData.value = {
             id: null,
             title: "",
@@ -389,54 +355,10 @@ const removeSeoSelectedImage = (socialType) => {
 };
 
 const imageId = ref(null);
-const toggleAttachmentDetail = (image): void => {
-    galleryFormData.value.id = image.id;
-    galleryFormData.value.title = image.title;
-    galleryFormData.value.caption = image.caption;
-    galleryFormData.value.path = image.path;
-    galleryFormData.value.alt_text = image.alt_text;
-    galleryFormData.value.width = image.width;
-    galleryFormData.value.height = image.height;
-    galleryFormData.value.size = image.size;
-    galleryFormData.value.created_at = image.created_at;
-    galleryDirective.attachmentDetail = true;
-    imageId.value = image.id;
-};
-const updateImageInfo = (): void => {
-    Api()
-        .put(
-            `/gallery/update-image-info/${imageId.value}`,
-            galleryFormData.value
-        )
-        .then((response: AxiosResponse) => {
-            getGalleryImages();
-            toast.success("Image Info updated successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        });
-};
 
 function PageTitle(text) {
     formData.value.title = text;
 
-}
-
-function handleTabChange(event) {
-    galleryDirective.selectedOption = event.target.value;
-}
-
-function closeFeaturedImageModal() {
-    validationErrors.value = [];
-    clickedImage.value = null;
-    galleryDirective.attachmentDetail = false;
-    closeModal();
-}
-
-function closeModal2() {
-    document.body.classList.remove("overflow-hidden");
-    ErrorModal.value = false;
 }
 
 function fileSelected(file) {
@@ -448,6 +370,7 @@ function fileSelected(file) {
     <TableLoader v-if="!loaded"/>
 
     <div v-else class="bg-white min-h-full">
+        <select-file ref="pageCover" title="Featured Image" @file-selected="selectThisImage"/>
         <Header
             @image-selected="fileSelected"
             :selectedImage="selectedImage"
