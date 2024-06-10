@@ -37,7 +37,7 @@ class TripFrontController extends Controller
         $seo = $agency->user->seo;
         $currency = $agency->currency;
         if ($trip_url === $seo->trip) {
-            $trip = Trip::whereSlug($slug)->where('is_active', 1)->first();
+            $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts')])->whereSlug($slug)->where('is_published', 1)->first();
             if ($trip) {
                 $seoData = $trip->seoSetting;
                 $seoFbData = $trip->seoSocialSetting()->whereType('facebook')->first();
@@ -91,13 +91,13 @@ class TripFrontController extends Controller
                     });
                 }
                 $trip = (new TripResource($trip))->resolve();
-                // Cache::put($trip->slug, $trip);
                 return view('frontend.trip_detail2', [
                     'itineraries' => $trip['itineraries'],
                     'decodedtripDescription' => $decodedDescription,
                     'breadcrumbs' => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
                     'tripTitle' => $trip['title'],
+                    'durationType' => $trip['duration_type'],
                     'itinerary_title' => $trip['itinerary_title'],
                     'tripDescription' => $trip['description'],
                     'tripInfos' => $savedInfos,
@@ -110,107 +110,7 @@ class TripFrontController extends Controller
                     'faqs' => $trip['faqs'],
                     'other_info' => $trip['other_info'],
                     'dates' => $trip['dates'],
-                    'currency' => $currency,
-                    'navigations' => $agency->navigationMenuProvider(),
-                    'seoData' => $seoData,
-                    'seoFacebook' => $seoFbData,
-                    'seoTwitter' => $seoTwitterData
-                ]);
-            } else {
-                abort(404);
-            }
-            // } else {
-            //     abort(404);
-            // }
-        } else {
-            abort(404);
-        }
-    }
-
-    public function customDomainTripDetail(Request $request, $trip_url, $slug)
-    {
-        $agency = Agency::with([
-            'defaultOfManyMenu' => fn ($q) => $q->with([
-                'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
-            ])
-        ])->filterByDomain()->first();
-
-        $seo = $agency->user->seo;
-        $currency = $agency->currency;
-        if ($trip_url === $seo->trip) {
-            $trip = Trip::whereSlug($slug)->first();
-            if ($trip) {
-                $seoData = $trip->seoSetting;
-                $seoFbData = $trip->seoSocialSetting()->whereType('facebook')->first();
-                $seoTwitterData = $trip->seoSocialSetting()->whereType('twitter')->first();
-                $seoData = $seoData ? (new PageSeoSettingResource($seoData))->resolve() : null;
-                $seoFbData = $seoFbData ? (new FrontPageSocialSeoSettingResource($seoFbData))->resolve() : null;
-                $seoTwitterData = $seoTwitterData ? (new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve() : null;
-                $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-                $home_page_url = $this->useAgencyHomePage($agency);
-                $decodedDescription = null;
-                if ($trip->description !== "" && $trip->description !== '""' && $trip->description !== null && $trip->description !== 'null' && count(json_decode($trip->description)->blocks) > 0) {
-                    $decodedDescription = json_decode($trip->description)->blocks[0]->data->text;
-                }
-                $breadcrumbs = [
-                    [
-                        'url' => $home_page_url,
-                        'label' => $seo->homepage_label ?: 'Home'
-                    ],
-                    [
-                        'url' => $home_page_url . '/' . $seo->trip . '/' ?? 'trip',
-                        'label' => 'Tour'
-                    ],
-                    [
-                        'url' => null,
-                        'label' => "$trip->name"
-                    ]
-                ];
-
-                $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
-                    return [
-                        'name' => $item->infoable->name,
-                        'placeholder' => $item->infoable->placeholder,
-                        'type' => $item->infoable->type,
-                        'tooltip' => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
-                        'icon' => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->infoable->icon,
-                        'value' => $item->value ?: $this->getTripInfo($item->infoable->name, $trip),
-                        'link' => $this->getTripInfoLink($item->infoable->name, $trip, $seo->destination, $seo->activity, $home_page_url),
-                    ];
-                });
-                if (count($savedInfos) < 1) {
-                    $savedInfos = CustomTripInfo::where('user_id', $trip->user_id)->whereStatus(true)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
-                        return [
-                            'name' => $item->name,
-                            'placeholder' => $item->placeholder,
-                            'type' => $item->type,
-                            'tooltip' => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
-                            'icon' => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->icon,
-                            'value' => $item->value ?: $this->getTripInfo($item->name, $trip),
-                            'link' => $this->getTripInfoLink($item->name, $trip, $seo->destination, $seo->activity, $home_page_url),
-                        ];
-                    });
-                }
-                $trip = (new TripResource($trip))->resolve();
-                // Cache::put($trip->slug, $trip);
-                return view('frontend.trip_detail2', [
-                    'itineraries' => $trip['itineraries'],
-                    'decodedtripDescription' => $decodedDescription,
-                    'breadcrumbs' => $breadcrumbs,
-                    'breadcrumb_settings' => $breadcrumb_settings,
-                    'tripTitle' => $trip['title'],
-                    'itinerary_title' => $trip['itinerary_title'],
-                    'tripDescription' => $trip['description'],
-                    'tripInfos' => $savedInfos,
-                    'pricing' => $trip['pricing'],
-                    'galleries' => $trip['galleries'],
-                    'slide_galleries' => $trip['slide_galleries'],
-                    'includeExcludes' => $trip['includeExcludes'],
-                    'map' => $trip['map'],
-                    'faq_section_title' => $trip['faq_section_title'],
-                    'faqs' => $trip['faqs'],
-                    'other_info' => $trip['other_info'],
-                    'dates' => $trip['dates'],
+                    'groupDiscounts' => $trip['groupDiscounts'],
                     'currency' => $currency,
                     'navigations' => $agency->navigationMenuProvider(),
                     'seoData' => $seoData,

@@ -1,6 +1,6 @@
 <div class="">
     <h2 class="text-5xl ">Booking</h2>
-    <p class="mt-3">Select a Departure Month</p>
+    {{-- <p class="mt-3">Select a Departure Month</p> --}}
     <div class="mt-8">
         @if(count($dates['selectors']) > 1)
             <div class="lg:grid grid-cols-6 gap-4 hidden">
@@ -24,8 +24,33 @@
                 {{--@if($item['current'])--}}
                 <div class="{{ $loop->index > 4 ? $bookingCardClass : '' }} shadow-4 relative px-6 transition-all duration-1000  pt-10 pb-6 rounded-2xl">
                     @if($date['hasGroupDiscount'])
-                                        <span
-                                                class="absolute  -top-2.5 inline-block text-xs font-semibold px-3 py-1.5 text-[rgb(var(--primary-color-100))] rounded-2xl capitalize bg-primary-10">Group Discount Available</span>
+                        <div class="max-[575px]:flex-[100%] max-[575px]:order-3 relative inline-block text-left">
+                            <div class="relative group">
+                                <button class="font-normal hover:text-[rgb(var(--primary-color-100))]/90 text-[rgb(var(--primary-color-100))] text-sm flex gap-1 items-center">
+                                    <x-svgs.GroupDiscountSvg /> <span>Group Discount Available</span>
+                                </button>
+                                <div class="absolute invisible opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 md:left-2/4 top-[calc(100%_+_10px)] md:-translate-x-2/4 z-10 mt-2 w-[300px] sm:w-96  rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                        style="transition:all .2s cubic-bezier(0.5, 0, 0, 1.25),opacity .15s ease-out">
+                                    <span class="border-[12px] -top-6 inline-block drop-shadow-1 absolute left-10 sm:left-2/4  -translate-x-2/4  border-transparent border-b-white "></span>
+                                    <div class="py-5 px-6">
+                                        <div class="flex items-center justify-between">
+                                            <strong class="font-medium">No. of Travellers</strong>
+                                            <strong class="font-medium">Price/Person</strong>
+                                        </div>
+                                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+                                        <div class="space-y-4">
+                                            @foreach($groupDiscounts as $discount)
+                                                <div class="flex items-center justify-between ">
+                                                    <span class="text-base-90 inline-block ">{{ $discount['min_person'] }} - {{ $discount['max_person'] ?: 'Unlimited' }} Pax</span>
+                                                    <span class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"></span>
+                                                    <span class="text-base-90">{{$currency}} {{ $discount['price'] }}</span>
+                                                </div>
+                                            @endforeach
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
                     @endif
                     @if($date['price']['discount'])
                         <span

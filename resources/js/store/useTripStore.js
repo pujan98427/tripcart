@@ -51,6 +51,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         difficulty_level: "",
         itinerary_title: "Itinerary",
         is_active: "1",
+        is_published: false,
         images: [],
         selectedImages: [],
         other_info: "",
@@ -123,13 +124,17 @@ export const useTripStore = defineStore("useTripStore", () => {
         },
     ]);
 
-    function saveFaq() {
+    function saveFaq(is_published='') {
         return new Promise((resolve, reject) => {
+            let payload = {
+                faqs: faqs.value,
+                title: faqTitle.value,
+            }
+            if(is_published){
+                payload = {...payload,is_published:is_published}
+            }
             axios
-                .post(`/trip/${oldSlug.value}/faqs`, {
-                    faqs: faqs.value,
-                    title: faqTitle.value,
-                })
+                .post(`/trip/${oldSlug.value}/faqs`, payload)
                 .then((response) => resolve(response))
                 .catch((error) => reject(error));
         });
@@ -140,12 +145,16 @@ export const useTripStore = defineStore("useTripStore", () => {
      */
     const pricing = ref([]);
 
-    function savePricing() {
+    function savePricing(is_published='') {
         return new Promise((resolve, reject) => {
+            let payload = {
+                pricing: pricing.value.filter((p) => p.sellingPrice)                
+            }
+            if(is_published){
+                payload = {...payload,is_published: is_published} 
+            }
             axios
-                .post(`/trip/${oldSlug.value}/prices`, {
-                    pricing: pricing.value.filter((p) => p.sellingPrice),
-                })
+                .post(`/trip/${oldSlug.value}/prices`, payload)
                 .then((response) => resolve(response))
                 .catch((error) => reject(error));
         });
@@ -180,12 +189,16 @@ export const useTripStore = defineStore("useTripStore", () => {
             });
     }
 
-    function saveInfo() {
+    function saveInfo(is_published='') {
         return new Promise((resolve, reject) => {
+            let payload = {
+                infos: infos.value,
+            };
+            if(is_published){
+                payload = {...payload,is_published: is_published} 
+            }
             try {
-                axios.post(`/trip/${oldSlug.value}/save-trip-info`, {
-                    infos: infos.value,
-                });
+                axios.post(`/trip/${oldSlug.value}/save-trip-info`, payload);
 
                 resolve(true);
             } catch (error) {
@@ -217,6 +230,7 @@ export const useTripStore = defineStore("useTripStore", () => {
             difficulty_level: "",
             itinerary_title: "Itinerary",
             is_active: "1",
+            is_published: false,
             images: [],
             selectedImages: [],
             other_info: "",
