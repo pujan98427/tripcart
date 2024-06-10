@@ -46,7 +46,7 @@ class AgencyNavigationController extends Controller
 
             DB::commit();
 
-            return response()->json([], 201);
+            return response()->json($navigations, 201);
         } catch (\Exception $e) {
             DB::rollBack();
 

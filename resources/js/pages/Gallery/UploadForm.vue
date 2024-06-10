@@ -5,12 +5,22 @@ import CrossSvg from "@/svgs/CrossSvg.vue";
 import axios from "axios";
 import { reactive, ref } from "vue";
 import { useGalleryStore } from "@/store/gallery.store.ts";
+import { createToaster } from "@/toast";
 
+const props = defineProps({
+    selectMultiple: {
+        type: Boolean,
+        default(){
+            return false;
+        }
+    }
+});
 const filesArray = ref([]);
 const progressArray = reactive([]);
 const cancelArray = reactive([]);
 const canceledIndex = reactive([]);
-const uploadErrors = reactive([]);
+let uploadErrors = reactive([]);
+let uploadedImages = reactive([]);
 const imageUrls = ref([]);
 const ImageValidationErrors = ref({});
 const upload_in_progress = ref(false);
@@ -18,7 +28,9 @@ const growth = ref(0);
 const fileInput = ref(null);
 
 const store = useGalleryStore();
+const toast = createToaster();
 
+const emits = defineEmits(["fileUploaded"]);
 const dropImagesGallery = ($event) => {
     imageDrop($event);
     uploadFilesInGallery();
@@ -57,14 +69,15 @@ function formatBytes(bytes) {
 }
 const uploadFilesInGallery = async () => {
     try{
-        filesArray.value.map(async (file, index) => {
+        uploadErrors = [];
+        const requests = filesArray.value.map(async (file, index) => {
             if (file.size > 2097152) {
-                uploadErrors[index] = "File size too large. Max size is 2MB";
+                uploadErrors[index] = "File size too large. Max size is 2MB.";
                 return;
             }
             let cancelTokenSource = axios.CancelToken.source();
             cancelArray[index] = cancelTokenSource;
-            const formData = { images: [file]};
+            const formData = { images: [file] };
             let config = {
                 onUploadProgress: function(progressEvent) {
                     progressArray[index] = Math.round((progressEvent.loaded * 100) / progressEvent.total);
@@ -73,17 +86,24 @@ const uploadFilesInGallery = async () => {
                 cancelToken: cancelTokenSource.token
             };
 
-            try{
-                await store.dispatchUploadGalleryImages(formData, config);
-            }catch (error){
+            try {
+                const response = await store.dispatchUploadGalleryImages(formData, config);
+                if(response){
+                    uploadedImages.push(response.data.data);
+                }
+            } catch (error) {
                 uploadErrors[index] = error.response.data.message;
             }
         });
-        ImageValidationErrors.value = {};
+
+        Promise.all(requests).then(async () => {
+            await store.dispatchGetGalleryImages();
+            ImageValidationErrors.value = {};
+            toast.success("Upload complete.");
+            emits("fileUploaded", uploadedImages);
+        });
     }catch (error){
         console.log("Error uploading files", error.message);
-    }finally {
-        await store.dispatchGetGalleryImages();
     }
 };
 
@@ -91,7 +111,6 @@ const previewImagesGallery = () => {
     previewImages();
     uploadFilesInGallery();
 };
-
 
 const previewImages = () => {
     upload_in_progress.value = true;
@@ -113,7 +132,7 @@ const previewImages = () => {
     <form @submit.prevent="uploadFilesInGallery">
         <div class="">
             <div class="mt-8">
-                <input id="gallery-upload" ref="fileInput" type="file" name="gallery-upload" accept="image/*" style="display: none" multiple @change="previewImagesGallery" />
+                <input id="gallery-upload" ref="fileInput" type="file" name="gallery-upload" accept="image/*" style="display: none" :multiple="props.selectMultiple" @change="previewImagesGallery" />
 
                 <label for="gallery-upload" @dragover.prevent="() => {}"
                        @dragleave.prevent="() => {}" @drop.prevent="dropImagesGallery($event)">

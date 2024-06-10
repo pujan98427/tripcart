@@ -37,7 +37,7 @@ class TripFrontController extends Controller
         $seo = $agency->user->seo;
         $currency = $agency->currency;
         if ($trip_url === $seo->trip) {
-            $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts')])->whereSlug($slug)->where('is_published', 1)->first();
+            $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts'),'cutOfDetail'])->whereSlug($slug)->where('is_published', 1)->first();
             if ($trip) {
                 $seoData = $trip->seoSetting;
                 $seoFbData = $trip->seoSocialSetting()->whereType('facebook')->first();
@@ -110,6 +110,7 @@ class TripFrontController extends Controller
                     'faqs' => $trip['faqs'],
                     'other_info' => $trip['other_info'],
                     'dates' => $trip['dates'],
+                    'cutOfDetail' => $trip['cutOfDetail'],
                     'groupDiscounts' => $trip['groupDiscounts'],
                     'currency' => $currency,
                     'navigations' => $agency->navigationMenuProvider(),

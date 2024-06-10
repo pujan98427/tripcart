@@ -415,7 +415,7 @@ watch(
                     leave-from-class="transform opacity-100 scale-100"
                     leave-to-class="transform opacity-0 scale-95">
                     <Modal v-if="toggleMedia" title="Upload Your Media" :maxHeight="'max-h-auto'" @closeModal="closeUploadModal">
-                        <upload-form />
+                        <upload-form select-multiple />
                     </Modal>
                 </transition>
             </section>

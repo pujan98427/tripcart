@@ -8,6 +8,7 @@ class MobileNavigation extends Component
 {
     public $mobileNavigations=[];
     public $siteLogo;
+    public $siteLogoWidth;
     public $siteTitle;
     public $siteTagline;
     public $showSiteTitle = false;
@@ -20,9 +21,10 @@ class MobileNavigation extends Component
     public $socialIconUrls;
 
 
-    public function mount($mobileNavigations , $siteLogo , $siteTitle , $siteTagline , $showSiteTitle , $showSiteTagline , $contactEmail , $contactPhone , $buttonLabel , $buttonUrl, $socialIcons, $socialIconUrls){
+    public function mount($mobileNavigations , $siteLogo , $siteLogoWidth , $siteTitle , $siteTagline , $showSiteTitle , $showSiteTagline , $contactEmail , $contactPhone , $buttonLabel , $buttonUrl, $socialIcons, $socialIconUrls){
         $this->mobileNavigations = $mobileNavigations;
         $this->siteLogo = $siteLogo;
+        $this->siteLogoWidth = $siteLogoWidth;
         $this->siteTitle = $siteTitle;
         $this->siteTagline = $siteTagline;
         $this->showSiteTitle = $showSiteTitle;

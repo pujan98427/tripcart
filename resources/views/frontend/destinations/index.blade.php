@@ -2,7 +2,7 @@
 @section('title')
     Destinations
 @endsection
-@section('styles')
+
     <style>
         .loader {
             width: 64px;
@@ -43,25 +43,31 @@
                 clip-path: inset(0 -1ch 0 0)
             }
         }
+         .header-bg{
+            background:  url(/images/background.png) lightgray 50% / cover no-repeat;
+        }
     </style>
-@endsection
+
 @section('content')
     <div class="shadow-11">
         @livewire('header', ['navigations' => $navigations])
     </div>
-    <div class="container-1320 mx-auto">
-        @if ($breadcrumb_settings['enabled'])
-            <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
-        @endif
-        <div class="pt-10 pb-10 lg:pt-14 lg:pb-24 ">
-            <h2 class="text-6xl text-center">Destinations</h2>
-            <p class="text-center max-w-[864px] mx-auto mt-4">Welcome to the gateway of unforgettable journeys! Discover a
-                curated selection of meticulously crafted tour packages designed to fulfill every traveler's wanderlust
-                dreams.</p>
-        </div>
+    <div class="header-bg ">
+            <div class="container-1320 mx-auto pt-6">
+                @if ($breadcrumb_settings['enabled'])
+                    <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
+                @endif
 
-    </div>
-    <div class="container-1320 mx-auto">
+            </div>
+            <div class="w-[min(calc(100%_-_32px),_873px)] mx-auto pt-8 pb-16 md:pt-14 md:pb-24">
+                <h1 class="text-6xl text-center">Destinations</h1>
+                {{-- <p class="text-center max-w-[864px] mx-auto mt-4">Welcome to the gateway of unforgettable journeys! Discover a
+                curated selection of meticulously crafted tour packages designed to fulfill every traveler's wanderlust
+                dreams.</p> --}}
+            </div>
+
+        </div>
+    <div class="container-1320 mx-auto mt-8 md:mt-14">
         <div class=" grid-cols-3 gap-5 hidden md:grid">
             @foreach ($destinations as $destination)
                 <div class="relative group overflow-hidden">
