@@ -225,7 +225,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
     created_at: "",
 });
 
-function selectThisImage(image, socialType = null) {
+function selectThisImage(image: Image, socialType = null) {
     seoSocialType = socialType;
     if (seoSocialType) {
         seoSelectedImage.value[seoSocialType] = image;
@@ -235,6 +235,10 @@ function selectThisImage(image, socialType = null) {
     }
 }
 
+/*
+ * callback function from PageSeoSetting component. Returns Tab Key *socialType* (facebook, twitter)
+ * to open the image gallery dialog
+ */
 function toggleSeoImageDialog(socialType) {
     seoImage.value.openDialog(socialType)
 }
@@ -275,11 +279,7 @@ const galleryDirective = reactive({
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="">
-                        <form
-                            class=""
-                            v-if="loaded"
-                            @submit.prevent="updateDestination"
-                        >
+                        <form class="" v-if="loaded" @submit.prevent="updateDestination">
                             <div class="flex justify-between gap-4">
                                 <input
                                     v-model="formData.name"
@@ -300,13 +300,8 @@ const galleryDirective = reactive({
                                     >
                                         <PreviewSvg />
                                     </a>
-                                    <button
-                                        class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
-                                        @click.prevent="toggleSeoModal"
-                                    >
-                                        <span>
-                                            <RankSvg />
-                                        </span>
+                                    <button @click.prevent="toggleSeoModal" class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]">
+                                        <span><RankSvg /></span>
                                         SEO
                                     </button>
                                 </div>
@@ -315,65 +310,33 @@ const galleryDirective = reactive({
                             <div class="border-b border-base-20 my-6"></div>
                             <div class="flex gap-6">
                                 <div class="space-y-6 flex-1">
-                                    <div
-                                        class="flex flex-col tablet-md:flex-row gap-4 w-full"
-                                    >
-                                        <div
-                                            class="basis-[248px] inline-flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                class="text-sm font-semibold text-base-100"
-                                                for="email_address"
-                                            >Slug</label
-                                            >
+                                    <div class="flex flex-col tablet-md:flex-row gap-4 w-full">
+                                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                            <label class="text-sm font-semibold text-base-100" for="email_address">Slug</label>
                                         </div>
                                         <div class="flex-1">
-                                            <Input
-                                                :value="formData.slug"
-                                                @change="
-                                                    updateSlug(
-                                                        $event.target.value,
-                                                    )
-                                                "
-                                                class=" flex-1 "
-                                                type="text"
-                                            />
+                                            <Input :value="formData.slug" @change="updateSlug($event.target.value)" class=" flex-1 " type="text" />
 
                                             <div>
-                                                <ValidationError
-                                                    :errors="
-                                                        validationErrors.slug
-                                                    "
-                                                />
+                                                <ValidationError :errors="validationErrors.slug" />
                                             </div>
                                         </div>
                                     </div>
 
-                                    <div
-                                        v-if="!isParentDestination"
-                                        class="flex flex-col tablet-md:flex-row gap-4"
-                                    >
-                                        <div
-                                            class="basis-[248px] inline-flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                class="text-sm font-semibold text-base-100"
-                                                for="email_address"
-                                            >
+                                    <div v-if="!isParentDestination" class="flex flex-col tablet-md:flex-row gap-4">
+                                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                            <label class="text-sm font-semibold text-base-100" for="email_address">
                                                 Select Parent
                                             </label>
                                         </div>
-                                        <div
-                                            class="flex items-center gap-1.5 flex-1"
-                                        >
+                                        <div class="flex items-center gap-1.5 flex-1">
                                             <v-select
                                                 v-model="formData.parent_id"
                                                 :options="parentDestinations"
                                                 class="w-full text-sm"
                                                 clearable
                                                 placeholder="Select Parent Destination"
-                                                selectOnTab
-                                            >
+                                                selectOnTab>
                                                 <template v-slot:no-options>
                                                     <span></span>
                                                 </template>
@@ -382,24 +345,14 @@ const galleryDirective = reactive({
                                     </div>
 
                                     <div class="">
-                                        <div
-                                            class="basis-[248px] inline-flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                class="text-sm font-semibold text-base-100"
-                                                for="email_address"
-                                            >
+                                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                            <label class="text-sm font-semibold text-base-100" for="email_address">
                                                 Description
                                             </label>
                                         </div>
-                                        <div
-                                            class="border-t border-base-20 mt-4 pt-6"
-                                        >
+                                        <div class="border-t border-base-20 mt-4 pt-6">
                                             <!--                                            <Editor class="" />-->
-                                            <Editor
-                                                :note="formData.description"
-                                                @save-note="saveNote"
-                                            />
+                                            <Editor :note="formData.description" @save-note="saveNote" />
                                             <!--                                             // TODO: to be updated-->
                                         </div>
                                     </div>
@@ -407,12 +360,7 @@ const galleryDirective = reactive({
                                     <div class="border-b border-base-20"></div>
 
                                     <div class="pt-2">
-                                        <Button
-                                            type="submit"
-                                            @click="isDestinationDraft = false"
-                                        >
-                                            Update
-                                        </Button>
+                                        <Button type="submit" @click="isDestinationDraft = false">Update</Button>
                                     </div>
                                 </div>
                                 <div class="max-w-[352px] w-full">
@@ -518,8 +466,8 @@ const galleryDirective = reactive({
             </section>
         </main>
 
-        <select-file ref="featuredImage" title="Featured Image apple" @file-selected="selectThisImage"/>
-        <select-file ref="seoImage" title="Featured Image apple" @file-selected="selectThisImage"/>
+        <select-file ref="featuredImage" title="Featured Image" @file-selected="selectThisImage"/>
+        <select-file ref="seoImage" title="Featured Image" @file-selected="selectThisImage"/>
     </Layout>
 </template>
 <style scoped>
