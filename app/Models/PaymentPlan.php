@@ -18,6 +18,12 @@ class PaymentPlan extends Model
         'monthly_price_key',
         'annual_stripe_string',
         'annual_charge',
-        'annual_price_key'
+        'annual_price_key',
+        'features',
+        'plan_order'
+    ];
+
+    protected $casts = [
+        'features' => 'array',
     ];
 }

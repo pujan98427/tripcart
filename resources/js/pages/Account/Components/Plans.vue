@@ -1,6 +1,5 @@
 <script setup>
 import { ref, onMounted, computed } from "vue";
-import Tooltip from "@/components/Tooltip.vue";
 import Button from "@/components/Button.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
@@ -127,7 +126,7 @@ const yourPlan = ref([
                         <span class="text-primary-100 inline-block">
                             <SendSvg />
                         </span>
-                        <h2 class="text-3xl font-semibold mt-4">{{ starterPlans.name }}</h2>
+                        <h2 class="text-3xl font-semibold mt-4">{{ starterPlans?.name }}</h2>
                         <p class="text-base-80 text-sm mt-1">
                             Perfect plan for Starters
                         </p>
@@ -136,7 +135,7 @@ const yourPlan = ref([
                                 >$</span
                             >
                             <strong class="text-[60px] leading-[60px]"
-                                >{{ starterPlans.monthly_charge }}</strong
+                                >{{ starterPlans?.monthly_charge }}</strong
                             >
                             <span class="text-base-80 text-sm ml-2 self-end">
                                 /month</span
@@ -177,7 +176,7 @@ const yourPlan = ref([
                     </div>
 
                     <a
-                            :href="`/${starterPlans.monthly_string}/stripe/checkout`"
+                            :href="`/${starterPlans?.monthly_string}/stripe/checkout`"
                             class="rounded-lg block mt-3 w-full border shadow-1  text-sm  cursor-pointer font-semibold    py-3 px-8 text-center"
                             :class="useAuth.user.subscription ? 'border-base-30  rounded text-base-40 hover:bg-primary-100 hover:border-primary-100 hover:text-white' : 'border-primary-100 bg-primary-100 text-white hover:bg-transparent hover:text-primary-100'"
                         >
