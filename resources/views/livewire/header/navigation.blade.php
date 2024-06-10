@@ -1,4 +1,54 @@
+<style>        
+.has-children:hover>.sub-menu {
+            opacity: 1;
+            visibility: visible;
+        }
+        .desktop-menu ul ul {
+            left: 100%;
+            right: auto;
+            top: 0;
+        }
 
+        .mobile-menu,
+        .mobile-menu ul {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            overflow: hidden;
+        }
+
+        .mobile-menu ul {
+            margin-left: 15px;
+            transition: max-height .3s ease-in-out;
+        }
+
+        .mobile-menu ul ul {
+
+            margin-left: 15px;
+            transition: max-height .3s ease-in-out;
+        }
+
+        .mobile-menu li ul {
+            max-height: 0 !important;
+            transition: max-height 0.5s ease-in-out;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+        }
+
+        .mobile-menu ul ul ul {
+
+            margin-left: 15px;
+            transition: max-height 0.3s ease-out;
+        }
+
+        .mobile-menu .sub-menu.show-list {
+            max-height: 500px !important;
+            transition: max-height 0.5s ease-in-out;
+            animation-iteration-count: infinite;
+            animation-direction: alternate;
+        }
+
+</style>
 <div>
    
     <div class="hidden lg:flex lg:items-center lg:gap-x-8">
@@ -18,7 +68,7 @@
                                 </span>
                             </span>
                             <ul
-                                class="sub-menu opacity-0 rounded-lg invisible absolute top-full right-0 z-10 bg-[rgb(var(--white-color))]  shadow-8 min-w-[230px]">
+                                class="sub-menu opacity-0 rounded-lg invisible absolute top-full right-0 z-10 bg-[rgb(var(--white-color))]  shadow-8 min-w-[230px] text-[rgb(var(--header-nav-text-color))]">
                                 @foreach ($navigation['links'] as $secondLevel)
                                     <li
                                         class="relative group  {{ count($secondLevel['links']) ? 'has-children' : '' }}">
@@ -35,7 +85,7 @@
                                                 @foreach ($secondLevel['links'] as $thirdLevel)
                                                     <li class="relative group">
                                                         <a href="{{ $thirdLevel['link'] }}"
-                                                            class="px-3.5 py-2 block hover:text-[rgb(var(--primary-color-100))]">{{ $thirdLevel['name'] }}</a>
+                                                            class="px-3.5 py-2 block  hover:text-[rgb(var(--primary-color-100))]">{{ $thirdLevel['name'] }}</a>
                                                     </li>
                                                 @endforeach
                                             </ul>

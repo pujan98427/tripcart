@@ -20,7 +20,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 </script>
 <template>
     <div class="trip_cart_Title  gap-4" :class="props.centered ? 'text-center':'flex flex-col md:flex-row'" >
-        <a class="inline-block" href="#" v-if="props.site_logo">
+        <a class="inline-block no-underline" href="#" v-if="props.site_logo">
             <img
                 alt="Travel SaaS Logo"
                 class="mx-auto w-full"
@@ -30,8 +30,8 @@ const props = withDefaults(defineProps<PropsInterface>(), {
             />
         </a>
         <div class="">
-            <p class="text-5xl">
-                <a class="text-[rgb(var(--siteTitleColor))] text-[clamp(32px,45.07vw,var(--siteTitleFontSize))]"
+            <p class="">
+                <a class="text-[rgb(var(--siteTitleColor))] text-5xl inline-block text-[clamp(32px,45.07vw,var(--siteTitleFontSize))] no-underline"
                 v-if="props.show_title">
                     {{ props.site_title }}
                 </a>
