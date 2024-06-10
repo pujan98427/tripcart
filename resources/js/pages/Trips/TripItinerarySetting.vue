@@ -86,14 +86,14 @@ const tempSelectedImages = ref([]);
 /**
  * Mounted hooks
  */
- const checkIfTripExists = async (slug = "") => {
+ const checkIfTripExists = async (slug) => {
     try{
         const response = await checkTripExists(slug);
         if (response.status === 200) {
             await router.push({
                 name: "trips-edit",
                 params: {
-                    slug: generalTrip.value.slug,
+                    slug: slug,
                 },
             });
         }
@@ -220,8 +220,11 @@ const saveItineraries = async (payload:any): void => {
     }
     apiResource.keepHit('tour-itinerary-update',{timeout:0,state:true})
     try {
-        let showToast = true;
+        let showToast = true;        
         let is_published = generalTrip.value.is_published;
+        if(localStorage.getItem('trip_is_published')){
+            is_published = localStorage.getItem('trip_is_published')=='true'?true:false;
+        }
         let is_updated = false;
         if(typeof payload=='object'){
             const objectKeys = Object.keys(payload);
@@ -243,7 +246,7 @@ const saveItineraries = async (payload:any): void => {
         if(is_updated){
             emits("saved", "IncludesSetting");
         }else{
-            checkIfTripExists(generalTrip.value.slug);
+            checkIfTripExists(generalTrip.value?.slug??'');
         }
         if (showToast) {            
             toast.success("Saved successfully");            
