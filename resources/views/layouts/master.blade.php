@@ -14,6 +14,7 @@
         @livewire("show-master")
     </head>
     <body class="antialiased {{$class??""}}" >
+        @livewire("custom_script_body")
         <div class=" min-h-full  relative ">
             <div id="main ">
             @yield('content')
@@ -22,5 +23,6 @@
         @livewire("footer")
         @livewireScripts
         @stack("scripts")
+        @livewire("custom_script_footer")
     </body>
 </html>
