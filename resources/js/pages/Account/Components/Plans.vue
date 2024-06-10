@@ -1,8 +1,11 @@
 <script setup>
 import { ref, onMounted, computed } from "vue";
 import Tooltip from "@/components/Tooltip.vue";
+import Button from "@/components/Button.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
 import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
-import CrossSvg from "@/svgs/CrossSvg.vue";
+import vSelect from "vue-select";
+import "vue-select/dist/vue-select.css";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getPlan } from "@/services/invoice";
 const activePlan = ref("free_annual");
@@ -10,7 +13,7 @@ let plans = ref([]);
 let paymentActive = ref(0);
 
 onMounted(getPlans);
-
+const displayPlan =  ref(false)
 const activate = (index) => {
     paymentActive.value = index;
 };
@@ -25,15 +28,82 @@ const starterPlans = computed(() => {
     return plans.value[0];
 });
 const useAuth = useAuthStore();
+
+const yourPlan = ref([
+    {
+        name: "Standard Free",
+        value:"standard"
+    },
+    {
+        name: "plus",
+        value:"plus"
+    },
+]);
 </script>
 
 <template>
-<div class="max-w-[1200px] ml-auto mr-auto">
-          <h2 class="text-4xl text-center">Simple and Transparent Pricing</h2>
-          <p class="text-sm mt-3 text-center">
-            Simple pricing. No hidden fees. Cancel anytime.
+<div class="">
+    <h2 class="text-3xl">Plans</h2>
+        <div
+            class="border-t border-base-30 mt-6 mb-8 mx-[calc(50%_-_50vw)] w-screen"
+        ></div>
+
+        <div class="grid gap-4 grid-cols-2">
+            <div class="border border-base-30 rounded-lg ">
+                <div class="p-6">
+                    <span class="font-semibold ">Your Plan</span>
+                    <h3 class="mt-1 text-3xl">Standard Free</h3>
+                    <p class="mt-1 text-base-60">3 days left</p>
+                </div>
+                <div class="border-b border-base-30"></div>
+                <div class="p-6">
+                    <v-select
+                                class="w-full text-sm mt-1 "
+                                :options="yourPlan"
+                                clearable
+                                label="name"
+                                placeholder="Change Plan"
+                               >
+                            
+                            </v-select>
+                </div>
+            </div>
+            <div class="border border-base-30 rounded-lg ">
+                <div class="p-6">
+                    <span class="font-semibold ">Next Bill</span>
+                    <h3 class="mt-1 text-3xl">$120.00</h3>
+                    <p class="mt-1 text-base-60">on 15 may, 2025</p>
+                </div>
+                <div class="border-b border-base-30"></div>
+                <div class="p-6">
+                    <Button :outline="true" class="w-full">View Transaction History</Button>
+                </div>
+            </div>
+        
+        </div>
+          <h2 class="text-3xl text-center mt-12">Simple and Transparent Pricing</h2>
+          <p class="text-sm mt-2 text-center text-base-80">
+            Simple Pricing. No Hidden Fees. Advanced Features for your Agency.
           </p>
-          <div class="text-center mt-6 relative">
+          <div class="text-center mt-6  ">
+            <div class="flex item-center justify-center ">
+                <div class="relative">
+                    <div class="flex items-center text-sm justify-center font-medium text-base-80 gap-4">
+                        <span :class="!displayPlan ? 'text-primary-100':''">Monthly</span>
+                    <SwitchToggle 
+                        v-model="displayPlan"
+                    />
+                    <span :class="displayPlan ? 'text-primary-100':''">Yearly</span>
+                   
+                    </div>
+
+                <div class="flex items-center gap-2 absolute left-[calc(100%_+_16px)] -top-1 w-[160px]" :class="displayPlan ? 'block':' hidden'">
+                    <img src="/images/arrow.png" alt="">
+                    <p class="text-sm font-medium text-primary-100">Save up to 25%</p>
+                </div>
+                </div>
+
+            </div>
             <div
               class="p-1 rounded-lg inline-block bg-[#EBF1F7] space-x-1 border border-[#E1E8F2]"
             >
