@@ -5,6 +5,8 @@ import SiteTitle from "./components/SiteTitle.vue";
 import Contact from "./components/Contact.vue";
 import HeaderButton from "./components/HeaderButton.vue";
 import Navigation from "./components/Navigation.vue";
+import StickyHeader from "@/pages/Editor/component/Blocks/Header/components/StickyHeader.vue";
+
 
 interface PropsInterface {
     name: string;
@@ -110,7 +112,7 @@ watch( props, () => {
         }
         {{ props.style_settings[12]?props.style_settings[12].value:'' }}
     </component>
-    <header class="relative">
+    <header class="relative site-header">
         <div class="bg-[rgb(var(--topHeaderBackgroundColor))]">
             <div class="container-1320 mx-auto">
                 <div class="flex items-center justify-between flex-wrap gap-4 py-6">
@@ -141,6 +143,21 @@ watch( props, () => {
             </div>
         </div>
     </header>
+    <StickyHeader>
+        <div class="flex lg:flex-1" v-if=" (props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value) || (props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value)|| (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value)">
+            <SiteTitle
+                :site_logo="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null"
+                :site_logo_width="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:null"
+                :site_title="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:null"
+                :site_tagline="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value?props.layout_settings[3].value:null"
+                :show_title="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:false"
+                :show_tagline="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value?props.layout_settings[5].value:false"
+            />
+        </div>
+        <Navigation
+            :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
+        />
+    </StickyHeader>
 </template>
 <style scoped>
 .has-children:hover > .sub-menu {

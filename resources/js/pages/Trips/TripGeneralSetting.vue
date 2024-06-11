@@ -406,10 +406,6 @@ const updateSelectedImages = (image: Image, socialType=<string|null>null) => {
     }
 };
 
-const updateSeoImages = (image): void => {
-    // generalTrip.value.selectedImages = image;
-};
-
 const fetchParentDestinations = async () => {
     try{
         const response = await getParentDestination();
@@ -491,7 +487,7 @@ const toggleImageModalGeneral = (socialType = null): void => {
     if (socialType == null) {
         tempSelectedImages.value = [...generalTrip.value.selectedImages];
     }
-    tripGeneral.value.openDialog(null, savedImageIds);
+    tripGeneral.value.openDialog();
 };
 
 function closeModal(closeGallery = null) {

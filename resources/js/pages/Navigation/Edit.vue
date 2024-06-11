@@ -253,7 +253,7 @@ onMounted(() => {
 
                         <Button
                             :outline="true"
-                            class="py-[11px] px-6 mt-6"
+                            class="py-[11px] px-6 mt-6 inline-flex items-center gap-1"
                             @click="toggleMenu"
                         >
                             <AddSvg />
