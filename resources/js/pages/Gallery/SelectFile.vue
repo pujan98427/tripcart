@@ -2,7 +2,7 @@
 import Button from "@/components/Button.vue";
 import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
-import { computed, onBeforeMount, onMounted, reactive, ref, watch } from "vue";
+import { computed, onBeforeMount, onMounted, reactive, ref, nextTick } from "vue";
 import { useGalleryStore } from "@/store/gallery.store.ts";
 import { Image } from "@/services/gallery/types.ts";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
@@ -52,14 +52,13 @@ function openDialog(key=null, selectedImagesIds=[]) {
     if (key !== null){
         galleryKey.value = key;
     }
-    console.log({selectedImagesIds})
-    if(selectedImagesIds.length > 0){
-        store.galleryImages.forEach((image) => {
-            if(selectedImagesIds.includes(image.id)) {
-                selectedImages.push(image);
-            }
-        });
-    }
+    // if(selectedImagesIds.length > 0){
+    //     store.galleryImages.forEach((image) => {
+    //         if(selectedImagesIds.includes(image.id)) {
+    //             selectedImages.push(image);
+    //         }
+    //     });
+    // }
 }
 
 function closeModal() {
@@ -86,10 +85,9 @@ async function selectThisImage() {
     closeModal();
 }
 
-const toggleAttachmentDetail = (image: Image) => {
+const toggleAttachmentDetail = async (image: Image) => {
     galleryFormData.value = image;
     galleryDirective.attachmentDetail = true;
-// console.log(image)
     const imageIds = image.id;
     if (props.selectMultiple){
         if (selectedImages.map((img) => img.id).includes(imageIds)) {
@@ -101,7 +99,9 @@ const toggleAttachmentDetail = (image: Image) => {
     }else{
         imageId.value = image.id;
         selectedImage.value = image;
+        clickedImage.value = image.id;
     }
+    await nextTick();
 };
 
 function imageUploadCallback(image: Image) {
@@ -176,7 +176,8 @@ function checkSelected(id: number) {
                                                    type="radio" />
                                             <label :for="image.id.toString()"
                                                    class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0 z-[1]"
-                                                   :class="clickedImage == image.id ? 'border-primary-100 border-[5px] ' : ''"></label>
+                                                   :class="clickedImage == image.id ? 'border-primary-80 border-[5px] ' : 'dfgdfg'"></label>
+                                            {{clickedImage}}{{image.id}}
                                         </div>
 
                                         <div v-else>

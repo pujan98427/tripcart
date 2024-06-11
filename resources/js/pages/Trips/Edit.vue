@@ -124,8 +124,6 @@ onMounted(() => {
 const seoImage = ref(null);
 const toggleImageModalGeneral = (socialType = null): void => {
     seoSocialType = socialType;
-    // imageUrls.value = [];
-    // toggleImageModal();
     seoImage.value.openDialog(socialType);
 };
 const updateSelectedImages = (image, socialType = null): void => {

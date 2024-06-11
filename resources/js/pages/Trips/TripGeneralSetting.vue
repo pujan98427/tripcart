@@ -389,7 +389,7 @@ const updateSelectedImages = (image: Image, socialType=<string|null>null) => {
     if (seoSocialType) {
         seoSelectedImage.value[seoSocialType] = image;
     } else {
-        generalTrip.value.selectedImages = image;
+        generalTrip.value.selectedImages.push(...image);
     }
 };
 

@@ -56,12 +56,12 @@ const updateImageInformation = (async () => {
                 <div class="space-y-4">
                     <div class="">
                         <label for="title" class="text-sm font-medium text-base-100">File Name</label>
-                        <Input type="text" placeholder="Enter Image Alt Text" class="w-full mt-1.5" v-model="image.title" />
+                        <Input type="text" placeholder="Enter image name" class="w-full mt-1.5" v-model="image.title" />
                         <ValidationError v-if="ValidationErrors.title" :errors="ValidationErrors.title" />
                     </div>
                     <div class="">
                         <label for="title" class="text-sm font-medium text-base-100">Alternative Text</label>
-                        <Input type="text" placeholder="Enter Image Alt Text" class="w-full mt-1.5" v-model="image.alt_text" />
+                        <Input type="text" placeholder="Enter image alt text" class="w-full mt-1.5" v-model="image.alt_text" />
                         <ValidationError v-if="ValidationErrors.alt_text" :errors="ValidationErrors.alt_text" />
                     </div>
                     <div class="">
@@ -71,7 +71,7 @@ const updateImageInformation = (async () => {
                             class="mt-1.5 w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
                             v-model="image.caption"
                             cols="50"
-                            placeholder="Enter Image Caption"
+                            placeholder="Add caption here"
                             v-autoResize></textarea>
                         <ValidationError v-if="ValidationErrors.caption" :errors="ValidationErrors.caption" />
                     </div>
