@@ -207,7 +207,7 @@ async function downloadInvoice(id, number, date, index) {
                                                 class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
                                             ></span>
 
-                                            Delete
+                                            Download
                                         </span>
                                     </span>
                                 </button>
