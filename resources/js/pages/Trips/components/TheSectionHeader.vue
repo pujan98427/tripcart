@@ -84,11 +84,7 @@ const deleteTrip = async (tripSlug) => {
 };
 const back = async () => {
     try{
-        localStorage.setItem('trip_is_published', generalTrip.value.is_published.toString());
         router.push({ name: "trips-list" });
-        setTimeout(() => {
-            localStorage.removeItem('trip_is_published');
-        }, 1500);
     }catch (error) {
         toast.error(error.response.data.message);
     }
@@ -100,7 +96,6 @@ const cancelDelete = (): void => {
 
 async function savedAsPublished() {
     try {
-          generalTrip.value.is_published = true;
           tripCheckerStack.value.is_published = true;
         emitEvent('tripChangeEventHandler', { component:props.currentComponent?.__name??'', is_published:true,is_updated:props.tripUrl?true:false });
     } catch (error) {
@@ -110,7 +105,6 @@ async function savedAsPublished() {
 
 async function savedAsDraft() {
     try {
-        generalTrip.value.is_published = false;
         tripCheckerStack.value.is_published = false;
         emitEvent('tripChangeEventHandler', {component:props.currentComponent?.__name??'', is_published:false,is_updated:props.tripUrl?true:false });
     } catch (error) {

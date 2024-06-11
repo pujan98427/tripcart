@@ -44,7 +44,7 @@ const showEditModal = ref(false);
 const showData = ref(false);
 const singleExtraService = ref([]);
 const useTrip = useTripStore();
-const { generalTrip,extraService, extraServiceWithItems, selectExtraServices } =
+const { generalTrip, tripCheckerStack, extraService, extraServiceWithItems, selectExtraServices } =
     storeToRefs(useTrip);
 const toast = createToaster();
 const showCreateExtraServiceModal = ref(false);
@@ -380,7 +380,7 @@ const createTripExtraService = (payload:any) => {
     apiResource.keepHit('tour-addons-update',{timeout:0,state:true})
 
     let showToast = true;
-    let is_published = generalTrip.value.is_published;
+    let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
     if(typeof payload=='object'){
         const objectKeys = Object.keys(payload);

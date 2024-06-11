@@ -300,9 +300,12 @@ export const useTripStore = defineStore("useTripStore", () => {
                 .catch((error) => {});
         }
     }
-    watch(() => generalTrip.value, (trip) => {        
-        tripCheckerStack.value.slug = trip.slug;
-        tripCheckerStack.value.is_published = trip.is_published;
+    watch(() => generalTrip.value, (trip) => {   
+        if(trip?.slug){     
+            tripCheckerStack.value.slug = trip.slug;
+            tripCheckerStack.value.is_published = trip.is_published;
+            console.log('tripCheckerStack : ', tripCheckerStack.value);
+        }
     });
     return {
         isInitialTrip,
