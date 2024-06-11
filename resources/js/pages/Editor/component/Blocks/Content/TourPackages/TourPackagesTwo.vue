@@ -315,7 +315,7 @@ function showMoreDestinations(index) {
                             </div>
                             <div class="border-t border-base-20 my-6"></div>
                             <div class="">
-                                <a href="#" class="inline-block group rounded-lg  block w-full text-center text-[rgb(var(--white-color))] font-medium transition-all bg-gradient-custom py-3.5 px-6">
+                                <a href="#" class="inline-block group rounded-lg  block w-full text-center font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] py-3.5 px-6">
                                     View Details
                                 </a>
                             </div>
@@ -486,7 +486,7 @@ function showMoreDestinations(index) {
                             </div>
                             <div class="border-t border-base-20 my-6"></div>
                             <div class="">
-                                <a href="#" class="inline-block group rounded-lg  block w-full text-center text-[rgb(var(--white-color))] font-medium transition-all bg-gradient-custom py-3.5 px-6">
+                                <a href="#" class="inline-block group rounded-lg  block w-full text-center font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] py-3.5 px-6">
                                     View Details
                                 </a>
                             </div>
@@ -497,7 +497,9 @@ function showMoreDestinations(index) {
             <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
                 <a
                     class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6"
-                    :class="props.style_settings && props.style_settings[0] && props.style_settings[0].value && props.style_settings[0].value=='filled'?'text-white bg-gradient-custom':'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'"
+                    :class="props.style_settings && props.style_settings[0] && props.style_settings[0].value && props.style_settings[0].value=='filled'
+                            ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
+                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'"
                     :href="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value?props.layout_settings[5].value:'#'"
                 >
                     {{ props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:"View All Packages" }}

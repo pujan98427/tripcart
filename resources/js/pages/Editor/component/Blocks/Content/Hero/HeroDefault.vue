@@ -209,7 +209,7 @@ const overlayComputed = computed(() => {
                             }}
                         </p>
                         <a
-                            class="inline-block px-10 py-3.5 bg-white mt-8 rounded-lg font-semibold hover:bg-primary-100 hover:text-white"
+                            class="inline-block px-10 py-3.5 mt-8 rounded-lg font-semibold bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-80))] hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))]"
                             :href="
                                 props.layout_settings &&
                                 props.layout_settings[4] &&

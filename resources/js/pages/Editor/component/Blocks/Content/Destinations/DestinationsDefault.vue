@@ -158,7 +158,7 @@ const getDestinationsData = async () => {
                             >
                                 <h3 class="text-2xl text-white">
                                     <a
-                                        class="hover:text-primary-100"
+                                        class="hover:text-[rgb(var(--primary-color-100))]"
                                         href="javascript:void()"
                                     >Nepal</a
                                     >
@@ -172,7 +172,7 @@ const getDestinationsData = async () => {
                                 class="relative mt-4 translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
                             >
                                 <a
-                                    class="inline-block rounded-lg py-[7px] px-6 group text-white font-medium transition-all bg-gradient-custom"
+                                    class="inline-block rounded-lg py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]"
                                     href="javascript:void();"
                                 >{{ props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:'Explore All Tours' }}</a
                                 >
@@ -204,7 +204,7 @@ const getDestinationsData = async () => {
                             >
                                 <h3 class="text-2xl text-white">
                                     <a
-                                        class="hover:text-primary-100"
+                                        class="hover:text-[rgb(var(--primary-color-100))]"
                                         href="javascript:void()"
                                     >{{ destination.name }}</a
                                     >
@@ -218,7 +218,7 @@ const getDestinationsData = async () => {
                                 class="relative mt-4 translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
                             >
                                 <a
-                                    class="inline-block rounded-lg py-[7px] px-6 group text-white font-medium transition-all bg-gradient-custom"
+                                    class="inline-block rounded-lg py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]"
                                     href="javascript:void();"
                                 >{{ props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:'Explore All Tours' }}</a
                                 >
@@ -231,7 +231,9 @@ const getDestinationsData = async () => {
         <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
             <a
                 class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6"
-                :class="props.style_settings && props.style_settings[0] && props.style_settings[0].value && props.style_settings[0].value=='filled'?'text-white bg-gradient-custom':'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100'"
+                :class="props.style_settings && props.style_settings[0] && props.style_settings[0].value && props.style_settings[0].value=='filled'
+                            ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
+                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'"
                 :href="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].value?props.layout_settings[6].value:'#'"
             >{{ props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value?props.layout_settings[5].value:'View All Destinations' }}</a
             >
