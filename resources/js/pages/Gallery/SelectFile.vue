@@ -66,7 +66,6 @@ async function closeModal() {
     clickedImage.value = null;
     document.body.classList.remove("overflow-hidden");
     imageModal.value = false;
-    console.log('ImageModalFlag: '+imageModal.value);
 }
 
 function handleTabChange(event: any) {
@@ -132,7 +131,7 @@ function checkSelected(id: number) {
             :max-width="'max-w-screen relative bg-white rounded-2xl'"
             :max-height="'!static pb-24'"
             :full-height="fullHeight" style="z-index: 999999"
-            @close-modal="closeFeaturedImageModal">
+            @close-modal="closeModal">
 
             <div class="flex mt-6">
             <span class="">
