@@ -84,13 +84,16 @@ async function getInvoice() {
                             <div class="site-name">
                                 <h2 class="text-5xl font-bold">INVOICE</h2>
                                 <h3 class="text-2xl mt-8">
-                                    Global Explorers Travel
+                                    {{ invoice.company }}
                                 </h3>
-                                <p class="text-base-70 mt-1">456 Elm Street</p>
+                                <p class="text-base-70 mt-1">{{ invoice.billing_address.line }}</p>
                                 <p class="text-base-70">
-                                    Unit 12, Brooklyn, NY 11211, USA
+                                    {{ invoice.billing_address.city?invoice.billing_address.city + ', ':''}}
+                                    {{ invoice.billing_address.state }}
+                                    {{ invoice.billing_address.postal_code }}
+                                    {{ invoice.billing_address.country }}
                                 </p>
-                                <p class="text-base-70">name@website.com</p>
+                                <p class="text-base-70">{{ invoice.email }}</p>
                             </div>
                         </div>
                         <div class="text-right space-y-1">

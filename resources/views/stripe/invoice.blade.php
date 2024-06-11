@@ -16,40 +16,46 @@
             <div
                 class="bg-white relative rounded-2xl py-10 px-8 max-w-[824px] small-scroll w-full max-h-screen overflow-y-auto">
 
-                <div class="flex gap-4 justify-between">
-                    <div class="flex items-center gap-4">
-                        <figure>
-                            <img src="{{ asset('images/travelLogo.svg') }}" alt="" />
-                        </figure>
+                <div class="flex gap-4 mt-3 justify-between">
+                    <div class="flex gap-4">
                         <div class="site-name">
-                            <h2 class="text-2xl text-primary-500">
-                                Tripcart
-                            </h2>
-                            <p class="mt-1">hello@tripcart.com</p>
+                            <h2 class="text-5xl font-bold">INVOICE</h2>
+                            <h3 class="text-2xl mt-8">
+                                {{ $invoice['company'] }}
+                            </h3>
+                            <p class="text-base-70 mt-1">{{ $invoice['billing_address']['line'] }}</p>
+                            <p class="text-base-70">
+                                {{ $invoice['billing_address']['city']?$invoice['billing_address']['city'].',' : ''}}
+                                {{ $invoice['billing_address']['state'] }}
+                                {{ $invoice['billing_address']['postal_code'] }}
+                                {{ $invoice['billing_address']['country'] }}
+                            </p>
+                            <p class="text-base-70">{{ $invoice['email'] }}</p>
                         </div>
                     </div>
                     <div class="text-right space-y-1">
-                        <p>Digital Thrive Labs Inc.</p>
-                        <p>10905 Bornedale Drive</p>
-                        <p>Adelphi, MD, 20783, US</p>
+                        <figure class="">
+                            <img
+                                class="ml-auto"
+                                src="images/travelLogo.svg"
+                                alt=""
+                            />
+                        </figure>
+                        <h2 class="text-xl text-base-100 mt-8">Tripcart</h2>
+                        <p class="text-base-70">789 Oak Avenue, Suite 5A</p>
+                        <p class="text-base-70">San Francisco, CA 94103</p>
+                        <p class="text-base-70">United States</p>
                     </div>
                 </div>
-                <div class="bg-light-grey flex justify-between items-center p-8 mt-6 rounded-2xl">
-                    <div class="space-y-1 font-medium">
+                <div class="bg-light-grey p-8 mt-6 rounded-xl">
+                    <div class="space-y-1  text-base-70 font-medium">
                         <p>Invoice Number: {{ $invoice['id'] }}</p>
                         <p>Issued Date: {{ $invoice['issued_at'] }}</p>
-                    </div>
-                    <div class="space-y-1 text-right">
-                        <h3 class="text-xl">{{ $invoice['company'] }}</h3>
-                        <p class="font-medium">
-                            {{ $invoice['billing_address']['line'] }}
-                        </p>
-                        <p class="font-medium">
-                            {{ $invoice['billing_address']['city'] }},
-                            {{ $invoice['billing_address']['state'] }}
-                            {{ $invoice['billing_address']['postal_code'] }}
-                        </p>
-                        <p class="font-medium">{{ $invoice['email'] }}</p>
+                        @if ($invoice['plan']['method_type'])
+                            <p>
+                                Payment Method: {{ $invoice['plan']['method_type'] }}
+                            </p>
+                        @endif
                     </div>
                 </div>
                 <div class="text-left bg-white border-t border-light shadow-1 mt-8 rounded-2xl ">
