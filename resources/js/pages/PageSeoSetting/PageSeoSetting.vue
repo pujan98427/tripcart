@@ -753,69 +753,32 @@ const generalDescriptionPercentage = computed(() =>
                                 leave-to-class="transform opacity-0 scale-95"
                             >
                                 <div v-if="selectedOption === 'Facebook'">
-                                    <form
-                                        @submit.prevent="saveSocialSeoSetting"
-                                    >
-                                        <div
-                                            class="border border-base-30 rounded-lg mt-6"
-                                        >
-                                            <div
-                                                class="flex items-center gap-4 p-6"
-                                            >
-                                                <div
-                                                    class="rounded-full w-16 h-16 bg-base-20"
-                                                ></div>
+                                    <form @submit.prevent="saveSocialSeoSetting">
+                                        <div class="border border-base-30 rounded-lg mt-6">
+                                            <div class="flex items-center gap-4 p-6">
+                                                <div class="rounded-full w-16 h-16 bg-base-20"></div>
                                                 <div>
-                                                    <h4 class="text-xl">
-                                                        Elena Santiago Facebook
-                                                    </h4>
-                                                    <span class="text-base-70">
-                                                        2 hrs
-                                                    </span>
+                                                    <h4 class="text-xl">Elena Santiago Facebook</h4>
+                                                    <span class="text-base-70">2 hrs</span>
                                                 </div>
                                             </div>
                                             <figure>
-                                                <img
-                                                    v-if="
-                                                        props.seoSelectedImage
-                                                            .facebook
-                                                    "
-                                                    :src="
-                                                        props.seoSelectedImage
-                                                            .facebook.path
-                                                    "
-                                                    alt=""
-                                                />
+                                                <img v-if="props.seoSelectedImage.facebook" :src="props.seoSelectedImage.facebook.path" alt="" />
                                             </figure>
                                             <div class="p-6">
-                                                <a
-                                                    v-if="props.url"
-                                                    :href="props.url"
-                                                    class="text-lg block hover:text-primary-100"
-                                                    target="_blank"
-                                                >
+                                                <a v-if="props.url" :href="props.url" class="text-lg block hover:text-primary-100" target="_blank">
                                                     {{ props.url }}
                                                 </a>
                                                 <h4 class="text-3xl mt-1">
-                                                    {{
-                                                        socialFormData.facebook
-                                                            .title
-                                                    }}
+                                                    {{socialFormData.facebook.title}}
                                                 </h4>
                                                 <p class="mt-1 text-lg">
-                                                    {{
-                                                        socialFormData.facebook
-                                                            .description
-                                                    }}
+                                                    {{socialFormData.facebook.description}}
                                                 </p>
                                             </div>
                                         </div>
-                                        <div
-                                            class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4 rounded-md mt-6"
-                                        >
-                                            <div
-                                                class="space-y-1 font-medium text-[#F79009]"
-                                            >
+                                        <div class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4 rounded-md mt-6">
+                                            <div class="space-y-1 font-medium text-[#F79009]">
                                                 <label>
                                                     Customize the title,
                                                     description and images of
@@ -829,93 +792,41 @@ const generalDescriptionPercentage = computed(() =>
                                                 </router-link>
                                             </div>
                                         </div>
-                                        <div class="mt-6">
-                                            <div
-                                                class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
-                                                @click="openSeoGallery"
-                                            >
-                                                <span
-                                                    class="inline-block text-center text-primary-100"
-                                                >
+                                        <div class="mt-6" v-if="!props.seoSelectedImage.facebook">
+                                            <div class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                                @click.prevent="openSeoGallery">
+                                                <span class="inline-block text-center text-primary-100">
                                                     <UploadSvg />
                                                 </span>
                                                 <p class="text-sm">
-                                                    <span
-                                                        class="font-semibold text-primary-100"
-                                                        >Open Image
-                                                        Gallery</span
-                                                    >
+                                                    <span class="font-semibold text-primary-100">Open Image Gallery</span>
                                                 </p>
                                             </div>
                                         </div>
                                         <div class="mt-4">
-                                            <div
-                                                v-if="
-                                                    props.seoSelectedImage
-                                                        .facebook
-                                                "
-                                                class="w-[82px] group h-[58px] mx-auto relative"
-                                            >
-                                                <img
-                                                    :src="
-                                                        props.seoSelectedImage
-                                                            .facebook.path
-                                                    "
-                                                    class="rounded-md w-full h-full object-cover"
-                                                />
-                                                <button
-                                                    class="bg-white group-hover:opacity-100 opacity-0 absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
-                                                    type="button"
-                                                    @click="
-                                                        removeSocialImage(
-                                                            socialFormData
-                                                                .facebook.id,
-                                                        )
-                                                    "
-                                                >
-                                                    <DeleteSvg />
-                                                </button>
+                                            <div v-if="props.seoSelectedImage.facebook" class="w-[82px] group h-[58px] mx-auto relative">
+                                                <img :src="props.seoSelectedImage.facebook.path" class="rounded-md w-full h-full object-cover" />
+                                                <div class="mt-4 flex items-center justify-center gap-4">
+                                                    <Button @click.prevent="openSeoGallery">
+                                                        Replace
+                                                    </Button>
+
+                                                    <Button :danger="true" @click.prevent="removeSocialImage(socialFormData.facebook.id)">
+                                                        Delete
+                                                    </Button>
+                                                </div>
                                             </div>
                                         </div>
-                                        <div
-                                            class="bg-primary-10 p-6 rounded-lg mt-6"
-                                        >
-                                            <label
-                                                class="font-medium text-sm"
-                                                for=""
-                                                >Title</label
-                                            >
-                                            <Input
-                                                v-model="
-                                                    socialFormData.facebook
-                                                        .title
-                                                "
-                                                placeholder="Title"
-                                                type="text"
-                                            />
-                                            <ValidationError
-                                                :errors="
-                                                    socialValidationErrors
-                                                        .facebook.title
-                                                "
-                                            />
+                                        <div class="bg-primary-10 p-6 rounded-lg mt-6">
+                                            <label class="font-medium text-sm" for="">Title</label>
+                                            <Input v-model="socialFormData.facebook.title" placeholder="Title" type="text" />
+                                            <ValidationError :errors="socialValidationErrors.facebook.title" />
                                         </div>
-                                        <div
-                                            class="bg-primary-10 p-6 rounded-lg mt-6"
-                                        >
-                                            <label
-                                                class="font-medium text-sm"
-                                                for=""
-                                                >Description</label
-                                            >
-                                            <textarea
-                                                v-model="
-                                                    socialFormData.facebook
-                                                        .description
-                                                "
+                                        <div class="bg-primary-10 p-6 rounded-lg mt-6">
+                                            <label class="font-medium text-sm" for="">Description</label>
+                                            <textarea v-model="socialFormData.facebook.description"
                                                 class="mt-1.5 w-full border border-base-30 text-sm rounded shadow-1 min-h-[92px] py-2.5 px-4"
-                                                placeholder="Description"
-                                            />
+                                                placeholder="Description" />
                                             <ValidationError
                                                 :errors="
                                                     socialValidationErrors
@@ -942,128 +853,66 @@ const generalDescriptionPercentage = computed(() =>
                                 leave-to-class="transform opacity-0 scale-95"
                             >
                                 <div v-if="selectedOption === 'Twitter'">
-                                    <form
-                                        @submit.prevent="saveSocialSeoSetting"
-                                    >
-                                        <div
-                                            class="border border-base-30 rounded-lg mt-6"
-                                        >
-                                            <div
-                                                class="flex items-center gap-4 p-6"
-                                            >
-                                                <div
-                                                    class="rounded-full w-16 h-16 bg-base-20"
-                                                ></div>
+                                    <form @submit.prevent="saveSocialSeoSetting">
+                                        <div class="border border-base-30 rounded-lg mt-6">
+                                            <div class="flex items-center gap-4 p-6">
+                                                <div class="rounded-full w-16 h-16 bg-base-20"></div>
                                                 <div>
-                                                    <h4 class="text-xl">
-                                                        Elena Santiago Twitter
-                                                    </h4>
-                                                    <span class="text-base-70">
-                                                        2 hrs
-                                                    </span>
+                                                    <h4 class="text-xl">Elena Santiago Twitter</h4>
+                                                    <span class="text-base-70">2 hrs</span>
                                                 </div>
                                             </div>
                                             <figure>
                                                 <img
-                                                    v-if="
-                                                        props.seoSelectedImage
-                                                            .twitter
-                                                    "
-                                                    :src="
-                                                        props.seoSelectedImage
-                                                            .twitter.path
-                                                    "
-                                                    alt=""
-                                                />
+                                                    v-if="props.seoSelectedImage.twitter"
+                                                    :src="props.seoSelectedImage.twitter.path"
+                                                    alt="" />
                                             </figure>
                                             <div class="p-6">
-                                                <a
-                                                    v-if="props.url"
-                                                    :href="props.url"
-                                                    class="text-lg block hover:text-primary-100"
-                                                    target="_blank"
-                                                >
+                                                <a v-if="props.url" :href="props.url" class="text-lg block hover:text-primary-100" target="_blank">
                                                     {{ props.url }}
                                                 </a>
                                                 <h4 class="text-3xl mt-1">
-                                                    {{
-                                                        socialFormData.twitter
-                                                            .title
-                                                    }}
+                                                    {{socialFormData.twitter.title}}
                                                 </h4>
                                                 <p class="mt-1 text-lg">
-                                                    {{
-                                                        socialFormData.twitter
-                                                            .description
-                                                    }}
+                                                    {{socialFormData.twitter.description }}
                                                 </p>
                                             </div>
                                         </div>
-                                        <div
-                                            class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4 rounded-md mt-6"
-                                        >
-                                            <div
-                                                class="space-y-1 font-medium text-[#F79009]"
-                                            >
+                                        <div class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4 rounded-md mt-6">
+                                            <div class="space-y-1 font-medium text-[#F79009]">
                                                 <label>
                                                     Customize the title,
                                                     description and images of
                                                     your post used while sharing
                                                     on Facebook and Twitter.
                                                 </label>
-                                                <router-link
-                                                    class="text-inherit underline-offset-4 hover:underline-offset-[6px] underline"
-                                                    to="/"
-                                                    >Read More
-                                                </router-link>
+                                                <router-link class="text-inherit underline-offset-4 hover:underline-offset-[6px] underline" to="/">Read More</router-link>
                                             </div>
                                         </div>
-                                        <div class="mt-6">
-                                            <div
-                                                class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
-                                                @click="openSeoGallery"
-                                            >
-                                                <span
-                                                    class="inline-block text-center text-primary-100"
-                                                >
+                                        <div class="mt-6" v-if="!props.seoSelectedImage.twitter">
+                                            <div class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full" @click.prevent="openSeoGallery">
+                                                <span class="inline-block text-center text-primary-100">
                                                     <UploadSvg />
                                                 </span>
                                                 <p class="text-sm">
-                                                    <span
-                                                        class="font-semibold text-primary-100"
-                                                        >Open Image
-                                                        Gallery</span
-                                                    >
+                                                    <span class="font-semibold text-primary-100">Open Image Gallery</span>
                                                 </p>
                                             </div>
                                         </div>
                                         <div class="mt-4">
-                                            <div
-                                                v-if="
-                                                    props.seoSelectedImage
-                                                        .twitter
-                                                "
-                                                class="w-[82px] group h-[58px] mx-auto relative"
-                                            >
-                                                <img
-                                                    :src="
-                                                        props.seoSelectedImage
-                                                            .twitter.path
-                                                    "
-                                                    class="rounded-lg w-full h-full object-cover"
-                                                />
-                                                <button
-                                                    class="bg-white group-hover:opacity-100 opacity-0 absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
-                                                    type="button"
-                                                    @click="
-                                                        removeSocialImage(
-                                                            socialFormData
-                                                                .twitter.id,
-                                                        )
-                                                    "
-                                                >
-                                                    <DeleteSvg />
-                                                </button>
+                                            <div v-if="props.seoSelectedImage.twitter" class="w-[82px] group h-[58px] mx-auto relative">
+                                                <img :src="props.seoSelectedImage.twitter.path" class="rounded-lg w-full h-full object-cover" />
+                                                <div class="mt-4 flex items-center justify-center gap-4">
+                                                    <Button @click.prevent="openSeoGallery">
+                                                        Replace
+                                                    </Button>
+
+                                                    <Button :danger="true" @click.prevent="removeSocialImage(socialFormData.twitter.id)">
+                                                        Delete
+                                                    </Button>
+                                                </div>
                                             </div>
                                         </div>
                                         <div

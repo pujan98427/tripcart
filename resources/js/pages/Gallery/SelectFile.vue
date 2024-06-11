@@ -2,7 +2,7 @@
 import Button from "@/components/Button.vue";
 import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
-import { computed, onBeforeMount, onMounted, reactive, ref } from "vue";
+import { computed, onBeforeMount, onMounted, reactive, ref, nextTick } from "vue";
 import { useGalleryStore } from "@/store/gallery.store.ts";
 import { Image } from "@/services/gallery/types.ts";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
@@ -47,17 +47,23 @@ const galleryKey = ref(null);
 const emit = defineEmits(["fileSelected"]);
 defineExpose({ openDialog });
 
-function openDialog(key=null) {
+function openDialog(key=null, selectedImagesIds=[]) {
     imageModal.value = true;
     if (key !== null){
         galleryKey.value = key;
     }
+    // if(selectedImagesIds.length > 0){
+    //     store.galleryImages.forEach((image) => {
+    //         if(selectedImagesIds.includes(image.id)) {
+    //             selectedImages.push(image);
+    //         }
+    //     });
+    // }
 }
 
 function closeModal() {
     selectedImage.value = null;
     clickedImage.value = null;
-    selectedImages = [];
     document.body.classList.remove("overflow-hidden");
     imageModal.value = false;
 }
@@ -69,28 +75,19 @@ function handleTabChange(event: any) {
 async function selectThisImage() {
     insertingImage.value = true;
     galleryFormData.value = <Image>{};
-
     if (props.selectMultiple){
-        emit("fileSelected", selectedImages, galleryKey.value);
+        await emit("fileSelected", selectedImages, galleryKey.value);
     }else{
-        emit("fileSelected", selectedImage.value, galleryKey.value);
+        await emit("fileSelected", selectedImage.value, galleryKey.value);
     }
     insertingImage.value = false;
+    selectedImages = [];
     closeModal();
 }
 
-const toggleAttachmentDetail = (image: Image) => {
-    galleryFormData.value.id = image.id;
-    galleryFormData.value.title = image.title;
-    galleryFormData.value.caption = image.caption;
-    galleryFormData.value.path = image.path;
-    galleryFormData.value.alt_text = image.alt_text;
-    galleryFormData.value.width = image.width;
-    galleryFormData.value.height = image.height;
-    galleryFormData.value.size = image.size;
-    galleryFormData.value.created_at = image.created_at;
+const toggleAttachmentDetail = async (image: Image) => {
+    galleryFormData.value = image;
     galleryDirective.attachmentDetail = true;
-
     const imageIds = image.id;
     if (props.selectMultiple){
         if (selectedImages.map((img) => img.id).includes(imageIds)) {
@@ -102,7 +99,9 @@ const toggleAttachmentDetail = (image: Image) => {
     }else{
         imageId.value = image.id;
         selectedImage.value = image;
+        clickedImage.value = image.id;
     }
+    await nextTick();
 };
 
 function imageUploadCallback(image: Image) {
@@ -111,6 +110,10 @@ function imageUploadCallback(image: Image) {
     }else{
         selectedImage.value = image[0];
     }
+}
+
+function checkSelected(id: number) {
+    return selectedImages.some(element => element.id === id);
 }
 
 </script>
@@ -162,7 +165,9 @@ function imageUploadCallback(image: Image) {
                                     :key="key"
                                     class="h-full w-full cursor-pointer rounded-xl"
                                     :class="galleryDirective.attachmentDetail && imageModal ? 'flex-[1_0_calc(100%_/_8)] max-w-[calc(100%_/_7)]' : 'flex-[1_0_calc(100%_/_10)] max-w-[calc(100%_/_10)]'">
-                                    <div class="relative rounded-lg" @click="toggleAttachmentDetail(image)">
+
+                                    <div class="relative rounded-lg" @click.prevent="toggleAttachmentDetail(image)">
+
                                         <div v-if="!props.selectMultiple" class="absolute top-0 right-0 left-0 bottom-0 z-10">
                                             <input name="destinationImage"
                                                    :id="image.id.toString()"
@@ -171,17 +176,21 @@ function imageUploadCallback(image: Image) {
                                                    class="peer hidden"
                                                    type="radio" />
                                             <label :for="image.id.toString()"
-                                                   class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0"
-                                                   :class="clickedImage == image.id ? 'border-primary-100 border-[5px] ' : ''"></label>
+                                                   class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0 z-[1]"
+                                                   :class="clickedImage == image.id ? 'border-primary-80 border-[5px] ' : 'dfgdfg'"></label>
+                                            {{clickedImage}}{{image.id}}
                                         </div>
-                                        <input
-                                            :id="image.id.toString()"
-                                            :checked="selectedImages.map((img) => img.id).includes(image.id)"
-                                            :value="image"
-                                            class="hidden peer" type="checkbox"
-                                        />
-                                        <label :for="image.id.toString()" class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0"></label>
 
+                                        <div v-else>
+                                            <input
+
+                                                :id="image.id.toString()"
+                                                :checked="checkSelected(image.id)"
+                                                :value="image"
+                                                class="hidden peer" type="checkbox"
+                                            />
+                                            <label :for="image.id.toString()" class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0 z-[1]"></label>
+                                        </div>
                                         <div class="before:content-[''] before:block before:pt-[70%] rounded-lg">
                                             <div class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden">
                                                 <div class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
@@ -210,7 +219,10 @@ function imageUploadCallback(image: Image) {
             <div class="fixed w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16">
                 <span class="mr-2" v-if="selectMultiple && selectedImages.length">{{ selectedImages.length }} image selected</span>
                 <span class="mr-2" v-else-if="!selectMultiple && selectedImage">1 image selected</span>
-                <Button :disabled="!selectedImage || selectedImages.length > 0" classes="py-[7px] px-6 inline-flex" @click.prevent="selectThisImage()">
+                <Button v-if="!selectMultiple" :disabled="!selectedImage" classes="py-[7px] px-6 inline-flex" @click.prevent="selectThisImage()">
+                    <spinner-svg1 class="mr-1 mt-1" v-if="insertingImage"/>Insert
+                </Button>
+                <Button v-else :disabled="selectedImages.length < 0" classes="py-[7px] px-6 inline-flex" @click.prevent="selectThisImage()">
                     <spinner-svg1 class="mr-1 mt-1" v-if="insertingImage"/>Insert
                 </Button>
             </div>
