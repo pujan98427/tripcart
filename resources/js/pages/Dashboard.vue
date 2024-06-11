@@ -144,8 +144,8 @@ async function handleDateFilter(date, type) {
                   >
                   <span
                     v-else
-                    class="inline-flex items-center gap-1 text-alert-red rotate-180"
-                  ><TrendUpSvg /> {{ records.booking_difference }}%</span
+                    class="inline-flex items-center gap-1 text-alert-red"
+                  ><TrendUpSvg class="rotate-180"/> {{ records.booking_difference }}%</span
                   >
                   vs last month
                 </p>
@@ -178,8 +178,8 @@ async function handleDateFilter(date, type) {
                   >
                   <span
                     v-else
-                    class="inline-flex items-center gap-1 text-alert-red rotate-180"
-                  ><TrendUpSvg /> {{ records.completed_tours_difference }}%</span
+                    class="inline-flex items-center gap-1 text-alert-red "
+                  ><TrendUpSvg  class="rotate-180"/> {{ records.completed_tours_difference }}%</span
                   >
                   vs last month
                 </p>
@@ -210,8 +210,8 @@ async function handleDateFilter(date, type) {
                   >
                   <span
                     v-else
-                    class="inline-flex items-center gap-1 text-alert-red rotate-180"
-                  ><TrendUpSvg /> {{ records.booking_value_difference }}%</span
+                    class="inline-flex items-center gap-1 text-alert-red"
+                  ><TrendUpSvg class="rotate-180"/> {{ records.booking_value_difference }}%</span
                   >
                   vs last month
                 </p>
