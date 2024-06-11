@@ -1,7 +1,7 @@
 @extends('layouts.master')
 
 @section('title')
-    Checkout
+    Not Found
 @endsection
 
 @section('content')
@@ -38,22 +38,22 @@
                         />
                        <span class="absolute top-5 left-4 text-[rgb(var(--base-color-50))] hover:text-[rgb(var(--primary-color-100))]">
                            <x-svgs.SearchSvg />
-                        </span> 
+                        </span>
                     </div>
-                    
+
                     <div class="absolute top-2 right-2">
                         <button
                             type="button"
                             class="  group rounded-lg   text-[rgb(var(--white-color))]    font-medium transition-all  bg-gradient-custom   py-2 px-6 "
                         >
-                            Search 
+                            Search
                         </button>
-    
+
                     </div>
                 </form>
             </div>
         </div>
-        
+
     </div>
 
     <x-footer />

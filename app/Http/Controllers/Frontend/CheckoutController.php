@@ -129,6 +129,7 @@ class CheckoutController extends Controller
             ->where('slug', $request->query('trip'))
             ->where('is_active', 1)
             ->first();
+        $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
 
         if (!$trip) {
             return view('frontend.payment.fail', [
@@ -180,7 +181,7 @@ class CheckoutController extends Controller
             ]);
         }
 
-        $booking = BookingService::save($request->amount, $request->discount, $request->query('on'), $trip->id);
+        $booking = BookingService::save($request->amount, $request->discount, $request->query('on'), Carbon::createFromFormat('d M, Y (D)', $tripDates["end"])->format('Y-m-d'), $trip->id);
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
     }
