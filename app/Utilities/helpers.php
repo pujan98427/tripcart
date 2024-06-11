@@ -134,7 +134,7 @@ if (!function_exists('currentSubscription')) {
 
 
 if (!function_exists('nextBill')) {
-    function nextBill($currentDate, $stripe_string, $priceKey)
+    function nextBill($currentDate, $stripe_string, $priceKey, $nextIfFull=false)
     {
         Stripe::setApiKey(env('STRIPE_SECRET'));
         $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
