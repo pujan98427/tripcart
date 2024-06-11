@@ -21,7 +21,7 @@ const toast = createToaster();
 const router = useRouter();
 const ErrorModal = ref(false);
 const tripStore = useTripStore();
-const { generalTrip, map } = storeToRefs(tripStore);
+const { generalTrip, tripCheckerStack, map } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
 const { onEvent } = useEventBus();
 
@@ -92,7 +92,7 @@ const createMapSetting = async (payload:any): void => {
         if(typeof payload=='object'){
             const objectKeys = Object.keys(payload);
             showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
-            form.append("is_published", objectKeys.includes('is_published')?payload.is_published:generalTrip.value.is_published);
+            form.append("is_published", objectKeys.includes('is_published')?payload.is_published:tripCheckerStack.value.is_published);
             is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
         }
         const response = await updateTripMap(tripSlug, form, {headers: { "Content-Type": "multipart/form-data" }});

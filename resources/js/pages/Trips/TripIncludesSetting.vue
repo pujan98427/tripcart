@@ -21,7 +21,7 @@ const router = useRouter();
 const { onEvent } = useEventBus();
 const tripStore = useTripStore();
 const apiResource = apiResourceStatus();
-const { generalTrip, includesExcludes } = storeToRefs(tripStore);
+const { generalTrip,tripCheckerStack, includesExcludes } = storeToRefs(tripStore);
 const tripSlug = tripStore.getOldSlug;
 const showdescription = ref(false);
 interface validationErrorInterface {
@@ -49,7 +49,7 @@ const createIncludeExcludes = async (payload:any): void => {
     apiResource.keepHit('tour-includes-update',{timeout:0,state:true})
     try {
         let showToast = true;
-        let is_published = generalTrip.value.is_published;
+        let is_published = tripCheckerStack.value.is_published;
         let is_updated = false;
         if(typeof payload=='object'){
             const objectKeys = Object.keys(payload);
