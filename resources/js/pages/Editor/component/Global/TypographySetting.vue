@@ -162,10 +162,9 @@ const emits = defineEmits(["updateTypographySettings"]);
 
 watch(typographySettings, (updatedData) => {
     if (updatedData) {
-        console.log("single");
         emits("updateTypographySettings", typographySettings.value);
     }
-});
+}, { deep: true });
 
 async function getSetting() {
     try {

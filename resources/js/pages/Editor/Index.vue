@@ -152,7 +152,10 @@ function closeModal() {
 async function getSetting() {
     try {
         const response = await fetchGlobalSettings();
-        globalSettings.value = response.data ?? null;
+        globalSettings.color_setting = response.data.color_setting;
+        globalSettings.button_setting = response.data.button_setting;
+        globalSettings.typography_setting = response.data.typography_setting;
+        globalSettings.scroll_to_top_setting = response.data.scroll_to_top_setting;
     } catch (error) {}
 }
 
@@ -664,124 +667,123 @@ const convertHexToRgb = (color) => {
 };
 
 const updateColorSettings = (colorSetting) => {
-    globalSettings.value.color_setting = colorSetting;
+    globalSettings.color_setting = colorSetting;
 };
 const updateTypographySettings = (typographySetting) => {
-    console.log("index");
-    globalSettings.value.typography_setting = typographySetting;
+    globalSettings.typography_setting = typographySetting;
 };
 const updateButtonSettings = (buttonSetting) => {
-    globalSettings.value.button_setting = buttonSetting;
+    globalSettings.button_setting = buttonSetting;
 };
 const updateScrollToTopSettings = (scrollToTopSetting) => {
-    globalSettings.value.scroll_to_top_setting = scrollToTopSetting;
+    globalSettings.scroll_to_top_setting = scrollToTopSetting;
 };
 watch(globalSettings, (newData) => {
     if (newData) {
         styles.colorSettings.brand.color =
-        globalSettings?.value?.color_setting?.brand?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.color_setting?.brand?.color) :
+        globalSettings?.color_setting?.brand?.color.includes('#') ? convertHexToRgb(globalSettings?.color_setting?.brand?.color) :
             "42, 133, 255";
         styles.colorSettings.heading.color =
-        globalSettings?.value?.color_setting?.heading?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.color_setting?.heading?.color) : "0,0,0";
+        globalSettings?.color_setting?.heading?.color.includes('#') ? convertHexToRgb(globalSettings?.color_setting?.heading?.color) : "0,0,0";
         styles.colorSettings.body_text.color =
-        globalSettings?.value?.color_setting?.body_text?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.color_setting?.body_text?.color) : "0,0,0";
+        globalSettings?.color_setting?.body_text?.color.includes('#') ? convertHexToRgb(globalSettings?.color_setting?.body_text?.color) : "0,0,0";
         styles.buttonSetting.font_size.value =
-            globalSettings?.value?.button_setting?.font_size?.value ?? "48";
+            globalSettings?.button_setting?.font_size?.value ?? "48";
         styles.buttonSetting.font_size.unit =
-            globalSettings?.value?.button_setting?.font_size?.unit ?? "px";
+            globalSettings?.button_setting?.font_size?.unit ?? "px";
         styles.buttonSetting.button_type_settings.normal.text_color.color =
-        globalSettings?.value?.button_setting?.button_type_settings?.normal?.text_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.button_setting?.button_type_settings?.normal?.text_color?.color) : "42, 133, 255";
+        globalSettings?.button_setting?.button_type_settings?.normal?.text_color?.color.includes('#') ? convertHexToRgb(globalSettings?.button_setting?.button_type_settings?.normal?.text_color?.color) : "42, 133, 255";
         styles.buttonSetting.button_type_settings.normal.bg_color.color =
-        globalSettings?.value?.button_setting?.button_type_settings?.normal?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.button_setting?.button_type_settings?.normal?.bg_color?.color) : "255, 255, 255";
+        globalSettings?.button_setting?.button_type_settings?.normal?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.button_setting?.button_type_settings?.normal?.bg_color?.color) : "255, 255, 255";
         styles.buttonSetting.button_type_settings.normal.border_color.color =
-        globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_color?.color) : "42, 133, 255";
+        globalSettings?.button_setting?.button_type_settings?.normal?.border_color?.color.includes('#') ? convertHexToRgb(globalSettings?.button_setting?.button_type_settings?.normal?.border_color?.color) : "42, 133, 255";
         styles.buttonSetting.button_type_settings.normal.border_radius.top =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
+            globalSettings?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.top ?? "8";
         styles.buttonSetting.button_type_settings.normal.border_radius.right =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
+            globalSettings?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.right ?? "8";
         styles.buttonSetting.button_type_settings.normal.border_radius.bottom =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
+            globalSettings?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.bottom ?? "8";
         styles.buttonSetting.button_type_settings.normal.border_radius.left =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
+            globalSettings?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.left ?? "8";
         styles.buttonSetting.button_type_settings.normal.border_radius.unit =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
+            globalSettings?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.unit ?? "px";
         styles.buttonSetting.button_type_settings.hover.text_color.color =
-        globalSettings?.value?.button_setting?.button_type_settings?.hover?.text_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.button_setting?.button_type_settings?.hover?.text_color?.color) : "42, 133, 255";
+        globalSettings?.button_setting?.button_type_settings?.hover?.text_color?.color.includes('#') ? convertHexToRgb(globalSettings?.button_setting?.button_type_settings?.hover?.text_color?.color) : "42, 133, 255";
         styles.buttonSetting.button_type_settings.hover.bg_color.color =
-        globalSettings?.value?.button_setting?.button_type_settings?.hover?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.button_setting?.button_type_settings?.hover?.bg_color?.color) : "255, 255, 255";
+        globalSettings?.button_setting?.button_type_settings?.hover?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.button_setting?.button_type_settings?.hover?.bg_color?.color) : "255, 255, 255";
         styles.buttonSetting.button_type_settings.hover.border_color.color =
-        globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_color?.color) : "42, 133, 255";
+        globalSettings?.button_setting?.button_type_settings?.hover?.border_color?.color.includes('#') ? convertHexToRgb(globalSettings?.button_setting?.button_type_settings?.hover?.border_color?.color) : "42, 133, 255";
         styles.buttonSetting.button_type_settings.hover.border_radius.top =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
+            globalSettings?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.top ?? "8";
         styles.buttonSetting.button_type_settings.hover.border_radius.right =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
+            globalSettings?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.right ?? "8";
         styles.buttonSetting.button_type_settings.hover.border_radius.bottom =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
+            globalSettings?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.bottom ?? "8";
         styles.buttonSetting.button_type_settings.hover.border_radius.left =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
+            globalSettings?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.left ?? "8";
         styles.scrollToTopSetting.enable_scroll_to_top.value =
-            globalSettings?.value?.scroll_to_top_setting?.enable_scroll_to_top
+            globalSettings?.scroll_to_top_setting?.enable_scroll_to_top
                 ?.value ?? true;
         styles.scrollToTopSetting.bg_color.color =
-        globalSettings?.value?.scroll_to_top_setting?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.scroll_to_top_setting?.bg_color?.color) : "42, 133, 255";
-        styles.scrollToTopSetting.enable_scroll_to_top.value = globalSettings?.value?.scroll_to_top_setting?.enable_scroll_to_top?.value ?? true;
+        globalSettings?.scroll_to_top_setting?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.scroll_to_top_setting?.bg_color?.color) : "42, 133, 255";
+        styles.scrollToTopSetting.enable_scroll_to_top.value = globalSettings?.scroll_to_top_setting?.enable_scroll_to_top?.value ?? true;
         styles.scrollToTopSetting.size.value =
-            globalSettings?.value?.scroll_to_top_setting?.size?.value ?? 48;
+            globalSettings?.scroll_to_top_setting?.size?.value ?? 48;
         styles.scrollToTopSetting.size.unit =
-            globalSettings?.value?.scroll_to_top_setting?.size?.unit ?? "px";
+            globalSettings?.scroll_to_top_setting?.size?.unit ?? "px";
         styles.scrollToTopSetting.right_offset.value =
-            globalSettings?.value?.scroll_to_top_setting?.right_offset?.value ??
+            globalSettings?.scroll_to_top_setting?.right_offset?.value ??
             20;
         styles.scrollToTopSetting.right_offset.unit =
-            globalSettings?.value?.scroll_to_top_setting?.right_offset?.unit ??
+            globalSettings?.scroll_to_top_setting?.right_offset?.unit ??
             "px";
         styles.scrollToTopSetting.bottom_offset.value =
-            globalSettings?.value?.scroll_to_top_setting?.bottom_offset
+            globalSettings?.scroll_to_top_setting?.bottom_offset
                 ?.value ?? 20;
         styles.scrollToTopSetting.bottom_offset.unit =
-            globalSettings?.value?.scroll_to_top_setting?.bottom_offset?.unit ??
+            globalSettings?.scroll_to_top_setting?.bottom_offset?.unit ??
             "px";
         styles.typographySetting.base_font.font_family.value =
-            globalSettings?.value?.typography_setting?.base_font?.font_family
+            globalSettings?.typography_setting?.base_font?.font_family
                 ?.value ?? "Inter, sans-serif";
         styles.typographySetting.base_font.font_size.value =
-            globalSettings?.value?.typography_setting?.base_font?.font_size
+            globalSettings?.typography_setting?.base_font?.font_size
                 ?.value ?? 18;
         styles.typographySetting.base_font.font_size.unit =
-            globalSettings?.value?.typography_setting?.base_font?.font_size
+            globalSettings?.typography_setting?.base_font?.font_size
                 ?.unit ?? "px";
         styles.typographySetting.heading_font.font_family.value =
-            globalSettings?.value?.typography_setting?.heading_font?.font_family
+            globalSettings?.typography_setting?.heading_font?.font_family
                 ?.value ?? "Inter, sans-serif";
         styles.typographySetting.heading_font.font.unit =
-            globalSettings?.value?.typography_setting?.heading_font?.font
+            globalSettings?.typography_setting?.heading_font?.font
                 ?.unit ?? "px";
         styles.typographySetting.heading_font.heading_type.h1.font_size.value =
-            globalSettings?.value?.typography_setting?.heading_font
+            globalSettings?.typography_setting?.heading_font
                 ?.heading_type?.h1?.font_size?.value ?? 56;
         styles.typographySetting.heading_font.heading_type.h2.font_size.value =
-            globalSettings?.value?.typography_setting?.heading_font
+            globalSettings?.typography_setting?.heading_font
                 ?.heading_type?.h2?.font_size?.value ?? 48;
         styles.typographySetting.heading_font.heading_type.h3.font_size.value =
-            globalSettings?.value?.typography_setting?.heading_font
+            globalSettings?.typography_setting?.heading_font
                 ?.heading_type?.h3?.font_size?.value ?? 42;
         styles.typographySetting.heading_font.heading_type.h4.font_size.value =
-            globalSettings?.value?.typography_setting?.heading_font
+            globalSettings?.typography_setting?.heading_font
                 ?.heading_type?.h4?.font_size?.value ?? 36;
         styles.typographySetting.heading_font.heading_type.h5.font_size.value =
-            globalSettings?.value?.typography_setting?.heading_font
+            globalSettings?.typography_setting?.heading_font
                 ?.heading_type?.h5?.font_size?.value ?? 28;
         styles.typographySetting.heading_font.heading_type.h6.font_size.value =
-            globalSettings?.value?.typography_setting?.heading_font
+            globalSettings?.typography_setting?.heading_font
                 ?.heading_type?.h6?.font_size?.value ?? 24;
     }
 });

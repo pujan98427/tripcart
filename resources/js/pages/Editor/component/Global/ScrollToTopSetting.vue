@@ -84,7 +84,7 @@ watch(scrollToTopSettings, (updatedData) => {
     if (updatedData) {
         emits("updateScrollToTopSettings", scrollToTopSettings.value);
     }
-});
+}, { deep: true });
 async function getSetting() {
     try {
         const response = await fetchGlobalSettings();
