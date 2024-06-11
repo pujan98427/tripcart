@@ -112,7 +112,7 @@ watch( props, () => {
         }
         {{ props.style_settings[12]?props.style_settings[12].value:'' }}
     </component>
-    <header class="relative">
+    <header class="relative site-header">
         <div class="bg-[rgb(var(--topHeaderBackgroundColor))]">
             <div class="container-1320 mx-auto">
                 <div

@@ -1,11 +1,13 @@
 <script lang="ts" setup>
-import { reactive, computed, watch } from "vue";
+import {ref, reactive, computed, watch } from "vue";
 import SiteTitle from "./components/SiteTitle.vue";
 import Contact from "./components/Contact.vue";
 import SocialIcon from "./components/SocialIcon.vue";
 import HeaderButton from "./components/HeaderButton.vue";
 import Navigation from "./components/Navigation.vue";
 import StickyHeader from "@/pages/Editor/component/Blocks/Header/components/StickyHeader.vue";
+
+
 
 interface PropsInterface {
     name: string;
@@ -111,7 +113,7 @@ watch( props, () => {
         }
         {{ props.style_settings[12]?props.style_settings[12].value:'' }}
     </component>
-    <header id="userBlockLayout-{{index }}" class="relative" >
+    <header id="userBlockLayout-{{index }}" class="relative site-header" ref="header">
         <div class="bg-[rgb(var(--topHeaderBackgroundColor))] hidden md:block"
         :class="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1] && props.layout_settings[11].fields[1].value)? '':'py-3'"
         >
@@ -148,7 +150,7 @@ watch( props, () => {
             </div>
         </div>
     </header>
-    <StickyHeader>
+    <StickyHeader :header-ref="headerRef">
         <div class="flex lg:flex-1" v-if=" (props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value) || (props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value)|| (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value)">
             <SiteTitle
                 :site_logo="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null"
