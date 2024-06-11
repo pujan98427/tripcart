@@ -241,7 +241,11 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     box-shadow: none !important;
     font-size: inherit !important;
 }
-
+.dp__input{
+    --dp-border-radius:8px;
+    --dp-border-color:#DCDFEA;
+    --dp-font-family:var(--tripCart-fontFamily, "Inter", "sans-serif");
+}
 .vs__search,
 .dp__input {
     min-height: 44px;
