@@ -99,7 +99,7 @@ const uploadFilesInGallery = async () => {
         Promise.all(requests).then(async () => {
             await store.dispatchGetGalleryImages();
             ImageValidationErrors.value = {};
-            toast.success("Upload complete.");
+            // toast.success("Upload complete.");
             emits("fileUploaded", uploadedImages);
         });
     }catch (error){

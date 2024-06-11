@@ -17,6 +17,7 @@ import PinSvg from "@/svgs/PinSvg.vue";
 import { shallowRef } from "vue";
 import FileCheckSvg from "@/svgs/FileCheckSvg.vue";
 import RankSvg from "@/svgs/RankSvg.vue";
+import PuzzlePieceSvg from "@/svgs/PuzzlePieceSvg.vue";
 
 const model = shallowRef([
     {
@@ -201,6 +202,12 @@ const model = shallowRef([
                         to: "/post-category",
                     },
                 ],
+            },
+            {
+                label: "Features",
+                icon: PuzzlePieceSvg,
+                to: "/features",
+                permission: "travel_admin | travel_agent",
             },
 
 
