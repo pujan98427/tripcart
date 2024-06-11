@@ -24,11 +24,14 @@
                 <h2 class="text-6xl mt-2 ">Page Not Found</h2>
                 <p class="text-lg text-base-80 mt-4">Sorry, the page you are looking for doesn't exist or has been moved. Try searching our site:</p>
                 <div class="max-w-[332px] mx-auto mt-6">
-                    <a href="" class="group rounded-lg  block text-[rgb(var(--white-color))]    font-medium transition-all  bg-gradient-custom px-4 py-3.5 w-full">BACK TO HOMEPAGE</a>
+                   
+                    <x-button link="true" class="px-4 py-3.5 block" href="https://example.com">
+                        BACK TO HOMEPAGE
+                    </x-button>
                 </div>
     
             </div>
-            <div class="max-w-[620px] mx-auto mt-16 px-5">
+            {{-- <div class="max-w-[620px] mx-auto mt-16 px-5">
                 <form  class="relative w-full" >
                     <div class="">
                         <input
@@ -40,6 +43,7 @@
                        <span class="absolute top-5 left-4 text-[rgb(var(--base-color-50))] hover:text-[rgb(var(--primary-color-100))]">
                            <x-svgs.SearchSvg />
                         </span> 
+
                     </div>
                     
                     <div class="absolute top-2 right-2">
@@ -52,7 +56,7 @@
     
                     </div>
                 </form>
-            </div>
+            </div> --}}
         </div>
         
     </div>

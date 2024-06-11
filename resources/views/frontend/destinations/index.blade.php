@@ -99,9 +99,11 @@
                             </div>
                             <div
                                 class="relative mt-4  translate-y-[97px]  opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out">
-                                <a href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}"
-                                    class="inline-block rounded-lg py-[7px] px-6  group text-[rgb(var(--button-font-color))] bg-[rgb(var(--button-bg-color))] border-[rgb(var(--button-border-color))] hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))] hover:border-[rgb(var(--button-hover-border-color))] border-2 font-medium transition-all">View
-                                    All Tours</a>
+                              
+                                    <x-button class="inline-block py-[7px] px-6" link="true" href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}">
+                                        View
+                                    All Tours
+                                    </x-button>
                             </div>
                         </div>
                     </div>
@@ -146,9 +148,11 @@
                                         {{ $destination['trips_count'] }} tours
                                     </p>
                                 @endif
-                                <a href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}"
-                                    class="inline-block rounded-lg py-[7px] px-6  group  text-[rgb(var(--white-color))]    font-medium transition-all mt-4  bg-gradient-custom">View
-                                    All Tours</a>
+                               
+                                    <x-button class="inline-block py-[7px] px-6 mt-4" link="true" href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}">
+                                        View
+                                    All Tours
+                                    </x-button>
                             </div>
                         </div>
                     </div>
