@@ -16,6 +16,7 @@ import TableLoader from "@/components/TableLoader.vue";
 import { useSeoStore } from "@/store/seo.store.ts";
 import Api from "@/services/Api.ts";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import NewPostEditor from "@/components/NewPostEditor.vue";
 
 const editTitle = ref(false);
 const slug = ref(null);
@@ -38,7 +39,8 @@ let seoSelectedImage = ref({
     facebook: null,
     twitter: null
 });
-
+const insertImageToEditor = ref(false);
+let editorImage = ref(null);
 function toggleSeoModal() {
     pageSeo.value = !pageSeo.value;
 }
@@ -294,8 +296,15 @@ const removeImageFromGallery = (id): void => {
  * Modal functions
  */
 const pageCover = ref(null);
-const toggleImageModalPost = (socialType = null): void => {
-    seoSocialType = socialType;
+const toggleImageModalPost = (args = null): void => {
+  //check if socialType is object
+  if (typeof args == "object" && args != null) {
+    seoSocialType = args.socialType;
+    editorImage = args;
+    insertImageToEditor.value = true;
+  } else {
+    seoSocialType = args;
+  }
     validationErrors.value.images = [];
     pageCover.value.openDialog(seoSocialType);
 };
@@ -329,13 +338,21 @@ const galleryFormData = ref<galleryFormDataInterface>({
     created_at: ""
 });
 
+
 function selectThisImage(image, socialType = null) {
     seoSocialType = socialType;
+    console.log(seoSocialType);
 
-    if (seoSocialType) {
+  if (seoSocialType && socialType != "image") {
         seoSelectedImage.value[seoSocialType] = image;
     } else {
+      // check if image is being inserted to editor
+      if (insertImageToEditor.value) {
+        editorImage.showImage(image.path, image.caption);
+        insertImageToEditor.value = false;
+      } else {
         selectedImage.value = image;
+      }
         galleryFormData.value = {
             id: null,
             title: "",
@@ -465,12 +482,19 @@ function fileSelected(file) {
                         <p class="text-base-50 mt-6 font-medium"><strong>{{ authStore.user.name }}</strong> published
                             this on <strong>{{ formData.published_on }}.</strong></p>
                         <div class="py-14">
-                            <PostEditor
-                                v-if="loaded"
-                                :note="formData.description"
-                                :fileUploadUrl="fileUploadUrl"
-                                @save-note="saveNote"
-                            />
+<!--                            <PostEditor-->
+<!--                                v-if="loaded"-->
+<!--                                :note="formData.description"-->
+<!--                                :fileUploadUrl="fileUploadUrl"-->
+<!--                                @save-note="saveNote"-->
+<!--                            />-->
+                          <NewPostEditor
+                            v-if="loaded"
+                            :note="formData.description"
+                            @save-note="saveNote"
+                            :selectedImage="selectedImage"
+                            @toggleImageModalPost="toggleImageModalPost"
+                          />
                         </div>
 <!--                        <transition-->
 <!--                            enter-active-class="transition ease-out duration-100"-->

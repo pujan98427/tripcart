@@ -332,7 +332,7 @@ const toggleImageModalPost = (args = null): void => {
         seoSocialType = args;
     }
     validationErrors.value.images = [];
-    blogFeature.value.openDialog(args);
+    blogFeature.value.openDialog(seoSocialType);
 };
 
 function closeSeoModal() {
@@ -342,8 +342,7 @@ function closeSeoModal() {
 
 function selectThisImage(image: Image, socialType = null) {
     seoSocialType = socialType;
-
-    if (seoSocialType) {
+    if (seoSocialType && socialType != "image") {
         seoSelectedImage.value[seoSocialType] = image;
     } else {
         // check if image is being inserted to editor

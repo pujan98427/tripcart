@@ -66,7 +66,6 @@ export default class GalleryImage {
     _createImage(url, captionText = null){
         const image = document.createElement("img");
         const caption = document.createElement("div");
-
         image.src = url;
         image.onerror = () => {
             console.error("Error loading image:", url);
@@ -95,10 +94,12 @@ export default class GalleryImage {
     save(blockContent) {
         const img = blockContent.querySelector("img");
         const caption = blockContent.querySelector("[contenteditable]");
-        return Object.assign(this.data, {
-            url: img.src,
-            caption: caption.innerHTML ||""
-        });
+        if (img !== null){
+            return Object.assign(this.data, {
+                url: img.src,
+                caption: caption.innerHTML ||""
+            });
+        }
     }
 
     renderSettings(){
