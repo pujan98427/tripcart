@@ -13,13 +13,9 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { getPlan } from "@/services/invoice";
 const activePlan = ref("free_annual");
 let plans = ref([]);
-const displayPlan = ref(false);
-let paymentActive = ref(displayPlan.value == true ? 1 : 0);
+const isYearlyPlan = ref(false);
 
 onMounted(getPlans);
-const activate = (index) => {
-    paymentActive.value = index;
-};
 
 async function getPlans() {
     let response = await getPlan();
@@ -27,8 +23,8 @@ async function getPlans() {
     activePlan.value = response.data.active_plan;
 }
 
-const starterPlans = computed(() => {
-    return plans.value[0];
+const planType = computed(() => {
+    return isYearlyPlan.value==true ? "yearly" : "monthly";
 });
 const useAuth = useAuthStore();
 
@@ -96,19 +92,13 @@ const yourPlan = ref([
                     <div
                         class="flex items-center text-sm justify-center font-medium text-base-80 gap-4"
                     >
-                        <span :class="!displayPlan ? 'text-primary-100' : ''"
-                            >Monthly</span
-                        >
-                        <SwitchToggle v-model="displayPlan" />
-                        <span :class="displayPlan ? 'text-primary-100' : ''"
-                            >Yearly</span
-                        >
+                        <span :class="!isYearlyPlan ? 'text-primary-100' : ''">Monthly</span>
+                        <SwitchToggle v-model="isYearlyPlan" />
+                        <span :class="isYearlyPlan ? 'text-primary-100' : ''">Yearly</span>
                     </div>
 
                     <div
-                        class="flex items-center gap-2 absolute left-[calc(100%_+_16px)] -top-1 w-[160px]"
-                        :class="displayPlan ? 'block' : ' hidden'"
-                    >
+                        class="flex items-center gap-2 absolute left-[calc(100%_+_16px)] -top-1 w-[160px]" :class="isYearlyPlan ? 'block' : ' hidden'">
                         <img src="/images/arrow.png" alt="" />
                         <p class="text-sm font-medium text-primary-100">
                             Save up to 25%
@@ -132,8 +122,8 @@ const yourPlan = ref([
                         <p class="text-sm mt-1" :class="plans.length-1===index ? '' : 'text-base-80'">{{ plan?.description }}</p>
                         <div class="inline-flex items-stretch mt-6">
                             <span class="inline-block mr-2" :class="plans.length-1===index ? '' : 'text-base-50'">$</span>
-                            <strong class="text-[60px] leading-[60px]">{{ plan?.monthly_charge }}</strong>
-                            <span class="text-sm ml-2 self-end" :class="plans.length-1===index ? '' : 'text-base-80'">/month</span>
+                            <strong class="text-[60px] leading-[60px]">{{ isYearlyPlan?plan.annual_charge:plan.monthly_charge }}</strong>
+                            <span class="text-sm ml-2 self-end" :class="plans.length-1===index ? '' : 'text-base-80'">/ {{ isYearlyPlan?'year':'month' }}</span>
                         </div>
                         <div class="border-b border-base-30 my-6"></div>
                         <div class="">
@@ -149,7 +139,7 @@ const yourPlan = ref([
                         </div>
                     </div>
 
-                    <a :href="`/${plan?.monthly_string}/stripe/checkout`" 
+                    <a :href="`/${isYearlyPlan?plan.annual_string:plan.monthly_string}/stripe/checkout`" 
                         class="rounded-lg block mt-3 w-full border shadow-1 text-sm cursor-pointer font-semibold py-3 px-8 text-center"
                         :class="[useAuth.user.is_subscribed ? 'border-base-30 rounded text-base-40 hover:bg-primary-100 hover:border-primary-100 hover:text-white' : 'border-primary-100 bg-primary-100 text-white hover:bg-transparent hover:text-primary-100', plans.length-1===index ? 'mt-6 bg-white text-primary-100 hover:bg-primary-100 hover:border-white hover:text-white' : '']"
                     >

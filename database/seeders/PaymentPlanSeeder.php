@@ -56,10 +56,10 @@ class PaymentPlanSeeder extends Seeder
                     'currency' => 'USD',
                     'monthly_stripe_string' => 'standard_monthly',
                     'monthly_charge' => '79',
-                    'monthly_price_key' => 'price_1MvwIoAnufBBpFcil77NakSv',
+                    'monthly_price_key' => 'price_1MvwIoA2ufBBpFcil77NakSv',
                     'annual_stripe_string' => 'standard_annual',
                     'annual_charge' => '9',
-                    'annual_price_key' => 'price_1MvwIoAnufBBpFciZcrXd3OK',
+                    'annual_price_key' => 'price_1MvwIoA2ufBBpFciZcrXd3OK',
                     'plan_order'=> 2,
                     'features' =>
                     [
@@ -91,10 +91,10 @@ class PaymentPlanSeeder extends Seeder
                     'currency' => 'USD',
                     'monthly_stripe_string' => 'pro_monthly',
                     'monthly_charge' => '190',
-                    'monthly_price_key' => 'price_1MvwIoApufBBpFcil77NakSv',
+                    'monthly_price_key' => 'price_1MvwIoA2ufBBpFcil77NakSv',
                     'annual_stripe_string' => 'pro_annual',
                     'annual_charge' => '9',
-                    'annual_price_key' => 'price_1MvwIoApufBBpFciZcrXd3OK',
+                    'annual_price_key' => 'price_1MvwIoA2ufBBpFciZcrXd3OK',
                     'plan_order'=> 3,
                     'features' =>
                     [

@@ -17,6 +17,7 @@ return new class extends Migration
             $table->foreignId('agency_id')->nullable()->constrained('agencies')->cascadeOnUpdate()->cascadeOnDelete();
             $table->foreignId('plan_id')->nullable()->constrained('payment_plans')->cascadeOnUpdate()->cascadeOnDelete();
             $table->string('amount',30)->default(0);
+            $table->string('stripe_string')->nullable();
             $table->string('subscription_id');
             $table->string('mode', 50);
             $table->string('invoice');

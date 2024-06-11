@@ -83,7 +83,7 @@ class StripeCheckoutController extends Controller
             $customer = $this->stripe->customers->create([
                 'email' => $user->email,
                 'name' => $user->name,
-                'metadata' => ['user_id' => $user->id,'plan' => $planString, 'plan_id' => $planID],
+                'metadata' => ['user_id' => $user->id,'stripe_string' => $planString, 'plan_id' => $planID],
             ]);
             $user->stripe_id = $customer->id;
             $user->save();
@@ -126,9 +126,14 @@ class StripeCheckoutController extends Controller
             'date' => Carbon::createFromTimestamp($checkoutSession->created),
             'amount' => Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency)
         ];
+        $expires_at = Carbon::now()->endOfMonth();
+        if(str_ends_with(issetVal($customer->metadata->stripe_string),'annual')){
+            $expires_at = Carbon::now()->addYears(1);
+        }
         $subscriptionData = [
             'user_id' => auth()->user()->id,
             'plan_id' => issetVal($customer->metadata->plan_id),
+            'stripe_string' => issetVal($customer->metadata->stripe_string),
             'mode' => $checkoutSession->mode,            
             'amount' => Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency),
             'email' => issetVal($checkoutSession->customer_details->email),
@@ -139,9 +144,11 @@ class StripeCheckoutController extends Controller
             'payment_status' => $checkoutSession->payment_status,
             'status' => $checkoutSession->status,
             // 'created_at' => Carbon::createFromTimestamp($checkoutSession->created),
-            'expires_at' => Carbon::now()->endOfMonth()
+            'expires_at' => $expires_at
             // 'expires_at' => Carbon::createFromTimestamp($checkoutSession->expires_at)
         ];
+        
+        // return Carbon::createFromTimestamp($checkoutSession->expires_at);
         // Create the subscription for the authenticated user
         Auth::user()->agencySubscriptions()->updateOrCreate(
             [
