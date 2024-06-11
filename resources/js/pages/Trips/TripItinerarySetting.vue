@@ -27,6 +27,7 @@ import {
     updateItineraryTitle,
 } from "@/services/trip";
 import { updateImageInfo } from "@/services/gallery";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
 
 const { imageModal, images, toggleImageModal, getGalleryImages } =
     useImageModal();
@@ -82,6 +83,7 @@ const mealList = ref([]);
 const itineraryTitle = ref();
 const ItineraryGallery = ref(false);
 const tempSelectedImages = ref([]);
+const itineraryImage = ref(null);
 
 /**
  * Mounted hooks
@@ -136,7 +138,7 @@ const fetchMeals = async () => {
 onMounted(() => {
     fetchMeals();
     fetchTripItineraries();
-    getGalleryImages();
+    // getGalleryImages();
     const itineraryTitle = document.getElementById("itinerary_title");
     itineraryTitle.focus();
     onEvent('tripChangeEventHandler', (data) => {
@@ -215,12 +217,12 @@ const emits = defineEmits<{
 }>();
 
 const saveItineraries = async (payload:any): void => {
-    if(apiResource.hitStatus('tour-itinerary-update')){        
+    if(apiResource.hitStatus('tour-itinerary-update')){
         return;
     }
     apiResource.keepHit('tour-itinerary-update',{timeout:0,state:true})
     try {
-        let showToast = true;        
+        let showToast = true;
         let is_published = generalTrip.value.is_published;
         if(localStorage.getItem('trip_is_published')){
             is_published = localStorage.getItem('trip_is_published')=='true'?true:false;
@@ -248,8 +250,8 @@ const saveItineraries = async (payload:any): void => {
         }else{
             checkIfTripExists(generalTrip.value?.slug??'');
         }
-        if (showToast) {            
-            toast.success("Saved successfully");            
+        if (showToast) {
+            toast.success("Saved successfully");
         }
     } catch (error) {
         toast.error("Unable to save itineraries");
@@ -307,7 +309,10 @@ const updateSelectedImages = (image, itiIndex): void => {
             itiIndex
         ].selectedImages.filter((sImg) => sImg.id !== imageId);
     } else {
-        itinerariesList.value[itiIndex].selectedImages.push(image);
+        console.log(image)
+        image.map((img) => {
+            itinerariesList.value[itiIndex].selectedImages.push(img);
+        });
     }
 };
 
@@ -319,7 +324,7 @@ const toggleImageModalItinerary = (index): void => {
     imageUrls.value = [];
     validationErrors.value.images = [];
     tempSelectedImages.value = [...itinerariesList.value[index].selectedImages];
-    toggleImageModal();
+    itineraryImage.value.openDialog(index);
     selectedItineraryIndex.value = index;
 };
 
@@ -412,6 +417,7 @@ const dropImagesGallery = ($event) => {
 
 <template>
     <div class="">
+        <select-file ref="itineraryImage" title="Featured Image" select-multiple @file-selected="updateSelectedImages"/>
         <form @submit.prevent="saveItineraries">
             <div>
                 <!-- field  -->
