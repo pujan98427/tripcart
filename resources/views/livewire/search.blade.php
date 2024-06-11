@@ -868,11 +868,11 @@
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
-                                                       class="mt-4 block w-full text-center py-2.5 group rounded-lg border-2
-                                                       text-[rgb(var(--button-font-color))] bg-[rgb(var(--button-bg-color))] border-[rgb(var(--button-border-color))] hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))] hover:border-[rgb(var(--button-hover-border-color))] font-medium transition-all
-                                                ">
-                                                        View Details</a>
+                                                  
+
+                                                        <x-button class="mt-4 block py-2.5 text-center" link="true" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}">
+                                                            View Details
+                                                        </x-button>
                                                 </div>
                                             </div>
                                         </div>
