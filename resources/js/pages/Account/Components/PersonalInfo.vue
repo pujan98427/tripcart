@@ -145,7 +145,7 @@ onMounted(() => {
 
                         <div class="flex items-center justify-end mt-6 space-x-4">
                             <Button class="w-full flex justify-center" :danger="true" @click="confirmDelete">
-                                <spinner-svg1 class="mr-1 mt-1" v-if="deleteSubmitting"/>  <span>I Understand, Delete My Account</span>
+                                <spinner-svg1 class="mr-1 mt-0.5" v-if="deleteSubmitting"/>  <span>I Understand, Delete My Account</span>
                             </Button>
                         </div>
                     </div>
@@ -284,7 +284,7 @@ onMounted(() => {
             <!-- form field -->
             <div class="border-t border-base-30 pb-2"></div>
 
-            <Button type="submit" class="px-6 py-1.5 flex"><spinner-svg1 class="mr-1 mt-1" v-if="profileSubmitting"/> Update </Button>
+            <Button type="submit" class="px-6 py-1.5 flex"><spinner-svg1 class="mr-1 mt-0.5" v-if="profileSubmitting"/> Update </Button>
         </form>
         <div v-if="can('travel_admin')" class="bg-[#FCF1F0] rounded-lg p-8 flex justify-between items-center mt-8">
             <div class="">

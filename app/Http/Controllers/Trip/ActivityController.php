@@ -67,6 +67,7 @@ class ActivityController extends Controller
         return ApiResponse::success([
             'id' => $activity->id,
             'label' => $activity->name,
+            'slug' => $activity->slug,
             ],'Created successfully');
     }
 

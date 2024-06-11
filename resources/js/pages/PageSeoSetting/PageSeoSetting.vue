@@ -803,18 +803,19 @@ const generalDescriptionPercentage = computed(() =>
                                                 </p>
                                             </div>
                                         </div>
-                                        <div class="mt-4">
-                                            <div v-if="props.seoSelectedImage.facebook" class="w-[82px] group h-[58px] mx-auto relative">
+                                        <div class="mt-4" v-if="props.seoSelectedImage.facebook">
+                                            <div   class="w-[212px] group h-[128px] mx-auto relative">
                                                 <img :src="props.seoSelectedImage.facebook.path" class="rounded-md w-full h-full object-cover" />
-                                                <div class="mt-4 flex items-center justify-center gap-4">
-                                                    <Button @click.prevent="openSeoGallery">
-                                                        Replace
-                                                    </Button>
 
-                                                    <Button :danger="true" @click.prevent="removeSocialImage(socialFormData.facebook.id)">
-                                                        Delete
-                                                    </Button>
-                                                </div>
+                                            </div>
+                                            <div class="mt-4 flex items-center justify-center gap-4">
+                                                <Button  @click.prevent="openSeoGallery">
+                                                    Replace
+                                                </Button>
+
+                                                <Button  :danger="true" @click.prevent="removeSocialImage(socialFormData.facebook.id)">
+                                                    Delete
+                                                </Button>
                                             </div>
                                         </div>
                                         <div class="bg-primary-10 p-6 rounded-lg mt-6">
@@ -901,18 +902,19 @@ const generalDescriptionPercentage = computed(() =>
                                                 </p>
                                             </div>
                                         </div>
-                                        <div class="mt-4">
-                                            <div v-if="props.seoSelectedImage.twitter" class="w-[82px] group h-[58px] mx-auto relative">
+                                        <div class="mt-4" v-if="props.seoSelectedImage.twitter">
+                                            <div  class="w-[212px] group h-[128px] mx-auto relative">
                                                 <img :src="props.seoSelectedImage.twitter.path" class="rounded-lg w-full h-full object-cover" />
-                                                <div class="mt-4 flex items-center justify-center gap-4">
-                                                    <Button @click.prevent="openSeoGallery">
-                                                        Replace
-                                                    </Button>
 
-                                                    <Button :danger="true" @click.prevent="removeSocialImage(socialFormData.twitter.id)">
-                                                        Delete
-                                                    </Button>
-                                                </div>
+                                            </div>
+                                            <div class="mt-4 flex items-center justify-center gap-4">
+                                                <Button @click.prevent="openSeoGallery">
+                                                    Replace
+                                                </Button>
+
+                                                <Button :danger="true" @click.prevent="removeSocialImage(socialFormData.twitter.id)">
+                                                    Delete
+                                                </Button>
                                             </div>
                                         </div>
                                         <div

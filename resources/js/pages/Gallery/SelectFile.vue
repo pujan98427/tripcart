@@ -62,6 +62,7 @@ function openDialog(key=null, selectedImagesIds=[]) {
 }
 
 async function closeModal() {
+    galleryFormData.value = <Image>{};
     selectedImage.value = null;
     clickedImage.value = null;
     document.body.classList.remove("overflow-hidden");
@@ -76,9 +77,9 @@ async function selectThisImage() {
     insertingImage.value = true;
     galleryFormData.value = <Image>{};
     if (props.selectMultiple){
-        await emit("fileSelected", selectedImages, galleryKey.value);
+        emit("fileSelected", selectedImages, galleryKey.value);
     }else{
-        await emit("fileSelected", selectedImage.value, galleryKey.value);
+        emit("fileSelected", selectedImage.value, galleryKey.value);
     }
     insertingImage.value = false;
     selectedImages = [];
@@ -218,10 +219,10 @@ function checkSelected(id: number) {
                 <span class="mr-2" v-if="selectMultiple && selectedImages.length">{{ selectedImages.length }} image selected</span>
                 <span class="mr-2" v-else-if="!selectMultiple && selectedImage">1 image selected</span>
                 <Button v-if="!selectMultiple" :disabled="!selectedImage" classes="py-[7px] px-6 inline-flex" @click.prevent="selectThisImage()">
-                    <spinner-svg1 class="mr-1 mt-1" v-if="insertingImage"/>Insert
+                    <spinner-svg1 class="mr-1 mt-0.5" v-if="insertingImage"/>Insert
                 </Button>
                 <Button v-else :disabled="selectedImages.length < 0" classes="py-[7px] px-6 inline-flex" @click.prevent="selectThisImage()">
-                    <spinner-svg1 class="mr-1 mt-1" v-if="insertingImage"/>Insert
+                    <spinner-svg1 class="mr-1 mt-0.5" v-if="insertingImage"/>Insert
                 </Button>
             </div>
         </Modal>

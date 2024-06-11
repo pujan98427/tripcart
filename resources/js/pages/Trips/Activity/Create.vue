@@ -16,18 +16,17 @@ import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
 import RankSvg from "@/svgs/RankSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
-import { reactive } from "vue";
 import { createTripActivity, updateTripActivity, getTripActivity, deleteTripActivityImage} from "@/services/trip";
 import { getSeoData } from "@/services/seo";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 const authStore = useAuthStore();
 
 const selectedImage = ref(null);
-const clickedImage = ref(null);
 const ErrorModal = ref(false);
 const toast = createToaster();
 const route = useRoute();
@@ -35,19 +34,18 @@ const router = useRouter();
 const slug = ref(null);
 const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
-const domain = authStore.user.domain;
 const btnText = ref("Add");
 const createMode = ref(true);
 let seoSelectedImage = ref({ facebook: null, twitter: null, });
 let seoSocialType = ref(null);
-const imageId = ref(null);
+let submitting = ref(false);
 
 interface FormDataInterface {
     id: number;
     name: string;
     slug: string;
     is_active: boolean;
-    description: object;
+    description: string;
     gallery_id: string;
 }
 
@@ -79,7 +77,6 @@ const validationErrors = ref<ValidationErrorsInterface>({
 onMounted(() => {
     slug.value = route.params.slug;
     fetchSeo();
-    // getGalleryImages();
     if (typeof slug.value != "undefined") {
         fetchActivity(slug.value);
         btnText.value = "Update";
@@ -133,15 +130,17 @@ const fetchActivity = async (slug: string): void => {
     }
 };
 
-const createActivity = async (): void => {
+const createActivity = async () => {
     try {
         formData.value.description = JSON.stringify(formData.value.description);
         formData.value.gallery_id = selectedImage.value?.id ?? "";
         const response = await createTripActivity({ ...formData.value })
         createMode.value = false;
         btnText.value = "Update";
+        slug.value = response.data.data.slug;
         toast.success("Created successfully");
-        validationErrors.value = [];
+        await router.replace({name: "update-activity", params: {slug: response.data.data.slug}});
+        validationErrors.value = <ValidationErrorsInterface>{};
     }catch (error) {
         if (error.response?.status === 422) {
             validationErrors.value = error.response.data.errors;
@@ -149,7 +148,7 @@ const createActivity = async (): void => {
     }
 };
 
-const updateActivity = async (): void => {
+const updateActivity = async () => {
     try {
         formData.value.description = JSON.stringify(formData.value.description);
         formData.value.gallery_id = selectedImage.value?.id ?? "";
@@ -167,7 +166,7 @@ const updateActivity = async (): void => {
     }
 };
 
-const fetchSeo = async (): void => {
+const fetchSeo = async () => {
     try {
         const response = await getSeoData();
         seoData.value = response.data.data;
@@ -177,12 +176,14 @@ const saveNote = (note) => {
     formData.value.description = note;
 };
 
-const getFormName = () => {
+const getFormName = async () => {
+    submitting.value = true;
     if (typeof route.params.slug != "undefined") {
-        updateActivity();
+        await updateActivity();
     } else {
-        createActivity();
+        await createActivity();
     }
+    submitting.value = false;
 };
 
 /**
@@ -279,10 +280,6 @@ const galleryFormData = ref<galleryFormDataInterface>({
     created_at: "",
 });
 
-const galleryDirective = reactive({
-    attachmentDetail: false,
-    selectedOption: "library",
-});
 </script>
 
 <template>
@@ -393,11 +390,8 @@ const galleryDirective = reactive({
                                 <div class="border-b border-base-20"></div>
 
                                 <div class="pt-2">
-                                    <Button
-                                        type="submit"
-                                        @click="formData.is_active = true"
-                                    >
-                                        {{ btnText }}
+                                    <Button class="flex" type="submit" @click="formData.is_active = true">
+                                        <spinner-svg1 class="mr-1 mt-0.5" v-if="submitting"/>{{ btnText }}
                                     </Button>
                                 </div>
                             </div>
