@@ -21,6 +21,7 @@
                 --header-nav-text-color:{{ $navigationMenuColor }};
                 --headerButtonBackgroundColor:{{ $buttonBackgroundColor }};
                 --headerButtonTextColor:{{ $buttonTextColor }};
+               
             }
     </style>
     @if ($customcss && $customcss->value)

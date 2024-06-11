@@ -113,7 +113,7 @@ watch( props, () => {
         }
         {{ props.style_settings[12]?props.style_settings[12].value:'' }}
     </component>
-    <header id="userBlockLayout-{{index }}" class="relative site-header" ref="header">
+    <header id="userBlockLayout-{{index }}" class="relative site-header" >
         <div class="bg-[rgb(var(--topHeaderBackgroundColor))] hidden md:block"
         :class="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1] && props.layout_settings[11].fields[1].value)? '':'py-3'"
         >

@@ -68,7 +68,7 @@
                                 </span>
                             </span>
                             <ul
-                                class="sub-menu opacity-0 rounded-lg invisible absolute top-full right-0 z-10 bg-[rgb(var(--white-color))]  shadow-8 min-w-[230px] text-[rgb(var(--header-nav-text-color))]">
+                                class="sub-menu opacity-0 py-1 invisible absolute top-full right-0 z-10 bg-[rgb(var(--white-color))]  shadow-8 min-w-[230px] text-[rgb(var(--header-nav-text-color))]">
                                 @foreach ($navigation['links'] as $secondLevel)
                                     <li
                                         class="relative group  {{ count($secondLevel['links']) ? 'has-children' : '' }}">
@@ -81,7 +81,7 @@
                                                 </span>
                                             </a>
                                             <ul
-                                                class="sub-menu opacity-0 rounded-lg invisible absolute z-10 bg-[rgb(var(--white-color))] shadow-8  min-w-[230px]">
+                                                class="sub-menu opacity-0  py-1 invisible absolute z-10 bg-[rgb(var(--white-color))] shadow-8  min-w-[230px]">
                                                 @foreach ($secondLevel['links'] as $thirdLevel)
                                                     <li class="relative group">
                                                         <a href="{{ $thirdLevel['link']?:($thirdLevel['custom_link']?:'#') }}"
