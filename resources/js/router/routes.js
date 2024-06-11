@@ -62,6 +62,7 @@ let routes = [
         },
     },
 
+    
     {
         path: "/domain-setting",
         name: "domain-setting",
@@ -71,7 +72,51 @@ let routes = [
             auth: true,
         },
     },
-
+    {
+        path: "/features",
+        name: "features",
+        component: importPageFromDir("Features", "Index"),
+        meta: {
+            title: "Features",
+            auth: true,
+        },
+    },
+    {
+        path: "/features/redirection",
+        name: "redirection",
+        component: importPageFromDir("Features", "ReDirection"),
+        meta: {
+            title: "Redirection",
+            auth: true,
+        },
+    },
+    {
+        path: "/features/custom-scripts",
+        name: "custom-scripts",
+        component: importPageFromDir("Features", "CustomScript"),
+        meta: {
+            title: "Custom Script",
+            auth: true,
+        },
+    },
+    {    
+        path: "/features/custom-css",
+        name: "custom-css",
+        component: importPageFromDir("Features", "CustomCss"),
+        meta: {
+            title: "Custom Css",
+            auth: true,
+        },
+    },                
+    {    
+        path: "/features/recaptcha",
+        name: "recaptcha",
+        component: importPageFromDir("Features", "ReCaptcha"),
+        meta: {
+            title: "reCaptcha",
+            auth: true,
+        },
+    },                
 
     {
         path: "/checkout",

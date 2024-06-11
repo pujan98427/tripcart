@@ -76,8 +76,19 @@ const confirmDelete = (): void => {
 const deleteTrip = async (tripSlug) => {
     try{
         const response = await deleteTripData(tripSlug);
-        toast.success("Deleted Successfully !");  
-        await router.push({ name: "trips-list" });      
+        toast.success("Deleted Successfully !");
+        await router.push({ name: "trips-list" });
+    }catch (error) {
+        toast.error(error.response.data.message);
+    }
+};
+const back = async () => {
+    try{
+        localStorage.setItem('trip_is_published', generalTrip.value.is_published.toString());
+        router.push({ name: "trips-list" });
+        setTimeout(() => {
+            localStorage.removeItem('trip_is_published');
+        }, 1500);
     }catch (error) {
         toast.error(error.response.data.message);
     }
@@ -88,7 +99,7 @@ const cancelDelete = (): void => {
 
 
 async function savedAsPublished() {
-    try {      
+    try {
           generalTrip.value.is_published = true;
         emitEvent('tripChangeEventHandler', { component:props.currentComponent?.__name??'', is_published:true,is_updated:props.tripUrl?true:false });
     } catch (error) {
@@ -171,12 +182,12 @@ function toggleContentEditable() {
         class="flex items-center justify-between bg-white px-8 py-4 sticky top-0 z-[99999] border-b border-base-30"
     >
         <div class="flex items-center text-base-100">
-            <router-link
+            <a
                 class="hover:text-primary-100"
-                :to="{ name: 'trips-list' }"
+                @click="back"
             >
                 <ArrowLeftSvg />
-            </router-link>
+            </a>
             <div
                 class="overflow-hidden relative border-l border-base-30 ml-4 pl-6"
             >
@@ -194,7 +205,7 @@ function toggleContentEditable() {
                     :class="
                         toggleTitleContenteditable ? 'text-primary-100' : ''
                     "
-                    @click="toggleContentEditable"
+                    @click.prevent="toggleContentEditable"
                 >
                     <EditSvg />
                 </button>
@@ -245,7 +256,6 @@ function toggleContentEditable() {
                     <SettingSvg />
                 </span>
                 <transition
-                   
                     enter-active-class="transition ease-out duration-100"
                     enter-from-class="transform opacity-0 scale-95"
                     enter-to-class="transform opacity-100 scale-100"
@@ -258,8 +268,8 @@ function toggleContentEditable() {
                         :left="true"
                         class="min-w-[295px] postSetting showSetting right-0 z-10 px-4 transition-[max-height] duration-10000 ease-in-out inline-flex"
                         :class="expandDropdown ? '' : 'hideSetting'"
-                    >                        
-                            <div class="inline-flex">                               
+                    >
+                            <div class="inline-flex">
                                 <button
                                     class="text-sm inline-flex gap-3 group font-semibold text-base-100 hover:text-alert-red"
                                     @click="toggleDeleteModal(generalTrip.slug)"
@@ -268,7 +278,7 @@ function toggleContentEditable() {
                                     Delete
                                 </button>
                             </div>
-                        
+
                     </DropdownCard>
                 </transition>
             </span>

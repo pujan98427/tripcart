@@ -195,4 +195,8 @@ class User extends Authenticatable implements MustVerifyEmail
         }
         return false;
     }
+    public function feature()
+    {
+        return $this->hasOne(Feature::class);
+    }
 }

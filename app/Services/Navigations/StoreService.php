@@ -25,6 +25,7 @@ class StoreService
     {
         foreach ($this->items as $item) {
             $hasChildren = $this->itemHasChildren($item);
+            $item['gid'] = $item['gid'] ?? ':id/home';
             $paths = $this->explodeGid($item['gid']);
             $isCollection = count($paths) < 3;
 

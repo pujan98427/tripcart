@@ -662,7 +662,8 @@ function removeImage(block) {
                                                             block.options.image
                                                                 .value.path
                                                         "
-                                                        class="rounded-lg w-full h-full object-cover"
+                                                        class="rounded-lg object-cover"
+                                                        :class="block.text=='Site Logo'?'':'w-full h-full'"
                                                     />
                                                 </div>
                                                 <div
@@ -969,7 +970,7 @@ function removeImage(block) {
                                         :tooltips="false"
                                         :name="block.name"
                                         :min="3"
-                                        :max="12"
+                                        :max="block.max?block.max:12"
                                         :step="3"
                                     ></Slider>
                                     <div

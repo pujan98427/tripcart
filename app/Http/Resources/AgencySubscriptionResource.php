@@ -28,7 +28,10 @@ class AgencySubscriptionResource extends JsonResource
         } else if (str_ends_with($this->stripe_string, 'annual')) {
             $priceKey = $this->plan->annual_price_key;
         }
-
+        $bill = nextBill($currentDate, $this->stripe_string, $priceKey);
+        if($bill['next_bill_prorated_amount']==0){
+            $bill = nextBill($bill['ends_at']->addDay(), $this->stripe_string, $priceKey);
+        }
         return [
             'title' => $this->plan ? $this->plan->title : '',
             // 'monthly_string' => $this->plan ? $this->plan->monthly_stripe_string : '',
@@ -38,6 +41,6 @@ class AgencySubscriptionResource extends JsonResource
             'is_expired' => $expirationDate->isPast(),
             'days' => $daysRemaining,
             'subscription_string' => $this->stripe_string
-        ]+nextBill($currentDate, $this->stripe_string, $priceKey);
+        ]+$bill;
     }
 }

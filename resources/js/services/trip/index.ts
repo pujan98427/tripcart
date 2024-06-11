@@ -360,6 +360,10 @@ export async function deleteExtraServiceItem(slug)
 {
     return await Api().delete(`/extra-services-item/${slug}`);
 }
+export async function deleteExtraServiceItemImage(image_id)
+{
+    return await Api().delete(`/gallery/delete-galleryable/${image_id}`);
+}
 
 // DIFFICULTY LEVEL
 export async function getDifficultyLevel()

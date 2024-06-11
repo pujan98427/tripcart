@@ -8,16 +8,18 @@ class DepartureAvailability extends Component
 {
     public $dates = [];
     public $groupDiscounts = [];
+    public $cutOfDetail = [];
     public $selectedIndex = 0;
     public $bookingCardClass = 'hidden';
     public $bookingButtonSelfClass = 'block';
     public $currency = '';
 
-    public function mount($dates, $currency,$groupDiscounts): void
+    public function mount($dates, $currency,$groupDiscounts,$cutOfDetail): void
     {
         $this->dates = $dates;
         $this->$currency = $currency;
         $this->$groupDiscounts = $groupDiscounts;
+        $this->$cutOfDetail = $cutOfDetail;
     }
 
     public function toggleHandler($index): void

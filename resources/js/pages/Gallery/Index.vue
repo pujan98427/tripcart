@@ -176,7 +176,7 @@ watch(
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-3xl text-base-90">Files</h2>
+                        <div class="flex"><h2 class="text-3xl text-base-90 pr-2">Files </h2><small>{{ store.galleryImages.length }} files</small></div>
                         <div class="">
                             <Button class="inline-flex items-center text-sm font-semibold gap-2 py-[11px] px-6" @click="toggleMediaUpload">
                                 <span><AddSvg /></span>
@@ -415,7 +415,7 @@ watch(
                     leave-from-class="transform opacity-100 scale-100"
                     leave-to-class="transform opacity-0 scale-95">
                     <Modal v-if="toggleMedia" title="Upload Your Media" :maxHeight="'max-h-auto'" @closeModal="closeUploadModal">
-                        <upload-form />
+                        <upload-form select-multiple />
                     </Modal>
                 </transition>
             </section>

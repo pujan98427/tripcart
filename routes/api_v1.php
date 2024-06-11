@@ -24,6 +24,8 @@ use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\GlobalSettingController;
 use App\Http\Controllers\Email\EmailSequenceGlobalController;
+use App\Http\Controllers\FeatureController;
+use App\Http\Controllers\FeatureRedirectionController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
@@ -129,6 +131,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('get-uploaded-images-for-gallery', [GalleryController::class, 'getImagesForGallery']);
     Route::post('upload-image', [GalleryController::class, 'uploadImage']);
     Route::delete('delete-image/{id}', [GalleryController::class, 'deleteImage']);
+    Route::delete('delete-galleryable/{id}', [GalleryController::class, 'deletegalleryableImage']);
     Route::post('delete-selected-images', [GalleryController::class, 'deleteSelectedImages']);
     Route::put('update-image-info/{id}', [GalleryController::class, 'updateImageInfo']);
   });
@@ -275,6 +278,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('upcoming', [InvoiceController::class, 'upcoming']);
   });
 
+  Route::prefix('features')->group(function() {
+    Route::get('/', [FeatureController::class, 'index']);
+    Route::post('/', [FeatureController::class, 'store']);
+    Route::post('/status', [FeatureController::class, 'updateStatus']);
+    Route::post('/redirection/multi-delete', [FeatureRedirectionController::class, 'multiDelete']);
+  });
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);

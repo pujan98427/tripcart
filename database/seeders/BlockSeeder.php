@@ -27,6 +27,15 @@ class BlockSeeder extends Seeder
                                 "image" => ["text" => "Image", "value" => null, "allow_opacity"=>false],
                             ],
                             "value"=>'image',
+                            "classes"=>'my-4',
+                        ],
+                        [
+                            "type"=>"slider",
+                            "name"=>"image_width",
+                            "text" => "Image Width",
+                            "value"=>120,
+                            "default"=>120,
+                            "max"=>300,
                             "classes"=>'border-b my-4',
                         ],
                         [
