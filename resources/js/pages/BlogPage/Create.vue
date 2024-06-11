@@ -191,7 +191,11 @@ const fetchBlogPage = (slug: string): void => {
 };
 
 const createPage = (): void => {
-    formData.value.description = JSON.stringify(formData.value.description);
+    // JSON.stringify the description object if it is not a string
+    if (typeof formData.value.description !== "string") {
+      formData.value.description = JSON.stringify(formData.value.description);
+    }
+
     formData.value.gallery_id = selectedImage.value?.id ?? "";
     Api()
         .post("/blog-pages", { ...formData.value })
@@ -215,7 +219,9 @@ const createPage = (): void => {
 };
 
 const updatePage = (): void => {
-    formData.value.description = JSON.stringify(formData.value.description);
+    if (typeof formData.value.description !== "string") {
+      formData.value.description = JSON.stringify(formData.value.description);
+    }
     formData.value.gallery_id = selectedImage.value?.id ?? "";
     if (
         originalImageId.value &&
