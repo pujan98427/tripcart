@@ -70,7 +70,8 @@ const useAuth = useAuthStore();
                 </div>
                 <div class="border-b border-base-30"></div>
                 <div class="p-6">
-                    <Button :outline="true" class="w-full">View Transaction History</Button>
+                    <!-- <Button :outline="true" class="w-full">View Transaction History</Button> -->
+                    <router-link :outline="true" class="w-full" :to="{name:'payment-history'}">View Transaction History</router-link>
                 </div>
             </div>
         </div>
