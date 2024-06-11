@@ -1,7 +1,7 @@
 @extends('layouts.master')
 
 @section('title')
-    Checkout
+    404 
 @endsection
 
 @section('content')
@@ -24,7 +24,7 @@
                 <h2 class="text-6xl mt-2 ">Page Not Found</h2>
                 <p class="text-lg text-base-80 mt-4">Sorry, the page you are looking for doesn't exist or has been moved. Try searching our site:</p>
                 <div class="max-w-[332px] mx-auto mt-6">
-                    <x-button link="true" class="px-4 py-3.5 block" href="https://example.com">
+                    <x-button link="true" class="px-4 py-3.5 block" href="{{ url('/') }}">
                         BACK TO HOMEPAGE
                     </x-button>
                 </div>
