@@ -19,9 +19,14 @@ const chartBookingLabels = ref([]);
 const chartRevenueLabels = ref([]);
 
 const filters = ref({
-    booking_chart : "",
-    revenue_chart : "",
+    booking_chart: "",
+    revenue_chart: ""
 });
+const bookingSelectedFilter = ref("");
+const revenueSelectedFilter = ref("");
+const bookingDate = ref([]);
+const revenueDate = ref([]);
+
 const chart = [
     { label: "Bookings Chart", current: "booking" },
     { label: "Revenue Chart", current: "revenue" }
@@ -72,14 +77,37 @@ function toggleHandler(index) {
     chartCurrent.value = index;
 }
 
+async function handleDate(dates, type) {
+    if (dates != null){
+        const response = await getBookingsAndRevenues(bookingSelectedFilter.value, type, dates);
+        if (type === "booking") {
+            chartBookings.value = response.data.chart_bookings;
+            chartBookingLabels.value = response.data.chart_labels;
+        } else {
+            chartRevenues.value = response.data.chart_revenues;
+            chartRevenueLabels.value = response.data.chart_labels;
+        }
+    }
+}
+
 async function handleDateFilter(date, type) {
-    const response = await getBookingsAndRevenues(date);
-    if (type === "booking") {
-        chartBookings.value = response.data.chart_bookings;
-        chartBookingLabels.value = response.data.chart_labels;
+    if (date !== "custom") {
+        const response = await getBookingsAndRevenues(date);
+        if (type === "booking") {
+            bookingSelectedFilter.value = date;
+            chartBookings.value = response.data.chart_bookings;
+            chartBookingLabels.value = response.data.chart_labels;
+        } else {
+            chartRevenues.value = response.data.chart_revenues;
+            chartRevenueLabels.value = response.data.chart_labels;
+            revenueSelectedFilter.value = date;
+        }
     } else {
-        chartRevenues.value = response.data.chart_revenues;
-        chartRevenueLabels.value = response.data.chart_labels;
+        if (type === "booking") {
+            bookingSelectedFilter.value = date;
+        } else {
+            revenueSelectedFilter.value = date;
+        }
     }
 }
 
@@ -226,14 +254,18 @@ async function handleDateFilter(date, type) {
                 >
                   <h3 class="text-xl">Bookings</h3>
 
-                  <!--                  <vue-date-picker-->
-                  <!--                    placeholder="Select dates"-->
-                  <!--                    :enable-time-picker="false"-->
-                  <!--                    class="w-full max-w-[150px]"-->
-                  <!--                    format="yyyy-MM-dd"-->
-                  <!--                  />-->
-                  <!--                  v-model="formData.author_id"-->
-                  <!--                  selectOnTab-->
+                  <vue-date-picker
+                    v-if="bookingSelectedFilter === 'custom'"
+                    v-model="bookingDate"
+                    placeholder="Select dates"
+                    :enable-time-picker="false"
+                    class="w-full max-w-[300px]"
+                    format="yyyy-MM-dd"
+                    range
+                    utc
+                    @update:model-value="handleDate($event, 'booking')"
+                  />
+
 
                   <!--                  when changes call handleDateFilter with changed value-->
                   <v-select
@@ -257,6 +289,7 @@ async function handleDateFilter(date, type) {
                     chart-id="bookingChart"
                     :data="chartBookings"
                     :labels="chartBookingLabels" />
+                  <div v-else class="text-center">No Data</div>
                 </div>
               </div>
 
@@ -269,12 +302,23 @@ async function handleDateFilter(date, type) {
                 >
                   <h3 class="text-xl">Revenue</h3>
 
-<!--                  <vue-date-picker-->
-<!--                    placeholder="Select dates"-->
-<!--                    :enable-time-picker="false"-->
-<!--                    class="w-full max-w-[150px]"-->
-<!--                    format="yyyy-MM-dd"-->
-<!--                  />-->
+                  <!--                  <vue-date-picker-->
+                  <!--                    placeholder="Select dates"-->
+                  <!--                    :enable-time-picker="false"-->
+                  <!--                    class="w-full max-w-[150px]"-->
+                  <!--                    format="yyyy-MM-dd"-->
+                  <!--                  />-->
+                  <vue-date-picker
+                    v-if="revenueSelectedFilter === 'custom'"
+                    v-model="revenueDate"
+                    placeholder="Select dates"
+                    :enable-time-picker="false"
+                    class="w-full max-w-[300px]"
+                    format="yyyy-MM-dd"
+                    range
+                    utc
+                    @update:model-value="handleDate($event, 'revenue')"
+                  />
 
                   <v-select
                     v-model="filters.revenue_chart"
@@ -297,6 +341,7 @@ async function handleDateFilter(date, type) {
                     chart-id="revenueChart"
                     :data="chartRevenues"
                     :labels="chartRevenueLabels" />
+                    <div v-else class="text-center">No Data</div>
                 </div>
               </div>
             </div>

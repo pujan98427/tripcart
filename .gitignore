@@ -21,3 +21,4 @@ yarn-error.log
 .backlog.txt
 /resources/js/.idea
 /vite.config.js
+/storage/logs/custom.log
