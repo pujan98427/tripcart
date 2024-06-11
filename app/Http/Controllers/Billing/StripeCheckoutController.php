@@ -75,9 +75,7 @@ class StripeCheckoutController extends Controller
                 'email' => $user->email,
                 'name' => $user->name,
                 'metadata' => ['user_id' => $user->id,'stripe_string' => $planString, 'plan_id' => $planID],
-            ]);
-            $user->stripe_id = $customer->id;
-            $user->save();
+            ]);            
         } else {
             $customer = $this->stripe->customers->retrieve($user->stripe_id);
         }
@@ -109,8 +107,9 @@ class StripeCheckoutController extends Controller
 
     public function success(Request $request)
     {
-        $customer = $this->stripe->customers->retrieve(auth()->user()->stripe_id);
         $checkoutSession = Auth::user()->stripe()->checkout->sessions->retrieve($request->get('session_id'));
+        $customerID = $checkoutSession->customer;
+        $customer = $this->stripe->customers->retrieve($customerID);        
         $session = [
             'date' => Carbon::createFromTimestamp($checkoutSession->created),
             'amount' => Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency)
@@ -146,6 +145,10 @@ class StripeCheckoutController extends Controller
             ],
             $subscriptionData
         );;
+
+        $user = Auth::user();
+        $user->stripe_id = $customerID;
+        $user->save();
         return view('stripe.success', compact('session'));
     }
 

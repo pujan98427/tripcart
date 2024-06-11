@@ -1,5 +1,5 @@
 <script setup>
-import { ref, onMounted, computed } from "vue";
+import { ref, onMounted, computed, watch } from "vue";
 import Button from "@/components/Button.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
@@ -11,10 +11,12 @@ import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getPlan } from "@/services/invoice";
+import { useRoute, useRouter } from "vue-router";
 const activePlan = ref({});
 let plans = ref([]);
 const isYearlyPlan = ref(false);
-
+const changePlan = ref('');
+const router = useRouter();
 onMounted(getPlans);
 
 async function getPlans() {
@@ -33,6 +35,12 @@ const upgradablePlans = computed(() => {
     })
 });
 const useAuth = useAuthStore();
+
+watch(() => changePlan.value, () => {
+    if(changePlan.value){
+        window.location.href = `/${changePlan.value.value}/stripe/checkout`;
+    }    
+});
 </script>
 
 <template>
@@ -54,6 +62,7 @@ const useAuth = useAuthStore();
                 <div class="p-6">
                     <v-select
                         class="w-full text-sm mt-1"
+                        v-model="changePlan"
                         :options="upgradablePlans"
                         clearable
                         label="name"
