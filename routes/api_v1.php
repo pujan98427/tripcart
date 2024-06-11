@@ -22,6 +22,8 @@ use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\GlobalSettingController;
 use App\Http\Controllers\Email\EmailSequenceGlobalController;
+use App\Http\Controllers\FeatureController;
+use App\Http\Controllers\FeatureRedirectionController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
@@ -265,6 +267,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('/', [GlobalSettingController::class, 'store']);
   });
 
+  Route::prefix('features')->group(function() {
+    Route::get('/', [FeatureController::class, 'index']);
+    Route::post('/', [FeatureController::class, 'store']);
+    Route::post('/status', [FeatureController::class, 'updateStatus']);
+    Route::post('/redirection/multi-delete', [FeatureRedirectionController::class, 'multiDelete']);
+  });
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);

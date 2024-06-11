@@ -1,0 +1,49 @@
+<?php
+
+namespace App\Http\Resources;
+
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+
+class FeatureResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        $redirections = [];
+
+        foreach ($this->redirections as $redirect) {
+            $redirections[] = [
+                'from' => $redirect->from,
+                'to' => $redirect->to,
+                'type' => json_decode($redirect->type),
+            ];
+        }
+        return [
+            'is_feature_enabled' => [
+                'redirection' => $this->is_redirection_enabled ?? false,
+                'custom_script' => $this->is_custom_script_enabled ?? false,
+                'custom_css' => $this->is_custom_css_enabled ?? false,
+                'reCaptcha' => $this->is_reCaptcha_enabled ?? false,
+            ],
+            'redirection' => $redirections ?? null,
+            'custom_script' => [
+                'header' => json_decode($this->custom_scripts_header) ?? null,
+                'body' => json_decode($this->custom_scripts_body) ?? null,
+                'footer' => json_decode($this->custom_scripts_footer) ?? null,
+            ],
+            'custom_css' => [
+                'css' => json_decode($this->custom_css) ?? null,
+            ],
+            'reCaptcha' => [
+                'site_key' => json_decode($this->reCaptcha_site_key) ?? null,
+                'version' => json_decode($this->reCaptcha_version) ?? null,
+                'callback' => json_decode($this->reCaptcha_callback) ?? null,
+            ],
+        ];
+    }
+}

@@ -10,16 +10,20 @@
         @livewireStyles
         @vite("resources/scss/app.scss")
         @vite("resources/scss/frontend.scss")
+        @livewire("custom_script_header")
         @livewire("show-master")
-
-<body class="antialiased {{$class??""}}" >
-    <div class=" min-h-full  relative ">
-        <div id="main ">
+        @livewire("custom-css")
+    </head>
+    <body class="antialiased {{$class??""}}" >
+        @livewire("custom_script_body")
+        <div class=" min-h-full  relative ">
+            <div id="main ">
             @yield('content')
         </div>
         @livewire("scroll-to-top")
         @livewire("footer")
         @livewireScripts
         @stack("scripts")
+        @livewire("custom_script_footer")
     </body>
 </html>
