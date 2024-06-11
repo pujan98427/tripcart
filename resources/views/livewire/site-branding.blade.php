@@ -6,7 +6,7 @@
                 class="mx-auto w-full"
                 height="56"
                 src="{{ $site_logo }}"
-                width="246"
+                width="{{ $site_logo_width }}"
             />
         </a>
     @endif

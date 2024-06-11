@@ -4,41 +4,28 @@ import Editor from "@/components/Editor.vue";
 import Input from "@/components/Input.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import { useTripStore } from "@/store/useTripStore";
+import { apiResourceStatus } from "@/store/apiResourceStatus";
 import AddSvg from "@/svgs/AddSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import { createToaster } from "@/toast";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import { storeToRefs } from "pinia";
-import { onMounted, ref, watch, reactive } from "vue";
+import { onMounted,onUnmounted, ref, watch, reactive } from "vue";
 import { useRouter } from "vue-router";
 import Modal from "@/components/Modal.vue";
-import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
-import useImageModal from "@/composables/useImageModal.js";
-import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
-import CrossSvg from "@/svgs/CrossSvg.vue";
+import { useEventBus } from '@/eventBus';
 import {
+    checkTripExists,
     getMeals,
     getTripItinerary,
     updateItinerary,
     updateItineraryTitle,
 } from "@/services/trip";
-import { updateImageInfo } from "@/services/gallery";
 
-const { imageModal, images, toggleImageModal, getGalleryImages } =
-    useImageModal();
-const {
-    selectedImage,
-    fileInput,
-    imageUrls,
-    filesArray,
-    previewImages,
-    removeUploadedImage,
-    uploadInGallery,
-    imageDrop,
-    upload_in_progress,
-} = useGalleryFunctions();
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
+
 
 const toast = createToaster();
 const tripStore = useTripStore();
@@ -47,6 +34,9 @@ const tripSlug = tripStore.getOldSlug;
 const router = useRouter();
 const selectedItineraryIndex = ref(null);
 const ErrorModal = ref(false);
+const { onEvent } = useEventBus();
+const apiResource = apiResourceStatus();
+const selectedImage = ref(null);
 
 interface validationErrorInterface {
     title: Array<string>;
@@ -75,14 +65,27 @@ const validationTitleErrors = ref<validationTitleErrorInterface>({
 });
 const showdescription = ref(false);
 const mealList = ref([]);
-const itineraryTitle = ref();
-const ItineraryGallery = ref(false);
 const tempSelectedImages = ref([]);
+const itineraryImage = ref(null);
 
 /**
  * Mounted hooks
  */
-
+ const checkIfTripExists = async (slug) => {
+    try{
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: slug,
+                },
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
+};
 const fetchTripItineraries = async () => {
     try {
         const response = await getTripItinerary(tripSlug);
@@ -118,9 +121,17 @@ const fetchMeals = async () => {
 onMounted(() => {
     fetchMeals();
     fetchTripItineraries();
-    getGalleryImages();
     const itineraryTitle = document.getElementById("itinerary_title");
     itineraryTitle.focus();
+    onEvent('tripChangeEventHandler', (data) => {
+        if(data.component== 'TripItinerarySetting'){
+            saveItineraries({...data,is_toster:true});
+        }
+      });
+});
+
+onUnmounted(() => {
+    saveItineraries({is_toster:false});
 });
 const addItinerary = (): void => {
     const itinerariesListLength = itinerariesList.value.length;
@@ -146,17 +157,6 @@ const removeItinerary = (key): void => {
     }
 };
 
-const resetValidationErrors = () => {
-    validationErrors.value = {
-        title: [],
-        day: [],
-        accommodation: [],
-        description: [],
-        meals: [],
-        images: [],
-    };
-};
-
 const getError = (index, field): any => {
     let property = `itineraries.${index}.${field}`;
     if (!validationErrors.value.hasOwnProperty(property)) {
@@ -173,43 +173,52 @@ const toggleSelectAll = (itinerary): void => {
     }
 };
 
-const toggleMealSelection = (itinerary, mealId): void => {
-    const index = itinerary.meals.findIndex((id) => id === mealId);
-
-    if (index !== -1) {
-        itinerary.meals.splice(index, 1);
-    } else {
-        itinerary.meals.push(mealId);
-    }
-};
-
 const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-const saveChangedData = () => {
-    saveItineraries(false);
-};
-
-const saveItineraries = async (showToast = true): void => {
+const saveItineraries = async (payload:any): void => {
+    if(apiResource.hitStatus('tour-itinerary-update')){
+        return;
+    }
+    apiResource.keepHit('tour-itinerary-update',{timeout:0,state:true})
     try {
+        let showToast = true;
+        let is_published = generalTrip.value.is_published;
+        if(localStorage.getItem('trip_is_published')){
+            is_published = localStorage.getItem('trip_is_published')=='true'?true:false;
+        }
+        let is_updated = false;
+        if(typeof payload=='object'){
+            const objectKeys = Object.keys(payload);
+            showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+            is_published =  objectKeys.includes('is_published')?payload.is_published:is_published;
+            is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+        }
+        console.log('payload : ',payload,is_published);
         await updateItineraryTitle(tripSlug, {
             itinerary_title: generalTrip.value.itinerary_title,
+            is_published:is_published
         });
 
         await updateItinerary(tripSlug, {
             itineraries_title: generalTrip.value.itinerary_title,
             itineraries: itinerariesList.value,
+            is_published:is_published
         });
-
+        if(is_updated){
+            emits("saved", "IncludesSetting");
+        }else{
+            checkIfTripExists(generalTrip.value?.slug??'');
+        }
         if (showToast) {
             toast.success("Saved successfully");
-            emits("saved", "IncludesSetting");
         }
     } catch (error) {
         toast.error("Unable to save itineraries");
         validationErrors.value = error.response.data.errors;
     }
+    apiResource.keepHit('tour-itinerary-update',{timeout:500,state:false})
 };
 
 const getButtonLabel = (itinerary) => {
@@ -221,30 +230,6 @@ const getButtonLabel = (itinerary) => {
 function updateDescription(index: string | number, data: object) {
     itinerariesList.value[index].description = JSON.stringify(data);
 }
-
-/**
- * Itinerary image handling
- */
-
-const uploadInGalleryItinerary = () => {
-    uploadInGallery()
-        .then((response) => {
-            getGalleryImages();
-            validationErrors.value.images = [];
-            toast.success("Image uploaded successfully");
-            galleryDirective.selectedOption = "library";
-        })
-        .catch((error) => {
-            validationErrors.value.images = error.response.data.errors;
-            ErrorModal.value = true;
-            toast.error("Unable to upload images");
-        });
-};
-
-const removeUploadedImageGeneral = (index): void => {
-    removeUploadedImage(index);
-    validationErrors.value.images = [];
-};
 
 const removeSelectedImage = (itiIndex, imgIndex): void => {
     itinerariesList.value[itiIndex].selectedImages.splice(imgIndex, 1);
@@ -261,19 +246,14 @@ const updateSelectedImages = (image, itiIndex): void => {
             itiIndex
         ].selectedImages.filter((sImg) => sImg.id !== imageId);
     } else {
-        itinerariesList.value[itiIndex].selectedImages.push(image);
+        itinerariesList.value[itiIndex].selectedImages.push(...image)
     }
 };
 
-/**
- * Modal functions
- */
-
 const toggleImageModalItinerary = (index): void => {
-    imageUrls.value = [];
     validationErrors.value.images = [];
     tempSelectedImages.value = [...itinerariesList.value[index].selectedImages];
-    toggleImageModal();
+    itineraryImage.value.openDialog(index);
     selectedItineraryIndex.value = index;
 };
 
@@ -308,64 +288,16 @@ const galleryFormData = ref<galleryFormDataInterface>({
     created_at: "",
 });
 const imageId = ref(null);
-const toggleAttachmentDetail = (image): void => {
-    galleryFormData.value.id = image.id;
-    galleryFormData.value.title = image.title;
-    galleryFormData.value.caption = image.caption;
-    galleryFormData.value.path = image.path;
-    galleryFormData.value.alt_text = image.alt_text;
-    galleryFormData.value.width = image.width;
-    galleryFormData.value.height = image.height;
-    galleryFormData.value.size = image.size;
-    galleryFormData.value.created_at = image.created_at;
-    galleryDirective.attachmentDetail = true;
-    imageId.value = image.id;
-};
 
-const updateImageInformation = async (): void => {
-    try {
-        const response = await updateImageInfo(
-            imageId.value,
-            galleryFormData.value,
-        );
-        getGalleryImages();
-        toast.success("Image Info updated successfully");
-    } catch (error) {
-        ValidationErrors.value = error.response.data.errors;
-    }
-};
 const galleryDirective = reactive({
     attachmentDetail: false,
     selectedOption: "library",
 });
-
-function handleTabChange(event) {
-    galleryDirective.selectedOption = event.target.value;
-}
-
-const closeModal = (closeGallery = null) => {
-    document.body.classList.remove("overflow-hidden");
-    imageModal.value = false;
-    if (closeGallery === "close-gallery") {
-        itinerariesList.value[selectedItineraryIndex.value].selectedImages = [
-            ...tempSelectedImages.value,
-        ];
-    }
-};
-
-const previewImagesGallery = () => {
-    previewImages();
-    uploadInGalleryItinerary();
-};
-
-const dropImagesGallery = ($event) => {
-    imageDrop($event);
-    uploadInGalleryItinerary();
-};
 </script>
 
 <template>
     <div class="">
+        <select-file ref="itineraryImage" title="Featured Image" select-multiple @file-selected="updateSelectedImages"/>
         <form @submit.prevent="saveItineraries">
             <div>
                 <!-- field  -->
@@ -405,7 +337,7 @@ const dropImagesGallery = ($event) => {
                                 <label
                                     for="email_address"
                                     class="text-sm font-semibold text-base-100"
-                                    >Day</label
+                                    > {{generalTrip.duration_type}} </label
                                 >
                             </div>
                             <div class="flex items-center gap-1.5">
@@ -707,438 +639,9 @@ const dropImagesGallery = ($event) => {
                     Add Itinerary
                 </ButtonOutline>
                 <div class="border-b border-base-20 mt-6 mb-8"></div>
-                <Button classes=" " type="submit">
-                    Save & Continue
-                </Button>
             </div>
         </form>
-        <transition
-            enter-active-class="transition ease-out duration-100"
-            enter-from-class="transform opacity-0 scale-95"
-            enter-to-class="transform opacity-100 scale-100"
-            leave-active-class="transition ease-in duration-75"
-            leave-from-class="transform opacity-100 scale-100"
-            leave-to-class="transform opacity-0 scale-95"
-        >
-            <Modal
-                v-if="imageModal"
-                title="Featured Image"
-                :max-width="'max-w-screen relative bg-white rounded-2xl'"
-                :max-height="'!static pb-24'"
-                :fullHeight="true"
-                @closeModal="closeModal('close-gallery')"
-            >
-                <div class="flex mt-6">
-                    <span class="">
-                        <input
-                            id="galleryLibrary"
-                            v-model="galleryDirective.selectedOption"
-                            class="hidden peer"
-                            name=""
-                            type="radio"
-                            value="library"
-                            @change="handleTabChange"
-                        />
-                        <label
-                            class="block pb-3.5 cursor-pointer text-sm font-semibold border-b-2 text-base-50 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-100 transition-all duration-300 w-full text-center ease-in-out px-1"
-                            for="galleryLibrary"
-                        >
-                            Media Library
-                        </label>
-                    </span>
-                    <span class="">
-                        <input
-                            id="galleryUpload"
-                            v-model="galleryDirective.selectedOption"
-                            class="hidden peer"
-                            name=""
-                            type="radio"
-                            value="upload"
-                            @change="handleTabChange"
-                        />
-                        <label
-                            class="block pb-3.5 cursor-pointer text-sm font-semibold text-base-50 border-b-2 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-100 transition-all duration-300 w-full text-center ease-in-out px-6"
-                            for="galleryUpload"
-                        >
-                            Upload Files
-                        </label>
-                    </span>
-                </div>
-                <div class="border-b border-base-30 mb-6"></div>
-                <div
-                    class=""
-                    v-if="galleryDirective.selectedOption === 'library'"
-                >
-                    <template v-if="images.length > 0">
-                        <div class="flex gap-6">
-                            <div class="flex-1">
-                                <ul class="flex flex-wrap gap-4">
-                                    <li
-                                        v-for="(image, key) in images"
-                                        :key="key"
-                                        class="h-full w-full cursor-pointer rounded-xl"
-                                        :class="
-                                            galleryDirective.attachmentDetail &&
-                                            imageModal
-                                                ? 'flex-[1_0_calc(100%_/_8)] max-w-[calc(100%_/_7)]'
-                                                : 'flex-[1_0_calc(100%_/_10)] max-w-[calc(100%_/_10)]'
-                                        "
-                                    >
-                                        <div
-                                            class="relative rounded-lg"
-                                            @click="
-                                                updateSelectedImages(
-                                                    image,
-                                                    selectedItineraryIndex,
-                                                )
-                                            "
-                                        >
-                                            <div
-                                                class="absolute top-0 right-0 left-0 bottom-0 z-10"
-                                            >
-                                                <input
-                                                    type="checkbox"
-                                                    :id="image.id"
-                                                    class="hidden peer"
-                                                    :value="image.id"
-                                                    :checked="
-                                                        Array.isArray(
-                                                            itinerariesList[
-                                                                selectedItineraryIndex
-                                                            ].selectedImages,
-                                                        ) &&
-                                                        itinerariesList[
-                                                            selectedItineraryIndex
-                                                        ].selectedImages
-                                                            .map(
-                                                                (img) => img.id,
-                                                            )
-                                                            .includes(image.id)
-                                                    "
-                                                    @change="
-                                                        updateSelectedImages(
-                                                            image,
-                                                            selectedItineraryIndex,
-                                                        )
-                                                    "
-                                                />
-                                                <label
-                                                    :for="image.id"
-                                                    class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0"
-                                                ></label>
-                                            </div>
-                                            <div
-                                                class="before:content-[''] before:block before:pt-[70%] rounded-lg"
-                                            >
-                                                <div
-                                                    class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden"
-                                                >
-                                                    <div
-                                                        class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4"
-                                                    >
-                                                        <img
-                                                            :src="image.path"
-                                                            :alt="key"
-                                                            class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"
-                                                        />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </li>
-                                </ul>
-                            </div>
 
-                            <transition
-                                enter-active-class="transition ease-out duration-100"
-                                enter-from-class="transform opacity-0 scale-95"
-                                enter-to-class="transform opacity-100 scale-100"
-                                leave-active-class="transition ease-in duration-75"
-                                leave-from-class="transform opacity-100 scale-100"
-                                leave-to-class="transform opacity-0 scale-95"
-                            >
-                                <div
-                                    class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6"
-                                    v-if="
-                                        galleryDirective.attachmentDetail &&
-                                        imageModal
-                                    "
-                                >
-                                    <div
-                                        class="flex items-center justify-between"
-                                    >
-                                        <h4 class="text-lg text-base-90">
-                                            Details
-                                        </h4>
-                                        <button
-                                            class="text-alert-red hover:opacity-70"
-                                            @click="
-                                                galleryDirective.attachmentDetail = false
-                                            "
-                                        >
-                                            <CrossSvg />
-                                        </button>
-                                    </div>
-                                    <div
-                                        class="my-4 border-base-30 border-b"
-                                    ></div>
-                                    <div class="space-y-3">
-                                        <div
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[102px]"
-                                                >File name:</label
-                                            >
-                                            <strong class="flex-1 text-right">
-                                                {{
-                                                    galleryFormData.title
-                                                }}</strong
-                                            >
-                                        </div>
-                                        <div
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[102px]"
-                                                >File size:</label
-                                            >
-                                            <strong class="flex-1 text-right">
-                                                {{ galleryFormData.size }}
-                                            </strong>
-                                        </div>
-                                        <div
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[102px]"
-                                                >Uploaded on:</label
-                                            >
-                                            <strong class="flex-1 text-right">
-                                                {{
-                                                    galleryFormData.created_at
-                                                }}</strong
-                                            >
-                                        </div>
-                                        <div
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[102px]"
-                                                >Dimensions:</label
-                                            >
-                                            <strong
-                                                class="flex-1 text-right"
-                                                v-if="
-                                                    galleryFormData.width &&
-                                                    galleryFormData.height
-                                                "
-                                            >
-                                                {{ galleryFormData.width }}x
-                                                {{ galleryFormData.height }}
-                                            </strong>
-                                        </div>
-                                    </div>
-                                    <div
-                                        class="my-6 border-base-30 border-b"
-                                    ></div>
-                                    <form
-                                        @submit.prevent="updateImageInformation"
-                                    >
-                                        <div class="">
-                                            <div class="space-y-4">
-                                                <div class="">
-                                                    <label
-                                                        for="title"
-                                                        class="text-sm font-medium text-base-100"
-                                                        >File Name</label
-                                                    >
-                                                    <Input
-                                                        type="text"
-                                                        placeholder="Enter Image Alt Text"
-                                                        class="w-full mt-1.5"
-                                                        v-model="
-                                                            galleryFormData.title
-                                                        "
-                                                    />
-                                                    <!-- <ValidationError
-                                                            :errors="
-                                                                ValidationErrors.title
-                                                            "
-                                                        /> -->
-                                                </div>
-                                                <div class="">
-                                                    <label
-                                                        for="title"
-                                                        class="text-sm font-medium text-base-100"
-                                                        >Alternative Text</label
-                                                    >
-                                                    <Input
-                                                        type="text"
-                                                        placeholder="Enter Image Alt Text"
-                                                        class="w-full mt-1.5"
-                                                        v-model="
-                                                            galleryFormData.alt_text
-                                                        "
-                                                    />
-                                                    <!-- <ValidationError
-                                                            :errors="
-                                                                ValidationErrors.title
-                                                            "
-                                                        /> -->
-                                                </div>
-                                                <div class="">
-                                                    <label
-                                                        for="title"
-                                                        class="text-sm font-medium text-base-100"
-                                                        >Caption</label
-                                                    >
-
-                                                    <textarea
-                                                        class="mt-1.5 w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
-                                                        v-model="
-                                                            galleryFormData.caption
-                                                        "
-                                                        cols="50"
-                                                        placeholder="Enter Image Caption"
-                                                        v-autoResize
-                                                    ></textarea>
-                                                    <!-- <ValidationError
-                                                            :errors="
-                                                                ValidationErrors.caption
-                                                            "
-                                                        /> -->
-                                                </div>
-                                                <div class="text-right">
-                                                    <Button
-                                                        classes="py-[7px] px-6 inline-flex"
-                                                        type="submit"
-                                                        >Update</Button
-                                                    >
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </form>
-                                </div>
-                            </transition>
-                        </div>
-                    </template>
-                </div>
-                <div
-                    class=""
-                    v-if="galleryDirective.selectedOption === 'upload'"
-                >
-                    <form>
-                        <div class="">
-                            <div class="">
-                                <div class="mt-4">
-                                    <input
-                                        id="gallery-upload"
-                                        ref="fileInput"
-                                        accept="image/*"
-                                        multiple
-                                        name="gallery-upload"
-                                        style="display: none"
-                                        type="file"
-                                        @change="previewImagesGallery"
-                                    />
-
-                                    <label
-                                        for="gallery-upload"
-                                        @dragover.prevent="() => {}"
-                                        @dragleave.prevent="() => {}"
-                                        @drop.prevent="
-                                            dropImagesGallery($event)
-                                        "
-                                    >
-                                        <div
-                                            class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
-                                        >
-                                            <span
-                                                class="inline-block text-center text-primary-100"
-                                            >
-                                                <UploadSvg />
-                                            </span>
-                                            <p class="text-sm mt-3">
-                                                <span
-                                                    class="font-semibold text-primary-100"
-                                                    >Click to upload</span
-                                                >
-                                                or drag and drop
-                                            </p>
-                                            <p class="text-xs mt-1">
-                                                PNG, JPG, Max upload size 2MB.
-                                            </p>
-                                        </div>
-                                    </label>
-                                </div>
-                                <template v-if="imageUrls.length > 0">
-                                    <ul class="flex flex-wrap gap-4 mt-4">
-                                        <li
-                                            v-for="(url, index) in imageUrls"
-                                            :key="url"
-                                            class="flex-[0_0_165px] h-full w-full cursor-pointer rounded-xl"
-                                        >
-                                            <div class="relative rounded-lg">
-                                                <button
-                                                    class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90"
-                                                    type="button"
-                                                    @click="
-                                                        removeUploadedImageActivity(
-                                                            index,
-                                                        )
-                                                    "
-                                                >
-                                                    <DeleteSvg />
-                                                </button>
-                                                <div
-                                                    class="before:content-[''] before:block before:pt-[70%] rounded-lg"
-                                                >
-                                                    <div
-                                                        class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden"
-                                                    >
-                                                        <div
-                                                            class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4"
-                                                        >
-                                                            <img
-                                                                :src="url"
-                                                                alt="Preview"
-                                                                class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"
-                                                            />
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </template>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-                <div
-                    class="fixed z-10 w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right border-t border-base-30 pr-16"
-                    v-if="galleryDirective.selectedOption === 'library'"
-                >
-                    <Button
-                        classes="py-[7px] px-6 inline-flex"
-                        @click="closeModal(null)"
-                        >Insert
-                    </Button>
-                </div>
-                <!-- <div
-                    class="fixed z-10 w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right border-t border-base-30 pr-16"
-                    v-if="
-                        galleryDirective.selectedOption === 'upload' &&
-                        imageUrls.length > 0
-                    "
-                >
-                    <Button
-                        classes="py-[7px] px-6 "
-                        type="submit"
-                        @click="uploadInGalleryItinerary"
-                    >
-                        Insert
-                    </Button>
-                </div> -->
-            </Modal>
-        </transition>
         <template v-for="(errors, index, position) in validationErrors.images">
             <transition
                 enter-active-class="transition ease-out duration-100"

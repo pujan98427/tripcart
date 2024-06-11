@@ -19,6 +19,19 @@ class TripResource extends JsonResource
         $title = $this->name . ' - ' . $this->duration_value_day . ' ' . $this->duration_type . ($this->duration_value_day > 1 ? 's' : '');
         $pricing = $this->prices()->where('is_default', 1)->first();
         $galleries = $this->getGalleryImages($this, $this->user_id);
+
+        $groupDiscounts = [];
+        if ($this->prices && $this->prices->count() > 0 && $this->prices->first()->groupDiscounts) {
+            $groupDiscounts = $this->prices->flatMap(function ($price) {
+                return $price->groupDiscounts->map(function ($groupDiscount) {
+                    return [
+                        'min_person' => $groupDiscount->min_person,
+                        'max_person' => $groupDiscount->max_person,
+                        'price' => $groupDiscount->price,
+                    ];
+                });
+            });
+        }
         return [
             'title' => $title,
             'description' => $this->description,
@@ -61,6 +74,9 @@ class TripResource extends JsonResource
             'other_info' => $this->other_info,
             'galleries' => $galleries,
             'slide_galleries' => $galleries->slice(0, 5),
+            'duration_type'=>$this->duration_type,
+            'groupDiscounts'=>$groupDiscounts,
+            'cutOfDetail'=>$this->cutOfDetail,
             'dates' => $pricing ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
                 ->setBufferTime($this->buffer_time)
                 ->setTripSlug($this->slug)

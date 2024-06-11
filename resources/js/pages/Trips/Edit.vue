@@ -22,6 +22,7 @@ import { getSeoData } from "@/services/seo";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
 import useImageModal from "@/composables/useImageModal.js";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
 const { imageModal, images, toggleImageModal, getGalleryImages } =
     useImageModal();
 const {
@@ -119,10 +120,11 @@ const goBack = (): void => {
 onMounted(() => {
     fetchSeo();
 });
+
+const seoImage = ref(null);
 const toggleImageModalGeneral = (socialType = null): void => {
     seoSocialType = socialType;
-    imageUrls.value = [];
-    toggleImageModal();
+    seoImage.value.openDialog(socialType);
 };
 const updateSelectedImages = (image, socialType = null): void => {
     seoSocialType = socialType;
@@ -140,8 +142,10 @@ const updateSelectedImages = (image, socialType = null): void => {
             }/`"
             @toggleImageModalGeneral="toggleImageModalGeneral"
             @updateSelectedImages="updateSelectedImages"
+            :currentComponent="customizeField"
         >
         </the-section-header>
+        <select-file ref="seoImage" title="Seo Image" @file-selected="updateSelectedImages"/>
         <main class="">
             <div
                 class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"

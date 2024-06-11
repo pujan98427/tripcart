@@ -36,7 +36,7 @@
             </div>
 
         </div>
-        <div class="md:mt-4  ">
+        <div class=" ">
             <div class="container-1320 mx-auto">
 
                 {{-- Trip Info Section --}}

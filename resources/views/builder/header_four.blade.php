@@ -1,78 +1,38 @@
-@push("styles")
+
+@section('meta')
+    <link rel="icon" type="image/png" sizes="32x32" href="{{ $siteFavicon }}">
+@endsection
+<header  id="userBlockLayout-{{$componentIndex}}" class="relative site-header">
     <style>
-        .has-children:hover > .sub-menu {
-            opacity: 1;
-            visibility: visible;
-        }
-
-        .desktop-menu ul ul {
-            left: 100%;
-            right: auto;
-            top: 0;
-        }
-
-        .mobile-menu,
-        .mobile-menu ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
-
-        .mobile-menu ul {
-            margin-left: 15px;
-            transition: max-height 0.3s ease-in-out;
-        }
-
-        .mobile-menu ul ul {
-            margin-left: 15px;
-            transition: max-height 0.3s ease-in-out;
-        }
-
-        .mobile-menu li ul {
-            max-height: 0 !important;
-            transition: max-height 0.5s ease-in-out;
-            animation-iteration-count: infinite;
-            animation-direction: alternate;
-        }
-
-        .mobile-menu ul ul ul {
-            margin-left: 15px;
-            transition: max-height 0.3s ease-out;
-        }
-
-        .mobile-menu .sub-menu.show-list {
-            max-height: 500px !important;
-            transition: max-height 0.5s ease-in-out;
-            animation-iteration-count: infinite;
-            animation-direction: alternate;
-        }
-        .site-header {
-            --siteTitleFontSize:{{ $siteTitleFont }};
-            --siteTaglineFontSize:{{$siteTaglineFont}};
-            --siteNavigationMenuFontSize:{{$siteNavigationMenuFont}};
-            --siteTitleColor:{{ $siteTitleColor }};
-            --siteTaglineColor:{{ $siteTaglineColor }};
-            --topHeaderBackgroundColor:{{ $topBackgroundColor }};
-            --headerIconTextColor: {{ $topTextColor}};
-            --headerIconColor: {{ $topIconColor}};
-            --headerIconTextColor: {{ $topTextColor}};
-            --socialIconColor: {{ $topSocialColor}};
-            --mainHeaderBackgroundColor:{{ $mainBackgroundColor }};
-            --mainHeaderTextColor:{{ $mainBackgroundTextColor }};
-            --header-nav-text-color:{{ $navigationMenuColor }};
-            --headerButtonBackgroundColor:{{ $buttonBackgroundColor }};
-            --headerButtonTextColor:{{ $buttonTextColor }};
-        }
+        [id="userBlockLayout-{{$componentIndex}}"] {
+                --siteTitleFontSize:{{ $siteTitleFont }};
+                --siteTaglineFontSize:{{$siteTaglineFont}};
+                --siteNavigationMenuFontSize:{{$siteNavigationMenuFont}};
+                --siteTitleColor:{{ $siteTitleColor }};
+                --siteTaglineColor:{{ $siteTaglineColor }};
+                --navigationMenuColor:{{ $navigationMenuColor }};
+                --topHeaderBackgroundColor:{{ $topBackgroundColor }};
+                --headerIconTextColor: {{ $topTextColor}};
+                --headerIconColor: {{ $topIconColor}};
+                --headerIconTextColor: {{ $topTextColor}};
+                --socialIconColor: {{ $topSocialColor}};
+                --mainHeaderBackgroundColor:{{ $mainBackgroundColor }};
+                --mainHeaderTextColor:{{ $mainBackgroundTextColor }};
+                --header-nav-text-color:{{ $navigationMenuColor }};
+                --headerButtonBackgroundColor:{{ $buttonBackgroundColor }};
+                --headerButtonTextColor:{{ $buttonTextColor }};
+            }
     </style>
-@endpush
-
-<header class="relative site-header">
+    @if ($customcss && $customcss->value)
+        <style>
+            {{ $customcss->value }}
+        </style>
+    @endif
     <div class="bg-[rgb(var(--topHeaderBackgroundColor))]  hidden md:block">
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4 py-5">
                 @if ($siteLogo || $siteTitle || $siteTagline)
-                    <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" />
+                    <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
                 @endif
                 <div class="flex items-center gap-4">
                     @if ($contact_email || $contact_phone)
@@ -98,6 +58,7 @@
             <livewire:header.mobile-navigation
                 :mobileNavigations="$navigations"
                 :site_logo="$siteLogo"
+                :site_logo_width="$siteLogoWidth"
                 :site_title="$siteTitle"
                 :site_tagline="$siteTagline"
                 :show_site_title="$showSiteTitle"

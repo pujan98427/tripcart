@@ -77,7 +77,7 @@ const model = shallowRef([
 ]);
 
 async function initData() {
-    await store.dispatchGetGalleryImages();
+    // await store.dispatchGetGalleryImages();
     // await accountStore.dispatchGetAgencyProfile();
     await accountStore.dispatchGetCountries();
     await accountStore.dispatchGetTimezones();

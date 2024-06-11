@@ -23,7 +23,7 @@ class TripResource extends JsonResource
             'description' => json_decode($this->description, true),
             'duration_type' => $this->duration_type,
             'duration_value_day' => $this->duration_value_day,
-            'status' => $this->is_active ? 'Published' : 'Draft',
+            'status' => $this->is_published ? 'Published' : 'Draft',
             'created_at' => $this->created_at->format("d M, Y")
         ];
     }

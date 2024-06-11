@@ -7,6 +7,7 @@ export type Image = {
     height: string;
     size: string;
     path: string;
+    blur_hash: string;
     created_at: string;
 }
 

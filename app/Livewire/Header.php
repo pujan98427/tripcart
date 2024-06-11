@@ -17,6 +17,7 @@ class Header extends Component
     public $isOpen = false;
     public $navigations = [];
     public $siteLogo = null;
+    public $siteLogoWidth = 120;
     public $siteTitle = 'TravelSass';
     public $siteTagline = 'Awesome Travels';
     public $showSiteTitle = false;
@@ -46,6 +47,8 @@ class Header extends Component
     public $mainBackgroundTextColor = 'rgb(0, 0, 0)';
     public $buttonBackgroundColor = 'rgb(42, 133, 255)';
     public $buttonTextColor = 'rgb(255, 255, 255)';
+    public $componentIndex;
+    public $customcss;
 
     public function mount($navigations): void
     {
@@ -62,19 +65,20 @@ class Header extends Component
         $style_settings = $settings?$settings[1]->style_settings:null;
         if ($layout_settings) {
             $this->siteLogo = $layout_settings && $layout_settings[0]->options && $layout_settings[0]->options->image && $layout_settings[0]->options->image->value?$layout_settings[0]->options->image->value->path:null;
-            $this->siteTitle = $layout_settings && $layout_settings[1]->value?$layout_settings[1]->value:null;
-            $this->siteTagline = $layout_settings && $layout_settings[2]->value?$layout_settings[2]->value:null;
-            $this->showSiteTitle = $layout_settings && $layout_settings[3]->value?$layout_settings[3]->value:false;
-            $this->showSiteTagline = $layout_settings && $layout_settings[4]->value?$layout_settings[4]->value:false;
-            $this->siteFavicon = $layout_settings && $layout_settings[5]->options && $layout_settings[5]->options->image && $layout_settings[5]->options->image->value?$layout_settings[5]->options->image->value->path:'/images/travelLogo.svg';
-            $this->menu_id = $layout_settings && $layout_settings[6] && $layout_settings[6]->menu_id && $layout_settings[6]->menu_id->slug?$layout_settings[6]->menu_id->slug:null;
-            $this->stickyMenu = $layout_settings && $layout_settings[7]->value?$layout_settings[7]->value:false;
-            $this->contact_email = $layout_settings && $layout_settings[8]->fields && $layout_settings[8]->fields[0]->value?$layout_settings[8]->fields[0]->value:null;
-            $this->contact_phone = $layout_settings && $layout_settings[8]->fields && $layout_settings[8]->fields[1]->value?$layout_settings[8]->fields[1]->value:null;
-            $this->social_icons = $layout_settings && $layout_settings[9]->value?$layout_settings[9]->value:[];
-            $this->social_icon_urls = $layout_settings && $layout_settings[9]->url?$layout_settings[9]->url:[];
-            $this->button_label =  $layout_settings && $layout_settings[10]->fields && $layout_settings[10]->fields[0]->value?$layout_settings[10]->fields[0]->value:null;
-            $this->button_url =$layout_settings && $layout_settings[10]->fields && $layout_settings[10]->fields[1]->value?$layout_settings[10]->fields[1]->value:null;
+            $this->siteLogoWidth = $layout_settings && $layout_settings[1]->value?$layout_settings[1]->value:'120';
+            $this->siteTitle = $layout_settings && $layout_settings[2]->value?$layout_settings[2]->value:null;
+            $this->siteTagline = $layout_settings && $layout_settings[3]->value?$layout_settings[3]->value:null;
+            $this->showSiteTitle = $layout_settings && $layout_settings[4]->value?$layout_settings[4]->value:false;
+            $this->showSiteTagline = $layout_settings && $layout_settings[5]->value?$layout_settings[5]->value:false;
+            $this->siteFavicon = $layout_settings && $layout_settings[6]->options && $layout_settings[6]->options->image && $layout_settings[6]->options->image->value?$layout_settings[6]->options->image->value->path:'/images/travelLogo.svg';
+            $this->menu_id = $layout_settings && $layout_settings[7] && $layout_settings[7]->menu_id && property_exists($layout_settings[7]->menu_id, 'slug') && $layout_settings[7]->menu_id->slug?$layout_settings[7]->menu_id->slug:null;
+            $this->stickyMenu = $layout_settings && $layout_settings[8]->value?$layout_settings[8]->value:false;
+            $this->contact_email = $layout_settings && $layout_settings[9]->fields && $layout_settings[9]->fields[0]->value?$layout_settings[9]->fields[0]->value:null;
+            $this->contact_phone = $layout_settings && $layout_settings[9]->fields && $layout_settings[9]->fields[1]->value?$layout_settings[9]->fields[1]->value:null;
+            $this->social_icons = $layout_settings && $layout_settings[10]->value?$layout_settings[10]->value:[];
+            $this->social_icon_urls = $layout_settings && $layout_settings[10]->url?$layout_settings[10]->url:[];
+            $this->button_label =  $layout_settings && $layout_settings[11]->fields && $layout_settings[11]->fields[0]->value?$layout_settings[11]->fields[0]->value:null;
+            $this->button_url =$layout_settings && $layout_settings[11]->fields && $layout_settings[11]->fields[1]->value?$layout_settings[11]->fields[1]->value:null;
         }
         if ($style_settings) {
             $this->siteTitleFont= $style_settings && $style_settings[0] && $style_settings[0]->options?$style_settings[0]->options->site_title_font->value.'px':'26px';
@@ -91,6 +95,7 @@ class Header extends Component
             $this->mainBackgroundTextColor = $style_settings && $style_settings[9] && $style_settings[9]->value? $this->hexToRgb($style_settings[9]->value) :'0, 0, 0';
             $this->buttonBackgroundColor = $style_settings && $style_settings[10] && $style_settings[10]->value? $this->hexToRgb($style_settings[10]->value) :'42, 133, 255';
             $this->buttonTextColor = $style_settings && $style_settings[11] && $style_settings[11]->value? $this->hexToRgb($style_settings[11]->value) :'255, 255, 255';
+            $this->customcss = $style_settings && $style_settings[12] ? $style_settings[12] : null;
         }
         //convert background color from hex to rgb
         $this->navigations = $navigations;
@@ -103,10 +108,15 @@ class Header extends Component
                 ->where('slug', $this->menu_id)
                 ->where('agency_id', $agency->id)
                 ->first(['title', 'id']);
-            $showService = new NavigationShowService($menu->menus);
-            $slugs = $showService->flatten()->group()->slugify($agency->user_id)->generate();
-            $this->navigations = $slugs;
+            if ($menu) {
+                $showService = new NavigationShowService($menu->menus);
+                $slugs = $showService->flatten()->group()->slugify($agency->user_id)->generate();
+                $this->navigations = $slugs;
+            }else{
+                $this->navigations = $navigations;
+            }
         }
+        $this->componentIndex = base64_encode(strval($userPageBlock? $userPageBlock->id:'104812'));
     }
 
     public function toggleMenu()
@@ -120,6 +130,7 @@ class Header extends Component
         return Blade::render('builder.' . $this->pageToRender,
                 [
                     'siteLogo'=>$this->siteLogo,
+                    'siteLogoWidth'=>$this->siteLogoWidth,
                     'navigations'=>$this->navigations,
                     'isOpen'=>$this->isOpen,
                     'siteTitle'=>$this->siteTitle,
@@ -149,6 +160,8 @@ class Header extends Component
                     'buttonBackgroundColor'=>$this->buttonBackgroundColor,
                     'buttonTextColor'=>$this->buttonTextColor,
                     'render_page'=>$this->pageToRender,
+                    'componentIndex'=>$this->componentIndex,
+                    'customcss'=>$this->customcss,
                 ]
         );
         // return view('livewire.header');

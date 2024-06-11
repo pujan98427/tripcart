@@ -1,11 +1,19 @@
 <script setup>
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import Button from "./Button.vue";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 const props = defineProps({
     title: {
         type: String,
         required: false,
+    },
+    submitting: {
+        type: Boolean,
+        required: true,
+        default() {
+            return false;
+        },
     },
 });
 const emits = defineEmits(["cancelDelete", "confirmDelete"]);
@@ -36,15 +44,9 @@ const emits = defineEmits(["cancelDelete", "confirmDelete"]);
                         This action <b class="font-semibold">CANNOT</b> be undone. This will
                         permanently delete this from your site.
                     </p>
-
                     <div class="flex items-center justify-end mt-6 space-x-4">
-                        <Button :danger="true" @click="emits('confirmDelete')">
-                            Delete</Button
-                        >
-
-                        <Button :outline="true" @click="emits('cancelDelete')">
-                            Cancel
-                        </Button>
+                        <Button class="inline-flex" :danger="true" @click="emits('confirmDelete')"><spinner-svg1 v-if="submitting" class="mr-1 mt-0.5"/>Delete</Button>
+                        <Button :outline="true" @click="emits('cancelDelete')">Cancel</Button>
                     </div>
                 </div>
             </div>

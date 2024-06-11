@@ -10,6 +10,9 @@ use App\Response\ApiResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
+use kornrunner\Blurhash\Blurhash;
 
 class GalleryService
 {
@@ -36,16 +39,16 @@ class GalleryService
         return "";
     }
 
-    public static function storeBlobImages(Request $request): void
+    public static function storeBlobImages(Request $request)
     {
         foreach ($request->file('images') as $image) {
 
             $filename = $image->hashName();
+
             $originalName = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
             $extension = $image->getClientOriginalExtension();
 
             $image->storeAs(self::getImageStoragePath(), $filename);
-
             $fullPath = $fileSize = $imageName = '';
             $size = [];
             if (in_array($extension, ["jpeg", "jpg", "png"])) {
@@ -61,7 +64,8 @@ class GalleryService
                 $imageName = $info['filename'] . '.webp';
                 imagewebp($im, $new_webp, 50);
             }
-            Gallery::create([
+            $imageHash = self::getImageHash($imageName);
+            $image = Gallery::create([
                 'image' => $imageName,
                 'user_id' => auth()->id(),
                 'title' => $originalName,
@@ -70,7 +74,10 @@ class GalleryService
                 'height' => $size[1],
                 'size' => $fileSize . 'MB',
                 'full_path' => $fullPath,
+                'blur_hash' => $imageHash,
             ]);
+
+            return $image;
         }
     }
 
@@ -104,5 +111,38 @@ class GalleryService
             $attributes,
             $attributes
         );
+    }
+
+    private static function getImageHash($img): string
+    {
+        $path = Storage::disk('public')->path('user-' . auth()->id() . '-gallery' . DIRECTORY_SEPARATOR . $img);
+        $fullPath = File::get($path);
+
+        $image = imagecreatefromstring($fullPath);
+        $width = imagesx($image);
+        $height = imagesy($image);
+
+        $max_width = 20;
+        if( $width > $max_width ) {
+            $image = imagescale($image, $max_width);
+            $width = imagesx($image);
+            $height = imagesy($image);
+        }
+
+        $pixels = [];
+        for ($y = 0; $y < $height; ++$y) {
+            $row = [];
+            for ($x = 0; $x < $width; ++$x) {
+                $index = imagecolorat($image, $x, $y);
+                $colors = imagecolorsforindex($image, $index);
+
+                $row[] = [$colors['red'], $colors['green'], $colors['blue']];
+            }
+            $pixels[] = $row;
+        }
+
+        $components_x = 4;
+        $components_y = 3;
+        return Blurhash::encode($pixels, $components_x, $components_y);
     }
 }

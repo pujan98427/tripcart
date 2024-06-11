@@ -8,6 +8,8 @@ use Carbon\Carbon;
 class Recurrence
 {
     public string $frequency = 'daily';
+    public string $cutoffType = 'day';
+    public string $cutoffTime = '';
 
     public array $frequencyFrom = [];
 
@@ -20,6 +22,14 @@ class Recurrence
     public function setFrequency(string $frequency): void
     {
         $this->frequency = $frequency;
+    }
+    public function setCutoffTime($cutoffTime=0): void
+    {
+        $this->cutoffTime = $cutoffTime;
+    }
+     public function setCutoffType(string $cutoffType): void
+    {
+        $this->cutoffType = $cutoffType;
     }
 
     public function setFrequencyFrom(array $from): void
@@ -53,6 +63,11 @@ class Recurrence
      */
     public function getOccurrences(bool $onlyNowOrFuture = true): array
     {
+        // if($this->cutoffType === 'day'){
+        //     $this->startFrom = $this->startFrom->addDays($this->cutoffTime);
+        // }else if($this->cutoffType === 'hour'){
+        //     $this->startFrom = $this->startFrom->addHours($this->cutoffTime);
+        // }
         if ($this->frequency === DateRepeatInEnum::DAILY->value) {
             $this->dailyDateGenerator($this->startFrom, $onlyNowOrFuture);
         }

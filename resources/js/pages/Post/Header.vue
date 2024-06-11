@@ -19,6 +19,8 @@ import DeleteModal from "@/components/DeleteModal.vue";
 import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 import { deleteSinglePost } from "@/services/post";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import { Image } from "@/services/gallery/types.ts";
 
 const expandDropdown = ref<boolean>(false);
 const toast = createToaster();
@@ -88,7 +90,7 @@ const submit = (published) => {
 
 
 const props = defineProps<{
-    selectedImage?: object,
+    selectedImage?: Image,
     formData?: object,
     validationErrors?: object,
     btnText?: string
@@ -203,7 +205,7 @@ onUnmounted(() => {
                                 <div class="mt-1" v-if="!props.selectedImage">
                                     <div
                                         class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
-                                        @click="toggleImageModal"
+                                        @click.prevent="toggleImageModal"
                                     >
                                         <span
                                             class="inline-block text-center text-primary-100"

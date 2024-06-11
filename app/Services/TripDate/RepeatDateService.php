@@ -49,6 +49,7 @@ class RepeatDateService
             'start' => [
                 'day' => static::$daysInWeek[$startingDate->format('w')],
                 'date' => $startingDate->format('d M Y'),
+                'start_at' => $startingDate->format('Y-m-d H:i:s'),
                 'arrange' => $startingDate->format('M Y')
             ],
             'end' => static::endDateGenerator(clone $startingDate),
@@ -92,6 +93,8 @@ class RepeatDateService
         $recurrence = new Recurrence();
         $recurrence->setStartDate($date->starting_at);
         $recurrence->setFrequency($in);
+        $recurrence->setCutoffTime($date->cutoff_time);
+        $recurrence->setCutoffType($date->cutoff_type);
         $recurrence->setFrequencyFrom($when);
 
         if (!$date->repeat_ends_at) {
