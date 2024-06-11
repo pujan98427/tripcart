@@ -56,10 +56,11 @@ class StripeCheckoutController extends Controller
         }
         $priceKey = "";
         $planID = "";
+        $currentDate = Carbon::now();
         if (str_ends_with($planString, 'monthly')) {
             $plan = PaymentPlan::whereMonthlyStripeString($planString)->first();
             $priceKey = $plan->monthly_price_key;
-            $planID = $plan->id;
+            $planID = $plan->id;            
         } else if (str_ends_with($planString, 'annual')) {
             $plan = PaymentPlan::whereAnnualStripeString($planString)->first();
             $priceKey = $plan->annual_price_key;
@@ -67,17 +68,7 @@ class StripeCheckoutController extends Controller
         } else {
             abort(404);
         }
-        $today = Carbon::now();
-        $endOfMonth = $today->copy()->endOfMonth();
-        // Calculate the number of remaining days in the month
-        $remainingDays = $endOfMonth->diffInDays($today) + 1;
-        // Get the monthly price of the plan
-        $plan = $this->stripe->plans->retrieve($priceKey);
-        $monthlyPrice = $plan->amount;
-    
-        // Calculate the prorated amount
-        $dailyRate = $monthlyPrice / $today->daysInMonth;
-        $proratedAmount = round($dailyRate * $remainingDays);
+        $bills = nextBill($currentDate, $planString, $priceKey);
         // Create a Stripe customer if not already created
         if (!$user->stripe_id) {
             $customer = $this->stripe->customers->create([
@@ -93,12 +84,10 @@ class StripeCheckoutController extends Controller
         // Create an invoice item for the prorated amount
         $invoiceItem = $this->stripe->invoiceItems->create([
             'customer' => $customer->id,
-            'amount' => $proratedAmount,
+            'amount' => $bills['next_bill_prorated_amount'],
             'currency' => 'usd',
             'description' => 'Prorated amount for remaining days of the month',
         ]);
-        // Set the trial end to the end of the current month
-        $trialEnd = $endOfMonth->timestamp;
         // Create the Stripe Checkout Session
         $session = Session::create([
             'payment_method_types' => ['card'],
@@ -109,7 +98,7 @@ class StripeCheckoutController extends Controller
             ]],
             'mode' => 'subscription',
             'subscription_data' => [
-                'billing_cycle_anchor' => $trialEnd,
+                'billing_cycle_anchor' => $bills['ends_at']->timestamp,
                 'proration_behavior' => 'create_prorations',
             ],
             'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
@@ -128,7 +117,7 @@ class StripeCheckoutController extends Controller
         ];
         $expires_at = Carbon::now()->endOfMonth();
         if(str_ends_with(issetVal($customer->metadata->stripe_string),'annual')){
-            $expires_at = Carbon::now()->addYears(1);
+            $expires_at = Carbon::now()->endOfYear();
         }
         $subscriptionData = [
             'user_id' => auth()->user()->id,

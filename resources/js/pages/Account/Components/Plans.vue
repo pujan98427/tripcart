@@ -65,8 +65,8 @@ const useAuth = useAuthStore();
             <div class="border border-base-30 rounded-lg">
                 <div class="p-6">
                     <span class="font-semibold">Next Bill</span>
-                    <h3 class="mt-1 text-3xl">$120.00</h3>
-                    <p class="mt-1 text-base-60">on 15 may, 2025</p>
+                    <h3 class="mt-1 text-3xl">{{ activePlan.next_bill_amount }}</h3>
+                    <p class="mt-1 text-base-60">on {{ activePlan.next_bill_date }}</p>
                 </div>
                 <div class="border-b border-base-30"></div>
                 <div class="p-6">
@@ -136,8 +136,9 @@ const useAuth = useAuthStore();
                     <a :href="`/${isYearlyPlan?plan.annual_string:plan.monthly_string}/stripe/checkout`" 
                         class="rounded-lg block mt-3 w-full border shadow-1 text-sm cursor-pointer font-semibold py-3 px-8 text-center"
                         :class="[useAuth.user.is_subscribed ? 'border-base-30 rounded text-base-40 hover:bg-primary-100 hover:border-primary-100 hover:text-white' : 'border-primary-100 bg-primary-100 text-white hover:bg-transparent hover:text-primary-100', plans.length-1===index ? 'mt-6 bg-white text-primary-100 hover:bg-primary-100 hover:border-white hover:text-white' : '']"
-                    >
-                        {{ useAuth.user.is_subscribed ? 'Your Current Plan' : 'Get Started' }}
+                        :disabled="useAuth.user.is_subscribed"
+                        >
+                        {{ useAuth.user.is_subscribed && [plan.monthly_string,plan.annual_string].includes(activePlan.subscription_string) ? 'Your Current Plan' : 'Get Started' }}
                     </a>
                 </div>
             </div>          
