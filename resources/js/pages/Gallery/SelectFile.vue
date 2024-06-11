@@ -66,6 +66,7 @@ async function closeModal() {
     clickedImage.value = null;
     document.body.classList.remove("overflow-hidden");
     imageModal.value = false;
+    console.log('ImageModalFlag: '+imageModal.value);
 }
 
 function handleTabChange(event: any) {
