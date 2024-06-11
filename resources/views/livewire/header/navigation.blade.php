@@ -1,106 +1,139 @@
-<style>        
-.has-children .sub-menu{
-    top: calc(100% + 20px);
-    clip: rect(1px, 1px, 1px, 1px);
-    transition: top 0.35s ease, opacity 0.35s ease;
-    box-shadow: 0 10px 20px rgba(0,0,0, 0.1);
-}
-.has-children:hover>.sub-menu {
-            opacity: 1;
-            top: 100%;
-            clip: inherit;
-            visibility: visible;
-            transition: top 0.35s ease, opacity 0.35s ease;
+<style>
+    .desktop-menu ul {
+        top: calc(100% + 20px);
+    }
+    .desktop-menu  > li.has-children:hover > .sub-menu {
+        top: 100%;
         }
-        .desktop-menu ul ul {
-            left: 100%;
-            right: auto;
-            top: 0;
-        }
+        .desktop-menu ul  li.has-children:hover .sub-menu ,
+        .desktop-menu ul ul li.has-children:hover .sub-menu {
+        top: 0;
+    }
+    .has-children .sub-menu {
+        clip: rect(1px, 1px, 1px, 1px);
+        transition:
+            top 0.35s ease,
+            opacity 0.35s ease;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+    }
+    .has-children:hover > .sub-menu {
+       
+        opacity: 1;
+        clip: inherit;
+        visibility: visible;
+        transition:
+            top 0.35s ease,
+            opacity 0.35s ease;
+    }
+    .desktop-menu ul ul {
+        left: 100%;
+        right: auto;
+        top: 100%;
+    }
 
-        .mobile-menu,
-        .mobile-menu ul {
-            list-style: none;
-            display: flex;
-            flex-direction: column;
-            overflow: hidden;
-        }
+    .mobile-menu,
+    .mobile-menu ul {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+    }
 
-        .mobile-menu ul {
-            margin-left: 15px;
-            transition: max-height .3s ease-in-out;
-        }
+    .mobile-menu ul {
+        margin-left: 15px;
+        transition: max-height 0.3s ease-in-out;
+    }
 
-        .mobile-menu ul ul {
+    .mobile-menu ul ul {
+        margin-left: 15px;
+        transition: max-height 0.3s ease-in-out;
+    }
 
-            margin-left: 15px;
-            transition: max-height .3s ease-in-out;
-        }
+    .mobile-menu li ul {
+        max-height: 0 !important;
+        transition: max-height 0.5s ease-in-out;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+    }
 
-        .mobile-menu li ul {
-            max-height: 0 !important;
-            transition: max-height 0.5s ease-in-out;
-            animation-iteration-count: infinite;
-            animation-direction: alternate;
-        }
+    .mobile-menu ul ul ul {
+        margin-left: 15px;
+        transition: max-height 0.3s ease-out;
+    }
 
-        .mobile-menu ul ul ul {
-
-            margin-left: 15px;
-            transition: max-height 0.3s ease-out;
-        }
-
-        .mobile-menu .sub-menu.show-list {
-            max-height: 500px !important;
-            transition: max-height 0.5s ease-in-out;
-            animation-iteration-count: infinite;
-            animation-direction: alternate;
-        }
-
+    .mobile-menu .sub-menu.show-list {
+        max-height: 500px !important;
+        transition: max-height 0.5s ease-in-out;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+    }
 </style>
 <div>
-   
     <div class="hidden lg:flex lg:items-center lg:gap-x-8">
-        <div class="lg:flex  lg:gap-x-8 ">
+        <div class="lg:flex lg:gap-x-8">
             <ul class="lg:flex lg:gap-x-8 desktop-menu">
                 @foreach ($navigations as $navigation)
-                    <li class="relative group {{ count($navigation['links']) ? 'has-children' : '' }}">
-                        @if (count($navigation['links']) < 1)
-                            <a href="{{ $navigation['link']?:($navigation['custom_link']?:'#') }}"
-                            class="text-[rgb(var(--header-nav-text-color))]   text-[clamp(16px,45.07vw,var(--siteNavigationMenuFontSize))] {{ $layout =='header_four'?' inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]':'group-hover:text-[rgb(var(--primary-color-100))]' }}"
-                            >{{ $navigation['name'] }} </a>
+                    <li
+                        class="relative group {{ count($navigation["links"]) ? "has-children" : "" }}"
+                    >
+                        @if (count($navigation["links"]) < 1)
+                            <a
+                                href="{{ $navigation["link"] ?: ($navigation["custom_link"] ?: "#") }}"
+                                class="text-[rgb(var(--header-nav-text-color))] text-[clamp(16px,45.07vw,var(--siteNavigationMenuFontSize))] {{ $layout == "header_four" ? " inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" : "group-hover:text-[rgb(var(--primary-color-100))]" }}"
+                            >
+                                {{ $navigation["name"] }}
+                            </a>
                         @else
-                            <span class="inline-flex group items-center gap-2 text-[rgb(var(--header-nav-text-color))]  cursor-pointer text-[clamp(16px,45.07vw,var(--siteNavigationMenuFontSize))] {{ $layout =='header_four'?'inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]':'hover:text-[rgb(var(--primary-color-100))]' }}">
-                                {{ $navigation['name'] }}
-                                <span class="inline-block rotate-180 text-[rgb(var(--header-nav-text-color))] {{ $layout =='header_four'?' group-hover:text-[rgb(var(--white-color))]':'group-hover:text-[rgb(var(--primary-color-100))]' }}">
+                            <span
+                                class="inline-flex group items-center gap-2 text-[rgb(var(--header-nav-text-color))] cursor-pointer text-[clamp(16px,45.07vw,var(--siteNavigationMenuFontSize))] {{ $layout == "header_four" ? "inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" : "hover:text-[rgb(var(--primary-color-100))]" }}"
+                            >
+                                {{ $navigation["name"] }}
+                                <span
+                                    class="inline-block rotate-180 text-[rgb(var(--header-nav-text-color))] {{ $layout == "header_four" ? " group-hover:text-[rgb(var(--white-color))]" : "group-hover:text-[rgb(var(--primary-color-100))]" }}"
+                                >
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </span>
                             <ul
-                                class="sub-menu opacity-0 py-1 invisible absolute right-0 z-10 bg-[rgb(var(--white-color))]  shadow-8 min-w-[230px] text-[rgb(var(--header-nav-text-color))]">
-                                @foreach ($navigation['links'] as $secondLevel)
+                                class="sub-menu opacity-0 py-1 invisible absolute right-0 z-10 bg-[rgb(var(--white-color))] shadow-8 min-w-[230px] text-[rgb(var(--header-nav-text-color))]"
+                            >
+                                @foreach ($navigation["links"] as $secondLevel)
                                     <li
-                                        class="relative group  {{ count($secondLevel['links']) ? 'has-children' : '' }}">
-                                        @if (count($secondLevel['links']) > 0)
-                                            <a href="{{ $secondLevel['link']?:($secondLevel['custom_link']?:'#') }}"
-                                                class="px-3.5 py-2 flex justify-between items-center hover:text-[rgb(var(--primary-color-100))]">
-                                                {{ $secondLevel['name'] }}
-                                                <span class="inline-block rotate-90 text-base-90">
+                                        class="relative group {{ count($secondLevel["links"]) ? "has-children" : "" }}"
+                                    >
+                                        @if (count($secondLevel["links"]) > 0)
+                                            <a
+                                                href="{{ $secondLevel["link"] ?: ($secondLevel["custom_link"] ?: "#") }}"
+                                                class="px-3.5 py-2 flex justify-between items-center hover:text-[rgb(var(--primary-color-100))]"
+                                            >
+                                                {{ $secondLevel["name"] }}
+                                                <span
+                                                    class="inline-block rotate-90 text-base-90"
+                                                >
                                                     <x-svgs.ChevronDownSvg />
                                                 </span>
                                             </a>
                                             <ul
-                                                class="sub-menu opacity-0  py-1 invisible absolute z-10 bg-[rgb(var(--white-color))] shadow-8  min-w-[230px]">
-                                                @foreach ($secondLevel['links'] as $thirdLevel)
+                                                class="sub-menu opacity-0 py-1 invisible absolute z-10 bg-[rgb(var(--white-color))] shadow-8 min-w-[230px]"
+                                            >
+                                                @foreach ($secondLevel["links"] as $thirdLevel)
                                                     <li class="relative group">
-                                                        <a href="{{ $thirdLevel['link']?:($thirdLevel['custom_link']?:'#') }}"
-                                                            class="px-3.5 py-2 block  hover:text-[rgb(var(--primary-color-100))]">{{ $thirdLevel['name'] }}</a>
+                                                        <a
+                                                            href="{{ $thirdLevel["link"] ?: ($thirdLevel["custom_link"] ?: "#") }}"
+                                                            class="px-3.5 py-2 block hover:text-[rgb(var(--primary-color-100))]"
+                                                        >
+                                                            {{ $thirdLevel["name"] }}
+                                                        </a>
                                                     </li>
                                                 @endforeach
                                             </ul>
                                         @else
-                                            <a href="{{ $secondLevel['link']?:($secondLevel['custom_link']?:'#') }}"
-                                                class="px-3.5 py-2 block hover:text-[rgb(var(--primary-color-100))]">{{ $secondLevel['name'] }}</a>
+                                            <a
+                                                href="{{ $secondLevel["link"] ?: ($secondLevel["custom_link"] ?: "#") }}"
+                                                class="px-3.5 py-2 block hover:text-[rgb(var(--primary-color-100))]"
+                                            >
+                                                {{ $secondLevel["name"] }}
+                                            </a>
                                         @endif
                                     </li>
                                 @endforeach
@@ -109,7 +142,6 @@
                     </li>
                 @endforeach
             </ul>
-
         </div>
     </div>
 </div>
