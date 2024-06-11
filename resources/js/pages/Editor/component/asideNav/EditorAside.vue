@@ -662,7 +662,8 @@ function removeImage(block) {
                                                             block.options.image
                                                                 .value.path
                                                         "
-                                                        class="rounded-lg w-full h-full object-cover"
+                                                        class="rounded-lg object-cover"
+                                                        :class="block.text=='Site Logo'?'':'w-full h-full'"
                                                     />
                                                 </div>
                                                 <div

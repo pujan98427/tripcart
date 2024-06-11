@@ -1,12 +1,17 @@
+<style>
+      .trip_cart_Title{
+            --logoMaxWidth: {{ $site_logo_width }}px;
+
+        }
+</style>
 <div class="trip_cart_Title gap-4 {{ $centered?'text-center':'flex flex-col md:flex-row' }}">
     @if ($site_logo)
-        <a class="inline-block" href="{{ $location }}">
+        <a class="inline-block max-w-[var(--logoMaxWidth)]" href="{{ $location }}">
             <img
-                alt="Travel SaaS Logo"
-                class="mx-auto w-full"
-                height="56"
-                src="{{ $site_logo }}"
-                width="{{ $site_logo_width }}"
+            class="mx-auto"
+            src="{{ $site_logo }}"
+            alt="Trip Cart Logo"
+              
             />
         </a>
     @endif

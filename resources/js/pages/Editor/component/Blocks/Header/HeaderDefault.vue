@@ -1,10 +1,12 @@
 <script lang="ts" setup>
-import { reactive, computed, watch } from "vue";
+import {ref, reactive, computed, watch } from "vue";
 import SiteTitle from "./components/SiteTitle.vue";
 import Contact from "./components/Contact.vue";
 import SocialIcon from "./components/SocialIcon.vue";
 import HeaderButton from "./components/HeaderButton.vue";
 import Navigation from "./components/Navigation.vue";
+import StickyHeader from "@/pages/Editor/component/Blocks/Header/components/StickyHeader.vue";
+
 
 
 interface PropsInterface {
@@ -111,7 +113,7 @@ watch( props, () => {
         }
         {{ props.style_settings[12]?props.style_settings[12].value:'' }}
     </component>
-    <header id="userBlockLayout-{{index }}" class="relative" >
+    <header id="userBlockLayout-{{index }}" class="relative site-header" >
         <div class="bg-[rgb(var(--topHeaderBackgroundColor))] hidden md:block"
         :class="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1] && props.layout_settings[11].fields[1].value)? '':'py-3'"
         >
@@ -148,6 +150,21 @@ watch( props, () => {
             </div>
         </div>
     </header>
+    <StickyHeader :header-ref="headerRef">
+        <div class="flex lg:flex-1" v-if=" (props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value) || (props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value)|| (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value)">
+            <SiteTitle
+                :site_logo="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null"
+                :site_logo_width="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:null"
+                :site_title="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:null"
+                :site_tagline="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value?props.layout_settings[3].value:null"
+                :show_title="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:false"
+                :show_tagline="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value?props.layout_settings[5].value:false"
+            />
+        </div>
+        <Navigation
+            :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
+        />
+    </StickyHeader>
 </template>
 <style scoped>
 @import url("./HeaderSass/header.scss");
