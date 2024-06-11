@@ -99,8 +99,13 @@ const activityValidationErrors = ref<activityValidationErrorsInterface>({
 });
 
 
-onMounted(() => {
-    if (route.name === "trips-edit") {
+onMounted(async () => {
+    if (route.name === "trips-edit") {     
+        try{
+            await checkTripExists(route.params.slug);
+        }catch(error){
+            await router.push({ name: "trips-create" });
+        }
         tripStore.setOldSlug(route.params.slug);
         generalTrip.value.slug = route.params.slug;
         fetchTripData();
