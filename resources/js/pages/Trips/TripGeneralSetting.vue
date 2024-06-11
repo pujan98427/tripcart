@@ -622,7 +622,7 @@ const galleryDirective = reactive({
                             type="text"
                             @change="updateSlugDirectly($event.target.value)"
                         />
-                        <a
+                        <!-- <a
                             :href="`${authStore.user.agency_domain}/${
                                 seoData.trip ?? ''
                             }/${generalTrip.slug}/`"
@@ -630,7 +630,7 @@ const galleryDirective = reactive({
                             target="_blank"
                         >
                             <PreviewSvg />
-                        </a>
+                        </a> -->
                     </div>
                     <ValidationError :errors="validationErrors.slug" />
                 </div>
