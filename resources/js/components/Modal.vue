@@ -1,4 +1,4 @@
-<script setup >
+<script setup lang="ts">
 import CrossSvg from "@/svgs/CrossSvg.vue";
 const props = defineProps({
     title: {
