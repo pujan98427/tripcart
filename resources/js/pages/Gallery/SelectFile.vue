@@ -102,7 +102,6 @@ const toggleAttachmentDetail = async (image: Image) => {
         selectedImage.value = image;
         clickedImage.value = image.id;
     }
-    await nextTick();
 };
 
 function imageUploadCallback(image: Image) {
