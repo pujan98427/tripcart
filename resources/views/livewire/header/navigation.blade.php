@@ -1,7 +1,16 @@
 <style>        
+.has-children .sub-menu{
+    top: calc(100% + 20px);
+    clip: rect(1px, 1px, 1px, 1px);
+    transition: top 0.35s ease, opacity 0.35s ease;
+    box-shadow: 0 10px 20px rgba(0,0,0, 0.1);
+}
 .has-children:hover>.sub-menu {
             opacity: 1;
+            top: 100%;
+            clip: inherit;
             visibility: visible;
+            transition: top 0.35s ease, opacity 0.35s ease;
         }
         .desktop-menu ul ul {
             left: 100%;
@@ -68,7 +77,7 @@
                                 </span>
                             </span>
                             <ul
-                                class="sub-menu opacity-0 py-1 invisible absolute top-full right-0 z-10 bg-[rgb(var(--white-color))]  shadow-8 min-w-[230px] text-[rgb(var(--header-nav-text-color))]">
+                                class="sub-menu opacity-0 py-1 invisible absolute right-0 z-10 bg-[rgb(var(--white-color))]  shadow-8 min-w-[230px] text-[rgb(var(--header-nav-text-color))]">
                                 @foreach ($navigation['links'] as $secondLevel)
                                     <li
                                         class="relative group  {{ count($secondLevel['links']) ? 'has-children' : '' }}">
