@@ -15,9 +15,7 @@ class FeatureRedirectionRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'from' => ['required', 'min:1', Rule::unique("feature_redirections")
-            ->where("user_id", auth()->id())
-            ->ignore($this->destination, 'slug')],
+            'from' => ['required', 'min:1'],
             'to' => ['required', 'min:1'],
             'type' => ['required', 'min:1'],
         ];
