@@ -31,7 +31,7 @@ interface Info {
 }
 
 const { infos }: Info = storeToRefs(useTrip);
-const { generalTrip } = storeToRefs(useTrip);
+const { generalTrip,tripCheckerStack } = storeToRefs(useTrip);
 const newTripInfoModal = ref(false);
 onMounted(() => {
     useTrip.fetchInfos();
@@ -93,7 +93,7 @@ function save(payload:any): void {
     apiResource.keepHit('tour-info-update',{timeout:0,state:true})
 
     let showToast = true;
-    let is_published = generalTrip.value.is_published;
+    let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
     if(typeof payload=='object'){
         const objectKeys = Object.keys(payload);

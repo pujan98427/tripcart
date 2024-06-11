@@ -21,11 +21,13 @@ import { getSeoData } from "@/services/seo";
 import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
 import { Image } from "@/services/gallery/types.ts";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 const ErrorModal = ref(false);
 const imageId = ref(null);
 const clickedImage = ref(null);
 const selectedImage = ref(null);
+let submitting = ref(false);
 
 const toast = createToaster();
 const router = useRouter();
@@ -102,6 +104,7 @@ const fetchParentDestinations = async () => {
 };
 const createDestination = async () => {
     try{
+        submitting.value = true;
         const form = new FormData();
         form.append("name", formData.value.name);
         form.append("slug", formData.value.slug);
@@ -118,6 +121,8 @@ const createDestination = async () => {
         toast.success("Created successfully");
     }catch (error){
         validationErrors.value = error.response.data.errors;
+    }finally {
+        submitting.value = false;
     }
 };
 
@@ -215,8 +220,8 @@ const galleryDirective = reactive({
                                     <div class="border-b border-base-20"></div>
 
                                     <div class="pt-2">
-                                        <Button type="submit" @click="isDestinationDraft = false">
-                                            Add
+                                        <Button class="flex" type="submit" @click="isDestinationDraft = false">
+                                            <spinner-svg1 class="mr-1 mt-0.5" v-if="submitting"/>Add
                                         </Button>
                                     </div>
                                 </div>

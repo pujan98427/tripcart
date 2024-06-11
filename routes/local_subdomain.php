@@ -46,7 +46,9 @@ Route::group(['middleware' => 'sub-domain'], function () {
     $seoActivity = $seo->activity;
     $seoCategory = $seo->post_category;
     $seoPost = $seo->post;
+    $seoTrip = $seo->trip;
     $searchClass = "App\Livewire\Search";
+    Route::get("/$seoTrip", $searchClass);
 
     Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
     Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
