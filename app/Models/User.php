@@ -181,7 +181,6 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->first_name . ' ' . $this->last_name;
     }
-
     public function agencySubscriptions(): HasMany
     {
         return $this->hasMany(AgencySubscription::class,'agency_id','agency_id');

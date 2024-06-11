@@ -11,9 +11,8 @@ class BillingController extends Controller
 {
     public function index()
     {
-        $subscription = auth()->user()->subscriptions()->active()->latest()->first();
         return response()->json([
-            'active_plan' => $subscription ? $subscription->name : null,
+            'active_plan' => currentSubscription(),
             'plans' => PaymentPlanResource::collection(PaymentPlan::orderBy('plan_order')->get())
         ], 200);
     }

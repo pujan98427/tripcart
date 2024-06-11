@@ -1,6 +1,9 @@
 <?php
 
+use App\Http\Resources\AgencySubscriptionResource;
 use App\Models\Agency;
+use App\Models\AgencySubscription;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Schema;
 
 
@@ -118,5 +121,12 @@ if (!function_exists('booleanValToNum')) {
         } else {
             return 0;
         }        
+    }
+}
+if (!function_exists('currentSubscription')) {
+    function currentSubscription()
+    {
+        $subscription = AgencySubscription::with(['plan'])->where(['agency_id'=> auth()->user()->agency_id])->latest()->first();
+        return AgencySubscriptionResource::make($subscription);
     }
 }

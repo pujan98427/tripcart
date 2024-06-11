@@ -11,7 +11,7 @@ import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getPlan } from "@/services/invoice";
-const activePlan = ref("free_annual");
+const activePlan = ref({});
 let plans = ref([]);
 const isYearlyPlan = ref(false);
 
@@ -23,21 +23,16 @@ async function getPlans() {
     activePlan.value = response.data.active_plan;
 }
 
-const planType = computed(() => {
-    return isYearlyPlan.value==true ? "yearly" : "monthly";
+const upgradablePlans = computed(() => {
+    // return isYearlyPlan.value==true ? "yearly" : "monthly";
+    return plans.value.map((plan) => {
+        return {
+            name: plan.name,
+            value: isYearlyPlan.value==true?plan.annual_string:plan.monthly_string,
+        };
+    })
 });
 const useAuth = useAuthStore();
-
-const yourPlan = ref([
-    {
-        name: "Standard Free",
-        value: "standard",
-    },
-    {
-        name: "plus",
-        value: "plus",
-    },
-]);
 </script>
 
 <template>
@@ -47,18 +42,19 @@ const yourPlan = ref([
             class="border-t border-base-30 mt-6 mb-8 mx-[calc(50%_-_50vw)] w-screen"
         ></div>
 
-        <div class="grid gap-5 grid-cols-2">
+        <div class="grid gap-5 grid-cols-2" v-if="activePlan">
             <div class="border border-base-30 rounded-lg">
                 <div class="p-6">
                     <span class="font-semibold">Your Plan</span>
-                    <h3 class="mt-1 text-3xl">Standard Free</h3>
-                    <p class="mt-1 text-base-60">3 days left</p>
+                    <h3 class="mt-1 text-3xl">{{activePlan.title}}</h3>
+                    <p class="mt-1 text-base-60" v-if="activePlan.is_expired">{{activePlan.days>0?`Expired ${activePlan.days} days ago`:'Expired'}}</p>
+                    <p class="mt-1 text-base-60" v-else>{{ activePlan.days }} days left</p>
                 </div>
                 <div class="border-b border-base-30"></div>
                 <div class="p-6">
                     <v-select
                         class="w-full text-sm mt-1"
-                        :options="yourPlan"
+                        :options="upgradablePlans"
                         clearable
                         label="name"
                         placeholder="Change Plan"
@@ -74,9 +70,7 @@ const yourPlan = ref([
                 </div>
                 <div class="border-b border-base-30"></div>
                 <div class="p-6">
-                    <Button :outline="true" class="w-full"
-                        >View Transaction History</Button
-                    >
+                    <Button :outline="true" class="w-full">View Transaction History</Button>
                 </div>
             </div>
         </div>
@@ -143,7 +137,7 @@ const yourPlan = ref([
                         class="rounded-lg block mt-3 w-full border shadow-1 text-sm cursor-pointer font-semibold py-3 px-8 text-center"
                         :class="[useAuth.user.is_subscribed ? 'border-base-30 rounded text-base-40 hover:bg-primary-100 hover:border-primary-100 hover:text-white' : 'border-primary-100 bg-primary-100 text-white hover:bg-transparent hover:text-primary-100', plans.length-1===index ? 'mt-6 bg-white text-primary-100 hover:bg-primary-100 hover:border-white hover:text-white' : '']"
                     >
-                        Get Started {{ useAuth.user.is_subscribed ? 'Your Current Plan' : 'Get Started' }}
+                        {{ useAuth.user.is_subscribed ? 'Your Current Plan' : 'Get Started' }}
                     </a>
                 </div>
             </div>          
