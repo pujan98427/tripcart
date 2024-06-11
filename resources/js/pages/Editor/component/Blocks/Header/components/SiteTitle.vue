@@ -34,7 +34,6 @@ const props = withDefaults(defineProps<PropsInterface>(), {
                 alt="Trip Cart Logo"
                 class="mx-auto "
                 :src="props.site_logo"
-                :width="props.site_logo_width"
             />
         </a>
         <div class="">
