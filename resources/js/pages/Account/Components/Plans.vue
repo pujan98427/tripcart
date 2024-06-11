@@ -79,8 +79,7 @@ watch(() => changePlan.value, () => {
                 </div>
                 <div class="border-b border-base-30"></div>
                 <div class="p-6">
-                    <!-- <Button :outline="true" class="w-full">View Transaction History</Button> -->
-                    <router-link :outline="true" class="w-full" :to="{name:'payment-history'}">View Transaction History</router-link>
+                    <router-link class="group rounded block  text-center px-6 py-[13px] text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100 w-full"  :to="{name:'payment-history'}">View Transaction History</router-link>
                 </div>
             </div>
         </div>
