@@ -40,9 +40,9 @@ const galleryDirective = reactive({
 const imageModal = ref(false);
 const insertingImage = ref(false);
 const imageId = ref(null);
-const selectedImage = ref<Image>(null);
+const selectedImage = ref<Image | null>(null);
 const clickedImage = ref(null);
-const galleryFormData = ref<Image>(<Image>{});
+const galleryFormData = ref<Image | null>(<Image>{});
 const galleryKey = ref(null);
 const emit = defineEmits(["fileSelected"]);
 defineExpose({ openDialog });
@@ -52,16 +52,16 @@ function openDialog(key=null, selectedImagesIds=[]) {
     if (key !== null){
         galleryKey.value = key;
     }
-    // if(selectedImagesIds.length > 0){
-    //     store.galleryImages.forEach((image) => {
-    //         if(selectedImagesIds.includes(image.id)) {
-    //             selectedImages.push(image);
-    //         }
-    //     });
-    // }
+    if(selectedImagesIds.length > 0){
+        store.galleryImages.forEach((image) => {
+            if(selectedImagesIds.includes(image.id)) {
+                selectedImages.push(image);
+            }
+        });
+    }
 }
 
-function closeModal() {
+async function closeModal() {
     selectedImage.value = null;
     clickedImage.value = null;
     document.body.classList.remove("overflow-hidden");
@@ -82,7 +82,7 @@ async function selectThisImage() {
     }
     insertingImage.value = false;
     selectedImages = [];
-    closeModal();
+    await closeModal();
 }
 
 const toggleAttachmentDetail = async (image: Image) => {
@@ -177,7 +177,6 @@ function checkSelected(id: number) {
                                             <label :for="image.id.toString()"
                                                    class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0 z-[1]"
                                                    :class="clickedImage == image.id ? 'border-primary-80 border-[5px] ' : 'dfgdfg'"></label>
-                                            {{clickedImage}}{{image.id}}
                                         </div>
 
                                         <div v-else>
