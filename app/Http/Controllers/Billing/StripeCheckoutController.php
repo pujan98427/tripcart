@@ -84,7 +84,7 @@ class StripeCheckoutController extends Controller
             'customer' => $customer->id,
             'amount' => $bills['next_bill_prorated_amount'],
             'currency' => 'usd',
-            'description' => 'Prorated amount for remaining days of the '.str_ends_with($planString, 'annual')?'annual':'monthly'.' billing cycle.',
+            'description' => 'Prorated amount for remaining days of the '.str_ends_with($planString, 'annual')?'annual':'monthly'.' billing cycle',
         ]);
         // Create the Stripe Checkout Session
         $session = Session::create([
