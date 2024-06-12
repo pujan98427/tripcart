@@ -119,9 +119,8 @@ if (!function_exists('booleanValToNum')) {
             return $payload ? 1 : 0;
         } elseif (is_string($payload)) {
             return strtolower($payload) === 'true' ? 1 : 0;
-        } else {
-            return 0;
         }
+        return $payload;
     }
 }
 if (!function_exists('currentSubscription')) {
