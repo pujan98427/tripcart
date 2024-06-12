@@ -119,7 +119,7 @@
                             <div class="relative">
                                 <div class="space-y-1">
                                     <span
-                                        class="text-[rgb(var(--base-color-70))] block font-semibold"
+                                        class="text-[rgb(var(--base-color-80))] block font-semibold"
                                     >
                                         {{ $date["start"]["day"] }}
                                     </span>
@@ -128,13 +128,13 @@
                                     </strong>
                                 </div>
                             </div>
-                            <span class="text-[rgb(var(--base-color-70))]">
+                            <span class="text-[rgb(var(--base-color-80))]">
                                 <x-svgs.ArrowCircleRightSvg />
                             </span>
                             <div class="relative">
                                 <div class="space-y-1">
                                     <span
-                                        class="text-[rgb(var(--base-color-70))] block font-semibold"
+                                        class="text-[rgb(var(--base-color-80))] block font-semibold"
                                     >
                                         {{ $date["end"]["day"] }}
                                     </span>
@@ -159,7 +159,7 @@
                             </div>
                             <div class="space-y-1 md:text-center">
                                 <span
-                                    class="text-[rgb(var(--base-color-70))] block font-semibold"
+                                    class="text-[rgb(var(--base-color-80))] block font-semibold"
                                 >
                                     {{ $date["available"] }}
                                 </span>
@@ -183,13 +183,11 @@
 
         @if (count($dates["dates"][$selectedIndex]) > 5)
             <div class="{{ $bookingButtonSelfClass }} text-center">
-                <x-button-primary-blue
-                    type="button"
-                    class="mt-6 lg:mt-8 py-3 px-10"
-                    wire:click="toggleBookingCards"
+                <x-button type="button" outline="true"  class="mt-6 lg:mt-8 py-3 px-10 "
+                wire:click="toggleBookingCards"
                 >
                     Show More Upcoming Dates
-                </x-button-primary-blue>
+                </x-button>
             </div>
         @endif
     </div>
