@@ -79,7 +79,7 @@
 
                 <div class="">
                     @if ($contactEmail || $contactPhone)
-                        <livewire:header.contact :contact_email="$contactEmail" :contact_phone="$contactPhone" />
+                        <livewire:header.contact :contact_email="$contactEmail" :contact_phone="$contactPhone" :mobile_button='true' />
                     @endif
     
                 </div>
