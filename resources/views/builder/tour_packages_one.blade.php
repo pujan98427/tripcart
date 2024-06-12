@@ -164,7 +164,7 @@
                                 <strong class="text-5xl">{{ $currency }}{{ $trip->defaultPrice->selling_price }}</strong>
                             @endif
                         </span>
-                        <x-button link="true" href="#" outline="true"  class="px-6 py-3.5 inline-block group md:whitespace-nowrap relative text-center overflow-hidden rounded-lg font-medium transition-all">
+                        <x-button link="true" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}" outline="true"  class="px-6 py-3.5 inline-block group md:whitespace-nowrap relative text-center overflow-hidden rounded-lg font-medium transition-all">
                             View Details
                         </x-button>
                     </div>
@@ -173,15 +173,7 @@
         @endforeach
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
-        {{-- <a
-            class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6
-            {{ $style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value=='filled'?'border-2 text-[rgba(var(--button-font-color),1)] bg-[rgba(var(--button-bg-color),1)] border-[rgba(var(--button-border-color),1)] hover:bg-[rgba(var(--button-hover-bg-color),1)] hover:text-[rgba(var(--button-hover-font-color),1)] hover:border-[rgba(var(--button-hover-border-color),1)]':'border-2 text-[rgba(var(--button-hover-font-color),1)] bg-[rgba(var(--button-hover-bg-color),1)] border-[rgba(var(--button-hover-border-color),1)] hover:bg-[rgba(var(--button-bg-color),1)] hover:text-[rgba(var(--button-font-color),1)] hover:border-[rgba(var(--button-border-color),1)]' }}"
-            href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}"
-        >
-            {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:"View All Packages" }}
-        </a
-        > --}}
-        <x-button link="true" href="#" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class=" py-3.5 px-6 mt-6 inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all">
+        <x-button link="true" href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class=" py-3.5 px-6 mt-6 inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all">
             {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:"View All Packages" }}
         </x-button>
     </div>
