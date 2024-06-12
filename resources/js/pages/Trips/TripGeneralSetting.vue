@@ -333,12 +333,14 @@ const updateTrip = async (payload:any): void => {
                     slug: generalTrip.value.slug
                 },
             });
-        }
-        if(is_updated){
-            emits("saved", "ItinerarySetting");
         }else{
-            checkIfTripExists(generalTrip.value.slug);
+            if(is_updated){
+                emits("saved", "ItinerarySetting");
+            }else{
+                checkIfTripExists(generalTrip.value.slug);
+            }
         }
+        
         if (showToast) {
             toast.success(message);
         }
