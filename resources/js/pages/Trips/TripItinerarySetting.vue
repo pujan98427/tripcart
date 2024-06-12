@@ -219,7 +219,7 @@ const saveItineraries = async (payload:any): void => {
         toast.error("Unable to save itineraries");
         validationErrors.value = error.response.data.errors;
     }
-    apiResource.keepHit('tour-itinerary-update',{timeout:500,state:false})
+    apiResource.keepHit('tour-itinerary-update',{timeout:1000,state:false})
 };
 
 const getButtonLabel = (itinerary) => {

@@ -8,51 +8,54 @@
         {{ $layout_settings && $layout_settings[0] && $layout_settings[0]->value?$layout_settings[0]->value:"Latest Articles" }}
     </h2>
     <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium">{{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"" }}</p>
-    <div class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
-        @foreach ($posts as $post)
-            <div class="">
-                <figure class="max-h-[280px] overflow-hidden">
-                    @if ($post->featured_image)
-                        <img
-                        src="{{ $post->featured_image }}"
-                        class="rounded-t-2xl" alt="{{ $post->title }}">
-                    @else
-                        <div
-                            class="rounded-t-lg w-full bg-[rgba(var(--primary-color-100),0.2)] h-full aspect-video"
-                        ></div>
-                    @endif
-                </figure>
-                <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
-                    <div class=" inline-flex items-center gap-6">
-                        <span class="inline-flex items-center gap-2">
-                            @foreach ($post->postCategories as $category)
-                                <a href="{{ route("category.index", ["slug" => $category->slug]) }}/" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">
-                                    {{ $category->title }}
-                                </a>
-                            @endforeach
-                        </span>
+    <div class="container-1320 mx-auto  mt-8 md:mt-14">
+        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px]">
+            @foreach ($posts as $post)
+                <div class="overflow-hidden">
+                    <figure class="max-h-[280px] ">
+                        @if ($post->featured_image)
+                            <img
+                            src="{{ $post->featured_image }}"
+                            class="rounded-t-2xl" alt="{{ $post->title }}">
+                        @else
+                            <div
+                                class="rounded-t-lg w-full bg-[rgba(var(--primary-color-100),0.2)] h-full aspect-video"
+                            ></div>
+                        @endif
+                    </figure>
+                    <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
+                        <div class=" inline-flex items-center gap-6">
+                            <span class="inline-flex items-center gap-2">
+                                @foreach ($post->postCategories as $category)
+                                    <a href="{{ route("category.index", ["slug" => $category->slug]) }}/" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">
+                                        {{ $category->title }}
+                                    </a>
+                                @endforeach
+                            </span>
+                        </div>
+                        <h2 class="text-3xl mt-4 ">
+                            <a href="{{ route("page.show", ["slug" => $post->slug]) }}/" class="hover:text-[rgb(var(--primary-color-100))]">{{ $post->title }}</a>
+                        </h2>
+                        <p class="mt-2 text-lg">
+                            {{ $post->short_description }}
+                        </p>
+                        <a href="{{ route("page.show", ["slug" => $post->slug]) }}/" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group">
+                            {{
+                            $layout_settings &&
+                            $layout_settings[3] &&
+                            $layout_settings[3]->value
+                                ? $layout_settings[3]->value
+                                : "Read More"
+                            }}
+                            <span class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
+                                <x-svgs.ArrowRightSvg />
+                            </span>
+                        </a>
                     </div>
-                    <h2 class="text-3xl mt-4 ">
-                        <a href="{{ route("page.show", ["slug" => $post->slug]) }}/" class="hover:text-[rgb(var(--primary-color-100))]">{{ $post->title }}</a>
-                    </h2>
-                    <p class="mt-2 text-lg">
-                        {{ $post->short_description }}
-                    </p>
-                    <a href="{{ route("page.show", ["slug" => $post->slug]) }}/" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group">
-                        {{
-                        $layout_settings &&
-                        $layout_settings[3] &&
-                        $layout_settings[3]->value
-                            ? $layout_settings[3]->value
-                            : "Read More"
-                        }}
-                        <span class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
-                            <x-svgs.ArrowRightSvg />
-                        </span>
-                    </a>
                 </div>
-            </div>
-        @endforeach
+            @endforeach
+
+        </div>
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         <a

@@ -409,11 +409,11 @@ const createTripExtraService = (payload:any) => {
                 }
                 if(showToast){                    
                     toast.success('Created Successfully');
-                    apiResource.keepHit('tour-addons-update',{timeout:500,state:false})
+                    apiResource.keepHit('tour-addons-update',{timeout:1000,state:false})
                 }
             })
             .catch((error: AxiosError) => {
-                toast.error('Failed to save extra info');
+                // toast.error('Failed to save extra info');
                 apiResource.keepHit('tour-addons-update',{timeout:0,state:false})
             });
     }else{
@@ -429,10 +429,10 @@ const createTripExtraService = (payload:any) => {
                 }else{
                     checkIfTripExists(generalTrip.value.slug);
                 }
-                apiResource.keepHit('tour-addons-update',{timeout:500,state:false})
+                apiResource.keepHit('tour-addons-update',{timeout:1000,state:false})
             })
             .catch((error: AxiosError) => {
-                toast.error('Failed to save extra info');
+                // toast.error('Failed to save extra info');
                 apiResource.keepHit('tour-addons-update',{timeout:0,state:false})
             });
     }

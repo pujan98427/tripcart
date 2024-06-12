@@ -891,7 +891,7 @@ watch(globalSettings, (newData) => {
         }
         <!-- add unit of sizes here not in watch() in all -->
     </component>
-    <Layout class="root">
+    <div class="bg-[#F7F7F7] min-h-full ">
         <Header />
         <main class="">
             <aside
@@ -942,7 +942,7 @@ watch(globalSettings, (newData) => {
                 <div
                     v-if="builderStore.userBlockLayouts"
                     :style="{ '--colorpicker-test': builderStore.color }"
-                    class="max-w-[1386px] p-8 bg-[var(--colorpicker-test)] ml-auto 2xl:mx-auto"
+                    class="max-w-[1386px] p-8  ml-auto 2xl:mx-auto"
                 >
                     <div
                         class="max-w-[860px] mx-auto"
@@ -1377,7 +1377,7 @@ watch(globalSettings, (newData) => {
                 </div>
             </Modal>
         </transition>
-    </Layout>
+    </div>
 </template>
 <style lang="scss">
 @import "../../../scss/frontend.scss";
