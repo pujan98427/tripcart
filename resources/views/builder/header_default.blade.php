@@ -45,7 +45,7 @@
             </div>
         </div>
     </div>
-    <div class="bg-[rgb(var(--white-color))] lg:bg-[rgb(var(--mainHeaderBackgroundColor))]  py-4">
+    <div class="bg-[rgb(var(--mainHeaderBackgroundColor))] py-4">
         <div class="container-1320 mx-auto">
             <nav class="hidden lg:flex items-center justify-between   " aria-label="Global">
                 <div class="flex lg:flex-1 " >
