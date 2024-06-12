@@ -417,6 +417,9 @@ const createTripExtraService = (payload:any) => {
     }else{
         axios
             .post(`/clear-trip-extra-service/${useTrip.getOldSlug}`,
+                {
+                    is_published:is_published
+                }
             )
             .then((response: AxiosResponse) => {
                 if(is_updated){
