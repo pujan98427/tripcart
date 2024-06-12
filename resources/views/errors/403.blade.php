@@ -22,7 +22,7 @@ Error Page
                 <img src="/images/403.png" alt="">
                 <p class="text-[rgb(var(--primary-color-100))] text-xl font-medium">Oops!</p>
                 <h2 class="text-6xl mt-2 ">Page Not Found</h2>
-                <p class="text-lg text-base-80 mt-4">Sorry, the page you are looking for doesn't exist or has been moved. Try searching our site:</p>
+                <p class="text-lg   mt-4">Sorry, the page you are looking for doesn't exist or has been moved. Try searching our site:</p>
                 <div class="max-w-[332px] mx-auto mt-6">
                    
                     <x-button link="true" class="px-4 py-3.5 block" href="{{ url('/') }}">

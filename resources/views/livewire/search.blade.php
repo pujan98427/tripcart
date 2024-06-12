@@ -158,7 +158,7 @@
                                         <div class="pr-[18px] pl-[7px]">
                                             <div class="durationSlider" wire:ignore></div>
                                         </div>
-                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
+                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
                                             <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
                                             <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
 
@@ -184,7 +184,7 @@
                                     <div class="pr-[18px] pl-[7px]">
                                         <div class="priceSlider" wire:ignore></div>
                                     </div>
-                                    <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
+                                    <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
                                         <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[0] : 0 }}</span>
                                         <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[1] : $maxPrice }}</span>
 
@@ -438,7 +438,7 @@
                                                                 <div class="durationSlider" wire:ignore></div>
 
                                                             </div>
-                                                            <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
+                                                            <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
                                                                 <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
                                                                 <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
 
@@ -468,7 +468,7 @@
                                                         <div class="pr-[18px] pl-[7px]">
                                                             <div class="priceSlider" wire:ignore></div>
                                                         </div>
-                                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
+                                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
                                                             <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[0] : 0 }}</span>
                                                             <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[1] : $maxPrice }}</span>
                                                         </div>

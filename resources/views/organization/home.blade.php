@@ -157,7 +157,7 @@
                         class="rounded-t-2xl" alt="" srcset="">
                 </figure>
                 <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
-                    <div class="text-base-80 inline-flex items-center">
+                    <div class="  inline-flex items-center">
                         <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Solukhumbu</a>,
                         <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Nepal</a>
                     </div>
@@ -244,7 +244,7 @@
         </figure>
         <div class="flex-1">
             <h2 class="text-6xl ">Unleashing the Power of Your Wanderlust </h2>
-            <div class="space-y-6 mt-6 text-base-80 text-lg">
+            <div class="space-y-6 mt-6   text-lg">
                 <p class="">Welcome to Travel Engine, where every journey is an exploration of passion, discovery, and
                     the boundless beauty our world has to offer. Established with the vision of simplifying travel, we
                     are not just a travel agency; we are your ultimate partner in crafting unforgettable experiences.
@@ -311,7 +311,7 @@
                         class="rounded-t-2xl" alt="" srcset="">
                 </figure>
                 <div class="px-6 pt-4 pb-8  ">
-                    <div class="text-base-80 inline-flex items-center">
+                    <div class="  inline-flex items-center">
                         <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Solukhumbu</a>,
                         <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Nepal</a>
                     </div>
@@ -417,7 +417,7 @@
         
         <div class="flex-1">
             <h2 class="text-6xl ">Embark on Your Next Adventure: Where Every Journey Begins! </h2>
-            <div class="space-y-6 mt-6 text-base-80 text-lg">
+            <div class="space-y-6 mt-6   text-lg">
                 <p class="">Start your next adventure with Travel Engine – your ultimate travel companion. Let your wanderlust soar! Start exploring today and let unforgettable experiences await!</p>
                 
             </div>
