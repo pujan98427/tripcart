@@ -1,0 +1,126 @@
+<?php
+
+namespace Database\Seeders;
+
+use App\Models\PaymentPlan;
+use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Schema;
+
+class PaymentPlanSeeder extends Seeder
+{
+    /**
+     * Run the database seeds.
+     */
+    public function run(): void
+    {
+        Schema::disableForeignKeyConstraints();
+        DB::table('payment_plans')->truncate();
+        Schema::enableForeignKeyConstraints();
+        $plans =
+            [
+                [
+                    'title' => 'Starter',
+                    'description' => 'Perfect plan for Starters',
+                    'currency' => 'USD',
+                    'monthly_stripe_string' => 'starter_monthly',
+                    'monthly_charge' => '12',
+                    'monthly_price_key' => 'price_1MvwIoA2ufBBpFcil77NakSv',
+                    'annual_stripe_string' => 'starter_annual',
+                    'annual_charge' => '9',
+                    'annual_price_key' => 'price_1MvwIoA2ufBBpFciZcrXd3OK',
+                    'plan_order'=> 1,
+                    'features' =>
+                    [
+                        [
+                            "title" => "Unlimited Tours",
+                            "is_available" => false,
+                            "order" => 1
+                        ], [
+                            "title" => "Unlimited Bookings",
+                            "is_available" => true,
+                            "order" => 2
+                        ], [
+                            "title" => " 200/emails per month",
+                            "is_available" => true
+                        ], [
+                            "title" => " 10 GB Storage",
+                            "is_available" => true,
+                            "order" => 3
+                        ]
+                    ]
+                ],
+                [
+                    'title' => 'Standard',
+                    'description' => 'Perfect plan for Standard Users',
+                    'currency' => 'USD',
+                    'monthly_stripe_string' => 'standard_monthly',
+                    'monthly_charge' => '79',
+                    'monthly_price_key' => 'price_1MvwIoA2ufBBpFcil77NakSv',
+                    'annual_stripe_string' => 'standard_annual',
+                    'annual_charge' => '9',
+                    'annual_price_key' => 'price_1MvwIoA2ufBBpFciZcrXd3OK',
+                    'plan_order'=> 2,
+                    'features' =>
+                    [
+                        [
+                            "title" => "Unlimited Tours",
+                            "is_available" => true,
+                            "order" => 1
+                        ], [
+                            "title" => "Unlimited Bookings",
+                            "is_available" => true,
+                            "order" => 2
+                        ], [
+                            "title" => " 500/emails per month",
+                            "is_available" => true
+                        ], [
+                            "title" => "20 GB Storage",
+                            "is_available" => true,
+                            "order" => 3
+                        ], [
+                            "title" => "3 additional team members",
+                            "is_available" => true,
+                            "order" => 3
+                        ]
+                    ]
+                ],
+                [
+                    'title' => 'Pro',
+                    'description' => 'Perfect plan for Pro Users',
+                    'currency' => 'USD',
+                    'monthly_stripe_string' => 'pro_monthly',
+                    'monthly_charge' => '190',
+                    'monthly_price_key' => 'price_1MvwIoA2ufBBpFcil77NakSv',
+                    'annual_stripe_string' => 'pro_annual',
+                    'annual_charge' => '9',
+                    'annual_price_key' => 'price_1MvwIoA2ufBBpFciZcrXd3OK',
+                    'plan_order'=> 3,
+                    'features' =>
+                    [
+                        [
+                            "title" => "Unlimited Tours",
+                            "is_available" => true,
+                            "order" => 1
+                        ], [
+                            "title" => "Unlimited Bookings",
+                            "is_available" => true,
+                            "order" => 2
+                        ], [
+                            "title" => " 500/emails per month",
+                            "is_available" => true
+                        ], [
+                            "title" => "20 GB Storage",
+                            "is_available" => true,
+                            "order" => 3
+                        ], [
+                            "title" => "3 additional team members",
+                            "is_available" => true,
+                            "order" => 3
+                        ]
+                    ]
+                ],
+            ];
+        collect($plans)->each(fn ($plan) => PaymentPlan::create($plan));
+    }
+}

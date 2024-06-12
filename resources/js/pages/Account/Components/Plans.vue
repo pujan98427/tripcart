@@ -1,11 +1,231 @@
 <script setup>
+import { ref, onMounted, computed, watch } from "vue";
+import Button from "@/components/Button.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
+import CheckedSmallSvg from "@/svgs/CheckedSmallSvg.vue";
+import SendSvg from "@/svgs/SendSvg.vue";
+import PlaneSvg from "@/svgs/PlaneSvg.vue";
+import PlaneUpSvg from "@/svgs/PlaneUpSvg.vue";
+import vSelect from "vue-select";
+import "vue-select/dist/vue-select.css";
+import { useAuthStore } from "@/store/useAuthStore";
+import { getPlan } from "@/services/invoice";
+import { useRoute, useRouter } from "vue-router";
+const activePlan = ref({});
+let plans = ref([]);
+const isYearlyPlan = ref(false);
+const changePlan = ref('');
+const router = useRouter();
+onMounted(getPlans);
 
+async function getPlans() {
+    let response = await getPlan();
+    plans.value = response.data.plans;
+    activePlan.value = response.data.active_plan;
+}
+
+const upgradablePlans = computed(() => {
+    // return isYearlyPlan.value==true ? "yearly" : "monthly";
+    return plans.value.map((plan) => {
+        return {
+            name: plan.name,
+            value: isYearlyPlan.value==true?plan.annual_string:plan.monthly_string,
+        };
+    })
+});
+const useAuth = useAuthStore();
+
+watch(() => changePlan.value, () => {
+    if(changePlan.value){
+        window.location.href = `/${changePlan.value.value}/stripe/checkout`;
+    }    
+});
 </script>
 
 <template>
-<p>Plans</p>
+    <div class="">
+        <h2 class="text-3xl">Plans</h2>
+        <div
+            class="border-t border-base-30 mt-6 mb-8 mx-[calc(50%_-_50vw)] w-screen"
+        ></div>
+
+        <div class="grid gap-5 grid-cols-2" v-if="activePlan">
+            <div class="border border-base-30 rounded-lg">
+                <div class="p-6">
+                    <span class="font-semibold">Your Plan</span>
+                    <h3 class="mt-1 text-3xl">{{activePlan.title}}</h3>
+                    <p class="mt-1 text-base-60" v-if="activePlan.is_expired">{{activePlan.days>0?`Expired ${activePlan.days} days ago`:'Expired'}}</p>
+                    <p class="mt-1 text-base-60" v-else>{{ activePlan.days }} days left</p>
+                </div>
+                <div class="border-b border-base-30"></div>
+                <div class="p-6">
+                    <v-select
+                        class="w-full text-sm mt-1"
+                        v-model="changePlan"
+                        :options="upgradablePlans"
+                        clearable
+                        label="name"
+                        placeholder="Change Plan"
+                    >
+                    </v-select>
+                </div>
+            </div>
+            <div class="border border-base-30 rounded-lg">
+                <div class="p-6">
+                    <span class="font-semibold">Next Bill</span>
+                    <h3 class="mt-1 text-3xl">{{ activePlan.next_bill_amount }}</h3>
+                    <p class="mt-1 text-base-60">on {{ activePlan.next_bill_date }}</p>
+                </div>
+                <div class="border-b border-base-30"></div>
+                <div class="p-6">
+                    <router-link class="group rounded block  text-center px-6 py-[13px] text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100 w-full"  :to="{name:'payment-history'}">View Transaction History</router-link>
+                </div>
+            </div>
+        </div>
+        <h2 class="text-3xl text-center mt-12">
+            Simple and Transparent Pricing
+        </h2>
+        <p class="text-sm mt-2 text-center text-base-80">
+            Simple Pricing. No Hidden Fees. Advanced Features for your Agency.
+        </p>
+        <div class="mt-6">
+            <div class="flex item-center text-center justify-center">
+                <div class="relative">
+                    <div
+                        class="flex items-center text-sm justify-center font-medium text-base-80 gap-4"
+                    >
+                        <span :class="!isYearlyPlan ? 'text-primary-100' : ''">Monthly</span>
+                        <SwitchToggle v-model="isYearlyPlan" />
+                        <span :class="isYearlyPlan ? 'text-primary-100' : ''">Yearly</span>
+                    </div>
+
+                    <div
+                        class="flex items-center gap-2 absolute left-[calc(100%_+_16px)] -top-1 w-[160px]" :class="isYearlyPlan ? 'block' : ' hidden'">
+                        <img src="/images/arrow.png" alt="" />
+                        <p class="text-sm font-medium text-primary-100">
+                            Save up to 25%
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <div class="mt-10 grid gap-5 grid-cols-3"  >
+                <div v-for="(plan, index) in plans" :key="index"
+                    class="border border-base-30 pt-8 px-8 pb-4 rounded-lg"
+                    :class="plans.length-1===index ? 'text-white  bg-primary-100' : 'flex flex-col justify-between'"
+                >
+                    <div class="">
+                        <span class="inline-block" :class="plans.length-1===index ? '' : 'text-primary-100'">
+                            <SendSvg v-if="index===0"/>
+                            <PlaneSvg v-else-if="index===1"/>
+                            <PlaneUpSvg v-else-if="index===2"/>
+                        </span>
+                        <h2 class="text-3xl font-semibold mt-4" :class="plans.length-1===index ? 'text-white' : ''">{{ plan?.name }}</h2>
+                        <p class="text-sm mt-1" :class="plans.length-1===index ? '' : 'text-base-80'">{{ plan?.description }}</p>
+                        <div class="inline-flex items-stretch mt-6">
+                            <span class="inline-block mr-2" :class="plans.length-1===index ? '' : 'text-base-50'">$</span>
+                            <strong class="text-[60px] leading-[60px]">{{ isYearlyPlan?plan.annual_charge:plan.monthly_charge }}</strong>
+                            <span class="text-sm ml-2 self-end" :class="plans.length-1===index ? '' : 'text-base-80'">/ {{ isYearlyPlan?'year':'month' }}</span>
+                        </div>
+                        <div class="border-b border-base-30 my-6"></div>
+                        <div class="">
+                            <p class="text-sm">Featured Include:</p>
+                            <ul class="text-sm space-y-4 mt-4">
+                                <li v-for="(feature,fIndex) in plan.features" :key="fIndex">
+                                    <CheckedCircleSvg class="inline-flex w-5 h-5 mr-4 text-alert-green" v-if="feature.is_available"/>
+                                    <CheckedCircleSvg class="inline-flex w-5 h-5 mr-4 text-alert-green/40" v-else/>
+                                    <span v-if="feature.is_available">{{feature.title}}</span>
+                                    <del class="text-base-50" v-else>{{feature.title}}</del>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+
+                    <a :href="`/${isYearlyPlan?plan.annual_string:plan.monthly_string}/stripe/checkout`" 
+                        class="rounded-lg block mt-3 w-full border shadow-1 text-sm cursor-pointer font-semibold py-3 px-8 text-center"
+                        :class="[useAuth.user.is_subscribed ? 'border-base-30 rounded text-base-40 hover:bg-primary-100 hover:border-primary-100 hover:text-white' : 'border-primary-100 bg-primary-100 text-white hover:bg-transparent hover:text-primary-100', plans.length-1===index ? 'mt-6 bg-white text-primary-100 hover:bg-primary-100 hover:border-white hover:text-white' : '']"
+                        :disabled="useAuth.user.is_subscribed"
+                        >
+                        {{ useAuth.user.is_subscribed && [plan.monthly_string,plan.annual_string].includes(activePlan.subscription_string) ? 'Your Current Plan' : 'Get Started' }}
+                    </a>
+                </div>
+            </div>          
+        </div>
+
+      
+
+        <div class="border rounded-lg border-base-30 flex items-center justify-between py-3  px-4  mt-6">
+            <div class="flex items-center ">
+                <span class="inline-block mr-4">
+                    <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        width="24"
+                        height="25"
+                        viewBox="0 0 24 25"
+                        fill="none"
+                    >
+                        <g clip-path="url(#clip0_4181_2560)">
+                            <path
+                                d="M12 0.133545L11.43 0.403545L0.93 4.81354L0 5.20355V6.13354C0 11.1135 2.01 15.4935 4.41 18.7035C5.61 20.2935 6.9 21.6135 8.16 22.5435C9.42 23.4735 10.65 24.1335 12 24.1335C13.38 24.1335 14.58 23.4735 15.84 22.5435C17.1 21.6135 18.39 20.2935 19.59 18.7035C21.99 15.4935 24 11.1135 24 6.13354V5.20355L23.07 4.81354L12.57 0.403545L12 0.133545ZM12 3.40354V21.1335C11.88 21.1335 11.01 20.9235 10.02 20.2035C9.03 19.4835 7.89 18.3135 6.84 16.9335C4.70935 14.0682 3.43974 10.6548 3.18 7.09354L12 3.43355V3.40354Z"
+                                fill="#12B76A"
+                            />
+                        </g>
+                        <defs>
+                            <clipPath id="clip0_4181_2560">
+                                <rect
+                                    width="24"
+                                    height="24"
+                                    fill="white"
+                                    transform="translate(0 0.133545)"
+                                />
+                            </clipPath>
+                        </defs>
+                    </svg>
+                </span>
+                <span class="text-lg font-semibold ">Secure payments provided by</span>
+                <img class="ml-2" src="/images/dimstripe.png" alt="">
+            </div>
+            <figure>
+                <img src="/images/payment-support.png" alt="">
+            </figure>
+        </div>
+
+        <div class="text-center mt-8">
+            <a href="" class="underline-offset-4  font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90"> View Comparison Table</a>
+        </div>
+        <h2 class="text-center relative before:content-[''] mt-12 before:absolute before:top-4 before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:z-[0]"><span class="bg-white relative text-3xl inline-block px-6">All Plans Include:</span></h2>
+        <div class="mt-6 grid gap-5 grid-cols-3">
+            <div class="">
+                <ul class="space-y-4">
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>SEO Settings </li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Website </li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Unlimited Posts </li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Unlimited Pages </li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Redirection </li>
+                </ul>
+
+            </div>
+            <div class="">
+                <ul class="space-y-4">
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Custom Scripts </li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Custom CSS</li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Payment Gateways</li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Site Builder </li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Email Notifications </li>
+                </ul>
+
+            </div>
+            <div class="">
+                <ul class="space-y-4">
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Custom Domain </li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Translation</li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Group Discount</li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>Tour Add-ons</li>
+                    <li class="text-sm flex items-center gap-4 text-base-100"><CheckedSmallSvg class="text-alert-green"/>reCaptcha Integration</li>
+                </ul>
+
+            </div>
+        </div>
+    </div>
 </template>
-
-<style scoped>
-
-</style>

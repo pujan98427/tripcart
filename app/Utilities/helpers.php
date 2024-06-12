@@ -1,9 +1,22 @@
 <?php
 
+use App\Http\Resources\AgencySubscriptionResource;
 use App\Models\Agency;
+use App\Models\AgencySubscription;
+use Carbon\Carbon;
 use Illuminate\Support\Facades\Schema;
+use Laravel\Cashier\Cashier;
+use Stripe\Stripe;
 
-
+if (!function_exists('issetVal')) {
+    function issetVal($check)
+    {
+        if (isset($check)) {
+            return $check ? $check : '';
+        }
+        return '';
+    }
+}
 if (!function_exists('defaultHeaderLink')) {
     function defaultHeaderLink($link = '')
     {
@@ -108,6 +121,43 @@ if (!function_exists('booleanValToNum')) {
             return strtolower($payload) === 'true' ? 1 : 0;
         } else {
             return 0;
-        }        
+        }
+    }
+}
+if (!function_exists('currentSubscription')) {
+    function currentSubscription()
+    {
+        $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => auth()->user()->agency_id])->latest()->first();
+        return AgencySubscriptionResource::make($subscription);
+    }
+}
+
+
+if (!function_exists('nextBill')) {
+    function nextBill($currentDate, $stripe_string, $priceKey)
+    {
+        Stripe::setApiKey(env('STRIPE_SECRET'));
+        $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
+        if (str_ends_with($stripe_string, 'monthly')) {
+            $ends_at = $currentDate->copy()->endOfMonth();
+            $totalBillingDays = $ends_at->day;
+            $billingDays = $totalBillingDays - $currentDate->day;
+        } else if (str_ends_with($stripe_string, 'annual')) {
+            $ends_at = $currentDate->copy()->endOfYear();
+            $totalBillingDays = $ends_at->dayOfYear;
+            $billingDays = $totalBillingDays - $currentDate->dayOfYear;
+        }
+
+        $plan = $stripe->plans->retrieve($priceKey);
+        $billPrice = $plan->amount;
+
+        $dailyRate = $billPrice / $totalBillingDays;
+        $proratedAmount = round($dailyRate * $billingDays);
+        return [
+            'next_bill_date'=>$currentDate->format('j F, Y'),
+            'next_bill_prorated_amount'=>$proratedAmount,
+            'next_bill_amount'=>Cashier::formatAmount($proratedAmount),
+            'ends_at'=>$ends_at
+        ];
     }
 }

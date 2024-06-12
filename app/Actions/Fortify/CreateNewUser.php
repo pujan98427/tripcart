@@ -43,7 +43,7 @@ class CreateNewUser implements CreatesNewUsers
             'password' => Hash::make($input['password']),
             'user_type' => UserType::TRAVELADMIN->value
         ]);
-
+        $user->createAsStripeCustomer();
         InitialResourceCreatorService::initialResourceCreate($user);
 
         return $user;
