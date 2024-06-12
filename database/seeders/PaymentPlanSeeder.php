@@ -24,10 +24,10 @@ class PaymentPlanSeeder extends Seeder
                     'description' => 'Perfect plan for Starters',
                     'currency' => 'USD',
                     'monthly_stripe_string' => 'starter_monthly',
-                    'monthly_charge' => '12',
+                    'monthly_charge' => '10',
                     'monthly_price_key' => 'price_1MvwIoA2ufBBpFcil77NakSv',
                     'annual_stripe_string' => 'starter_annual',
-                    'annual_charge' => '9',
+                    'annual_charge' => '99',
                     'annual_price_key' => 'price_1MvwIoA2ufBBpFciZcrXd3OK',
                     'plan_order'=> 1,
                     'features' =>
@@ -55,11 +55,11 @@ class PaymentPlanSeeder extends Seeder
                     'description' => 'Perfect plan for Standard Users',
                     'currency' => 'USD',
                     'monthly_stripe_string' => 'standard_monthly',
-                    'monthly_charge' => '79',
-                    'monthly_price_key' => 'price_1MvwIoA2ufBBpFcil77NakSv',
+                    'monthly_charge' => '30',
+                    'monthly_price_key' => 'price_1PQi3OA2ufBBpFciZfBNOoIp',
                     'annual_stripe_string' => 'standard_annual',
-                    'annual_charge' => '9',
-                    'annual_price_key' => 'price_1MvwIoA2ufBBpFciZcrXd3OK',
+                    'annual_charge' => '360',
+                    'annual_price_key' => 'price_1PQi3OA2ufBBpFcie6csCfwS', //price_1PQi3OA2ufBBpFcie6csCfwS
                     'plan_order'=> 2,
                     'features' =>
                     [
@@ -90,11 +90,11 @@ class PaymentPlanSeeder extends Seeder
                     'description' => 'Perfect plan for Pro Users',
                     'currency' => 'USD',
                     'monthly_stripe_string' => 'pro_monthly',
-                    'monthly_charge' => '190',
-                    'monthly_price_key' => 'price_1MvwIoA2ufBBpFcil77NakSv',
+                    'monthly_charge' => '60',
+                    'monthly_price_key' => 'price_1PQi3oA2ufBBpFciFjmAZsW1',
                     'annual_stripe_string' => 'pro_annual',
-                    'annual_charge' => '9',
-                    'annual_price_key' => 'price_1MvwIoA2ufBBpFciZcrXd3OK',
+                    'annual_charge' => '600',
+                    'annual_price_key' => 'price_1PQi4AA2ufBBpFciWRXcD5zM',
                     'plan_order'=> 3,
                     'features' =>
                     [

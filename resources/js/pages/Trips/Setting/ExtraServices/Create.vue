@@ -105,15 +105,26 @@ const getCurrencies = async () => {
 
 const createExtraService = async () => {
     try{
+        if (extraService.value.title == '') {
+            extraServiceValidationErrors.value.title = ['The title is required'];
+            return;
+        }
+        extraServiceValidationErrors.value = [];
         extraServiceItemValidationErrors.value = [];
         const response = await saveExtraService({
             title: extraService.value.title,
             serviceItems: formData.value,
         });
+        if(response?.data?.data?.extraService?.slug){
+            await router.push({
+                name: "trip-extra-services-edit",
+                params: { slug: response?.data?.data?.extraService?.slug },
+            });
+        }
         toast.success("Created Successfully");
     }catch (error) {
-        extraServiceItemValidationErrors.value = error.response.data.errors;
-        toast.error("Error while creating extra service");
+        extraServiceValidationErrors.value = error?.response?.data?.errors;
+        // toast.error("Error while creating extra service");        
     }
 };
 const deleteServiceItem = (index) => {

@@ -42,7 +42,9 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    save({is_toster:false});
+    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+        save({is_toster:false});
+    }
 });
 interface InfoError {
     value?: Array<string>;
@@ -107,7 +109,7 @@ function save(payload:any): void {
     }
     infoError.value = [];
     useTrip
-        .saveInfo(is_published)
+        .saveInfo()
         .then((response) => {
             if(is_updated){
                 emits("saved", "TripMapSetting");

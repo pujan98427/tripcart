@@ -118,17 +118,16 @@ if (!function_exists('booleanValToNum')) {
         if (is_bool($payload)) {
             return $payload ? 1 : 0;
         } elseif (is_string($payload)) {
-            return strtolower($payload) === 'true' ? 1 : 0;
-        } else {
-            return 0;
+            return in_array(strtolower($payload), ['true', '1']) ? 1 : 0;
         }
+        return $payload;
     }
 }
 if (!function_exists('currentSubscription')) {
     function currentSubscription()
     {
         $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => auth()->user()->agency_id])->latest()->first();
-        return AgencySubscriptionResource::make($subscription);
+        return $subscription ? AgencySubscriptionResource::make($subscription) : [];
     }
 }
 
@@ -154,10 +153,10 @@ if (!function_exists('nextBill')) {
         $dailyRate = $billPrice / $totalBillingDays;
         $proratedAmount = round($dailyRate * $billingDays);
         return [
-            'next_bill_date'=>$currentDate->format('j F, Y'),
-            'next_bill_prorated_amount'=>$proratedAmount,
-            'next_bill_amount'=>Cashier::formatAmount($proratedAmount),
-            'ends_at'=>$ends_at
+            'next_bill_date' => $currentDate->format('j F, Y'),
+            'next_bill_prorated_amount' => $proratedAmount,
+            'next_bill_amount' => Cashier::formatAmount($proratedAmount),
+            'ends_at' => $ends_at
         ];
     }
 }

@@ -121,7 +121,9 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-    createTripExtraService({is_toster:false});
+    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+        createTripExtraService({is_toster:false});
+    }
 });
 
 const emits = defineEmits<{
@@ -417,6 +419,9 @@ const createTripExtraService = (payload:any) => {
     }else{
         axios
             .post(`/clear-trip-extra-service/${useTrip.getOldSlug}`,
+                {
+                    is_published:is_published
+                }
             )
             .then((response: AxiosResponse) => {
                 if(is_updated){

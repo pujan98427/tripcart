@@ -49,7 +49,7 @@ class StripeCheckoutController extends Controller
     public function create(string $planString)
     {
         $user = Auth::user();
-        $subscribed =$user->subscriptions()->active()->latest()->first();
+        $subscribed = $user->subscriptions()->active()->latest()->first();
         if ($subscribed) {
             $subscribedPlan = $this->getPaymentPlan($subscribed->name);
             return view('stripe.subscribed', compact('subscribedPlan'));
@@ -60,7 +60,7 @@ class StripeCheckoutController extends Controller
         if (str_ends_with($planString, 'monthly')) {
             $plan = PaymentPlan::whereMonthlyStripeString($planString)->first();
             $priceKey = $plan->monthly_price_key;
-            $planID = $plan->id;            
+            $planID = $plan->id;
         } else if (str_ends_with($planString, 'annual')) {
             $plan = PaymentPlan::whereAnnualStripeString($planString)->first();
             $priceKey = $plan->annual_price_key;
@@ -74,17 +74,26 @@ class StripeCheckoutController extends Controller
             $customer = $this->stripe->customers->create([
                 'email' => $user->email,
                 'name' => $user->name,
-                'metadata' => ['user_id' => $user->id,'stripe_string' => $planString, 'plan_id' => $planID],
-            ]);            
+                'metadata' => ['user_id' => $user->id, 'stripe_string' => $planString, 'plan_id' => $planID],
+            ]);
         } else {
             $customer = $this->stripe->customers->retrieve($user->stripe_id);
+            $this->stripe->customers->update(
+                $user->stripe_id,
+                [
+                    'metadata' => ['user_id' => $user->id, 'stripe_string' => $planString, 'plan_id' => $planID],
+                ]
+            );
+            
         }
+        $this->clearOldInvoiceItems($customer->id);
         // Create an invoice item for the prorated amount
         $invoiceItem = $this->stripe->invoiceItems->create([
             'customer' => $customer->id,
             'amount' => $bills['next_bill_prorated_amount'],
             'currency' => 'usd',
             'description' => 'Prorated amount for remaining days of the month',
+            'metadata' => ['stripe_string' => $planString, 'plan_id' => $planID]
         ]);
         // Create the Stripe Checkout Session
         $session = Session::create([
@@ -109,20 +118,20 @@ class StripeCheckoutController extends Controller
     {
         $checkoutSession = Auth::user()->stripe()->checkout->sessions->retrieve($request->get('session_id'));
         $customerID = $checkoutSession->customer;
-        $customer = $this->stripe->customers->retrieve($customerID);        
+        $customer = $this->stripe->customers->retrieve($customerID);
         $session = [
             'date' => Carbon::createFromTimestamp($checkoutSession->created),
             'amount' => Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency)
         ];
         $expires_at = Carbon::now()->endOfMonth();
-        if(str_ends_with(issetVal($customer->metadata->stripe_string),'annual')){
+        if (str_ends_with(issetVal($customer->metadata->stripe_string), 'annual')) {
             $expires_at = Carbon::now()->endOfYear();
         }
         $subscriptionData = [
             'user_id' => auth()->user()->id,
             'plan_id' => issetVal($customer->metadata->plan_id),
             'stripe_string' => issetVal($customer->metadata->stripe_string),
-            'mode' => $checkoutSession->mode,            
+            'mode' => $checkoutSession->mode,
             'amount' => Cashier::formatAmount($checkoutSession->amount_total, $checkoutSession->currency),
             'email' => issetVal($checkoutSession->customer_details->email),
             'name' => issetVal($checkoutSession->customer_details->name),
@@ -135,7 +144,7 @@ class StripeCheckoutController extends Controller
             'expires_at' => $expires_at
             // 'expires_at' => Carbon::createFromTimestamp($checkoutSession->expires_at)
         ];
-        
+
         // return Carbon::createFromTimestamp($checkoutSession->expires_at);
         // Create the subscription for the authenticated user
         Auth::user()->agencySubscriptions()->updateOrCreate(
@@ -166,5 +175,17 @@ class StripeCheckoutController extends Controller
             return PaymentPlan::whereAnnualStripeString($planString)->first();
         }
         return null;
+    }
+
+
+    public function clearOldInvoiceItems($customerID)
+    {
+
+        collect($this->stripe->invoiceItems->all(['customer' => $customerID]))->where('subscription', null)->each(function ($invoiceItem) {
+            try {
+                $this->stripe->invoiceItems->delete($invoiceItem->id);
+            } catch (\Exception $e) {
+            }
+        });
     }
 }
