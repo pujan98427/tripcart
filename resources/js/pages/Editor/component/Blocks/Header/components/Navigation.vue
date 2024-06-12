@@ -64,7 +64,7 @@ watch( props, () => {
                             "
                             :href="navigation.link"
                             class="text-[rgb(var(--header-nav-text-color))]   text-[clamp(16px,45.07vw,var(--siteNavigationMenuFontSize))]"
-                            :class="builderStore.userBlockLayouts[0].identifier =='header_four'?'px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]':'group-hover:text-[rgb(var(--primary-color-100))]'"
+                            :class="builderStore.userBlockLayouts[0].identifier =='header_four'?'inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]':'group-hover:text-[rgb(var(--primary-color-100))]'"
                             >{{ navigation.label }}</a
                         >
                         <span

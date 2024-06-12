@@ -14,7 +14,7 @@
         @endphp
         @if ($svgComponent)
             <a
-                class="text-[rgb(var(--socialIconColor))] hover:text-[rgb(var(--primary-color-100))] text-sm"
+                class="{{$mobile_button?'':'text-[rgb(var(--socialIconColor))]'}} hover:text-[rgb(var(--primary-color-100))] text-sm"
                 href="{{ $social_icon_urls->$social_icon->value }}"
             >
                 <x-svgs.{{ $svgComponent }} />
