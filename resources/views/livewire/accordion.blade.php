@@ -13,7 +13,7 @@
     x-transition:leave-end="opacity-0 scale-90" --}}
      
     @if($activeAccordion)
-        <div class="transition-all mt-4 duration-300 ease-in-out"
+        <div class="transition-all mt-4 duration-300 ease-in-out editor-content"
    
         >
             <x-editor-description :content="$description" />
