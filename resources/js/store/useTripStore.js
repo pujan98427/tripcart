@@ -3,11 +3,13 @@ import { computed,watch, ref } from "vue";
 import axios from "axios";
 import { defineStore } from "pinia";
 import { useAuthStore } from "@/store/useAuthStore";
-
+import { useRoute, useRouter } from 'vue-router';
 export const useTripStore = defineStore("useTripStore", () => {
     /**
      * Initial trip while creating
      */
+    const router = useRouter();
+    const route = useRoute();
     const initialTrip = ref(true);
     const tripCheckerStack = ref({
         slug: "",
@@ -300,13 +302,15 @@ export const useTripStore = defineStore("useTripStore", () => {
                 .catch((error) => {});
         }
     }
-    watch(() => generalTrip.value, (trip) => {   
-        if(trip?.slug){     
+
+    watch(() => generalTrip.value, (trip) => {
+        if (trip?.slug) {
             tripCheckerStack.value.slug = trip.slug;
             tripCheckerStack.value.is_published = trip.is_published;
-            console.log('tripCheckerStack : ', tripCheckerStack.value);
+            console.log('tripCheckerStack : ', route.name, tripCheckerStack.value);
         }
     });
+    
     return {
         isInitialTrip,
         setInitialTripSaved,
