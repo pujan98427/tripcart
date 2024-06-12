@@ -9,7 +9,7 @@
                 <span class="inline-block align-middle text-[rgb(var(--headerIconColor))]">
                     <x-svgs.EmailSvg />
                 </span>
-                <p>{{ $this->contact_email }}</p>
+                <p><a href="mailto:{{ $this->contact_email }}">{{ $this->contact_email }}</a></p>
             </div>
         @endif
         @if ($this->contact_phone)
@@ -19,7 +19,7 @@
                 <span class="inline-block align-middle text-[rgb(var(--headerIconColor))]">
                     <x-svgs.PhoneSvg />
                 </span>
-                <p>{{ $this->contact_phone }}</p>
+                <p><a href="tel:{{ $this->contact_phone }}">{{ $this->contact_phone }}</a></p>
             </div>
         @endif
     </div>
