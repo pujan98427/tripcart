@@ -326,7 +326,9 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    saveDate({is_toster:false});
+    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+        saveDate({is_toster:false});
+    }
 });
 async function fetchPriceCategory() {
     try{

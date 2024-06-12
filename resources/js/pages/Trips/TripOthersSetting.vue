@@ -35,7 +35,9 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    updateOtherInfo({is_toster:false});
+    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+        updateOtherInfo({is_toster:false});
+    }
 });
 
 const checkIfTripExists = async (slug = "") => {

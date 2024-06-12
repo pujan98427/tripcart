@@ -133,7 +133,9 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-    saveItineraries({is_toster:false});
+    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+        saveItineraries({is_toster:false});
+    }
 });
 const addItinerary = (): void => {
     const itinerariesListLength = itinerariesList.value.length;

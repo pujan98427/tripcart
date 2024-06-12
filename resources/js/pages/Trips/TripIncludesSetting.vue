@@ -112,7 +112,9 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    createIncludeExcludes({is_toster:false});
+    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+        createIncludeExcludes({is_toster:false});
+    }
 });
 </script>
 <template>

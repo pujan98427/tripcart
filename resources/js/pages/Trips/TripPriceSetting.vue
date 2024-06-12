@@ -184,7 +184,9 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    savePricing({is_toster:false});
+    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+        savePricing({is_toster:false});
+    }
 });
 const emits = defineEmits<{
     (event: "saved", menu: string);
@@ -213,7 +215,7 @@ function savePricing(payload:any): void {
     priceError.value = [];
 
     useTrip
-        .savePricing(is_published)
+        .savePricing()
         .then((response: AxiosResponse) => {
             if(is_updated){
                 emits("saved", "DateSetting");

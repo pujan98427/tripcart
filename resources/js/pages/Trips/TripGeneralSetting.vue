@@ -66,6 +66,7 @@ const parentDestinations = ref([]);
 const showDescription = ref(false);
 const domain = authStore.user.domain;
 const ErrorModal = ref(false);
+const isVideoURL = ref(false);
 let seoSocialType: string = ref(null);
 const tripGeneral = ref(null);
 const validationErrors = ref<ValidationErrorsInterface>({
@@ -233,7 +234,6 @@ async function createInitialTrip(): void {
         showDescription.value = true;
         tripStore.setOldSlug(response.data.trip.slug);
     }catch (error) {
-        toast.error("Unable to create trip");
     }
 }
 
@@ -518,7 +518,9 @@ const emitAfterClickOutside = (event) => {
 };
 
 onUnmounted(() => {
-    updateTrip({is_toster:false});
+    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+        updateTrip({ is_toster: false });
+    }
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
 const saveNote = (note) => {
@@ -960,7 +962,7 @@ const galleryDirective = reactive({
                         </div>
                     </div>
                     <!-- field  -->
-                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="flex flex-col tablet-md:flex-row gap-4" v-if="isVideoURL">
                         <div
                             class="basis-[200px] inline-flex items-center gap-1.5"
                         >
