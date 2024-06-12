@@ -519,7 +519,9 @@ const emitAfterClickOutside = (event) => {
 };
 
 onUnmounted(() => {
-    updateTrip({is_toster:false});
+    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+        updateTrip({ is_toster: false });
+    }
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
 const saveNote = (note) => {

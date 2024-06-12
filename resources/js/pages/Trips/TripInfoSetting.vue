@@ -42,7 +42,9 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    save({is_toster:false});
+    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+        save({is_toster:false});
+    }
 });
 interface InfoError {
     value?: Array<string>;

@@ -206,7 +206,9 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    save({is_toster:false,is_emitable:false});
+    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+        save({is_toster:false,is_emitable:false});
+    }
 });
 
 function deleteFaq(index: number | string): void {

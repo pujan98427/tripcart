@@ -184,7 +184,9 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    savePricing({is_toster:false});
+    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+        savePricing({is_toster:false});
+    }
 });
 const emits = defineEmits<{
     (event: "saved", menu: string);
