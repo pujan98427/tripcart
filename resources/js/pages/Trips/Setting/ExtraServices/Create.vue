@@ -105,6 +105,11 @@ const getCurrencies = async () => {
 
 const createExtraService = async () => {
     try{
+        if (extraService.value.title == '') {
+            extraServiceValidationErrors.value.title = ['The title is required'];
+            return;
+        }
+        extraServiceValidationErrors.value = [];
         extraServiceItemValidationErrors.value = [];
         const response = await saveExtraService({
             title: extraService.value.title,
