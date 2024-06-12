@@ -54,7 +54,7 @@ const CheckoutTo = (url) =>{
             class="border-t border-base-30 mt-6 mb-8 mx-[calc(50%_-_50vw)] w-screen"
         ></div>
 
-        <div class="grid gap-5 grid-cols-2" v-if="activePlan">
+        <div class="grid gap-5 grid-cols-2" v-if="activePlan?.title">
             <div class="border border-base-30 rounded-lg">
                 <div class="p-6">
                     <span class="font-semibold">Your Plan</span>
