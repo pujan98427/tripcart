@@ -41,6 +41,10 @@ watch(() => changePlan.value, () => {
         window.location.href = `/${changePlan.value.value}/stripe/checkout`;
     }    
 });
+
+const CheckoutTo = (url) =>{
+    window.location.href = url; 
+}
 </script>
 
 <template>
@@ -141,14 +145,15 @@ watch(() => changePlan.value, () => {
                             </ul>
                         </div>
                     </div>
-
-                    <a :href="`/${isYearlyPlan?plan.annual_string:plan.monthly_string}/stripe/checkout`" 
-                        class="rounded-lg block mt-3 w-full border shadow-1 text-sm cursor-pointer font-semibold py-3 px-8 text-center"
-                        :class="[useAuth.user.is_subscribed ? 'border-base-30 rounded text-base-40 hover:bg-primary-100 hover:border-primary-100 hover:text-white' : 'border-primary-100 bg-primary-100 text-white hover:bg-transparent hover:text-primary-100', plans.length-1===index ? 'mt-6 bg-white text-primary-100 hover:bg-primary-100 hover:border-white hover:text-white' : '']"
-                        :disabled="useAuth.user.is_subscribed"
+                    <a v-if="useAuth.user.is_subscribed && [plan.monthly_string,plan.annual_string].includes(activePlan.subscription_string)" @click="CheckoutTo(`/${isYearlyPlan?plan.annual_string:plan.monthly_string}/stripe/checkout`)" 
+                        class="rounded-lg block mt-3 w-full border shadow-1 text-sm text-base-40 cursor-pointer font-semibold py-3 px-8 text-center pointer-events-none"
+                        disabled="true"
                         >
-                        {{ useAuth.user.is_subscribed && [plan.monthly_string,plan.annual_string].includes(activePlan.subscription_string) ? 'Your Current Plan' : 'Get Started' }}
+                         Your Current Plan
                     </a>
+                    <Button @click="CheckoutTo(`/${isYearlyPlan?plan.annual_string:plan.monthly_string}/stripe/checkout`)" v-else 
+                        :class="plans.length-1===index ? 'mt-6 w-full !bg-white !text-primary-100 hover:!bg-primary-100 hover:!border-white hover:!text-white':''"
+                    >Get Started</Button>
                 </div>
             </div>          
         </div>
