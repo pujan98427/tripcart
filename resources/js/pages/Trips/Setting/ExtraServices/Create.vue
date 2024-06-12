@@ -115,10 +115,16 @@ const createExtraService = async () => {
             title: extraService.value.title,
             serviceItems: formData.value,
         });
+        if(response?.data?.data?.extraService?.slug){
+            await router.push({
+                name: "trip-extra-services-edit",
+                params: { slug: response?.data?.data?.extraService?.slug },
+            });
+        }
         toast.success("Created Successfully");
     }catch (error) {
-        extraServiceItemValidationErrors.value = error.response.data.errors;
-        toast.error("Error while creating extra service");
+        extraServiceValidationErrors.value = error?.response?.data?.errors;
+        // toast.error("Error while creating extra service");        
     }
 };
 const deleteServiceItem = (index) => {
