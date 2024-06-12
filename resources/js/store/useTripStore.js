@@ -1,4 +1,4 @@
-import { computed, ref } from "vue";
+import { computed,watch, ref } from "vue";
 
 import axios from "axios";
 import { defineStore } from "pinia";
@@ -9,6 +9,10 @@ export const useTripStore = defineStore("useTripStore", () => {
      * Initial trip while creating
      */
     const initialTrip = ref(true);
+    const tripCheckerStack = ref({
+        slug: "",
+        is_published: false
+    });
     const useAuth = useAuthStore();
 
     const isInitialTrip = computed(() => {
@@ -23,7 +27,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     const isTripSaved = computed(() => {
         return tripSaved.value;
     });
-
+    
     function markTripAsSaved() {
         tripSaved.value = true;
     }
@@ -296,7 +300,13 @@ export const useTripStore = defineStore("useTripStore", () => {
                 .catch((error) => {});
         }
     }
-
+    watch(() => generalTrip.value, (trip) => {   
+        if(trip?.slug){     
+            tripCheckerStack.value.slug = trip.slug;
+            tripCheckerStack.value.is_published = trip.is_published;
+            console.log('tripCheckerStack : ', tripCheckerStack.value);
+        }
+    });
     return {
         isInitialTrip,
         setInitialTripSaved,
@@ -304,6 +314,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         markTripAsSaved,
         generalTrip,
         getGeneralTripSlug,
+        tripCheckerStack,
         itinerariesList,
         includesExcludes,
         faqs,

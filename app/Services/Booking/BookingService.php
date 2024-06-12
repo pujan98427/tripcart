@@ -25,11 +25,11 @@ class BookingService extends SetterService
 
         [$generatedSubtotal, $generatedDiscount] = $verification->get();
 
-        if ((int) $discount !== $generatedDiscount) {
+        if ((int)$discount !== $generatedDiscount) {
             return false;
         }
 
-        $formSubtotal = (int) $total + (int) $discount;
+        $formSubtotal = (int)$total + (int)$discount;
 
         if ($formSubtotal !== $generatedSubtotal) {
             return false;
@@ -47,18 +47,19 @@ class BookingService extends SetterService
      * @param string|int $tripId
      * @return Booking
      */
-    public static function save($total, $discount, $startDate, $tripId): Booking
+    public static function save($total, $discount, $startDate, $endDate, $tripId): Booking
     {
         $booking = Booking::create([
-            'user_id' => static::$userId,
-            'trip_id' => $tripId,
-            'session_id' => session()->getId(),
-            'slug' => Str::random(),
-            'subtotal' => (int)$total + (int)$discount,
-            'discount' => (int)$discount,
-            'amount' => (int)$total,
-            'paid_amount' => (int)$total,
-            'starts_at' => $startDate,
+            'user_id'            => static::$userId,
+            'trip_id'            => $tripId,
+            'session_id'         => session()->getId(),
+            'slug'               => Str::random(),
+            'subtotal'           => (int)$total + (int)$discount,
+            'discount'           => (int)$discount,
+            'amount'             => (int)$total,
+            'paid_amount'        => (int)$total,
+            'starts_at'          => $startDate,
+            'ends_at'            => $endDate,
             'is_payment_settled' => 1
         ]);
 
@@ -66,6 +67,47 @@ class BookingService extends SetterService
         static::travellers($booking);
 
         return $booking;
+    }
+
+    /**
+     * Store the bookkeeping information, which includes tour price categories and extra services.
+     *
+     * @param Booking $booking
+     * @return void
+     */
+    private static function bookkeeping(Booking $booking): void
+    {
+        foreach (static::$bookingAccounting as $accounting) {
+            Bookkeeping::create([
+                'booking_id'       => $booking->id,
+                'accountable_id'   => $accounting['accountable_id'],
+                'accountable_type' => $accounting['accountable_type'],
+                'base_price'       => $accounting['base_price'],
+                'quantity'         => $accounting['quantity'],
+                'discount_amount'  => $accounting['accountable_type'] === 'App\Models\TripPriceCategory' ? $accounting['discount_amount'] : null, // different traveller categories may have discount but not the extra services
+            ]);
+        }
+    }
+
+    /**
+     * Store the traveler details.
+     *
+     * @param Booking $booking
+     * @return void
+     */
+    private static function travellers(Booking $booking): void
+    {
+        foreach (static::$travellers as $traveller) {
+            BookingTraveller::create([
+                'booking_id'  => $booking->id,
+                'honorific'   => $traveller['honorific'],
+                'full_name'   => $traveller['name'],
+                'email'       => array_key_exists('email', $traveller) ? $traveller['email'] : null,
+                'phone'       => array_key_exists('phone', $traveller) ? $traveller['phone'] : null,
+                'dob'         => $traveller['dob_year'] . '-' . $traveller['dob_month'] . '-' . $traveller['dob_day'],
+                'nationality' => $traveller['nationality']
+            ]);
+        }
     }
 
     public static function getCurrencyCode(Booking $booking, bool $isCodeInUpperCase)
@@ -89,46 +131,5 @@ class BookingService extends SetterService
             }
         }
         return $requiredFormattedCurrencyCode;
-    }
-
-    /**
-     * Store the bookkeeping information, which includes tour price categories and extra services.
-     *
-     * @param Booking $booking
-     * @return void
-     */
-    private static function bookkeeping(Booking $booking): void
-    {
-        foreach (static::$bookingAccounting as $accounting) {
-            Bookkeeping::create([
-                'booking_id' => $booking->id,
-                'accountable_id' => $accounting['accountable_id'],
-                'accountable_type' => $accounting['accountable_type'],
-                'base_price' => $accounting['base_price'],
-                'quantity' => $accounting['quantity'],
-                'discount_amount' => $accounting['accountable_type'] === 'App\Models\TripPriceCategory' ?$accounting['discount_amount'] : null, // different traveller categories may have discount but not the extra services
-            ]);
-        }
-    }
-
-    /**
-     * Store the traveler details.
-     *
-     * @param Booking $booking
-     * @return void
-     */
-    private static function travellers(Booking $booking): void
-    {
-        foreach (static::$travellers as $traveller) {
-            BookingTraveller::create([
-                'booking_id' => $booking->id,
-                'honorific' => $traveller['honorific'],
-                'full_name' => $traveller['name'],
-                'email' => array_key_exists('email', $traveller) ? $traveller['email'] : null,
-                'phone' => array_key_exists('phone', $traveller) ? $traveller['phone'] : null,
-                'dob' => $traveller['dob_year'] . '-' . $traveller['dob_month'] . '-' . $traveller['dob_day'],
-                'nationality' => $traveller['nationality']
-            ]);
-        }
     }
 }

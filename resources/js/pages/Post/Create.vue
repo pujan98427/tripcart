@@ -230,7 +230,9 @@ const fetchPost = async (slug: string): void => {
 
 const createPost = async (): void => {
     try {
-        formData.value.description = JSON.stringify(formData.value.description);
+        if (typeof formData.value.description !== "string") {
+          formData.value.description = JSON.stringify(formData.value.description);
+        }
         formData.value.gallery_id = selectedImage.value?.id ?? "";
         const response = await savePost({ ...formData.value });
         toast.success("Created successfully");
@@ -252,7 +254,9 @@ const createPost = async (): void => {
 
 const updatePost = async () => {
     try {
-        formData.value.description = JSON.stringify(formData.value.description);
+        if (typeof formData.value.description !== "string") {
+          formData.value.description = JSON.stringify(formData.value.description);
+        }
         formData.value.gallery_id = selectedImage.value?.id ?? "";
         if (
             originalImageId.value &&
@@ -332,7 +336,7 @@ const toggleImageModalPost = (args = null): void => {
         seoSocialType = args;
     }
     validationErrors.value.images = [];
-    blogFeature.value.openDialog(args);
+    blogFeature.value.openDialog(seoSocialType);
 };
 
 function closeSeoModal() {
@@ -342,8 +346,7 @@ function closeSeoModal() {
 
 function selectThisImage(image: Image, socialType = null) {
     seoSocialType = socialType;
-
-    if (seoSocialType) {
+    if (seoSocialType && socialType != "image") {
         seoSelectedImage.value[seoSocialType] = image;
     } else {
         // check if image is being inserted to editor

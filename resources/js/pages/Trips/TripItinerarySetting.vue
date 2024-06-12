@@ -29,7 +29,7 @@ import SelectFile from "@/pages/Gallery/SelectFile.vue";
 
 const toast = createToaster();
 const tripStore = useTripStore();
-const { itinerariesList, generalTrip } = storeToRefs(tripStore);
+const { itinerariesList, generalTrip, tripCheckerStack } = storeToRefs(tripStore);
 const tripSlug = tripStore.getOldSlug;
 const router = useRouter();
 const selectedItineraryIndex = ref(null);
@@ -71,16 +71,18 @@ const itineraryImage = ref(null);
 /**
  * Mounted hooks
  */
- const checkIfTripExists = async (slug) => {
+ const checkIfTripExists = async (slug:'') => {
     try{
-        const response = await checkTripExists(slug);
-        if (response.status === 200) {
-            await router.push({
-                name: "trips-edit",
-                params: {
-                    slug: slug,
-                },
-            });
+        if(slug){
+            const response = await checkTripExists(slug);
+            if (response.status === 200) {
+                await router.push({
+                    name: "trips-edit",
+                    params: {
+                        slug: slug,
+                    },
+                });
+            }
         }
     }catch (error) {
         console.log(error);
@@ -184,10 +186,7 @@ const saveItineraries = async (payload:any): void => {
     apiResource.keepHit('tour-itinerary-update',{timeout:0,state:true})
     try {
         let showToast = true;
-        let is_published = generalTrip.value.is_published;
-        if(localStorage.getItem('trip_is_published')){
-            is_published = localStorage.getItem('trip_is_published')=='true'?true:false;
-        }
+        let is_published = tripCheckerStack.value.is_published;
         let is_updated = false;
         if(typeof payload=='object'){
             const objectKeys = Object.keys(payload);

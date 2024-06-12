@@ -26,6 +26,7 @@ import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { getSeoData } from "@/services/seo";
 import { Image } from "@/services/gallery/types.ts";
 import useImageModal from "@/composables/useImageModal";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 const ErrorModal = ref(false);
 const clickedImage = ref(null);
@@ -60,7 +61,7 @@ const formData = ref<FormDataInterface>({
 });
 const originalImageId = ref(null);
 const seoImage=ref(null);
-
+let submitting = ref(false);
 interface FormDataInterface {
     id: number;
     name: string;
@@ -143,6 +144,7 @@ const fetchSingleDestination = async (): void => {
 
 const updateDestination = async (): void => {
     try {
+        submitting.value = true;
         const form = new FormData();
         form.append("_method", "PUT");
         form.append("name", formData.value.name);
@@ -163,6 +165,8 @@ const updateDestination = async (): void => {
         toast.success("Updated successfully");
     } catch (error) {
         validationErrors.value = error.response.data.errors;
+    }finally {
+        submitting.value = false;
     }
 };
 
@@ -360,7 +364,9 @@ const galleryDirective = reactive({
                                     <div class="border-b border-base-20"></div>
 
                                     <div class="pt-2">
-                                        <Button type="submit" @click="isDestinationDraft = false">Update</Button>
+                                        <Button class="flex" type="submit" @click="isDestinationDraft = false">
+                                            <spinner-svg1 class="mr-1 mt-0.5" v-if="submitting"/>Update
+                                        </Button>
                                     </div>
                                 </div>
                                 <div class="max-w-[352px] w-full">

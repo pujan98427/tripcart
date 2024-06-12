@@ -23,7 +23,7 @@ import { apiResourceStatus } from "@/store/apiResourceStatus";
 const apiResource = apiResourceStatus();
 const toast = createToaster();
 const useTrip = useTripStore();
-const { generalTrip } = storeToRefs(useTrip);
+const { generalTrip,tripCheckerStack } = storeToRefs(useTrip);
 const { t } = useLocalization("en", messages);
 const location = useRoute();
 const router = useRouter();
@@ -197,7 +197,7 @@ function savePricing(payload:any): void {
     apiResource.keepHit('tour-price-update',{timeout:0,state:true})
 
     let showToast = true;
-    let is_published = generalTrip.value.is_published;
+    let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
     if(typeof payload=='object'){
         const objectKeys = Object.keys(payload);
