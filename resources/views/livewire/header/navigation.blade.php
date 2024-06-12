@@ -9,7 +9,7 @@
         .desktop-menu ul ul li.has-children:hover .sub-menu {
         top: 0;
     }
-    .has-children .sub-menu {
+    .desktop-menu .has-children .sub-menu {
         clip: rect(1px, 1px, 1px, 1px);
         transition:
             top 0.35s ease,
