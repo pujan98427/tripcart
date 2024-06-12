@@ -207,10 +207,6 @@ function savePricing(payload:any): void {
         is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
         is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
     }
-    if (!useTrip.isTripSaved) {
-        toast.warning("Please save the tour first");
-        return;
-    }
 
     priceError.value = [];
 
@@ -225,7 +221,7 @@ function savePricing(payload:any): void {
             if (showToast) {                
                 toast.success(response.data.message);
             }
-            apiResource.keepHit('tour-price-update',{timeout:500,state:false})
+            apiResource.keepHit('tour-price-update',{timeout:1000,state:false})
         })
         .catch((error: AxiosError) => {
             priceError.value = error.response.data.errors;

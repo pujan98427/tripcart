@@ -344,15 +344,11 @@ const updateTrip = async (payload:any): void => {
         if (showToast) {
             toast.success(message);
         }
-        apiResource.keepHit('tour-general-update',{timeout:500,state:false})
+        apiResource.keepHit('tour-general-update',{timeout:1000,state:false})
     }catch (error) {
         if (error.response.status === 422) {
             validationErrors.value = error.response?.data?.errors;
         }
-        const errorMessage = tripStore.isInitialTrip
-            ? "Unable to create trip"
-            : "Unable to update trip";
-        toast.error(errorMessage);
         apiResource.keepHit('tour-general-update',{timeout:0,state:false})
     }
 };
