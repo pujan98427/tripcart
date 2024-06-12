@@ -207,7 +207,7 @@ async function saveDate(payload:any): void {
         }
         toast.error("Unable to save trip date");
     }
-    apiResource.keepHit('tour-date-update',{timeout:500,state:false})
+    apiResource.keepHit('tour-date-update',{timeout:1000,state:false})
 }
 
 function formatSelectedDate(
