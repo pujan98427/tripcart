@@ -41,10 +41,9 @@
                             <p class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]" >Start your next adventure with Travel Engine – your ultimate travel companion. Let your wanderlust soar! Start exploring today and let unforgettable experiences await!</p>
                         @endif
                     </div>
-                    <a href="{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value : '#'}}"
-                    class=" inline-block  rounded-lg  mt-8     font-medium transition-all  bg-[rgb(var(--white-color))] [rgb(var(--base-color-80))] hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))] border-2 py-3.5 px-6 ">
+                    <x-button link="true" href="{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value : '#'}}" outline="true" class=" inline-block mt-8 py-3.5 px-6 !border-none [&:not(:hover)]:!text-[rgb(var(--base-color-80))]">
                         {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value ? $layout_settings[4]->value : "Plan Your Trip" }}
-                    </a>
+                    </x-button>
                 </div>
               </div>
           </div>
