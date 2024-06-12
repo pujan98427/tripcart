@@ -234,7 +234,6 @@ async function createInitialTrip(): void {
         showDescription.value = true;
         tripStore.setOldSlug(response.data.trip.slug);
     }catch (error) {
-        toast.error("Unable to create trip");
     }
 }
 
