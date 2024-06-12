@@ -130,17 +130,14 @@ export const useTripStore = defineStore("useTripStore", () => {
         },
     ]);
 
-    function saveFaq(is_published='') {
+    function saveFaq() {
         return new Promise((resolve, reject) => {
-            let payload = {
-                faqs: faqs.value,
-                title: faqTitle.value,
-            }
-            if(is_published){
-                payload = {...payload,is_published:is_published}
-            }
             axios
-                .post(`/trip/${oldSlug.value}/faqs`, payload)
+                .post(`/trip/${oldSlug.value}/faqs`, {
+                    faqs: faqs.value,
+                    title: faqTitle.value,
+                    is_published:tripCheckerStack.value.is_published
+                })
                 .then((response) => resolve(response))
                 .catch((error) => reject(error));
         });
@@ -151,16 +148,13 @@ export const useTripStore = defineStore("useTripStore", () => {
      */
     const pricing = ref([]);
 
-    function savePricing(is_published='') {
-        return new Promise((resolve, reject) => {
-            let payload = {
-                pricing: pricing.value.filter((p) => p.sellingPrice)                
-            }
-            if(is_published){
-                payload = {...payload,is_published: is_published} 
-            }
+    function savePricing() {
+        return new Promise((resolve, reject) => {            
             axios
-                .post(`/trip/${oldSlug.value}/prices`, payload)
+                .post(`/trip/${oldSlug.value}/prices`, {
+                    pricing: pricing.value.filter((p) => p.sellingPrice),
+                    is_published:tripCheckerStack.value.is_published      
+                })
                 .then((response) => resolve(response))
                 .catch((error) => reject(error));
         });
@@ -195,16 +189,13 @@ export const useTripStore = defineStore("useTripStore", () => {
             });
     }
 
-    function saveInfo(is_published='') {
+    function saveInfo() {
         return new Promise((resolve, reject) => {
-            let payload = {
-                infos: infos.value,
-            };
-            if(is_published){
-                payload = {...payload,is_published: is_published} 
-            }
             try {
-                axios.post(`/trip/${oldSlug.value}/save-trip-info`, payload);
+                axios.post(`/trip/${oldSlug.value}/save-trip-info`, {
+                    infos: infos.value,
+                    is_published: tripCheckerStack.value.is_published
+                });
 
                 resolve(true);
             } catch (error) {

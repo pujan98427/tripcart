@@ -213,7 +213,7 @@ function savePricing(payload:any): void {
     priceError.value = [];
 
     useTrip
-        .savePricing(is_published)
+        .savePricing()
         .then((response: AxiosResponse) => {
             if(is_updated){
                 emits("saved", "DateSetting");

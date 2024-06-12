@@ -107,7 +107,7 @@ function save(payload:any): void {
     }
     infoError.value = [];
     useTrip
-        .saveInfo(is_published)
+        .saveInfo()
         .then((response) => {
             if(is_updated){
                 emits("saved", "TripMapSetting");

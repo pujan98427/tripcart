@@ -122,7 +122,7 @@ function save(payload:any): void {
     });
 
     useTrip
-        .saveFaq(is_published)
+        .saveFaq()
         .then((response) => {
             if (showToast) {
                 if(canEmit && is_updated){

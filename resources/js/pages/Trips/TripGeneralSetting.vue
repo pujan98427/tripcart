@@ -66,6 +66,7 @@ const parentDestinations = ref([]);
 const showDescription = ref(false);
 const domain = authStore.user.domain;
 const ErrorModal = ref(false);
+const isVideoURL = ref(false);
 let seoSocialType: string = ref(null);
 const tripGeneral = ref(null);
 const validationErrors = ref<ValidationErrorsInterface>({
@@ -960,7 +961,7 @@ const galleryDirective = reactive({
                         </div>
                     </div>
                     <!-- field  -->
-                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="flex flex-col tablet-md:flex-row gap-4" v-if="isVideoURL">
                         <div
                             class="basis-[200px] inline-flex items-center gap-1.5"
                         >
