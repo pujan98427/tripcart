@@ -163,10 +163,10 @@ const updateSelectedImages = (image, socialType = null): void => {
             </aside>
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
-                    <div v-if="customizeField">
+                    <div>
                         <transition name="slide-anim">
-                            <component
-                                :is="customizeField"
+                            <component v-if="customizeField"
+                                :is="customizeField" 
                                 @saved="showNextComponent"
                             ></component>
                         </transition>
