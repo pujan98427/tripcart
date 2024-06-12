@@ -42,11 +42,11 @@
             </div>
         </div>
     </div>
-    <div class="bg-[rgb(var(--mainHeaderBackgroundColor))]">
+    <div class="bg-[rgb(var(--mainHeaderBackgroundColor))] py-5">
         <div class="container-1320 mx-auto">
             <div
                   
-                class="hidden lg:flex items-center justify-between py-5"
+                class="hidden lg:flex items-center justify-between "
             >
                 @if ($siteLogo || $siteTitle || $siteTagline)
                     <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
@@ -73,7 +73,7 @@
     </div>
     @if ($stickyMenu)
         <x-sticky-header>
-            <nav class="hidden lg:flex items-center justify-between  py-4 " aria-label="Global">
+            <nav class="hidden lg:flex items-center justify-between  py-2 " aria-label="Global">
                 <div class="flex lg:flex-1 " >
                     @if ($siteLogo || $siteTitle || $siteTagline)
                         <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
