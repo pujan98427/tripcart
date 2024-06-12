@@ -160,8 +160,8 @@
 
     </div>
     <div class="md:mt-16 mt-6 text-center">
-        <div class="loader w-20 text-[rgb(var(--primary-color-100))] mx-auto"></div>
-        <div class="loader-text mx-auto mt-5"></div>
+        {{-- <div class="loader w-20 text-[rgb(var(--primary-color-100))] mx-auto"></div>
+        <div class="loader-text mx-auto mt-5"></div> --}}
 
 
     </div>
