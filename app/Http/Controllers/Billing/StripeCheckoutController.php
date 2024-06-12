@@ -78,6 +78,13 @@ class StripeCheckoutController extends Controller
             ]);
         } else {
             $customer = $this->stripe->customers->retrieve($user->stripe_id);
+            $this->stripe->customers->update(
+                $user->stripe_id,
+                [
+                    'metadata' => ['user_id' => $user->id, 'stripe_string' => $planString, 'plan_id' => $planID],
+                ]
+            );
+            
         }
         $this->clearOldInvoiceItems($customer->id);
         // Create an invoice item for the prorated amount
@@ -86,6 +93,7 @@ class StripeCheckoutController extends Controller
             'amount' => $bills['next_bill_prorated_amount'],
             'currency' => 'usd',
             'description' => 'Prorated amount for remaining days of the month',
+            'metadata' => ['stripe_string' => $planString, 'plan_id' => $planID]
         ]);
         // Create the Stripe Checkout Session
         $session = Session::create([
