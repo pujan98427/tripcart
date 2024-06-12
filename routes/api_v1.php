@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Auth\OAuthController;
 use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Billing\BillingController;
+use App\Http\Controllers\Billing\InvoiceController;
 use App\Http\Controllers\Block\BlockController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BrevoController;
@@ -49,6 +51,7 @@ use App\Http\Controllers\UserPageBlock\UserPageBlockController;
 use App\Http\Controllers\UserPaymentGateway\UserPaymentGatewayController;
 use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
 use Illuminate\Support\Facades\Route;
+use Laravel\Cashier\Invoice;
 
 /*
 |--------------------------------------------------------------------------
@@ -268,6 +271,14 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::prefix('global-settings')->group(function() {
     Route::get('/', [GlobalSettingController::class, 'index']);
     Route::post('/', [GlobalSettingController::class, 'store']);
+  });
+
+  Route::prefix('billing')->group(function () {
+    Route::get('/', [BillingController::class, 'index']);
+    Route::get('invoices',[InvoiceController::class, 'index']);
+    Route::get('invoices/{id}',[InvoiceController::class, 'show']);
+    Route::get('invoices/{id}/download',[InvoiceController::class, 'pdf'])->middleware('throttle:export');
+    Route::get('upcoming', [InvoiceController::class, 'upcoming']);
   });
 
   Route::prefix('features')->group(function() {

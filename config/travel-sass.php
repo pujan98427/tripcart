@@ -30,5 +30,14 @@ return [
     /**
      * Subdomain hosting url
      */
-    'subdomain_hosting_url' => env('HOSTING_DOMAIN', 'localhost:8000')
+    'subdomain_hosting_url' => env('HOSTING_DOMAIN', 'localhost:8000'),
+    /**
+     * URL of pdf generator microservice
+     */
+    'pdf_generator_url' => env('HTML_TO_PDF_API_URL'),
+
+    /**
+     * API key of pdf generator microservice
+     */
+    'pdf_generator_key' => env('HTML_TO_PDF_API_KEY'),
 ];

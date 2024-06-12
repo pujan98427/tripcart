@@ -309,6 +309,14 @@ let routes = [
             title: "Update PostCategory",
         },
     },
+    {
+        path: "/form-builder",
+        name: "form-builder",
+        component: importPageFromDir("FormBuilder", "Index"),
+        meta: {
+            title: "FormBuilder",
+        },
+    },
 ];
 
 routes = [...routes, ...tripRoutes, ...accountRoutes];
