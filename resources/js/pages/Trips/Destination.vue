@@ -1,17 +1,7 @@
-<script setup >
-import { ref } from "vue";
-import Gallery from './frontend/component/Gallery.vue';
-import Breadcrumb from './frontend/component/Breadcrumb.vue';
-import TripDetailNav from "./frontend/component/TripDetailNav.vue";
-import TripDetailOverview from "./frontend/component/TripDetailOverview.vue";
-import TripDetailItinerary from "./frontend/component/TripDetailItinerary.vue";
-import TripIncludeExclude from "./frontend/component/TripIncludeExclude.vue";
-import DepartureAvailability from "./frontend/component/DepartureAvailability.vue";
-import TripMap from "./frontend/component/TripMap.vue";
-import TripFaq from "./frontend/component/TripFaq.vue";
-import TripBookingWidget from "./frontend/component/TripBookingWidget.vue";
+<script setup lang="ts">
+import Breadcrumb from "./frontend/component/Breadcrumb.vue";
 import Header from "./frontend/component/Header.vue";
-import Button from '@/components/Button.vue'
+import Button from "@/components/Button.vue";
 
 </script>
 <template>
@@ -79,8 +69,8 @@ import Button from '@/components/Button.vue'
     <div class="md:mt-16 mt-6 text-center">
         <div class="loader w-20 text-primary-100 mx-auto" ></div>
         <div class="loader-text mx-auto mt-5"></div>
-   
-       
+
+
     </div>
     <footer class="bg-base-70 text-white text-center py-6 px-4 mt-3">
         <p>Copyright © WP Travel Engine. All Rights Reserved.</p>
@@ -90,7 +80,7 @@ import Button from '@/components/Button.vue'
 
 .loader {
   width: 64px;
-  --b: 8px; 
+  --b: 8px;
   aspect-ratio: 1;
   border-radius: 50%;
   padding: 1px;

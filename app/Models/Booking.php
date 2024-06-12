@@ -21,11 +21,13 @@ class Booking extends Model
         'amount',
         'paid_amount',
         'starts_at',
+        'ends_at',
         'is_payment_settled'
     ];
 
     protected $casts = [
-        'starts_at' => 'datetime'
+        'starts_at' => 'datetime',
+        'ends_at'   => 'datetime'
     ];
 
 
@@ -43,8 +45,8 @@ class Booking extends Model
     public function getAllBookings()
     {
         return Booking::with([
-                'completedPayment', 'leadTraveller', 'bookkeepings', 'trip'
-            ]);
+            'completedPayment', 'leadTraveller', 'bookkeepings', 'trip'
+        ]);
     }
 
     public function completedPayment(): HasOne

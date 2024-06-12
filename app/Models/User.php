@@ -10,13 +10,15 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 use Illuminate\Notifications\Notifiable;
 use Laravel\Sanctum\HasApiTokens;
 use App\Traits\Sluggable;
+use Carbon\Carbon;
+use Laravel\Cashier\Billable;
 use Illuminate\Database\Eloquent\Relations\HasOne;
 use LaravelAndVueJS\Traits\LaravelPermissionToVueJS;
 use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
-    use HasApiTokens, HasFactory, Notifiable, Sluggable, HasRoles, LaravelPermissionToVueJS;
+    use HasApiTokens, HasFactory, Notifiable, Sluggable, HasRoles, LaravelPermissionToVueJS, Billable;
 
     /**
      * The attributes that are mass assignable.
@@ -179,7 +181,20 @@ class User extends Authenticatable implements MustVerifyEmail
     {
         return $this->first_name . ' ' . $this->last_name;
     }
+    public function agencySubscriptions(): HasMany
+    {
+        return $this->hasMany(AgencySubscription::class,'agency_id','agency_id');
+    }
+    protected $appends = ['is_subscribed'];
 
+    public function getIsSubscribedAttribute()
+    {
+        $latestSubscription = $this->agencySubscriptions()->latest()->first();
+        if ($latestSubscription) {
+            return $latestSubscription->expires_at > Carbon::now();
+        }
+        return false;
+    }
     public function feature()
     {
         return $this->hasOne(Feature::class);

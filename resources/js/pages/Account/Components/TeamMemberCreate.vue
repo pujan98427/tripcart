@@ -159,7 +159,7 @@ onBeforeMount(async () => {
 
             <div class="border-t border-base-30 pb-2"></div>
 
-            <Button type="submit" class="px-6 py-1.5 flex"> <spinner-svg1 class="mr-1 mt-1" v-if="submitting"/>
+            <Button type="submit" class="px-6 py-1.5 flex"> <spinner-svg1 class="mr-1 mt-0.5" v-if="submitting"/>
                 <span v-if="route.params.id">Update User</span> <span v-else>Add New User </span>
             </Button>
         </form>

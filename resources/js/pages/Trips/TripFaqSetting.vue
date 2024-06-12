@@ -26,7 +26,7 @@ const { t } = useLocalization("en", messages);
 const location = useRoute();
 const router = useRouter();
 const { onEvent } = useEventBus();
-const { generalTrip } = storeToRefs(useTrip);
+const { generalTrip,tripCheckerStack } = storeToRefs(useTrip);
 const apiResource = apiResourceStatus();
 
 interface FAQ {
@@ -94,7 +94,7 @@ function save(payload:any): void {
 
     let canEmit = true;
     let showToast = true;
-    let is_published = generalTrip.value.is_published;
+    let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
     if(typeof payload=='object'){
         const objectKeys = Object.keys(payload);

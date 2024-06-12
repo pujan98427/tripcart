@@ -47,6 +47,7 @@ class InitialUserResource extends JsonResource
             'timezone_id' => $this->timezone_id,
             'timezone' => $this->timezone,
             'user_type' => $this->user_type,
+            'is_subscribed' => $this->is_subscribed
         ];
     }
 

@@ -40,9 +40,9 @@ const galleryDirective = reactive({
 const imageModal = ref(false);
 const insertingImage = ref(false);
 const imageId = ref(null);
-const selectedImage = ref<Image>(null);
+const selectedImage = ref<Image | null>(null);
 const clickedImage = ref(null);
-const galleryFormData = ref<Image>(<Image>{});
+const galleryFormData = ref<Image | null>(<Image>{});
 const galleryKey = ref(null);
 const emit = defineEmits(["fileSelected"]);
 defineExpose({ openDialog });
@@ -52,16 +52,17 @@ function openDialog(key=null, selectedImagesIds=[]) {
     if (key !== null){
         galleryKey.value = key;
     }
-    // if(selectedImagesIds.length > 0){
-    //     store.galleryImages.forEach((image) => {
-    //         if(selectedImagesIds.includes(image.id)) {
-    //             selectedImages.push(image);
-    //         }
-    //     });
-    // }
+    if(selectedImagesIds.length > 0){
+        store.galleryImages.forEach((image) => {
+            if(selectedImagesIds.includes(image.id)) {
+                selectedImages.push(image);
+            }
+        });
+    }
 }
 
-function closeModal() {
+async function closeModal() {
+    galleryFormData.value = <Image>{};
     selectedImage.value = null;
     clickedImage.value = null;
     document.body.classList.remove("overflow-hidden");
@@ -76,13 +77,13 @@ async function selectThisImage() {
     insertingImage.value = true;
     galleryFormData.value = <Image>{};
     if (props.selectMultiple){
-        await emit("fileSelected", selectedImages, galleryKey.value);
+        emit("fileSelected", selectedImages, galleryKey.value);
     }else{
-        await emit("fileSelected", selectedImage.value, galleryKey.value);
+        emit("fileSelected", selectedImage.value, galleryKey.value);
     }
     insertingImage.value = false;
     selectedImages = [];
-    closeModal();
+    await closeModal();
 }
 
 const toggleAttachmentDetail = async (image: Image) => {
@@ -101,7 +102,6 @@ const toggleAttachmentDetail = async (image: Image) => {
         selectedImage.value = image;
         clickedImage.value = image.id;
     }
-    await nextTick();
 };
 
 function imageUploadCallback(image: Image) {
@@ -132,7 +132,7 @@ function checkSelected(id: number) {
             :max-width="'max-w-screen relative bg-white rounded-2xl'"
             :max-height="'!static pb-24'"
             :full-height="fullHeight" style="z-index: 999999"
-            @close-modal="closeFeaturedImageModal">
+            @close-modal="closeModal">
 
             <div class="flex mt-6">
             <span class="">
@@ -178,7 +178,6 @@ function checkSelected(id: number) {
                                             <label :for="image.id.toString()"
                                                    class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0 z-[1]"
                                                    :class="clickedImage == image.id ? 'border-primary-80 border-[5px] ' : 'dfgdfg'"></label>
-                                            {{clickedImage}}{{image.id}}
                                         </div>
 
                                         <div v-else>
@@ -220,10 +219,10 @@ function checkSelected(id: number) {
                 <span class="mr-2" v-if="selectMultiple && selectedImages.length">{{ selectedImages.length }} image selected</span>
                 <span class="mr-2" v-else-if="!selectMultiple && selectedImage">1 image selected</span>
                 <Button v-if="!selectMultiple" :disabled="!selectedImage" classes="py-[7px] px-6 inline-flex" @click.prevent="selectThisImage()">
-                    <spinner-svg1 class="mr-1 mt-1" v-if="insertingImage"/>Insert
+                    <spinner-svg1 class="mr-1 mt-0.5" v-if="insertingImage"/>Insert
                 </Button>
                 <Button v-else :disabled="selectedImages.length < 0" classes="py-[7px] px-6 inline-flex" @click.prevent="selectThisImage()">
-                    <spinner-svg1 class="mr-1 mt-1" v-if="insertingImage"/>Insert
+                    <spinner-svg1 class="mr-1 mt-0.5" v-if="insertingImage"/>Insert
                 </Button>
             </div>
         </Modal>

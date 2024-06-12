@@ -7,6 +7,7 @@ import { useTripStore } from '@/store/useTripStore.js';
 import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
 import DeleteSvg from '@/svgs/DeleteSvg.vue';
 import EditSvg from '@/svgs/EditSvg.vue';
+import UploadSvg from "@/svgs/UploadSvg.vue";
 import { createToaster } from '@/toast';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import { useAuthStore } from "@/store/useAuthStore";
@@ -20,9 +21,12 @@ import ValidationError from '@/components/ValidationError.vue';
 import Input from "@/components/Input.vue";
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
 const apiResource = apiResourceStatus();
+const serviceIndex = ref("");
 
 import {
+    deleteExtraServiceItemImage,
     checkTripExists,
     getCurrency,
     getExtraServiceByParent, getExtraServiceBySlug,
@@ -40,7 +44,7 @@ const showEditModal = ref(false);
 const showData = ref(false);
 const singleExtraService = ref([]);
 const useTrip = useTripStore();
-const { generalTrip,extraService, extraServiceWithItems, selectExtraServices } =
+const { generalTrip, tripCheckerStack, extraService, extraServiceWithItems, selectExtraServices } =
     storeToRefs(useTrip);
 const toast = createToaster();
 const showCreateExtraServiceModal = ref(false);
@@ -281,12 +285,29 @@ const createExtraService = async () => {
 
 const addExtraService = (): void => {
     formData.value.push({
+        gallery_id:"",
+        image:"",
         title: '',
         price: '',
         description: '',
     });
 };
-
+function selectThisImage(image, socialType = null) {
+    formData.value[serviceIndex.value].gallery_id=image?.id;
+    formData.value[serviceIndex.value].image=image?.path;
+}
+const deleteImage= async (index,image_id=''): void => {
+    try{
+        if(image_id){
+            deleteExtraServiceItemImage(image_id);
+        }
+        formData.value[index].gallery_id=null;
+        formData.value[index].image=null;
+        toast.success("Deleted Successfully");
+    }catch (error) {
+        toast.error("Error while deleting extra service item");
+    }
+}
 const deleteServiceItem = (index) => {
     formData.value.splice(index, 1);
 };
@@ -359,7 +380,7 @@ const createTripExtraService = (payload:any) => {
     apiResource.keepHit('tour-addons-update',{timeout:0,state:true})
 
     let showToast = true;
-    let is_published = generalTrip.value.is_published;
+    let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
     if(typeof payload=='object'){
         const objectKeys = Object.keys(payload);
@@ -598,6 +619,11 @@ function errorMessage(index: number, field: string): Array<string | null> {
                         <thead class="w-full">
                             <tr class="rounded-t-2xl bg-base-10">
                                 <th
+                                        class="px-6 py-3 border-b w-[202px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                    >
+                                        Uploads
+                                    </th>
+                                <th
                                     class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
                                 >
                                     <span
@@ -632,6 +658,26 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                 <tr
                                     class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
                                 >
+                                <td class="px-6 py-4 text-sm">
+                                        <div class="w-16 h-16 overflow-hidden group rounded-lg relative" v-if="service?.image">
+                                                <img  class="w-full h-full " :src="service.image" alt="" srcset="">
+                                                <span @click="deleteImage(index, service.image_id)" class="absolute opacity-0 group-hover:opacity-100  transition-all duration-300 ease-in-out top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 bg-white rounded-full p-1 text-alert-red hover:text-alert-red/90 cursor-pointer"><DeleteSvg  /></span>
+                                            </div>
+                                            <div v-else
+                                                    class="rounded-lg  cursor-pointer text-center  w-full"
+                                                    @click="$refs.featuredImage.openDialog(); serviceIndex = index"
+                                                >
+                                                    <span
+                                                        class="inline-block text-center text-primary-100"
+                                                    >
+                                                        
+                                                        <UploadSvg />
+                                                    </span>
+                                                    <p class="text-sm">
+                                                        <span class="font-semibold text-primary-100"> Click to upload </span>
+                                                    </p>
+                                                </div>
+                                    </td>
                                     <td
                                         class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                     >
@@ -750,6 +796,11 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                             <thead class="w-full">
                                                 <tr class="rounded-t-2xl bg-base-10">
                                                     <th
+                                                        class="px-6 py-3 border-b w-[202px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                                    >
+                                                        Uploads
+                                                    </th>
+                                                    <th
                                                         class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
                                                     >
                                                         <span
@@ -786,6 +837,26 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                     <tr
                                                         class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
                                                     >
+                                                    <td class="px-6 py-4 text-sm">
+                                                        <div class="w-16 h-16 overflow-hidden group rounded-lg relative" v-if="service?.image">
+                                                                <img  class="w-full h-full " :src="service.image" alt="" srcset="">
+                                                                <span @click="deleteImage(index, service.image_id)" class="absolute opacity-0 group-hover:opacity-100  transition-all duration-300 ease-in-out top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 bg-white rounded-full p-1 text-alert-red hover:text-alert-red/90 cursor-pointer"><DeleteSvg  /></span>
+                                                            </div>
+                                                            <div v-else
+                                                                    class="rounded-lg  cursor-pointer text-center  w-full"
+                                                                    @click="$refs.featuredImage.openDialog(); serviceIndex = index"
+                                                                >
+                                                                    <span
+                                                                        class="inline-block text-center text-primary-100"
+                                                                    >
+                                                                        
+                                                                        <UploadSvg />
+                                                                    </span>
+                                                                    <p class="text-sm">
+                                                                        <span class="font-semibold text-primary-100"> Click to upload </span>
+                                                                    </p>
+                                                                </div>
+                                                    </td>
                                                         <td
                                                             class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
                                                         >
@@ -869,5 +940,6 @@ function errorMessage(index: number, field: string): Array<string | null> {
                             </Modal>
 
                         </transition>
-    </div>
+    <select-file ref="featuredImage" title="Featured Image apple" @file-selected="selectThisImage"/>
+   </div>
 </template>

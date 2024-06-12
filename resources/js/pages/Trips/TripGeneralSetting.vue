@@ -43,7 +43,7 @@ import { Image } from "@/services/gallery/types.ts";
 
 const authStore = useAuthStore();
 const tripStore = useTripStore();
-const { generalTrip } = storeToRefs(tripStore);
+const { generalTrip,tripCheckerStack } = storeToRefs(tripStore);
 
 const apiResource = apiResourceStatus();
 
@@ -99,8 +99,13 @@ const activityValidationErrors = ref<activityValidationErrorsInterface>({
 });
 
 
-onMounted(() => {
-    if (route.name === "trips-edit") {
+onMounted(async () => {
+    if (route.name === "trips-edit") {     
+        try{
+            await checkTripExists(route.params.slug);
+        }catch(error){
+            await router.push({ name: "trips-create" });
+        }
         tripStore.setOldSlug(route.params.slug);
         generalTrip.value.slug = route.params.slug;
         fetchTripData();
@@ -298,7 +303,7 @@ const updateTrip = async (payload:any): void => {
     if(typeof payload=='object'){
         const objectKeys = Object.keys(payload);
         showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
-        form.append("is_published", objectKeys.includes('is_published')?payload.is_published:generalTrip.value.is_published);
+        form.append("is_published", objectKeys.includes('is_published')?payload.is_published:tripCheckerStack.value.is_published);
         is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
     }
     form.append("age_range", JSON.stringify(generalTrip.value.age_range));
@@ -321,6 +326,14 @@ const updateTrip = async (payload:any): void => {
         tripStore.setInitialTripSaved();
         tripStore.markTripAsSaved();
         resetValidationErrors();
+        if(tripCheckerStack.value.slug != generalTrip.value.slug){
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug
+                },
+            });
+        }
         if(is_updated){
             emits("saved", "ItinerarySetting");
         }else{
@@ -391,10 +404,6 @@ const updateSelectedImages = (image: Image, socialType=<string|null>null) => {
     } else {
         generalTrip.value.selectedImages.push(...image);
     }
-};
-
-const updateSeoImages = (image): void => {
-    // generalTrip.value.selectedImages = image;
 };
 
 const fetchParentDestinations = async () => {
@@ -478,7 +487,7 @@ const toggleImageModalGeneral = (socialType = null): void => {
     if (socialType == null) {
         tempSelectedImages.value = [...generalTrip.value.selectedImages];
     }
-    tripGeneral.value.openDialog(null, savedImageIds);
+    tripGeneral.value.openDialog();
 };
 
 function closeModal(closeGallery = null) {
@@ -609,7 +618,7 @@ const galleryDirective = reactive({
                             type="text"
                             @change="updateSlugDirectly($event.target.value)"
                         />
-                        <a
+                        <!-- <a
                             :href="`${authStore.user.agency_domain}/${
                                 seoData.trip ?? ''
                             }/${generalTrip.slug}/`"
@@ -617,7 +626,7 @@ const galleryDirective = reactive({
                             target="_blank"
                         >
                             <PreviewSvg />
-                        </a>
+                        </a> -->
                     </div>
                     <ValidationError :errors="validationErrors.slug" />
                 </div>

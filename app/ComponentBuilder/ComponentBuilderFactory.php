@@ -15,7 +15,7 @@ class ComponentBuilderFactory
 
         if (!class_exists($componentBuilder)) {
 //            throw new ClassNotFoundException(sprintf('Class not found for component builder %s', $componentBuilder));
-            Log::error(sprintf('Class not found for component builder %s', $componentBuilder));
+            // Log::error(sprintf('Class not found for component builder %s', $componentBuilder));
             return null;
         }
 

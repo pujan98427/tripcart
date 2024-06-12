@@ -2,7 +2,7 @@
 @section('meta')
     <link rel="icon" type="image/png" sizes="32x32" href="{{ $siteFavicon }}">
 @endsection
-<header  id="userBlockLayout-{{$componentIndex}}" class="relative site-header">
+<header  id="userBlockLayout-{{$componentIndex}}" class="relative site-header" x-ref="header">
     <style>
         [id="userBlockLayout-{{$componentIndex}}"] {
                 --siteTitleFontSize:{{ $siteTitleFont }};
@@ -28,7 +28,7 @@
             {{ $customcss->value }}
         </style>
     @endif
-    <div class="bg-[rgb(var(--topHeaderBackgroundColor))]  hidden md:block">
+    <div class="bg-[rgb(var(--topHeaderBackgroundColor))]  hidden lg:block">
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4 py-5">
                 @if ($siteLogo || $siteTitle || $siteTagline)
@@ -47,7 +47,7 @@
             </div>
         </div>
     </div>
-    <div class="bg-[rgb(var(--mainHeaderBackgroundColor))]">
+    <div class="bg-[rgb(var(--mainHeaderBackgroundColor))] py-4 lg:py-0">
         <div class="container-1320 mx-auto">
             <nav aria-label="Global" class="flex items-center justify-between">
                 <livewire:header.navigation :navigations="$navigations" :layout="$render_page"/>
@@ -72,4 +72,31 @@
             />
         </div>
     </div>
+    @if ($stickyMenu)
+        <x-sticky-header>
+            <nav class="hidden lg:flex items-center justify-between  py-2 " aria-label="Global">
+                <div class="flex lg:flex-1 " >
+                    @if ($siteLogo || $siteTitle || $siteTagline)
+                        <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
+                    @endif
+                </div>
+                <livewire:header.navigation :navigations="$navigations" :layout="$render_page"/>
+            </nav>
+            <livewire:header.mobile-navigation
+                :mobileNavigations="$navigations"
+                :site_logo="$siteLogo"
+                :site_logo_width="$siteLogoWidth"
+                :site_title="$siteTitle"
+                :site_tagline="$siteTagline"
+                :show_site_title="$showSiteTitle"
+                :show_site_tagline="$showSiteTagline"
+                :contact_email="$contact_email"
+                :contact_phone="$contact_phone"
+                :button_label="$button_label"
+                :button_url="$button_url"
+                :social_icons="$social_icons"
+                :social_icon_urls="$social_icon_urls"
+            />
+        </x-sticky-header>
+    @endif
 </header>

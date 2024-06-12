@@ -32,7 +32,7 @@ const expandDropdown = ref<boolean>(false);
 let description = ref([]);
 const toast = createToaster();
 const useTrip = useTripStore();
-const { generalTrip } = storeToRefs(useTrip);
+const { generalTrip,tripCheckerStack } = storeToRefs(useTrip);
 const router = useRouter();
 const tripSeo = ref(false);
 const toggleTitleContenteditable = ref(false);
@@ -84,11 +84,7 @@ const deleteTrip = async (tripSlug) => {
 };
 const back = async () => {
     try{
-        localStorage.setItem('trip_is_published', generalTrip.value.is_published.toString());
         router.push({ name: "trips-list" });
-        setTimeout(() => {
-            localStorage.removeItem('trip_is_published');
-        }, 1500);
     }catch (error) {
         toast.error(error.response.data.message);
     }
@@ -100,7 +96,7 @@ const cancelDelete = (): void => {
 
 async function savedAsPublished() {
     try {
-          generalTrip.value.is_published = true;
+          tripCheckerStack.value.is_published = true;
         emitEvent('tripChangeEventHandler', { component:props.currentComponent?.__name??'', is_published:true,is_updated:props.tripUrl?true:false });
     } catch (error) {
         toast.error(error.response);
@@ -109,7 +105,7 @@ async function savedAsPublished() {
 
 async function savedAsDraft() {
     try {
-        generalTrip.value.is_published = false;
+        tripCheckerStack.value.is_published = false;
         emitEvent('tripChangeEventHandler', {component:props.currentComponent?.__name??'', is_published:false,is_updated:props.tripUrl?true:false });
     } catch (error) {
         toast.error(error.response);
@@ -234,7 +230,7 @@ function toggleContentEditable() {
             </button>
             <ButtonOutlinePrimary
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                :disabled="generalTrip.is_published == 0"
+                :disabled="tripCheckerStack.is_published == 0"
                 @button-clicked="savedAsDraft"
             >
                 Draft
@@ -243,7 +239,7 @@ function toggleContentEditable() {
                 classes="py-[11px] inline-flex px-6 text-sm"
                 @button-clicked="savedAsPublished"
             >
-                {{ generalTrip.is_published == 1 ? "Update" : "Publish" }}
+                {{ tripCheckerStack.is_published == 1 ? "Update" : "Publish" }}
             </Button>
             <span
                 class="border-l border-base-30 pl-4 relative"

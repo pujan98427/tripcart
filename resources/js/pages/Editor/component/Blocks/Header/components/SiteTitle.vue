@@ -22,14 +22,18 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 });
 </script>
 <template>
-    <div class="trip_cart_Title  gap-4" :class="props.centered ? 'text-center':'flex flex-col md:flex-row'" >
-        <a class="inline-block no-underline" href="#" v-if="props.site_logo">
+    <component :is="'style'">
+        .trip_cart_Title{
+            --logoMaxWidth: {{ props.site_logo_width }}px;
+
+        }
+    </component>
+    <div class="trip_cart_Title  gap-4" :class="props.centered ? 'text-center':'flex md:items-center flex-col md:flex-row'" >
+        <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="#" v-if="props.site_logo" >
             <img
-                alt="Travel SaaS Logo"
-                class="mx-auto w-full"
-                height="56"
+                alt="Trip Cart Logo"
+                class="mx-auto "
                 :src="props.site_logo"
-                :width="props.site_logo_width"
             />
         </a>
         <div class="">

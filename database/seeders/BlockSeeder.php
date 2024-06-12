@@ -283,8 +283,8 @@ class BlockSeeder extends Seeder
                             "type"=>"color_picker",
                             "text" => "Main Bar Background",
                             "name"=>"main_bar_background",
-                            "value"=>"#D9D9D9",
-                            "default"=>"#D9D9D9",
+                            "value"=>"#FFFFFF",
+                            "default"=>"#FFFFFF",
                             "classes"=>'border-b my-4',
                         ],
                         [

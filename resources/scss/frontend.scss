@@ -311,8 +311,12 @@ blockquote {
 //end css for simple image
 // sticky menu
 .is_sticky {
-    position: sticky;
-    top: 0;
+    transform:  translateY(0);
+    display: block ;
+    position: fixed;
+    left: 0;
+    width: 100%;
+    top: 0 !important;
     z-index: 99999;
     
 }

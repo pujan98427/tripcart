@@ -1,19 +1,24 @@
-<div class="trip_cart_Title gap-4 {{ $centered?'text-center':'flex flex-col md:flex-row' }}">
+<style>
+      .trip_cart_Title{
+            --logoMaxWidth: {{ $site_logo_width }}px;
+
+        }
+</style>
+<div class="trip_cart_Title gap-4 {{ $centered?'text-center':'flex flex-col md:items-center md:flex-row' }}">
     @if ($site_logo)
-        <a class="inline-block" href="{{ $location }}">
+        <a class="inline-block max-w-[var(--logoMaxWidth)]" href="{{ $location }}">
             <img
-                alt="Travel SaaS Logo"
-                class="mx-auto w-full"
-                height="56"
-                src="{{ $site_logo }}"
-                width="{{ $site_logo_width }}"
+            class="mx-auto"
+            src="{{ $site_logo }}"
+            alt="Trip Cart Logo"
+              
             />
         </a>
     @endif
     <div class="">
         <p class="text-5xl">
             @if ($show_site_title && $site_title)
-                <a class="text-[rgb(var(--siteTitleColor))] text-[clamp(32px,45.07vw,var(--siteTitleFontSize))]"
+                <a class="text-[rgb(var(--siteTitleColor))] text-[clamp(24px,45.07vw,var(--siteTitleFontSize))]"
                     href="{{ $location }}">
                     {{ $site_title }}
                 </a>
