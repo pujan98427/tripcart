@@ -4,22 +4,22 @@
         >
         @if ($this->contact_email)
             <div
-                class="inline-flex items-center gap-2 text-sm text-[rgb(var(--headerIconTextColor))]"
+                class="inline-flex items-center gap-2 text-sm group {{$mobile_button?'':'text-[rgb(var(--headerIconTextColor))]'}}"
             >
-                <span class="inline-block align-middle text-[rgb(var(--headerIconColor))]">
+                <span class="inline-block align-middle  group-hover:text-[rgb(var(--primary-color-100))] {{$mobile_button?'text-[rgb(var(--primary-color-100))]':'text-[rgb(var(--headerIconTextColor))]'}}">
                     <x-svgs.EmailSvg />
                 </span>
-                <p>{{ $this->contact_email }}</p>
+                <p><a class="group-hover:text-[rgb(var(--primary-color-100))]" href="mailto:{{ $this->contact_email }}">{{ $this->contact_email }}</a></p>
             </div>
         @endif
         @if ($this->contact_phone)
             <div
-                class="inline-flex items-center gap-2 text-sm text-[rgb(var(--headerIconTextColor))]"
+                class="inline-flex items-center gap-2 text-sm group  {{$mobile_button?'':'text-[rgb(var(--headerIconTextColor))]'}}"
             >
-                <span class="inline-block align-middle text-[rgb(var(--headerIconColor))]">
+                <span class="inline-block align-middle  group-hover:text-[rgb(var(--primary-color-100))] {{$mobile_button?'text-[rgb(var(--primary-color-100))]':'text-[rgb(var(--headerIconTextColor))]'}}">
                     <x-svgs.PhoneSvg />
                 </span>
-                <p>{{ $this->contact_phone }}</p>
+                <p><a class="group-hover:text-[rgb(var(--primary-color-100))]" href="tel:{{ $this->contact_phone }}">{{ $this->contact_phone }}</a></p>
             </div>
         @endif
     </div>

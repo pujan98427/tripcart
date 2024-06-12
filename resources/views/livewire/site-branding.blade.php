@@ -4,7 +4,7 @@
 
         }
 </style>
-<div class="trip_cart_Title gap-4 {{ $centered?'text-center':'flex flex-col md:flex-row' }}">
+<div class="trip_cart_Title gap-4 {{ $centered?'text-center':'flex flex-col md:items-center md:flex-row' }}">
     @if ($site_logo)
         <a class="inline-block max-w-[var(--logoMaxWidth)]" href="{{ $location }}">
             <img
@@ -18,7 +18,7 @@
     <div class="">
         <p class="text-5xl">
             @if ($show_site_title && $site_title)
-                <a class="text-[rgb(var(--siteTitleColor))] text-[clamp(32px,45.07vw,var(--siteTitleFontSize))]"
+                <a class="text-[rgb(var(--siteTitleColor))] text-[clamp(24px,45.07vw,var(--siteTitleFontSize))]"
                     href="{{ $location }}">
                     {{ $site_title }}
                 </a>
