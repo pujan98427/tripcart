@@ -40,7 +40,7 @@
             @else
                 <div class=" bg-[rgba(var(--primary-color-100),0.2)] max-w-[426px] h-[500px] md:h-[672px]  w-full  object-cover rounded-full" ></div>
             @endif
-            <div class=" hidden md:block border-8 border-white max-w-[256px] relative rounded-full h-[354px] ml-auto  ">
+            <div class=" hidden md:block border-8 border-white max-w-[256px] relative rounded-full h-[354px] ml-auto -mt-[50%]">
                 @if($layout_settings && $layout_settings[1] && $layout_settings[1]->options->image->value)
                     <img
                         class=" w-full h-full object-cover rounded-full"
