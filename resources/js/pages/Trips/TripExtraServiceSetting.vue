@@ -121,7 +121,9 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-    createTripExtraService({is_toster:false});
+    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+        createTripExtraService({is_toster:false});
+    }
 });
 
 const emits = defineEmits<{
