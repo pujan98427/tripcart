@@ -128,7 +128,7 @@ if (!function_exists('currentSubscription')) {
     function currentSubscription()
     {
         $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => auth()->user()->agency_id])->latest()->first();
-        return AgencySubscriptionResource::make($subscription);
+        return $subscription?AgencySubscriptionResource::make($subscription):[];
     }
 }
 
