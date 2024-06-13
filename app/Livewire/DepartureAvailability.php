@@ -14,7 +14,7 @@ class DepartureAvailability extends Component
     public $bookingButtonSelfClass = 'block';
     public $currency = '';
 
-    public function mount($dates, $currency,$groupDiscounts,$cutOfDetail): void
+    public function mount($dates, $currency,$groupDiscounts,$cutOfDetail=[]): void
     {
         $this->dates = $dates;
         $this->$currency = $currency;
