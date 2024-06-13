@@ -204,30 +204,6 @@ async function saveSetting() {
                 >
                     <div class="flex justify-between items-center gap">
                         <label class="text-sm">{{ subSetting.text }}</label>
-                        <div
-                            class="flex justify-between items-center gap-2 text-sm"
-                        >
-                            <div v-for="(unit, index) in dimensionUnits">
-                                <Input
-                                    :id="'size' + unit.type"
-                                    v-model="subSetting.unit"
-                                    type="radio"
-                                    class="text-center hidden"
-                                    :value="unit.type"
-                                    name="border_radius_unit"
-                                />
-                                <label
-                                    :for="'size' + unit.type"
-                                    class="rounded text-xs cursor-pointer"
-                                    :class="
-                                        subSetting.unit === unit.type
-                                            ? 'text-blue-400'
-                                            : ''
-                                    "
-                                    >{{ unit.text }}</label
-                                >
-                            </div>
-                        </div>
                     </div>
                     <div class="flex-1 flex gap-4 items-center mt-4">
                         <Slider
@@ -242,7 +218,7 @@ async function saveSetting() {
                             class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
                             contenteditable="false"
                         >
-                            {{ subSetting.value }}
+                            {{ subSetting.value }} {{ subSetting.unit }}
                         </div>
                     </div>
                 </div>
@@ -254,30 +230,6 @@ async function saveSetting() {
                     class="flex justify-between items-center gap mt-6"
                 >
                     <label class="text-sm">{{ setting.font.text }}</label>
-                    <div
-                        class="flex justify-between items-center gap-2 text-sm"
-                    >
-                        <div v-for="(unit, index) in dimensionUnits">
-                            <Input
-                                :id="'heading-size' + unit.type"
-                                v-model="setting.font.unit"
-                                type="radio"
-                                class="text-center hidden"
-                                :value="unit.type"
-                                name="border_radius_unit"
-                            />
-                            <label
-                                :for="'heading-size' + unit.type"
-                                class="rounded text-xs cursor-pointer"
-                                :class="
-                                    setting.font.unit === unit.type
-                                        ? 'text-blue-400'
-                                        : ''
-                                "
-                                >{{ unit.text }}</label
-                            >
-                        </div>
-                    </div>
                 </div>
 
                 <fieldset
@@ -329,7 +281,7 @@ async function saveSetting() {
                                     class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
                                     contenteditable="true"
                                 >
-                                    {{ heading.font_size.value }}
+                                    {{ heading.font_size.value }} {{ heading.font_size.unit }}
                                 </div>
                             </div>
                         </div>
