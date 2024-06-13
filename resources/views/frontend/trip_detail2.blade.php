@@ -62,7 +62,7 @@
                     <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
                 @endif
             </div>
-            <div class="md:mt-4 flex flex-col lg:flex-row gap-10 ">
+            <div class="mt-2 md:mt-4 flex flex-col lg:flex-row gap-10 ">
                 <div class="flex-1">
                     <h1 class="text-6xl">{{ $tripTitle }}</h1>
 
