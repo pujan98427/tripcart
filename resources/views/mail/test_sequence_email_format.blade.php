@@ -114,7 +114,7 @@
             .p-8 {
                 padding: 2rem;
             }
-            .text-base-70 {
+            .[rgb(var(--base-color-80))] {
                 --tw-text-opacity: 1;
                 color: rgba(74, 85, 120, 1);
             }
@@ -241,7 +241,7 @@
                 color: #dcdfea;
             }
 
-            .text-base-70 {
+            .[rgb(var(--base-color-80))] {
                 color: #4a5578;
             }
 

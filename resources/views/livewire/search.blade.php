@@ -40,6 +40,8 @@
 @endsection
 @assets
 <link rel="stylesheet" href="{{ asset('noUiSlider/dist/nouislider.css') }}" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
     .noUi-target {
         --range-height: 8px;
@@ -110,6 +112,7 @@
     }
 </style>
 @livewire("show-master")
+@stack("styles")
 @endassets
 
 {{-- @extends('layouts.master') --}}
@@ -158,7 +161,7 @@
                                         <div class="pr-[18px] pl-[7px]">
                                             <div class="durationSlider" wire:ignore></div>
                                         </div>
-                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
+                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
                                             <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
                                             <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
 
@@ -184,7 +187,7 @@
                                     <div class="pr-[18px] pl-[7px]">
                                         <div class="priceSlider" wire:ignore></div>
                                     </div>
-                                    <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
+                                    <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
                                         <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[0] : 0 }}</span>
                                         <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[1] : $maxPrice }}</span>
 
@@ -438,7 +441,7 @@
                                                                 <div class="durationSlider" wire:ignore></div>
 
                                                             </div>
-                                                            <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
+                                                            <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
                                                                 <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
                                                                 <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
 
@@ -468,7 +471,7 @@
                                                         <div class="pr-[18px] pl-[7px]">
                                                             <div class="priceSlider" wire:ignore></div>
                                                         </div>
-                                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
+                                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
                                                             <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[0] : 0 }}</span>
                                                             <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[1] : $maxPrice }}</span>
                                                         </div>
@@ -868,11 +871,11 @@
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
-                                                       class="mt-4 block w-full text-center py-2.5 group rounded-lg border-2
-                                                       text-[rgb(var(--button-font-color))] bg-[rgb(var(--button-bg-color))] border-[rgb(var(--button-border-color))] hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))] hover:border-[rgb(var(--button-hover-border-color))] font-medium transition-all
-                                                ">
-                                                        View Details</a>
+                                                  
+
+                                                        <x-button class="mt-4 block py-2.5 text-center" link="true" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}">
+                                                            View Details
+                                                        </x-button>
                                                 </div>
                                             </div>
                                         </div>

@@ -78,7 +78,10 @@
                     427px"
                                 src="{{ $destination['image'] }}" alt="{{ $destination['image_title'] }}" />
                         @else
-                            <img src="https://placehold.co/426x550" alt="" class="rounded-lg">
+                            {{-- <img src="https://placehold.co/426x550" alt="" class="rounded-lg"> --}}
+                            <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-[550px] w-full max-w-[426px] aspect-video ">
+
+                            </div>
                         @endif
                     </figure>
                     <div class="absolute bottom-0 text-center left-0 right-0  ">
@@ -96,9 +99,11 @@
                             </div>
                             <div
                                 class="relative mt-4  translate-y-[97px]  opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out">
-                                <a href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}"
-                                    class="inline-block rounded-lg py-[7px] px-6  group text-[rgb(var(--button-font-color))] bg-[rgb(var(--button-bg-color))] border-[rgb(var(--button-border-color))] hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))] hover:border-[rgb(var(--button-hover-border-color))] border-2 font-medium transition-all">View
-                                    All Tours</a>
+                              
+                                    <x-button class="inline-block py-[7px] px-6" link="true" href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}">
+                                        View
+                                    All Tours
+                                    </x-button>
                             </div>
                         </div>
                     </div>
@@ -117,7 +122,9 @@
                     427px"
                                 src="{{ $destination['image'] }}" alt="{{ $destination['image_title'] }}" />
                         @else
-                            <img src="https://placehold.co/426x550" alt="" class="rounded-lg w-full">
+                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-[550px] w-full  aspect-video ">
+
+                        </div>
                         @endif
                     </figure>
                     <div class="group-hover:opacity-0  absolute top-6 z-10 left-6 duration-200 transition-all ease-in-out">
@@ -141,9 +148,11 @@
                                         {{ $destination['trips_count'] }} tours
                                     </p>
                                 @endif
-                                <a href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}"
-                                    class="inline-block rounded-lg py-[7px] px-6  group  text-[rgb(var(--white-color))]    font-medium transition-all mt-4  bg-gradient-custom">View
-                                    All Tours</a>
+                               
+                                    <x-button class="inline-block py-[7px] px-6 mt-4" link="true" href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}">
+                                        View
+                                    All Tours
+                                    </x-button>
                             </div>
                         </div>
                     </div>
@@ -152,7 +161,7 @@
         </div>
     </div>
     <div class="md:mt-16 mt-6 text-center">
-        <div class="loader w-20 text-[rgb(var(--primary-color-100))] mx-auto"></div>
-        <div class="loader-text mx-auto mt-5"></div>
+        {{-- <div class="loader w-20 text-[rgb(var(--primary-color-100))] mx-auto"></div>
+        <div class="loader-text mx-auto mt-5"></div> --}}
     </div>
 @endsection

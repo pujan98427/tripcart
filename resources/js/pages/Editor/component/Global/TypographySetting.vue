@@ -21,14 +21,6 @@ const dimensionUnits = ref({
         type: "px",
         text: "PX",
     },
-    em: {
-        type: "em",
-        text: "EM",
-    },
-    rem: {
-        type: "rem",
-        text: "REM",
-    },
 });
 
 const typographySettings = ref({
@@ -75,7 +67,7 @@ const typographySettings = ref({
                     type: "slider",
                     text: "Font Size",
                     unit: "px",
-                    value: 18,
+                    value: 48,
                 },
             },
             h2: {
@@ -88,7 +80,7 @@ const typographySettings = ref({
                     type: "slider",
                     text: "Font Size",
                     unit: "px",
-                    value: 18,
+                    value: 40,
                 },
             },
             h3: {
@@ -101,7 +93,7 @@ const typographySettings = ref({
                     type: "slider",
                     text: "Font Size",
                     unit: "px",
-                    value: 18,
+                    value: 32,
                 },
             },
             h4: {
@@ -114,7 +106,7 @@ const typographySettings = ref({
                     type: "slider",
                     text: "Font Size",
                     unit: "px",
-                    value: 18,
+                    value: 24,
                 },
             },
             h5: {
@@ -127,7 +119,7 @@ const typographySettings = ref({
                     type: "slider",
                     text: "Font Size",
                     unit: "px",
-                    value: 18,
+                    value: 22,
                 },
             },
             h6: {
@@ -140,7 +132,7 @@ const typographySettings = ref({
                     type: "slider",
                     text: "Font Size",
                     unit: "px",
-                    value: 18,
+                    value: 20,
                 },
             },
         },
@@ -162,10 +154,9 @@ const emits = defineEmits(["updateTypographySettings"]);
 
 watch(typographySettings, (updatedData) => {
     if (updatedData) {
-        console.log("single");
         emits("updateTypographySettings", typographySettings.value);
     }
-});
+}, { deep: true });
 
 async function getSetting() {
     try {
@@ -191,7 +182,7 @@ async function saveSetting() {
 </script>
 
 <template>
-    <div class="relative">
+    <div class="relative pb-24">
         <template
             v-for="(setting, parentKey) in typographySettings"
             :key="parentKey"
@@ -249,7 +240,7 @@ async function saveSetting() {
                         <div
                             v-numericOnly
                             class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
-                            contenteditable="true"
+                            contenteditable="false"
                         >
                             {{ subSetting.value }}
                         </div>

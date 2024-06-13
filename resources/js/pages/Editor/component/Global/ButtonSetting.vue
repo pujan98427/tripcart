@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, ref, watch } from "vue";
+import { onMounted, ref, watch, onUnmounted } from "vue";
 import { ColorPicker } from "vue-color-kit";
 import {
     fetchGlobalSettings,
@@ -184,6 +184,36 @@ const defaultColors = [
     "#c7c7c7",
 ];
 
+const emitAfterClickOutside = (event) => {
+    if (
+        !event.target.closest(".selected-color") &&
+        !event.target.closest(".color-picker--wrapper")
+    ) {
+        for (let buttonType in buttonSettings.value.button_type_settings) {
+            for (let setting in buttonSettings.value.button_type_settings[
+                buttonType
+            ]) {
+                if (
+                    buttonSettings.value.button_type_settings[buttonType][
+                        setting
+                    ].type === "color_picker"
+                ) {
+                    buttonSettings.value.button_type_settings[buttonType][
+                        setting
+                    ].showColorPicker = false;
+                }
+            }
+        }
+    }
+};
+
+onMounted(() => {
+    window.addEventListener("click", emitAfterClickOutside, false);
+    getSetting();
+});
+onUnmounted(() => {
+    window.removeEventListener("click", emitAfterClickOutside, false);
+});
 onMounted(() => {
     getSetting();
 });

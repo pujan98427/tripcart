@@ -49,12 +49,6 @@ onUnmounted(() => {
 </template>
 
 <style>
-.scoll-to-top {
-    --scroll-to-top-bg: 42, 133, 255;
-    --scroll-to-top-size: 20px;
-    --scroll-to-top-right-offset: 40px;
-    --scroll-to-top-bottom-offset: 40px;
-}
 
 /* .slide-enter-active,
 .slide-leave-active {
