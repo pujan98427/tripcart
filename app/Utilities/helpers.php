@@ -144,7 +144,7 @@ if (!function_exists('currentSubscription')) {
 
 
 if (!function_exists('nextBill')) {
-    function nextBill($currentDate, $stripe_string, $priceKey)
+    function nextBill($currentDate, $stripe_string, $priceKey, $nextTime=false)
     {
         Stripe::setApiKey(env('STRIPE_SECRET'));
         $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
@@ -157,7 +157,9 @@ if (!function_exists('nextBill')) {
             $totalBillingDays = $ends_at->dayOfYear;
             $billingDays = $totalBillingDays - $currentDate->dayOfYear;
         }
-
+        if($nextTime){
+            $billingDays = ++$billingDays;
+        }
         $plan = $stripe->plans->retrieve($priceKey);
         $billPrice = $plan->amount;
 
