@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Actions\Fortify\ResetUserPassword;
 use App\Enums\UserType;
 use App\Http\Requests\Account\UpdateAgencyProfileRequest;
 use App\Http\Requests\Account\UpdateProfileRequest;
@@ -14,15 +15,20 @@ use App\Response\ApiResponse;
 use App\Http\Requests\PasswordUpdateRequest;
 use App\Http\Resources\InitialUserResource;
 use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Auth\Notifications\ResetPassword;
+use Illuminate\Auth\Passwords\PasswordBroker;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Mail\Message;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
-
+use Illuminate\Support\Facades\Password;
 class AuthController extends Controller
 {
     public function authUser(Request $request): JsonResource
@@ -203,13 +209,30 @@ class AuthController extends Controller
                 }
             }
 
-            $user = new UserResource($user);
+            $userData = new UserResource($user);
             DB::commit();
 
             // Send password reset email to user
-            $user->sendPasswordResetNotification($user->createToken('Password Reset')->token);
+//            $token = Password::getRepository()->create($user);
+            $token = app(PasswordBroker::class)->createToken($user);
+            $url = PasswordReset::createUrlUsing($token);
+            dd($url);
+            Mail::to($request->all()['email'])->send(new \App\Mail\ResetPassword($url));
+//            Mail::to($request->email)->send(new ResetPassword($user, $user->email, $user->getRememberToken());
 
-            return ApiResponse::successObject($user, $returnMessage, 200);
+
+
+//            Mail::send(['text' => 'mail.password-reset'], ['token' => $token], function (Message $message) use ($user) {
+//                $message->subject(config('app.name') . ' Password Reset Link');
+//                $message->to($user->email);
+//            });
+
+//            $credentials = ['email' => 'apple@gmail.com'];
+//            $response = Password::sendResetLink(['email' => $request->email], function (Message $message) {
+//                $message->subject('Password');
+//            });
+//dd($response);
+            return ApiResponse::successObject($userData, $returnMessage, 200);
         }
         catch (ModelNotFoundException|\Exception $exception){
             DB::rollBack();
