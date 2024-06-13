@@ -40,6 +40,8 @@
 @endsection
 @assets
 <link rel="stylesheet" href="{{ asset('noUiSlider/dist/nouislider.css') }}" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
     .noUi-target {
         --range-height: 8px;
@@ -70,7 +72,7 @@
 
 
     .noUi-connect {
-        background: var(--primary-color, #2A85FF);
+        background: rgb(var(--primary-color-100, #2A85FF));
         border-radius: var(--range-radius);
     }
 
@@ -110,6 +112,7 @@
     }
 </style>
 @livewire("show-master")
+@stack("styles")
 @endassets
 
 {{-- @extends('layouts.master') --}}
@@ -158,7 +161,7 @@
                                         <div class="pr-[18px] pl-[7px]">
                                             <div class="durationSlider" wire:ignore></div>
                                         </div>
-                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
+                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
                                             <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
                                             <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
 
@@ -184,7 +187,7 @@
                                     <div class="pr-[18px] pl-[7px]">
                                         <div class="priceSlider" wire:ignore></div>
                                     </div>
-                                    <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
+                                    <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
                                         <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[0] : 0 }}</span>
                                         <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[1] : $maxPrice }}</span>
 
@@ -221,7 +224,7 @@
                                                                class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                     </span>
                                                     <label for="{{ $destination->slug }}"
-                                                           class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
+                                                           class=" ml-3 font-medium text-sm cursor-pointer">
                                                         {{ $destination->name }}
                                                     </label>
                                                 </div>
@@ -245,7 +248,7 @@
                                                                            class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                 </span>
                                                                 <label for="{{ $childDestination->slug }}"
-                                                                       class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
+                                                                       class=" ml-3 font-medium text-sm cursor-pointer">
                                                                     {{ $childDestination->name }}
                                                                 </label>
                                                             </div>
@@ -296,7 +299,7 @@
                                                            class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                 </span>
                                                 <label for="{{ $activity->slug }}"
-                                                       class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
+                                                       class=" ml-3 font-medium text-sm cursor-pointer">
                                                     {{ $activity->name }}
                                                 </label>
                                             </div>
@@ -316,7 +319,7 @@
                                                                class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                     </span>
                                                     <label for="{{ $activity->slug }}"
-                                                           class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
+                                                           class=" ml-3 font-medium text-sm cursor-pointer">
                                                         {{ $activity->name }}
                                                     </label>
                                                 </div>
@@ -359,7 +362,7 @@
                                                            class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                 </span>
                                                 <label for="{{ $difficultyLevel->slug }}"
-                                                       class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
+                                                       class=" ml-3 font-medium text-sm cursor-pointer">
                                                     {{ $difficultyLevel->title }}
                                                 </label>
                                             </div>
@@ -409,7 +412,7 @@
                                         <div class="bg-[rgb(var(--white-color))] pb-9 px-5 shadow-xl h-full small-scroll overflow-y-auto">
                                             <div
                                                 class="flex items-center pt-9 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]">
-                                                <button class="text-[rgb(var(--base-color-50))] remove-mobile-filter hover:text-[rgb(var(--base-color-100))]">
+                                                <button class="text-[rgb(var(--base-color-50))] remove-mobile-filter hover:">
                                                     <x-svgs.CrossSvg />
                                                 </button>
                                                 <h2 class="text-lg font-medium">Sort & Filter</h2>
@@ -438,7 +441,7 @@
                                                                 <div class="durationSlider" wire:ignore></div>
 
                                                             </div>
-                                                            <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
+                                                            <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
                                                                 <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
                                                                 <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
 
@@ -468,7 +471,7 @@
                                                         <div class="pr-[18px] pl-[7px]">
                                                             <div class="priceSlider" wire:ignore></div>
                                                         </div>
-                                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold text-base-80 ">
+                                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
                                                             <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[0] : 0 }}</span>
                                                             <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[1] : $maxPrice }}</span>
                                                         </div>
@@ -507,7 +510,7 @@
                                                                                 class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                         </span>
                                                                         <label for="{{ $destination->slug }}-mobile"
-                                                                               class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
+                                                                               class=" ml-3 font-medium text-sm cursor-pointer">
                                                                             {{ $destination->name }}
                                                                         </label>
                                                                     </div>
@@ -534,7 +537,7 @@
                                                                                     </span>
                                                                                     <label
                                                                                         for="{{ $childDestination->slug }}-mobile"
-                                                                                        class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
+                                                                                        class=" ml-3 font-medium text-sm cursor-pointer">
                                                                                         {{ $childDestination->name }}
                                                                                     </label>
                                                                                 </div>
@@ -576,7 +579,7 @@
                                                                                class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                     </span>
                                                                     <label for="{{ $activity->slug }}-mobile"
-                                                                           class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
+                                                                           class=" ml-3 font-medium text-sm cursor-pointer">
                                                                         {{ $activity->name }}
                                                                     </label>
                                                                 </div>
@@ -615,7 +618,7 @@
                                                                             class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                     </span>
                                                                     <label for="{{ $difficultyLevel->slug }}-mobile"
-                                                                           class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
+                                                                           class=" ml-3 font-medium text-sm cursor-pointer">
                                                                         {{ $difficultyLevel->title }}
                                                                     </label>
                                                                 </div>
@@ -868,11 +871,11 @@
                                                             </div>
                                                         </div>
                                                     @endif
-                                                    <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
-                                                       class="mt-4 block w-full text-center py-2.5 group rounded-lg border-2
-                                                       text-[rgb(var(--button-font-color))] bg-[rgb(var(--button-bg-color))] border-[rgb(var(--button-border-color))] hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))] hover:border-[rgb(var(--button-hover-border-color))] font-medium transition-all
-                                                ">
-                                                        View Details</a>
+                                                  
+
+                                                        <x-button class="mt-4 block py-2.5 text-center" link="true" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}">
+                                                            View Details
+                                                        </x-button>
                                                 </div>
                                             </div>
                                         </div>

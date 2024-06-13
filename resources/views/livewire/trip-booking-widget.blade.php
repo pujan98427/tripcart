@@ -46,10 +46,12 @@
         </li>
         {{-- @endfor --}}
     </ul>
-    <a  href='#availability' class="rounded-lg py-3 w-full px-4 mt-6 lg:uppercase capitalize  inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group  border-2 text-[rgb(var(--button-font-color))] bg-[rgb(var(--button-bg-color))] border-[rgb(var(--button-border-color))] hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))] hover:border-[rgb(var(--button-hover-border-color))] font-medium transition-all   ">
+    <x-button link="true" href="#availability" class=" py-3 w-full px-4 mt-6 lg:uppercase inline-block text-center capitalize whitespace-nowrap max-[1024px]:mt-5">
         Choose your date
-    </a>
-    <x-button-primary-blue type="button" id="trip-inquire"
-                           class="rounded-lg py-3 w-full px-4 mt-4 lg:uppercase capitalize ">Inquire Now
-    </x-button-primary-blue>
+    </x-button>
+    <x-button type="button"  outline="true"   class="py-3 w-full px-4 mt-4 lg:uppercase capitalize">
+        Inquire Now
+    </x-button>
+ 
+
 </div>

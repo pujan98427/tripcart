@@ -45,14 +45,14 @@
         <span class="inline-flex items-center justify-center gap-2 mb-2">
             @foreach ($post->postCategories as $postCategory)
                 <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
-                   class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm
+                   class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm
                 font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{
                 $postCategory->title }}</a>
             @endforeach
         </span>
             <h1 class="text-48  ">{{ $post->title }}</h1>
             <div
-                class="mt-4 inline-flex items-center flex-col md:flex-row gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-40),1)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2">
+                class="mt-4 inline-flex items-center flex-col md:flex-row gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-80),0.4)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2">
                 @if ($post->author)
                     <span>
                 Written by: <a
@@ -134,7 +134,7 @@
         {{-- show author section if bio is available--}}
         @if($post->author && $post->author->bio)
             <div
-                class="bg-[rgb(var(--primary-color-10))] mt-12 rounded-2xl p-6  md:p-12  flex flex-col md:flex-row gap-4 md:gap-8 w-full">
+                class="bg-[rgba(var(--primary-color-100),0.1)] mt-12 rounded-2xl p-6  md:p-12  flex flex-col md:flex-row gap-4 md:gap-8 w-full">
                 <figure class='max-h-[284px] overflow-hidden mx-auto'>
                     @if($post->author->avatar)
                     <a href=""
@@ -160,7 +160,7 @@
                             <a
                                 target="_blank"
                                 href="{{ $post->author->facebook_link }}"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))]  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
                             >
                                 <x-svgs.FacebookSvg />
                             </a>
@@ -170,7 +170,7 @@
                             <a
                                 target="_blank"
                                 href="{{ $post->author->twitter_link }}"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))]  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
                             >
                                 <x-svgs.TwitterSvg />
                             </a>
@@ -180,7 +180,7 @@
                             <a
                                 target="_blank"
                                 href="{{ $post->author->linkedin_link }}"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))]  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
                             >
                                 <x-svgs.LinkedInSvg />
                             </a>
@@ -190,7 +190,7 @@
                             <a
                                 target="_blank"
                                 href="{{ $post->author->youtube_link }}"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))]  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
                             >
                                 <x-svgs.YoutubeSvg />
                             </a>
@@ -200,7 +200,7 @@
                             <a
                                 target="_blank"
                                 href="{{ $post->author->instagram_link }}"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))]  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
                             >
                                 <x-svgs.InstagramSvg />
                             </a>
@@ -248,7 +248,7 @@
                             <span class="inline-flex items-center gap-2">
                                  @foreach ($post->postCategories as $postCategory)
                                     <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
-                                       class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
+                                       class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
                                 @endforeach
                             </span>
                             </div>

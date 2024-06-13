@@ -49,7 +49,7 @@ watch(props, () => {
         {{ props.style_settings[3]?props.style_settings[3].value:'' }}
     </component>
     <div  class="m-[var(--section-spacing)] relative about-section" :alignment="styles.imageAlignment">
-        <div class="bg-primary-10 mx-5 rounded-[32px] py-6 md:py-14">
+        <div class="bg-[rgba(var(--primary-color-100),0.1)] mx-5 rounded-[32px] py-6 md:py-14">
             <div
                 class="container-1320 mx-auto flex items-center about-section-alignment  gap-10 md:gap-24"
             >
@@ -57,7 +57,7 @@ watch(props, () => {
                     <h2 class="text-[clamp(28px,45.07vw,_var(--titleFontSize))]/[1.3]">
                         {{props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value ? props.layout_settings[3].value : " Embark on Your Next Adventure: Where Every Journey Begins!"}}
                     </h2>
-                    <div class="space-y-6 mt-6 text-base-80 text-lg">
+                    <div class="space-y-6 mt-6  text-lg">
                         <p v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value">{{props.layout_settings[4].value}}</p>
                         <div v-else>
                             <p class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]">
@@ -76,8 +76,8 @@ watch(props, () => {
                             props.style_settings[1] &&
                             props.style_settings[1].value &&
                             props.style_settings[1].value == 'filled'
-                            ? 'text-white bg-gradient-custom'
-                            : 'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100'
+                            ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
+                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
                         "
                     >{{props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value ? props.layout_settings[5].value : "Plan Your Trip"}}</a
                     >
