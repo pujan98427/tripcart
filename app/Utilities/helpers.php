@@ -7,6 +7,7 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Schema;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
+use Illuminate\Support\Str;
 
 if (!function_exists('issetVal')) {
     function issetVal($check)
@@ -15,6 +16,12 @@ if (!function_exists('issetVal')) {
             return $check ? $check : '';
         }
         return '';
+    }
+}
+if (!function_exists('slug')) {
+    function slug($title='')
+    {
+        return $title?Str::slug($title):'';
     }
 }
 if (!function_exists('defaultHeaderLink')) {
@@ -72,10 +79,14 @@ if (!function_exists('isDomain')) {
 }
 
 if (!function_exists('agency')) {
-    function agency()
+    function agency($field = '')
     {
         if (Schema::hasTable('agencies')) {
-            return Agency::filterByDomain()->first();
+            $agency = Agency::filterByDomain()->first();
+            if ($field) {
+                return $agency->$field;
+            }
+            return $agency;
         }
     }
 }
