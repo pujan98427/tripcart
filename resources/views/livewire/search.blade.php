@@ -72,7 +72,7 @@
 
 
     .noUi-connect {
-        background: var(--primary-color, #2A85FF);
+        background: rgb(var(--primary-color-100, #2A85FF));
         border-radius: var(--range-radius);
     }
 
@@ -224,7 +224,7 @@
                                                                class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                     </span>
                                                     <label for="{{ $destination->slug }}"
-                                                           class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
+                                                           class=" ml-3 font-medium text-sm cursor-pointer">
                                                         {{ $destination->name }}
                                                     </label>
                                                 </div>
@@ -248,7 +248,7 @@
                                                                            class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                 </span>
                                                                 <label for="{{ $childDestination->slug }}"
-                                                                       class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
+                                                                       class=" ml-3 font-medium text-sm cursor-pointer">
                                                                     {{ $childDestination->name }}
                                                                 </label>
                                                             </div>
@@ -299,7 +299,7 @@
                                                            class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                 </span>
                                                 <label for="{{ $activity->slug }}"
-                                                       class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
+                                                       class=" ml-3 font-medium text-sm cursor-pointer">
                                                     {{ $activity->name }}
                                                 </label>
                                             </div>
@@ -319,7 +319,7 @@
                                                                class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                     </span>
                                                     <label for="{{ $activity->slug }}"
-                                                           class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
+                                                           class=" ml-3 font-medium text-sm cursor-pointer">
                                                         {{ $activity->name }}
                                                     </label>
                                                 </div>
@@ -362,7 +362,7 @@
                                                            class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                 </span>
                                                 <label for="{{ $difficultyLevel->slug }}"
-                                                       class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
+                                                       class=" ml-3 font-medium text-sm cursor-pointer">
                                                     {{ $difficultyLevel->title }}
                                                 </label>
                                             </div>
@@ -412,7 +412,7 @@
                                         <div class="bg-[rgb(var(--white-color))] pb-9 px-5 shadow-xl h-full small-scroll overflow-y-auto">
                                             <div
                                                 class="flex items-center pt-9 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]">
-                                                <button class="text-[rgb(var(--base-color-50))] remove-mobile-filter hover:text-[rgb(var(--base-color-100))]">
+                                                <button class="text-[rgb(var(--base-color-50))] remove-mobile-filter hover:">
                                                     <x-svgs.CrossSvg />
                                                 </button>
                                                 <h2 class="text-lg font-medium">Sort & Filter</h2>
@@ -510,7 +510,7 @@
                                                                                 class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                         </span>
                                                                         <label for="{{ $destination->slug }}-mobile"
-                                                                               class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
+                                                                               class=" ml-3 font-medium text-sm cursor-pointer">
                                                                             {{ $destination->name }}
                                                                         </label>
                                                                     </div>
@@ -537,7 +537,7 @@
                                                                                     </span>
                                                                                     <label
                                                                                         for="{{ $childDestination->slug }}-mobile"
-                                                                                        class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
+                                                                                        class=" ml-3 font-medium text-sm cursor-pointer">
                                                                                         {{ $childDestination->name }}
                                                                                     </label>
                                                                                 </div>
@@ -579,7 +579,7 @@
                                                                                class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                     </span>
                                                                     <label for="{{ $activity->slug }}-mobile"
-                                                                           class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
+                                                                           class=" ml-3 font-medium text-sm cursor-pointer">
                                                                         {{ $activity->name }}
                                                                     </label>
                                                                 </div>
@@ -618,7 +618,7 @@
                                                                             class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                                                                     </span>
                                                                     <label for="{{ $difficultyLevel->slug }}-mobile"
-                                                                           class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">
+                                                                           class=" ml-3 font-medium text-sm cursor-pointer">
                                                                         {{ $difficultyLevel->title }}
                                                                     </label>
                                                                 </div>
