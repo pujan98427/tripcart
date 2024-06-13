@@ -73,7 +73,7 @@ const updateFeatureStatus = (section, value) => {
                         ></div>
                         <EmptyCase v-if="isLoading" />
 
-                        <div v-if="!isLoading" class="grid gap-5 grid-cols-3">
+                        <div v-else class="grid gap-5 grid-cols-3">
                             <!-- //redirection -->
                             <div class="border border-base-30  rounded-lg">
                                 <div class="p-4">
