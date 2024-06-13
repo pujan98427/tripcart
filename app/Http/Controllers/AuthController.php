@@ -213,33 +213,10 @@ class AuthController extends Controller
             DB::commit();
 
             // Send password reset email to user
-//            $token = Password::getRepository()->create($user);
-//            $token = app(PasswordBroker::class)->createToken($user);
-//            $url = PasswordReset::createUrlUsing($token);
-//            dd($url);
-//            Mail::to($request->all()['email'])->send(new \App\Mail\ResetPassword($url));
-////            Mail::to($request->email)->send(new ResetPassword($user, $user->email, $user->getRememberToken());
-//
-//            $resetLink = url('/password/reset', $token) . '?email=' . urlencode($request->email);
-//
-//            // Send the reset link via email
-//            Mail::send('emails.password_reset', ['resetLink' => $resetLink], function ($message) use ($request) {
-//                $message->to($request->email);
-//                $message->subject('Password Reset Request');
-//            });
+            $token = 'asdfdsfdsafdfa';
+            $user->sendPasswordResetNotification($authUser, $agency, $token);
+//            Password::sendResetLink($request->only('email'));
 
-
-
-//            Mail::send(['text' => 'mail.password-reset'], ['token' => $token], function (Message $message) use ($user) {
-//                $message->subject(config('app.name') . ' Password Reset Link');
-//                $message->to($user->email);
-//            });
-
-            $credentials = ['email' => 'apple@gmail.com'];
-            $response = Password::sendResetLink(['email' => $request->email], function (Message $message) {
-                $message->subject('Password');
-            });
-//dd($response);
             return ApiResponse::successObject($userData, $returnMessage, 200);
         }
         catch (ModelNotFoundException|\Exception $exception){

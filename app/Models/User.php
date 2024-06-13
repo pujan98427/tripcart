@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\UserType;
+use App\Notifications\PasswordReset;
 use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -201,8 +202,8 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasOne(Feature::class);
     }
 
-//    public function sendPasswordResetNotification($token)
-//    {
-//        $this->notify(new App\Notifications\CustomResetPasswordNotification($token));
-//    }
+    public function sendPasswordResetNotification($authUser, $agency, $token)
+    {
+        $this->notify(new PasswordReset($authUser, $agency, $token));
+    }
 }
