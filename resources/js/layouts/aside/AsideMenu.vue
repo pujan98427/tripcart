@@ -12,272 +12,222 @@ import BuilderSvg from "@/svgs/BuilderSvg.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import TripSvg from "@/svgs/TripSvg.vue";
 import PinSvg from "@/svgs/PinSvg.vue";
-import { ref } from "vue";
+import { shallowRef } from "vue";
 import FileCheckSvg from "@/svgs/FileCheckSvg.vue";
 import PuzzlePieceSvg from "@/svgs/PuzzlePieceSvg.vue";
-import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
-import { useRoute } from "vue-router";
 
-const menuItems = ref(
-    [
-        {
-            type: "LEVEL_1",
-            label: "Dashboard",
-            icon: DashboardSvg,
-            to: "/dashboard",
-            root: false,
-            permission: "travel_admin | travel_agent",
-        },
-        {
-            type: "LEVEL_2",
-            label: "Tour",
-            icon: TripSvg,
-            permission: "travel_admin | manage tours",
-            submenu: [
-                {
-                    label: "All Tours",
-                    icon: false,
-                    to: "/tours",
-                },
-                {
-                    label: "Add New",
-                    icon: false,
-                    to: "/tours/create",
-                },
-            ],
-        },
-        {
-            type: "LEVEL_1",
-            label: "Destinations",
-            icon: DestinationSvg,
-            to: "/destinations",
-            root: false,
-            permission: "travel_admin | travel_agent",
-        },
-        {
-            type: "LEVEL_1",
-            label: "Activities",
-            icon: ActivitiesSvg,
-            to: "/activities",
-            root: false,
-            permission: "travel_admin | travel_agent",
-        },
+const model = shallowRef([
+    {
+        items: [
+            {
+                label: "Dashboard",
+                icon: DashboardSvg,
+                to: "/dashboard",
+                root: false,
+                permission: "travel_admin | travel_agent",
+            },
+            {
+                label: "Tour",
+                icon: TripSvg,
+                permission: "travel_admin | manage tours",
+                items: [
+                    {
+                        label: "All Tours",
+                        icon: false,
+                        to: "/tours",
+                    },
+                    {
+                        label: "Add New",
+                        icon: false,
+                        to: "/tours/create",
+                    },
+                ],
+            },
+        ],
+    },
+    {
+        items: [
+            {
+                label: "Destinations",
+                icon: DestinationSvg,
+                to: "/destinations",
+                root: false,
+                permission: "travel_admin | travel_agent"
+            },
+            {
+                label: "Activities",
+                icon: ActivitiesSvg,
+                to: "/activities",
+                root: false,
+                permission: "travel_admin | travel_agent"
+            },
+        ],
+    },
+    {
+        label: "",
+        items: [
+            {
+                label: "Tour Settings",
+                icon: SettingSvg,
+                permission: "travel_admin | manage tours",
+                items: [
+                    {
+                        label: "SEO",
+                        icon: false,
+                        to: "/trip/settings/seo",
+                    },
+                    {
+                        label: "Tour Info",
+                        icon: false,
+                        to: "/tour/settings/info",
+                    },
+                    {
+                        label: "Difficulty Level",
+                        icon: false,
+                        to: "/trip/settings/difficulties",
+                    },
+                    {
+                        label: "Pricing Category",
+                        icon: false,
+                        to: "/trip/settings/price-categories",
+                    },
+                    {
+                        label: "Add-ons",
+                        icon: false,
+                        to: "/trip/settings/extra-services/index",
+                    },
+                    {
+                        label: "Notifications",
+                        icon: false,
+                        to: "/trip/settings/notifications",
+                    },
+                ],
+            },
 
-        {
-            type: "LEVEL_2",
-            label: "Tour Settings",
-            icon: SettingSvg,
-            permission: "travel_admin | manage tours",
-            submenu: [
-                {
-                    label: "SEO",
-                    icon: false,
-                    to: "/trip/settings/seo",
-                },
-                {
-                    label: "Tour Info",
-                    icon: false,
-                    to: "/tour/settings/info",
-                },
-                {
-                    label: "Difficulty Level",
-                    icon: false,
-                    to: "/trip/settings/difficulties",
-                },
-                {
-                    label: "Pricing Category",
-                    icon: false,
-                    to: "/trip/settings/price-categories",
-                },
-                {
-                    label: "Add-ons",
-                    icon: false,
-                    to: "/trip/settings/extra-services/index",
-                },
-                {
-                    label: "Notifications",
-                    icon: false,
-                    to: "/trip/settings/notifications",
-                },
-            ],
-        },
+            {
+                label: "Booking",
+                icon: BookingSvg,
+                to: "/bookings",
+                permission: "travel_admin | travel_agent"
+            },
+            {
+                label: "Navigation",
+                icon: NavigationSvg,
+                to: "/navigations",
+                permission: "travel_admin | travel_agent"
+            },
+            {
+                label: "Currency",
+                icon: DashboardSvg,
+                to: "/tour/currency",
+                permission: "travel_admin | travel_agent"
+            },
+            {
+                label: "Account Setting",
+                icon: SettingSvg,
+                to: "/account/personal-info",
+                permission: "travel_admin | travel_agent"
+            },
+        ],
+    },
+    {
+        label: "Admin Center",
+        icon: DashboardSvg,
+        items: [
+            {
+                label: "Integration",
+                icon: IntegrationSvg,
+                to: "/integration",
+                permission: "travel_admin | travel_agent"
+            },
 
-        {
-            type: "LEVEL_1",
-            label: "Booking",
-            icon: BookingSvg,
-            to: "/bookings",
-            root: false,
-            permission: "travel_admin | travel_agent",
-        },
-        {
-            type: "LEVEL_1",
-            label: "Navigation",
-            icon: NavigationSvg,
-            to: "/navigations",
-            root: false,
-            permission: "travel_admin | travel_agent",
-        },
-        {
-            type: "LEVEL_1",
-            label: "Currency",
-            icon: DashboardSvg,
-            to: "/tour/currency",
-            root: false,
-            permission: "travel_admin | travel_agent",
-        },
-        {
-            type: "LEVEL_1",
-            label: "Account Setting",
-            icon: SettingSvg,
-            to: "/account/personal-info",
-            root: false,
-            permission: "travel_admin | travel_agent",
-        },
+            {
+                label: "Appearance",
+                icon: AppearanceSvg,
+                permission: "travel_admin | travel_agent",
+            },
+            {
+                label: " Builder",
+                icon: BuilderSvg,
+                to: "/editor",
+                permission: "travel_admin |travel_agent",
+            },
+            {
+                label: "Media",
+                icon: MediaSvg,
+                to: "/media",
+                permission: "travel_admin | travel_agent",
+            },
+            {
+                label: "Pages",
+                icon:  FileCheckSvg,
+                permission: "manage pages | travel_admin",
+                items: [
+                    {
+                        label: "All Pages",
+                        icon: false,
+                        to: "/blog-page",
+                    },
+                    {
+                        label: "Add New Page",
+                        icon: false,
+                        to: "/blog-page/create",
+                    },
 
-        {
-            type: "HEADER",
-            label: "Admin Center",
-        },
+                ],
+            },
 
-        {
-            type: "LEVEL_1",
-            label: "Integration",
-            icon: IntegrationSvg,
-            to: "/integration",
-            root: false,
-            permission: "travel_admin | travel_agent",
-        },
+            {
+                label: "Posts",
+                icon:  PinSvg,
+                permission: "manage posts | travel_admin",
+                items: [
 
-        {
-            type: "LEVEL_1",
-            label: "Appearance",
-            icon: AppearanceSvg,
-            to: "/",
-            root: false,
-            permission: "travel_admin | travel_agent",
-        },
+                    {
+                        label: "All Posts",
+                        icon: false,
+                        to: "/post",
+                    },
+                    {
+                        label: "Add New Post",
+                        icon: false,
+                        to: "/post/create",
+                    },
+                    {
+                        label: "Categories",
+                        icon: false,
+                        to: "/post-category",
+                    },
+                ],
+            },
+            {
+                label: "Features",
+                icon: PuzzlePieceSvg,
+                to: "/features",
+                permission: "travel_admin | travel_agent",
+            },
 
-        {
-            type: "LEVEL_1",
-            label: "Builder",
-            icon: BuilderSvg,
-            to: "/editor",
-            root: false,
-            permission: "travel_admin | travel_agent",
-        },
 
-        {
-            type: "LEVEL_1",
-            label: "Media",
-            icon: MediaSvg,
-            to: "/media",
-            root: false,
-            permission: "travel_admin | travel_agent",
-        },
 
-        {
-            type: "LEVEL_2",
-            label: "Pages",
-            icon: FileCheckSvg,
-            permission: "manage pages | travel_admin",
-            submenu: [
-                {
-                    label: "All Pages",
-                    icon: false,
-                    to: "/blog-page",
-                },
-                {
-                    label: "Add New Page",
-                    icon: false,
-                    to: "/blog-page/create",
-                },
-            ],
-        },
-
-        {
-            type: "LEVEL_2",
-            label: "Posts",
-            icon: PinSvg,
-            permission: "manage pages | travel_admin",
-            submenu: [
-                {
-                    label: "All Posts",
-                    icon: false,
-                    to: "/post",
-                },
-                {
-                    label: "Add New Post",
-                    icon: false,
-                    to: "/post/create",
-                },
-                {
-                    label: "Categories",
-                    icon: false,
-                    to: "/post-category",
-                },
-            ],
-        },
-
-        {
-            type: "LEVEL_1",
-            label: "Features",
-            icon: PuzzlePieceSvg,
-            to: "/features",
-            root: false,
-            permission: "travel_admin | travel_agent",
-        },
-    ]);
-
-const route = useRoute();
-const checkActiveRoute = (item) => {
-    return route.path === item.to;
-};
+        ],
+    },
+]);
 </script>
 
 <template>
-    <div class="aside-overlay w-[282px] bg-[#EEF4F9] fixed top-0 z-[1] left-0 bottom-0"></div>
+    <div
+        class="aside-overlay w-[282px] bg-[#EEF4F9] fixed top-0 z-[1] left-0 bottom-0"
+    ></div>
     <aside class="d-menu min-w-[282px] w-[282px] bg-[#EEF4F9] fixed top-0 z-[9998]">
         <div class="h-screen overflow-y-auto small-scroll">
             <ul class="py-28 pb-10 d-menu-list mx-4">
-                <template v-for="(item, index) in menuItems" :key="index">
-
-                    <!--/HEADER-->
-                    <li class="menu-separator">
-                        <div v-if="item.type === 'HEADER'" class="layout-menuitem-root-text font-semibold px-3 py-2.5 text-sm text-primary-100 uppercase">
-                            {{ item.label }}
-                        </div>
-                    </li>
-
-                    <!--Level 1-->
-                    <li class="d-menu-list-content  cursor-pointer font-semibold text-sm text-base-70 hyphen ">
-                        <router-link v-if="item.type === 'LEVEL_1'"
-                                     class=" bg-primary-20 text-primary-100 flex items-center relative gap-4 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-20 group">
-                        <span class="inline-flex items-center gap-3">
-                            <component v-bind:is="item.icon" class="text-base-50 group-hover:text-primary-100"></component>
-                            <span class="layout-menuitem-text">{{ item.label }}</span>
-                        </span>
-
-                        </router-link>
-                    </li>
-
-
-
-
-                    <!--Level 2-->
-                    <li class="d-menu-list-content relative cursor-pointer font-semibold text-sm text-base-70 hyphen ">
-                        <a v-if="item.type === 'LEVEL_2'" class="flex items-center justify-between transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-20 group"
-                           href="item.url"
-                           tabindex="0">
-                        <span class="inline-flex items-center gap-3">
-                            <component v-bind:is="item.icon" class="text-base-50 group-hover:text-primary-100"></component>
-                            <span class="layout-menuitem-text">{{ item.label }}</span>
-                        </span>
-                            <span class="d-menu-toggle layout-submenu-toggler text-base-50 group-hover:text-primary-100">
-                            <ChevronDownSvg />
-                        </span>
-                        </a>
-                    </li>
+                <template v-for="(item, i) in model" :key="item">
+                    <app-menu-item
+                        v-if="!item.separator"
+                        :index="i"
+                        :item="item"
+                    ></app-menu-item>
+                    <li v-if="item.separator" class="menu-separator"></li>
                 </template>
             </ul>
         </div>
