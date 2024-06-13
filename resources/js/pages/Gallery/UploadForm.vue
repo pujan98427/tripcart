@@ -3,9 +3,9 @@ import UploadSvg from "@/svgs/UploadSvg.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import axios from "axios";
-import { reactive, ref } from "vue";
+import { ref } from "vue";
 import { useGalleryStore } from "@/store/gallery.store.ts";
-import { createToaster } from "@/toast";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 const props = defineProps({
     selectMultiple: {
@@ -16,19 +16,18 @@ const props = defineProps({
     }
 });
 const filesArray = ref([]);
-const progressArray = reactive([]);
-const cancelArray = reactive([]);
-const canceledIndex = reactive([]);
-let uploadErrors = reactive([]);
-let uploadedImages = reactive([]);
+const progressArray = ref([]);
+const cancelArray = ref([]);
+const canceledIndex = ref([]);
+let uploadErrors = ref([]);
+let uploadedImages = ref([]);
 const imageUrls = ref([]);
 const ImageValidationErrors = ref({});
-const upload_in_progress = ref(false);
+const uploadSubmitting = ref(false);
 const growth = ref(0);
 const fileInput = ref(null);
 
 const store = useGalleryStore();
-const toast = createToaster();
 
 const emits = defineEmits(["fileUploaded"]);
 const dropImagesGallery = ($event) => {
@@ -48,10 +47,10 @@ function imageDrop(event) {
 }
 
 function cancelUpload(index) {
-    if (cancelArray[index]) {
-        canceledIndex.push(index);
-        cancelArray[index].cancel("Upload canceled by user."); // Cancel the ongoing Axios request
-        cancelArray[index] = null; // Reset the cancelTokenSource
+    if (cancelArray.value[index]) {
+        canceledIndex.value.push(index);
+        cancelArray.value[index].cancel("Upload canceled by user."); // Cancel the ongoing Axios request
+        cancelArray.value[index] = null; // Reset the cancelTokenSource
     }
 }
 
@@ -69,18 +68,20 @@ function formatBytes(bytes) {
 }
 const uploadFilesInGallery = async () => {
     try{
-        uploadErrors = [];
+        uploadErrors.value = [];
+        uploadedImages.value = [];
+        uploadSubmitting.value = true;
         const requests = filesArray.value.map(async (file, index) => {
             if (file.size > 2097152) {
-                uploadErrors[index] = "File size too large. Max size is 2MB.";
+                uploadErrors.value[index] = "File size too large. Max size is 2MB.";
                 return;
             }
             let cancelTokenSource = axios.CancelToken.source();
-            cancelArray[index] = cancelTokenSource;
+            cancelArray.value[index] = cancelTokenSource;
             const formData = { images: [file] };
             let config = {
                 onUploadProgress: function(progressEvent) {
-                    progressArray[index] = Math.round((progressEvent.loaded * 100) / progressEvent.total);
+                    progressArray.value[index] = Math.round((progressEvent.loaded * 100) / progressEvent.total);
                 },
                 headers: { "Content-Type": "multipart/form-data" },
                 cancelToken: cancelTokenSource.token
@@ -89,18 +90,19 @@ const uploadFilesInGallery = async () => {
             try {
                 const response = await store.dispatchUploadGalleryImages(formData, config);
                 if(response){
-                    uploadedImages.push(response.data.data);
+                    uploadedImages.value.push(response.data.data);
                 }
             } catch (error) {
-                uploadErrors[index] = error.response.data.message;
+                progressArray.value[index] = 0;
+                uploadErrors.value[index] = error.response.data.message;
             }
         });
 
         Promise.all(requests).then(async () => {
             await store.dispatchGetGalleryImages();
             ImageValidationErrors.value = {};
-            // toast.success("Upload complete.");
-            emits("fileUploaded", uploadedImages);
+            emits("fileUploaded", uploadedImages.value);
+            uploadSubmitting.value = false;
         });
     }catch (error){
         console.log("Error uploading files", error.message);
@@ -113,7 +115,6 @@ const previewImagesGallery = () => {
 };
 
 const previewImages = () => {
-    upload_in_progress.value = true;
     const files = fileInput.value.files;
     growth.value = Math.ceil(100/files.length);
     imageUrls.value = [];
@@ -132,12 +133,13 @@ const previewImages = () => {
     <form @submit.prevent="uploadFilesInGallery">
         <div class="">
             <div class="mt-8">
-                <input id="gallery-upload" ref="fileInput" type="file" name="gallery-upload" accept="image/*" style="display: none" :multiple="props.selectMultiple" @change="previewImagesGallery" />
+                <input :disabled="uploadSubmitting" id="gallery-upload" ref="fileInput" type="file" name="gallery-upload" accept="image/*" style="display: none" :multiple="props.selectMultiple" @change="previewImagesGallery" />
 
                 <label for="gallery-upload" @dragover.prevent="() => {}"
                        @dragleave.prevent="() => {}" @drop.prevent="dropImagesGallery($event)">
-                    <div class="rounded-lg py-6 py-14 cursor-pointer text-center border border-base-30 w-full">
-                        <span class="inline-block text-center text-primary-100"><UploadSvg /></span>
+                    <div  class="rounded-lg py-6 py-14 cursor-pointer text-center border border-base-30 w-full">
+                        <span v-if="uploadSubmitting" class="inline-block text-center text-primary-100"><SpinnerSvg1/></span>
+                        <span v-else class="inline-block text-center text-primary-100"><UploadSvg /></span>
                         <p class="text-sm mt-3">
                             <span class="font-semibold text-primary-100">Click to upload</span>
                             or drag and drop
@@ -145,6 +147,7 @@ const previewImages = () => {
                         <p class="text-xs mt-1">PNG, JPG, Max upload size 2MB.</p>
                     </div>
                 </label>
+
             </div>
             <template v-if="imageUrls.length > 0">
                 <ul class="mt-4 space-y-6">

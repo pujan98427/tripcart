@@ -5,7 +5,7 @@ import TripAside from "@/pages/Trips/nav/TripAside.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
-import { computed, ref, defineAsyncComponent } from "vue";
+import { computed,onMounted,onUnmounted, ref, defineAsyncComponent } from "vue";
 import { onBeforeRouteLeave, useRouter } from "vue-router";
 import TripGeneralSetting from "./TripGeneralSetting.vue";
 import GoBackButton from "./nav/GoBackButton.vue";
@@ -28,7 +28,7 @@ const {
 
 const authStore = useAuthStore();
 const tripStore = useTripStore();
-const { generalTrip } = storeToRefs(tripStore);
+const { generalTrip,tripCheckerStack } = storeToRefs(tripStore);
 
 const currentSection = ref<string>("GeneralSetting");
 const ProfileControl = ref<boolean>(true);
@@ -123,6 +123,11 @@ onBeforeRouteLeave(async (to, from, next) => {
 const goBack = (): void => {
     router.push({ name: "trips-list" });
 };
+
+onMounted(() => {
+    tripCheckerStack.value.slug='';
+    tripCheckerStack.value.is_published=false;
+});
 </script>
 <template>
     <Layout>

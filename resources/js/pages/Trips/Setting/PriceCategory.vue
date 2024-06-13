@@ -113,7 +113,6 @@ async function saveNewCategory(): void {
         categoryError.value.name = [];
         fetchPriceCategories();
     }catch (error) {
-        toast.error("Unable to create price category");
         if (error.response.status === 422) {
             categoryError.value = error.response.data.errors;
         }

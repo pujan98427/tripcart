@@ -51,7 +51,9 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-    createMapSetting({is_toster:false});
+    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+        createMapSetting({is_toster:false});
+    }
 });
 const checkIfTripExists = async (slug = "") => {
     try{
@@ -104,7 +106,7 @@ const createMapSetting = async (payload:any): void => {
         if(showToast){
             toast.success("Saved successfully");
         }
-        apiResource.keepHit('tour-map-update',{timeout:500,state:false})
+        apiResource.keepHit('tour-map-update',{timeout:1000,state:false})
     }catch (error) {
         validationError.value = error.response.data.errors;
         apiResource.keepHit('tour-map-update',{timeout:0,state:false})
@@ -297,7 +299,7 @@ const galleryDirective = reactive({
                                 </div>
                             </div>
                             <div class="mt-4">
-                                <div v-if="map.selectedImage" class="w-full h-[200px] group mx-auto relative">
+                                <div v-if="map.selectedImage" class="w-full group mx-auto relative">
                                     <div class="">
                                         <div class="mt-2">
                                             <div v-if="map.selectedImage" class="group mx-auto relative h-[198px] rounded-md overflow-hidden">
@@ -321,7 +323,6 @@ const galleryDirective = reactive({
                         </div>
                     </div>
                 </div>
-                <div class="border-b border-base-20 mt-6"></div>
             </div>
         </form>
 

@@ -119,7 +119,7 @@ class OAuthController extends Controller
             'refresh_token' => $user->refreshToken
         ]);
 
-        $currentUser->createAsStripeCustomer();
+        // $currentUser->createAsStripeCustomer();
         InitialResourceCreatorService::initialResourceCreate($currentUser);
 
         return $currentUser;

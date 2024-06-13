@@ -75,7 +75,7 @@ const createIncludeExcludes = async (payload:any): void => {
     } catch (error) {
         validationError.value = error.response.data.errors;
     }
-    apiResource.keepHit('tour-includes-update',{timeout:500,state:false})
+    apiResource.keepHit('tour-includes-update',{timeout:1000,state:false})
 };
 const checkIfTripExists = async (slug = "") => {
     try{
@@ -112,7 +112,9 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    createIncludeExcludes({is_toster:false});
+    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+        createIncludeExcludes({is_toster:false});
+    }
 });
 </script>
 <template>

@@ -42,7 +42,9 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    save({is_toster:false});
+    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+        save({is_toster:false});
+    }
 });
 interface InfoError {
     value?: Array<string>;
@@ -101,13 +103,9 @@ function save(payload:any): void {
         is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
         is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
     }
-    if (!useTrip.isTripSaved) {
-        toast.warning("Please save the tour first");
-        return;
-    }
     infoError.value = [];
     useTrip
-        .saveInfo(is_published)
+        .saveInfo()
         .then((response) => {
             if(is_updated){
                 emits("saved", "TripMapSetting");
@@ -116,7 +114,7 @@ function save(payload:any): void {
             }
             if (showToast) {                
                 toast.success("Infos saved successfully");
-                apiResource.keepHit('tour-info-update',{timeout:500,state:false})
+                apiResource.keepHit('tour-info-update',{timeout:1000,state:false})
             }
         })
         .catch((error) => {

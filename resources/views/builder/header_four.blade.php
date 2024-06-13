@@ -50,7 +50,7 @@
     <div class="bg-[rgb(var(--mainHeaderBackgroundColor))] py-4 lg:py-0">
         <div class="container-1320 mx-auto">
             <nav aria-label="Global" class="flex items-center justify-between">
-                <livewire:header.navigation :navigations="$navigations" :layout="$render_page"/>
+                <livewire:header.navigation   :navigations="$navigations" :layout="$render_page" />
                 <div class="hidden lg:flex items-center gap-8 text-lg">
                     <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
                 </div>

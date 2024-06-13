@@ -5,6 +5,7 @@ import mount from "./helpers/mount-component";
 const Api = (globalOptions = {}) => {
     return {
         show(message, options = {}) {
+            this.clear();
             let localOptions = { message, ...options };
             const c = mount(Toaster, {
                 props: { ...globalOptions, ...localOptions }

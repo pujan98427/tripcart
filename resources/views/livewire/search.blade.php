@@ -711,7 +711,7 @@
                                                             @if ($trip->galleries->count() >1)
                                                                 <!--Carousel controls - prev item-->
                                                                 <button
-                                                                    class="absolute bottom-0 left-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-[rgb(var(--white-color))] opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-[rgb(var(--white-color))] hover:no-underline hover:opacity-90 !bg-white hover:outline-none focus:text-[rgb(var(--white-color))] focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
+                                                                    class="absolute bottom-0 left-0 top-0 z-[1] flex w-[15%] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center  transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)]  hover:no-underline   hover:outline-none  focus:no-underline  focus:outline-none motion-reduce:transition-none"
                                                                     type="button"
                                                                     data-te-target="#carouselExampleCaptions{{$trip->id}}"
                                                                     data-te-slide="prev">
@@ -736,7 +736,7 @@
                                                                 </button>
                                                                 <!--Carousel controls - next item-->
                                                                 <button
-                                                                    class="!bg-white absolute bottom-0 right-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center text-[rgb(var(--white-color))] opacity-50 transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:text-[rgb(var(--white-color))] hover:no-underline hover:opacity-90 hover:outline-none focus:text-[rgb(var(--white-color))] focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
+                                                                    class=" absolute bottom-0 right-0 top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center !bg-transparent  transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:opacity-90 hover:outline-none  focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
                                                                     type="button"
                                                                     data-te-target="#carouselExampleCaptions{{$trip->id}}"
                                                                     data-te-slide="next">

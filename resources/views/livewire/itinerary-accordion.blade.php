@@ -102,10 +102,8 @@
         </div>
         @endif
         @endif
-    </div>
-@push('styles')
-<style>
-    .itineraryAccordion .location-icon::after {
+        <style>
+         .itineraryAccordion .location-icon::after {
     content: '';
     position: absolute;
     top: 0.375rem;
@@ -153,5 +151,6 @@
         left: -63px;
     }
 }
-</style>
-@endpush
+        </style>
+    </div>
+

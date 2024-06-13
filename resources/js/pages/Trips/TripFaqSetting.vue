@@ -103,10 +103,6 @@ function save(payload:any): void {
         is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
         is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
     }
-    if (!useTrip.isTripSaved) {
-        toast.warning("Please save the tour first");
-        return;
-    }
 
     // filtering the empty fields data of faqs and just saving the faqs and subtitles whose required field values are not empty
     faqs.value = faqs.value.filter((faq) => {
@@ -122,7 +118,7 @@ function save(payload:any): void {
     });
 
     useTrip
-        .saveFaq(is_published)
+        .saveFaq()
         .then((response) => {
             if (showToast) {
                 if(canEmit && is_updated){
@@ -137,7 +133,7 @@ function save(payload:any): void {
                 }
             }
             faqError.value = [];
-            apiResource.keepHit('tour-faq-update',{timeout:500,state:false})
+            apiResource.keepHit('tour-faq-update',{timeout:1000,state:false})
         })
         .catch((error) => {
             if (error.response.status === 422) {
@@ -206,7 +202,9 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    save({is_toster:false,is_emitable:false});
+    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+        save({is_toster:false,is_emitable:false});
+    }
 });
 
 function deleteFaq(index: number | string): void {

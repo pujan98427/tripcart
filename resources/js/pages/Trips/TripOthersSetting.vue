@@ -35,7 +35,9 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    updateOtherInfo({is_toster:false});
+    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+        updateOtherInfo({is_toster:false});
+    }
 });
 
 const checkIfTripExists = async (slug = "") => {
@@ -60,10 +62,6 @@ const updateOtherInfo = async (payload:any) => {
     apiResource.keepHit('tour-others-update',{timeout:0,state:true})
 
     let showToast = true;
-    if (!tripStore.isTripSaved) {
-        toast.warning("Please save the tour first");
-        return;
-    }
     try {
         const form = new FormData();
         form.append("other_info", JSON.stringify(generalTrip.value.other_info));
@@ -86,7 +84,7 @@ const updateOtherInfo = async (payload:any) => {
         if (showToast) {            
             toast.success("Saved successfully");
         }
-        apiResource.keepHit('tour-others-update',{timeout:500,state:false})
+        apiResource.keepHit('tour-others-update',{timeout:1000,state:false})
     } catch (error) {
         toast.error("Unable to save other info");
         apiResource.keepHit('tour-others-update',{timeout:0,state:false})

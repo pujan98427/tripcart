@@ -1,3 +1,4 @@
+
 <style>
     .desktop-menu ul {
         top: calc(100% + 20px);
@@ -24,11 +25,21 @@
         transition:
             top 0.35s ease,
             opacity 0.35s ease;
-    }
-    .desktop-menu ul ul {
-        left: 100%;
-        right: auto;
-        top: 100%;
+            }
+            .desktop-menu:not(.header_four) ul ul {
+              
+                left: 100%;
+                right: auto;
+            }
+            .desktop-menu ul ul {
+                top: 100%;
+                
+            }
+         
+     .desktop-menu.header_four ul ul {
+        right: -100%;
+        left: auto;
+        
     }
 
     .mobile-menu,
@@ -47,6 +58,10 @@
     .mobile-menu ul ul {
         margin-left: 15px;
         transition: max-height 0.3s ease-in-out;
+    }
+    .desktop-menu.header_four >li.has-children:hover > .sub-menu {
+        left: 0;
+        right: auto;
     }
 
     .mobile-menu li ul {
@@ -69,9 +84,8 @@
     }
 </style>
 <div>
-    <div class="hidden lg:flex lg:items-center lg:gap-x-8">
-        <div class="lg:flex lg:gap-x-8">
-            <ul class="lg:flex lg:gap-x-8 desktop-menu">
+    <div class="hidden  lg:block " >
+            <ul class="lg:flex desktop-menu  {{ $layout }} {{ $layout == "header_four" ? " " : "lg:gap-x-8" }}">
                 @foreach ($navigations as $navigation)
                     <li
                         class="relative group {{ count($navigation["links"]) ? "has-children" : "" }}"
@@ -142,6 +156,5 @@
                     </li>
                 @endforeach
             </ul>
-        </div>
     </div>
 </div>
