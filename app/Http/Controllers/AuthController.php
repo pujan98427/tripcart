@@ -214,11 +214,19 @@ class AuthController extends Controller
 
             // Send password reset email to user
 //            $token = Password::getRepository()->create($user);
-            $token = app(PasswordBroker::class)->createToken($user);
-            $url = PasswordReset::createUrlUsing($token);
-            dd($url);
-            Mail::to($request->all()['email'])->send(new \App\Mail\ResetPassword($url));
-//            Mail::to($request->email)->send(new ResetPassword($user, $user->email, $user->getRememberToken());
+//            $token = app(PasswordBroker::class)->createToken($user);
+//            $url = PasswordReset::createUrlUsing($token);
+//            dd($url);
+//            Mail::to($request->all()['email'])->send(new \App\Mail\ResetPassword($url));
+////            Mail::to($request->email)->send(new ResetPassword($user, $user->email, $user->getRememberToken());
+//
+//            $resetLink = url('/password/reset', $token) . '?email=' . urlencode($request->email);
+//
+//            // Send the reset link via email
+//            Mail::send('emails.password_reset', ['resetLink' => $resetLink], function ($message) use ($request) {
+//                $message->to($request->email);
+//                $message->subject('Password Reset Request');
+//            });
 
 
 
@@ -227,10 +235,10 @@ class AuthController extends Controller
 //                $message->to($user->email);
 //            });
 
-//            $credentials = ['email' => 'apple@gmail.com'];
-//            $response = Password::sendResetLink(['email' => $request->email], function (Message $message) {
-//                $message->subject('Password');
-//            });
+            $credentials = ['email' => 'apple@gmail.com'];
+            $response = Password::sendResetLink(['email' => $request->email], function (Message $message) {
+                $message->subject('Password');
+            });
 //dd($response);
             return ApiResponse::successObject($userData, $returnMessage, 200);
         }
