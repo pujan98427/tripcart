@@ -137,26 +137,6 @@ const defaultColors = [
                     <div
                         class="flex justify-between items-center gap-2 text-sm"
                     >
-                        <div v-for="(unit, index1) in dimensionUnits">
-                            <Input
-                                :id="index + unit.type"
-                                v-model="setting.unit"
-                                type="radio"
-                                class="text-center hidden"
-                                :value="unit.type"
-                                name="border_radius_unit"
-                            />
-                            <label
-                                :for="index + unit.type"
-                                class="rounded text-xs cursor-pointer"
-                                :class="
-                                    setting.unit === unit.type
-                                        ? 'text-blue-400'
-                                        : ''
-                                "
-                                >{{ unit.text }}</label
-                            >
-                        </div>
                     </div>
                 </div>
                 <div class="flex-1 flex gap-4 items-center mt-4">
@@ -172,7 +152,7 @@ const defaultColors = [
                         class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
                         contenteditable="true"
                     >
-                        {{ setting.value }}
+                        {{ setting.value }} {{ setting.unit }}
                     </div>
                 </div>
             </div>
