@@ -39,7 +39,7 @@
                         <p class="mt-2 text-lg">
                             {{ $post->short_description }}
                         </p>
-                        <a href="{{ route("page.show", ["slug" => $post->slug]) }}/" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group">
+                        <a href="{{ route("page.show", ["slug" => $post->slug]) }}/" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group">
                             {{
                             $layout_settings &&
                             $layout_settings[3] &&
