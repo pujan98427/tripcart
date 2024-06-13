@@ -205,6 +205,10 @@ class AuthController extends Controller
 
             $user = new UserResource($user);
             DB::commit();
+
+            // Send password reset email to user
+            $user->sendPasswordResetNotification($user->createToken('Password Reset')->token);
+
             return ApiResponse::successObject($user, $returnMessage, 200);
         }
         catch (ModelNotFoundException|\Exception $exception){
