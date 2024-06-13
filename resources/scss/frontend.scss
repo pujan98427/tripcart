@@ -1,6 +1,8 @@
 body {
     @apply  break-words;
+    word-break: break-word;
 }
+
 
 :is(h1,h2,h3,h4,h5,h6):not(.admin){
     font-family: var(--tripCart-heading-fontFamily, "Inter", "sans-serif");
