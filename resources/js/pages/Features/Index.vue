@@ -9,6 +9,8 @@ import CodeBrowserSvg from "@/svgs/CodeBrowserSvg.vue";
 import CssSvg from "@/svgs/CssSvg.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
+import EmptyCase from "@/components/EmptyCase.vue";
+
 import {
     getFeature,
     updateStatus,
@@ -16,6 +18,7 @@ import {
 import { createToaster } from "@/toast";
 
 const toast = createToaster();
+const isLoading = ref(true);
 const enabledFeatures = ref({
     redirection: true,
     custom_script: true,
@@ -31,6 +34,7 @@ async function getFeaturesStatus() {
     try {
         const response = await getFeature();
         enabledFeatures.value = response.data.is_feature_enabled;
+        isLoading.value = false;
     } catch (error) {}
 }
 
@@ -67,8 +71,9 @@ const updateFeatureStatus = (section, value) => {
                         <div
                             class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "
                         ></div>
+                        <EmptyCase v-if="isLoading" />
 
-                        <div class="grid gap-5 grid-cols-3">
+                        <div v-if="!isLoading" class="grid gap-5 grid-cols-3">
                             <!-- //redirection -->
                             <div class="border border-base-30  rounded-lg">
                                 <div class="p-4">
