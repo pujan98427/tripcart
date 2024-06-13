@@ -18,14 +18,6 @@ const dimensionUnits = ref({
         type: "px",
         text: "PX",
     },
-    em: {
-        type: "em",
-        text: "EM",
-    },
-    rem: {
-        type: "rem",
-        text: "REM",
-    },
 });
 const scrollToTopSettings = ref({
     enable_scroll_to_top: {
