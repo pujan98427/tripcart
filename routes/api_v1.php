@@ -206,7 +206,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
   Route::get('bookings', [BookingController::class, 'index']);
   Route::get('bookings/{slug}', [BookingController::class, 'show']);
-
+  Route::put('bookings/{slug}', [BookingController::class, 'update']);
 
   Route::prefix('page-seo-settings')->group(function () {
     Route::get('{seoableId}/{seoableType}', [PageSeoSettingController::class, 'show']);

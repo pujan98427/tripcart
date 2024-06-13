@@ -1,7 +1,7 @@
 <template>
-  <div>
-    <canvas :id="chartId"></canvas>
-  </div>
+    <div>
+        <canvas :id="chartId"></canvas>
+    </div>
 </template>
 
 <script setup>
@@ -11,7 +11,8 @@ import Chart from "chart.js/auto";
 const props = defineProps({
     chartId: String,
     data: Array,
-    labels: Array
+    labels: Array,
+    label: String
 });
 const chartId = computed(() => props.chartId);
 let chart = null;
@@ -37,7 +38,7 @@ function createChart() {
         data: {
             labels: props.labels,
             datasets: [{
-                label: "Booking",
+                label: props.label,
                 data: props.data,
                 fill: false,
                 borderColor: "rgb(75, 192, 192)",
@@ -60,7 +61,7 @@ function createChart() {
                     display: true,
                     title: {
                         display: true,
-                        text: "Bookings"
+                        text: props.label+"s"
                     }
                 }
             }
