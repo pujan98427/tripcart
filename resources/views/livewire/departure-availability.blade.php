@@ -32,7 +32,7 @@
                     $startDate = Carbon\Carbon::createFromFormat('Y-m-d H:i:s', $date["start"]["start_at"]);
                     $now = Carbon\Carbon::now()->format('Y-m-d H:i:s');
                     $diffInDays = $startDate->diffInDays($now);
-                    $cutoffTime = isset($cutOfDetail["cutoff_time"]) ? $cutOfDetail["cutoff_time"] : 0;
+                    $cutoffTime = isset($cutOfTime) ? $cutOfTime : 0;
                 ?>
                 @if ($diffInDays > $cutoffTime)
                 <div
