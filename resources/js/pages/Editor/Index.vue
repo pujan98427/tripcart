@@ -678,6 +678,13 @@ const updateButtonSettings = (buttonSetting) => {
 const updateScrollToTopSettings = (scrollToTopSetting) => {
     globalSettings.scroll_to_top_setting = scrollToTopSetting;
 };
+
+const getFormattedFontFamily = (font) => {
+    let fontSplit = font.split(',')[0];
+    fontSplit = fontSplit.replace(/ /g, '+');
+    return fontSplit;
+};
+
 watch(globalSettings, (newData) => {
     if (newData) {
         styles.colorSettings.brand.color =
@@ -786,6 +793,26 @@ watch(globalSettings, (newData) => {
             globalSettings?.typography_setting?.heading_font
                 ?.heading_type?.h6?.font_size?.value ?? 24;
     }
+    // Remove existing font links
+    const existingFontLinks = document.querySelectorAll('link[data-font-link]');
+        existingFontLinks.forEach(link => {
+        document.head.removeChild(link);
+    });
+
+    // Add new font links
+    const bodyFontLink = document.createElement("link");
+    bodyFontLink.type = "text/css";
+    bodyFontLink.rel = "stylesheet";
+    bodyFontLink.href = `https://fonts.googleapis.com/css2?family=${getFormattedFontFamily(styles.typographySetting.base_font.font_family.value)}&display=swap`;
+    bodyFontLink.setAttribute('data-font-link', 'body-font');
+    document.head.appendChild(bodyFontLink);
+
+    const headingFontLink = document.createElement("link");
+    headingFontLink.type = "text/css";
+    headingFontLink.rel = "stylesheet";
+    headingFontLink.href = `https://fonts.googleapis.com/css2?family=${getFormattedFontFamily(styles.typographySetting.heading_font.font_family.value)}&display=swap`;
+    headingFontLink.setAttribute('data-font-link', 'heading-font');
+    document.head.appendChild(headingFontLink);
 });
 </script>
 

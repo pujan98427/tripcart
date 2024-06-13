@@ -40,6 +40,8 @@
 @endsection
 @assets
 <link rel="stylesheet" href="{{ asset('noUiSlider/dist/nouislider.css') }}" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <style>
     .noUi-target {
         --range-height: 8px;
@@ -110,6 +112,7 @@
     }
 </style>
 @livewire("show-master")
+@stack("styles")
 @endassets
 
 {{-- @extends('layouts.master') --}}
