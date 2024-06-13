@@ -1,12 +1,13 @@
 body {
     @apply  break-words;
+    word-break: break-word;
 }
 
 :is(h1,h2,h3,h4,h5,h6):not(.admin,.text-white,.text-\[rgb\(var\(--white-color\)\)\]){
     @apply font-semibold;
     color: rgb(var(--base-color-100));
 }
-:is(h1,h2,h3,h4,h5,h6):not(.text-\[rgb\(var\(--white-color\)\)\]){
+:is(h1,h2,h3,h4,h5,h6){
     font-family: var(--tripCart-heading-fontFamily, "Inter", "sans-serif");
 
 }
