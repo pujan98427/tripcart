@@ -119,7 +119,7 @@ const changeeGlobalSettingTab = (tab) => {
             </span>
         </li>
         <div class="border-b border-base-30"></div>
-        <li
+        <!-- <li
             class="flex justify-between items-center cursor-pointer text-sm font-medium py-3.5 px-6 hover:bg-[#F1F1F1]"
             @click="changeeGlobalSettingTab('ButtonSetting')"
         >
@@ -132,7 +132,7 @@ const changeeGlobalSettingTab = (tab) => {
                 <ChevronRightSvg />
             </span>
         </li>
-        <div class="border-b border-base-30"></div>
+        <div class="border-b border-base-30"></div> -->
         <li
             class="flex justify-between items-center cursor-pointer text-sm font-medium py-3.5 px-6 hover:bg-[#F1F1F1]"
             @click="changeeGlobalSettingTab('ScrollToTopSetting')"
@@ -191,7 +191,7 @@ const changeeGlobalSettingTab = (tab) => {
                 @updateTypographySettings="updateTypographySettings"
             />
         </template>
-        <template v-else-if="currentSetting === 'ButtonSetting'">
+        <!-- <template v-else-if="currentSetting === 'ButtonSetting'">
             <li
                 class="flex justify-between items-center py-3 px-6 bg-base-10 border-b border-base-30 cursor-pointer"
                 @click="showSingleSetting"
@@ -209,7 +209,7 @@ const changeeGlobalSettingTab = (tab) => {
                 >
             </li>
             <ButtonSetting @updateButtonSettings="updateButtonSettings" />
-        </template>
+        </template> -->
         <template v-else-if="currentSetting === 'ScrollToTopSetting'">
             <li
                 class="flex justify-between items-center cursor-pointer py-3 px-6 bg-base-10 border-b border-base-30 cursor-pointer"

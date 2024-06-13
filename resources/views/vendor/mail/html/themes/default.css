@@ -459,7 +459,7 @@ img {
         color: #DCDFEA;
     }
 
-    .text-base-70 {
+    .[rgb(var(--base-color-80))] {
         color: #4A5578;
     }
 

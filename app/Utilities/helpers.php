@@ -7,6 +7,7 @@ use Carbon\Carbon;
 use Illuminate\Support\Facades\Schema;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
+use Illuminate\Support\Str;
 
 if (!function_exists('issetVal')) {
     function issetVal($check)
@@ -15,6 +16,12 @@ if (!function_exists('issetVal')) {
             return $check ? $check : '';
         }
         return '';
+    }
+}
+if (!function_exists('slug')) {
+    function slug($title='')
+    {
+        return $title?Str::slug($title):'';
     }
 }
 if (!function_exists('defaultHeaderLink')) {
@@ -72,10 +79,14 @@ if (!function_exists('isDomain')) {
 }
 
 if (!function_exists('agency')) {
-    function agency()
+    function agency($field = '')
     {
         if (Schema::hasTable('agencies')) {
-            return Agency::filterByDomain()->first();
+            $agency = Agency::filterByDomain()->first();
+            if ($field) {
+                return $agency->$field;
+            }
+            return $agency;
         }
     }
 }
@@ -133,7 +144,7 @@ if (!function_exists('currentSubscription')) {
 
 
 if (!function_exists('nextBill')) {
-    function nextBill($currentDate, $stripe_string, $priceKey)
+    function nextBill($currentDate, $stripe_string, $priceKey, $nextTime=false)
     {
         Stripe::setApiKey(env('STRIPE_SECRET'));
         $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
@@ -146,7 +157,9 @@ if (!function_exists('nextBill')) {
             $totalBillingDays = $ends_at->dayOfYear;
             $billingDays = $totalBillingDays - $currentDate->dayOfYear;
         }
-
+        if($nextTime){
+            $billingDays = ++$billingDays;
+        }
         $plan = $stripe->plans->retrieve($priceKey);
         $billPrice = $plan->amount;
 

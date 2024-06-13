@@ -49,17 +49,9 @@
                         </div>
                     @endif
                 </div>
-                <a
-                    href="{{$layout_settings && $layout_settings[6] && $layout_settings[6]->value ? $layout_settings[6]->value : '#'}}"
-                    class="inline-block group rounded-lg mt-10 py-3.5 px-6
-                    {{
-                        $style_settings &&
-                        $style_settings[1] &&
-                        $style_settings[1]->value &&
-                        $style_settings[1]->value == 'filled'?'border-2 text-[rgba(var(--button-font-color),1)] bg-[rgba(var(--button-bg-color),1)] border-[rgba(var(--button-border-color),1)] hover:bg-[rgba(var(--button-hover-bg-color),1)] hover:text-[rgba(var(--button-hover-font-color),1)] hover:border-[rgba(var(--button-hover-border-color),1)]':'border-2 text-[rgba(var(--button-hover-font-color),1)] bg-[rgba(var(--button-hover-bg-color),1)] border-[rgba(var(--button-hover-border-color),1)] hover:bg-[rgba(var(--button-bg-color),1)] hover:text-[rgba(var(--button-font-color),1)] hover:border-[rgba(var(--button-border-color),1)]'
-                    }}"
-                >{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value : "Plan Your Trip"}}</a
-                >
+                <x-button link="true" href="{{$layout_settings && $layout_settings[6] && $layout_settings[6]->value ? $layout_settings[6]->value : '#'}}" outline="{{$style_settings && $style_settings[1] && $style_settings[1]->value && $style_settings[1]->value == 'ghost'}}"  class="inline-block mt-10 py-3.5 px-6">
+                    {{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value : "Plan Your Trip"}}
+                </x-button>
             </div>
             <figure class="md:basis-[561px]">
                 @if($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)

@@ -51,6 +51,11 @@ class Agency extends Model
             ->latestOfMany();
     }
 
+    public function globalSetting(): HasOne
+    {
+        return $this->hasOne(GlobalSetting::class);
+    }
+
     public function navigationMenuProvider(): array | Collection
     {
         $linkService = new AgencyNavigationLinksService();
