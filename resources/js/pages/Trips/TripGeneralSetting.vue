@@ -1,6 +1,5 @@
 <script lang="ts" setup>
 import Button from "@/components/Button.vue";
-import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import DifficultyCreateModal from "@/components/Difficulty/CreateModal.vue";
 import Editor from "@/components/Editor.vue";
 import Input from "@/components/Input.vue";
@@ -11,7 +10,6 @@ import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore";
 import { apiResourceStatus } from "@/store/apiResourceStatus";
 import ChevronFatDownSvg from "@/svgs/ChevronFatDownSvg.vue";
-import CrossSvg from "@/svgs/CrossSvg.vue";
 import FatCrossSvg from "@/svgs/FatCrossSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
@@ -25,8 +23,6 @@ import { useDebounceFn } from "@vueuse/core";
 import { storeToRefs } from "pinia";
 import { onMounted, onUnmounted, ref, watch, watchEffect, reactive } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
-import useImageModal from "@/composables/useImageModal.js";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import { useEventBus } from '@/eventBus';
 import {
@@ -159,7 +155,7 @@ interface ValidationErrorsInterface {
 }
 
 const tempSelectedImages = ref([]);
-const savedImageIds = reactive([]);
+const savedImageIds = ref([]);
 
 const fetchTripData = async () => {
     try{
@@ -168,7 +164,7 @@ const fetchTripData = async () => {
         generalTrip.value = response.data.data.trip;
         tripStore.setOldSlug(generalTrip.value.slug);
         generalTrip.value.selectedImages.map((image) => {
-            savedImageIds.push(image.id);
+            savedImageIds.value.push(image.id);
         });
     }catch (error) {
         toast.error("Unable to fetch trip data");
@@ -546,12 +542,6 @@ const galleryFormData = ref<galleryFormDataInterface>({
     size: "",
     path: "",
     created_at: "",
-});
-const imageId = ref(null);
-
-const galleryDirective = reactive({
-    attachmentDetail: false,
-    selectedOption: "library",
 });
 
 </script>
@@ -1012,7 +1002,7 @@ const galleryDirective = reactive({
                                 class="w-[82px] h-[58px] mx-auto group relative"
                             >
                                 <img
-                                    :src="selectedImage.path"
+                                    :alt="selectedImage.alt_text" v-lazy="{ src: selectedImage.path}"
                                     class="rounded-lg w-full h-full object-cover"
                                 />
                                 <button
@@ -1203,39 +1193,39 @@ const galleryDirective = reactive({
         </Modal>
     </transition>
 
-    <template v-for="(errors, index, position) in validationErrors.images">
-        <transition
-            enter-active-class="transition ease-out duration-100"
-            enter-from-class="transform opacity-0 scale-95"
-            enter-to-class="transform opacity-100 scale-100"
-            leave-active-class="transition ease-in duration-75"
-            leave-from-class="transform opacity-100 scale-100"
-            leave-to-class="transform opacity-0 scale-95"
-        >
-            <Modal
-                v-if="ErrorModal"
-                :max-width="'max-w-[444px]'"
-                :maxHeight="'max-h-auto'"
-                title=""
-                @closeModal="closeModal2"
-            >
-                <div class="text-center">
-                    <span
-                        class="inline-block p-2.5 rounded-full text-red-500 bg-red-200 pulse-alert shadow-[0_0_8px_8px_#fee2e2]"
-                    >
-                        <DeleteAlertSvg />
-                    </span>
-                    <ul class="mt-6 space-y-3 inline-block">
-                        <li v-for="error in errors" :key="error" class="">
-                            <span class="border-b font-medium border-alert-red">
-                                -{{ error }}</span
-                            >
-                        </li>
-                    </ul>
-                </div>
-            </Modal>
-        </transition>
-    </template>
+<!--    <template v-for="(errors, index, position) in validationErrors.images">-->
+<!--        <transition-->
+<!--            enter-active-class="transition ease-out duration-100"-->
+<!--            enter-from-class="transform opacity-0 scale-95"-->
+<!--            enter-to-class="transform opacity-100 scale-100"-->
+<!--            leave-active-class="transition ease-in duration-75"-->
+<!--            leave-from-class="transform opacity-100 scale-100"-->
+<!--            leave-to-class="transform opacity-0 scale-95"-->
+<!--        >-->
+<!--            <Modal-->
+<!--                v-if="ErrorModal"-->
+<!--                :max-width="'max-w-[444px]'"-->
+<!--                :maxHeight="'max-h-auto'"-->
+<!--                title=""-->
+<!--                @closeModal="closeModal2"-->
+<!--            >-->
+<!--                <div class="text-center">-->
+<!--                    <span-->
+<!--                        class="inline-block p-2.5 rounded-full text-red-500 bg-red-200 pulse-alert shadow-[0_0_8px_8px_#fee2e2]"-->
+<!--                    >-->
+<!--                        <DeleteAlertSvg />-->
+<!--                    </span>-->
+<!--                    <ul class="mt-6 space-y-3 inline-block">-->
+<!--                        <li v-for="error in errors" :key="error" class="">-->
+<!--                            <span class="border-b font-medium border-alert-red">-->
+<!--                                -{{ error }}</span-->
+<!--                            >-->
+<!--                        </li>-->
+<!--                    </ul>-->
+<!--                </div>-->
+<!--            </Modal>-->
+<!--        </transition>-->
+<!--    </template>-->
 </template>
 <style scoped>
 .pulse-primary {
