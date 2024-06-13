@@ -56,7 +56,7 @@ const updateFeatureStatus = (section, value) => {
         <Header />
         <main class="">
             <AsideMenu />
-            <section class="pl-[298px]">
+            <section class="pl-[298px] overflow-hidden">
                 <div class="max-w-[1200px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="">
                         <h2 class="text-3xl text-base-90">Features</h2>
