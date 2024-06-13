@@ -81,6 +81,7 @@ const updateFeatureStatus = (section, value) => {
                                 <div class="flex items-center justify-between p-4">
                                     <SwitchToggle v-model="enabledFeatures.redirection" @update:model-value="updateFeatureStatus('redirect', enabledFeatures.redirection)" /> 
                                     <router-link v-if="enabledFeatures.redirection" :to="{ name: 'redirection' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
                             </div>
                             <!-- //Custom Scripts -->
@@ -95,6 +96,7 @@ const updateFeatureStatus = (section, value) => {
                                 <div class="flex items-center justify-between p-4">
                                     <SwitchToggle v-model="enabledFeatures.custom_script" @update:model-value="updateFeatureStatus('custom_script', enabledFeatures.custom_script)" />
                                     <router-link v-if="enabledFeatures.custom_script" :to="{ name: 'custom-scripts' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
 
                                 </div>
                             </div>
@@ -109,7 +111,8 @@ const updateFeatureStatus = (section, value) => {
                                 
                                 <div class="flex items-center justify-between p-4">
                                     <SwitchToggle v-model="enabledFeatures.custom_css" @update:model-value="updateFeatureStatus('custom_css', enabledFeatures.custom_css)" /> 
-                                    <router-link v-if="enabledFeatures.custom_css" :to="{ name: 'custom-css' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <router-link v-if="enabledFeatures.custom_css"  :to="{ name: 'custom-css' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" >Configure</router-link>
+                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
                             </div>
                             
@@ -125,6 +128,7 @@ const updateFeatureStatus = (section, value) => {
                                 <div class="flex items-center justify-between p-4">
                                     <SwitchToggle v-model="enabledFeatures.reCaptcha" @update:model-value="updateFeatureStatus('reCaptcha', enabledFeatures.reCaptcha)" /> 
                                     <router-link v-if="enabledFeatures.reCaptcha" :to="{ name: 'recaptcha' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
                             </div>
 
