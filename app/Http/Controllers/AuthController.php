@@ -253,7 +253,7 @@ class AuthController extends Controller
     {
         $request->validate([
             'token' => 'required|string',
-            'password' => 'required|string|min:6|confirmed',
+            'password' => 'required|string|min:8|confirmed',
         ]);
         /*
          * Update user password

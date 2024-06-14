@@ -7,8 +7,10 @@
     </x-slot:header>
 
     {{-- Body --}}
-    Hello {{ $admin->first_name }}, \
-    {{ $user->first_name }} has successfully joined your team. You have provided him {{ $roles }} role.
+    Hello {{ $admin->first_name }},
+
+    {{ $user->first_name }} has successfully joined your team. You have provided {{ $roles }} role.
+
     If you haven’t added this user, please login to your dashboard and remove the user.
 
     Best regards,
@@ -21,4 +23,3 @@
         </x-mail::footer>
     </x-slot:footer>
 </x-mail::layout>
-
