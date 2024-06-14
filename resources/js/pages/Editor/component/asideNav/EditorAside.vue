@@ -36,12 +36,9 @@ import { ColorPicker } from "vue-color-kit";
 import "vue-color-kit/dist/vue-color-kit.css";
 import Modal from "@/components/Modal.vue";
 import { createToaster } from "@/toast";
-import SelectFile from "@/pages/Gallery/SelectFile.vue";
-import { Image } from "@/services/gallery/types.ts";
 import { getAllTrips, getAllDestinations, getAllActivities, getAllNavigations, getAllPosts } from "@/services/editor";
 
 //image derivatives
-const asideFeature = ref(null);
 const imageId = ref(null);
 const toast = createToaster();
 const showRepeater = ref(false);
@@ -336,14 +333,14 @@ function toggleGallery(index = 0) {
     imageIndex.value = index;
     secondaryImage.value = index == 0 ? false : true;
     validationError.value.image = [];
-    asideFeature.value.openDialog();
+    emits("openImageGallery", repeatorImage,imageIndex,secondaryImage,0);
 }
 function toggleRepeaterGallery(index) {
     clickedImage.value = null;
     repeatorImage.value = true;
     repeatorIndex.value = index;
     validationError.value.image = [];
-    asideFeature.value.openDialog();
+    emits("openImageGallery", repeatorImage,0,false,repeatorIndex);
 }
 
 const emits = defineEmits([
@@ -351,6 +348,7 @@ const emits = defineEmits([
     "updateTypographySettings",
     "updateButtonSettings",
     "updateScrollToTopSettings",
+    "openImageGallery",
 ]);
 
 const updateColorSettings = (colorSetting) =>{
@@ -370,17 +368,17 @@ const updateScrollToTopSettings = (colorSetting) =>{
 };
 
 
-function selectThisImage(image) {
-    if (repeatorImage.value == true) {
-        builderStore.activeTab.layout_settings[1].features[
-            repeatorIndex.value
-        ][0].value = image;
-    } else {
-        builderStore.activeTab.layout_settings[imageIndex.value].options.image.value =
-            image;
-    }
+// function selectThisImage(image) {
+//     if (repeatorImage.value == true) {
+//         builderStore.activeTab.layout_settings[1].features[
+//             repeatorIndex.value
+//         ][0].value = image;
+//     } else {
+//         builderStore.activeTab.layout_settings[imageIndex.value].options.image.value =
+//             image;
+//     }
     
-}
+// }
 
 function removeImage(block) {
     block.options.image.value = null;
