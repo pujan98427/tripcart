@@ -362,21 +362,22 @@ const cancelDeleteSelected = () => {
                                                     <span
                                                         class="inline-block  pl-8"
                                                     >
-                                                        <router-link
-                                                            to="/"
+                                                        <a
+                                                            :href="redirect.from"
                                                             class=" hover:text-primary-100 cursor-pointer"
                                                         >
                                                         {{ redirect.from }}
-                                                        </router-link>
+                                                        </a>
                                                     </span>
                                                 </td>
 
                                                 <td class="px-6 py-4 text-sm">
-                                                    <span
-                                                    
-                                                        class="inline-block  "
-                                                        >{{ redirect.to }}</span
+                                                    <a
+                                                        :href="redirect.to"
+                                                        class=" hover:text-primary-100 cursor-pointer"
                                                     >
+                                                    {{ redirect.to }}
+                                                    </a>
                                                 
                                                 </td>
                                                 <td class="px-6 py-4 text-base-60 text-sm">
