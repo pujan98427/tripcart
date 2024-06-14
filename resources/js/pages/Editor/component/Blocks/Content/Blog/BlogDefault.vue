@@ -183,7 +183,7 @@ const getPostsData = async () => {
                     <p class="mt-2 text-lg">
                         Learn how features like destination insights, local recommendations, and interactive maps empower travelers...
                     </p>
-                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group">
+                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group">
                         {{
                         props.layout_settings &&
                         props.layout_settings[4] &&
@@ -227,7 +227,7 @@ const getPostsData = async () => {
                     <p class="mt-2 text-lg">
                         {{ post.short_description }}
                     </p>
-                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group">
+                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group">
                         {{
                         props.layout_settings &&
                         props.layout_settings[3] &&
