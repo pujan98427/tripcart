@@ -126,7 +126,7 @@
                                                     <input type="radio" name="payment_type"
                                                            id="{{ $paymentGateway['type'] }}"
                                                            value="{{ $paymentGateway->type }}"
-                                                           class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI openInput   " />
+                                                           class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput   " />
                                                     <label
                                                             class="inline-block cursor-pointer text-sm font-medium text-[rgb(var(--base-color-100))]">
                                                         <slot></slot>

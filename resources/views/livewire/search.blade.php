@@ -896,9 +896,6 @@
             </div>
         </div>
     </div>
-    <div>
-        <x-footer />
-    </div>
 </div>
 @push('scripts')
     <script src="{{ asset('noUiSlider/dist/nouislider.js') }}"></script>
