@@ -936,7 +936,7 @@ function priceChange(
                                                         v-model="date.repeatIn"
                                                         value="daily"
                                                         :id="`dateDaily-${index}`"
-                                                        class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+                                                        class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                                     />
                                                     <label
                                                         :for="`dateDaily-${index}`"
@@ -959,7 +959,7 @@ function priceChange(
                                                         value="weekly"
                                                         v-model="date.repeatIn"
                                                         :id="`dateWeekly-${index}`"
-                                                        class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+                                                        class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                                         @click="
                                                             date.repeatSpecific.length = 0
                                                         "
@@ -1040,7 +1040,7 @@ function priceChange(
                                                         v-model="date.repeatIn"
                                                         value="monthly"
                                                         :id="`dateMonthly-${index}`"
-                                                        class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+                                                        class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                                         @click="
                                                             date.repeatSpecific.length = 0
                                                         "
@@ -1121,7 +1121,7 @@ function priceChange(
                                                         v-model="date.repeatIn"
                                                         value="yearly"
                                                         :id="`dateYearly-${index}`"
-                                                        class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+                                                        class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                                     />
                                                     <label
                                                         :for="`dateYearly-${index}`"
