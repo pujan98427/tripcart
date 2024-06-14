@@ -176,7 +176,10 @@ watch(
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="flex items-center justify-between">
-                        <div class="flex"><h2 class="text-3xl text-base-90 pr-2">Files </h2><small>{{ store.galleryImages.length }} files</small></div>
+                        <h2 class="text-3xl text-base-90 pr-2">
+                            Files
+                            <span class="inline-block text-xs font-medium px-3 py-0.5 text-primary-100 rounded-2xl capitalize bg-primary-10">{{ store.galleryImages.length }} files</span>
+                        </h2>
                         <div class="">
                             <Button class="inline-flex items-center text-sm font-semibold gap-2 py-[11px] px-6" @click="toggleMediaUpload">
                                 <span><AddSvg /></span>

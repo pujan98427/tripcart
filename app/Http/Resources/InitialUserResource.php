@@ -21,6 +21,9 @@ class InitialUserResource extends JsonResource
     public function toArray(Request $request): array
     {
         $agency = Agency::where('user_id', $this->id)->first();
+        if (!$agency) {
+            $agency = $this->userAgency;
+        }
 
         return [
             'slug' => $this->slug,
