@@ -110,53 +110,49 @@ function paginationData(pagination_param, page_no) {
                                     class="rounded-t-2xl bg-base-10 border-b border-base-20"
                                 >
                                     <th
-                                        class="px-6 py-3 text-base-70 text-left font-medium text-xs"
+                                        class="px-6 py-3 text-base-70 text-left font-medium text-sm"
                                     >
                                         <span
                                             class="align-middle inline-flex items-center gap-1"
                                         >Booking ID
 
-                                            <span
-                                                class="inline-block transition-all"
-                                            >
-                                                <ArrowDownSvg />
-                                            </span>
+                                         
                                         </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-xs"
+                                        class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                     >
                                         Lead Traveller Name
                                     </th>
 
                                     <th
-                                        class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-xs"
+                                        class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                     >
                                         Trip Name
                                     </th>
 
                                     <th
-                                        class="px-6 py-3 text-base-70 font-medium text-xs text-center"
+                                        class="px-6 py-3 text-base-70 font-medium text-sm text-center"
                                     >
                                         Travellers
                                     </th>
                                     <th
-                                        class="px-6 py-3 text-base-70 font-medium text-xs"
+                                        class="px-6 py-3 text-base-70 font-medium text-sm"
                                     >
                                         Amount
                                     </th>
                                     <th
-                                        class="px-6 py-3 text-base-70 font-medium text-xs"
+                                        class="px-6 py-3 text-base-70 font-medium text-sm"
                                     >
                                         Remaining
                                     </th>
                                     <th
-                                        class="px-6 py-3 text-base-70 font-medium text-xs"
+                                        class="px-6 py-3 text-base-70 font-medium text-sm"
                                     >
                                         Date
                                     </th>
                                     <th
-                                        class="px-6 py-3 text-base-70 font-medium text-xs"
+                                        class="px-6 py-3 text-base-70 font-medium text-sm"
                                     >
                                         Status
                                     </th>
@@ -182,8 +178,10 @@ function paginationData(pagination_param, page_no) {
                                             {{ booking.leader }}
                                         </td>
 
-                                        <td class="px-6 py-4 text-sm min-w-[200px]">
-                                            {{ booking.trip }}
+                                        <td class="px-6 py-4 text-sm min-w-[200px] overflow-hidden">
+                                            <span class="line-clamp-2">
+                                                {{ booking.trip }}
+                                            </span>
                                         </td>
 
                                         <td class="px-6 py-4 text-sm text-center">
@@ -200,7 +198,7 @@ function paginationData(pagination_param, page_no) {
                                         </td>
                                         <td class="px-6 py-4 text-center text-sm">
                                             <span
-                                                class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
+                                                class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize"
                                                 :class="
                                                     booking.status ===
                                                     'Completed'
