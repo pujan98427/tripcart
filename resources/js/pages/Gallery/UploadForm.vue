@@ -91,6 +91,7 @@ const uploadFilesInGallery = async () => {
                 const response = await store.dispatchUploadGalleryImages(formData, config);
                 if(response){
                     uploadedImages.value.push(response.data.data);
+                    progressArray.value[index] = 100;
                 }
             } catch (error) {
                 progressArray.value[index] = 0;
@@ -144,7 +145,7 @@ const previewImages = () => {
                             <span class="font-semibold text-primary-100">Click to upload</span>
                             or drag and drop
                         </p>
-                        <p class="text-xs mt-1">PNG, JPG, Max upload size 2MB.</p>
+                        <p class="text-xs mt-1">PNG, JPG, WEBP, Max upload size 2MB.</p>
                     </div>
                 </label>
 
