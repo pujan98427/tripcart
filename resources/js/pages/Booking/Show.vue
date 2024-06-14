@@ -47,6 +47,7 @@ const price_details = ref<PriceDetails[]>([]);
 const price_categories = ref<PriceCategories[]>([]);
 
 interface Booking {
+  booking_id: number;
   trip: {
     name: string;
     duration: string;
@@ -96,6 +97,7 @@ interface Booking {
 }
 
 const booking = ref<Booking>({
+  booking_id: 0,
   trip: {
     name: "",
     duration: ""
@@ -269,7 +271,7 @@ function goBack(): void {
                   /></span>
                   Booking #{{ location.params.slug }}
               </button> -->
-              #{{ location.params.slug }} - {{ booking.travelers.leader.name }}
+              #{{ booking.booking_id }} - {{ booking.travelers.leader.name }}
             </h2>
             <div class="inline-flex gap-4">
               <Button :outline="true" @click="editable = true">Edit</Button>

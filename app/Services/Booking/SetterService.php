@@ -15,6 +15,7 @@ class SetterService
     public static ?Collection $tripPrice = null;
 
     public static ?int $userId = null;
+    public static ?int $agencyId = null;
 
     public static array $travellers = [];
 
@@ -80,5 +81,10 @@ class SetterService
     public static function setUserId(int $id): void
     {
         static::$userId = $id;
+    }
+
+    public static function setAgencyId(int $id): void
+    {
+        static::$agencyId = $id;
     }
 }

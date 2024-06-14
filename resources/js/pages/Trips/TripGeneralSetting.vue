@@ -985,9 +985,9 @@ const galleryFormData = ref<galleryFormDataInterface>({
                             >
                                 Add Gallery</label
                             >
-                            <span class="inline-block text-base-50">
+                            <!-- <span class="inline-block text-base-50">
                                 <HelpToolSvg />
-                            </span>
+                            </span> -->
                         </div>
                         <div class="mt-4">
                             <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
