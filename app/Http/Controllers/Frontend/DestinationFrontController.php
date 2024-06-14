@@ -38,7 +38,7 @@ class DestinationFrontController extends Controller
             ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
             ['url' => '#', 'label' => 'Destinations'],
         ];
-        $destination_cache_name = "destinations_list_" . slug(agency('title'));
+        $destination_cache_name = "destinations_list_" . slug(userAgency('title'));
         if (Cache::get($destination_cache_name)) {
             $destinations = Cache::get($destination_cache_name);
 
