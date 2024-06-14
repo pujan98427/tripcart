@@ -98,8 +98,9 @@
                                 {{ $navigation["name"] }}
                             </a>
                         @else
-                            <span
-                                class="inline-flex group items-center gap-2 text-[rgb(var(--header-nav-text-color))] cursor-pointer text-[clamp(16px,45.07vw,var(--siteNavigationMenuFontSize))] {{ $layout == "header_four" ? "inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" : "hover:text-[rgb(var(--primary-color-100))]" }}"
+                            <a
+                                href="{{ $navigation["link"] ?: ($navigation["custom_link"] ?: "#") }}"
+                                class="text-[rgb(var(--header-nav-text-color))] text-[clamp(16px,45.07vw,var(--siteNavigationMenuFontSize))] {{ $layout == "header_four" ? " inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" : "group-hover:text-[rgb(var(--primary-color-100))]" }}"
                             >
                                 {{ $navigation["name"] }}
                                 <span
@@ -107,7 +108,7 @@
                                 >
                                     <x-svgs.ChevronDownSvg />
                                 </span>
-                            </span>
+                            </a>
                             <ul
                                 class="sub-menu opacity-0 py-1 invisible absolute right-0 z-10 bg-[rgb(var(--white-color))] shadow-8 min-w-[230px] text-[rgb(var(--header-nav-text-color))]"
                             >
