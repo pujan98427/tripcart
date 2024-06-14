@@ -8,9 +8,11 @@ import {
 import { createToaster } from "@/toast";
 import Button from "@/components/Button.vue";
 import SaveSettingSvg from "@/svgs/SaveSettingSvg.vue";
+import ListLoader from "@/components/ListLoader.vue";
 
 const toast = createToaster();
 const currentIndex = ref<string>("");
+const isLoading = ref(true);
 const defaultColors = [
     "#96c7fd",
     "#f3a8b3",
@@ -84,8 +86,10 @@ async function getSetting() {
     try {
         const response = await fetchGlobalSettings();
         colorSettings.value =
-            response.data.color_setting ?? colorSettings.value;
-    } catch (error) {}
+        response.data.color_setting ?? colorSettings.value;
+    } finally {
+        isLoading.value = false;
+    }
 }
 async function saveSetting() {
     try {
@@ -100,7 +104,8 @@ async function saveSetting() {
 </script>
 <template>
     <div class="pb-24">
-        <div class="relative p-6 [&>*:not(:first-child)]:mt-6">
+        <ListLoader v-if="isLoading" />
+        <div v-else class="relative p-6 [&>*:not(:first-child)]:mt-6">
             <div
                 v-for="(setting, index) in colorSettings"
                 :key="index"
