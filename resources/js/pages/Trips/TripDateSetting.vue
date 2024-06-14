@@ -181,10 +181,6 @@ async function saveDate(payload:any): void {
         is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
         is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
     }
-    if (!useTrip.isTripSaved) {
-        toast.warning("Please, save trip first");
-        return;
-    }
     try{
         const response = await saveTripDate(useTrip.getOldSlug, {
             bufferTime: generalTrip.value.bufferTime.time,
@@ -192,6 +188,7 @@ async function saveDate(payload:any): void {
             dates: dates.value,
             is_published:is_published
         });
+        apiResource.keepHit('tour-date-update',{timeout:1000,state:false})
         datesError.value = {};
         if(is_updated){
             emits("saved", "ExtraService");
@@ -202,12 +199,12 @@ async function saveDate(payload:any): void {
             toast.success("Saved successfully");
         }
     }catch (error) {
+        apiResource.keepHit('tour-date-update',{timeout:0,state:false})
         if (error.response.status === 422) {
             datesError.value = error.response.data.errors;
         }
         toast.error("Unable to save trip date");
-    }
-    apiResource.keepHit('tour-date-update',{timeout:1000,state:false})
+    }    
 }
 
 function formatSelectedDate(
@@ -326,7 +323,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+    if (!tripCheckerStack.value.is_back) {
         saveDate({is_toster:false});
     }
 });

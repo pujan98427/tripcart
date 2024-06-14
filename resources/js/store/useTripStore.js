@@ -13,6 +13,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     const initialTrip = ref(true);
     const tripCheckerStack = ref({
         slug: "",
+        is_back: false,
         is_published: false
     });
     const useAuth = useAuthStore();

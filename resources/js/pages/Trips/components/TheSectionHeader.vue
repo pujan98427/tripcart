@@ -84,6 +84,7 @@ const deleteTrip = async (tripSlug) => {
 };
 const back = async () => {
     try{
+        tripCheckerStack.value.is_back = true;
         router.push({ name: "trips-list" });
     }catch (error) {
         toast.error(error.response.data.message);

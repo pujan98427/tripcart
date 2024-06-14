@@ -64,6 +64,7 @@ const createIncludeExcludes = async (payload:any): void => {
             excludes_list: includesExcludes.value.excludes_list,
             is_published:is_published
         });
+        apiResource.keepHit('tour-includes-update',{timeout:1000,state:false})
         if(is_updated){
             emits("saved", "PriceSetting");
         }else{
@@ -73,9 +74,9 @@ const createIncludeExcludes = async (payload:any): void => {
             toast.success("Saved successfully");
         }
     } catch (error) {
+        apiResource.keepHit('tour-includes-update',{timeout:0,state:false})
         validationError.value = error.response.data.errors;
-    }
-    apiResource.keepHit('tour-includes-update',{timeout:1000,state:false})
+    }    
 };
 const checkIfTripExists = async (slug = "") => {
     try{
@@ -112,7 +113,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+    if (!tripCheckerStack.value.is_back) {
         createIncludeExcludes({is_toster:false});
     }
 });
