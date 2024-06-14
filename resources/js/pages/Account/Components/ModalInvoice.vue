@@ -2,25 +2,21 @@
 import { ref, onMounted } from "vue";
 import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import { fetchInvoice } from "@/services/invoice";
+import { useAccountStore } from "@/store/account.store";
+
 const props = defineProps({
     invoiceId: {
         type: String,
         required: true,
     },
 });
+const country = ref(null);
 
 const invoice = ref({
     id: "",
     email: "",
     company: "",
     issued_at: "",
-    billing_address: {
-        line: "",
-        city: "",
-        state: "",
-        postal_code: "",
-        country: "",
-    },
     plan: {
         title: "",
         method_type: null,
@@ -32,8 +28,11 @@ const invoice = ref({
     },
 });
 
-onMounted(() => {
+const store = useAccountStore();
+onMounted(async() => {
+    await store.dispatchGetAgencyProfile();
     getInvoice();
+    country.value = store.countries.filter(i => store.companyProfile.country_id === i.id);
 });
 async function getInvoice() {
     try {
@@ -84,14 +83,14 @@ async function getInvoice() {
                             <div class="site-name">
                                 <h2 class="text-5xl font-bold">INVOICE</h2>
                                 <h3 class="text-2xl mt-8">
-                                    {{ invoice.company }}
+                                    {{ store.companyProfile.title }}
                                 </h3>
-                                <p class="text-base-70 mt-1">{{ invoice.billing_address.line }}</p>
+                                <p class="text-base-70 mt-1">{{ store.companyProfile.address1 }}</p>
                                 <p class="text-base-70">
-                                    {{ invoice.billing_address.city?invoice.billing_address.city + ', ':''}}
-                                    {{ invoice.billing_address.state }}
-                                    {{ invoice.billing_address.postal_code }}
-                                    {{ invoice.billing_address.country }}
+                                    {{ store.companyProfile.city?store.companyProfile.city + ', ':''}}
+                                    {{ store.companyProfile.state }}
+                                    {{ store.companyProfile.zipcode }}
+                                    {{ country && country[0]?country[0].name:'' }}
                                 </p>
                                 <p class="text-base-70">{{ invoice.email }}</p>
                             </div>

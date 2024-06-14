@@ -21,14 +21,14 @@
                         <div class="site-name">
                             <h2 class="text-5xl font-bold">INVOICE</h2>
                             <h3 class="text-2xl mt-8">
-                                {{ $invoice['company'] }}
+                                {{ $agency->title }}
                             </h3>
-                            <p class="text-base-70 mt-1">{{ $invoice['billing_address']['line'] }}</p>
+                            <p class="text-base-70 mt-1">{{ $agency->address1}}</p>
                             <p class="text-base-70">
-                                {{ $invoice['billing_address']['city']?$invoice['billing_address']['city'].',' : ''}}
-                                {{ $invoice['billing_address']['state'] }}
-                                {{ $invoice['billing_address']['postal_code'] }}
-                                {{ $invoice['billing_address']['country'] }}
+                                {{ $agency->city?$agency->city.',' : ''}}
+                                {{ $agency->state }}
+                                {{ $agency->zipcode}}
+                                {{ $country?$country->name:'' }}
                             </p>
                             <p class="text-base-70">{{ $invoice['email'] }}</p>
                         </div>
