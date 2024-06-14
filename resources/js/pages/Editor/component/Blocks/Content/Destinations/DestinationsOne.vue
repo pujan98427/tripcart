@@ -154,7 +154,7 @@ const getDestinationsData = async () => {
                             <div
                                 class="group-hover:translate-y-0  duration-300 transition-all ease-in-out"
                             >
-                                <h3 class="text-2xl text-base-100">
+                                <h3 class="text-2xl text-[rgb(var(--base-color-100))]">
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
                                         href="javascript:void()"
@@ -162,7 +162,7 @@ const getDestinationsData = async () => {
                                     >
                                 </h3>
 
-                                <p class="text-base-70 mt-2 text-lg">
+                                <p class=" mt-2 text-lg">
                                     15 tours
                                 </p>
                             </div>
@@ -201,7 +201,7 @@ const getDestinationsData = async () => {
                             <div
                                 class="group-hover:translate-y-0  duration-300 transition-all ease-in-out"
                             >
-                                <h3 class="text-2xl text-base-100">
+                                <h3 class="text-2xl text-[rgb(var(--base-color-100))]">
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
                                         href="javascript:void()"
@@ -209,7 +209,7 @@ const getDestinationsData = async () => {
                                     >
                                 </h3>
 
-                                <p class="text-base-70 mt-2 text-lg">
+                                <p class=" mt-2 text-lg">
                                     {{ destination.trips_count }} {{ destination.trips_count>1?'tours':'tour' }}
                                 </p>
                             </div>

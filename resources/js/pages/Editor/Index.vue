@@ -889,6 +889,9 @@ watch(globalSettings, (newData) => {
                 font-family: var(--tripCart-heading-fontFamily);
             }
         }
+        .base-font-size{
+            font-size: var(--text-base);
+        }
         <!-- add unit of sizes here not in watch() in all -->
     </component>
     <div class="bg-[#F7F7F7] min-h-full ">
@@ -937,7 +940,7 @@ watch(globalSettings, (newData) => {
                         ? 'pl-[353px]'
                         : 'pl-0 transition-all ease-in-out'
                 "
-                class="builder-frontend [font-family:var(--tripCart-fontFamily)]"
+                class="builder-frontend [font-family:var(--tripCart-fontFamily)] base-font-size"
             >
                 <div
                     v-if="builderStore.userBlockLayouts"
