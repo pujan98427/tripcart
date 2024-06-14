@@ -120,6 +120,7 @@ function save(payload:any): void {
     useTrip
         .saveFaq()
         .then((response) => {
+            apiResource.keepHit('tour-faq-update',{timeout:1000,state:false})
             if (showToast) {
                 if(canEmit && is_updated){
                     emits("saved", "TripOthersSetting");
@@ -133,16 +134,15 @@ function save(payload:any): void {
                 }
             }
             faqError.value = [];
-            apiResource.keepHit('tour-faq-update',{timeout:1000,state:false})
         })
         .catch((error) => {
+            apiResource.keepHit('tour-faq-update',{timeout:0,state:false})
             if (error.response.status === 422) {
                 toast.error("Please, validate your data before saving");
                 faqError.value = error.response.data.errors;
             } else {
                 toast.error("Unable to save FAQ.");
             }
-            apiResource.keepHit('tour-faq-update',{timeout:0,state:false})
         });
 }
 
@@ -202,7 +202,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+    if (!tripCheckerStack.value.is_back) {
         save({is_toster:false,is_emitable:false});
     }
 });

@@ -51,7 +51,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+    if (!tripCheckerStack.value.is_back) {
         createMapSetting({is_toster:false});
     }
 });
@@ -98,6 +98,7 @@ const createMapSetting = async (payload:any): void => {
             is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
         }
         const response = await updateTripMap(tripSlug, form, {headers: { "Content-Type": "multipart/form-data" }});
+        apiResource.keepHit('tour-map-update',{timeout:1000,state:false})
         if(is_updated){
             emits("saved", "TripFaqSetting");
         }else{
@@ -106,10 +107,9 @@ const createMapSetting = async (payload:any): void => {
         if(showToast){
             toast.success("Saved successfully");
         }
-        apiResource.keepHit('tour-map-update',{timeout:1000,state:false})
     }catch (error) {
-        validationError.value = error.response.data.errors;
         apiResource.keepHit('tour-map-update',{timeout:0,state:false})
+        validationError.value = error.response.data.errors;
     }
 };
 

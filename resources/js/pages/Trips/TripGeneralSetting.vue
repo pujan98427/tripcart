@@ -322,6 +322,7 @@ const updateTrip = async (payload:any): void => {
         tripStore.setInitialTripSaved();
         tripStore.markTripAsSaved();
         resetValidationErrors();
+        apiResource.keepHit('tour-general-update',{timeout:1000,state:false})
         if(tripCheckerStack.value.slug != generalTrip.value.slug){
             await router.push({
                 name: "trips-edit",
@@ -339,13 +340,12 @@ const updateTrip = async (payload:any): void => {
         
         if (showToast) {
             toast.success(message);
-        }
-        apiResource.keepHit('tour-general-update',{timeout:1000,state:false})
+        }        
     }catch (error) {
+        apiResource.keepHit('tour-general-update',{timeout:0,state:false})
         if (error.response.status === 422) {
             validationErrors.value = error.response?.data?.errors;
         }
-        apiResource.keepHit('tour-general-update',{timeout:0,state:false})
     }
 };
 
@@ -510,7 +510,7 @@ const emitAfterClickOutside = (event) => {
 };
 
 onUnmounted(() => {
-    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+    if (!tripCheckerStack.value.is_back) {
         updateTrip({ is_toster: false });
     }
     window.removeEventListener("click", emitAfterClickOutside, false);
