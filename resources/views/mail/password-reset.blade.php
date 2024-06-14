@@ -1,9 +1,13 @@
-@component('mail::message')
-    # Reset Password
+<x-mail::message>
+    Hello {{ $user->first_name }}, \
+    {{ $authUser->first_name }}  has invited you to join {{ $agency->title }}.
+    <x-mail::button url="{{ $url }}">
+        Click here to join
+    </x-mail::button>
 
-    Your six-digit PIN is <h4>{{$token}}</h4>
-    <p>Please do not share your One Time Pin With Anyone. You made a request to reset your password. Please discard if this wasn't you.</p>
-
-    Thanks,<br>
+    Best regards,
     {{ config('app.name') }}
-@endcomponent
+</x-mail::message>
+<x-mail::footer>
+    This is an automated email from TripCart. Please do not reply to this email.
+</x-mail::footer>

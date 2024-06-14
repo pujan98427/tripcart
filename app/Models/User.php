@@ -3,7 +3,6 @@
 namespace App\Models;
 
 use App\Enums\UserType;
-use App\Notifications\PasswordReset;
 use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -111,6 +110,15 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasOne(Agency::class);
     }
 
+    public function userAgency(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        if (!in_array($this->user_type, [UserType::TRAVELADMIN->value, UserType::TRAVELAGENT->value], true)) {
+            return false;
+        }
+
+        return $this->belongsTo(Agency::class, 'agency_id');
+    }
+
     public function faqGroups(): HasMany
     {
         return $this->hasMany(FaqGroup::class);
@@ -200,10 +208,5 @@ class User extends Authenticatable implements MustVerifyEmail
     public function feature()
     {
         return $this->hasOne(Feature::class);
-    }
-
-    public function sendPasswordResetNotification($authUser, $agency, $token)
-    {
-        $this->notify(new PasswordReset($authUser, $agency, $token));
     }
 }
