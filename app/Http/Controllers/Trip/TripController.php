@@ -186,11 +186,16 @@ class TripController extends Controller
 
     public function forceDelete(string $tripSlug): JsonResponse
     {
-        if (!$trip = Trip::whereUserId(auth()->id())->whereSlug($tripSlug)->first()) {
+
+        if (!$trip = Trip::with('bookings')->whereUserId(auth()->id())->whereSlug($tripSlug)->first()) {
             return ApiResponse::error([], 'Tour not found');
         }
-
-        $trip->forceDelete();
+        if ($trip->bookings->isEmpty()) {
+            $trip->forceDelete();
+            return ApiResponse::success([], 'Trip deleted successfully');
+        } else {
+            return ApiResponse::error([], 'Trip has bookings and cannot be deleted');
+        }
 
         return ApiResponse::noContent();
     }

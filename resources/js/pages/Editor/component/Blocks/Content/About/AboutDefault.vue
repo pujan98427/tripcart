@@ -91,7 +91,7 @@ watch(props, () => {
                     "
                 />
                 <div
-                    class="bg-[rgba(var(--primary-color-10),1)] md:h-[672px] object-cover rounded-3xl"
+                    class="bg-[rgba(var(--primary-color-100),0.2)] md:h-[672px] object-cover rounded-3xl"
                     v-else
                 ></div>
             </figure>

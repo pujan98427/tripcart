@@ -28,7 +28,7 @@ class DashboardController extends Controller
 
 //            completed tours
             $completed_tours = $bookings->where("ends_at", "<=", now()->format("Y-m-d"));
-            $last_month_completed_tours = $this->filterCompletedTours($completed_tours, now()->subMonth()->format("Y-m-d"), now()->subMonth()->endOfMonth()->format("Y-m-d"));
+            $last_month_completed_tours = $this->filterCompletedTours($completed_tours, now()->subMonth()->startOfMonth()->format("Y-m-d"), now()->subMonth()->endOfMonth()->format("Y-m-d"));
             $current_month_completed_tours = $this->filterCompletedTours($completed_tours, now()->startOfMonth()->format("Y-m-d"), now()->format("Y-m-d"));
             $data["completed_tours_difference"] = $this->getDifferenceVsLastMonth($last_month_completed_tours->count(), $current_month_completed_tours->count());
             $data["completed_tours"] = $completed_tours->count();
@@ -69,7 +69,7 @@ class DashboardController extends Controller
      */
     public function getDifferenceVsLastMonth(float|int $last_month_total, float|int $this_month_total): int|float
     {
-        return $last_month_total > 0 ? (($this_month_total - $last_month_total) / $last_month_total) * 100 : $this_month_total * 100;
+        return round(($last_month_total > 0 ? (($this_month_total - $last_month_total) / $last_month_total) * 100 : $this_month_total * 100), 2);
     }
 
     /**

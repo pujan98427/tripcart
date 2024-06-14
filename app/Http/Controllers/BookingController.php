@@ -51,7 +51,7 @@ class BookingController extends Controller
             }
             if ($bookkeeping->accountable_type == "App\Models\ExtraServiceItem") {
                 $extra_services[] = [
-                    "title" => $bookkeeping->accountable->title,
+                    "title" => $bookkeeping->accountable->title ?? "Deleted Add On",
                     "cost"  => $bookkeeping->base_price * $bookkeeping->quantity,
                 ];
             }
@@ -122,7 +122,6 @@ class BookingController extends Controller
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
-            dd($e);
         }
 
         return ApiResponse::success([], "Updated Successfully");
