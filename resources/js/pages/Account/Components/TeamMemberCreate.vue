@@ -60,7 +60,7 @@ onBeforeMount(async () => {
         userResponse.value = await store.getUserById(route.params.id);
         userData.value = userResponse.value.user;
 
-        let permission = {};
+        let permission = <UserAccess>{};
         await userResponse.value.permission.map(val => {
             permission[val.name] = true;
         });

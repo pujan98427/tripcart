@@ -34,7 +34,7 @@ class Destinations extends ComponentBuilder
             $destinations = $this->destinationRepository->getDestinations($this->userId,$count);
         }
         $pageToRender = $userPageBlock->blockLayout->identifier;
-        $componentIndex = base64_encode(strval($userPageBlock->id));
+        $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
         return Blade::render(
             'builder.' . $pageToRender,
             compact('destinations', 'settings', 'seoDestinationSlug', 'layout_settings','style_settings','componentIndex')

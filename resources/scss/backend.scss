@@ -313,7 +313,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 }
 .codex-editor{
     a{
-        @apply text-primary-100 underline  hover:no-underline;
+        @apply text-primary-100 underline hover:no-underline;
 
     }
 }

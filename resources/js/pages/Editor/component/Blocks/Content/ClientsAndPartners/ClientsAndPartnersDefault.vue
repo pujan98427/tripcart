@@ -52,7 +52,7 @@ watch( props, () => {
                             </a>
                         </figure>
                         <figure class="w-full h-full min-h-[187px]" v-else>
-                            <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-full md:aspect-square"></div>
+                            <div class="rounded-lg w-full bg-[rgba(var(--primary-color-100),0.2)] h-full md:aspect-square"></div>
                         </figure>
                     </div>
             </div>
@@ -60,7 +60,7 @@ watch( props, () => {
                     <div v-for="i in 6" class=" "  :key="i"
                         >
                         <figure class="w-full h-full min-h-[187px]" >
-                            <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-full md:aspect-square"></div>
+                            <div class="rounded-lg w-full bg-[rgba(var(--primary-color-100),0.2)] h-full md:aspect-square"></div>
                         </figure>
                     </div>
             </div>

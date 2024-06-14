@@ -65,7 +65,7 @@ class Blog extends ComponentBuilder
                 $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $this->userId) : null;
                 return $post;
             });
-            $componentIndex = base64_encode(strval($userPageBlock->id));
+            $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
             return Blade::render('builder.' . $pageToRender,
                 compact('posts', 'settings', 'seoPostSlug','layout_settings','style_settings','componentIndex')
             );

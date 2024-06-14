@@ -349,7 +349,7 @@ const galleryDirective = reactive({
                                             type="text"
                                             class="max-w-[100px]"
                                             v-model="itinerary.day"
-                                            placeholder="Day 1"
+                                            :placeholder="`${generalTrip.duration_type} ${index + 1}`"
                                         />
                                         <ValidationError
                                             :errors="getError(index, 'day')"
