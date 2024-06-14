@@ -113,15 +113,15 @@ onMounted(() => {
             selectExtraServices.value.map((data) => data.slug),
         );
     }
-    onEvent('tripChangeEventHandler', (data) => {
-        if(data.component== 'TripExtraServiceSetting'){
+    onEvent('tripChangeEventHandler', (data) => {       
+        if(data.component == 'TripExtraServiceSetting'){
             createTripExtraService({...data,is_toster:true});
         }
       });
 });
 
 onUnmounted(() => {
-    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+    if (!tripCheckerStack.value.is_back) {
         createTripExtraService({is_toster:false});
     }
 });
@@ -375,12 +375,7 @@ const updateExtraServiceData = async () => {
 };
 
 
-const createTripExtraService = (payload:any) => {
-    if(apiResource.hitStatus('tour-addons-update')){        
-        return;
-    }
-    apiResource.keepHit('tour-addons-update',{timeout:0,state:true})
-
+const createTripExtraService = (payload:any) => {  
     let showToast = true;
     let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
@@ -390,18 +385,17 @@ const createTripExtraService = (payload:any) => {
         is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
         is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
     }
-    if (typeof routeSlug.value == 'undefined') {
-        if (!useTrip.isTripSaved) {
-            toast.warning('Please, save trip first');
+    if (selectExtraServices.value.length) {
+        if(apiResource.hitStatus('tour-addons-update')){        
             return;
         }
-    }
-    if (selectExtraServices.value.length) {
+        apiResource.keepHit('tour-addons-update',{timeout:0,state:true})
         axios
             .post(`/trip-extra-service/${useTrip.getOldSlug}/${selectExtraServices.value.map((data) => data.slug)}`,{
                 is_published:is_published
             })
             .then((response: AxiosResponse) => {
+                apiResource.keepHit('tour-addons-update',{timeout:1000,state:false})
                 if(is_updated){
                     emits('saved', 'TripInfoSetting');
                 }else{
@@ -409,14 +403,17 @@ const createTripExtraService = (payload:any) => {
                 }
                 if(showToast){                    
                     toast.success('Created Successfully');
-                    apiResource.keepHit('tour-addons-update',{timeout:1000,state:false})
-                }
+                }                
             })
             .catch((error: AxiosError) => {
                 // toast.error('Failed to save extra info');
                 apiResource.keepHit('tour-addons-update',{timeout:0,state:false})
             });
     }else{
+        if(apiResource.hitStatus('tour-addons-clear-service')){        
+            return;
+        }
+        apiResource.keepHit('tour-addons-clear-service',{timeout:0,state:true})
         axios
             .post(`/clear-trip-extra-service/${useTrip.getOldSlug}`,
                 {
@@ -424,18 +421,19 @@ const createTripExtraService = (payload:any) => {
                 }
             )
             .then((response: AxiosResponse) => {
+                apiResource.keepHit('tour-addons-clear-service',{timeout:1000,state:false})
                 if(is_updated){
                     emits('saved', 'TripInfoSetting');
                 }else{
                     checkIfTripExists(generalTrip.value.slug);
-                }
-                apiResource.keepHit('tour-addons-update',{timeout:1000,state:false})
+                }                
             })
             .catch((error: AxiosError) => {
                 // toast.error('Failed to save extra info');
-                apiResource.keepHit('tour-addons-update',{timeout:0,state:false})
+                apiResource.keepHit('tour-addons-clear-service',{timeout:0,state:false})
             });
     }
+
 };
 
 /*

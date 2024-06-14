@@ -11,8 +11,11 @@ import Slider from "@vueform/slider";
 import SaveSettingSvg from "@/svgs/SaveSettingSvg.vue";
 import Button from "@/components/Button.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
+import ListLoader from "@/components/ListLoader.vue";
+
 const toast = createToaster();
 const currentColorSetting = ref<string>("");
+const isLoading = ref(true);
 const dimensionUnits = ref({
     px: {
         type: "px",
@@ -82,7 +85,9 @@ async function getSetting() {
         const response = await fetchGlobalSettings();
         scrollToTopSettings.value =
             response.data.scroll_to_top_setting ?? scrollToTopSettings.value;
-    } catch (error) {}
+    } finally {
+        isLoading.value = false;
+    }
 }
 async function saveSetting() {
     try {
@@ -129,7 +134,8 @@ const defaultColors = [
 </script>
 <template>
     <div class="pb-24">
-        <template v-for="(setting, index) in scrollToTopSettings" :key="index">
+        <ListLoader v-if="isLoading" />
+        <template v-for="(setting, index) in scrollToTopSettings" v-else :key="index">
             <!--                    Slider settings  -->
             <div v-if="setting.type === 'slider'" class="px-6 mt-6">
                 <div class="flex justify-between items-center gap">
