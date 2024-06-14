@@ -116,7 +116,7 @@
                 /* 32px */
             ;
         }
-        .text-base-70 {
+        .[rgb(var(--base-color-80))] {
             --tw-text-opacity: 1;
             color: rgb(74 85 120 / var(--tw-text-opacity)) ;
         }
@@ -159,7 +159,7 @@
                                                 <p>Please <a href="" class="text-primary-100">click here</a> to view the
                                                     booking details on your dashboard.</p>
                                             </div>
-                                            <footer class=" text-xs max-w-[470px] mx-auto text-base-70 mt-4 text-center">
+                                            <footer class=" text-xs max-w-[470px] mx-auto [rgb(var(--base-color-80))] mt-4 text-center">
                                                 <p class="text-center">
                                                     This is an automated email. You are receiving this email because you
                                                     booked a tour on our website.

@@ -6,13 +6,15 @@
         <meta name="csrf-token" content="{{ csrf_token() }}" />
         @yield("meta")
         <title>@yield("title") | {{ config("app.name") }}</title>
-
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+        @livewire("show-master")
         @livewireStyles
         @vite("resources/scss/app.scss")
         @vite("resources/scss/frontend.scss")
         @livewire("custom_script_header")
-        @livewire("show-master")
         @livewire("custom-css")
+        @stack("styles")
     </head>
     <body class="antialiased {{$class??""}}" >
         @livewire("custom_script_body")

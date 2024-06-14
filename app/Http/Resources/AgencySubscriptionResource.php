@@ -30,7 +30,7 @@ class AgencySubscriptionResource extends JsonResource
         }
         $bill = nextBill($currentDate, $this->stripe_string, $priceKey);
         if($bill['next_bill_prorated_amount']==0){
-            $bill = nextBill($bill['ends_at']->addDay(), $this->stripe_string, $priceKey);
+            $bill = nextBill($bill['ends_at']->addDay(), $this->stripe_string, $priceKey,true);
         }
         return [
             'title' => $this->plan ? $this->plan->title : '',

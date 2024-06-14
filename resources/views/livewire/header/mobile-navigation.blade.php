@@ -148,7 +148,25 @@
                         :social_icon_urls="$socialIconUrls"
                     />
                 </div>
+
             </div>
         </div>
     </div>
 </div>
+
+<script>
+    function manageBodyClass() {
+        return {
+            activeNav: false,
+            toggleNav() {
+                this.activeNav = !this.activeNav;
+                if (this.activeNav) {
+                    document.body.classList.add('overflow-hidden');
+                } else {
+                    document.body.classList.remove('overflow-hidden');
+                }
+            }
+        }
+    }
+</script>
+

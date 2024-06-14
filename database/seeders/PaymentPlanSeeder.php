@@ -16,17 +16,19 @@ class PaymentPlanSeeder extends Seeder
     {
         Schema::disableForeignKeyConstraints();
         DB::table('payment_plans')->truncate();
+        DB::table('agency_subscriptions')->truncate();
+        DB::table('users')->update(['stripe_id' => null]);
         Schema::enableForeignKeyConstraints();
         $plans =
             [
                 [
-                    'title' => 'Starter',
+                    'title' => 'Standard',
                     'description' => 'Perfect plan for Starters',
                     'currency' => 'USD',
-                    'monthly_stripe_string' => 'starter_monthly',
+                    'monthly_stripe_string' => 'standard_monthly',
                     'monthly_charge' => '10',
                     'monthly_price_key' => 'price_1MvwIoA2ufBBpFcil77NakSv',
-                    'annual_stripe_string' => 'starter_annual',
+                    'annual_stripe_string' => 'standard_annual',
                     'annual_charge' => '99',
                     'annual_price_key' => 'price_1MvwIoA2ufBBpFciZcrXd3OK',
                     'plan_order'=> 1,
@@ -51,13 +53,13 @@ class PaymentPlanSeeder extends Seeder
                     ]
                 ],
                 [
-                    'title' => 'Standard',
-                    'description' => 'Perfect plan for Standard Users',
+                    'title' => 'Plus',
+                    'description' => 'Perfect plan for Advanced Users',
                     'currency' => 'USD',
-                    'monthly_stripe_string' => 'standard_monthly',
+                    'monthly_stripe_string' => 'plus_monthly',
                     'monthly_charge' => '30',
                     'monthly_price_key' => 'price_1PQi3OA2ufBBpFciZfBNOoIp',
-                    'annual_stripe_string' => 'standard_annual',
+                    'annual_stripe_string' => 'plus_annual',
                     'annual_charge' => '360',
                     'annual_price_key' => 'price_1PQi3OA2ufBBpFcie6csCfwS', //price_1PQi3OA2ufBBpFcie6csCfwS
                     'plan_order'=> 2,
@@ -87,7 +89,7 @@ class PaymentPlanSeeder extends Seeder
                 ],
                 [
                     'title' => 'Pro',
-                    'description' => 'Perfect plan for Pro Users',
+                    'description' => 'Perfect plan for Travel Agencies',
                     'currency' => 'USD',
                     'monthly_stripe_string' => 'pro_monthly',
                     'monthly_charge' => '60',

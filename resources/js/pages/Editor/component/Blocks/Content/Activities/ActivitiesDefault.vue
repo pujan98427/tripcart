@@ -128,7 +128,7 @@ const getActivitiesData = async () => {
                 {{ props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value?props.layout_settings[1].value:"Most Popular Activities" }}
             </h2>
             <p
-                class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-base-60"
+                class="mt-2 md:mt-4 text-center lg:text-xl font-medium "
             >
                 {{ props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:"Find and book a great experience." }}
             </p>
@@ -148,7 +148,7 @@ const getActivitiesData = async () => {
                     <div class="pt-6">
                         <h3 class="text-2xl">
                             <a
-                                class="hover:text-primary-100"
+                                class="hover:text-[rgb(var(--primary-color-100))]"
                                 href="javascript:void()"
                             >Adventure
                             </a>
@@ -178,7 +178,7 @@ const getActivitiesData = async () => {
                     <div class="pt-6">
                         <h3 class="text-2xl">
                             <a
-                                class="hover:text-primary-100"
+                                class="hover:text-[rgb(var(--primary-color-100))]"
                                 href="javascript:void()"
                             >{{ activity.name }}
                             </a>
@@ -193,7 +193,9 @@ const getActivitiesData = async () => {
         <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
             <a
                 class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6"
-                :class="props.style_settings && props.style_settings[0] && props.style_settings[0].value && props.style_settings[0].value=='filled'?'text-white bg-gradient-custom':'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100'"
+                :class="props.style_settings && props.style_settings[0] && props.style_settings[0].value && props.style_settings[0].value=='filled'
+                            ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
+                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'"
                 :href="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value?props.layout_settings[5].value:'#'"
             >{{ props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:'View All Activities' }}</a
             >

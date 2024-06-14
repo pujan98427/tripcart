@@ -91,9 +91,9 @@
                         <div class="flex justify-between gap-4 last:mt-4">
                             <div class="">
                                 <label class="max-w-[210px] w-full leading-[1.5]" for="">{{ $service['title'] }}</label>
-                                <div class="text-base-70 text-sm">
+                                <div class="[rgb(var(--base-color-80))] text-sm">
                                     {{ $service['service_title'] }}
-                                    <span class="text-base-70 pt-1">{{ $service['quantity'] }} x
+                                    <span class="[rgb(var(--base-color-80))] pt-1">{{ $service['quantity'] }} x
                                         {{ $currency }}{{ $service['price'] }}</span>
                                     <input type="hidden" name="extra[{{ $loop->index }}][extra]" form="checkout-form"
                                         value="{{ $service['service_item_slug'] }}" />

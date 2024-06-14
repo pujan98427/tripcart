@@ -14,7 +14,7 @@
 @endpush
 
 @section('title')
-    Booking
+    Payment Success
 @endsection
 
 @section('content')

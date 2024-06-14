@@ -12,7 +12,7 @@
 
 </head>
 
-<body class="antialiased">
+<body class="antialiased trip-cart-backend">
 <div id="app"></div>
 
 @vite('resources/js/app.js')

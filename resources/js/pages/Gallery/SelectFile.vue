@@ -2,7 +2,7 @@
 import Button from "@/components/Button.vue";
 import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
-import { computed, onBeforeMount, onMounted, reactive, ref, nextTick } from "vue";
+import { computed, reactive, ref } from "vue";
 import { useGalleryStore } from "@/store/gallery.store.ts";
 import { Image } from "@/services/gallery/types.ts";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
@@ -32,11 +32,11 @@ const props = defineProps({
 
 const store = useGalleryStore();
 
-let selectedImages = reactive([]);
 const galleryDirective = reactive({
     attachmentDetail: false,
     selectedOption: "library",
 });
+let selectedImages = ref([]);
 const imageModal = ref(false);
 const insertingImage = ref(false);
 const imageId = ref(null);
@@ -46,6 +46,7 @@ const galleryFormData = ref<Image | null>(<Image>{});
 const galleryKey = ref(null);
 const emit = defineEmits(["fileSelected"]);
 defineExpose({ openDialog });
+const selectedImageLength = computed(() => selectedImages.value.length)
 
 function openDialog(key=null, selectedImagesIds=[]) {
     imageModal.value = true;
@@ -55,7 +56,7 @@ function openDialog(key=null, selectedImagesIds=[]) {
     if(selectedImagesIds.length > 0){
         store.galleryImages.forEach((image) => {
             if(selectedImagesIds.includes(image.id)) {
-                selectedImages.push(image);
+                selectedImages.value.push(image);
             }
         });
     }
@@ -77,12 +78,12 @@ async function selectThisImage() {
     insertingImage.value = true;
     galleryFormData.value = <Image>{};
     if (props.selectMultiple){
-        emit("fileSelected", selectedImages, galleryKey.value);
+        emit("fileSelected", selectedImages.value, galleryKey.value);
     }else{
         emit("fileSelected", selectedImage.value, galleryKey.value);
     }
     insertingImage.value = false;
-    selectedImages = [];
+    selectedImages.value = [];
     await closeModal();
 }
 
@@ -91,11 +92,11 @@ const toggleAttachmentDetail = async (image: Image) => {
     galleryDirective.attachmentDetail = true;
     const imageIds = image.id;
     if (props.selectMultiple){
-        if (selectedImages.map((img) => img.id).includes(imageIds)) {
-            let i = selectedImages.map(item => item.id).indexOf(imageIds) // find index of your object
-            selectedImages.splice(i, 1)
+        if (selectedImages.value.map((img) => img.id).includes(imageIds)) {
+            let i = selectedImages.value.map(item => item.id).indexOf(imageIds) // find index of your object
+            selectedImages.value.splice(i, 1)
         }else{
-            selectedImages.push(image)
+            selectedImages.value.push(image)
         }
     }else{
         imageId.value = image.id;
@@ -104,16 +105,18 @@ const toggleAttachmentDetail = async (image: Image) => {
     }
 };
 
-function imageUploadCallback(image: Image) {
+function imageUploadCallback(image) {
+    selectedImages.value = [];
+    selectedImage.value = null;
     if(props.selectMultiple) {
-        selectedImages.push(image);
+        selectedImages.value.push(...image);
     }else{
         selectedImage.value = image[0];
     }
 }
 
 function checkSelected(id: number) {
-    return selectedImages.some(element => element.id === id);
+    return selectedImages.value.some(element => element.id === id);
 }
 
 </script>
@@ -216,14 +219,15 @@ function checkSelected(id: number) {
                 <upload-form :select-multiple="props.selectMultiple" @file-uploaded="imageUploadCallback"/>
             </div>
             <div class="fixed w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16">
-                <span class="mr-2" v-if="selectMultiple && selectedImages.length">{{ selectedImages.length }} image selected</span>
+                <span class="mr-2" v-if="selectMultiple && selectedImages.length > 0">{{ selectedImages.length }} image/s selected</span>
                 <span class="mr-2" v-else-if="!selectMultiple && selectedImage">1 image selected</span>
                 <Button v-if="!selectMultiple" :disabled="!selectedImage" classes="py-[7px] px-6 inline-flex" @click.prevent="selectThisImage()">
                     <spinner-svg1 class="mr-1 mt-0.5" v-if="insertingImage"/>Insert
                 </Button>
-                <Button v-else :disabled="selectedImages.length < 0" classes="py-[7px] px-6 inline-flex" @click.prevent="selectThisImage()">
+                <Button v-else :disabled="selectedImages.length <= 0" classes="py-[7px] px-6 inline-flex" @click.prevent="selectThisImage()">
                     <spinner-svg1 class="mr-1 mt-0.5" v-if="insertingImage"/>Insert
                 </Button>
+
             </div>
         </Modal>
     </transition>
