@@ -19,16 +19,16 @@ class BookingShowResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'trip'      => [
+            'trip'       => [
                 'name'     => $this->trip->name,
                 'duration' => $this->trip->duration_value_day . ' ' . Str::plural($this->trip->duration_type, $this->trip->duration_value_day),
             ],
-            'date'      => [
+            'date'       => [
                 'booked' => $this->created_at->format('d M, Y'),
                 'start'  => $this->starts_at->format('d M, Y'),
                 'end'    => $this->provisionEndDate($this->starts_at, $this->trip->duration_value_day, $this->trip->duration_type),
             ],
-            'travelers' => [
+            'travelers'  => [
                 'leader' => $this->provisionTripLeader($this->leadTraveller),
                 'total'  => $this->travellers->count(),
                 'list'   => $this->travellers->map(function (BookingTraveller $traveller) {
@@ -50,8 +50,9 @@ class BookingShowResource extends JsonResource
                     ];
                 }),
             ],
-            'note'      => $this->note,
-            'payment'   => $this->provisionPayment($this->completedPayment),
+            "booking_id" => $this->booking_id,
+            'note'       => $this->note,
+            'payment'    => $this->provisionPayment($this->completedPayment),
         ];
     }
 
