@@ -181,6 +181,7 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail', [
                 'error' => 'Verification of the tour price failed or is altered while requesting.',
                 'checkout' => $checkoutRoute,
+                'navigations' => $navigations,
                 'home' => $this->useAgencyHomePage($agency)
             ]);
         }
