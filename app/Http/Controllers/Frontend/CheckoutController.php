@@ -170,6 +170,7 @@ class CheckoutController extends Controller
         }
 
         BookingService::setUserId($agency->user_id);
+        BookingService::setAgencyId($agency->id);
 
         BookingService::setCategoryAccounting($request->category)->setExtraAccounting($request->extra);
         BookingService::setTripDatePrice($date->prices);

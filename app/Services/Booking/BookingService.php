@@ -51,6 +51,8 @@ class BookingService extends SetterService
     {
         $booking = Booking::create([
             'user_id'            => static::$userId,
+            'agency_id'          => static::$agencyId,
+            'booking_id'         => Booking::query()->where("agency_id", static::$agencyId)->max('booking_id') + 1,
             'trip_id'            => $tripId,
             'session_id'         => session()->getId(),
             'slug'               => Str::random(),
