@@ -69,7 +69,7 @@ class DashboardController extends Controller
      */
     public function getDifferenceVsLastMonth(float|int $last_month_total, float|int $this_month_total): int|float
     {
-        return $last_month_total > 0 ? (($this_month_total - $last_month_total) / $last_month_total) * 100 : $this_month_total * 100;
+        return round(($last_month_total > 0 ? (($this_month_total - $last_month_total) / $last_month_total) * 100 : $this_month_total * 100), 2);
     }
 
     /**

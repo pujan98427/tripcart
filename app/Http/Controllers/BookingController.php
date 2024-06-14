@@ -51,7 +51,7 @@ class BookingController extends Controller
             }
             if ($bookkeeping->accountable_type == "App\Models\ExtraServiceItem") {
                 $extra_services[] = [
-                    "title" => $bookkeeping->accountable->title,
+                    "title" => $bookkeeping->accountable->title ?? "Deleted Add On",
                     "cost"  => $bookkeeping->base_price * $bookkeeping->quantity,
                 ];
             }
@@ -94,7 +94,7 @@ class BookingController extends Controller
 
                 return $bookkeeping;
             });
-
+dd(Carbon::parse($request["booking"]["date"]["start"])->toDateTimeString());
             $booking->subtotal    = $bookkeepings->sum("subtotal");
             $booking->discount    = $bookkeepings->sum("discount");
             $booking->amount      = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
