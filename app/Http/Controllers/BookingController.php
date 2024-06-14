@@ -94,7 +94,7 @@ class BookingController extends Controller
 
                 return $bookkeeping;
             });
-dd(Carbon::parse($request["booking"]["date"]["start"])->toDateTimeString());
+
             $booking->subtotal    = $bookkeepings->sum("subtotal");
             $booking->discount    = $bookkeepings->sum("discount");
             $booking->amount      = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
@@ -122,7 +122,6 @@ dd(Carbon::parse($request["booking"]["date"]["start"])->toDateTimeString());
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
-            dd($e);
         }
 
         return ApiResponse::success([], "Updated Successfully");

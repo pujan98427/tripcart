@@ -219,24 +219,30 @@ const updateBooking = (): void => {
       toast.success("Updated successfully");
     })
     .catch((error: AxiosError) => {
-      toast.success("Error Occured!");
+      toast.success("Error Occurred!");
     });
 };
 
-// function __formatLocalDate(selectedDate: string): string {
+
+// function __formatLocalDate(selectedDate: string, model: Ref<string>): void {
 //   const date = new Date(selectedDate);
-//   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
+//   model.value = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
 //     2,
 //     "0",
 //   )}-${String(date.getDate()).padStart(2, "0")}`;
 // }
 
-function __formatLocalDate(selectedDate: string, model: Ref<string>): void {
+function __formatLocalDate(selectedDate: string): string {
   const date = new Date(selectedDate);
-  model.value = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
+
+  return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
     2,
     "0",
   )}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+function handleDate(date, type): void {
+  booking.value.date[type] = __formatLocalDate(date);
 }
 
 function goBack(): void {
@@ -290,6 +296,7 @@ function goBack(): void {
                       format="yyyy-MM-dd"
                       :readonly="!editable"
                       v-model="booking.date.booked"
+                      @update:model-value="handleDate($event, 'booked')"
                     />
                   </div>
 
@@ -306,7 +313,7 @@ function goBack(): void {
                       v-model="booking.date.start"
                       format="yyyy-MM-dd"
                       :readonly="!editable"
-                      @update:model-value="date =>__formatLocalDate(date, ref(booking.date.end))"
+                      @update:model-value="handleDate($event, 'start')"
                     />
                   </div>
 
@@ -323,7 +330,7 @@ function goBack(): void {
                       v-model="booking.date.end"
                       format="yyyy-MM-dd"
                       :readonly="!editable"
-                      @update:model-value="date =>__formatLocalDate(date, booking.date.end)"
+                      @update:model-value="handleDate($event, 'end')"
                     />
                   </div>
                   <div class="">
