@@ -30,14 +30,14 @@ class BookingController extends Controller
             return ApiResponse::error(message: 'Booking not found', statusCode: 404);
         }
 
-        $path          = public_path('js/nationalities.json');
+        $path = public_path('js/nationalities.json');
         $nationalities = File::get($path);
         $nationalities = json_decode($nationalities, true);
 
-        $price_details    = [];
-        $extra_services   = [];
+        $price_details = [];
+        $extra_services = [];
         $price_categories = TripPriceCategory::select("id", "slug", "label")->where('user_id', auth()->id())->where("status", 1)->get();
-        $trip_prices      = $booking->trip->prices;
+        $trip_prices = $booking->trip->prices;
 
         foreach ($booking->bookkeepings as $bookkeeping) {
             if ($bookkeeping->accountable_type == "App\Models\TripPriceCategory") {
@@ -73,7 +73,7 @@ class BookingController extends Controller
         if (is_null($booking)) {
             abort(404);
         }
-        $bookkeepings          = $booking->bookkeepings;
+        $bookkeepings = $booking->bookkeepings;
         $trip_price_categories = TripPriceCategory::whereIn("slug", array_keys($request["price_details"]))
             ->where("user_id", auth()->user()->id)
             ->get();
@@ -82,7 +82,7 @@ class BookingController extends Controller
             DB::beginTransaction();
             foreach ($request["price_details"] as $price_category_slug => $price_detail) {
                 $trip_price_category = $trip_price_categories->where("slug", $price_category_slug)->first();
-                $bookkeeping         = $bookkeepings->where("accountable_id", $trip_price_category->id)->first();
+                $bookkeeping = $bookkeepings->where("accountable_id", $trip_price_category->id)->first();
                 if ($bookkeeping) {
                     $bookkeeping->quantity = $price_detail["quantity"];
                     $bookkeeping->save();
@@ -95,14 +95,14 @@ class BookingController extends Controller
                 return $bookkeeping;
             });
 
-            $booking->subtotal    = $bookkeepings->sum("subtotal");
-            $booking->discount    = $bookkeepings->sum("discount");
-            $booking->amount      = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
+            $booking->subtotal = $bookkeepings->sum("subtotal");
+            $booking->discount = $bookkeepings->sum("discount");
+            $booking->amount = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
             $booking->paid_amount = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
-            $booking->starts_at   = Carbon::parse($request["booking"]["date"]["start"]);
-            $booking->ends_at     = Carbon::parse($request["booking"]["date"]["end"]);
-            $booking->created_at  = Carbon::parse($request["booking"]["date"]["booked"]);
-            $booking->note        = $request["booking"]["note"] ?? "";
+            $booking->starts_at = Carbon::parse($request["booking"]["date"]["start"]);
+            $booking->ends_at = Carbon::parse($request["booking"]["date"]["end"]);
+            $booking->created_at = Carbon::parse($request["booking"]["date"]["booked"]);
+            $booking->note = $request["booking"]["note"] ?? "";
             $booking->save();
 
             $booking->travellers()->delete();
@@ -112,16 +112,17 @@ class BookingController extends Controller
 
                 return [
                     "honorific"   => $traveller["honorific"],
-                    "full_name"   => $traveller["name"],
+                    "full_name"   => $traveller["first_name"] . " " . $traveller["last_name"],
                     "email"       => $traveller["email"],
                     "phone"       => $traveller["phone"],
-                    "dob"         => Carbon::createFromFormat("Y-m-d", $dob["year"]."-".$dob["month"]."-".$dob["day"])->toDateTimeString(),
+                    "dob"         => Carbon::createFromFormat("Y-m-d", $dob["year"] . "-" . $dob["month"] . "-" . $dob["day"])->toDateTimeString(),
                     "nationality" => $traveller["country"],
                 ];
             })->toArray());
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
+            dd($e);
         }
 
         return ApiResponse::success([], "Updated Successfully");
