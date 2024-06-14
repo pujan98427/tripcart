@@ -145,7 +145,7 @@ async function handleDateFilter(date, type) {
                                     <span
                                         v-else
                                         class="inline-flex items-center gap-1 text-alert-red"
-                                    ><TrendUpSvg rotate-180/> {{ records.booking_difference }}%</span
+                                    ><TrendUpSvg class="rotate-180"/> {{ records.booking_difference }}%</span
                                     >
                                     vs last month
                                 </p>
