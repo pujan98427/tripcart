@@ -184,7 +184,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+    if (!tripCheckerStack.value.is_back) {
         savePricing({is_toster:false});
     }
 });
@@ -213,6 +213,7 @@ function savePricing(payload:any): void {
     useTrip
         .savePricing()
         .then((response: AxiosResponse) => {
+            apiResource.keepHit('tour-price-update',{timeout:1000,state:false})
             if(is_updated){
                 emits("saved", "DateSetting");
             }else{
@@ -221,12 +222,11 @@ function savePricing(payload:any): void {
             if (showToast) {                
                 toast.success(response.data.message);
             }
-            apiResource.keepHit('tour-price-update',{timeout:1000,state:false})
         })
         .catch((error: AxiosError) => {
+            apiResource.keepHit('tour-price-update',{timeout:0,state:false})
             priceError.value = error.response.data.errors;
             toast.error("Error while saving price");
-            apiResource.keepHit('tour-price-update',{timeout:0,state:false})
         });
 }
 

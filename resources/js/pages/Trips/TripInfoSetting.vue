@@ -42,7 +42,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+    if (!tripCheckerStack.value.is_back) {
         save({is_toster:false});
     }
 });
@@ -107,6 +107,7 @@ function save(payload:any): void {
     useTrip
         .saveInfo()
         .then((response) => {
+            apiResource.keepHit('tour-info-update',{timeout:1000,state:false})
             if(is_updated){
                 emits("saved", "TripMapSetting");
             }else{
@@ -114,17 +115,16 @@ function save(payload:any): void {
             }
             if (showToast) {                
                 toast.success("Infos saved successfully");
-                apiResource.keepHit('tour-info-update',{timeout:1000,state:false})
             }
         })
         .catch((error) => {
+            apiResource.keepHit('tour-info-update',{timeout:0,state:false})
             if (error.response.status === 422) {
                 toast.error("Please, validate your data before saving");
                 infoError.value = error.response.data.errors;
             } else {
                 toast.error("Unable to save Tour Info.");
             }
-            apiResource.keepHit('tour-info-update',{timeout:0,state:false})
         });
 }
 
