@@ -66,12 +66,12 @@ watch(props, () => {
                         :alt="props.layout_settings[1].options['image'].value.alt_text"
                         v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options['image'] && props.layout_settings[1].options['image'].value"
                     />
-                    <div class=" bg-[rgba(var(--primary-color-10),1)] w-full h-full object-cover rounded-full" v-else></div>
+                    <div class=" bg-[rgba(var(--primary-color-100),0.2)] w-full h-full object-cover rounded-full" v-else></div>
 
                 </div>
             </figure>
             <div class="flex-1">
-                <h2 class="text-[clamp(28px,45.07vw,_var(--titleFontSize))]/[1.3]">
+                <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3]">
                     {{props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value ? props.layout_settings[3].value : "Unleashing the Power of Your Wanderlust"}}
                 </h2>
                 <div class="space-y-6 mt-6  text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]">
@@ -89,8 +89,8 @@ watch(props, () => {
                             props.style_settings[1] &&
                             props.style_settings[1].value &&
                             props.style_settings[1].value == 'filled'
-                            ? 'text-white bg-gradient-custom'
-                            : 'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100'
+                            ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
+                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
                         "
                 >{{props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value ? props.layout_settings[5].value : "More About Us"}}</a
                 >

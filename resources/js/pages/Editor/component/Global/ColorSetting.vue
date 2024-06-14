@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { ref, onMounted } from "vue";
+import { ref, onMounted, onUnmounted } from "vue";
 import { ColorPicker } from "vue-color-kit";
 import {
     fetchGlobalSettings,
@@ -8,9 +8,11 @@ import {
 import { createToaster } from "@/toast";
 import Button from "@/components/Button.vue";
 import SaveSettingSvg from "@/svgs/SaveSettingSvg.vue";
+import ListLoader from "@/components/ListLoader.vue";
 
 const toast = createToaster();
 const currentIndex = ref<string>("");
+const isLoading = ref(true);
 const defaultColors = [
     "#96c7fd",
     "#f3a8b3",
@@ -30,9 +32,6 @@ const defaultColors = [
     "#c7c7c7",
 ];
 
-onMounted(() => {
-    getSetting();
-});
 const colorSettings = ref({
     brand: {
         title: "Brand Color",
@@ -50,15 +49,31 @@ const colorSettings = ref({
         showColorPicker: false,
     },
 });
+const emitAfterClickOutside = (event) => {
+    if (
+        !event.target.closest(".selected-color") &&
+        !event.target.closest(".color-picker--wrapper")
+    ) {
+        for (let key in colorSettings.value) {
+            colorSettings.value[key].showColorPicker = false;
+        }
+       
+    }
+};
+
+onMounted(() => {
+    window.addEventListener("click", emitAfterClickOutside, false);
+    getSetting();
+});
+onUnmounted(() => {
+    window.removeEventListener("click", emitAfterClickOutside, false);
+});
 
 const emits = defineEmits(["updateColorSettings"]);
 const changeColor = (colorVal) => {
     colorSettings.value[currentIndex.value].color = colorVal.hex;
     emits("updateColorSettings", colorSettings.value);
 };
-function openSucker(isOpen) {
-    console.log(isOpen);
-}
 
 const showColorPicker = (index) => {
     colorSettings.value[index].showColorPicker =
@@ -71,8 +86,10 @@ async function getSetting() {
     try {
         const response = await fetchGlobalSettings();
         colorSettings.value =
-            response.data.color_setting ?? colorSettings.value;
-    } catch (error) {}
+        response.data.color_setting ?? colorSettings.value;
+    } finally {
+        isLoading.value = false;
+    }
 }
 async function saveSetting() {
     try {
@@ -87,7 +104,8 @@ async function saveSetting() {
 </script>
 <template>
     <div class="pb-24">
-        <div class="relative p-6 [&>*:not(:first-child)]:mt-6">
+        <ListLoader v-if="isLoading" />
+        <div v-else class="relative p-6 [&>*:not(:first-child)]:mt-6">
             <div
                 v-for="(setting, index) in colorSettings"
                 :key="index"

@@ -79,6 +79,8 @@ import { globalSetting } from "@/services/global_setting/type.ts";
 import DeleteModal from "@/components/DeleteModal.vue";
 import Modal from "@/components/Modal.vue";
 import ScrollToTop from "./component/ScrollToTop/Index.vue";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import { Image } from "@/services/gallery/types.ts";
 
 import TemplateLibrary from "./component/template-library/TemplateLibrary.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
@@ -100,6 +102,12 @@ const showDeleteModal = ref(false);
 const toggleCustomizer = ref(true);
 const previousBlockLayoutIndexForSettings = ref(null);
 const imageModal = ref(false);
+const asideFeature = ref(null);
+const clickedImage = ref(null);
+const repeatorImage = ref(false);
+const imageIndex = ref(0);
+const secondaryImage = ref(false);
+const repeatorIndex = ref(0);
 
 function handleCustomizer() {
     toggleCustomizer.value = !toggleCustomizer.value;
@@ -152,7 +160,10 @@ function closeModal() {
 async function getSetting() {
     try {
         const response = await fetchGlobalSettings();
-        globalSettings.value = response.data ?? null;
+        globalSettings.color_setting = response.data.color_setting;
+        globalSettings.button_setting = response.data.button_setting;
+        globalSettings.typography_setting = response.data.typography_setting;
+        globalSettings.scroll_to_top_setting = response.data.scroll_to_top_setting;
     } catch (error) {}
 }
 
@@ -664,127 +675,173 @@ const convertHexToRgb = (color) => {
 };
 
 const updateColorSettings = (colorSetting) => {
-    globalSettings.value.color_setting = colorSetting;
+    globalSettings.color_setting = colorSetting;
 };
 const updateTypographySettings = (typographySetting) => {
-    console.log("index");
-    globalSettings.value.typography_setting = typographySetting;
+    globalSettings.typography_setting = typographySetting;
 };
 const updateButtonSettings = (buttonSetting) => {
-    globalSettings.value.button_setting = buttonSetting;
+    globalSettings.button_setting = buttonSetting;
 };
 const updateScrollToTopSettings = (scrollToTopSetting) => {
-    globalSettings.value.scroll_to_top_setting = scrollToTopSetting;
+    globalSettings.scroll_to_top_setting = scrollToTopSetting;
 };
+
+const getFormattedFontFamily = (font) => {
+    let fontSplit = font.split(',')[0];
+    fontSplit = fontSplit.replace(/ /g, '+');
+    return fontSplit;
+};
+
 watch(globalSettings, (newData) => {
     if (newData) {
         styles.colorSettings.brand.color =
-        globalSettings?.value?.color_setting?.brand?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.color_setting?.brand?.color) :
+        globalSettings?.color_setting?.brand?.color.includes('#') ? convertHexToRgb(globalSettings?.color_setting?.brand?.color) :
             "42, 133, 255";
         styles.colorSettings.heading.color =
-        globalSettings?.value?.color_setting?.heading?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.color_setting?.heading?.color) : "0,0,0";
+        globalSettings?.color_setting?.heading?.color.includes('#') ? convertHexToRgb(globalSettings?.color_setting?.heading?.color) : "0,0,0";
         styles.colorSettings.body_text.color =
-        globalSettings?.value?.color_setting?.body_text?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.color_setting?.body_text?.color) : "0,0,0";
+        globalSettings?.color_setting?.body_text?.color.includes('#') ? convertHexToRgb(globalSettings?.color_setting?.body_text?.color) : "0,0,0";
         styles.buttonSetting.font_size.value =
-            globalSettings?.value?.button_setting?.font_size?.value ?? "48";
+            globalSettings?.button_setting?.font_size?.value ?? "48";
         styles.buttonSetting.font_size.unit =
-            globalSettings?.value?.button_setting?.font_size?.unit ?? "px";
+            globalSettings?.button_setting?.font_size?.unit ?? "px";
         styles.buttonSetting.button_type_settings.normal.text_color.color =
-        globalSettings?.value?.button_setting?.button_type_settings?.normal?.text_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.button_setting?.button_type_settings?.normal?.text_color?.color) : "42, 133, 255";
+        globalSettings?.button_setting?.button_type_settings?.normal?.text_color?.color.includes('#') ? convertHexToRgb(globalSettings?.button_setting?.button_type_settings?.normal?.text_color?.color) : "42, 133, 255";
         styles.buttonSetting.button_type_settings.normal.bg_color.color =
-        globalSettings?.value?.button_setting?.button_type_settings?.normal?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.button_setting?.button_type_settings?.normal?.bg_color?.color) : "255, 255, 255";
+        globalSettings?.button_setting?.button_type_settings?.normal?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.button_setting?.button_type_settings?.normal?.bg_color?.color) : "255, 255, 255";
         styles.buttonSetting.button_type_settings.normal.border_color.color =
-        globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.button_setting?.button_type_settings?.normal?.border_color?.color) : "42, 133, 255";
+        globalSettings?.button_setting?.button_type_settings?.normal?.border_color?.color.includes('#') ? convertHexToRgb(globalSettings?.button_setting?.button_type_settings?.normal?.border_color?.color) : "42, 133, 255";
         styles.buttonSetting.button_type_settings.normal.border_radius.top =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
+            globalSettings?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.top ?? "8";
         styles.buttonSetting.button_type_settings.normal.border_radius.right =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
+            globalSettings?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.right ?? "8";
         styles.buttonSetting.button_type_settings.normal.border_radius.bottom =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
+            globalSettings?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.bottom ?? "8";
         styles.buttonSetting.button_type_settings.normal.border_radius.left =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
+            globalSettings?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.left ?? "8";
         styles.buttonSetting.button_type_settings.normal.border_radius.unit =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
+            globalSettings?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.unit ?? "px";
         styles.buttonSetting.button_type_settings.hover.text_color.color =
-        globalSettings?.value?.button_setting?.button_type_settings?.hover?.text_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.button_setting?.button_type_settings?.hover?.text_color?.color) : "42, 133, 255";
+        globalSettings?.button_setting?.button_type_settings?.hover?.text_color?.color.includes('#') ? convertHexToRgb(globalSettings?.button_setting?.button_type_settings?.hover?.text_color?.color) : "42, 133, 255";
         styles.buttonSetting.button_type_settings.hover.bg_color.color =
-        globalSettings?.value?.button_setting?.button_type_settings?.hover?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.button_setting?.button_type_settings?.hover?.bg_color?.color) : "255, 255, 255";
+        globalSettings?.button_setting?.button_type_settings?.hover?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.button_setting?.button_type_settings?.hover?.bg_color?.color) : "255, 255, 255";
         styles.buttonSetting.button_type_settings.hover.border_color.color =
-        globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.button_setting?.button_type_settings?.hover?.border_color?.color) : "42, 133, 255";
+        globalSettings?.button_setting?.button_type_settings?.hover?.border_color?.color.includes('#') ? convertHexToRgb(globalSettings?.button_setting?.button_type_settings?.hover?.border_color?.color) : "42, 133, 255";
         styles.buttonSetting.button_type_settings.hover.border_radius.top =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
+            globalSettings?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.top ?? "8";
         styles.buttonSetting.button_type_settings.hover.border_radius.right =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
+            globalSettings?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.right ?? "8";
         styles.buttonSetting.button_type_settings.hover.border_radius.bottom =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
+            globalSettings?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.bottom ?? "8";
         styles.buttonSetting.button_type_settings.hover.border_radius.left =
-            globalSettings?.value?.button_setting?.button_type_settings?.normal
+            globalSettings?.button_setting?.button_type_settings?.normal
                 ?.border_radius?.left ?? "8";
         styles.scrollToTopSetting.enable_scroll_to_top.value =
-            globalSettings?.value?.scroll_to_top_setting?.enable_scroll_to_top
+            globalSettings?.scroll_to_top_setting?.enable_scroll_to_top
                 ?.value ?? true;
         styles.scrollToTopSetting.bg_color.color =
-        globalSettings?.value?.scroll_to_top_setting?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.value?.scroll_to_top_setting?.bg_color?.color) : "42, 133, 255";
-        styles.scrollToTopSetting.enable_scroll_to_top.value = globalSettings?.value?.scroll_to_top_setting?.enable_scroll_to_top?.value ?? true;
+        globalSettings?.scroll_to_top_setting?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.scroll_to_top_setting?.bg_color?.color) : "42, 133, 255";
+        styles.scrollToTopSetting.enable_scroll_to_top.value = globalSettings?.scroll_to_top_setting?.enable_scroll_to_top?.value ?? true;
         styles.scrollToTopSetting.size.value =
-            globalSettings?.value?.scroll_to_top_setting?.size?.value ?? 48;
+            globalSettings?.scroll_to_top_setting?.size?.value ?? 48;
         styles.scrollToTopSetting.size.unit =
-            globalSettings?.value?.scroll_to_top_setting?.size?.unit ?? "px";
+            globalSettings?.scroll_to_top_setting?.size?.unit ?? "px";
         styles.scrollToTopSetting.right_offset.value =
-            globalSettings?.value?.scroll_to_top_setting?.right_offset?.value ??
+            globalSettings?.scroll_to_top_setting?.right_offset?.value ??
             20;
         styles.scrollToTopSetting.right_offset.unit =
-            globalSettings?.value?.scroll_to_top_setting?.right_offset?.unit ??
+            globalSettings?.scroll_to_top_setting?.right_offset?.unit ??
             "px";
         styles.scrollToTopSetting.bottom_offset.value =
-            globalSettings?.value?.scroll_to_top_setting?.bottom_offset
+            globalSettings?.scroll_to_top_setting?.bottom_offset
                 ?.value ?? 20;
         styles.scrollToTopSetting.bottom_offset.unit =
-            globalSettings?.value?.scroll_to_top_setting?.bottom_offset?.unit ??
+            globalSettings?.scroll_to_top_setting?.bottom_offset?.unit ??
             "px";
         styles.typographySetting.base_font.font_family.value =
-            globalSettings?.value?.typography_setting?.base_font?.font_family
+            globalSettings?.typography_setting?.base_font?.font_family
                 ?.value ?? "Inter, sans-serif";
         styles.typographySetting.base_font.font_size.value =
-            globalSettings?.value?.typography_setting?.base_font?.font_size
+            globalSettings?.typography_setting?.base_font?.font_size
                 ?.value ?? 18;
         styles.typographySetting.base_font.font_size.unit =
-            globalSettings?.value?.typography_setting?.base_font?.font_size
+            globalSettings?.typography_setting?.base_font?.font_size
                 ?.unit ?? "px";
         styles.typographySetting.heading_font.font_family.value =
-            globalSettings?.value?.typography_setting?.heading_font?.font_family
+            globalSettings?.typography_setting?.heading_font?.font_family
                 ?.value ?? "Inter, sans-serif";
         styles.typographySetting.heading_font.font.unit =
-            globalSettings?.value?.typography_setting?.heading_font?.font
+            globalSettings?.typography_setting?.heading_font?.font
                 ?.unit ?? "px";
         styles.typographySetting.heading_font.heading_type.h1.font_size.value =
-            globalSettings?.value?.typography_setting?.heading_font
+            globalSettings?.typography_setting?.heading_font
                 ?.heading_type?.h1?.font_size?.value ?? 56;
         styles.typographySetting.heading_font.heading_type.h2.font_size.value =
-            globalSettings?.value?.typography_setting?.heading_font
+            globalSettings?.typography_setting?.heading_font
                 ?.heading_type?.h2?.font_size?.value ?? 48;
         styles.typographySetting.heading_font.heading_type.h3.font_size.value =
-            globalSettings?.value?.typography_setting?.heading_font
+            globalSettings?.typography_setting?.heading_font
                 ?.heading_type?.h3?.font_size?.value ?? 42;
         styles.typographySetting.heading_font.heading_type.h4.font_size.value =
-            globalSettings?.value?.typography_setting?.heading_font
+            globalSettings?.typography_setting?.heading_font
                 ?.heading_type?.h4?.font_size?.value ?? 36;
         styles.typographySetting.heading_font.heading_type.h5.font_size.value =
-            globalSettings?.value?.typography_setting?.heading_font
+            globalSettings?.typography_setting?.heading_font
                 ?.heading_type?.h5?.font_size?.value ?? 28;
         styles.typographySetting.heading_font.heading_type.h6.font_size.value =
-            globalSettings?.value?.typography_setting?.heading_font
+            globalSettings?.typography_setting?.heading_font
                 ?.heading_type?.h6?.font_size?.value ?? 24;
     }
+    // Remove existing font links
+    const existingFontLinks = document.querySelectorAll('link[data-font-link]');
+        existingFontLinks.forEach(link => {
+        document.head.removeChild(link);
+    });
+
+    // Add new font links
+    const bodyFontLink = document.createElement("link");
+    bodyFontLink.type = "text/css";
+    bodyFontLink.rel = "stylesheet";
+    bodyFontLink.href = `https://fonts.googleapis.com/css2?family=${getFormattedFontFamily(styles.typographySetting.base_font.font_family.value)}&display=swap`;
+    bodyFontLink.setAttribute('data-font-link', 'body-font');
+    document.head.appendChild(bodyFontLink);
+
+    const headingFontLink = document.createElement("link");
+    headingFontLink.type = "text/css";
+    headingFontLink.rel = "stylesheet";
+    headingFontLink.href = `https://fonts.googleapis.com/css2?family=${getFormattedFontFamily(styles.typographySetting.heading_font.font_family.value)}&display=swap`;
+    headingFontLink.setAttribute('data-font-link', 'heading-font');
+    document.head.appendChild(headingFontLink);
 });
+
+function selectThisImage(image) {
+    if (repeatorImage.value == true) {
+        builderStore.activeTab.layout_settings[1].features[
+            repeatorIndex.value
+        ][0].value = image;
+    } else {
+        builderStore.activeTab.layout_settings[imageIndex.value].options.image.value =
+            image;
+    }
+}
+
+const openAsideImageGallery = (repeator_image,image_index,secondary_image,repeator_index) => {
+    clickedImage.value = null;
+    repeatorImage.value = repeator_image?repeator_image.value:false;
+    imageIndex.value = image_index?image_index.value:0;
+    secondaryImage.value = secondary_image?secondary_image.value:false;
+    repeatorIndex.value = repeator_index?repeator_index.value:0;
+    asideFeature.value.openDialog();
+};
 </script>
 
 <template>
@@ -793,55 +850,26 @@ watch(globalSettings, (newData) => {
         --base-color-100:{{ styles.colorSettings.heading.color }};
         --base-color-80:{{ styles.colorSettings.body_text.color }};
         --button-font-size:
-        {{
+        <!-- {{
             styles.buttonSetting.font_size.value +
             styles.buttonSetting.font_size.unit
-        }}; --button-font-color:
-        {{ styles.buttonSetting.button_type_settings.normal.text_color.color }};
+        }} -->
+         --button-font-color:--white-color;
+        
         --button-bg-color:{{
-            styles.buttonSetting.button_type_settings.normal.bg_color.color
+            styles.colorSettings.brand.color 
         }}; --button-border-color:{{
-            styles.buttonSetting.button_type_settings.normal.border_color.color
-        }}; --button-border-radius-top:{{
-            styles.buttonSetting.button_type_settings.normal.border_radius.top +
-            styles.buttonSetting.button_type_settings.normal.border_radius.unit
-        }}; --button-border-radius-right:{{
-            styles.buttonSetting.button_type_settings.normal.border_radius
-                .right +
-            styles.buttonSetting.button_type_settings.normal.border_radius.unit
-        }}; --button-border-radius-bottom:{{
-            styles.buttonSetting.button_type_settings.normal.border_radius
-                .bottom +
-            styles.buttonSetting.button_type_settings.normal.border_radius.unit
-        }}; --button-border-radius-left:{{
-            styles.buttonSetting.button_type_settings.normal.border_radius
-                .left +
-            styles.buttonSetting.button_type_settings.normal.border_radius.unit
-        }}; --button-hover-font-color:
-        {{ styles.buttonSetting.button_type_settings.hover.text_color.color }};
-        --button-hover-bg-color:{{
-            styles.buttonSetting.button_type_settings.hover.bg_color.color
-        }}; --button-hover-border-color:{{
-            styles.buttonSetting.button_type_settings.hover.border_color.color
-        }}; --button-hover-border-radius-top:{{
-            styles.buttonSetting.button_type_settings.normal.border_radius.top +
-            styles.buttonSetting.button_type_settings.normal.border_radius.unit
-        }}; --button-hover-border-radius-right:{{
-            styles.buttonSetting.button_type_settings.normal.border_radius
-                .right +
-            styles.buttonSetting.button_type_settings.normal.border_radius.unit
-        }}; --button-hover-border-radius-bottom:{{
-            styles.buttonSetting.button_type_settings.normal.border_radius
-                .bottom +
-            styles.buttonSetting.button_type_settings.normal.border_radius.unit
-        }}; --button-hover-border-radius-left:{{
-            styles.buttonSetting.button_type_settings.normal.border_radius
-                .left +
-            styles.buttonSetting.button_type_settings.normal.border_radius.unit
+            styles.colorSettings.brand.color 
         }}; 
-        <!-- --tripCart-fontFamily:{{
-            styles.typographySetting.base_font.font_family.value
-        }}; -->
+        
+         --button-hover-font-color:
+        {{  styles.colorSettings.brand.color  }};
+        --button-hover-bg-color:--white-color;
+         --button-hover-border-color:{{
+            styles.buttonSetting.button_type_settings.hover.border_color.color
+        }}; 
+        --button-border-radius:8px ;
+        
         --text-base:{{
             styles.typographySetting.base_font.font_size.value +
             styles.typographySetting.base_font.font_size.unit
@@ -889,6 +917,9 @@ watch(globalSettings, (newData) => {
                 font-family: var(--tripCart-heading-fontFamily);
             }
         }
+        .base-font-size{
+            font-size: var(--text-base);
+        }
         <!-- add unit of sizes here not in watch() in all -->
     </component>
     <div class="bg-[#F7F7F7] min-h-full ">
@@ -917,6 +948,7 @@ watch(globalSettings, (newData) => {
                             @updateScrollToTopSettings="
                                 updateScrollToTopSettings
                             "
+                            @openImageGallery="openAsideImageGallery"
                         />
                     </div>
                 </transition>
@@ -937,7 +969,7 @@ watch(globalSettings, (newData) => {
                         ? 'pl-[353px]'
                         : 'pl-0 transition-all ease-in-out'
                 "
-                class="builder-frontend [font-family:var(--tripCart-fontFamily)]"
+                class="builder-frontend [font-family:var(--tripCart-fontFamily)] base-font-size"
             >
                 <div
                     v-if="builderStore.userBlockLayouts"
@@ -1036,346 +1068,7 @@ watch(globalSettings, (newData) => {
             leave-from-class="transform opacity-100 scale-100"
             leave-to-class="transform opacity-0 scale-95"
         >
-            <Modal
-                v-if="imageModal"
-                title="Featured Image"
-                :max-width="'max-w-screen relative bg-white rounded-2xl'"
-                :max-height="'!static pb-24'"
-                :fullHeight="true"
-                @closeModal="closeModal"
-            >
-                <div class="flex mt-6">
-                    <span class="">
-                        <input
-                            id="galleryLibrary"
-                            v-model="galleryDirective.selectedOption"
-                            class="hidden peer"
-                            name=""
-                            type="radio"
-                            value="library"
-                            @change="handleTabChange"
-                        />
-                        <label
-                            class="block pb-3.5 cursor-pointer text-sm font-semibold border-b-2 text-base-50 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-100 transition-all duration-300 w-full text-center ease-in-out px-1"
-                            for="galleryLibrary"
-                        >
-                            Media Library
-                        </label>
-                    </span>
-                    <span class="">
-                        <input
-                            id="galleryUpload"
-                            v-model="galleryDirective.selectedOption"
-                            class="hidden peer"
-                            name=""
-                            type="radio"
-                            value="upload"
-                            @change="handleTabChange"
-                        />
-                        <label
-                            class="block pb-3.5 cursor-pointer text-sm font-semibold text-base-50 border-b-2 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-100 transition-all duration-300 w-full text-center ease-in-out px-6"
-                            for="galleryUpload"
-                        >
-                            Upload Files
-                        </label>
-                    </span>
-                </div>
-                <div class="border-b border-base-30 mb-6"></div>
-                <div
-                    class=""
-                    v-if="galleryDirective.selectedOption === 'library'"
-                >
-                    <template>
-                        <div class="flex gap-6">
-                            <div class="flex-1">
-                                <ul class="flex flex-wrap gap-4">
-                                    <li
-                                        v-for="(image, key) in 7"
-                                        :key="key"
-                                        class="h-full w-full cursor-pointer rounded-xl"
-                                        :class="
-                                            galleryDirective.attachmentDetail &&
-                                            imageModal
-                                                ? 'flex-[1_0_calc(100%_/_8)] max-w-[calc(100%_/_7)]'
-                                                : 'flex-[1_0_calc(100%_/_10)] max-w-[calc(100%_/_10)]'
-                                        "
-                                    >
-                                        <div class="relative rounded-lg">
-                                            <div
-                                                class="absolute top-0 right-0 left-0 bottom-0 z-10"
-                                            >
-                                                <input
-                                                    :id="image.id"
-                                                    :value="image"
-                                                    class="hidden peer"
-                                                    type="checkbox"
-                                                />
-                                                <label
-                                                    :for="image.id"
-                                                    class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0"
-                                                ></label>
-                                            </div>
-                                            <div
-                                                class="before:content-[''] before:block before:pt-[70%] rounded-lg"
-                                            >
-                                                <div
-                                                    class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden"
-                                                >
-                                                    <div
-                                                        class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4"
-                                                    >
-                                                        <img
-                                                            :src="image.path"
-                                                            class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"
-                                                        />
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </li>
-                                </ul>
-                            </div>
-
-                            <transition
-                                enter-active-class="transition ease-out duration-100"
-                                enter-from-class="transform opacity-0 scale-95"
-                                enter-to-class="transform opacity-100 scale-100"
-                                leave-active-class="transition ease-in duration-75"
-                                leave-from-class="transform opacity-100 scale-100"
-                                leave-to-class="transform opacity-0 scale-95"
-                            >
-                                <div
-                                    class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6"
-                                    v-if="
-                                        galleryDirective.attachmentDetail &&
-                                        imageModal
-                                    "
-                                >
-                                    <div
-                                        class="flex items-center justify-between"
-                                    >
-                                        <h4 class="text-lg text-base-90">
-                                            Details
-                                        </h4>
-                                        <button
-                                            class="text-alert-red hover:opacity-70"
-                                            @click="
-                                                galleryDirective.attachmentDetail = false
-                                            "
-                                        >
-                                            <CrossSvg />
-                                        </button>
-                                    </div>
-                                    <div
-                                        class="my-4 border-base-30 border-b"
-                                    ></div>
-                                    <div class="space-y-3">
-                                        <div
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[102px]"
-                                                >File name:</label
-                                            >
-                                            <strong class="flex-1 text-right">
-                                                <!-- {{
-                                                    galleryFormData.title
-                                                }} -->
-                                            </strong>
-                                        </div>
-                                        <div
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[102px]"
-                                                >File size:</label
-                                            >
-                                            <strong class="flex-1 text-right">
-                                                <!-- {{ galleryFormData.size }} -->
-                                            </strong>
-                                        </div>
-                                        <div
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[102px]"
-                                                >Uploaded on:</label
-                                            >
-                                            <strong class="flex-1 text-right">
-                                                <!-- {{
-                                                    galleryFormData.created_at
-                                                }} -->
-                                            </strong>
-                                        </div>
-                                        <div
-                                            class="flex text-sm justify-between gap-3"
-                                        >
-                                            <label class="basis-[102px]"
-                                                >Dimensions:</label
-                                            >
-                                            <strong class="flex-1 text-right">
-                                                <!-- {{ galleryFormData.width }} x
-                                                {{ galleryFormData.height }} -->
-                                            </strong>
-                                        </div>
-                                    </div>
-                                    <div
-                                        class="my-6 border-base-30 border-b"
-                                    ></div>
-                                    <form>
-                                        <div class="">
-                                            <div class="space-y-4">
-                                                <div class="">
-                                                    <label
-                                                        for="title"
-                                                        class="text-sm font-medium text-base-100"
-                                                        >File Name</label
-                                                    >
-                                                    <Input
-                                                        type="text"
-                                                        placeholder="Enter Image Alt Text"
-                                                        class="w-full mt-1.5"
-                                                    />
-                                                    <!-- <ValidationError
-                                                            :errors="
-                                                                ValidationErrors.title
-                                                            "
-                                                        /> -->
-                                                </div>
-                                                <div class="">
-                                                    <label
-                                                        for="title"
-                                                        class="text-sm font-medium text-base-100"
-                                                        >Alternative Text</label
-                                                    >
-                                                    <Input
-                                                        type="text"
-                                                        placeholder="Enter Image Alt Text"
-                                                        class="w-full mt-1.5"
-                                                    />
-                                                    <!-- <ValidationError
-                                                            :errors="
-                                                                ValidationErrors.title
-                                                            "
-                                                        /> -->
-                                                </div>
-                                                <div class="">
-                                                    <label
-                                                        for="title"
-                                                        class="text-sm font-medium text-base-100"
-                                                        >Caption</label
-                                                    >
-
-                                                    <textarea
-                                                        class="mt-1.5 w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
-                                                        cols="50"
-                                                        placeholder="Enter Image Caption"
-                                                        v-autoResize
-                                                    ></textarea>
-                                                    <!-- <ValidationError
-                                                            :errors="
-                                                                ValidationErrors.caption
-                                                            "
-                                                        /> -->
-                                                </div>
-                                                <div class="text-right">
-                                                    <Button
-                                                        classes="py-[7px] px-6 inline-flex"
-                                                        type="submit"
-                                                        >Update</Button
-                                                    >
-                                                </div>
-                                            </div>
-                                        </div>
-                                    </form>
-                                </div>
-                            </transition>
-                        </div>
-                    </template>
-                </div>
-                <div
-                    class=""
-                    v-if="galleryDirective.selectedOption === 'upload'"
-                >
-                    <form>
-                        <div class="">
-                            <div class="">
-                                <div class="mt-4">
-                                    <input
-                                        id="gallery-upload"
-                                        ref="fileInput"
-                                        accept="image/*"
-                                        multiple
-                                        name="gallery-upload"
-                                        style="display: none"
-                                        type="file"
-                                    />
-
-                                    <label for="gallery-upload">
-                                        <div
-                                            class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
-                                        >
-                                            <span
-                                                class="inline-block text-center text-primary-100"
-                                            >
-                                                <UploadSvg />
-                                            </span>
-                                            <p class="text-sm mt-3">
-                                                <span
-                                                    class="font-semibold text-primary-100"
-                                                    >Click to upload</span
-                                                >
-                                                or drag and drop
-                                            </p>
-                                            <p class="text-xs mt-1">
-                                                PNG, JPG, Max upload size 2MB.
-                                            </p>
-                                        </div>
-                                    </label>
-                                </div>
-                                <template>
-                                    <ul class="flex flex-wrap gap-4 mt-4">
-                                        <li
-                                            v-for="(url, index) in 6"
-                                            :key="url"
-                                            class="flex-[0_0_165px] h-full w-full cursor-pointer rounded-xl"
-                                        >
-                                            <div class="relative rounded-lg">
-                                                <button
-                                                    class="bg-white absolute top-2/4 z-10 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-alert-red hover:text-alert-red/90"
-                                                    type="button"
-                                                >
-                                                    <DeleteSvg />
-                                                </button>
-                                                <div
-                                                    class="before:content-[''] before:block before:pt-[70%] rounded-lg"
-                                                >
-                                                    <div
-                                                        class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden"
-                                                    >
-                                                        <div
-                                                            class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4"
-                                                        >
-                                                            <img
-                                                                :src="url"
-                                                                alt="Preview"
-                                                                class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"
-                                                            />
-                                                        </div>
-                                                    </div>
-                                                </div>
-                                            </div>
-                                        </li>
-                                    </ul>
-                                </template>
-                            </div>
-                        </div>
-                    </form>
-                </div>
-                <div
-                    class="fixed w-full z-10 left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right border-t border-base-30 pr-16"
-                    v-if="galleryDirective.selectedOption === 'library'"
-                >
-                    <Button classes="py-[7px] px-6 inline-flex" >Insert </Button>
-                </div>
-            </Modal>
+            <select-file ref="asideFeature" @file-selected="selectThisImage"/>
         </transition>
     </div>
 </template>

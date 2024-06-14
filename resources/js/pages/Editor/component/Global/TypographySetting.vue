@@ -12,22 +12,15 @@ import SaveSettingSvg from "@/svgs/SaveSettingSvg.vue";
 import Button from "@/components/Button.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import FontSelector from "@/components/FontSelector.vue";
+import ListLoader from "@/components/ListLoader.vue";
 
 const toast = createToaster();
-
+const isLoading = ref(true);
 const currentHeadingType = ref<string>("h1");
 const dimensionUnits = ref({
     px: {
         type: "px",
         text: "PX",
-    },
-    em: {
-        type: "em",
-        text: "EM",
-    },
-    rem: {
-        type: "rem",
-        text: "REM",
     },
 });
 
@@ -75,7 +68,7 @@ const typographySettings = ref({
                     type: "slider",
                     text: "Font Size",
                     unit: "px",
-                    value: 18,
+                    value: 48,
                 },
             },
             h2: {
@@ -88,7 +81,7 @@ const typographySettings = ref({
                     type: "slider",
                     text: "Font Size",
                     unit: "px",
-                    value: 18,
+                    value: 40,
                 },
             },
             h3: {
@@ -101,7 +94,7 @@ const typographySettings = ref({
                     type: "slider",
                     text: "Font Size",
                     unit: "px",
-                    value: 18,
+                    value: 32,
                 },
             },
             h4: {
@@ -114,7 +107,7 @@ const typographySettings = ref({
                     type: "slider",
                     text: "Font Size",
                     unit: "px",
-                    value: 18,
+                    value: 24,
                 },
             },
             h5: {
@@ -127,7 +120,7 @@ const typographySettings = ref({
                     type: "slider",
                     text: "Font Size",
                     unit: "px",
-                    value: 18,
+                    value: 22,
                 },
             },
             h6: {
@@ -140,7 +133,7 @@ const typographySettings = ref({
                     type: "slider",
                     text: "Font Size",
                     unit: "px",
-                    value: 18,
+                    value: 20,
                 },
             },
         },
@@ -162,10 +155,9 @@ const emits = defineEmits(["updateTypographySettings"]);
 
 watch(typographySettings, (updatedData) => {
     if (updatedData) {
-        console.log("single");
         emits("updateTypographySettings", typographySettings.value);
     }
-});
+}, { deep: true });
 
 async function getSetting() {
     try {
@@ -175,7 +167,9 @@ async function getSetting() {
         typographySettings.value["heading_font"]["heading_type"][
             "h1"
         ].title.isActive = true; // making the h1 heading type setting active in default
-    } catch (error) {}
+    } finally {
+        isLoading.value = false;
+    }
 }
 
 async function saveSetting() {
@@ -191,9 +185,11 @@ async function saveSetting() {
 </script>
 
 <template>
-    <div class="relative">
+    <div class="relative pb-24">
+        <ListLoader v-if="isLoading" />
         <template
             v-for="(setting, parentKey) in typographySettings"
+            v-else
             :key="parentKey"
         >
             <label class="text-sm block p-6 font-semibold">{{
@@ -213,30 +209,6 @@ async function saveSetting() {
                 >
                     <div class="flex justify-between items-center gap">
                         <label class="text-sm">{{ subSetting.text }}</label>
-                        <div
-                            class="flex justify-between items-center gap-2 text-sm"
-                        >
-                            <div v-for="(unit, index) in dimensionUnits">
-                                <Input
-                                    :id="'size' + unit.type"
-                                    v-model="subSetting.unit"
-                                    type="radio"
-                                    class="text-center hidden"
-                                    :value="unit.type"
-                                    name="border_radius_unit"
-                                />
-                                <label
-                                    :for="'size' + unit.type"
-                                    class="rounded text-xs cursor-pointer"
-                                    :class="
-                                        subSetting.unit === unit.type
-                                            ? 'text-blue-400'
-                                            : ''
-                                    "
-                                    >{{ unit.text }}</label
-                                >
-                            </div>
-                        </div>
                     </div>
                     <div class="flex-1 flex gap-4 items-center mt-4">
                         <Slider
@@ -249,9 +221,9 @@ async function saveSetting() {
                         <div
                             v-numericOnly
                             class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
-                            contenteditable="true"
+                            contenteditable="false"
                         >
-                            {{ subSetting.value }}
+                            {{ subSetting.value }} {{ subSetting.unit }}
                         </div>
                     </div>
                 </div>
@@ -263,30 +235,6 @@ async function saveSetting() {
                     class="flex justify-between items-center gap mt-6"
                 >
                     <label class="text-sm">{{ setting.font.text }}</label>
-                    <div
-                        class="flex justify-between items-center gap-2 text-sm"
-                    >
-                        <div v-for="(unit, index) in dimensionUnits">
-                            <Input
-                                :id="'heading-size' + unit.type"
-                                v-model="setting.font.unit"
-                                type="radio"
-                                class="text-center hidden"
-                                :value="unit.type"
-                                name="border_radius_unit"
-                            />
-                            <label
-                                :for="'heading-size' + unit.type"
-                                class="rounded text-xs cursor-pointer"
-                                :class="
-                                    setting.font.unit === unit.type
-                                        ? 'text-blue-400'
-                                        : ''
-                                "
-                                >{{ unit.text }}</label
-                            >
-                        </div>
-                    </div>
                 </div>
 
                 <fieldset
@@ -338,7 +286,7 @@ async function saveSetting() {
                                     class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
                                     contenteditable="true"
                                 >
-                                    {{ heading.font_size.value }}
+                                    {{ heading.font_size.value }} {{ heading.font_size.unit }}
                                 </div>
                             </div>
                         </div>

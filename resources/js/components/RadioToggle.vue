@@ -26,7 +26,7 @@ const elementId = Math.random().toString(36).slice(2);
             :name="props.name"
             :id="elementId"
             :value="props.modelValue"
-            class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+            class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
             @click="emitValue"
             :checked="props.value === props.modelValue"
         />

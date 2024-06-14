@@ -51,7 +51,7 @@ class GalleryService
             $image->storeAs(self::getImageStoragePath(), $filename);
             $fullPath = $fileSize = $imageName = '';
             $size = [];
-            if (in_array($extension, ["jpeg", "jpg", "png"])) {
+            if (in_array($extension, ["jpeg", "jpg", "png", "webp"])) {
                 $fullPath = 'storage' . DIRECTORY_SEPARATOR . 'user-' . auth()->id() . '-gallery' . DIRECTORY_SEPARATOR . $filename;
                 $webp = public_path($fullPath);
                 $size = getimagesize($image->getRealPath());

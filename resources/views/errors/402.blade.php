@@ -1,7 +1,7 @@
 @extends('layouts.master')
 
 @section('title')
-    Checkout
+Error Page
 @endsection
 
 @section('content')
@@ -22,13 +22,15 @@
                 <img src="/images/402.png" alt="">
                 <p class="text-[rgb(var(--primary-color-100))] text-xl font-medium">Oops!</p>
                 <h2 class="text-6xl mt-2 ">Page Not Found</h2>
-                <p class="text-lg text-base-80 mt-4">Sorry, the page you are looking for doesn't exist or has been moved. Try searching our site:</p>
+                <p class="text-lg   mt-4">Sorry, the page you are looking for doesn't exist or has been moved. Try searching our site:</p>
                 <div class="max-w-[332px] mx-auto mt-6">
-                    <a href="" class="group rounded-lg  block text-[rgb(var(--white-color))]    font-medium transition-all  bg-gradient-custom px-4 py-3.5 w-full">BACK TO HOMEPAGE</a>
+                    <x-button link="true" class="px-4 py-3.5 block" href="{{ url('/') }}">
+                        BACK TO HOMEPAGE
+                    </x-button>
                 </div>
     
             </div>
-            <div class="max-w-[620px] mx-auto mt-16 px-5">
+            {{-- <div class="max-w-[620px] mx-auto mt-16 px-5">
                 <form  class="relative w-full" >
                     <div class="">
                         <input
@@ -52,7 +54,7 @@
     
                     </div>
                 </form>
-            </div>
+            </div> --}}
         </div>
         
     </div>

@@ -133,7 +133,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
-    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+    if (!tripCheckerStack.value.is_back) {
         saveItineraries({is_toster:false});
     }
 });
@@ -196,7 +196,6 @@ const saveItineraries = async (payload:any): void => {
             is_published =  objectKeys.includes('is_published')?payload.is_published:is_published;
             is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
         }
-        console.log('payload : ',payload,is_published);
         await updateItineraryTitle(tripSlug, {
             itinerary_title: generalTrip.value.itinerary_title,
             is_published:is_published
@@ -207,6 +206,7 @@ const saveItineraries = async (payload:any): void => {
             itineraries: itinerariesList.value,
             is_published:is_published
         });
+        apiResource.keepHit('tour-itinerary-update',{timeout:1000,state:false})
         if(is_updated){
             emits("saved", "IncludesSetting");
         }else{
@@ -216,10 +216,10 @@ const saveItineraries = async (payload:any): void => {
             toast.success("Saved successfully");
         }
     } catch (error) {
+        apiResource.keepHit('tour-itinerary-update',{timeout:0,state:false})
         toast.error("Unable to save itineraries");
         validationErrors.value = error.response.data.errors;
-    }
-    apiResource.keepHit('tour-itinerary-update',{timeout:1000,state:false})
+    }    
 };
 
 const getButtonLabel = (itinerary) => {

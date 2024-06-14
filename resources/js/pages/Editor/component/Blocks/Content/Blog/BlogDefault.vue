@@ -175,15 +175,15 @@ const getPostsData = async () => {
                 <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
                     <div class=" inline-flex items-center gap-6">
                         <span class="inline-flex items-center gap-2           ">
-                            <a href="" class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Lifestyle</a>
-                            <a href="" class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Hiking</a>
+                            <a href="" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Lifestyle</a>
+                            <a href="" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Hiking</a>
                         </span>
                     </div>
                     <h2 class="text-3xl mt-4 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Maximizing Your Wanderlust: How We Enhances Exploration</a></h2>
                     <p class="mt-2 text-lg">
                         Learn how features like destination insights, local recommendations, and interactive maps empower travelers...
                     </p>
-                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group">
+                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group">
                         {{
                         props.layout_settings &&
                         props.layout_settings[4] &&
@@ -216,7 +216,7 @@ const getPostsData = async () => {
                 <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
                     <div class=" inline-flex items-center gap-6">
                         <span class="inline-flex items-center gap-2">
-                            <a href="" class="rounded-[30px] px-4 inline-block bg-primary-20 text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
+                            <a href="" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                 v-for="(category,category_index) in post.post_categories" :key="category_index"
                                 >
                                 {{ category.title }}
@@ -227,7 +227,7 @@ const getPostsData = async () => {
                     <p class="mt-2 text-lg">
                         {{ post.short_description }}
                     </p>
-                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group">
+                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group">
                         {{
                         props.layout_settings &&
                         props.layout_settings[3] &&
@@ -251,8 +251,8 @@ const getPostsData = async () => {
                         props.style_settings[0] &&
                         props.style_settings[0].value &&
                         props.style_settings[0].value == 'filled'
-                            ? 'text-white bg-gradient-custom'
-                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]'
+                            ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
+                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
                     "
                     :href="
                         props.layout_settings &&

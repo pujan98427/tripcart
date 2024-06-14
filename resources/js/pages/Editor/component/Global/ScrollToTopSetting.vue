@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, ref, watch } from "vue";
+import { onMounted, ref, watch,onUnmounted } from "vue";
 import { ColorPicker } from "vue-color-kit";
 import {
     fetchGlobalSettings,
@@ -11,20 +11,15 @@ import Slider from "@vueform/slider";
 import SaveSettingSvg from "@/svgs/SaveSettingSvg.vue";
 import Button from "@/components/Button.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
+import ListLoader from "@/components/ListLoader.vue";
+
 const toast = createToaster();
 const currentColorSetting = ref<string>("");
+const isLoading = ref(true);
 const dimensionUnits = ref({
     px: {
         type: "px",
         text: "PX",
-    },
-    em: {
-        type: "em",
-        text: "EM",
-    },
-    rem: {
-        type: "rem",
-        text: "REM",
     },
 });
 const scrollToTopSettings = ref({
@@ -58,21 +53,41 @@ const scrollToTopSettings = ref({
         unit: "px",
     },
 });
+
+const emitAfterClickOutside = (event) => {
+    if (
+        !event.target.closest(".selected-color") &&
+        !event.target.closest(".color-picker--wrapper")
+    ) {
+        for (let key in scrollToTopSettings.value) {
+            scrollToTopSettings.value[key].showColorPicker = false;
+        }
+       
+    }
+};
+
 onMounted(() => {
+    window.addEventListener("click", emitAfterClickOutside, false);
     getSetting();
 });
+onUnmounted(() => {
+    window.removeEventListener("click", emitAfterClickOutside, false);
+});
+
 const emits = defineEmits(["updateScrollToTopSettings"]);
 watch(scrollToTopSettings, (updatedData) => {
     if (updatedData) {
         emits("updateScrollToTopSettings", scrollToTopSettings.value);
     }
-});
+}, { deep: true });
 async function getSetting() {
     try {
         const response = await fetchGlobalSettings();
         scrollToTopSettings.value =
             response.data.scroll_to_top_setting ?? scrollToTopSettings.value;
-    } catch (error) {}
+    } finally {
+        isLoading.value = false;
+    }
 }
 async function saveSetting() {
     try {
@@ -119,7 +134,8 @@ const defaultColors = [
 </script>
 <template>
     <div class="pb-24">
-        <template v-for="(setting, index) in scrollToTopSettings" :key="index">
+        <ListLoader v-if="isLoading" />
+        <template v-for="(setting, index) in scrollToTopSettings" v-else :key="index">
             <!--                    Slider settings  -->
             <div v-if="setting.type === 'slider'" class="px-6 mt-6">
                 <div class="flex justify-between items-center gap">
@@ -127,26 +143,6 @@ const defaultColors = [
                     <div
                         class="flex justify-between items-center gap-2 text-sm"
                     >
-                        <div v-for="(unit, index1) in dimensionUnits">
-                            <Input
-                                :id="index + unit.type"
-                                v-model="setting.unit"
-                                type="radio"
-                                class="text-center hidden"
-                                :value="unit.type"
-                                name="border_radius_unit"
-                            />
-                            <label
-                                :for="index + unit.type"
-                                class="rounded text-xs cursor-pointer"
-                                :class="
-                                    setting.unit === unit.type
-                                        ? 'text-blue-400'
-                                        : ''
-                                "
-                                >{{ unit.text }}</label
-                            >
-                        </div>
                     </div>
                 </div>
                 <div class="flex-1 flex gap-4 items-center mt-4">
@@ -162,7 +158,7 @@ const defaultColors = [
                         class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
                         contenteditable="true"
                     >
-                        {{ setting.value }}
+                        {{ setting.value }} {{ setting.unit }}
                     </div>
                 </div>
             </div>

@@ -25,7 +25,9 @@ import EyeSvg from "@/svgs/EyeSvg.vue";
 import Button from "@/components/Button.vue";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 import { storeToRefs } from "pinia";
+import { useRouter } from "vue-router";
 
+const router = useRouter();
 const expandDropdown = ref<boolean>(false);
 const counter = ref<number>(1);
 const builderStore = useBuilderStore();
@@ -73,6 +75,14 @@ function getPreviewUrl() {
         return previewPage.preview_url;
     }
 }
+
+function changeToDefaut() {
+    builderStore.openGlobalSettingTab = false;
+    builderStore.showPageSettingTab = true;
+    router.push({
+        name: "dashboard",
+    });
+}
 </script>
 
 <template>
@@ -80,13 +90,13 @@ function getPreviewUrl() {
         class="bg-white px-6 py-4 border-b border-base-30 flex sticky top-0 items-center justify-between z-[9999]"
     >
         <div class="flex items-center gap-4">
-            <router-link
-                :to="{ name: 'dashboard' }"
+            <button
                 class="bg-[#F1F1F1] hover:bg-primary-100 hover:text-white p-3 rounded-xl"
+                @click="changeToDefaut"
             >
                 <ArrowLeftSvg />
-            </router-link>
-            <h1 class="text-sm font-medium">Travelsaas</h1>
+            </button>
+            <h1 class="admin text-sm font-medium">Travelsaas</h1>
             <span
                 class="text-xs text-alert-green bg-alert-green/10 pl-5 pr-2 py-1 relative rounded-2xl before:content-[''] before:absolute before:left-2 before:top-2.5 before:w-1.5 before:h-1.5 before:bg-alert-green before:rounded-full"
             >

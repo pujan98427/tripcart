@@ -35,7 +35,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+    if (!tripCheckerStack.value.is_back) {
         updateOtherInfo({is_toster:false});
     }
 });
@@ -73,6 +73,7 @@ const updateOtherInfo = async (payload:any) => {
             is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
         }
         const response = await updateTripOtherInfo(tripStore.getOldSlug, form);
+        apiResource.keepHit('tour-others-update',{timeout:1000,state:false})
         tripStore.setOldSlug(generalTrip.value.slug);
         tripStore.setInitialTripSaved();
         tripStore.markTripAsSaved();
@@ -84,10 +85,9 @@ const updateOtherInfo = async (payload:any) => {
         if (showToast) {            
             toast.success("Saved successfully");
         }
-        apiResource.keepHit('tour-others-update',{timeout:1000,state:false})
     } catch (error) {
-        toast.error("Unable to save other info");
         apiResource.keepHit('tour-others-update',{timeout:0,state:false})
+        toast.error("Unable to save other info");
     }
 };
 </script>

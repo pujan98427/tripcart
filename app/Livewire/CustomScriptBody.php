@@ -8,11 +8,16 @@ use Livewire\Component;
 class CustomScriptBody extends Component
 {
     public $customScriptBody;
-    public function render()
+
+    public function mount()
     {
         $agency = agency();
         $feature = Feature::where('agency_id', $agency->id)->first();
         $this->customScriptBody = $agency && $feature && $feature->is_custom_script_enabled && $feature->custom_scripts_body ? json_decode($feature->custom_scripts_body) : null;
+    }
+    
+    public function render()
+    {
         return view('livewire.custom-script-body');
     }
 }

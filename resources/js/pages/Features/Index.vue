@@ -9,6 +9,8 @@ import CodeBrowserSvg from "@/svgs/CodeBrowserSvg.vue";
 import CssSvg from "@/svgs/CssSvg.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
+import EmptyCase from "@/components/EmptyCase.vue";
+
 import {
     getFeature,
     updateStatus,
@@ -16,6 +18,7 @@ import {
 import { createToaster } from "@/toast";
 
 const toast = createToaster();
+const isLoading = ref(true);
 const enabledFeatures = ref({
     redirection: true,
     custom_script: true,
@@ -31,7 +34,10 @@ async function getFeaturesStatus() {
     try {
         const response = await getFeature();
         enabledFeatures.value = response.data.is_feature_enabled;
-    } catch (error) {}
+        isLoading.value = false;
+    } catch (error) {
+        isLoading.value = false;
+    }
 }
 
 async function changeStatus(section, value) {
@@ -56,7 +62,7 @@ const updateFeatureStatus = (section, value) => {
         <Header />
         <main class="">
             <AsideMenu />
-            <section class="pl-[298px]">
+            <section class="pl-[298px] overflow-hidden">
                 <div class="max-w-[1200px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="">
                         <h2 class="text-3xl text-base-90">Features</h2>
@@ -67,8 +73,9 @@ const updateFeatureStatus = (section, value) => {
                         <div
                             class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "
                         ></div>
+                        <EmptyCase v-if="isLoading" />
 
-                        <div class="grid gap-5 grid-cols-3">
+                        <div v-else class="grid gap-5 grid-cols-3">
                             <!-- //redirection -->
                             <div class="border border-base-30  rounded-lg">
                                 <div class="p-4">
@@ -81,6 +88,7 @@ const updateFeatureStatus = (section, value) => {
                                 <div class="flex items-center justify-between p-4">
                                     <SwitchToggle v-model="enabledFeatures.redirection" @update:model-value="updateFeatureStatus('redirect', enabledFeatures.redirection)" /> 
                                     <router-link v-if="enabledFeatures.redirection" :to="{ name: 'redirection' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
                             </div>
                             <!-- //Custom Scripts -->
@@ -95,6 +103,7 @@ const updateFeatureStatus = (section, value) => {
                                 <div class="flex items-center justify-between p-4">
                                     <SwitchToggle v-model="enabledFeatures.custom_script" @update:model-value="updateFeatureStatus('custom_script', enabledFeatures.custom_script)" />
                                     <router-link v-if="enabledFeatures.custom_script" :to="{ name: 'custom-scripts' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
 
                                 </div>
                             </div>
@@ -109,7 +118,8 @@ const updateFeatureStatus = (section, value) => {
                                 
                                 <div class="flex items-center justify-between p-4">
                                     <SwitchToggle v-model="enabledFeatures.custom_css" @update:model-value="updateFeatureStatus('custom_css', enabledFeatures.custom_css)" /> 
-                                    <router-link v-if="enabledFeatures.custom_css" :to="{ name: 'custom-css' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <router-link v-if="enabledFeatures.custom_css"  :to="{ name: 'custom-css' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" >Configure</router-link>
+                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
                             </div>
                             
@@ -125,6 +135,7 @@ const updateFeatureStatus = (section, value) => {
                                 <div class="flex items-center justify-between p-4">
                                     <SwitchToggle v-model="enabledFeatures.reCaptcha" @update:model-value="updateFeatureStatus('reCaptcha', enabledFeatures.reCaptcha)" /> 
                                     <router-link v-if="enabledFeatures.reCaptcha" :to="{ name: 'recaptcha' }" class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100">Configure</router-link>
+                                    <button v-else   class="group rounded px-6 py-2.5 text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100" disabled>Configure</button>
                                 </div>
                             </div>
 

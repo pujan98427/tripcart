@@ -181,10 +181,6 @@ async function saveDate(payload:any): void {
         is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
         is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
     }
-    if (!useTrip.isTripSaved) {
-        toast.warning("Please, save trip first");
-        return;
-    }
     try{
         const response = await saveTripDate(useTrip.getOldSlug, {
             bufferTime: generalTrip.value.bufferTime.time,
@@ -192,6 +188,7 @@ async function saveDate(payload:any): void {
             dates: dates.value,
             is_published:is_published
         });
+        apiResource.keepHit('tour-date-update',{timeout:1000,state:false})
         datesError.value = {};
         if(is_updated){
             emits("saved", "ExtraService");
@@ -202,12 +199,12 @@ async function saveDate(payload:any): void {
             toast.success("Saved successfully");
         }
     }catch (error) {
+        apiResource.keepHit('tour-date-update',{timeout:0,state:false})
         if (error.response.status === 422) {
             datesError.value = error.response.data.errors;
         }
         toast.error("Unable to save trip date");
-    }
-    apiResource.keepHit('tour-date-update',{timeout:1000,state:false})
+    }    
 }
 
 function formatSelectedDate(
@@ -326,7 +323,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
-    if (window.performance.navigation.type == window.performance.navigation.TYPE_RELOAD) {
+    if (!tripCheckerStack.value.is_back) {
         saveDate({is_toster:false});
     }
 });
@@ -936,7 +933,7 @@ function priceChange(
                                                         v-model="date.repeatIn"
                                                         value="daily"
                                                         :id="`dateDaily-${index}`"
-                                                        class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+                                                        class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                                     />
                                                     <label
                                                         :for="`dateDaily-${index}`"
@@ -959,7 +956,7 @@ function priceChange(
                                                         value="weekly"
                                                         v-model="date.repeatIn"
                                                         :id="`dateWeekly-${index}`"
-                                                        class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+                                                        class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                                         @click="
                                                             date.repeatSpecific.length = 0
                                                         "
@@ -1040,7 +1037,7 @@ function priceChange(
                                                         v-model="date.repeatIn"
                                                         value="monthly"
                                                         :id="`dateMonthly-${index}`"
-                                                        class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+                                                        class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                                         @click="
                                                             date.repeatSpecific.length = 0
                                                         "
@@ -1121,7 +1118,7 @@ function priceChange(
                                                         v-model="date.repeatIn"
                                                         value="yearly"
                                                         :id="`dateYearly-${index}`"
-                                                        class="h-5 w-5 cursor-pointer align-middle accent-primary-100 radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+                                                        class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                                     />
                                                     <label
                                                         :for="`dateYearly-${index}`"
