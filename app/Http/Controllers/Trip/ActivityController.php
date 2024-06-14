@@ -62,7 +62,7 @@ class ActivityController extends Controller
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $activity->id, TripActivity::class);
         }
-        Cache::forget("activities_list_" . auth()->user()->slug);
+        Cache::forget("activities_list_" . slug(agency('title')));
 
         return ApiResponse::success([
             'id' => $activity->id,
@@ -103,7 +103,7 @@ class ActivityController extends Controller
         if ($request->filled('gallery_id')) {
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $activity->id, 'galleryable_type' => TripActivity::class]);
         }
-        Cache::forget("activities_list_" . auth()->user()->slug);
+        Cache::forget("activities_list_" . slug(agency('title')));
         Cache::forget($activity->slug);
 
         return ApiResponse::created('Activity updated successfully', Response::HTTP_OK);
@@ -119,7 +119,7 @@ class ActivityController extends Controller
 
             $activity->delete();
             Cache::forget($activity->slug);
-            Cache::forget("activities_list_" . auth()->user()->slug);
+            Cache::forget("activities_list_" . slug(agency('title')));
         }
         return ApiResponse::noContent();
     }
@@ -129,7 +129,7 @@ class ActivityController extends Controller
         if ($galleryableId = TripActivity::whereSlug($request->slug)->whereUserId(auth()->id())->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, TripActivity::class);
         }
-        Cache::forget("activities_list_" . auth()->user()->slug);
+        Cache::forget("activities_list_" . slug(agency('title')));
 
         ApiResponse::noContent();
     }
@@ -137,7 +137,7 @@ class ActivityController extends Controller
     public function deleteSelectedActivities(Request $request): void
     {
         TripActivity::whereUserId(auth()->id())->whereIn('slug', $request->activity_slugs)->delete();
-        Cache::forget("activities_list_" . auth()->user()->slug);
+        Cache::forget("activities_list_" . slug(agency('title')));
         foreach ($request->activity_slugs as $activity_slug) {
             Cache::forget($activity_slug);
         }

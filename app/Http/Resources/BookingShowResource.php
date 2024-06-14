@@ -4,11 +4,10 @@ namespace App\Http\Resources;
 
 use App\Models\BookingTraveller;
 use App\Models\Payment;
-use App\Models\Trip;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Str;
-use Carbon\Carbon;
 
 class BookingShowResource extends JsonResource
 {
@@ -20,19 +19,37 @@ class BookingShowResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'trip' => [
-                'name' => $this->trip->name,
-                'duration' => $this->trip->duration_value_day . ' ' . Str::plural($this->trip->duration_type, $this->trip->duration_value_day),
+            'trip'      => [
+                'name'     => $this->trip->name,
+                'duration' => $this->trip->duration_value_day.' '.Str::plural($this->trip->duration_type, $this->trip->duration_value_day),
             ],
-            'date' => [
-                'start' => $this->starts_at->format('d M, Y'),
-                'end' => $this->provisionEndDate($this->starts_at, $this->trip->duration_value_day, $this->trip->duration_type)
+            'date'      => [
+                'booked' => $this->created_at->format('d M, Y'),
+                'start'  => $this->starts_at->format('d M, Y'),
+                'end'    => $this->provisionEndDate($this->starts_at, $this->trip->duration_value_day, $this->trip->duration_type),
             ],
             'travelers' => [
                 'leader' => $this->provisionTripLeader($this->leadTraveller),
-                'total' => $this->travellers_count
+                'total'  => $this->travellers->count(),
+                'list'   => $this->travellers->map(function (BookingTraveller $traveller) {
+                    return [
+                        'honorific' => $traveller->honorific,
+                        'name'      => $traveller->full_name,
+                        'email'     => $traveller->email ?? '',
+                        'phone'     => $traveller->phone ?? '',
+                        'dob'       => [
+                            'day'   => $traveller->dob->format('d'),
+                            'month' => $traveller->dob->format('m'),
+                            'year'  => $traveller->dob->format('Y'),
+                        ],
+                        'child'     => $traveller->dob->age < 18,
+                        'adult'     => $traveller->dob->age >= 18,
+                        'country'   => $traveller->nationality ?? '',
+                    ];
+                }),
             ],
-            'payment' => $this->provisionPayment($this->completedPayment)
+            'note'      => $this->note,
+            'payment'   => $this->provisionPayment($this->completedPayment),
         ];
     }
 
@@ -52,11 +69,11 @@ class BookingShowResource extends JsonResource
         }
 
         return [
-            'name' => $leader->honorific . ' ' . $leader->full_name,
-            'email' => $leader->email ?? '',
-            'phone' => $leader->phone ?? '',
+            'name'        => $leader->honorific.' '.$leader->full_name,
+            'email'       => $leader->email ?? '',
+            'phone'       => $leader->phone ?? '',
             'nationality' => $leader->nationality ?? '',
-            'updated' => $leader->updated_at->format('d M, Y'),
+            'updated'     => $leader->updated_at->format('d M, Y'),
         ];
     }
 
@@ -67,13 +84,13 @@ class BookingShowResource extends JsonResource
         }
 
         return [
-            'id' => $payment->id,
-            'status' => $payment->status ? ucfirst($payment->status->value) : 'Unpaid',
-            'vendor' => $payment->paymentGateway ? $payment->paymentGateway->name : 'Unknown',
-            'total' => (int)$this->amount,
-            'paid' => (int)$this->paid_amount,
+            'id'         => $payment->id,
+            'status'     => $payment->status ? ucfirst($payment->status->value) : 'Unpaid',
+            'vendor'     => $payment->paymentGateway ? $payment->paymentGateway->name : 'Unknown',
+            'total'      => (int)$this->amount,
+            'paid'       => (int)$this->paid_amount,
             'due_amount' => (int)$this->amount - (int)$this->paid_amount,
-            'updated' => $payment->updated_at->format('d M, Y')
+            'updated'    => $payment->updated_at->format('d M, Y'),
         ];
     }
 }

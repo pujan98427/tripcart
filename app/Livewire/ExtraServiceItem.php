@@ -36,6 +36,6 @@ class ExtraServiceItem extends Component
     public function updateQuantity()
     {
         isset($this->quantity)?
-        $this->dispatch('update-extra-service', $this->item, $this->quantity):null;
+        $this->dispatch('update-extra-service', $this->item, $this->quantity):$this->dispatch('update-extra-service', $this->item, 0);
     }
 }

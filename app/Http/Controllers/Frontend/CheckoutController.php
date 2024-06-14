@@ -107,6 +107,7 @@ class CheckoutController extends Controller
         }, $request->person);
 
         $agency = agency();
+        $navigations = agency()->navigationMenuProvider();
 
         if (!$agency) {
             // TODO: create a blade file and render
@@ -135,6 +136,7 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail', [
                 'error' => 'Tour does not exist.',
                 'checkout' => $checkoutRoute,
+                'navigations' => $navigations,
                 'home' => $this->useAgencyHomePage($agency)
             ]);
         }
@@ -148,6 +150,7 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail', [
                 'error' => 'Tour date and date price is not configured.',
                 'checkout' => $checkoutRoute,
+                'navigations' => $navigations,
                 'home' => $this->useAgencyHomePage($agency)
             ]);
         }
@@ -161,6 +164,7 @@ class CheckoutController extends Controller
             return view('frontend.payment.fail', [
                 'error' => 'Tour departure is invalid.',
                 'checkout' => $checkoutRoute,
+                'navigations' => $navigations,
                 'home' => $this->useAgencyHomePage($agency)
             ]);
         }

@@ -71,7 +71,7 @@ watch(props, () => {
                 </div>
             </figure>
             <div class="flex-1">
-                <h2 class="text-[clamp(28px,45.07vw,_var(--titleFontSize))]/[1.3]">
+                <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3]">
                     {{props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value ? props.layout_settings[3].value : "Unleashing the Power of Your Wanderlust"}}
                 </h2>
                 <div class="space-y-6 mt-6  text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]">

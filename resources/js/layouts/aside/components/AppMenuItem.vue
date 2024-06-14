@@ -30,14 +30,14 @@ const props = defineProps({
 });
 const permission = ref();
 
-async function checkPermission(val){
+function checkPermission(val){
     permission.value =  "'"+val+"'";
 }
 const isActiveMenu = ref(false);
 const itemKey = ref(null);
-onBeforeMount(async () => {
+onBeforeMount(() => {
     // permission.value = props.item.permission;
-    await checkPermission(props.item.permission);
+    checkPermission(props.item.permission);
     itemKey.value = props.parentItemKey
         ? props.parentItemKey + "-" + props.index
         : String(props.index);

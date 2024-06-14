@@ -8,11 +8,15 @@ use Livewire\Component;
 class CustomCss extends Component
 {
     public $customCss;
-    public function render()
+
+    public function mount()
     {
         $agency = agency();
         $feature = Feature::where('agency_id', $agency->id)->first();
         $this->customCss = $agency && $feature && $feature->is_custom_css_enabled && $feature->custom_css ? json_decode($feature->custom_css) : null;
+    }
+    public function render()
+    {
         return view('livewire.custom-css');
     }
 }
