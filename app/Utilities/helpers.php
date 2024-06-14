@@ -90,6 +90,20 @@ if (!function_exists('agency')) {
         }
     }
 }
+
+if (!function_exists('userAgency')) {
+    function userAgency($field = '')
+    {
+        if (Schema::hasTable('agencies')) {
+            $agency = auth()->user()->agency;
+            if ($field) {
+                return $agency->$field;
+            }
+            return $agency;
+        }
+    }
+}
+
 if (!function_exists('agencyDomain')) {
     function agencyDomain($agency = [])
     {
