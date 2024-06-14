@@ -20,13 +20,14 @@
 </head>
 
 <body class="antialiased ">
-<div class=" min-h-full  relative pb-[var(--footer-height,80px)]">
+<div class=" min-h-full  relative ">
     <div id="main ">
         {{ $slot }}
     </div>
-
-    @livewireScripts
-</div>
+    @livewire("scroll-to-top")
+    @livewire("footer")
+    </div>
+@livewireScripts
 
 @stack('scripts')
 

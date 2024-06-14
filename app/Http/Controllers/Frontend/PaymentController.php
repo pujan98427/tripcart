@@ -35,7 +35,7 @@ class PaymentController extends Controller
     public function fail(): View
     {
         $navigations = agency()->navigationMenuProvider();
-        return view('frontend.payment.fail', ['home' => route('agency.home', ['account' => $domain]),'navigations' => $navigations]);
+        return view('frontend.payment.fail', ['home' => route('agency.home'),'navigations' => $navigations]);
     }
 
     public function cancel(string $domain, Payment $payment, Request $request): View
