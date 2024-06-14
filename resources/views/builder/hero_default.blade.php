@@ -1,21 +1,23 @@
-
 <style>
-    [id="userBlockLayout-{{$componentIndex}}"]{
-        --headingFontSize: {{$style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->title->value.'px':'64px'}};
-        --descriptionFontSize: {{$style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->description->value.'px':'24px'}};
+    [id='userBlockLayout-{{ $componentIndex }}'] {
+        --headingFontSize: {{ $style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->title->value . "px" : "64px" }};
+        --descriptionFontSize: {{ $style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->description->value . "px" : "24px" }};
     }
-    [id="userBlockLayout-{{$componentIndex}}"][alignment="left"] .hero-alignment{
+    [id='userBlockLayout-{{ $componentIndex }}'][alignment='left']
+        .hero-alignment {
         text-align: left;
     }
-    [id="userBlockLayout-{{$componentIndex}}"][alignment="center"] .hero-alignment{
+    [id='userBlockLayout-{{ $componentIndex }}'][alignment='center']
+        .hero-alignment {
         text-align: center;
         margin: 0 auto;
     }
-    [id="userBlockLayout-{{$componentIndex}}"][alignment="right"] .hero-alignment{
+    [id='userBlockLayout-{{ $componentIndex }}'][alignment='right']
+        .hero-alignment {
         text-align: right;
         margin-left: auto;
     }
-    [id="userBlockLayout-{{$componentIndex}}"] iframe {
+    [id='userBlockLayout-{{ $componentIndex }}'] iframe {
         width: 100%;
         height: 100%;
     }
@@ -25,107 +27,123 @@
         {{ $style_settings[2]->value }}
     </style>
 @endif
-<section id="userBlockLayout-{{$componentIndex}}" aria-labelledby="hero-section" class="mx-auto relative  hero-section " alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value:'left' }}">
-    <div class="relative overflow-hidden ">
-      <div class="absolute inset-0">
-        @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value=='video')
-            @if ($layout_settings[0]->options->video->value)
-                <div class="h-full w-full object-cover object-center">
-                    @php
-                        $iframe = $layout_settings[0]->options->video->value;
-                        $explode_string = explode('src', $iframe);
-                        $get_source = explode('"', $explode_string[1]);
-                        $src = $get_source[1];
 
-                        // Check if the src contains 'youtube' or 'vimeo'
-                        if (strpos($src, 'youtube') !== false) {
-                        $videoId = explode('/', parse_url($src, PHP_URL_PATH))[2];
-                        $src = strpos($src, '?') !== false ? "$src&mute=1&autoplay=1&loop=1&playlist=$videoId" :
-                        "$src?mute=1&autoplay=1&loop=1&playlist=$videoId";
-                        } elseif (strpos($src, 'vimeo') !== false) {
-                        $src = strpos($src, '?') !== false ? "$src&autoplay=true&loop=true&muted=true" :
-                        "$src?autoplay=true&loop=true&muted=true";
-                        }
-                        $final_iframe = $explode_string[0].'src="'.$src.'"';
+<section
+    id="userBlockLayout-{{ $componentIndex }}"
+    aria-labelledby="hero-section"
+    class="mx-auto relative hero-section"
+    alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : "left" }}"
+>
+    <div class="relative overflow-hidden">
+        <div class="absolute inset-0">
+            @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value == "video")
+                @if ($layout_settings[0]->options->video->value)
+                    <div class="h-full w-full object-cover object-center">
+                        @php
+                            $iframe = $layout_settings[0]->options->video->value;
+                            $explode_string = explode("src", $iframe);
+                            $get_source = explode('"', $explode_string[1]);
+                            $src = $get_source[1];
 
-                        // Concat the remaining text to video
-                        for ($i=2; $i < count($get_source); $i++) { $final_iframe .=$get_source[$i]; }
+                            // Check if the src contains 'youtube' or 'vimeo'
+                            if (strpos($src, "youtube") !== false) {
+                                $videoId = explode("/", parse_url($src, PHP_URL_PATH))[2];
+                                $src =
+                                    strpos($src, "?") !== false
+                                        ? "$src&mute=1&autoplay=1&loop=1&playlist=$videoId"
+                                        : "$src?mute=1&autoplay=1&loop=1&playlist=$videoId";
+                            } elseif (strpos($src, "vimeo") !== false) {
+                                $src = strpos($src, "?") !== false ? "$src&autoplay=true&loop=true&muted=true" : "$src?autoplay=true&loop=true&muted=true";
+                            }
+                            $final_iframe = $explode_string[0] . 'src="' . $src . '"';
+
+                            // Concat the remaining text to video
+                            for ($i = 2; $i < count($get_source); $i++) {
+                                $final_iframe .= $get_source[$i];
+                            }
                         @endphp
-                    {!! $final_iframe !!}
-                </div>
-            @else
-                <div class="h-full w-full object-cover object-center">
+
+                        {!! $final_iframe !!}
+                    </div>
+                @else
+                    <div class="h-full w-full object-cover object-center">
+                        <img
+                            src="/images/static/hero_bg.jpg"
+                            alt="excurlo static hero banner image"
+                            class="object-cover w-full h-full mx-auto"
+                        />
+                    </div>
+                @endif
+            @elseif ($layout_settings && $layout_settings[0] && $layout_settings[0]->value == "image")
+                @if ($layout_settings[0]->options->image->value)
+                    <img
+                        src="{{ $layout_settings[0]->options->image->value->path }}"
+                        alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
+                        class="object-cover w-full h-full mx-auto"
+                    />
+                @else
                     <img
                         src="/images/static/hero_bg.jpg"
                         alt="excurlo static hero banner image"
                         class="object-cover w-full h-full mx-auto"
                     />
-                </div>
-            @endif
-        @elseif ($layout_settings && $layout_settings[0] && $layout_settings[0]->value=='image')
-            @if ($layout_settings[0]->options->image->value)
+                @endif
+            @else
                 <img
-                    src="{{ $layout_settings[0]->options->image->value->path }}"
-                    alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
+                    src="/images/static/hero_bg.jpg"
+                    alt="excurlo static hero banner image"
                     class="object-cover w-full h-full mx-auto"
                 />
-            @else
-            <img
-            src="/images/static/hero_bg.jpg"
-            alt="excurlo static hero banner image"
-            class="object-cover w-full h-full mx-auto"
-        />
             @endif
-        @else
-        <img
-        src="/images/static/hero_bg.jpg"
-        alt="excurlo static hero banner image"
-        class="object-cover w-full h-full mx-auto"
-    />
-        @endif
-      </div>
+        </div>
         @php
-            $textAlignment = $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value:'left';
-            $overlay = $layout_settings[0] && $layout_settings[0]->options->image && $layout_settings[0]->options->image->opacity?$layout_settings[0]->options->image->opacity:'80';
+            $textAlignment = $style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : "left";
+            $overlay = $layout_settings[0] && $layout_settings[0]->options->image && $layout_settings[0]->options->image->opacity ? $layout_settings[0]->options->image->opacity : "80";
             $imageOverlay = 0.8;
-                if($textAlignment === 'left'){
-                    $imageOverlay =  "linear-gradient(90deg, rgba(0,0,0,calc($overlay/100)) 0%, rgba(0,0,0,0) 69.03%)";
-                }
-                else if($textAlignment === 'center'){
-                   $imageOverlay =  "rgba(0,0,0,calc($overlay/100))";
-                }
-                else if($textAlignment === 'right'){
-                    $imageOverlay =  "linear-gradient(270deg, rgba(0,0,0,calc($overlay/100)) 0%, rgba(0,0,0,0) 69.03%)";
-                }
-                else {
-                    $imageOverlay =  "linear-gradient(90deg, rgba(0,0,0,calc($overlay/100)) 0%, rgba(0,0,0,0) 69.03%)";
-                }
+            if ($textAlignment === "left") {
+                $imageOverlay = "linear-gradient(90deg, rgba(0,0,0,calc($overlay/100)) 0%, rgba(0,0,0,0) 69.03%)";
+            } elseif ($textAlignment === "center") {
+                $imageOverlay = "rgba(0,0,0,calc($overlay/100))";
+            } elseif ($textAlignment === "right") {
+                $imageOverlay = "linear-gradient(270deg, rgba(0,0,0,calc($overlay/100)) 0%, rgba(0,0,0,0) 69.03%)";
+            } else {
+                $imageOverlay = "linear-gradient(90deg, rgba(0,0,0,calc($overlay/100)) 0%, rgba(0,0,0,0) 69.03%)";
+            }
         @endphp
 
-      <div class="relative " style="background-color: {{ $layout_settings[0]->value == 'image' ? $imageOverlay : '' }}">
-          <div class="relative container-1320 mx-auto   py-[100px] md:pt-[170px] md:pb-[276px]">
-            <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
-            <div class="relative   max-w-[634px]    hero-alignment " style="">
-                <h2
-                        class=" text-white text-[clamp(32px,45.07vw,_var(--headingFontSize))]  font-bold  md:leading-[1.3]"
+        <div
+            class="relative"
+            style="
+                background-color: {{ $layout_settings[0]->value == "image" ? $imageOverlay : "" }};
+            "
+        >
+            <div
+                class="relative container-1320 mx-auto py-[100px] md:pt-[170px] md:pb-[276px]"
+            >
+                <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
+                <div class="relative max-w-[634px] hero-alignment" style="">
+                    <h2
+                        class="text-white text-[clamp(32px,5vw,_var(--headingFontSize))] font-bold md:leading-[1.3]"
                     >
-                    {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"Let’s Explore Next Great Adventure!" }}
+                        {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value ? $layout_settings[1]->value : "Let’s Explore Next Great Adventure!" }}
                     </h2>
-                    <p class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))] mt-6 text-white">
-                        {{ $layout_settings && $layout_settings[2] && $layout_settings[2]->value?$layout_settings[2]->value:"Explore and book a great experience." }}
+                    <p
+                        class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))] mt-6 text-white"
+                    >
+                        {{ $layout_settings && $layout_settings[2] && $layout_settings[2]->value ? $layout_settings[2]->value : "Explore and book a great experience." }}
                     </p>
                     <a
-                    class="inline-block px-10 py-3.5 text-base-70 bg-white mt-8 rounded-lg font-semibold hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))] border-2"
-                    href="{{$layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:'#'}}"
+                        class="inline-block px-10 py-3.5 text-base-70 bg-white mt-8 rounded-lg font-semibold hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))] border-2"
+                        href="{{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value ? $layout_settings[4]->value : "#" }}"
                     >
-                        {{ $layout_settings && $layout_settings[3] && $layout_settings[3]->value?$layout_settings[3]->value:"Explore Now" }}
+                        {{ $layout_settings && $layout_settings[3] && $layout_settings[3]->value ? $layout_settings[3]->value : "Explore Now" }}
                     </a>
+                </div>
             </div>
-          </div>
-      </div>
+        </div>
     </div>
-    @if ($layout_settings && $layout_settings[5]&& $layout_settings[5]->value)
-        <div class="-mt-[46px] px-4 relative" >
+    @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
+        <div class="-mt-[46px] px-4 relative">
             <div
                 class="shadow-15 bg-white max-w-[1098px] mx-auto md:flex md:items-center p-4 rounded-2xl"
             >
@@ -149,19 +167,15 @@
                             />
                         </svg>
                     </span>
-                    <select
-                        id=""
-                        class="w-full sass-ui openInput pl-2"
-                        name=""
-                    >
+                    <select id="" class="w-full sass-ui openInput pl-2" name="">
                         <option disabled selected>Destinations</option>
-                        @foreach($userDestinations as $destinations)
-                            @foreach($destinations as $destination)
-                                <option value="{{$destination['slug']}}">
-                                    @if($destination['parent_id'])
-                                        -{{$destination['name']}}
+                        @foreach ($userDestinations as $destinations)
+                            @foreach ($destinations as $destination)
+                                <option value="{{ $destination["slug"] }}">
+                                    @if ($destination["parent_id"])
+                                        -{{ $destination["name"] }}
                                     @else
-                                        {{$destination['name']}}
+                                        {{ $destination["name"] }}
                                     @endif
                                 </option>
                             @endforeach
@@ -185,14 +199,12 @@
                             />
                         </svg>
                     </span>
-                    <select
-                        id=""
-                        class="w-full sass-ui openInput pl-2"
-                        name=""
-                    >
+                    <select id="" class="w-full sass-ui openInput pl-2" name="">
                         <option disabled selected>Activities</option>
-                        @foreach($userActivities as $activity)
-                            <option value="{{$activity['slug']}}">{{$activity['name']}}</option>
+                        @foreach ($userActivities as $activity)
+                            <option value="{{ $activity["slug"] }}">
+                                {{ $activity["name"] }}
+                            </option>
                         @endforeach
                     </select>
                 </div>
@@ -216,11 +228,7 @@
                             />
                         </svg>
                     </span>
-                    <select
-                        id=""
-                        class="w-full sass-ui openInput pl-2"
-                        name=""
-                    >
+                    <select id="" class="w-full sass-ui openInput pl-2" name="">
                         <option>Budget</option>
                         <option>Hiking</option>
                         <option>Skiing</option>
@@ -261,7 +269,7 @@
                 <div class="flex items-center basis-[57px]">
                     <a
                         class="flex justify-center items-center p-[17px] w-full md:w-auto bg-gradient-custom rounded-lg"
-                        href="{{'/' . $userSeo['trip']}}"
+                        href="{{ "/" . $userSeo["trip"] }}"
                     >
                         <svg
                             fill="none"
