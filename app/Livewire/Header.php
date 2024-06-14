@@ -116,7 +116,7 @@ class Header extends Component
                 $this->navigations = $navigations;
             }
         }
-        $this->componentIndex = base64_encode(strval($userPageBlock? $userPageBlock->id:'104812'));
+        $this->componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock? $userPageBlock->id:'104812')));
     }
 
     public function toggleMenu()
