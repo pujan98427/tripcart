@@ -84,7 +84,7 @@
                                                         class="flex items-center justify-between"
                                                     >
                                                         <span
-                                                            class="text-base-90 inline-block"
+                                                            class=" inline-block"
                                                         >
                                                             {{ $discount["min_person"] }}
                                                             -
@@ -95,7 +95,7 @@
                                                             class="text-base-90 border-b border-base-40 border-dashed max-w-[80px] w-full"
                                                         ></span>
                                                         <span
-                                                            class="text-base-90"
+                                                            class=""
                                                         >
                                                             {{ $currency }}
                                                             {{ $discount["price"] }}
@@ -125,7 +125,7 @@
                                 <div class="relative">
                                     <div class="space-y-1">
                                         <span
-                                            class="text-[rgb(var(--base-color-70))] block font-semibold"
+                                            class=" block font-semibold"
                                         >
                                             {{ $date["start"]["day"] }}
                                         </span>
@@ -134,13 +134,13 @@
                                         </strong>
                                     </div>
                                 </div>
-                                <span class="text-[rgb(var(--base-color-70))]">
+                                <span class="">
                                     <x-svgs.ArrowCircleRightSvg />
                                 </span>
                                 <div class="relative">
                                     <div class="space-y-1">
                                         <span
-                                            class="text-[rgb(var(--base-color-70))] block font-semibold"
+                                            class=" block font-semibold"
                                         >
                                             {{ $date["end"]["day"] }}
                                         </span>
@@ -165,7 +165,7 @@
                                 </div>
                                 <div class="space-y-1 md:text-center">
                                     <span
-                                        class="text-[rgb(var(--base-color-70))] block font-semibold"
+                                        class=" block font-semibold"
                                     >
                                         {{ $date["available"] }}
                                     </span>
@@ -187,13 +187,13 @@
         </div>
         @if (count($dates["dates"][$selectedIndex]) > 5)
             <div class="{{ $bookingButtonSelfClass }} text-center">
-                <x-button-primary-blue
+                <x-button
                     type="button"
                     class="mt-6 lg:mt-8 py-3 px-10"
                     wire:click="toggleBookingCards"
                 >
                     Show More Upcoming Dates
-                </x-button-primary-blue>
+                </x-button>
             </div>
         @endif
     </div>
