@@ -9,10 +9,10 @@
     </h2>
     <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium">{{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"" }}</p>
     <div class="container-1320 mx-auto  mt-8 md:mt-14">
-        <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px]">
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px]">
             @foreach ($posts as $post)
-                <div class="overflow-hidden">
-                    <figure class="max-h-[280px] ">
+                <div class="">
+                    <figure class="max-h-[280px] overflow-hidden ">
                         @if ($post->featured_image)
                             <img
                             src="{{ $post->featured_image }}"
