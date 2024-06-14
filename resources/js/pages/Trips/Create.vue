@@ -5,7 +5,7 @@ import TripAside from "@/pages/Trips/nav/TripAside.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
-import { computed, onBeforeMount, onBeforeMount, onMounted,onUnmounted, ref, defineAsyncComponent } from "vue";
+import { computed, onBeforeMount, onMounted, ref, defineAsyncComponent } from "vue";
 import { onBeforeRouteLeave, useRouter } from "vue-router";
 import TripGeneralSetting from "./TripGeneralSetting.vue";
 import GoBackButton from "./nav/GoBackButton.vue";
