@@ -45,9 +45,11 @@ watch( props, () => {
         </div>
         
         
-        <div class="hidden lg:flex lg:items-center lg:gap-x-8">
-            <div class="lg:flex lg:gap-x-8">
-                <ul class="lg:flex lg:gap-x-8  desktop-menu">
+        <div class="hidden lg:block">
+        
+                <ul class="lg:flex   desktop-menu "
+                :class="builderStore.userBlockLayouts[0].identifier,builderStore.userBlockLayouts[0].identifier =='header_four'?'':'lg:gap-x-8 '"
+                >
                     <li
                         v-for="(navigation, index) in navigations"
                         :key="index"
@@ -141,7 +143,7 @@ watch( props, () => {
                         </ul>
                     </li>
                 </ul>
-            </div>
+           
         </div>
     </nav>
 </template>

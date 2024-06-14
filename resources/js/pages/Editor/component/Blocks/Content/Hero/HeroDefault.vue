@@ -187,7 +187,7 @@ const overlayComputed = computed(() => {
                     <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                     <div class="relative max-w-[634px] hero-alignment" style="">
                         <h2
-                            class="text-white text-[clamp(32px,45.07vw,_var(--headingFontSize))] font-bold md:leading-[1.18]"
+                            class="text-white text-[clamp(32px,5vw,_var(--headingFontSize))] font-bold md:leading-[1.18]"
                         >
                             {{
                                 props.layout_settings &&
