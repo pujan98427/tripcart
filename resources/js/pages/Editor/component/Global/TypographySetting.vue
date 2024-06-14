@@ -12,9 +12,10 @@ import SaveSettingSvg from "@/svgs/SaveSettingSvg.vue";
 import Button from "@/components/Button.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import FontSelector from "@/components/FontSelector.vue";
+import ListLoader from "@/components/ListLoader.vue";
 
 const toast = createToaster();
-
+const isLoading = ref(true);
 const currentHeadingType = ref<string>("h1");
 const dimensionUnits = ref({
     px: {
@@ -166,7 +167,9 @@ async function getSetting() {
         typographySettings.value["heading_font"]["heading_type"][
             "h1"
         ].title.isActive = true; // making the h1 heading type setting active in default
-    } catch (error) {}
+    } finally {
+        isLoading.value = false;
+    }
 }
 
 async function saveSetting() {
@@ -183,8 +186,10 @@ async function saveSetting() {
 
 <template>
     <div class="relative pb-24">
+        <ListLoader v-if="isLoading" />
         <template
             v-for="(setting, parentKey) in typographySettings"
+            v-else
             :key="parentKey"
         >
             <label class="text-sm block p-6 font-semibold">{{
