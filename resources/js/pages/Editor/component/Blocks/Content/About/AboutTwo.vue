@@ -89,7 +89,7 @@ watch(props, () => {
                                 : " Embark on Your Next Adventure: Where Every Journey Begins!"
                         }}
                     </h2>
-                    <div class="space-y-6 mt-6 text-base-80 text-lg">
+                    <div class="space-y-6 mt-6 text-lg">
                         <p
                             v-if="
                                 props.layout_settings &&
