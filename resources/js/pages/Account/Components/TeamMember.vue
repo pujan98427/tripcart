@@ -21,7 +21,7 @@ const toast = createToaster();
 const showDeleteModal = ref(false);
 const deleteId = ref(null);
 const loading = ref(false);
-const filter = ref("");
+const deleteSubmitting = ref(false);
 const checkedUsers = ref([]);
 const isAllSelected = ref(false);
 const meta = ref<ListRequestPayload>(<ListRequestPayload>{
@@ -55,18 +55,28 @@ const isAllChecked = computed(() => {
 });
 
 const confirmDelete = async() => {
-    let formData;
-    if (checkedUsers.value.length > 0) {
-        formData = { userId: checkedUsers.value };
-    } else {
-        formData = { userId: deleteId.value };
+    try{
+        deleteSubmitting.value = true;
+        let formData;
+        if (checkedUsers.value.length > 0) {
+            formData = { userId: checkedUsers.value };
+        } else {
+            formData = { userId: deleteId.value };
+        }
+        const response = await store.dispatchDeleteAgencyUser(formData);
+        if (response){
+            showDeleteModal.value = false;
+            checkedUsers.value = [];
+            deleteId.value = null;
+            toast.success(response.data.message);
+            await init()
+        }
+    }catch (e) {
+        toast.error(e.response.data.message);
+    }finally {
+        deleteSubmitting.value = false;
     }
-    const response = await store.dispatchDeleteAgencyUser(formData);
-    if (response){
-        showDeleteModal.value = false;
-        toast.success(response.data.message);
-        await init()
-    }
+
 };
 
 const toggleDeleteModal = (id) => {

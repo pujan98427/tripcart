@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\UserType;
+use Illuminate\Auth\Passwords\CanResetPassword;
 use Illuminate\Contracts\Auth\MustVerifyEmail;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Relations\HasMany;
@@ -18,7 +19,7 @@ use Spatie\Permission\Traits\HasRoles;
 
 class User extends Authenticatable implements MustVerifyEmail
 {
-    use HasApiTokens, HasFactory, Notifiable, Sluggable, HasRoles, LaravelPermissionToVueJS, Billable;
+    use HasApiTokens, HasFactory, Notifiable, Sluggable, HasRoles, LaravelPermissionToVueJS, Billable, CanResetPassword;
 
     /**
      * The attributes that are mass assignable.
@@ -107,6 +108,15 @@ class User extends Authenticatable implements MustVerifyEmail
         }
 
         return $this->hasOne(Agency::class);
+    }
+
+    public function userAgency(): \Illuminate\Database\Eloquent\Relations\BelongsTo
+    {
+        if (!in_array($this->user_type, [UserType::TRAVELADMIN->value, UserType::TRAVELAGENT->value], true)) {
+            return false;
+        }
+
+        return $this->belongsTo(Agency::class, 'agency_id');
     }
 
     public function faqGroups(): HasMany
