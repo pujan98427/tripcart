@@ -381,7 +381,7 @@ async function handleDateFilter(date, type) {
                                             class="rounded-t-2xl bg-base-10 border-b border-base-20"
                                         >
                                             <th
-                                                class="px-6 py-3 text-base-70 text-left font-medium text-xs"
+                                                class="px-6 py-3 text-base-70 text-left font-medium text-sm"
                                             >
                                                     <span
                                                         class="align-middle inline-flex items-center gap-1"
@@ -389,38 +389,38 @@ async function handleDateFilter(date, type) {
                                                     </span>
                                             </th>
                                             <th
-                                                class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-xs"
+                                                class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                             >
                                                 Lead Traveller
                                             </th>
                                             <th
-                                                class="px-6 py-3 text-base-70 font-medium text-xs text-left"
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-left"
                                             >
                                                 Trip Name
                                             </th>
                                             <th
-                                                class="px-6 py-3 text-base-70 font-medium text-xs text-left"
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-left"
                                             >
                                                 Date
                                             </th>
                                             <th
-                                                class="px-6 py-3 text-base-70 font-medium text-xs"
+                                                class="px-6 py-3 text-base-70 font-medium text-sm"
                                             >
                                                 Travellers
                                             </th>
 
                                             <th
-                                                class="px-6 py-3 text-base-70 font-medium text-xs"
+                                                class="px-6 py-3 text-base-70 font-medium text-sm"
                                             >
                                                 Status
                                             </th>
                                             <th
-                                                class="px-6 py-3 text-base-70 font-medium text-xs"
+                                                class="px-6 py-3 text-base-70 font-medium text-sm"
                                             >
                                                 Total Cost
                                             </th>
                                             <th
-                                                class="px-6 py-3 text-base-70 font-medium text-xs"
+                                                class="px-6 py-3 text-base-70 font-medium text-sm"  
                                             ></th>
                                         </tr>
                                         </thead>
@@ -532,7 +532,7 @@ async function handleDateFilter(date, type) {
                                             class="rounded-t-2xl bg-base-10 border-b border-base-20"
                                         >
                                             <th
-                                                class="px-6 py-3 text-base-70 text-left font-medium text-xs"
+                                                class="px-6 py-3 text-base-70 text-left font-medium text-sm"
                                             >
                                                     <span
                                                         class="align-middle inline-flex items-center gap-1"
@@ -540,38 +540,38 @@ async function handleDateFilter(date, type) {
                                                     </span>
                                             </th>
                                             <th
-                                                class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-xs"
+                                                class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                             >
                                                 Lead Traveller
                                             </th>
                                             <th
-                                                class="px-6 py-3 text-base-70 font-medium text-xs text-left"
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-left"
                                             >
                                                 Trip Name
                                             </th>
                                             <th
-                                                class="px-6 py-3 text-base-70 font-medium text-xs text-left"
+                                                class="px-6 py-3 text-base-70 font-medium text-sm text-left"
                                             >
                                                 Date
                                             </th>
                                             <th
-                                                class="px-6 py-3 text-base-70 font-medium text-xs"
+                                                class="px-6 py-3 text-base-70 font-medium text-sm"
                                             >
                                                 Travellers
                                             </th>
 
                                             <th
-                                                class="px-6 py-3 text-base-70 font-medium text-xs"
+                                                class="px-6 py-3 text-base-70 font-medium text-sm"
                                             >
                                                 Status
                                             </th>
                                             <th
-                                                class="px-6 py-3 text-base-70 font-medium text-xs"
+                                                class="px-6 py-3 text-base-70 font-medium text-sm"
                                             >
                                                 Total Cost
                                             </th>
                                             <th
-                                                class="px-6 py-3 text-base-70 font-medium text-xs"
+                                                class="px-6 py-3 text-base-70 font-medium text-sm"
                                             ></th>
                                         </tr>
                                         </thead>
