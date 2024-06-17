@@ -24,6 +24,7 @@ const toast = createToaster();
 const paymentGateways = ref<Array<any>>([]);
 const router = useRouter();
 const loading = ref(true);
+const currentIntegration = ref({ label: 'Payment Gateways', key: 'payment-gateways' });
 
 interface RequestPaymentGatewayInterface {
     name: string | null,
@@ -89,17 +90,9 @@ const sendRequestPayment = async (): void => {
 }
 
 const navigation = ref([
-    { label: 'Payment', href: '#', current: true },
-    { label: 'Reviews', href: '#', current: false },
-    { label: 'Email', href: '#', current: false }
+    { label: 'Payment Gateways', key: 'payment-gateways' },
+    { label: 'Settings', key: 'settings' },
 ]);
-
-function toggleHandler(index) {
-    navigation.value.forEach((item) => {
-        item.current = false;
-    });
-    navigation.value[index].current = true;
-}
 
 const requestPaymentGateway = ref(false);
 
@@ -142,6 +135,7 @@ const saveGateway = async () => {
     toast.success(response.data?.message);
     useGateway.gatewayReset();
 }
+
 </script>
 
 <template>
@@ -153,25 +147,21 @@ const saveGateway = async () => {
 
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="flex justify-between items-center  mb-6">
-                        <h1 class="text-3xl">Payment Gateways</h1>
+                        <h1 class="text-3xl">{{currentIntegration.label}}</h1>
                         <SearchField class="max-w-[320px]" />
                     </div>
                     <div class="border-b border-base-20">
                         <nav aria-label="Tabs" class="-mb-px flex space-x-5">
-                            <button v-for="(item, index) in navigation" :key="item.label"
-                                    :aria-current="item.current ? 'page' : undefined"
-                                    :class="[item.current ? 'border-primary-100 text-primary-100' : ' border-base-30 hover:border-primary-100 hover:text-primary-100 text-base-50', 'inline-flex items-center border-b  px-3 py-3 text-sm font-medium']"
-                                    @click="toggleHandler(index)">{{
-                                    item.label }}
+                            <button v-for="(item, index) in navigation" :key="`tab-${index}`" @click.prevent="currentIntegration=item" :class="[currentIntegration.key==item.key ? 'border-primary-100 text-primary-100' : ' border-base-30 hover:border-primary-100 hover:text-primary-100 text-base-50', 'inline-flex items-center border-b  px-3 py-3 text-sm font-medium']">
+                                    {{ item.label }}
                             </button>
                         </nav>
                     </div>
                     <div class="mt-8" v-if="loading">
                         <TableLoader />
                     </div>
-                    <template v-for="(item, itemIndex) in navigation" :key="itemIndex" >
-                        <div v-for="(paymentGateway, index) in paymentGateways" v-if="item.current" :key="index"
-                             class="">
+                    <div v-if="currentIntegration.key=='payment-gateways'">
+                        <div v-for="(paymentGateway, index) in paymentGateways" :key="index">
                             <div class=" flex  items-center py-4">
                                 <div class="flex gap-4 flex-1">
                                     <figure>
@@ -186,10 +176,10 @@ const saveGateway = async () => {
                                         </p>
                                     </div>
                                 </div>
-                                <div class=" flex-[0_0_80px]">
+                                <div class=" flex-[0_0_80px]" v-if="paymentGateway?.credential_fields?.length">
                                     <SwitchToggle v-model="paymentGateway.is_active" @click="handleGatewayToggleChange(index,!paymentGateway.is_active)"/>
                                 </div>
-                                <div class=" flex-[0_0_150px]">
+                                <div class=" flex-[0_0_150px]" v-if="paymentGateway?.credential_fields?.length">
                                     <Button class="py-[7px] px-6 w-full mt-4" @click.prevent="handleGatewayConfiguration(paymentGateway)">
                                         Configure
                                     </Button>
@@ -197,20 +187,14 @@ const saveGateway = async () => {
                             </div>
                             <div v-if="index !== paymentGateways.length - 1" class="border-t border-base-30 "></div>
                         </div>
-                    </template>
-                    <div class="py-14 bg-primary-10 mt-8 px-4 rounded-2xl">
-                        <div class="max-w-[768px] mx-auto text-center">
-                            <h3 class="text-xl font-semibold">Can’t find the payment gateway you are looking for?</h3>
-                            <p class="text-base-90 mt-2">Upgrade your payment experience now! Contact our support team
-                                today
-                                to initiate the integration process and elevate your payment capabilities!</p>
-                            <Button class="py-[7px] px-6  mt-8" @click="requestPaymentGateway = true">Request Payment
-                                Gateway
-                            </Button>
-
+                        <div class="py-14 bg-primary-10 mt-8 px-4 rounded-2xl">
+                            <div class="max-w-[768px] mx-auto text-center">
+                                <h3 class="text-xl font-semibold">Can’t find the payment gateway you are looking for?</h3>
+                                <p class="text-base-90 mt-2"> Upgrade your payment experience now! Contact our support team today to initiate the integration process and elevate your payment capabilities!</p>
+                                <Button class="py-[7px] px-6  mt-8" @click="requestPaymentGateway = true">Request Payment Gateway </Button>
+                            </div>
                         </div>
-                    </div>
-
+                    </div>                    
                 </div>
             </section>
             <Modal v-if="requestPaymentGateway" title="Request Payment Gateway Integration " @closeModal="closeModal">
