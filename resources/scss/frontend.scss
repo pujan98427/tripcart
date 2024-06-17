@@ -2,17 +2,26 @@ body {
     @apply  break-words;
 }
 
-:is(h1,h2,h3,h4,h5,h6):not(.admin){
-    font-family: var(--tripCart-heading-fontFamily, "Inter", "sans-serif");
+:is(h1,h2,h3,h4,h5,h6):not(.admin,.text-white,.text-\[rgb\(var\(--white-color\)\)\]){
     @apply font-semibold;
     color: rgb(var(--base-color-100));
 }
 
+:is(h1,h2,h3,h4,h5,h6){
+    font-family: var(--tripCart-heading-fontFamily, "Inter", "sans-serif");
+
+}
 
 body {
+    &:not(.trip-cart-backend) {
+        @apply  text-[rgb(var(--base-color-80))];
+    }
     font-size: clamp(0.75rem, 45.07vw, var(--text-base, 1rem));
-    @apply text-base bg-[rgb(var(--white-color))] font-normal text-[rgb(var(--base-color-70))];
+    @apply text-base bg-[rgb(var(--white-color))] font-normal ;
     font-family: var(--tripCart-fontFamily, "Inter", "sans-serif");
+    .builder-frontend{
+        @apply  text-[rgb(var(--base-color-80))];
+    }
 }
 
 .codex-editor::selection{
@@ -45,20 +54,20 @@ textarea:not(.openInput) {
     }
 }
 
-button:not(.admin, .color-picker--wrapper button, [role="switch"]) {
-    font-size: clamp(0.75rem, 45.07vw, var(--button-font-size, var(--text-base, 1rem)));
-    border-radius: var(--button-border-radius-top, "8px") var(--button-border-radius-right, "8px") var(--button-border-radius-bottom, "8px") var(--button-border-radius-left, "8px");
-    color: rgb(var(--button-font-color));
-    background-color: rgb(var(--button-bg-color));
-    border-color: rgb(var(--button-border-color));
-    @apply font-semibold;
-}
+// button:not(.admin, .color-picker--wrapper button, [role="switch"]) {
+//     font-size: clamp(0.75rem, 45.07vw, var(--button-font-size, var(--text-base, 1rem)));
+//     border-radius: var(--button-border-radius-top, "8px") var(--button-border-radius-right, "8px") var(--button-border-radius-bottom, "8px") var(--button-border-radius-left, "8px");
+//     color: rgb(var(--button-font-color));
+//     background-color: rgb(var(--button-bg-color));
+// border-color: rgb(var(--button-border-color));
+//     @apply font-semibold;
+// }
 
-button:not(.admin, .color-picker--wrapper button, [role="switch"]):hover {
-    color: rgb(var(--button-hover-font-color));
-    background-color: rgb(var(--button-hover-bg-color));
-    border-color: rgb(var(--button-hover-border-color));
-}
+// button:not(.admin, .color-picker--wrapper button, [role="switch"]):hover {
+//     color: rgb(var(--button-hover-font-color));
+//     background-color: rgb(var(--button-hover-bg-color));
+//     border-color: rgb(var(--button-hover-border-color));
+// }
 
 button,
 a {
