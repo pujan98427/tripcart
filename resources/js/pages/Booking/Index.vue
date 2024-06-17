@@ -170,7 +170,7 @@ function paginationData(pagination_param, page_no) {
                                                         slug: booking.id,
                                                     },
                                                 }"
-                                            >#{{ booking.id }}</router-link
+                                            >#{{ booking.booking_id }}</router-link
                                             >
                                         </td>
 
