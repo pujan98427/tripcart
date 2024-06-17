@@ -99,7 +99,7 @@ async function addRedirection() {
         resetData();
     } catch (error) {
         if(error.response.status === 422) {
-            redirectionValidation.value.from = ["The same from url cannot be used for multiple redirections"];
+            redirectionValidation.value.from = [error.response.data.message];
         }
         toast.error("Error while adding redirection");
     }
