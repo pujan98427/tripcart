@@ -507,16 +507,13 @@ function errorMessage(
                                     <div
                                         class="basis-[248px] inline-flex items-center gap-1.5"
                                     >
-                                        <label
-                                            for="email_address"
-                                            class="text-sm font-semibold text-base-100"
-                                        >
+                                        <label class="text-sm font-semibold text-base-100" >
                                             {{ t("group_discount") }}</label
                                         >
                                         <span
                                             class="inline-block text-base-50 hoverElement relative cursor-pointer"
                                         >
-                                            <HelpToolSvg />
+                                            <!-- <HelpToolSvg /> -->
                                             <ToolTip>{{
                                                 t("group_discount_info")
                                             }}</ToolTip>

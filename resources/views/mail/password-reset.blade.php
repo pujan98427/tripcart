@@ -7,14 +7,15 @@
     </x-slot:header>
 
     {{-- Body --}}
-    Hello {{ $user->first_name }}, \
+    Hello {{ $user->first_name }},
     {{ $authUser->first_name }}  has invited you to join {{ $agency->title }}.
+
     <x-mail::button url="{{ $url }}">
         Click here to join
     </x-mail::button>
 
     Best regards,
-    {{ config('app.name') }}
+    {{ $agency->title }}
 
     {{-- Footer --}}
     <x-slot:footer>

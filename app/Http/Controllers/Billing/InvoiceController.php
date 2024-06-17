@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Billing;
 
 use App\Http\Controllers\Controller;
+use App\Models\Country;
 use Illuminate\Http\Request;
 use App\Services\StripeInvoiceService;
 use Carbon\Carbon;
@@ -42,8 +43,9 @@ class InvoiceController extends Controller
         }
 
         $invoice = StripeInvoiceService::particular($stripeInvoice);
-
-        $html = view('stripe.invoice', compact('invoice'))->render();
+        $agency = agency();
+        $country = Country::whereId($agency->country_id)->first();
+        $html = view('stripe.invoice', compact('invoice','agency','country'))->render();
 
         $url = config('travel-sass.pdf_generator_url');
         $pdf = Http::withHeaders([

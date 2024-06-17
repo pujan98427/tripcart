@@ -1,28 +1,18 @@
 body {
     @apply  break-words;
-    word-break: break-word;
 }
 
-:is(h1,h2,h3,h4,h5,h6):not(.admin,.text-white,.text-\[rgb\(var\(--white-color\)\)\]){
+:is(h1,h2,h3,h4,h5,h6):not(.admin){
+    font-family: var(--tripCart-heading-fontFamily, "Inter", "sans-serif");
     @apply font-semibold;
     color: rgb(var(--base-color-100));
-}
-:is(h1,h2,h3,h4,h5,h6){
-    font-family: var(--tripCart-heading-fontFamily, "Inter", "sans-serif");
-
 }
 
 
 body {
-    &:not(.trip-cart-backend) {
-        @apply  text-[rgb(var(--base-color-80))];
-    }
     font-size: clamp(0.75rem, 45.07vw, var(--text-base, 1rem));
-    @apply text-base bg-[rgb(var(--white-color))] font-normal ;
+    @apply text-base bg-[rgb(var(--white-color))] font-normal text-[rgb(var(--base-color-70))];
     font-family: var(--tripCart-fontFamily, "Inter", "sans-serif");
-    .builder-frontend{
-        @apply  text-[rgb(var(--base-color-80))];
-    }
 }
 
 .codex-editor::selection{
@@ -50,87 +40,24 @@ textarea:not(.openInput) {
     &:focus-visible {
         @apply outline-[rgb(var(--primary-color-100))];
         box-shadow:
-            0px 0px 0px 4px rgba(var(--primary-color-100), 0.2),
+            0px 0px 0px 4px #dceafc,
             0px 1px 2px 0px rgba(42, 133, 255, 0.05) !important;
     }
 }
 
-// button:not(.admin, .color-picker--wrapper button,.vs__clear, [role="switch"]) {
-//     font-size: clamp(0.75rem, 45.07vw, var(--button-font-size, var(--text-base, 1rem)));
-//     border-radius: var(--button-border-radius-top, "8px") var(--button-border-radius-right, "8px") var(--button-border-radius-bottom, "8px") var(--button-border-radius-left, "8px");
-//     color: rgb(var(--button-font-color));
-//     background-color: rgb(var(--button-bg-color));
-//     border-color: rgb(var(--button-border-color));
-//     @apply font-semibold;
-// }
-
-// button:not(.admin, .color-picker--wrapper button, [role="switch"]):hover {
-//     color: rgb(var(--button-hover-font-color));
-//     background-color: rgb(var(--button-hover-bg-color));
-//     border-color: rgb(var(--button-hover-border-color));
-// }
-input.radioUI {
-    -webkit-appearance: none;
-    appearance: none;
-    @apply border border-dark inline-flex items-center justify-center rounded-full;
-
-    &::before {
-        @apply bg-[rgb(var(--primary-color-100))] scale-0 w-2 h-2 rounded-full content-[''];
-        transition: 120ms transform ease-in-out;
-    }
-
-    &:checked {
-        @apply border-[rgb(var(--primary-color-100))];
-
-        &::before {
-            @apply scale-100;
-        }
-    }
-
-    &:not(.frontend):focus {
-        @apply border-[rgb(var(--primary-color-100))];
-    }
+button:not(.admin, .color-picker--wrapper button, [role="switch"]) {
+    font-size: clamp(0.75rem, 45.07vw, var(--button-font-size, var(--text-base, 1rem)));
+    border-radius: var(--button-border-radius-top, "8px") var(--button-border-radius-right, "8px") var(--button-border-radius-bottom, "8px") var(--button-border-radius-left, "8px");
+    color: rgb(var(--button-font-color));
+    background-color: rgb(var(--button-bg-color));
+    border-color: rgb(var(--button-border-color));
+    @apply font-semibold;
 }
 
-input.radioUIBlack {
-    -webkit-appearance: none;
-    appearance: none;
-    @apply border border-dark inline-flex items-center justify-center rounded-full;
-
-    &::before {
-        @apply bg-[rgb(var(--base-color-100))] scale-0 w-2 h-2 rounded-full content-[''];
-        transition: 120ms transform ease-in-out;
-    }
-
-    &:checked {
-        @apply border-[rgb(var(--base-color-100))];
-
-        &::before {
-            @apply scale-100;
-        }
-    }
-
-    &:focus {
-        @apply border-[rgb(var(--base-color-100))] outline-none;
-    }
-}
-
-input.simple-checkbox {
-    &:checked {
-        @apply accent-[rgb(var(--primary-color-100))];
-
-        &+label {
-            @apply border-[rgb(var(--primary-color-100))] bg-primary-10 relative;
-
-            &:after {
-                @apply content-[''] absolute top-0.5 left-0.5 bg-[rgb(var(--primary-color-100))] w-full h-full text-sm text-[rgb(var(--primary-color-100))];
-                -webkit-mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.6666 3.5L5.24992 9.91667L2.33325 7' stroke='currentcolor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E ");
-                mask-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='14' viewBox='0 0 14 14' fill='none'%3E%3Cpath d='M11.6666 3.5L5.24992 9.91667L2.33325 7' stroke='currentcolor' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E ");
-                -webkit-mask-repeat: no-repeat;
-                mask-repeat: no-repeat;
-            }
-        }
-    }
+button:not(.admin, .color-picker--wrapper button, [role="switch"]):hover {
+    color: rgb(var(--button-hover-font-color));
+    background-color: rgb(var(--button-hover-bg-color));
+    border-color: rgb(var(--button-hover-border-color));
 }
 
 button,
@@ -279,7 +206,7 @@ input {
 }
 .editor-content {
     a{
-        @apply text-[rgb(var(--primary-color-100))] pl-1 underline hover:no-underline;
+        @apply text-[rgb(var(--primary-color-100))] underline hover:no-underline;
 
     }
 }
@@ -369,12 +296,15 @@ blockquote {
 }
 
 .simple-image [contenteditable] {
+    text-align: center;
+    font-style: italic;
+    color:#b1b0b0;
     padding: 10px;
-    border: 1px solid #e4e4e4;
-    border-radius: 3px;
+    font-size: 13px;
     outline: none;
-    font-size: 14px;
 }
+
+
 //end css for simple image
 // sticky menu
 .is_sticky {
