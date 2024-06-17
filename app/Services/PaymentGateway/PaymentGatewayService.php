@@ -33,4 +33,15 @@ class PaymentGatewayService
             return false;
         }
     }
+    public function updateStatus($type){
+        try {
+            $paymentGateway =  $this->paymentGatewayRepository->paymentGatewayByType($type);
+            if ($paymentGateway) {
+                $paymentGateway->is_active = !$paymentGateway->is_active;
+                $paymentGateway->save();
+            }
+            return $paymentGateway->refresh();
+        } catch (\Exception $e) {
+        }
+    }
 }

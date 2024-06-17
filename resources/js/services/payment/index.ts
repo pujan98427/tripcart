@@ -14,6 +14,10 @@ export async function savePaymentRequest(formData)
 {
     return await Api().post("/payment-gateways/send-request", formData);
 }
+export async function updatePaymentGatewayStatus(type,payload)
+{
+    return await Api().post(`/payment-gateways/${type}/update-status`, payload);
+}
 export async function getPaymentConfiguration(paymentGatewayType)
 {
     return await Api().get(`/user-payment-gateway-credentials/${paymentGatewayType}`);

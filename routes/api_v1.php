@@ -188,13 +188,17 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::apiResource('dates', TripDateController::class);
   });
 
-  Route::prefix('payment-gateways')->group(function () {
-    Route::get('/', [PaymentGatewayController::class, 'index']);
-    Route::post(
-      'send-request',
-      [PaymentGatewayController::class, 'sendRequestPaymentGatewayMail']
-    );
-  });
+
+  Route::controller(PaymentGatewayController::class)
+    ->prefix('payment-gateways')
+    ->as('payment-gateways.')
+    ->group(function () {
+        Route::get('/', 'index')->name('index');
+        Route::post('/send-request', 'sendRequestPaymentGatewayMail')->name('send-request');
+        Route::post('/{type}/update-status', 'updateStatus')->name('update-status');
+    });
+
+
 
   Route::prefix('user-payment-gateway-credentials')->group(function () {
     Route::get('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'show']);

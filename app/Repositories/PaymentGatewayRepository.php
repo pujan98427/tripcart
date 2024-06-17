@@ -12,7 +12,7 @@ class PaymentGatewayRepository
 {
     public function findAll(): Collection
     {
-        return PaymentGateway::query()->select('name', 'type', 'description')->get();
+        return PaymentGateway::query()->select('name', 'type', 'description','is_active')->get();
     }
 
     /**
@@ -59,5 +59,11 @@ class PaymentGatewayRepository
             )
             ->orWhere('type', PaymentGatewayType::BOOK_NOW_AND_PAY_LATER)
             ->get();
+    }
+    public function paymentGatewayByType($type)
+    {
+        return PaymentGateway::query()
+            ->where('type', $type)
+            ->first();
     }
 }

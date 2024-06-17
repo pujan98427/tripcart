@@ -11,7 +11,8 @@ import Input from '@/components/Input.vue';
 import TableLoader from '@/components/TableLoader.vue';
 import SearchField from '@/components/SearchField.vue';
 import ValidationError from '@/components/ValidationError.vue';
-import { getPaymentGateways, savePaymentRequest } from "@/services/payment";
+import { getPaymentGateways, savePaymentRequest, updatePaymentGatewayStatus } from "@/services/payment";
+import SwitchToggle from "@/components/SwitchToggle.vue";
 
 const toast = createToaster();
 const paymentGateways = ref<Array<any>>([]);
@@ -49,7 +50,7 @@ const fetchPaymentGateways = async (): void => {
     loading.value = true;
     try{
         const response = await getPaymentGateways();
-        paymentGateways.value = response.data;
+        paymentGateways.value = response?.data?.data;
     }catch (error) {
         toast.error(error.response.data.message);
     }finally {
@@ -100,6 +101,20 @@ function closeModal() {
     document.body.classList.remove('overflow-hidden');
     requestPaymentGateway.value = false;
 }
+
+const handleGatewayToggleChange = async (index,status) => {
+    try {      
+        await updatePaymentGatewayStatus(paymentGateways.value[index].type, { is_active: status }).then((response) => {
+            if(response.data?.status== 'success'){
+                toast.success(response.data?.message??'Payment gateway status updated successfully');
+            }else{
+                toast.error('Failed to update payment gateway status');
+            }          
+        })
+    } catch (error) {
+        toast.error(error.response.data.message);
+    }
+}
 </script>
 
 <template>
@@ -124,11 +139,11 @@ function closeModal() {
                             </button>
                         </nav>
                     </div>
-                    <div class="mt-8" v-if="isLoading">
+                    <div class="mt-8" v-if="loading">
                         <TableLoader />
                     </div>
-                    <template v-for="(item, index) in navigation" :key="item.label" >
-                        <div v-for="(paymentGateway, index) in paymentGateways.data" v-if="item.current" :key="index"
+                    <template v-for="(item, itemIndex) in navigation" :key="itemIndex" >
+                        <div v-for="(paymentGateway, index) in paymentGateways" v-if="item.current" :key="index"
                              class="">
                             <div class=" flex  items-center py-4">
                                 <div class="flex gap-4 flex-1">
@@ -144,6 +159,9 @@ function closeModal() {
                                         </p>
                                     </div>
                                 </div>
+                                <div class=" flex-[0_0_80px]">
+                                    <SwitchToggle v-model="paymentGateway.is_active" @click="handleGatewayToggleChange(index,!paymentGateway.is_active)"/>
+                                </div>
                                 <div class=" flex-[0_0_150px]">
                                     <router-link v-if="paymentGateway.type !== 'book_now_and_pay_later'" :to="{
                                         name: 'payment-gateways-configure',
@@ -157,7 +175,7 @@ function closeModal() {
                                     </router-link>
                                 </div>
                             </div>
-                            <div v-if="index !== paymentGateways.data.length - 1" class="border-t border-base-30 "></div>
+                            <div v-if="index !== paymentGateways.length - 1" class="border-t border-base-30 "></div>
                         </div>
                     </template>
                     <div class="py-14 bg-primary-10 mt-8 px-4 rounded-2xl">
