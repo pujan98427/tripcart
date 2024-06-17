@@ -19,37 +19,40 @@ class BookingShowResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'trip'      => [
+            'trip'       => [
                 'name'     => $this->trip->name,
-                'duration' => $this->trip->duration_value_day.' '.Str::plural($this->trip->duration_type, $this->trip->duration_value_day),
+                'duration' => $this->trip->duration_value_day . ' ' . Str::plural($this->trip->duration_type, $this->trip->duration_value_day),
             ],
-            'date'      => [
+            'date'       => [
                 'booked' => $this->created_at->format('d M, Y'),
                 'start'  => $this->starts_at->format('d M, Y'),
                 'end'    => $this->provisionEndDate($this->starts_at, $this->trip->duration_value_day, $this->trip->duration_type),
             ],
-            'travelers' => [
+            'travelers'  => [
                 'leader' => $this->provisionTripLeader($this->leadTraveller),
                 'total'  => $this->travellers->count(),
                 'list'   => $this->travellers->map(function (BookingTraveller $traveller) {
                     return [
-                        'honorific' => $traveller->honorific,
-                        'name'      => $traveller->full_name,
-                        'email'     => $traveller->email ?? '',
-                        'phone'     => $traveller->phone ?? '',
-                        'dob'       => [
+                        'honorific'  => $traveller->honorific,
+                        'name'       => $traveller->full_name,
+                        'first_name' => explode(' ', $traveller->full_name)[0],
+                        'last_name'  => explode(' ', $traveller->full_name)[1],
+                        'email'      => $traveller->email ?? '',
+                        'phone'      => $traveller->phone ?? '',
+                        'dob'        => [
                             'day'   => $traveller->dob->format('d'),
                             'month' => $traveller->dob->format('m'),
                             'year'  => $traveller->dob->format('Y'),
                         ],
-                        'child'     => $traveller->dob->age < 18,
-                        'adult'     => $traveller->dob->age >= 18,
-                        'country'   => $traveller->nationality ?? '',
+                        'child'      => $traveller->dob->age < 18,
+                        'adult'      => $traveller->dob->age >= 18,
+                        'country'    => $traveller->nationality ?? '',
                     ];
                 }),
             ],
-            'note'      => $this->note,
-            'payment'   => $this->provisionPayment($this->completedPayment),
+            "booking_id" => $this->booking_id,
+            'note'       => $this->note,
+            'payment'    => $this->provisionPayment($this->completedPayment),
         ];
     }
 
@@ -69,7 +72,7 @@ class BookingShowResource extends JsonResource
         }
 
         return [
-            'name'        => $leader->honorific.' '.$leader->full_name,
+            'name'        => $leader->honorific . ' ' . $leader->full_name,
             'email'       => $leader->email ?? '',
             'phone'       => $leader->phone ?? '',
             'nationality' => $leader->nationality ?? '',
