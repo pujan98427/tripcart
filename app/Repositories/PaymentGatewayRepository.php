@@ -12,7 +12,7 @@ class PaymentGatewayRepository
 {
     public function findAll(): Collection
     {
-        return PaymentGateway::query()->select('name', 'type', 'description','is_active')->get();
+        return PaymentGateway::query()->with('credentialFields.credential')->get();
     }
 
     /**

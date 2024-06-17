@@ -1,4 +1,5 @@
 <script lang="ts" setup>
+import { storeToRefs } from "pinia";
 import Header from '@/components/Header.vue';
 import AsideMenu from '@/layouts/aside/AsideMenu.vue';
 import Layout from '@/layouts/Layout.vue';
@@ -8,11 +9,16 @@ import { createToaster } from '@/toast';
 import Button from '@/components/Button.vue';
 import Modal from '@/components/Modal.vue';
 import Input from '@/components/Input.vue';
+import EyeOffSvg from '@/svgs/EyeOffSvg.vue';
+import EyeSvg from '@/svgs/EyeSvg.vue';
 import TableLoader from '@/components/TableLoader.vue';
 import SearchField from '@/components/SearchField.vue';
 import ValidationError from '@/components/ValidationError.vue';
-import { getPaymentGateways, savePaymentRequest, updatePaymentGatewayStatus } from "@/services/payment";
+import { getPaymentGateways, savePaymentRequest, updatePaymentGatewayStatus, savePaymentConfiguration } from "@/services/payment";
 import SwitchToggle from "@/components/SwitchToggle.vue";
+import { useGatewayStore } from "@/store/paymentGateway";
+const useGateway = useGatewayStore();
+const { gateway, gatewayModal } = storeToRefs(useGateway);
 
 const toast = createToaster();
 const paymentGateways = ref<Array<any>>([]);
@@ -115,6 +121,27 @@ const handleGatewayToggleChange = async (index,status) => {
         toast.error(error.response.data.message);
     }
 }
+
+const handleGatewayConfiguration = (gatewayDetail) => {
+    gatewayModal.value.isOpen = true;
+    gateway.value = {...gatewayDetail,input_type: 'password'};
+}
+
+const closeGatewayModal = () => {
+    gatewayModal.value.isOpen = false;
+}
+
+const saveGateway = async () => {
+    const payload = Object.fromEntries(
+    gateway.value.credential_fields.map(configuration => [
+            configuration.field_name,
+            configuration.credential
+        ])
+    );
+    const response = await savePaymentConfiguration(gateway.value.type, { ...payload });
+    toast.success(response.data?.message);
+    useGateway.gatewayReset();
+}
 </script>
 
 <template>
@@ -126,7 +153,7 @@ const handleGatewayToggleChange = async (index,status) => {
 
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="flex justify-between items-center  mb-6">
-                        <h1 class="text-3xl">Connect Apps</h1>
+                        <h1 class="text-3xl">Payment Gateways</h1>
                         <SearchField class="max-w-[320px]" />
                     </div>
                     <div class="border-b border-base-20">
@@ -163,16 +190,9 @@ const handleGatewayToggleChange = async (index,status) => {
                                     <SwitchToggle v-model="paymentGateway.is_active" @click="handleGatewayToggleChange(index,!paymentGateway.is_active)"/>
                                 </div>
                                 <div class=" flex-[0_0_150px]">
-                                    <router-link v-if="paymentGateway.type !== 'book_now_and_pay_later'" :to="{
-                                        name: 'payment-gateways-configure',
-                                        params: {
-                                            paymentGatewayType: paymentGateway.type,
-                                        },
-                                    }">
-                                        <Button class="py-[7px] px-6 w-full mt-4">
-                                            Configure
-                                        </Button>
-                                    </router-link>
+                                    <Button class="py-[7px] px-6 w-full mt-4" @click.prevent="handleGatewayConfiguration(paymentGateway)">
+                                        Configure
+                                    </Button>
                                 </div>
                             </div>
                             <div v-if="index !== paymentGateways.length - 1" class="border-t border-base-30 "></div>
@@ -238,6 +258,39 @@ const handleGatewayToggleChange = async (index,status) => {
 
                 </form>
             </Modal>
+            <!-- payment gateways configuration modal -->
+            <Modal v-if="gatewayModal.isOpen" :maxHeight="'max-h-[375px]'" :title="`Connect ${gateway.name}`" @closeModal="closeGatewayModal">
+                <div class="border-b border-base-30 my-6">You can refer to this guide to obtain the necessary keys.</div>
+                <form class="space-y-6" @submit.prevent="saveGateway">
+                    <!-- field -->
+                    <div v-for="(credential,credentialIndex) in gateway.credential_fields" class="flex flex-col tablet-md:flex-row gap-4" :key="`credential-${credentialIndex}`">
+                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                            <label class="text-sm font-semibold text-base-100" for="email_address">{{ credential.label }}</label>
+                        </div>
+                        <div class="flex-1">
+                            <div class="relative">
+                                <Input v-model="credential.credential" class="w-full flex-1 pr-10" :placeholder="credential.label" :type="credential.input_type??'password'" />
+                                <span v-if="credential.input_type=='text'"
+                                    class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer"
+                                >
+                                    <EyeSvg class="stroke-base-50 w-5" @click.prevent="credential.input_type='password'"/>
+                                </span>
+                                <span v-else
+                                    class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer"
+                                >
+                                    <EyeOffSvg class="stroke-base-50 w-5" @click.prevent="credential.input_type='text'"/>
+                                </span>
+                            </div>
+                            <ValidationError :errors="validationErrors.credential" />
+                        </div>
+                    </div>
+                    <div class="border-b border-base-30 "></div>
+                    <div class="flex gap-4">
+                        <Button class="px-6 py-2" type="submit"> Save Credentials</Button>
+                    </div>
+                </form>
+            </Modal>
+            <!-- // end of payment gateways configuration modal -->
         </main>
     </Layout>
 </template>
