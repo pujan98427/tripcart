@@ -313,7 +313,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 }
 .codex-editor{
     a{
-        @apply text-primary-100 underline pl-1  hover:no-underline;
+        @apply text-primary-100 underline hover:no-underline;
 
     }
 }
@@ -439,12 +439,15 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 }
 
 .simple-image [contenteditable] {
+    text-align: center;
+    font-style: italic;
+    color:#b1b0b0;
     padding: 10px;
-    border: 1px solid #e4e4e4;
-    border-radius: 3px;
+    font-size: 13px;
     outline: none;
-    font-size: 14px;
 }
+
+
 
 .image-caption[contentEditable=true][data-placeholder]:before {
     position: absolute!important;
@@ -452,16 +455,21 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     color: #707684;
     font-weight: 400;
     display: none;
+     left: 50%;
+    transform: translateX(-50%);
 }
 
 .image-caption[contentEditable=true][data-placeholder]:empty:before {
     display: block;
 }
+
+
 //end css for simple image
+
 //check box :simple check box
 input.simple-checkbox {
     &:checked {
-        @apply accent-[rgb(var(--primary-color-100))];
+        @apply accent-primary-100;
 
         &+label {
             @apply border-primary-100 bg-primary-10 relative;
@@ -476,9 +484,10 @@ input.simple-checkbox {
         }
     }
 }
+
 input.simple-checkbox1 {
     &:checked {
-        @apply accent-[rgb(var(--primary-color-100))];
+        @apply accent-primary-100;
 
         &+label {
             @apply border-primary-100 bg-primary-10 relative;
@@ -493,9 +502,10 @@ input.simple-checkbox1 {
         }
     }
 }
+
 input.simple-checkbox2 {
     &:checked {
-        @apply accent-[rgb(var(--primary-color-100))];
+        @apply accent-primary-100;
 
         &+label {
             @apply border-primary-100 bg-primary-10 relative;
@@ -513,4 +523,48 @@ input.simple-checkbox2 {
     }
 }
 
+input.radioUI {
+    -webkit-appearance: none;
+    appearance: none;
+    @apply border border-dark inline-flex items-center justify-center rounded-full;
 
+    &::before {
+        @apply bg-primary-100 scale-0 w-2 h-2 rounded-full content-[''];
+        transition: 120ms transform ease-in-out;
+    }
+
+    &:checked {
+        @apply border-primary-100;
+
+        &::before {
+            @apply scale-100;
+        }
+    }
+
+    &:not(.frontend):focus {
+        @apply border-primary-100;
+    }
+}
+
+input.radioUIBlack {
+    -webkit-appearance: none;
+    appearance: none;
+    @apply border border-dark inline-flex items-center justify-center rounded-full;
+
+    &::before {
+        @apply bg-base-100 scale-0 w-2 h-2 rounded-full content-[''];
+        transition: 120ms transform ease-in-out;
+    }
+
+    &:checked {
+        @apply border-base-100;
+
+        &::before {
+            @apply scale-100;
+        }
+    }
+
+    &:focus {
+        @apply border-base-100 outline-none;
+    }
+}
