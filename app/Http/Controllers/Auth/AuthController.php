@@ -1,6 +1,6 @@
 <?php
 
-namespace App\Http\Controllers;
+namespace App\Http\Controllers\Auth;
 
 use App\Enums\UserType;
 use App\Http\Requests\Account\UpdateAgencyProfileRequest;
@@ -9,13 +9,13 @@ use App\Http\Requests\AgencyUserRequest;
 use App\Http\Resources\User\AgencyResource;
 use App\Http\Resources\User\PermissionResource;
 use App\Http\Resources\User\UserPaginatedResource;
-use App\Http\Resources\User\UserResource;
+use App\Http\Resources\User\PublicUserResource;
 use App\Mail\ResetPassword;
 use App\Mail\ResetPasswordAdminMail;
 use App\Models\PasswordReset;
 use App\Response\ApiResponse;
 use App\Http\Requests\PasswordUpdateRequest;
-use App\Http\Resources\InitialUserResource;
+use App\Http\Resources\User\AuthUserResource;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
@@ -28,11 +28,13 @@ use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Password;
+use App\Http\Controllers\Controller;
+
 class AuthController extends Controller
 {
     public function authUser(Request $request): JsonResource
     {
-        return new InitialUserResource($request->user());
+        return new AuthUserResource($request->user());
     }
 
     public function changePassword(PasswordUpdateRequest $request): JsonResponse
@@ -216,7 +218,7 @@ class AuthController extends Controller
                 }
             }
 
-            $userData = new UserResource($user);
+            $userData = new PublicUserResource($user);
             DB::commit();
 
             /*
@@ -354,7 +356,7 @@ class AuthController extends Controller
             $query->where('id', $userId);
             $query->where('agency_id', $agency->id);
             $result = $query->firstOrFail();
-            $user = new UserResource($result);
+            $user = new PublicUserResource($result);
 
             $permission = PermissionResource::collection($result->getAllPermissions());
 

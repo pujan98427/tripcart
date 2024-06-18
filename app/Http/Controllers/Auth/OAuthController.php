@@ -33,23 +33,24 @@ class OAuthController extends Controller
 
     public function fromGoogle()
     {
-        $user = Socialite::driver('google')->stateless()->user();
-
         try {
+            $user = Socialite::driver('google')->stateless()->user();
             $newUserInstance = $this->findUpdateOrCreateUser($user, 'google');
+            if (!$newUserInstance){
+                throw new \Exception("User not found");
+            }
+            Auth::loginUsingId($newUserInstance->id);
+
+            return view('oauth.resolve', [
+                'email' => $newUserInstance->email,
+            ]);
         } catch (\Exception $e) {
             Log::warning("Socialite user create error: " . $e->getMessage());
             return view('oauth.reject');
         }
-
-        Auth::loginUsingId($newUserInstance->id);
-
-        return view('oauth.resolve', [
-            'email' => $newUserInstance->email,
-        ]);
     }
     /**
-     * It search for existing user.
+     * It searches for existing user.
      * If found then updates the credentials.
      * If not found then creates the user.
      *
@@ -105,7 +106,7 @@ class OAuthController extends Controller
             'first_name' => $exceptLastName->implode(' '),
             'last_name' => $userNames->last(),
             'avatar' => $user->getAvatar(),
-            'slug' => Str::slugify(User::class, $user->getName()),
+            'username' => Str::slugify(User::class, $user->getName()),
             'email' => $user->getEmail(),
             'user_type' => UserType::TRAVELADMIN->value,
             'email_verified_at' => now(),

@@ -1,7 +1,7 @@
 <?php
 
 use App\Http\Controllers\Auth\OAuthController;
-use App\Http\Controllers\AuthController;
+use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Billing\BillingController;
 use App\Http\Controllers\Billing\InvoiceController;
 use App\Http\Controllers\Block\BlockController;

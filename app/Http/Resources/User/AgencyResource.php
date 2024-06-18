@@ -20,10 +20,11 @@ class AgencyResource extends JsonResource
             "title" => $this->title,
             "description" => $this->description,
             "travel_category_id" => $this->travel_category_id,
-            "has_custom_domain" => $this->has_custom_domain,
             "domain" => $this->domain,
-            "currency" => $this->currency,
+            "has_custom_domain" => $this->has_custom_domain,
             "custom_domain" => $this->custom_domain,
+            "country_id" => $this->country_id,
+            "currency" => $this->currency,
             "address1" => $this->address1,
             "address2" => $this->address2,
             "city" => $this->city,
@@ -31,7 +32,6 @@ class AgencyResource extends JsonResource
             "zipcode" => $this->zipcode,
             "phone_code" => $this->phone_code,
             "phone_number" => $this->phone_number,
-            "country_id" => $this->country_id,
         ];
     }
 }
