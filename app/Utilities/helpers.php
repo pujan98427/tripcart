@@ -12,10 +12,7 @@ use Illuminate\Support\Str;
 if (!function_exists('issetVal')) {
     function issetVal($check)
     {
-        if (isset($check)) {
-            return $check ? $check : '';
-        }
-        return '';
+        return isset($check) && !empty($check) ? $check : '';
     }
 }
 if (!function_exists('slug')) {
