@@ -15,14 +15,15 @@ class BookingResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'id' => $this->slug,
-            'trip' => $this->trip->name,
-            'travelers' => $this->travellers_count,
-            'leader' => $this->leadTraveller ? $this->leadTraveller->honorific . ' ' . $this->leadTraveller->full_name : '',
-            'amount' => $this->amount,
-            'remaining' => $this->amount - $this->paid_amount,
-            'date' => $this->created_at->format('d M Y'),
-            'status' => $this->completedPayment ? ucfirst($this->completedPayment->status->value) : 'Pending'
+            'id'         => $this->slug,
+            'booking_id' => $this->booking_id ?? $this->slug,
+            'trip'       => $this->trip->name,
+            'travelers'  => $this->travellers_count,
+            'leader'     => $this->leadTraveller ? $this->leadTraveller->honorific . ' ' . $this->leadTraveller->full_name : '',
+            'amount'     => $this->amount,
+            'remaining'  => $this->amount - $this->paid_amount,
+            'date'       => $this->created_at->format('d M Y'),
+            'status'     => $this->completedPayment ? ucfirst($this->completedPayment->status->value) : 'Pending'
         ];
     }
 }

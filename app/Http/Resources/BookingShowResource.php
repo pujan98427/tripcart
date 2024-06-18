@@ -19,20 +19,30 @@ class BookingShowResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'trip'      => [
-                'name'     => $this->trip->name,
-                'duration' => $this->trip->duration_value_day . ' ' . Str::plural($this->trip->duration_type, $this->trip->duration_value_day),
+            'trip'       => [
+                'name'            => $this->trip->name,
+                'duration'        => $this->trip->duration_value_day . ' ' . Str::plural($this->trip->duration_type, $this->trip->duration_value_day),
+                'group_discount'  => $this->trip->group_discount,
+                'group_discounts' => $this->trip->groupDiscounts->map(function ($discount) {
+                    return [
+                        'min'                    => $discount->min_person,
+                        'max'                    => $discount->max_person,
+                        'price'                  => $discount->price,
+                        'trip_price_category_id' => $discount->discountable->trip_price_category_id ?? null,
+                    ];
+                })->groupBy('trip_price_category_id'),
             ],
-            'date'      => [
+            'date'       => [
                 'booked' => $this->created_at->format('d M, Y'),
                 'start'  => $this->starts_at->format('d M, Y'),
                 'end'    => $this->provisionEndDate($this->starts_at, $this->trip->duration_value_day, $this->trip->duration_type),
             ],
-            'travelers' => [
+            'travelers'  => [
                 'leader' => $this->provisionTripLeader($this->leadTraveller),
                 'total'  => $this->travellers->count(),
                 'list'   => $this->travellers->map(function (BookingTraveller $traveller) {
                     return [
+                        'leader'     => $this->leadTraveller->id == $traveller->id,
                         'honorific'  => $traveller->honorific,
                         'name'       => $traveller->full_name,
                         'first_name' => explode(' ', $traveller->full_name)[0],
@@ -50,8 +60,9 @@ class BookingShowResource extends JsonResource
                     ];
                 }),
             ],
-            'note'      => $this->note,
-            'payment'   => $this->provisionPayment($this->completedPayment),
+            "booking_id" => $this->booking_id ?? $this->slug,
+            'note'       => $this->note,
+            'payment'    => $this->provisionPayment($this->completedPayment),
         ];
     }
 

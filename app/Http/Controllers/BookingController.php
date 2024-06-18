@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\Booking\BookingUpdateRequest;
 use App\Http\Resources\BookingResource;
 use App\Http\Resources\BookingShowResource;
 use App\Models\Booking;
@@ -30,6 +31,7 @@ class BookingController extends Controller
             return ApiResponse::error(message: 'Booking not found', statusCode: 404);
         }
 
+//        nationalities
         $path          = public_path('js/nationalities.json');
         $nationalities = File::get($path);
         $nationalities = json_decode($nationalities, true);
@@ -67,7 +69,7 @@ class BookingController extends Controller
         ]);
     }
 
-    public function update(Request $request, $slug)
+    public function update(BookingUpdateRequest $request, $slug)
     {
         $booking = Booking::where("slug", $slug)->first();
         if (is_null($booking)) {
@@ -84,7 +86,8 @@ class BookingController extends Controller
                 $trip_price_category = $trip_price_categories->where("slug", $price_category_slug)->first();
                 $bookkeeping         = $bookkeepings->where("accountable_id", $trip_price_category->id)->first();
                 if ($bookkeeping) {
-                    $bookkeeping->quantity = $price_detail["quantity"];
+                    $bookkeeping->quantity        = $price_detail["quantity"];
+                    $bookkeeping->discount_amount = $bookkeeping->base_price - $price_detail["price"];
                     $bookkeeping->save();
                 }
             }
@@ -112,10 +115,10 @@ class BookingController extends Controller
 
                 return [
                     "honorific"   => $traveller["honorific"],
-                    "full_name"   => $traveller["name"],
+                    "full_name"   => $traveller["first_name"] . " " . $traveller["last_name"],
                     "email"       => $traveller["email"],
                     "phone"       => $traveller["phone"],
-                    "dob"         => Carbon::createFromFormat("Y-m-d", $dob["year"]."-".$dob["month"]."-".$dob["day"])->toDateTimeString(),
+                    "dob"         => Carbon::createFromFormat("Y-m-d", $dob["year"] . "-" . $dob["month"] . "-" . $dob["day"])->toDateTimeString(),
                     "nationality" => $traveller["country"],
                 ];
             })->toArray());
