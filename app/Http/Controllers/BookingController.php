@@ -86,7 +86,8 @@ class BookingController extends Controller
                 $trip_price_category = $trip_price_categories->where("slug", $price_category_slug)->first();
                 $bookkeeping         = $bookkeepings->where("accountable_id", $trip_price_category->id)->first();
                 if ($bookkeeping) {
-                    $bookkeeping->quantity = $price_detail["quantity"];
+                    $bookkeeping->quantity        = $price_detail["quantity"];
+                    $bookkeeping->discount_amount = $bookkeeping->base_price - $price_detail["price"];
                     $bookkeeping->save();
                 }
             }
