@@ -9,14 +9,11 @@ import DestinationSvg from "@/svgs/DestinationSvg.vue";
 import IntegrationSvg from "@/svgs/IntegrationSvg.vue";
 import MediaSvg from "@/svgs/MediaSvg.vue";
 import BuilderSvg from "@/svgs/BuilderSvg.vue";
-import GlobeSvg from "@/svgs/GlobeSvg.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
-import SiteSettingsSvg from "@/svgs/SiteSettingsSvg.vue";
 import TripSvg from "@/svgs/TripSvg.vue";
 import PinSvg from "@/svgs/PinSvg.vue";
 import { shallowRef } from "vue";
 import FileCheckSvg from "@/svgs/FileCheckSvg.vue";
-import RankSvg from "@/svgs/RankSvg.vue";
 import PuzzlePieceSvg from "@/svgs/PuzzlePieceSvg.vue";
 
 const model = shallowRef([

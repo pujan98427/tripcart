@@ -106,7 +106,7 @@ watch(props, () => {
                     }}
                 </h2>
                 <div
-                    class="space-y-6 mt-6 text-base-80 text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]"
+                    class="space-y-6 mt-6 text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]"
                 >
                     <p
                         v-if="
@@ -150,8 +150,8 @@ watch(props, () => {
                         props.style_settings[1] &&
                         props.style_settings[1].value &&
                         props.style_settings[1].value == 'filled'
-                            ? 'text-white bg-gradient-custom'
-                            : 'border-2 text-primary-100 border-primary-100 hover:bg-primary-100 hover:text-white hover:border-primary-100'
+                            ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
+                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
                     "
                     >{{
                         props.layout_settings &&

@@ -31,7 +31,7 @@ const props = defineProps({
 const permission = ref();
 
 function checkPermission(val){
-    permission.value =  "'"+val+"'";
+  permission.value =  "'"+val+"'";
 }
 const isActiveMenu = ref(false);
 const itemKey = ref(null);

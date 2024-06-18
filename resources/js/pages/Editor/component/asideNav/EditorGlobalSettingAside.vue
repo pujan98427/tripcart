@@ -141,7 +141,7 @@ const changeeGlobalSettingTab = (tab) => {
                 <AlignTopArrowSvg />
             </span>
 
-            <span class="pl-2 w-full">Scroll To top</span>
+            <span class="pl-2 w-full">Scroll To Top</span>
             <span class="text-base-50 w-5">
                 <ChevronRightSvg />
             </span>

@@ -255,6 +255,10 @@ const destinationSeo = ref(false);
 function toggleSeoModal() {
     destinationSeo.value = !destinationSeo.value;
 }
+function CategoryTitle(text) {
+    formData.value.title = text;
+
+}
 
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
@@ -264,21 +268,6 @@ function closeSeoModal() {
 
 const updateSlug = (slug) => {
     formData.value.slug = generateSlug(slug);
-};
-const galleryDirective = reactive({
-    attachmentDetail: false,
-    selectedOption: "library",
-});
-const imageId = ref(null);
-
-const updateImageInfo = async () => {
-    try {
-        const response = await updateImageInfo(imageId.value, galleryFormData.value);
-        getGalleryImages();
-        toast.success("Image Info updated successfully");
-    }catch (error) {
-        validationErrors.value = error.response.data.errors;
-    }
 };
 </script>
 
@@ -300,13 +289,16 @@ const updateImageInfo = async () => {
                                 <div
                                     class="flex items-center justify-between gap-4"
                                 >
-                                    <input
-                                        v-model="formData.title"
+
+                                    <h2
+                                        class="text-3xl openInput CategoryTitle"
+                                        placeholder="Add title"
+                                        contenteditable="true"
+                                        @input="CategoryTitle($event.target.innerText)"
                                         autofocus
-                                        class="text-3xl openInput text-base-100 font-medium p-1 w-full"
-                                        placeholder="Category Title"
-                                        type="text"
-                                    />
+                                    >
+                                        {{ formData.title }}
+                                    </h2>
                                     <div class="flex items-center gap-4">
 
                                        <a
