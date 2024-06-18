@@ -37,6 +37,13 @@ class DestinationController extends Controller
         );
     }
 
+    public function getAgency()
+    {
+        return ApiResponse::success([
+            'agency' => agency()
+        ]);
+    }
+
     public function store(DestinationRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
