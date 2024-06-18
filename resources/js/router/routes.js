@@ -44,15 +44,6 @@ let routes = [
         },
     },
     {
-        path: "/change-password",
-        name: "change-password",
-        component: importPageFromDir("Auth", "ChangePassword"),
-        meta: {
-            title: "Change Password",
-            auth: true,
-        },
-    },
-    {
         path: "/dashboard",
         name: "dashboard",
         component: importPage("Dashboard"),
@@ -62,7 +53,7 @@ let routes = [
         },
     },
 
-    
+
     {
         path: "/domain-setting",
         name: "domain-setting",
@@ -99,7 +90,7 @@ let routes = [
             auth: true,
         },
     },
-    {    
+    {
         path: "/features/custom-css",
         name: "custom-css",
         component: importPageFromDir("Features", "CustomCss"),
@@ -107,8 +98,8 @@ let routes = [
             title: "Custom Css",
             auth: true,
         },
-    },                
-    {    
+    },
+    {
         path: "/features/recaptcha",
         name: "recaptcha",
         component: importPageFromDir("Features", "ReCaptcha"),
@@ -116,7 +107,7 @@ let routes = [
             title: "reCaptcha",
             auth: true,
         },
-    },                
+    },
 
     {
         path: "/checkout",
