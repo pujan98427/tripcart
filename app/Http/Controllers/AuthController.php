@@ -21,6 +21,7 @@ use Illuminate\Database\Eloquent\ModelNotFoundException;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Mail;
@@ -251,38 +252,54 @@ class AuthController extends Controller
 
     public function resetPassword(Request $request)
     {
-        $request->validate([
-            'token' => 'required|string',
-            'password' => 'required|string|min:8|confirmed',
-        ]);
-        /*
-         * Update user password
-         */
-        $user = User::where('email', $request->email)->firstOrFail();
-        $user->password = Hash::make($request->password);
-        $user->email_verified_at = now();
-        $user->save();
+        try {
+            $request->validate([
+                'token' => 'required|string',
+                'password' => 'required|string|min:8|confirmed',
+            ]);
 
-        /*
-         * Delete token
-         */
-        PasswordReset::where('token', $request->token)->delete();
+            /*
+             * Get user email from token
+             */
+            $token = PasswordReset::where('token', $request->token)->firstOrFail();
 
-        /*
-         * Get new user's roles
-         */
-        $permissionName = $user->getPermissionNames()->toArray();
-        $roles = '';
-        if ($permissionName){
-            $roles = implode(', ', $permissionName);
+            /*
+             * Update user password
+             */
+            $user = User::where('email', $token->email)->firstOrFail();
+            $user->password = Hash::make($request->password);
+            $user->email_verified_at = now();
+            $user->save();
+
+            /*
+             * Delete token
+             */
+            PasswordReset::where('token', $request->token)->delete();
+
+            /*
+             * Get new user's roles
+             */
+            $permissionName = $user->getPermissionNames()->toArray();
+            $roles = '';
+            if ($permissionName){
+                $roles = implode(', ', $permissionName);
+            }
+
+            $agency = $user->userAgency;
+            $admin = User::find($agency->user_id);
+
+            // Send email to admin
+            Mail::to($user->email)->send(new ResetPasswordAdminMail($admin, $user, $roles));
+
+            /*
+             * Authenticate user and redirect to dashboard
+             */
+            Auth::login($user, true);
+            $request->session()->regenerate();
+            return redirect('/dashboard');
+        }catch (ModelNotFoundException|\Exception $exception) {
+            return back()->withErrors(['email' => 'Invalid Credentials'])->onlyInput('email');
         }
-
-        $agency = $user->userAgency;
-        $admin = User::find($agency->user_id);
-
-        // Send email to admin
-        Mail::to($user->email)->send(new ResetPasswordAdminMail($admin, $user, $roles));
-        return redirect('/dashboard');
     }
 
     public function listAgencyUsers(Request $request): JsonResponse

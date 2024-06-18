@@ -437,7 +437,7 @@ async function handleDateFilter(date, type) {
                                                 >
                                                     <router-link
                                                         class="align-middle text-primary-100 inline-block overflow-hidden"
-                                                        :to="{ name: 'single-booking-report', params: { slug: departure.booking_id }}"
+                                                        :to="{ name: 'single-booking-report', params: { slug: departure.slug }}"
                                                     >{{ departure.booking_id }}
                                                     </router-link>
                                                 </td>
@@ -489,7 +489,7 @@ async function handleDateFilter(date, type) {
 
                                                     <router-link
                                                         class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                                        :to="{ name: 'single-booking-report', params: { slug: departure.booking_id }}"
+                                                        :to="{ name: 'single-booking-report', params: { slug: departure.slug }}"
                                                     >
                                                         <EyeSvg />
                                                         <span
@@ -588,7 +588,7 @@ async function handleDateFilter(date, type) {
                                                 >
                                                     <router-link
                                                         class="align-middle text-primary-100 inline-block overflow-hidden"
-                                                        :to="{ name: 'single-booking-report', params: { slug: booking.booking_id }}"
+                                                        :to="{ name: 'single-booking-report', params: { slug: booking.slug }}"
                                                     >{{ booking.booking_id }}
                                                     </router-link>
                                                 </td>
