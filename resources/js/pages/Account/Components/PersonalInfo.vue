@@ -159,7 +159,9 @@ onMounted(() => {
         <p class="text-base-70 text-sm mt-2">
             Manage settings for your personal profile.
         </p>
-        <div class="border-t border-base-30 my-6 w-[calc(100%_+_64px)] -ml-[32px]"></div>
+        <div
+            class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
+        ></div>
         <form class="space-y-6" @submit.prevent="updateProfile">
             <div class="flex flex-col md:flex-row gap-4">
                 <div class="basis-[248px]">
