@@ -3,7 +3,7 @@
 @section('title', 'Stripe payment error')
 
 @section('content')
-    <div class="max-w-[603px] w-full mx-auto border shadow-4 bg-white border-light p-8 rounded-xl ">
+    <div class="max-w-[603px] w-full mx-auto border shadow-4 bg-white border-base-30 p-8 rounded-xl ">
         <div class="text-center">
             <svg class="inline-block width="66" height="66" viewBox="0 0 66 66" fill="none"
                 xmlns="http://www.w3.org/2000/svg">
@@ -24,7 +24,7 @@
         </div>
         <span class='text-lg block mt-6 font-medium text-center'>Payment Failed!</span>
     </div>
-    <div class="max-w-[603px] w-full mt-4 mx-auto border shadow-4  bg-white border-light py-4 px-8 rounded-xl ">
+    <div class="max-w-[603px] w-full mt-4 mx-auto border shadow-4  bg-white border-base-30 py-4 px-8 rounded-xl ">
         <div class="flex items-center justify-between">
             <div class="flex items-center gap-4">
                 <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">

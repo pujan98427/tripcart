@@ -205,7 +205,7 @@ function orderCategories(): void {
                             <tbody class="w-full">
                                 <transition-group name="slide-up" appear>
                                     <tr
-                                        class="border-b border-light last:border-b-0"
+                                        class="border-b border-base-20 last:border-b-0"
                                         v-for="category in categories"
                                         :key="category.slug"
                                     >
@@ -285,7 +285,7 @@ function orderCategories(): void {
                                 </transition-group>
                                 <transition name="slide-up">
                                     <tr
-                                        class="border-b border-light last:border-b-0"
+                                        class="border-b border-base-20 last:border-b-0"
                                         v-if="newCategory.name !== false"
                                     >
                                         <td class="px-6 py-4">
