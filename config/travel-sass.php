@@ -40,4 +40,14 @@ return [
      * API key of pdf generator microservice
      */
     'pdf_generator_key' => env('HTML_TO_PDF_API_KEY'),
+
+    /**
+     * SendInBlue API Key
+     */
+    'send_in_blue_api_key' => env('SEND_IN_BLUE_API'),
+
+    /**
+     * Trip cart user list id
+     */
+    'user_list_id' => env('TRIP_CART_USER_LIST_ID'),
 ];

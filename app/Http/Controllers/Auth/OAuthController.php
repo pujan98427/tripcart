@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use App\Models\OAuthProvider;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
+use App\Jobs\ProcessSendInBlueJob;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Socialite\Facades\Socialite;
@@ -121,7 +122,7 @@ class OAuthController extends Controller
 
         // $currentUser->createAsStripeCustomer();
         InitialResourceCreatorService::initialResourceCreate($currentUser);
-
+        ProcessSendInBlueJob::dispatch(config('travel-sass.user_list_id'), $currentUser->email, $currentUser->first_name, $currentUser->last_name);
         return $currentUser;
     }
 }
