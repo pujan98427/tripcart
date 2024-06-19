@@ -6,7 +6,7 @@
             <td class="content-cell">
                 <div class="p-8 bg-white border-base-30 rounded-lg">
                     <h1>
-                        Dear
+                        Hello
                         {{ $notifiable->first_name ?? '' }},
                     </h1>
                     <div class="mt-8">
