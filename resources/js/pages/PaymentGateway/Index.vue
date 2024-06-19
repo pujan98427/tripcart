@@ -208,13 +208,7 @@ const saveGateway = async () => {
                                         </p>
                                     </div>
                                 </div>
-                                <div
-                                    class="flex-[0_0_150px] inline-flex gap-4 items-center mt-4"
-                                    v-if="
-                                        paymentGateway?.credential_fields
-                                            ?.length
-                                    "
-                                >
+                                <div class="flex-[0_0_150px] inline-flex gap-4 items-center mt-4">
                                     <SwitchToggle
                                         v-model="paymentGateway.is_active"
                                         @click="
@@ -225,7 +219,8 @@ const saveGateway = async () => {
                                         "
                                     />
 
-                                    <Button
+                                    <Button 
+                                        :disabled="!paymentGateway?.credential_fields?.length"
                                         class="py-[11px] px-6  "
                                         @click.prevent="
                                             handleGatewayConfiguration(
