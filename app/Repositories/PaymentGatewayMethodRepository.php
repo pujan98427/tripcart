@@ -21,6 +21,7 @@ class PaymentGatewayMethodRepository
     public function activePaymentGateways(): Collection
     {
         return PaymentGateway::query()
+            ->with('consent.paymentGateway')
             ->where('is_active', true)
             ->get();
     }
