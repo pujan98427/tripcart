@@ -20,11 +20,11 @@ class Footer extends Component
     {
         $agency = agency();
         //query to get userpageblock where user id is of auth user and blocklayout is of footer
-        $userPageBlock = UserPageBlock::where('user_id', $agency->user_id)
+        $userPageBlock = $agency ? UserPageBlock::where('user_id', $agency->user_id)
             ->whereHas('blockLayout', function ($query) {
                 $query->where('identifier','like', '%footer%');
             })
-            ->first();
+            ->first() : null;
         $this->pageToRender = $userPageBlock? $userPageBlock->blockLayout->identifier:'footer_default';
         $settings = $userPageBlock && $userPageBlock->settings?json_decode($userPageBlock->settings):null;
         $layout_settings = $settings?$settings[0]->layout_settings:null;
