@@ -152,7 +152,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('delete-destination-image', [DestinationController::class, 'deleteDestinationImage']);
     Route::post('delete-selected-destinations', [DestinationController::class, 'deleteSelectedDestinations']);
     Route::get('destinations/all-destinations', [DestinationController::class, 'allDestinations']);
-    Route::get('destinations/get-agency', [DestinationController::class, 'getAgency']);
     Route::apiResource('destinations', DestinationController::class);
 
     Route::post('delete-activity-image', [ActivityController::class, 'deleteActivityImage']);
@@ -224,12 +223,12 @@ Route::middleware('auth:sanctum')->group(function () {
   Route::put('bookings/{slug}', [BookingController::class, 'update']);
 
   Route::prefix('page-seo-settings')->group(function () {
-    Route::get('{seoableId}/{seoableType}', [PageSeoSettingController::class, 'show']);
+    Route::get('{seoableId}/{seoableType}/{agencyId}', [PageSeoSettingController::class, 'show']);
     Route::post('/', [PageSeoSettingController::class, 'store']);
   });
 
   Route::prefix('page-social-seo-settings')->group(function () {
-    Route::get('{seoableId}/{seoableType}/{type}', [PageSocialSeoSettingController::class, 'show']);
+    Route::get('{seoableId}/{agencyId}/{seoableType}/{type}', [PageSocialSeoSettingController::class, 'show']);
     Route::delete('{pageSocialSeoSetting}', [PageSocialSeoSettingController::class, 'deleteImage']);
     Route::post('/', [PageSocialSeoSettingController::class, 'store']);
   });

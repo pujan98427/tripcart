@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->string("title");
             $table->string("identifier")->unique();
-            $table->string("icon")->nullable();
+            $table->string("icon")->nullable()->comment("SVG filename for icon");
             $table->boolean('status')->default(true);
             $table->timestamps();
         });

@@ -19,7 +19,7 @@ import { useDebounceFn } from "@vueuse/core";
 import axios, { AxiosError, AxiosResponse } from "axios";
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
-import { deleteMultipleDestination, getAgency, getDestination } from "@/services/trip";
+import { deleteMultipleDestination, getDestination } from "@/services/trip";
 import Button from "@/components/Button.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import RankSvg from "@/svgs/RankSvg.vue";
@@ -27,6 +27,13 @@ import SearchField from "@/components/SearchField.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
+import { useAccountStore } from "@/store/account.store.ts";
+import { Image } from "@/services/gallery/types.ts";
+import { getSeoData } from "@/services/seo";
+import Modal from "@/components/Modal.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import Input from "@/components/Input.vue";
+import Editor from "@/components/Editor.vue";
 
 const toast = createToaster();
 const destinations = ref<Array<any>>([]);
@@ -36,24 +43,16 @@ const show_delete_modal = ref(false);
 const deleteSlug = ref("");
 const selectedAll = ref(false);
 const authStore = useAuthStore();
-
+const accountStore = useAccountStore();
 const router = useRouter();
 
 // const newDestinationModal = ref(false);
 
 onMounted(() => {
   fetchDestinations();
-  fetchAgency();
+  accountStore.dispatchGetAgencyProfile();
+  fetchSeo();
 });
-const agency = ref(null);
-const fetchAgency = async () => {
-  try {
-    const response = await getAgency();
-    agency.value = response.data;
-  } catch (error) {
-    toast.error(error.response.data.message);
-  }
-};
 const debounceFn = useDebounceFn(() => {
   fetchDestinations();
 }, 500);
@@ -177,23 +176,107 @@ function paginationData(pagination_param, page_no) {
   }
 }
 
-const seoData = ref({
-  id: "",
-  name: "",
-  description: "",
-  slug: ""
+const seoData = ref<Array<any>>([]);
+const fetchSeo = async (): void => {
+  try {
+    const response = await getSeoData("destination");
+    seoData.value = response.data.data;
+  } catch (error) {
+    console.log(error);
+  }
+};
+
+interface galleryFormDataInterface {
+  id: number | null;
+  title: string;
+  caption: string;
+  alt_text: string;
+  size: string;
+  height: string;
+  width: string;
+  path: string;
+  created_at: string;
+}
+
+const galleryFormData = ref<galleryFormDataInterface>({
+  id: null,
+  title: "",
+  caption: "",
+  alt_text: "",
+  height: "",
+  width: "",
+  size: "",
+  path: "",
+  created_at: ""
 });
+let seoSocialType = ref(null);
+const selectedImage = ref(null);
 const destinationSeo = ref(false);
+let seoSelectedImage = ref({ facebook: null, twitter: null });
 
 function toggleSeoModal() {
   destinationSeo.value = !destinationSeo.value;
 }
+
+function closeSeoModal() {
+  document.body.classList.remove("overflow-hidden");
+  destinationSeo.value = false;
+  seoSocialType = null;
+}
+
 
 const seoImage = ref(null);
 
 function toggleSeoImageDialog(socialType) {
   seoImage.value.openDialog(socialType);
 }
+
+const removeSeoSelectedImage = (socialType) => {
+  seoSelectedImage.value[socialType] = null;
+};
+
+function selectThisImage(image: Image, socialType = null) {
+  seoSocialType = socialType;
+  if (seoSocialType) {
+    seoSelectedImage.value[seoSocialType] = image;
+  } else {
+    selectedImage.value = image;
+    galleryFormData.value = <Image>{};
+  }
+}
+
+const showDestinationSetting = ref(false);
+
+interface ValidationErrorsInterface {
+  title: Array<string>;
+  description: Array<string>;
+}
+const validationErrors = ref<ValidationErrorsInterface>({
+  title: [],
+  description: [],
+});
+
+function toggleDestinationSetting() {
+  showDestinationSetting.value = !showDestinationSetting.value;
+}
+
+function saveSetting() {
+  const data = {
+    title: seoData.value.title,
+    description: seoData.value.description,
+  };
+  axios
+    .post("/seo/destination", data)
+    .then((response: AxiosResponse) => {
+      toast.success("SEO settings saved successfully");
+      showDestinationSetting.value = false;
+    })
+    .catch((error: AxiosError) => {
+      // @ts-expect-error
+      validationErrors.value = error.response.data.errors;
+    });
+}
+
 </script>
 
 <template>
@@ -213,7 +296,7 @@ function toggleSeoImageDialog(socialType) {
                   Destinations
                 </h2>
                 <button class="border-l inline-flex items-center border-base-30 ml-4 pl-4 ">
-                  <SettingSvg />
+                  <SettingSvg @click="toggleDestinationSetting" />
                 </button>
 
               </div>
@@ -532,13 +615,12 @@ function toggleSeoImageDialog(socialType) {
         <PageSeoSetting
           v-if="destinationSeo"
           :description="seoData.description"
-          :page-id="seoData.id"
+          :agency-id="accountStore.companyProfile.id"
           :seoSelectedImage="seoSelectedImage"
           :slug="seoData.slug"
           :title="seoData.name"
-          :url="`${authStore.user.agency_domain}/${seoData.slug}/`"
+          :url="`${authStore.user.agency_domain}/${seoData.destination}/`"
           page-type="destination"
-          style="z-index: 9999"
           @closeModal="closeSeoModal"
           @openSeoGallery="toggleSeoImageDialog"
           @removeSeoSelectedImage="removeSeoSelectedImage"
@@ -546,6 +628,27 @@ function toggleSeoImageDialog(socialType) {
         />
       </section>
     </main>
+    <Modal
+      v-if="showDestinationSetting"
+      @closeModal="toggleDestinationSetting"
+      title="Destination Settings"
+    >
+      <div class="flex flex-col gap-4">
+        <div class="flex items-center gap-4">
+          <div class="flex-1">
+            <label for="setting_title" class="text-sm font-medium text-base-90">Page Title</label>
+            <Input v-model="seoData.title" type="text" class="mt-1.5" placeholder="Enter Page Title" />
+            <ValidationError :errors="validationErrors.title" />
+          </div>
+          <div class="flex-1">
+            <label for="setting_description" class="text-sm font-medium text-base-90">Description</label>
+            <Editor v-model="seoData.description" />
+            <ValidationError :errors="validationErrors.description" />
+          </div>
+          <Button @click="saveSetting" class="bg-primary-100 text-white px-6 py-3 mt-8">Save</Button>
+        </div>
+      </div>
+    </Modal>
     <select-file ref="seoImage" title="Featured Image" @file-selected="selectThisImage" />
   </Layout>
 </template>

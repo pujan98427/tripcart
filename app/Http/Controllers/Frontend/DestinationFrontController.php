@@ -74,7 +74,7 @@ class DestinationFrontController extends Controller
                     'galleries.title as image_title',
                     'galleries.caption as image_caption'
                 )
-                ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'galleries.image', 'galleries.title', 'galleries.caption')
+                ->groupBy('trip_destinations.id', 'trip_destinations.name', 'trip_destinations.slug', 'trip_destinations.user_id', 'parentDestination.name', 'galleries.image', 'galleries.title', 'galleries.caption')
                 ->get();
             $formatted_destinations = new DestinationIndexCollection($destinations);
             Cache::put($destination_cache_name, $formatted_destinations->resolve());

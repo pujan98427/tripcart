@@ -13,6 +13,8 @@ class PageSocialSeoSetting extends Model
     protected $fillable = [
         'seoable_id',
         'seoable_type',
+        'agency_id',
+        'social_media_type_id',
         'type',
         'title',
         'description',
@@ -20,7 +22,7 @@ class PageSocialSeoSetting extends Model
 
     protected $casts = [
         'seoable_type' => PageSeoSettingType::class,
-        'type' => PageSocialSeoSettingType::class,
+        'type'         => PageSocialSeoSettingType::class,
     ];
 
     public function seoable(): MorphTo

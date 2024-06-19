@@ -15,6 +15,7 @@ use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\Route;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
@@ -35,13 +36,6 @@ class DestinationController extends Controller
                 ->orderBy('created_at','asc')
                 ->paginate($request->perPage)
         );
-    }
-
-    public function getAgency()
-    {
-        return ApiResponse::success([
-            'agency' => agency()
-        ]);
     }
 
     public function store(DestinationRequest $request): JsonResponse

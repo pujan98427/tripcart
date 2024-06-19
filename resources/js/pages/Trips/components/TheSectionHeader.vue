@@ -305,7 +305,6 @@ function toggleContentEditable() {
         :title="useTrip.generalTrip.name"
         :url="tripUrl"
         page-type="trip"
-        style="z-index: 9999"
         @closeModal="closeSeoModal"
         @openSeoGallery="toggleImageModalGeneral"
         @removeSeoSelectedImage="removeSeoSelectedImage"

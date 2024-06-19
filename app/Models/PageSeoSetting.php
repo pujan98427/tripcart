@@ -10,6 +10,7 @@ class PageSeoSetting extends Model
 {
     protected $fillable = [
         'seoable_id',
+        'agency_id',
         'seoable_type',
         'title',
         'description',
@@ -22,13 +23,13 @@ class PageSeoSetting extends Model
     ];
 
     protected $casts = [
-        'seoable_type' => PageSeoSettingType::class,
-        'index' => 'boolean',
-        'no_index' => 'boolean',
-        'no_follow' => 'boolean',
-        'no_archive' => 'boolean',
+        'seoable_type'   => PageSeoSettingType::class,
+        'index'          => 'boolean',
+        'no_index'       => 'boolean',
+        'no_follow'      => 'boolean',
+        'no_archive'     => 'boolean',
         'no_image_index' => 'boolean',
-        'no_snippet' => 'boolean'
+        'no_snippet'     => 'boolean'
     ];
 
     public function seoable(): MorphTo
