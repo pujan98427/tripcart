@@ -25,6 +25,8 @@ class GatewayMethodConsetResource extends JsonResource
             ];
         }
         return [
+            'name' => $this->name,
+            'type' => $this->type,
             'default_gateway' => [
                 'name' => $this->name,
                 'type' => $this->type,
