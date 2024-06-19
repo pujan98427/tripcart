@@ -259,7 +259,7 @@ watch(
                                 </thead>
                                 <tbody class="w-full">
                                 <template v-for="(image, key) in galleryImages">
-                                    <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
+                                    <tr class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0">
                                         <td class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle">
                                             <span class="mr-3 inline-block absolute top-2/4 -translate-y-2/4">
                                                 <span class="inline-flex items-center">

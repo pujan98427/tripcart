@@ -623,7 +623,7 @@ function goBack(): void {
                     <tbody class="w-full">
                     <template v-for="(add_on, index) in add_ons">
                       <tr
-                        class="rounded-2xl border-b border-light last:border-b-0"
+                        class="rounded-2xl border-b border-base-20 last:border-b-0"
                       >
                         <td
                           class="px-6 py-4 font-medium whitespace-nowrap text-sm text-base-90 w-[72px]"

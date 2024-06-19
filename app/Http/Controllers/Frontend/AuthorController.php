@@ -18,7 +18,7 @@ class AuthorController extends Controller
     public function index(Request $request): View|RedirectResponse
     {
         $username = $request->route('username');
-        $author = User::whereUsername($username)->orWhere("id", $username)->first();
+        $author = User::whereSlug($username)->orWhere("id", $username)->first();
         if (!$author) {
             abort(404);
         }
@@ -41,8 +41,8 @@ class AuthorController extends Controller
                 'label' => "Blog",
             ],
             [
-                'url'   => route("author.index", ["username" => $author->username ?? $author->id]),
-                'label' => $author->full_name ?? $author->username,
+                'url'   => route("author.index", ["username" => $author->slug ?? $author->id]),
+                'label' => $author->full_name ?? $author->slug,
             ],
         ];
         $paginated_posts = Post::with(["galleries"])

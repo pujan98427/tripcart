@@ -555,7 +555,6 @@ input.radioUIBlack {
         @apply bg-base-100 scale-0 w-2 h-2 rounded-full content-[''];
         transition: 120ms transform ease-in-out;
     }
-
     &:checked {
         @apply border-base-100;
 
@@ -568,3 +567,4 @@ input.radioUIBlack {
         @apply border-base-100 outline-none;
     }
 }
+

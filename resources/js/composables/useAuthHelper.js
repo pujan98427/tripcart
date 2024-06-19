@@ -20,11 +20,7 @@ export default function useAuthHelper() {
             });
         }
 
-        if (
-            authStore.isVerified &&
-            authStore.isAgencyConfigured &&
-            authStore.isAuthenticated
-        ) {
+        if (authStore.isVerified && authStore.isAgencyConfigured && authStore.isAuthenticated) {
             if (location.query.redirect) {
                 return router.push({path:location.query.redirect});
             }else{

@@ -3,11 +3,12 @@
 namespace App\Http\Resources\User;
 
 use App\Enums\UserType;
+use App\Http\Resources\TimezoneResource;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
 
-class UserResource extends JsonResource
+class PublicUserResource extends JsonResource
 {
     /**
      * Transform the resource into an array.
@@ -18,18 +19,20 @@ class UserResource extends JsonResource
     {
         return [
             'id' => $this->id,
+            'username' => $this->username,
             'name' => $this->first_name . ' ' . $this->last_name,
             'first_name' => $this->first_name,
             'last_name' => $this->last_name,
-            'slug' => $this->slug,
             'avatar' => $this->avatar ? Storage::url($this->avatar) : null,
             'email' => $this->email,
-            'username' => $this->username,
             'phone' => $this->phone,
             'bio' => $this->bio,
-            'is_active' => $this->is_active,
             'designation' => $this->designation,
-            'user_type' => $this->user_type,
+            'facebook_link' => $this->facebook_link,
+            'instagram_link' => $this->instagram_link,
+            'twitter_link' => $this->twitter_link,
+            'linkedin_link' => $this->linkedin_link,
+            'youtube_link' => $this->youtube_link,
             'created_at' => $this->created_at->format('d M Y'),
         ];
     }
