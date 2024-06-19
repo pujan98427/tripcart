@@ -10,12 +10,13 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\HasOne;
+use Illuminate\Database\Eloquent\SoftDeletes;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Facades\Cache;
 
 class Agency extends Model
 {
-    use HasFactory, AgencyHomePage;
+    use HasFactory, AgencyHomePage, SoftDeletes;
 
     protected $table = 'agencies';
 
@@ -134,7 +135,7 @@ class Agency extends Model
     {
         return $this->hasOne(Feature::class);
     }
-    
+
     public function featureRedirection(): HasOne
     {
         return $this->hasOne(FeatureRedirection::class);

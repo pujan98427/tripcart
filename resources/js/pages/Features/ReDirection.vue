@@ -99,7 +99,7 @@ async function addRedirection() {
         resetData();
     } catch (error) {
         if(error.response.status === 422) {
-            redirectionValidation.value.from = ["The same from url cannot be used for multiple redirections"];
+            redirectionValidation.value.from = [error.response.data.message];
         }
         toast.error("Error while adding redirection");
     }
@@ -337,7 +337,7 @@ const cancelDeleteSelected = () => {
                                             :key="index"
                                         >
                                             <tr
-                                                class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                                class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                                             >
                                                 <td
                                                     class="px-6 py-4 tablet-md:min-w-[300px] tablet-md:max-w-[400px]  relative  text-sm text-base-100 text-left align-middle"
@@ -362,21 +362,22 @@ const cancelDeleteSelected = () => {
                                                     <span
                                                         class="inline-block  pl-8"
                                                     >
-                                                        <router-link
-                                                            to="/"
+                                                        <a
+                                                            :href="redirect.from"
                                                             class=" hover:text-primary-100 cursor-pointer"
                                                         >
                                                         {{ redirect.from }}
-                                                        </router-link>
+                                                        </a>
                                                     </span>
                                                 </td>
 
                                                 <td class="px-6 py-4 text-sm">
-                                                    <span
-                                                    
-                                                        class="inline-block  "
-                                                        >{{ redirect.to }}</span
+                                                    <a
+                                                        :href="redirect.to"
+                                                        class=" hover:text-primary-100 cursor-pointer"
                                                     >
+                                                    {{ redirect.to }}
+                                                    </a>
                                                 
                                                 </td>
                                                 <td class="px-6 py-4 text-base-60 text-sm">

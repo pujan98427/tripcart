@@ -11,8 +11,13 @@
 <body>
     <div class="grid place-items-center  h-screen">
         <div>
-            <h1>To login/register you must provide an email.</h1>
-            <p>The social account you are trying to login/register with doesnot have a valid email.</p>
+            <h1>We encountered an issue while attempting to sign you in with Google.</h1>
+            <p>Please try the following steps:</p>
+            <ol>
+                <li>Ensure that you are using the correct Google account.</li>
+                <li>Verify that your Google account has the necessary permissions.</li>
+                <li>Check your internet connection and try again.</li>
+            </ol>
         </div>
     </div>
 </body>

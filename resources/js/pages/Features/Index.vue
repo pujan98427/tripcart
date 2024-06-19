@@ -34,8 +34,7 @@ async function getFeaturesStatus() {
     try {
         const response = await getFeature();
         enabledFeatures.value = response.data.is_feature_enabled;
-        isLoading.value = false;
-    } catch (error) {
+    } finally {
         isLoading.value = false;
     }
 }

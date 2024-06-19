@@ -201,7 +201,7 @@ const computeIcon = (label): void => {
                                             difficultyLevel, index
                                         ) in difficultyLevelDatas"
                                         :key="index"
-                                        class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                        class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                                     >
                                         <td
                                             class="px-6 py-4 max-w-[208px] font-medium text-sm text-base-100 text-left align-middle"

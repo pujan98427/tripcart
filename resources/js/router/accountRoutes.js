@@ -38,7 +38,7 @@ export default [
             },
             {
                 path: "/account/change-password",
-                name: "change-passwords",
+                name: "change-password",
                 component: importFromComponentDir("Components", "ChangePassword"),
                 meta: {
                     title: "Change Password",

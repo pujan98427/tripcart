@@ -17,7 +17,7 @@ const clicked = (pagination_param, page_no = null) => {
 
 <template>
     <div
-        class="px-6 py-3.5 border-light text-sm text-base-100 flex justify-between items-center"
+        class="px-6 py-3.5 border-base-20 text-sm text-base-100 flex justify-between items-center"
     >
         <a
             v-if="pagination.links.prev"

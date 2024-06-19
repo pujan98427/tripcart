@@ -160,7 +160,7 @@ function paginationData(pagination_param, page_no) {
                                 </thead>
                                 <tbody class="w-full">
                                 <template v-for="(booking, index) in bookings.data" :key="index">
-                                    <tr class="rounded-2xl border-b border-light last:border-b-0" >
+                                    <tr class="rounded-2xl border-b border-base-20 last:border-b-0" >
                                         <td class="px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle">
                                             <router-link
                                                 class="align-middle text-primary-100 inline-block overflow-hidden"
@@ -170,7 +170,7 @@ function paginationData(pagination_param, page_no) {
                                                         slug: booking.id,
                                                     },
                                                 }"
-                                            >#{{ booking.id }}</router-link
+                                            >#{{ booking.booking_id }}</router-link
                                             >
                                         </td>
 

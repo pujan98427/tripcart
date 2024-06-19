@@ -1,5 +1,4 @@
 import { createRouter, createWebHistory } from "vue-router";
-import { decipher } from "@/helpers/decipherhelper.js";
 import routes from "./routes";
 import { useAuthStore } from "@/store/useAuthStore";
 
@@ -20,18 +19,18 @@ router.beforeEach(async (to, from, next) => {
     if (to.matched.some((route) => route.meta.auth === true)) {
         if (authStore.isAuthenticated) {
             if (!authStore.isVerified) {
-                if (to.name.trim()!='verify-email') {
+                if (to.name.trim() !== "verify-email") {
                     next({
                         name: "verify-email"
                     });
                 }
                 next();
             } else {
-                if (!authStore.isAgencyConfigured && to.name.trim()!='agency-details') {
+                if (!authStore.isAgencyConfigured && to.name.trim() !== "agency-details") {
                     next({
                         name: "agency-details"
                     });
-                }else if(authStore.isAgencyConfigured && to.name.trim()=='agency-details'){
+                }else if(authStore.isAgencyConfigured && to.name.trim() === "agency-details"){
                     next({
                         name: "dashboard"
                     });

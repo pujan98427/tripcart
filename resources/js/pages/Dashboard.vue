@@ -430,14 +430,14 @@ async function handleDateFilter(date, type) {
                                             :key="key"
                                         >
                                             <tr
-                                                class="rounded-2xl border-b border-light last:border-b-0"
+                                                class="rounded-2xl border-b border-base-20 last:border-b-0"
                                             >
                                                 <td
                                                     class="px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle"
                                                 >
                                                     <router-link
                                                         class="align-middle text-primary-100 inline-block overflow-hidden"
-                                                        :to="{ name: 'single-booking-report', params: { slug: departure.booking_id }}"
+                                                        :to="{ name: 'single-booking-report', params: { slug: departure.slug }}"
                                                     >{{ departure.booking_id }}
                                                     </router-link>
                                                 </td>
@@ -489,7 +489,7 @@ async function handleDateFilter(date, type) {
 
                                                     <router-link
                                                         class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                                        :to="{ name: 'single-booking-report', params: { slug: departure.booking_id }}"
+                                                        :to="{ name: 'single-booking-report', params: { slug: departure.slug }}"
                                                     >
                                                         <EyeSvg />
                                                         <span
@@ -581,14 +581,14 @@ async function handleDateFilter(date, type) {
                                             :key="key"
                                         >
                                             <tr
-                                                class="rounded-2xl border-b border-light last:border-b-0"
+                                                class="rounded-2xl border-b border-base-20 last:border-b-0"
                                             >
                                                 <td
                                                     class="px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle"
                                                 >
                                                     <router-link
                                                         class="align-middle text-primary-100 inline-block overflow-hidden"
-                                                        :to="{ name: 'single-booking-report', params: { slug: booking.booking_id }}"
+                                                        :to="{ name: 'single-booking-report', params: { slug: booking.slug }}"
                                                     >{{ booking.booking_id }}
                                                     </router-link>
                                                 </td>

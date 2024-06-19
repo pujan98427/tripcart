@@ -3,7 +3,7 @@ import Header from "@/components/Header.vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import { AxiosError, AxiosResponse } from "axios";
-import { onMounted, Ref, ref, watch } from "vue";
+import { onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 import { getBookingBySlug } from "@/services/booking";
@@ -16,6 +16,7 @@ import Button from "@/components/Button.vue";
 import Api from "@/services/Api.ts";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
+import ValidationError from "@/components/ValidationError.vue";
 
 const location = useRoute();
 const router = useRouter();
@@ -51,6 +52,7 @@ interface Booking {
   trip: {
     name: string;
     duration: string;
+    group_discounts: object;
   };
   note: string;
   date: {
@@ -68,6 +70,7 @@ interface Booking {
     };
     total: number;
     list?: [{
+      leader?: boolean;
       honorific: string;
       name: string;
       first_name: string;
@@ -100,7 +103,8 @@ const booking = ref<Booking>({
   booking_id: 0,
   trip: {
     name: "",
-    duration: ""
+    duration: "",
+    group_discounts: {}
   },
   note: "",
   date: {
@@ -118,6 +122,7 @@ const booking = ref<Booking>({
     },
     total: 0,
     list: [{
+      leader: false,
       honorific: "",
       name: "",
       first_name: "",
@@ -168,6 +173,7 @@ async function fetchBooking(): void {
 const route = useRoute();
 const addTraveller = (): void => {
   booking.value.travelers.list.push({
+    leader: false,
     honorific: "",
     name: "",
     first_name: "",
@@ -190,19 +196,40 @@ const addTraveller = (): void => {
     .reduce((acc, cost) => acc + cost, 0);
 
   price_categories.value.forEach((category) => {
+    const group_discounts = booking.value.trip.group_discounts[category.id];
     Object.entries(price_details.value).forEach(entry => {
       const [key, detail] = entry;
       if (category.slug === "adult" && key === "adult") {
-        price_details.value.adult.quantity = booking.value.travelers.list.filter(
-          (traveller) => traveller.adult
+        price_details.value[category.slug].quantity = booking.value.travelers.list.filter(
+          (traveller) => traveller[key]
         ).length;
+
+        // adjust group discounts if available
+        if ((group_discounts != undefined) && (price_details.value[category.slug] != undefined)) {
+          group_discounts.forEach((discount) => {
+            if (price_details.value[category.slug].quantity >= discount.min) {
+              detail.price = discount.price;
+            }
+          });
+        }
+
         detail.cost = detail.quantity * detail.price;
         booking.value.payment.total += (detail.quantity * detail.price);
       }
       if (category.slug === "child" && key === "child") {
-        price_details.value.child.quantity = booking.value.travelers.list.filter(
-          (traveller) => traveller.child
+        price_details.value[category.slug].quantity = booking.value.travelers.list.filter(
+          (traveller) => traveller[key]
         ).length;
+
+        // adjust group discounts if available
+        if ((group_discounts != undefined) && (price_details.value[category.slug] != undefined)) {
+          group_discounts.forEach((discount) => {
+            if (price_details.value[category.slug].quantity >= discount.min) {
+              detail.price = discount.price;
+            }
+          });
+        }
+
         detail.cost = detail.quantity * detail.price;
         booking.value.payment.total += (detail.quantity * detail.price);
       }
@@ -219,31 +246,47 @@ const updateBooking = (): void => {
     .then((response: AxiosResponse) => {
       fetchBooking();
       toast.success("Updated successfully");
+      validationErrors.value = {
+        "booking.note": [],
+        "booking.date.start": [],
+        "booking.date.end": [],
+        "booking.date.booked": [],
+        "booking.travelers.total": []
+      };
     })
     .catch((error: AxiosError) => {
-      toast.success("Error Occurred!");
+      validationErrors.value = error.response.data.errors;
+      // toast.success("Error Occurred!");
     });
 };
 
+interface ValidationErrorsInterface {
+  "booking.note": Array<string>;
+  "booking.date.start": Array<string>;
+  "booking.date.end": Array<string>;
+  "booking.date.booked": Array<string>;
+  "booking.travelers.total": Array<string>;
+}
 
-// function __formatLocalDate(selectedDate: string, model: Ref<string>): void {
-//   const date = new Date(selectedDate);
-//   model.value = `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
-//     2,
-//     "0",
-//   )}-${String(date.getDate()).padStart(2, "0")}`;
-// }
+const validationErrors = ref<ValidationErrorsInterface>({
+  "booking.note": [],
+  "booking.date.start": [],
+  "booking.date.end": [],
+  "booking.date.booked": [],
+  "booking.travelers.total": []
+});
 
 function __formatLocalDate(selectedDate: string): string {
   const date = new Date(selectedDate);
 
   return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
     2,
-    "0",
+    "0"
   )}-${String(date.getDate()).padStart(2, "0")}`;
 }
 
 function handleDate(date, type): void {
+  if (date === null) return;
   booking.value.date[type] = __formatLocalDate(date);
 }
 
@@ -300,6 +343,9 @@ function goBack(): void {
                       v-model="booking.date.booked"
                       @update:model-value="handleDate($event, 'booked')"
                     />
+                    <ValidationError
+                      :errors="validationErrors['booking.date.booked']"
+                    />
                   </div>
 
                   <div class="">
@@ -317,6 +363,9 @@ function goBack(): void {
                       :readonly="!editable"
                       @update:model-value="handleDate($event, 'start')"
                     />
+                    <ValidationError
+                      :errors="validationErrors['booking.date.start']"
+                    />
                   </div>
 
                   <div class="">
@@ -333,6 +382,9 @@ function goBack(): void {
                       format="yyyy-MM-dd"
                       :readonly="!editable"
                       @update:model-value="handleDate($event, 'end')"
+                    />
+                    <ValidationError
+                      :errors="validationErrors['booking.date.end']"
                     />
                   </div>
                   <div class="">
@@ -371,41 +423,58 @@ function goBack(): void {
                     </h4>
                     <div class="">
 
-                      <label class="font-semibold"
-                      >Full Name
-                        <span class="text-alert-red">*</span></label
-                      >
+                      <label class="font-semibold">
+                        Full Name<span class="text-alert-red">*</span>
+                      </label>
                       <div class="flex gap-4 items-center mt-3">
-                        <v-select
-                          v-model="traveller.honorific"
-                          :options="honorifics"
-                          class="min-w-[147px] nationality"
-                          label="title"
-                          :reduce="(honorific) => honorific.title"
-                          :disabled="!editable"
-                        >
-                          <template #no-options>
-                            <span>Select Title</span>
-                          </template>
-                        </v-select>
-                        <Input
-                          placeholder="First Name"
-                          type="text"
-                          class="min-h-[56px]"
-                          v-model="traveller.first_name"
-                          :readonly="!editable"
-                        />
-                        <Input
-                          placeholder="Last Name"
-                          type="text"
-                          class="min-h-[56px]"
-                          v-model="traveller.last_name"
-                          :readonly="!editable"
-                        />
+                        <div>
+                          <v-select
+                            v-model="traveller.honorific"
+                            :options="honorifics"
+                            class="min-w-[147px] nationality"
+                            label="title"
+                            :reduce="(honorific) => honorific.title"
+                            :disabled="!editable"
+                          >
+                            <template #no-options>
+                              <span>Select Title</span>
+                            </template>
+                          </v-select>
+                          <ValidationError
+                            :errors="validationErrors[`booking.travelers.list.${index}.honorific`]"
+                          />
+                        </div>
+
+                        <div class="flex-1">
+
+                          <Input
+                            placeholder="First Name"
+                            type="text"
+                            class="min-h-[56px]"
+                            v-model="traveller.first_name"
+                            :readonly="!editable"
+                          />
+                          <ValidationError
+                            :errors="validationErrors[`booking.travelers.list.${index}.first_name`]"
+                          />
+                        </div>
+                        <div class="flex-1">
+
+                          <Input
+                            placeholder="Last Name"
+                            type="text"
+                            class="min-h-[56px]"
+                            v-model="traveller.last_name"
+                            :readonly="!editable"
+                          />
+                          <ValidationError
+                            :errors="validationErrors[`booking.travelers.list.${index}.last_name`]"
+                          />
+                        </div>
                       </div>
                     </div>
                     <div
-                      v-if="traveller.email"
+                      v-if="traveller.leader"
                       class="flex gap-4 md:gap-6 flex-col md:flex-row"
                     >
                       <div class="space-y-3 flex-1">
@@ -420,6 +489,9 @@ function goBack(): void {
                           v-model="traveller.email"
                           :readonly="!editable"
                         />
+                        <ValidationError
+                          :errors="validationErrors[`booking.travelers.list.${index}.email`]"
+                        />
                       </div>
                       <div class="space-y-3 flex-1">
                         <label class="font-semibold"
@@ -432,6 +504,9 @@ function goBack(): void {
                           class="min-h-[56px]"
                           v-model="traveller.phone"
                           :readonly="!editable"
+                        />
+                        <ValidationError
+                          :errors="validationErrors[`booking.travelers.list.${index}.phone`]"
                         />
                       </div>
                     </div>
@@ -449,6 +524,10 @@ function goBack(): void {
                             v-model="traveller.dob.day"
                             :readonly="!editable"
                           />
+                          <ValidationError
+                            :errors="validationErrors[`booking.travelers.list.${index}.dob.day`]"
+                          />
+
                           <Input
                             placeholder="MM"
                             type="number"
@@ -456,12 +535,19 @@ function goBack(): void {
                             v-model="traveller.dob.month"
                             :readonly="!editable"
                           />
+                          <ValidationError
+                            :errors="validationErrors[`booking.travelers.list.${index}.dob.month`]"
+                          />
+
                           <Input
                             placeholder="YYYY"
                             type="number"
                             class="min-h-[56px]"
                             v-model="traveller.dob.year"
                             :readonly="!editable"
+                          />
+                          <ValidationError
+                            :errors="validationErrors[`booking.travelers.list.${index}.dob.year`]"
                           />
                         </div>
                       </div>
@@ -483,7 +569,9 @@ function goBack(): void {
                             <span>Select Nationality</span>
                           </template>
                         </v-select>
-
+                        <ValidationError
+                          :errors="validationErrors[`booking.travelers.list.${index}.country`]"
+                        />
                       </div>
                     </div>
                   </template>
@@ -535,7 +623,7 @@ function goBack(): void {
                     <tbody class="w-full">
                     <template v-for="(add_on, index) in add_ons">
                       <tr
-                        class="rounded-2xl border-b border-light last:border-b-0"
+                        class="rounded-2xl border-b border-base-20 last:border-b-0"
                       >
                         <td
                           class="px-6 py-4 font-medium whitespace-nowrap text-sm text-base-90 w-[72px]"
@@ -609,6 +697,9 @@ function goBack(): void {
                               :readonly="!editable"
                               class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded-lg shadow-1 py-2.5 px-4"
                               placeholder="Enter your notes here..."></textarea>
+                    <ValidationError
+                      :errors="validationErrors['booking.note']"
+                    />
                   </div>
 
                 </div>

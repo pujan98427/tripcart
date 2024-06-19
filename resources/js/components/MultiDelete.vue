@@ -9,7 +9,7 @@ const emits = defineEmits(["deleteClicked", "deleteCancelled"]);
 </script>
 <template>
     <div class="fixed bottom-0 w-full left-[280px]">
-        <div class="bg-white border-top border-light shadow-4 space-x-4 px-8 py-4">
+        <div class="bg-white border-top border-base-20 shadow-4 space-x-4 px-8 py-4">
             <span
                 >{{ props.imageIds.length }} Item{{
                     props.imageIds.length > 1 ? "s" : ""
