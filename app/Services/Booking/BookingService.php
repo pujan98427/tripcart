@@ -24,15 +24,11 @@ class BookingService extends SetterService
         $verification->startProcess();
 
         [$generatedSubtotal, $generatedDiscount] = $verification->get();
-        \Log::info('Generated Subtotal: ' . $generatedSubtotal);
-        \Log::info('Form Discount: ' . $discount);
-        \Log::info('Generated Discount: ' . $generatedDiscount);
         if ((int)$discount !== $generatedDiscount) {
             return false;
         }
 
         $formSubtotal = (int)$total;
-        \Log::info('Form Subtotal: ' . $formSubtotal);
         if ($formSubtotal !== $generatedSubtotal) {
             return false;
         }
