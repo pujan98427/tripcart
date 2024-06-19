@@ -32,6 +32,7 @@ class GatewayMethodConsetResource extends JsonResource
             'gateway_methods' => optional($this->consent)->gateway_method_ids,
             'privacy_consent' => optional($this->consent)->privacy_consent,
             'payment_gateway' => $paymentGateway,
+            'is_default' => optional($this->consent)->is_default,
         ];
     }
 }

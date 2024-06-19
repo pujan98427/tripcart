@@ -28,13 +28,21 @@ const fetchGatewayMethods = async (): void => {
     loading.value = true;
     try {
         const gatewayMethodResponse = await paymentGatewayMethods();
-        paymentGateways.value = gatewayMethodResponse?.data?.data?.payment_gateways;       
-        paymentGatewayOptions.value  = paymentGateways.value.map((gateway: any) => {
-            return {
-                name: gateway.default_gateway.name,
-                type: gateway.default_gateway.type,
-            };
-        });
+        paymentGateways.value = gatewayMethodResponse?.data?.data?.payment_gateways;  
+        if(paymentGateways){
+            paymentGatewayOptions.value  = paymentGateways.value.map((gateway: any) => {
+                return {
+                    name: gateway.default_gateway.name,
+                    type: gateway.default_gateway.type,
+                };
+            });
+            const defaultGateway = paymentGateways.value.find(item => (
+                item.is_default == true
+            ));
+            if(defaultGateway){
+                gatewayMethodConsent.value =  {...defaultGateway};
+            }
+        }
         gatewayMethods.value = gatewayMethodResponse?.data?.data?.payment_gateway_methods;    
     } catch (error) {
         toast.error(error.response.data.message);
@@ -46,8 +54,9 @@ const fetchGatewayMethods = async (): void => {
 const saveSetting = async (): void => {
     loading.value = true;
     try {
-        await gatewayMethodConsentSave(gatewayMethodConsent.value);
-        // toast.success("Payment Gateway settings saved successfully");
+        const response = await gatewayMethodConsentSave(gatewayMethodConsent.value);
+        fetchGatewayMethods();
+        toast.success(response?.data?.message);
     } catch (error) {
         toast.error(error.response.data.message);
     } finally {
