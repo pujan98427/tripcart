@@ -351,21 +351,23 @@ const saveGateway = async () => {
             <!-- payment gateways configuration modal -->
             <Modal
                 v-if="gatewayModal.isOpen"
-                :maxHeight="'max-h-[375px]'"
-                :title="`Connect ${gateway.name}`"
+                :maxHeight="'max-h-auto'"
+                :title="gateway.name =='Bank Transfer'? 'Add Bank Payment Details' :`Connect ${gateway.name}`"
                 @closeModal="closeGatewayModal"
             >
-                <p class=" mt-1 text-base-70 ">
+                <p v-if="gateway.name =='Bank Transfer'" class=" mt-1 text-base-70  text-sm"> Enable secure and seamless bank transfers for bookings, with real-time tracking and robust security.</p>
+                <p class="mt-1 text-base-70 text-sm" v-else>
                     You can
                     <a href="" class="text-primary-100"> refer to this guide</a> to obtain the necessary keys.
                 </p>
                 <div class="border-b border-base-30 my-6"></div>
                 <form class="space-y-6" @submit.prevent="saveGateway">
                     <!-- field -->
-                    <div
-                        v-for="(
-                            credential, credentialIndex
-                        ) in gateway.credential_fields"
+                    <div v-if="gateway.name =='Bank Transfer'">
+                        <textarea v-model="gateway.credential_fields[0].credential" v-autoResize rows="2" class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded-lg shadow-1 py-2.5 px-4" placeholder="Your bank details here..."></textarea>
+                    </div>
+                    <div v-for="( credential, credentialIndex) in gateway.credential_fields"
+                         v-else
                         class="flex flex-col tablet-md:flex-row gap-4"
                         :key="`credential-${credentialIndex}`"
                     >
@@ -409,16 +411,14 @@ const saveGateway = async () => {
                                     />
                                 </span>
                             </div>
-                            <ValidationError
-                                :errors="validationErrors.credential"
-                            />
+                            <ValidationError :errors="validationErrors?.credential" />
                         </div>
-                    </div>
-                    <div class="border-b border-base-30"></div>
-                    <div class="flex gap-4">
+                    </div>                    
+                    <div class="border-b border-base-30 "></div>
+                    <div class="flex gap-4 pt-2">
                         <Button class="px-6 py-[11px]" type="submit">
-                            Save Credentials</Button
-                        >
+                            {{ gateway.name =="Bank Transfer"? "Save": 'Save Credentials' }}
+                        </Button>
                     </div>
                 </form>
             </Modal>

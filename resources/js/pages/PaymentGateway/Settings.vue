@@ -119,25 +119,31 @@ watch(
                 </div>
             </div>
         </div>
-        <div class="flex flex-col tablet-md:flex-row gap-4">
+        <div class="flex flex-col md:items-center  tablet-md:flex-row gap-4">
             <div class="basis-[248px] gap-1.5">
-                <label class="text-sm font-semibold text-base-100"> Privacy Consent </label>
+                <label class="text-sm font-semibold text-base-100"> Terms & Conditions Label </label>
             </div>
             <div class="flex-1 ">
-                <div class="flex gap-2">
-                    <Input type="text" class="flex-1 !h-12" v-model="gatewayMethodConsent.privacy_consent" placeholder="I agree to" />
+                    <Input type="text" class="flex-1 " v-model="gatewayMethodConsent.privacy_consent" placeholder="I agree to" />
+            </div>
+        </div>
+        <div class="flex flex-col md:items-center tablet-md:flex-row gap-4">
+            <div class="basis-[248px] gap-1.5">
+                <label class="text-sm font-semibold text-base-100"> Terms & Conditions Page </label>
+            </div>
+            <div class="flex-1 ">
                     
                     <v-select
                         v-model="gatewayMethodConsent.payment_gateway"
                         :options="paymentGatewayOptions"
                         label="name"
-                        class="flex-1 w-full"
+                        class="max-w-[355px] w-full"
                         track-by="id"
                         :clearable="false"
                         :searchable="false"
                     />
 
-                </div>
+                
             </div>
         </div>
         <div class="border-t border-base-20 pt-2"></div>
