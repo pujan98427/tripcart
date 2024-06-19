@@ -1,10 +1,15 @@
 <script setup lang="ts">
 import { useGalleryStore } from "@/store/gallery.store.ts";
 import { onMounted } from "vue";
+import { useAuthStore } from "@/store/useAuthStore.ts";
 
+const authStore = useAuthStore();
 const galleryStore = useGalleryStore();
+
 function init() {
-    galleryStore.dispatchGetGalleryImages();
+    if (authStore.isAuthenticated) {
+        galleryStore.dispatchGetGalleryImages();
+    }
 }
 
 onMounted(() => {
@@ -13,11 +18,11 @@ onMounted(() => {
 </script>
 
 <template>
-   <router-view v-slot="{ Component }">
-  <transition>
-    <component :is="Component" />
-  </transition>
-</router-view>
+    <router-view v-slot="{ Component }">
+        <transition>
+            <component :is="Component" />
+        </transition>
+    </router-view>
 </template>
 <style lang="scss" scoped>
 .fade-enter-active,

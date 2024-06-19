@@ -43,7 +43,6 @@ export const useAuthStore = defineStore("useAuthStore", () => {
 
     const fetchUser = async () => {
         fetched.value = true;
-        // eslint-disable-next-line no-undef
         await fetchData();
     };
 
@@ -68,10 +67,10 @@ export const useAuthStore = defineStore("useAuthStore", () => {
                 user.value = response.data.data;
                 authenticated.value = true;
                 fetched.value = true;
-                localStorage.setItem('isAuthenticated','true');
                 let isVerified = response?.data?.data?.email_verified??false;
-                localStorage.setItem('isVerified',isVerified.toString());
                 let isAgencyConfigured = response?.data?.data?.agency_configured??false;
+                localStorage.setItem('isAuthenticated','true');
+                localStorage.setItem('isVerified',isVerified.toString());
                 localStorage.setItem('isAgencyConfigured',isAgencyConfigured.toString());
             }else{
                 clearAuthLocalStates();
@@ -81,10 +80,10 @@ export const useAuthStore = defineStore("useAuthStore", () => {
             console.log(error);
         }
     }
-    function deAuthenticateUser() {
-        authenticated.value = false;
-        user.value = <Profile>{};
+    async function deAuthenticateUser() {
         clearAuthLocalStates();
+        user.value = <Profile>{};
+        authenticated.value = false;
     }
 
     function clearAuthLocalStates(){

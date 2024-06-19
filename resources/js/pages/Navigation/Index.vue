@@ -90,7 +90,7 @@ async function deleteNavigation(slug){
                                         >
                                             <tr
                                                 v-if="navigations.length"
-                                                class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                                class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                                                 v-for="(
                                                     navigation, index
                                                 ) in navigations"
@@ -143,7 +143,7 @@ async function deleteNavigation(slug){
 
                                             <tr
                                                 v-else
-                                                class="bg-base-150 rounded-2xl border-light border-b-0"
+                                                class="bg-base-150 rounded-2xl border-base-20 border-b-0"
                                             >
                                                 <td
                                                     class="px-6 py-4 text-sm text-center"
