@@ -208,7 +208,7 @@ watch(
 
                 </table>
                 <div >
-                    <laravel-pagination class="mt-8" :data="store.users" @change-page="getUsers"/>
+                    <laravel-pagination class="mt-8 border-t border-base-20" :data="store.users" @change-page="getUsers"/>
                 </div>
             </div>
 
