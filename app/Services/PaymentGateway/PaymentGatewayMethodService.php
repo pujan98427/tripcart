@@ -1,0 +1,23 @@
+<?php
+
+declare(strict_types = 1);
+
+namespace App\Services\PaymentGateway;
+
+use App\Mail\RequestPaymentGateway;
+use App\Repositories\PaymentGatewayMethodRepository;
+use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
+
+class PaymentGatewayMethodService
+{
+    public function __construct(private readonly PaymentGatewayMethodRepository $gatewayMethodRepository)
+    {
+    }
+
+    public function findAll(): Collection
+    {
+        return $this->gatewayMethodRepository->findAll();
+    }
+}

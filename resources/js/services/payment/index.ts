@@ -4,6 +4,10 @@ export async function getPaymentGateways()
 {
     return await Api().get("/payment-gateways");
 }
+export async function paymentGatewayMethods()
+{
+    return await Api().get("/payment-gateways/methods");
+}
 
 export async function getUserPaymentGateways()
 {

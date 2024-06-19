@@ -18,8 +18,7 @@ return new class extends Migration
             $table->string('icon')->nullable();
             $table->boolean('is_active')->default(true);
             $table->json('config')->nullable();
-            $table->integer('sort_order')->default(0);
-            $table->foreignId('payment_gateway_id')->constrained()->onDelete('cascade');
+            $table->integer('sort_order')->default(0);            
             $table->timestamps();
             $table->softDeletes();
         });

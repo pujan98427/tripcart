@@ -2,12 +2,18 @@
 import Button from "@/components/Button.vue";
 import CheckBox from "@/components/CheckBox.vue";
 import Input from "@/components/Input.vue";
-import SwitchToggle from "@/components/SwitchToggle.vue";
 import DragSvg from "@/svgs/DragSvg.vue";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
+import { getPaymentGateways, paymentGatewayMethods} from "@/services/payment";
+import { createToaster } from "@/toast";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 const selectedGateway = ref<string>("stripe");
+const loading = ref(true);
+const toast = createToaster();
+
+const gatewayMethods = ref<Array<any>>([]);
+
 const gatewayList = [
     {
         id: 1,
@@ -25,6 +31,22 @@ const gatewayList = [
         value: "razorpay",
     },
 ];
+
+
+onMounted(() => {
+    fetchGatewayMethods();
+});
+const fetchGatewayMethods = async (): void => {
+    loading.value = true;
+    try {
+        const gatewayMethodResponse = await paymentGatewayMethods();
+        gatewayMethods.value = gatewayMethodResponse?.data?.data?.payment_gateway_methods;        
+    } catch (error) {
+        toast.error(error.response.data.message);
+    } finally {
+        loading.value = false;
+    }
+};
 </script>
 
 <template>
@@ -60,46 +82,11 @@ const gatewayList = [
             </div>
             <div class="flex-1">
                 <div class="max-w-[356px] w-full space-y-4">
-                    <div class="flex items-center justify-between">
+                    <div v-for="(gatewayMethod, methodIndex) in gatewayMethods" class="flex items-center justify-between" :key="`payment-gateway-method-${methodIndex}`">
                         <div class="inline-flex items-center gap-3">
                             <CheckBox />
-                            <img src="/images/payment/mastercard.png" alt="" />
-                            <span class="font-medium">Mastercard</span>
-                        </div>
-                        <DragSvg />
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <div class="inline-flex items-center gap-3">
-                            <CheckBox />
-                            <img src="/images/payment/visa.png" alt="" />
-                            <span class="font-medium">Visa</span>
-                        </div>
-                        <DragSvg />
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <div class="inline-flex items-center gap-3">
-                            <CheckBox />
-                            <img
-                                src="/images/payment/americanExpress.png"
-                                alt=""
-                            />
-                            <span class="font-medium">americanExpress</span>
-                        </div>
-                        <DragSvg />
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <div class="inline-flex items-center gap-3">
-                            <CheckBox />
-                            <img src="/images/payment/Discover.png" alt="" />
-                            <span class="font-medium">Discover</span>
-                        </div>
-                        <DragSvg />
-                    </div>
-                    <div class="flex items-center justify-between">
-                        <div class="inline-flex items-center gap-3">
-                            <CheckBox />
-                            <img src="/images/payment/paypal2.png" alt="" />
-                            <span class="font-medium">Paypal</span>
+                            <img :src="`/${gatewayMethod.icon}`" :alt="gatewayMethod.name" />
+                            <span class="font-medium">{{gatewayMethod.name}}</span>
                         </div>
                         <DragSvg />
                     </div>
