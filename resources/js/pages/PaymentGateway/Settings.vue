@@ -4,7 +4,7 @@ import Button from "@/components/Button.vue";
 import CheckBox from "@/components/CheckBox.vue";
 import Input from "@/components/Input.vue";
 import DragSvg from "@/svgs/DragSvg.vue";
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 import { paymentGatewayMethods, gatewayMethodConsentSave} from "@/services/payment";
 import { createToaster } from "@/toast";
 import VSelect from "vue-select";
@@ -18,6 +18,7 @@ const loading = ref(true);
 const toast = createToaster();
 
 const paymentGateways = ref<Array<any>>([]);
+const paymentGatewayOptions = ref<Array<any>>([]);
 const gatewayMethods = ref<Array<any>>([]);
 
 onMounted(() => {
@@ -27,8 +28,14 @@ const fetchGatewayMethods = async (): void => {
     loading.value = true;
     try {
         const gatewayMethodResponse = await paymentGatewayMethods();
-        paymentGateways.value = gatewayMethodResponse?.data?.data?.payment_gateways;        
-        gatewayMethods.value = gatewayMethodResponse?.data?.data?.payment_gateway_methods;        
+        paymentGateways.value = gatewayMethodResponse?.data?.data?.payment_gateways;       
+        paymentGatewayOptions.value  = paymentGateways.value.map((gateway: any) => {
+            return {
+                name: gateway.default_gateway.name,
+                type: gateway.default_gateway.type,
+            };
+        });
+        gatewayMethods.value = gatewayMethodResponse?.data?.data?.payment_gateway_methods;    
     } catch (error) {
         toast.error(error.response.data.message);
     } finally {
@@ -48,6 +55,17 @@ const saveSetting = async (): void => {
     }
 };
 
+watch(
+    () => gatewayMethodConsent.value.default_gateway,
+    (default_gateway) => {
+        const defaultGateway = paymentGateways.value.find(item => (
+            item.default_gateway.name === default_gateway.name && item.default_gateway.type === default_gateway.type
+        ));
+        if(defaultGateway){
+            gatewayMethodConsent.value =  {...defaultGateway};
+        }
+    },
+);
 </script>
 
 <template>
@@ -61,7 +79,7 @@ const saveSetting = async (): void => {
             <div class="flex-1">
                 <v-select
                     v-model="gatewayMethodConsent.default_gateway"
-                    :options="paymentGateways"
+                    :options="paymentGatewayOptions"
                     label="name"
                     class="max-w-[234px]"
                     track-by="type"
@@ -102,7 +120,7 @@ const saveSetting = async (): void => {
                     
                     <v-select
                         v-model="gatewayMethodConsent.payment_gateway"
-                        :options="paymentGateways"
+                        :options="paymentGatewayOptions"
                         label="name"
                         class="flex-1 w-full"
                         track-by="id"
