@@ -9,6 +9,12 @@ export const useGatewayStore = defineStore("useGatewayStore", () => {
         is_active: "",
         credential_fields: [],
     });
+    const gatewayMethodConsent = ref({
+        default_gateway: {},
+        gateway_methods: [],
+        privacy_consent: "",
+        payment_gateway: {},
+    });
 
     const gatewayModal = ref({
         isOpen: false,
@@ -28,9 +34,20 @@ export const useGatewayStore = defineStore("useGatewayStore", () => {
         };
     }
 
+    function paymentConsentMethods(method) {
+        const index =
+            gatewayMethodConsent.value.gateway_methods.indexOf(method);
+        if (index === -1) {
+            gatewayMethodConsent.value.gateway_methods.push(method);
+        } else {
+            gatewayMethodConsent.value.gateway_methods.splice(index, 1);
+        }
+    }
     return {
         gateway,
         gatewayModal,
-        gatewayReset
+        gatewayReset,
+        gatewayMethodConsent,
+        paymentConsentMethods,
     };
 });

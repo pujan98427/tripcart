@@ -5,8 +5,10 @@ declare(strict_types=1);
 namespace App\Repositories;
 
 use App\Models\GatewayMethod;
+use App\Models\GatewayMethodConset;
 use App\Models\PaymentGateway;
 use Illuminate\Database\Eloquent\Collection;
+use Illuminate\Support\Facades\Log;
 
 class PaymentGatewayMethodRepository
 {
@@ -21,5 +23,32 @@ class PaymentGatewayMethodRepository
         return PaymentGateway::query()
             ->where('is_active', true)
             ->get();
+    }
+    public function consentStore(array $data): bool
+    {
+        try {
+            if (issetVal($data['default_gateway']['type']) && $defaultGateway = PaymentGateway::where('type', $data['default_gateway'])->first()) {
+                $default_payment_gateway_id = $defaultGateway->id;
+                $payment_gateway_id = NULL;
+                if (issetVal($data['payment_gateway']['type']) && $consentGateway = PaymentGateway::where('type', $data['payment_gateway'])->first()) {
+                    $payment_gateway_id = $consentGateway->id;
+                }
+                GatewayMethodConset::updateOrCreate(
+                    ['default_payment_gateway_id' => $default_payment_gateway_id],
+                    [
+                        'privacy_consent' => $data['privacy_consent'],
+                        'gateway_method_ids' => $data['gateway_methods'],
+                        'is_default' => true,
+                        'payment_gateway_id' => $payment_gateway_id
+                    ]
+                );
+                GatewayMethodConset::where('default_payment_gateway_id', '!=', $default_payment_gateway_id)->update(['is_default' => false]);
+                return true;
+            }
+            return false;
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return false;
+        }
     }
 }

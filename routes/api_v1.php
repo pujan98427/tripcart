@@ -27,7 +27,7 @@ use App\Http\Controllers\GlobalSettingController;
 use App\Http\Controllers\Email\EmailSequenceGlobalController;
 use App\Http\Controllers\FeatureController;
 use App\Http\Controllers\FeatureRedirectionController;
-use App\Http\Controllers\PaymentGatewayMethodsController;
+use App\Http\Controllers\PaymentGateway\PaymentGatewayMethodsController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
@@ -199,6 +199,7 @@ Route::middleware('auth:sanctum')->group(function () {
         ->as('methods.')
         ->group(function () {
             Route::get('/', 'index')->name('index');
+            Route::post('/consent', 'consentStore')->name('consent.store');
         });
         Route::get('/', 'index')->name('index');
         Route::post('/send-request', 'sendRequestPaymentGatewayMail')->name('send-request');

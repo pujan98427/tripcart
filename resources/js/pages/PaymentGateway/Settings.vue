@@ -1,14 +1,19 @@
 <script lang="ts" setup>
+import { storeToRefs } from "pinia";
 import Button from "@/components/Button.vue";
 import CheckBox from "@/components/CheckBox.vue";
 import Input from "@/components/Input.vue";
 import DragSvg from "@/svgs/DragSvg.vue";
 import { onMounted, ref } from "vue";
-import { paymentGatewayMethods} from "@/services/payment";
+import { paymentGatewayMethods, gatewayMethodConsentSave} from "@/services/payment";
 import { createToaster } from "@/toast";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
-const selectedGateway = ref<string>("stripe");
+import { useGatewayStore } from "@/store/paymentGateway";
+
+const useGateway = useGatewayStore();
+const { gatewayMethodConsent } = storeToRefs(useGateway);
+
 const loading = ref(true);
 const toast = createToaster();
 
@@ -30,6 +35,19 @@ const fetchGatewayMethods = async (): void => {
         loading.value = false;
     }
 };
+
+const saveSetting = async (): void => {
+    loading.value = true;
+    try {
+        await gatewayMethodConsentSave(gatewayMethodConsent.value);
+        // toast.success("Payment Gateway settings saved successfully");
+    } catch (error) {
+        toast.error(error.response.data.message);
+    } finally {
+        loading.value = false;
+    }
+};
+
 </script>
 
 <template>
@@ -42,7 +60,7 @@ const fetchGatewayMethods = async (): void => {
             </div>
             <div class="flex-1">
                 <v-select
-                    v-model="selectedGateway"
+                    v-model="gatewayMethodConsent.default_gateway"
                     :options="paymentGateways"
                     label="name"
                     class="max-w-[234px]"
@@ -59,15 +77,13 @@ const fetchGatewayMethods = async (): void => {
         </div>
         <div class="flex flex-col tablet-md:flex-row gap-4">
             <div class="basis-[248px] = gap-1.5">
-                <label class="text-sm font-semibold text-base-100">
-                    Payment Method Icons</label
-                >
+                <label class="text-sm font-semibold text-base-100"> Payment Method Icons </label>
             </div>
             <div class="flex-1">
                 <div class="max-w-[356px] w-full space-y-4">
                     <div v-for="(gatewayMethod, methodIndex) in gatewayMethods" class="flex items-center justify-between" :key="`payment-gateway-method-${methodIndex}`">
                         <div class="inline-flex items-center gap-3">
-                            <CheckBox />
+                            <CheckBox @click.prevent="useGateway.paymentConsentMethods(gatewayMethod.slug)" :checked="gatewayMethodConsent.gateway_methods.includes(gatewayMethod.slug)"/>
                             <img :src="`/${gatewayMethod.icon}`" :alt="gatewayMethod.name" />
                             <span class="font-medium">{{gatewayMethod.name}}</span>
                         </div>
@@ -78,16 +94,14 @@ const fetchGatewayMethods = async (): void => {
         </div>
         <div class="flex flex-col tablet-md:flex-row gap-4">
             <div class="basis-[248px] gap-1.5">
-                <label class="text-sm font-semibold text-base-100">
-                    Privacy Consent</label
-                >
+                <label class="text-sm font-semibold text-base-100"> Privacy Consent </label>
             </div>
             <div class="flex-1 ">
                 <div class="flex gap-2">
-                    <Input type="text" class="flex-1 !h-12" placeholder="I agree to" />
+                    <Input type="text" class="flex-1 !h-12" v-model="gatewayMethodConsent.privacy_consent" placeholder="I agree to" />
                     
                     <v-select
-                        v-model="selectedGateway"
+                        v-model="gatewayMethodConsent.payment_gateway"
                         :options="paymentGateways"
                         label="name"
                         class="flex-1 w-full"
@@ -100,7 +114,6 @@ const fetchGatewayMethods = async (): void => {
             </div>
         </div>
         <div class="border-t border-base-20 pt-2"></div>
-        <Button class="pt-2">Save</Button>
-        
+        <Button class="pt-2" @click.prevent="saveSetting">Save</Button>        
     </div>
 </template>
