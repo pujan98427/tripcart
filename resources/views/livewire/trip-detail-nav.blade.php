@@ -4,8 +4,8 @@
         box-shadow: 0 8px 12px 0 rgba(0, 0, 0, 0.3)
     }
     .one-page-nav .active{
-        border-color:#2A85FF;
-        color:#2A85FF;
+        border-color:rgb(var(--primary-color-100));
+        color:rgb(var(--primary-color-100));
     }
 </style>
 <ul class="one-page-nav flex flex-wrap items-center gap-9  border-b border-[rgb(var(--base-color-20))] max-[1024px]:snap-x max-[1024px]:snap-mandatory max-[1024px]:flex-nowrap overflow-auto ">

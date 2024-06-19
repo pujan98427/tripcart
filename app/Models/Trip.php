@@ -130,6 +130,13 @@ class Trip extends Model
         return $this->hasMany(TripPrice::class)->orderBy('is_default', 'DESC');
     }
 
+    public function groupDiscounts()
+    {
+        return $this->hasManyThrough(TripGroupDiscount::class, TripPrice::class, 'trip_id', 'discountable_id', 'id', 'id')
+            ->where('discountable_type', 'App\Models\TripPrice')
+            ->orderBy("min_person", "ASC");
+    }
+
     public function defaultPrice(): HasOne
     {
         return $this->hasOne(TripPrice::class)->where('is_default', true);

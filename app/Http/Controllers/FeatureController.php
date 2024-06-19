@@ -41,6 +41,20 @@ class FeatureController extends Controller
 
         // For redirection 
         if($request->has('redirection')){
+            // Validating the redirection from url to be the url from the user's subdomain or the custom domain
+            $userCustomDomain = userAgency()->has_custom_domain ? userAgency()->custom_domain : null;
+            $isFromUrlValid = false;
+            if($userCustomDomain){
+                $fromUrl = parse_url($request->redirection['from'])['scheme'] . '://' . parse_url($request->redirection['from'])['host'];
+                $isFromUrlValid = ($fromUrl == $userCustomDomain);
+            } else{
+                $isFromUrlValid = str_contains($request->redirection['from'], userAgency()->domain);
+            }
+            if(!$isFromUrlValid){
+                return response()->json([
+                    'message' => "Invalid redirection from url"
+                ], 422);
+            }
             auth()->user()->feature->redirections()->updateOrCreate([
                 'agency_id' => $agencyId,
                 'feature_id' => auth()->user()->feature->id,
