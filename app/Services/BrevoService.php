@@ -7,10 +7,10 @@ use GuzzleHttp\Psr7;
 use GuzzleHttp\Exception\ClientException;
 use Illuminate\Support\Facades\Log;
 
-class SendInBlueService
+class BrevoService
 {
     /**
-     * Send in blue api key
+     * Bervo api key
      *
      * @var string
      */
@@ -19,11 +19,11 @@ class SendInBlueService
     public function __construct(
         public int $listId
     ) {
-        $this->apiKey = config('travel-sass.send_in_blue_api_key');
+        $this->apiKey = config('travel-sass.brevo_api_key');
     }
 
     /**
-     * Add contacts to send in blue
+     * Add contacts to brevo
      *
      * @param string $email
      * @param string $firstName
@@ -43,7 +43,7 @@ class SendInBlueService
 
         $client = new Client();
         try {
-            $response = $client->post('https://api.sendinblue.com/v3/contacts', [
+            $response = $client->post('https://api.brevo.com/v3/contacts', [
                 'headers' => [
                     'Content-Type' => 'application/json',
                     'accept' => 'application/json',
@@ -83,7 +83,7 @@ class SendInBlueService
     {
         $client = new Client();
         try {
-            $response = $client->get('https://api.sendinblue.com/v3/contacts/' . urlencode($email), [
+            $response = $client->get('https://api.brevo.com/v3/contacts/' . urlencode($email), [
                 'headers' => [
                     'accept' => 'application/json',
                     'api-key' => $this->apiKey
@@ -109,7 +109,7 @@ class SendInBlueService
     {
         $client = new Client();
         try {
-            $response = $client->post('https://api.sendinblue.com/v3/contacts/lists/' . $this->listId . '/contacts/add', [
+            $response = $client->post('https://api.brevo.com/v3/contacts/lists/' . $this->listId . '/contacts/add', [
                 'headers' => [
                     'accept' => 'application/json',
                     'api-key' => $this->apiKey

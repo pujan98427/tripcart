@@ -16,7 +16,7 @@ use App\Models\PasswordReset;
 use App\Response\ApiResponse;
 use App\Http\Requests\PasswordUpdateRequest;
 use App\Http\Resources\InitialUserResource;
-use App\Jobs\ProcessSendInBlueJob;
+use App\Jobs\ProcessBrevoJob;
 use App\Http\Resources\User\AuthUserResource;
 use App\Models\User;
 use Illuminate\Database\Eloquent\ModelNotFoundException;
@@ -206,7 +206,7 @@ class AuthController extends Controller
             $user->password = Hash::make('tripcart');
             $user->save();
 
-            ProcessSendInBlueJob::dispatch(config('travel-sass.user_list_id'), $user->email, $user->first_name, $user->last_name);
+            ProcessBrevoJob::dispatch(config('travel-sass.trip_cart_user_list_id'), $user->email, $user->first_name, $user->last_name);
             /*
              * Assign roles to user
              */

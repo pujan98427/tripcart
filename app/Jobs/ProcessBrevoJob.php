@@ -2,14 +2,14 @@
 
 namespace App\Jobs;
 
-use App\Services\SendInBlueService;
+use App\Services\BrevoService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
 use Illuminate\Queue\SerializesModels;
 
-class ProcessSendInBlueJob implements ShouldQueue
+class ProcessBrevoJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
@@ -31,8 +31,8 @@ class ProcessSendInBlueJob implements ShouldQueue
     public function handle(): void
     {
         if (is_numeric($this->listId)) {
-            $sendInBlue = new SendInBlueService($this->listId);
-            $sendInBlue->add($this->email, $this->firstName, $this->lastName);
+            $brevo = new BrevoService($this->listId);
+            $brevo->add($this->email, $this->firstName, $this->lastName);
         }
     }
 }

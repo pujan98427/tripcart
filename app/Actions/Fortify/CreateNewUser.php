@@ -3,7 +3,7 @@
 namespace App\Actions\Fortify;
 
 use App\Enums\UserType;
-use App\Jobs\ProcessSendInBlueJob;
+use App\Jobs\ProcessBrevoJob;
 use App\Models\User;
 use App\Services\InitialResourceCreatorService;
 use Illuminate\Support\Facades\Hash;
@@ -46,7 +46,7 @@ class CreateNewUser implements CreatesNewUsers
         ]);
         // $user->createAsStripeCustomer();
         InitialResourceCreatorService::initialResourceCreate($user);
-        ProcessSendInBlueJob::dispatch(config('travel-sass.user_list_id'), $user->email, $user->first_name, $user->last_name);
+        ProcessBrevoJob::dispatch(config('travel-sass.trip_cart_user_list_id'), $user->email, $user->first_name, $user->last_name);
         return $user;
     }
 }

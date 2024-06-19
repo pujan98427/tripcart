@@ -42,12 +42,12 @@ return [
     'pdf_generator_key' => env('HTML_TO_PDF_API_KEY'),
 
     /**
-     * SendInBlue API Key
+     * Brevo API Key
      */
-    'send_in_blue_api_key' => env('SEND_IN_BLUE_API'),
+    'brevo_api_key' => env('BREVO_API'),
 
     /**
      * Trip cart user list id
      */
-    'user_list_id' => env('TRIP_CART_USER_LIST_ID'),
+    'trip_cart_user_list_id' => env('TRIP_CART_USER_LIST_ID'),
 ];
