@@ -112,9 +112,6 @@ onMounted(() => {
     if(!profile.value.timezone_id){
         profile.value.timezone_id = 38;
     }
-    if(!profile.value.username){
-        profile.value.username = authStore.user.slug;
-    }
 })
 </script>
 

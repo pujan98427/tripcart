@@ -20,7 +20,7 @@ class EmailIntegrationController extends Controller
 
         return ApiResponse::success(['user_detail' => $userIntegration], "Integration found");
     }
-    
+
     public function store(EmailIntegrationRequest $request)
     {
         $emailIntegration = EmailIntegration::updateOrCreate([
