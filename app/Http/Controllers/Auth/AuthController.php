@@ -67,7 +67,7 @@ class AuthController extends Controller
             $authUser = auth()->user();
             $agency = $authUser->agency;
 
-            if (User::where('username', $request->username)->where('agency_id', $agency->id)->where('id', '<>', auth()->user()->id)->exists()) {
+            if (User::where('slug', $request->username)->where('agency_id', $agency->id)->where('id', '<>', auth()->user()->id)->exists()) {
                 return ApiResponse::error([], 'Username is already taken.', 200);
             }
 
@@ -85,7 +85,7 @@ class AuthController extends Controller
         try{
             $authUser = auth()->user();
 
-            $authUser->username = $request->username;
+            $authUser->slug = $request->username;
             $authUser->first_name = $request->first_name;
             $authUser->last_name = $request->last_name;
             $authUser->bio = $request->bio;

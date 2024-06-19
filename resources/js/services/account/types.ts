@@ -1,6 +1,6 @@
 export type Profile = {
     id: number|null;
-    username: string | null;
+    slug: string | null;
     name: string | null;
     first_name: string | null;
     last_name: string | null;
