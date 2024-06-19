@@ -106,7 +106,7 @@ class OAuthController extends Controller
             'first_name' => $exceptLastName->implode(' '),
             'last_name' => $userNames->last(),
             'avatar' => $user->getAvatar(),
-            'slug' => Str::slugify(User::class, $user->getName()),
+            'username' => Str::slugify(User::class, $user->getName()),
             'email' => $user->getEmail(),
             'user_type' => UserType::TRAVELADMIN->value,
             'email_verified_at' => now(),
