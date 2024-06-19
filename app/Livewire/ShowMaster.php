@@ -32,22 +32,22 @@ class ShowMaster extends Component
     // Typography setting variables
 
     public $bodyFontFamily = "Inter, sans-serif";
-    public $bodyTextSize = '1rem';
+    public $bodyTextSize = '1em';
     public $headingFontFamily = "Inter, sans-serif";
-    public $h1Size = '4.5rem';
-    public $h2Size = '2.5rem';
-    public $h3Size = '2rem';
-    public $h4Size = '1.5rem';
-    public $h5Size = '1.375rem';
-    public $h6Size = '1.25rem';
+    public $h1Size = '4.5em';
+    public $h2Size = '2.5em';
+    public $h3Size = '2em';
+    public $h4Size = '1.5em';
+    public $h5Size = '1.375em';
+    public $h6Size = '1.25em';
 
     // Scroll to top setting variables
 
     public $isScrollToTopEnabled = 'true';
     public $scrollToTopBgColor = '42, 133, 255';
-    public $scrollToTopSize = '1.3rem';
-    public $scrollToTopRightOffset = '2.5rem';
-    public $scrollToTopBottomOffset = '2.5rem';
+    public $scrollToTopSize = '1.3em';
+    public $scrollToTopRightOffset = '2.5em';
+    public $scrollToTopBottomOffset = '2.5em';
 
     public $bodyFontLink;
     public $headingFontLink;
@@ -59,15 +59,15 @@ class ShowMaster extends Component
         $buttonSetting = $globalSetting ? json_decode($globalSetting->button_setting) : null;
         $colorSetting = $globalSetting ? json_decode($globalSetting->color_setting) : null;
         $scrollToTopSetting = $globalSetting ? json_decode($globalSetting->scroll_to_top_setting) : null;
-        $this->bodyTextSize = $globalSetting && $typographySetting && $typographySetting->base_font && $typographySetting->base_font->font_size? $typographySetting->base_font->font_size->value . $typographySetting->base_font->font_size->unit : '1rem';
+        $this->bodyTextSize = $globalSetting && $typographySetting && $typographySetting->base_font && $typographySetting->base_font->font_size? $typographySetting->base_font->font_size->value . $typographySetting->base_font->font_size->unit : '1em';
         $this->bodyFontFamily = $globalSetting && $typographySetting && $typographySetting->base_font && $typographySetting->base_font->font_family ? $typographySetting->base_font->font_family->value : 'Inter, sans-serif';
         $this->headingFontFamily = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->font_family ? $typographySetting->heading_font->font_family->value : 'Inter, sans-serif';
-        $this->h1Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h1 ? $typographySetting->heading_font->heading_type->h1->font_size->value . $typographySetting->heading_font->font->unit : '4.5rem';
-        $this->h2Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h2 ? $typographySetting->heading_font->heading_type->h2->font_size->value . $typographySetting->heading_font->font->unit : '2.5rem';
-        $this->h3Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h3 ? $typographySetting->heading_font->heading_type->h3->font_size->value . $typographySetting->heading_font->font->unit : '2rem';
-        $this->h4Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h4 ? $typographySetting->heading_font->heading_type->h4->font_size->value . $typographySetting->heading_font->font->unit : '1.5rem';
-        $this->h5Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h5 ? $typographySetting->heading_font->heading_type->h5->font_size->value . $typographySetting->heading_font->font->unit : '1.375rem';
-        $this->h6Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h6 ? $typographySetting->heading_font->heading_type->h6->font_size->value . $typographySetting->heading_font->font->unit : '1.25rem';
+        $this->h1Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h1 ? $typographySetting->heading_font->heading_type->h1->font_size->value . $typographySetting->heading_font->font->unit : '4.5em';
+        $this->h2Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h2 ? $typographySetting->heading_font->heading_type->h2->font_size->value . $typographySetting->heading_font->font->unit : '2.5em';
+        $this->h3Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h3 ? $typographySetting->heading_font->heading_type->h3->font_size->value . $typographySetting->heading_font->font->unit : '2em';
+        $this->h4Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h4 ? $typographySetting->heading_font->heading_type->h4->font_size->value . $typographySetting->heading_font->font->unit : '1.5em';
+        $this->h5Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h5 ? $typographySetting->heading_font->heading_type->h5->font_size->value . $typographySetting->heading_font->font->unit : '1.375em';
+        $this->h6Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h6 ? $typographySetting->heading_font->heading_type->h6->font_size->value . $typographySetting->heading_font->font->unit : '1.25em';
         $this->btnFontSize = $globalSetting && $buttonSetting && $buttonSetting->font_size ? $buttonSetting->font_size->value . $buttonSetting->font_size->unit : '16px';
         $this->btnBorderRadiusTop = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->border_radius ? $buttonSetting->button_type_settings->normal->border_radius->top . $buttonSetting->button_type_settings->normal->border_radius->unit : '8px';
         $this->btnBorderRadiusRight = $globalSetting && $buttonSetting && $buttonSetting->button_type_settings && $buttonSetting->button_type_settings->normal && $buttonSetting->button_type_settings->normal->border_radius ? $buttonSetting->button_type_settings->normal->border_radius->right . $buttonSetting->button_type_settings->normal->border_radius->unit : '8px';
@@ -84,9 +84,9 @@ class ShowMaster extends Component
         $this->headingColor = $globalSetting && $colorSetting ? $this->hexToRgb($colorSetting->heading->color) : '0, 0, 0';
         $this->isScrollToTopEnabled = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->enable_scroll_to_top ? ($scrollToTopSetting->enable_scroll_to_top ? 'true' : 'false') : 'false';
         $this->scrollToTopBgColor = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->bg_color ? $this->hexToRgb($scrollToTopSetting->bg_color->color) : '255, 255, 255';
-        $this->scrollToTopSize = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->size ? $scrollToTopSetting->size->value . $scrollToTopSetting->size->unit : '1.3rem';
-        $this->scrollToTopRightOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->right_offset ? $scrollToTopSetting->right_offset->value . $scrollToTopSetting->right_offset->unit : '2.5rem';
-        $this->scrollToTopBottomOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->bottom_offset ? $scrollToTopSetting->bottom_offset->value . $scrollToTopSetting->bottom_offset->unit : '2.5rem';
+        $this->scrollToTopSize = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->size ? $scrollToTopSetting->size->value . $scrollToTopSetting->size->unit : '1.3em';
+        $this->scrollToTopRightOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->right_offset ? $scrollToTopSetting->right_offset->value . $scrollToTopSetting->right_offset->unit : '2.5em';
+        $this->scrollToTopBottomOffset = $globalSetting && $scrollToTopSetting && $scrollToTopSetting->bottom_offset ? $scrollToTopSetting->bottom_offset->value . $scrollToTopSetting->bottom_offset->unit : '2.5em';
         
         // Google font link
         if ($this->bodyFontFamily) {

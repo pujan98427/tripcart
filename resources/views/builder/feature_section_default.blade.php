@@ -29,7 +29,7 @@
                     >
                         <i class="fas fa-{{$feature[0] && $feature[0]->value ?$feature[0]->value:'plane-up'}}"></i>
                     </span>
-                    <h2 class="text-[clamp(1.375rem,45.07vw,_var(--titleFontSize))] mt-4 md:mt-8">
+                    <h2 class="text-[clamp(1.375em,45.07vw,_var(--titleFontSize))] mt-4 md:mt-8">
                         {{ $feature[2] && $feature[2]->value ?$feature[2]->value:'Best Price Guarantee' }}
                     </h2>
                     <p class="mt-2 text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]">

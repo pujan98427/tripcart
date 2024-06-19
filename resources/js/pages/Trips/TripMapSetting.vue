@@ -244,7 +244,7 @@ const galleryDirective = reactive({
                                 name="map_type"
                                 v-model="map.map_type"
                                 value="iframe"
-                                class="gap-3 font-semibold text-sm"
+                                class="gap-3 font-semibold"
                                 label="Map iframe"
                             ></RadioToggle>
                         </div>

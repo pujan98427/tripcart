@@ -3,7 +3,7 @@
         .trip--map__container > iframe,
         .trip--map__container > img {
             width: 100%;
-            border-radius: 1rem;
+            border-radius: 1em;
         }
     </style>
 @endpush

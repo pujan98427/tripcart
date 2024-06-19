@@ -12,15 +12,15 @@
         }
 
         .py-8 {
-            padding-top: 2rem;
-            padding-bottom: 2rem;
+            padding-top: 2em;
+            padding-bottom: 2em;
         }
 
         .px-8 {
-            padding-left: 2rem
+            padding-left: 2em
                 /* 32px */
             ;
-            padding-right: 2rem
+            padding-right: 2em
                 /* 32px */
             ;
         }
@@ -46,23 +46,23 @@
         }
 
         .rounded-lg {
-            border-radius: 0.5rem
+            border-radius: 0.5em
                 /* 8px */
             ;
         }
 
         .mt-4 {
-            margin-top: 1rem
+            margin-top: 1em
                 /* 16px */
             ;
         }
 
         .space-y-4> :not([hidden])~ :not([hidden]) {
             --tw-space-y-reverse: 0;
-            margin-top: calc(1rem
+            margin-top: calc(1em
                     /* 16px */
                     * calc(1 - var(--tw-space-y-reverse)));
-            margin-bottom: calc(1rem
+            margin-bottom: calc(1em
                     /* 16px */
                     * var(--tw-space-y-reverse));
         }
@@ -79,27 +79,27 @@
         }
 
         .text-xs {
-            font-size: 0.75rem
+            font-size: 0.75em
                 /* 12px */
             ;
             line-height: 1.5;
         }
 
         .text-sm {
-            font-size: 0.875rem
+            font-size: 0.875em
                 /* 14px */
             ;
             line-height: 1.42;
         }
 
         .mt-10 {
-            margin-top: 2.5rem
+            margin-top: 2.5em
                 /* 40px */
             ;
         }
 
         .mt-4 {
-            margin-top: 1rem
+            margin-top: 1em
                 /* 16px */
             ;
         }
@@ -112,7 +112,7 @@
         }
 
         .p-8 {
-            padding: 2rem
+            padding: 2em
                 /* 32px */
             ;
         }

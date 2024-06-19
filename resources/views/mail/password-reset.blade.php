@@ -11,16 +11,16 @@
                 background-color: #edf2f7;
             }
             .mt-8 {
-                margin-top: 2rem;
+                margin-top: 2em;
             }
             .mt-10 {
-                margin-top: 2.5rem /* 40px */;
+                margin-top: 2.5em /* 40px */;
             }
             .mt-4 {
-                margin-top: 1rem /* 16px */;
+                margin-top: 1em /* 16px */;
             }
             .text-sm {
-                font-size: 0.875rem /* 14px */;
+                font-size: 0.875em /* 14px */;
                 line-height: 1.42;
             }
             .bg-white {
@@ -30,7 +30,7 @@
                 border-color: rgb(220, 223, 234);
             }
             .rounded-lg {
-                border-radius: 0.5rem /* 8px */;
+                border-radius: 0.5em /* 8px */;
             }
             @media only screen and (max-width: 600px) {
                 .inner-body {

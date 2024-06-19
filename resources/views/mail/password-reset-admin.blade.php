@@ -11,20 +11,20 @@
                 background-color: #edf2f7;
             }
             .mt-8 {
-                margin-top: 2rem;
+                margin-top: 2em;
             }
             .mt-10 {
-                margin-top: 2.5rem ;
+                margin-top: 2.5em ;
             }
             .mt-4 {
-                margin-top: 1rem ;
+                margin-top: 1em ;
             }
             .text-sm {
-                font-size: 0.875rem ;
+                font-size: 0.875em ;
                 line-height: 1.42;
             }
             .p-8 {
-                padding: 2rem;-
+                padding: 2em;-
             }
             @media only screen and (max-width: 600px) {
                 .inner-body {
@@ -119,7 +119,7 @@
                                                     <div class="mt-4 text-sm">
                                                         If you haven’t added this
                                                         user, please login to your
-                                                        dashboard and remove the
+                                                        dashboard and emove the
                                                         user.
 
                                                     </div>
