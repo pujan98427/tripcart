@@ -12,7 +12,7 @@ class CustomCss extends Component
     public function mount()
     {
         $agency = agency();
-        $feature = Feature::where('agency_id', $agency->id)->first();
+        $feature = $agency ? Feature::where('agency_id', $agency->id)->first() : null;
         $this->customCss = $agency && $feature && $feature->is_custom_css_enabled && $feature->custom_css ? json_decode($feature->custom_css) : null;
     }
     public function render()

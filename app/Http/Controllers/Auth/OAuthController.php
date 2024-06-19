@@ -10,6 +10,7 @@ use Illuminate\Http\Request;
 use App\Models\OAuthProvider;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
+use App\Jobs\ProcessBrevoJob;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Socialite\Facades\Socialite;
@@ -105,8 +106,9 @@ class OAuthController extends Controller
             'name' => $user->getName(),
             'first_name' => $exceptLastName->implode(' '),
             'last_name' => $userNames->last(),
+            'slug' => Str::slugify(User::class, $exceptLastName->implode(' ') . ' ' . $userNames->last()),
             'avatar' => $user->getAvatar(),
-            'username' => Str::slugify(User::class, $user->getName()),
+            // 'username' => Str::slugify(User::class, $user->getName()),
             'email' => $user->getEmail(),
             'user_type' => UserType::TRAVELADMIN->value,
             'email_verified_at' => now(),
@@ -122,7 +124,7 @@ class OAuthController extends Controller
 
         // $currentUser->createAsStripeCustomer();
         InitialResourceCreatorService::initialResourceCreate($currentUser);
-
+        ProcessBrevoJob::dispatch(config('travel-sass.trip_cart_user_list_id'), $currentUser->email, $currentUser->first_name, $currentUser->last_name);
         return $currentUser;
     }
 }
