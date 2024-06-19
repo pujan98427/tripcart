@@ -4,7 +4,7 @@ import CheckBox from "@/components/CheckBox.vue";
 import Input from "@/components/Input.vue";
 import DragSvg from "@/svgs/DragSvg.vue";
 import { onMounted, ref } from "vue";
-import { getPaymentGateways, paymentGatewayMethods} from "@/services/payment";
+import { paymentGatewayMethods} from "@/services/payment";
 import { createToaster } from "@/toast";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
@@ -12,26 +12,8 @@ const selectedGateway = ref<string>("stripe");
 const loading = ref(true);
 const toast = createToaster();
 
+const paymentGateways = ref<Array<any>>([]);
 const gatewayMethods = ref<Array<any>>([]);
-
-const gatewayList = [
-    {
-        id: 1,
-        name: "Stripe",
-        value: "stripe",
-    },
-    {
-        id: 2,
-        name: "Paypal",
-        value: "paypal",
-    },
-    {
-        id: 3,
-        name: "Razorpay",
-        value: "razorpay",
-    },
-];
-
 
 onMounted(() => {
     fetchGatewayMethods();
@@ -40,6 +22,7 @@ const fetchGatewayMethods = async (): void => {
     loading.value = true;
     try {
         const gatewayMethodResponse = await paymentGatewayMethods();
+        paymentGateways.value = gatewayMethodResponse?.data?.data?.payment_gateways;        
         gatewayMethods.value = gatewayMethodResponse?.data?.data?.payment_gateway_methods;        
     } catch (error) {
         toast.error(error.response.data.message);
@@ -60,10 +43,10 @@ const fetchGatewayMethods = async (): void => {
             <div class="flex-1">
                 <v-select
                     v-model="selectedGateway"
-                    :options="gatewayList"
+                    :options="paymentGateways"
                     label="name"
                     class="max-w-[234px]"
-                    track-by="id"
+                    track-by="type"
                     :clearable="false"
                     :searchable="false"
                 />
@@ -105,7 +88,7 @@ const fetchGatewayMethods = async (): void => {
                     
                     <v-select
                         v-model="selectedGateway"
-                        :options="gatewayList"
+                        :options="paymentGateways"
                         label="name"
                         class="flex-1 w-full"
                         track-by="id"

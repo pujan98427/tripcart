@@ -14,9 +14,4 @@ class GatewayMethod extends Model
     protected $fillable = [
         'name', 'slug', 'icon', 'is_active', 'config', 'sort_order'
     ];
-
-    public function conset(): HasOne
-    {
-        return $this->hasOne(GatewayMethodConset::class);
-    }
 }

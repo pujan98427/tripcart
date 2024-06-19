@@ -20,4 +20,8 @@ class PaymentGatewayMethodService
     {
         return $this->gatewayMethodRepository->findAll();
     }
+    public function activePaymentGateways(): Collection
+    {
+        return $this->gatewayMethodRepository->activePaymentGateways();
+    }
 }

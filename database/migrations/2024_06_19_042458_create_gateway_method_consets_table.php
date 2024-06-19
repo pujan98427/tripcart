@@ -13,7 +13,7 @@ return new class extends Migration
     {
         Schema::create('gateway_method_consets', function (Blueprint $table) {
             $table->id(); 
-            $table->foreignId('gateway_method_id')->constrained()->onDelete('cascade');
+            $table->text('gateway_method_ids');
             $table->text('privacy_consent')->nullable();
             $table->foreignId('payment_gateway_id')->constrained()->onDelete('cascade');
             $table->timestamps();
