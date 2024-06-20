@@ -16,7 +16,7 @@
                     <h2 class="mt-4">
                         We're Sorry to See You Go
                     </h2>
-                    <div class="mt-8">
+                    <div class="mt-4">
                         If you have any feedback on your experience with TripCart or if there was anything we could have done better, we would love to hear from you.
                         Your feedback is invaluable in helping us improve our services.
                     </div>
@@ -28,10 +28,10 @@
                     <h2 class="mt-4">
                         Rejoining {{ config('app.name') ?? 'TripCart' }}
                     </h2>
-                    <div class="mt-8">
+                    <div class="mt-4">
                         Should you decide to rejoin {{ config('app.name') ?? 'TripCart' }} in the future, we would be happy to welcome you back. You can always sign up again and start fresh.
                     </div>
-                    <div class="mt-8">
+                    <div class="mt-4">
                         Thank you for being a part of the {{ config('app.name') ?? 'TripCart' }} community.
                     </div>
                     <div class="mt-8">

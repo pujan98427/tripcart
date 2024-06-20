@@ -190,7 +190,7 @@ const deleteEmail = async () => {
         <TableLoader />
     </div>
     <div class="flex gap-5 mt-6" v-else>
-        <div class="bg-primary-10 max-w-[237px] rounded-t-lg w-full space-y-4 p-4">
+        <div class="bg-primary-10 max-w-[240px] rounded-t-lg w-full space-y-4 p-4">
             <AsideNotification
                 @mailType="fetchMailTemplate"
                 @mailOwner="fetchMailOwner"

@@ -3,25 +3,31 @@
 use App\Http\Resources\AgencySubscriptionResource;
 use App\Models\Agency;
 use App\Models\AgencySubscription;
+use App\Models\GatewayMethod;
+use App\Models\GatewayMethodConset;
 use Carbon\Carbon;
+use Illuminate\Auth\Access\Gate;
 use Illuminate\Support\Facades\Schema;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use Illuminate\Support\Str;
 
 if (!function_exists('issetVal')) {
-    function issetVal($check)
+    function issetVal($check, $field = '')
     {
         if (isset($check)) {
+            if ($field) {
+                return isset($check[$field]) ? $check[$field] : '';
+            }
             return $check ? $check : '';
         }
         return '';
     }
 }
 if (!function_exists('slug')) {
-    function slug($title='')
+    function slug($title = '')
     {
-        return $title?Str::slug($title):'';
+        return $title ? Str::slug($title) : '';
     }
 }
 if (!function_exists('defaultHeaderLink')) {
@@ -88,6 +94,16 @@ if (!function_exists('agency')) {
             }
             return $agency;
         }
+    }
+}
+
+if (!function_exists('agencyPaymentMethods')) {
+    function agencyPaymentMethods()
+    {
+        if ($methodSlugs = optional(agency()->defaultGatewayMethodConset)->gateway_methods) {
+            return GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->get(['name', 'slug', 'icon']);
+        }
+        return [];
     }
 }
 
@@ -158,7 +174,7 @@ if (!function_exists('currentSubscription')) {
 
 
 if (!function_exists('nextBill')) {
-    function nextBill($currentDate, $stripe_string, $priceKey, $nextTime=false)
+    function nextBill($currentDate, $stripe_string, $priceKey, $nextTime = false)
     {
         Stripe::setApiKey(env('STRIPE_SECRET'));
         $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
@@ -171,7 +187,7 @@ if (!function_exists('nextBill')) {
             $totalBillingDays = $ends_at->dayOfYear;
             $billingDays = $totalBillingDays - $currentDate->dayOfYear;
         }
-        if($nextTime){
+        if ($nextTime) {
             $billingDays = ++$billingDays;
         }
         $plan = $stripe->plans->retrieve($priceKey);

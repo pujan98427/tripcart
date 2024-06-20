@@ -35,7 +35,7 @@ class UserVerifiedNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject("Welcome to TripCart – Your Account is Now Active!")
+            ->subject("Welcome to ".config('app.name', 'TripCart')." – Your Account is Now Active!")
             ->markdown("mail.user-verified-email", [
                 'notifiable' =>$notifiable,
             ]);

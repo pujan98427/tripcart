@@ -24,7 +24,6 @@
             <h2 class="font-medium">
                 Let's change your Password
             </h2>
-            <span class="text-base-50 inline-block mt-3 leading-[1.21]" for="">Link with your google account</span>
             <form  action="/reset-password" method="post">
                 <div class="space-y-6 mt-10">
                     @csrf

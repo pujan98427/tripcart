@@ -11,12 +11,14 @@ class PasswordResetRequestNotification extends Notification
 {
     use Queueable;
 
+    public mixed $supportEmail;
+
     /**
      * Create a new notification instance.
      */
-    public function __construct()
+    public function __construct($supportEmail)
     {
-        //
+        $this->supportEmail = $supportEmail;
     }
 
     /**
@@ -38,6 +40,7 @@ class PasswordResetRequestNotification extends Notification
             ->subject(config("app.name")." Password Reset Request")
             ->markdown("mail.password-reset-request-email", [
                 'notifiable' =>$notifiable,
+                'supportEmail' => $this->supportEmail
             ]);
     }
 

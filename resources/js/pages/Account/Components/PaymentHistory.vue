@@ -142,9 +142,9 @@ async function downloadInvoice(id, number, date, index) {
                             {{ invoice.total }}
                         </td>
 
-                        <td class="px-6 py-4 text-sm">
+                        <td class="px-6 py-4">
                             <span
-                                class="inline-flex items-center gap-1 text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
+                                class="inline-flex items-center text-xs gap-1 font-medium px-3 py-0.5 rounded-2xl capitalize"
                                 :class="
                                     invoice.status 
                                         ? ' bg-[#E6F5EE] text-alert-green' 

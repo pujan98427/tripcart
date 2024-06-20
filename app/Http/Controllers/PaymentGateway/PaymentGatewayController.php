@@ -32,4 +32,18 @@ class PaymentGatewayController extends Controller
 
         return ApiResponse::error([], 'Something went wrong. Please try again.');
     }
+
+    public function updateStatus($type): JsonResponse{
+        try {
+            $this->paymentGatewayService->updateStatus($type);
+            return ApiResponse::success([], 'Payment Gateway status updated successfully.');
+        } catch (\Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
+        }
+    }
+
+    public function getPaymentGateways()
+    {
+        return agencyPaymentMethods();
+    }
 }

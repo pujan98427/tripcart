@@ -11,12 +11,16 @@ class SubscriptionPurchasedNotification extends Notification
 {
     use Queueable;
 
+    public mixed $planName;
+    public mixed $supportEmail;
+
     /**
      * Create a new notification instance.
      */
-    public function __construct()
+    public function __construct($planName, $supportEmail)
     {
-        //
+        $this->planName = $planName;
+        $this->supportEmail = $supportEmail;
     }
 
     /**
@@ -38,6 +42,8 @@ class SubscriptionPurchasedNotification extends Notification
             ->subject("Welcome to ".config('app.name', 'TripCart')." Premium – Your Subscription is Active!")
                     ->markdown("mail.subscription-purchased-email", [
                         'notifiable' =>$notifiable,
+                        'planName' => $this->planName,
+                        'supportEmail' => $this->supportEmail
                     ]);
     }
 

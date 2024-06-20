@@ -12,7 +12,7 @@
                     <div class="mt-8">
                         Congratulations! Your TripCart account has been successfully registered.
                     </div>
-                    <div class="mt-8">
+                    <div class="mt-4">
                         We are delighted to have you on board and can't wait to help you create a professional travel booking website.
                         With TripCart, you're just a few steps away from showcasing your travel and tour services to the world.
                     </div>
@@ -25,10 +25,10 @@
                         </ul>
                     </div>
 
-                    <div class="mt-8">
+                    <div class="mt-4">
                         If you have any questions or need assistance, our support team is here to help. Reach out to us at  {{ $supportEmail ?? '' }} .
                     </div>
-                    <div class="mt-8">
+                    <div class="mt-4">
                         Welcome to the {{ config('app.name') ?? 'TripCart' }} family!
                     </div>
                     <div class="mt-8">

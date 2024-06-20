@@ -19,7 +19,7 @@
                             </strong>
                             role.
                             @endif
-                            <div class="mt-4 text-sm">
+                            <div class="mt-4">
                                 If you haven’t added this
                                 user, please login to your
                                 dashboard and remove the

@@ -602,12 +602,12 @@ function goBack(): void {
 
 
                       <th
-                        class="px-6 py-3 text-base-70 font-medium text-xs text-center"
+                        class="px-6 py-3 text-base-70 font-medium text-sm text-center"
                       >
                         S.N
                       </th>
                       <th
-                        class="px-6 py-3 text-base-70 font-medium text-xs text-left"
+                        class="px-6 py-3 text-base-70 font-medium text-sm text-left"
                       >
                         Add-on
                       </th>
@@ -712,7 +712,7 @@ function goBack(): void {
               <div
                 class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6"
               >
-                <h4 class="text-lg text-base-90">Booking Summary</h4>
+                <h4 class="text-xl text-base-90">Booking Summary</h4>
                 <div class="my-4 border-base-30 border-b"></div>
                 <div class="space-y-3">
                   <div
@@ -808,7 +808,7 @@ function goBack(): void {
                   <div
                     class="flex  justify-between gap-3"
                   >
-                    <strong class="basis-[135px]"
+                    <strong class="basis-[135px] text-lg"
                     >Deposit Today:</strong
                     >
                     <strong class="flex-1 text-right">

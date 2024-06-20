@@ -64,3 +64,8 @@ export async function deleteUserPageBlock(userBlockId)
 {
     return await Api().delete(`/user-page-blocks/${userBlockId}`);
 }
+
+export async function getAgencyPaymentGateways()
+{
+    return await Api().get("/payment-gateways/agency-payment-gateways");
+}
