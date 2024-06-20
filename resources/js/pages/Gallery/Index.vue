@@ -229,7 +229,7 @@ watch(
                             <table class="w-full rounded-lg">
                                 <thead class="w-full">
                                 <tr class="rounded-t-2xl bg-base-10">
-                                    <th class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs">
+                                    <th class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">
                                         <span class="inline-flex items-center">
                                             <input class="hidden select-all-checkbox"
                                                    type="checkbox"
@@ -245,14 +245,14 @@ watch(
                                         </span>
                                     </th>
 
-                                    <th class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs">
+                                    <th class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm">
                                         Date Added
                                     </th>
 
-                                    <th class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs text-center">
+                                    <th class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center">
                                         Size
                                     </th>
-                                    <th class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-xs">
+                                    <th class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-sm">
                                         Actions
                                     </th>
                                 </tr>

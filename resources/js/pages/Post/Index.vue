@@ -233,7 +233,7 @@ const fetchSeo = async (): void => {
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
                                         <th
-                                            class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
+                                            class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
                                         >
                                             <span
                                                 class="inline-flex items-center"
@@ -263,17 +263,17 @@ const fetchSeo = async (): void => {
                                             </span>
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Status
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Date Added
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-xs"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-sm"
                                         >
                                             Actions
                                         </th>
@@ -329,7 +329,7 @@ const fetchSeo = async (): void => {
                                                 </span>
                                             </td>
 
-                                            <td class="px-6 py-4 text-sm">
+                                            <td class="px-6 py-4">
                                                 <span
                                                     v-if="post.published"
                                                     class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"

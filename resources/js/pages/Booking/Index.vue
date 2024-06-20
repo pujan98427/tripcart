@@ -187,13 +187,13 @@ function paginationData(pagination_param, page_no) {
                                         <td class="px-6 py-4 text-sm text-center">
                                             {{ booking.travelers }}
                                         </td>
-                                        <td class="px-6 py-4 text-center whitespace-nowrap">
+                                        <td class="px-6 py-4 text-sm text-center whitespace-nowrap">
                                             US${{ booking.amount }}
                                         </td>
-                                        <td class="px-6 py-4 text-center whitespace-nowrap">
+                                        <td class="px-6 py-4 text-sm text-center whitespace-nowrap">
                                             US${{ booking.remaining }}
                                         </td>
-                                        <td class="px-6 py-4 text-sm whitespace-nowrap">
+                                        <td class="px-6 py-4  text-sm whitespace-nowrap">
                                             {{ booking.date }}
                                         </td>
                                         <td class="px-6 py-4 text-center text-sm">

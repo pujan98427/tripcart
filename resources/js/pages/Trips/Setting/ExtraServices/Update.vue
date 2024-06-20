@@ -224,18 +224,18 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                         
                                                         <UploadSvg />
                                                     </span>
-                                                    <p class="text-sm">
+                                                    <p class="text-[14px]">
                                                         <span class="font-semibold text-primary-100"> Click to upload </span>
                                                     </p>
                                                 </div>
                                             </td>
                                             <td
-                                                class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                                class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-[14px] text-base-100 text-left align-middle"
                                             >
                                                 <textarea
                                                     v-model="service.title"
                                                     placeholder="Title here"
-                                                    class="XtraTitle openInput w-full resize-none text-sm font-medium pt-5"
+                                                    class="XtraTitle openInput w-full resize-none font-medium pt-5"
                                                     v-autoResize
                                                 ></textarea>
                                                 <ValidationError
@@ -248,10 +248,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 />
                                             </td>
 
-                                            <td class="px-6 py-4  text-center text-sm">
+                                            <td class="px-6 py-4  text-center text-[14px]">
                                                 <input
                                                     type="text"
-                                                    class="openInput text-sm text-center font-medium"
+                                                    class="openInput text-center font-medium"
                                                     placeholder="250"
                                                     v-model="service.price"
                                                     v-numericOnly
@@ -266,10 +266,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 />
                                             </td>
 
-                                            <td class="px-6 py-4 text-sm">
+                                            <td class="px-6 py-4 text-[14px]">
                                                 <textarea
                                                     type="text"
-                                                    class="w-full openInput text-sm "
+                                                    class="w-full openInput"
                                                     placeholder="Description here"
                                                     v-model="
                                                         service.description

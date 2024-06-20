@@ -126,7 +126,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                             <thead class="w-full rounded-lg">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 gap-1 w-full inline-flex items-center border-b text-left border-base-20 text-base-70 font-medium text-xs"
+                                        class="px-6 py-3 gap-1 w-full inline-flex items-center border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
                                     >
                                         Title
                                         <span>
@@ -134,13 +134,13 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-xs"
+                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
                                     >
                                         Icon
                                     </th>
 
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs text-right"
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-[14px] text-right"
                                     >
                                         Action
                                     </th>
@@ -161,7 +161,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 <!-- <input type="text" class="tripInfoTitle openInput  text-sm font-medium flex-1"
                                                 placeholder="Enter info text" v-model="info.name" /> -->
                                                 <textarea
-                                                    class="tripInfoTitle openInput w-full resize-none text-sm font-medium pt-5"
+                                                    class="tripInfoTitle openInput w-full resize-none font-medium pt-5"
                                                     placeholder="Enter info text"
                                                     v-model="info.name"
                                                 ></textarea>
