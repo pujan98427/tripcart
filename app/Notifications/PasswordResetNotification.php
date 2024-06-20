@@ -11,12 +11,14 @@ class PasswordResetNotification extends Notification
 {
     use Queueable;
 
+    public mixed $supportEmail;
+
     /**
      * Create a new notification instance.
      */
-    public function __construct()
+    public function __construct($supportEmail)
     {
-        //
+        $this->supportEmail = $supportEmail;
     }
 
     /**
@@ -38,6 +40,7 @@ class PasswordResetNotification extends Notification
             ->subject("Your ".config('app.name', 'TripCart')." Password Has Been Successfully Reset")
                     ->markdown('mail.password-reset-email', [
                         'notifiable' => $notifiable,
+                        'supportEmail' => $this->supportEmail,
                     ]);
     }
 
