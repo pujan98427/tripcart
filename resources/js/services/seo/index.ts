@@ -1,8 +1,8 @@
 import Api from "../Api";
 
-export async function getSeoData()
+export async function getSeoData(seoPageTypeIdentifier = null)
 {
-    return await Api().get("/get-seo");
+    return await Api().get("/get-seo",{params: {seoPageTypeIdentifier}});
 }
 
 export async function updateSeoData(formData)
@@ -10,14 +10,14 @@ export async function updateSeoData(formData)
     return await Api().put("/seo", formData);
 }
 
-export async function getSeoSetting(pageId, pageType)
+export async function getSeoSetting(pageId, pageType, agencyId)
 {
-    return await Api().get(`/page-seo-settings/${pageId}/${pageType}`);
+    return await Api().get(`/page-seo-settings/${pageId}/${pageType}/${agencyId}`);
 }
 
-export async function getSocialSeoSetting(pageId, pageType, socialType)
+export async function getSocialSeoSetting(pageId, agencyId, pageType, socialType)
 {
-    return await Api().get(`/page-social-seo-settings/${pageId}/${pageType}/${socialType}`);
+    return await Api().get(`/page-social-seo-settings/${pageId}/${agencyId}/${pageType}/${socialType}`);
 }
 
 export async function saveGeneralSeo(formData)

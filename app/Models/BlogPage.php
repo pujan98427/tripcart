@@ -51,5 +51,10 @@ class BlogPage extends Model
             ->thenReturn()
             ->paginate(request()->input('perPage', 10));
     }
+
+    public function scopeFilterByUserAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));
+    }
 }
 
