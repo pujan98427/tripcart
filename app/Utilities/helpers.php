@@ -12,6 +12,15 @@ use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use Illuminate\Support\Str;
 
+if (!function_exists('storageOrigin')) {
+    function storageOrigin($origin = 'default', $userID = '')
+    {
+        $userID = $userID ? $userID : auth()->id();
+        $agencyID = userAgency('id');
+        return "agency-$agencyID/user-$userID-$origin";
+    }
+}
+
 if (!function_exists('issetVal')) {
     function issetVal($check, $field = '')
     {
@@ -110,7 +119,7 @@ if (!function_exists('agencyPaymentMethods')) {
 if (!function_exists('userAgency')) {
     function userAgency($field = '')
     {
-        if (Schema::hasTable('agencies')) {
+        if (auth()->check() && Schema::hasTable('agencies')) {
             $agency = auth()->user()->agency;
             if ($field) {
                 return $agency->$field;
