@@ -31,6 +31,11 @@ class Agency extends Model
         'custom_domain'
     ];
 
+    public function seo(): HasOne
+    {
+        return $this->hasOne(Seo::class);
+    }
+
     public function category(): HasOne
     {
         return $this->hasOne(TravelCategory::class);

@@ -59,7 +59,7 @@ class SeoController extends Controller
         if (!$seo) {
             return ApiResponse::error([], 'SEO not found');
         }
-        $seo->seoDetail()->updateOrCreate([
+        $seo->seoDetails()->updateOrCreate([
             'seo_page_type_id' => SeoPageType::where('identifier', $request->seo_page_type_identifier)->first()->id,
         ], [
             'title'       => $request->title,

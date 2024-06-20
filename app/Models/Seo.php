@@ -10,6 +10,7 @@ class Seo extends Model
 {
     protected $fillable = [
         'user_id',
+        'agency_id',
         'trip',
         'activity',
         'destination',
@@ -29,7 +30,12 @@ class Seo extends Model
         return $this->belongsTo(User::class);
     }
 
-    public function seoDetail(): HasMany
+    public function seo(): BelongsTo
+    {
+        return $this->belongsTo(Agency::class);
+    }
+
+    public function seoDetails(): HasMany
     {
         return $this->hasMany(SeoDetail::class);
     }

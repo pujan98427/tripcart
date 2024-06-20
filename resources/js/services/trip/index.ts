@@ -202,11 +202,6 @@ export async function getDestination(payload)
     return await Api().get("/trip/destinations", payload);
 }
 
-export async function getAgency()
-{
-    return await Api().get("/trip/destinations/get-agency");
-}
-
 export async function getDestinationBySlug(slug)
 {
     return await Api().get(`/trip/destinations/${slug}`);

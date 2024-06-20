@@ -27,15 +27,7 @@ class DestinationController extends Controller
     }
     public function index(Request $request): AnonymousResourceCollection
     {
-        return DestinationResource::collection(
-            TripDestination::query()
-                ->select(['id', 'name', 'slug', 'description', 'is_active','created_at','parent_id'])
-                ->with('galleries', 'childDestinations.galleries','parentDestination')
-                ->withCount('trips')
-                ->whereUserId(auth()->id())
-                ->orderBy('created_at','asc')
-                ->paginate($request->perPage)
-        );
+        return DestinationResource::collection(TripDestination::getFilteredDestinationList());
     }
 
     public function store(DestinationRequest $request): JsonResponse

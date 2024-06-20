@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\QueryFilters\SearchDestination;
 use Illuminate\Database\Eloquent\Casts\Attribute;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -11,6 +12,7 @@ use Illuminate\Database\Eloquent\Relations\HasMany;
 use Illuminate\Database\Eloquent\Relations\MorphMany;
 use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
+use Illuminate\Routing\Pipeline;
 
 class TripDestination extends Model
 {
@@ -28,6 +30,25 @@ class TripDestination extends Model
     public function getRouteKeyName(): string
     {
         return 'slug';
+    }
+
+    public static function getFilteredDestinationList()
+    {
+        $destinations =TripDestination::query()
+            ->select(['id', 'name', 'slug', 'description', 'is_active','created_at','parent_id'])
+            ->with('galleries', 'childDestinations.galleries','parentDestination')
+            ->withCount('trips')
+            ->whereUserId(auth()->id())
+            ->orderBy('created_at','asc');
+
+        return app(Pipeline::class)
+            ->send($destinations)
+            ->through([
+                SearchDestination::class,
+            ])
+            ->thenReturn()
+            ->paginate(request()->input('perPage', 10));
+
     }
 
     public function trips(): BelongsToMany

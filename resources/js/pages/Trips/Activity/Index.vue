@@ -33,6 +33,7 @@ import { useAuthStore } from "@/store/useAuthStore.ts";
 import RankSvg from "@/svgs/RankSvg.vue";
 import SearchField from "@/components/SearchField.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
+import { getAllActivities } from "@/services/activity";
 
 const toast = createToaster();
 const activities = ref<Array<any>>([]);
@@ -46,26 +47,41 @@ const authStore = useAuthStore();
 
 onMounted(() => {
   fetchActivities();
+  accountStore.dispatchGetAgencyProfile();
   fetchSeo();
 });
 
-const fetchActivities = (): void => {
-  axios
-    .get("/trip/activities", { params: filters.value })
-    .then((response: AxiosResponse) => {
-      if (response.data.data.length < 1 && filters.value.page > 1) {
-        filters.value.page = filters.value.page - 1;
-      } else {
-        activities.value = response.data;
-        totalActivities.value = response.data.meta.total;
-      }
-    })
-    .catch((error: AxiosError) => {
-      toast.error(error.response.data.message);
-    })
-    .finally(() => {
+const emptyMessage = ref({
+  title: "No activities available",
+});
+
+const fetchActivities = async() => {
+  try {
+    const response = await getAllActivities({ params: filters.value });
+    activities.value = response.data;
+
+    if (
+      filters.value.page != 1 &&
+      response.data.data.length < 1 &&
+      filters.value.search_activity.length > 0
+    ) {
+      loading.value = true;
+      filters.value.page = 1;
+    } else {
+      filters.value.page = response.data.meta.current_page;
       loading.value = false;
-    });
+    }
+  }catch (error) {
+    toast.error(error.response.data.message);
+  }finally {
+    loading.value = false;
+    if (
+      activities.value.data?.length < 1 &&
+      filters.value.search_activity.length > 0
+    ) {
+      emptyMessage.value.title = `${filters.value.search_activity} doesn't exist`;
+    }
+  }
 };
 
 const deleteActivity = (slug: string): void => {
@@ -91,7 +107,8 @@ const debounceFn = useDebounceFn(() => {
 }, 500);
 const filters = ref({
   perPage: 10,
-  page: 1
+  page: 1,
+  search_activity: ""
 });
 watch(
   filters,
@@ -269,7 +286,7 @@ function toggleActivitySetting() {
 function saveSetting() {
   const data = {
     title: seoData.value.detail_title,
-    description: JSON.stringify(seoData.value.detail_description),
+    description: seoData.value.detail_description,
     seo_page_type_identifier: "activity"
   };
   axios
@@ -319,7 +336,10 @@ const saveNote = (note) => {
             </div>
             <div class="flex items-center gap-4">
 
-              <SearchField class="max-w-[280px]" />
+              <SearchField class="max-w-[280px]"
+                           v-model="filters.search_activity"
+                           placeholder="Search Activities"
+              />
               <Button
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                 @click="addActivity"
@@ -337,8 +357,8 @@ const saveNote = (note) => {
           </div>
           <template v-else>
             <EmptyCase
-              v-if="activities.data.length < 1"
-              title="You don't have any activity  yet"
+              v-if="activities.data.length < 1 && !loading"
+              :title="emptyMessage.title"
             >
             </EmptyCase>
             <div
@@ -632,8 +652,14 @@ const saveNote = (note) => {
         </div>
 
         <div class="">
-          <label for="setting_description" class="text-sm font-medium text-base-90">Description</label>
-          <Editor :note="seoData.detail_description" @save-note="saveNote" />
+          <label for="setting_description" class="text-sm font-medium text-base-90">Activity</label>
+          <textarea
+            v-model="seoData.detail_description"
+            v-autoResize
+            rows="2"
+            class="mt-1.5 w-full border min-h-[92px] border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"
+            placeholder="Enter Description"></textarea>
+<!--          <Editor :note="seoData.detail_description" @save-note="saveNote" />-->
           <ValidationError :errors="validationErrors.description" />
         </div>
         <Button @click="saveSetting" class="bg-primary-100 text-white px-6 py-3 mt-8">Save</Button>
