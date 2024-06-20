@@ -2,7 +2,6 @@
 
 namespace Database\Seeders;
 
-use App\Models\Page;
 use App\Models\SeoPageType;
 use Illuminate\Database\Seeder;
 
@@ -21,9 +20,13 @@ class PageTypeSeeder extends Seeder
             [
                 'title'      => 'Activity',
                 'identifier' => 'activity',
+            ],
+            [
+                'title'      => 'Home Page',
+                'identifier' => 'home',
             ]
         ];
 
-        array_walk($pages, fn($page) => SeoPageType::create($page));
+        array_walk($pages, fn($page) => SeoPageType::updateOrCreate(['identifier' => $page["identifier"]], $page));
     }
 }

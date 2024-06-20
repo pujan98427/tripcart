@@ -13,6 +13,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         userBlockLayouts: ref([]),
         openSettingTab: false,
         openGlobalSettingTab: false,
+        openSeoSettingTab: false,
         showPageSettingTab: true,
         activeTab : null,
         settings : null,
