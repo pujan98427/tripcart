@@ -13,13 +13,13 @@
                         We regret to inform you that your TripCart website has been deleted due to the non-renewal of your subscription.
 
                     </div>
-                    <div class="mt-8">
+                    <div class="mt-4">
                         Despite multiple reminders, we did not receive a renewal payment, and as a result, your account and associated website have been permanently removed from our system.
                     </div>
-                    <div class="mt-8">
+                    <div class="mt-4">
                         If you wish to restore your website, please contact our support team at {{ $supportEmail }} within 48 hours. We will assist you with the available options.
                     </div>
-                    <div class="mt-8">
+                    <div class="mt-4">
                         We understand that this may be an inconvenience, and we are here to help you in any way we can. Thank you for your understanding.
                     </div>
                     <div class="mt-8">

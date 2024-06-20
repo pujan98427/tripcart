@@ -106,7 +106,7 @@ watch(
 <template>
     <div>
         <div class="flex items-center justify-between">
-            <h2 class="inline-flex text-2xl text-base-90 items-center gap-2">
+            <h2 class="inline-flex text-3xl text-base-90 items-center gap-2">
                 Team Members
             </h2>
 
@@ -129,7 +129,7 @@ watch(
                 <table class="w-full rounded-lg">
                     <thead class="w-full">
                     <tr class="rounded-t-2xl bg-base-10">
-                        <th class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs">
+                        <th class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">
                     <span class="inline-flex items-center">
                          <input
                              id="checkAllUsers"
@@ -145,10 +145,10 @@ watch(
                         <span class="inline-block transition-all"><ArrowDownSvg /></span>
                     </span>
                         </th>
-                        <th class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs">Email</th>
-                        <th class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs">Role</th>
-                        <th class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs">Date Added</th>
-                        <th class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-xs">Actions</th>
+                        <th class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm">Email</th>
+                        <th class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm">Role</th>
+                        <th class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm">Date Added</th>
+                        <th class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-sm">Actions</th>
                     </tr>
                     </thead>
                     <tbody class="w-full">

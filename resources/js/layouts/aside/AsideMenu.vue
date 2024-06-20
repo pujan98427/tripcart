@@ -29,7 +29,7 @@ const model = shallowRef([
             {
                 label: "Tour",
                 icon: TripSvg,
-                permission: "travel_admin | manage tours",
+                permission: "travel_admin | manage_tours",
                 items: [
                     {
                         label: "All Tours",
@@ -69,7 +69,7 @@ const model = shallowRef([
             {
                 label: "Tour Settings",
                 icon: SettingSvg,
-                permission: "travel_admin | manage tours",
+                permission: "travel_admin | manage_tours",
                 items: [
                     {
                         label: "SEO",
@@ -161,7 +161,7 @@ const model = shallowRef([
             {
                 label: "Pages",
                 icon:  FileCheckSvg,
-                permission: "manage pages | travel_admin",
+                permission: "manage_pages | travel_admin",
                 items: [
                     {
                         label: "All Pages",
@@ -180,7 +180,7 @@ const model = shallowRef([
             {
                 label: "Posts",
                 icon:  PinSvg,
-                permission: "manage posts | travel_admin",
+                permission: "manage_posts | travel_admin",
                 items: [
 
                     {

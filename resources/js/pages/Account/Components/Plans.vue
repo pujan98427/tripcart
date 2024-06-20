@@ -60,7 +60,7 @@ const CheckoutTo = (url) =>{
                     <span class="font-semibold">Your Plan</span>
                     <h3 class="mt-1 text-3xl">{{activePlan.title}}</h3>
                     <p class="mt-1 text-base-60" v-if="activePlan.is_expired">{{activePlan.days>0?`Expired ${activePlan.days} days ago`:'Expired'}}</p>
-                    <p class="mt-1 text-base-60" v-else>{{ activePlan.days }} days left</p>
+                    <p class="mt-1 text-base-60 text-sm" v-else>{{ activePlan.days }} days left</p>
                 </div>
                 <div class="border-b border-base-30"></div>
                 <div class="p-6">
@@ -79,7 +79,7 @@ const CheckoutTo = (url) =>{
                 <div class="p-6">
                     <span class="font-semibold">Next Bill</span>
                     <h3 class="mt-1 text-3xl">{{ activePlan.next_bill_amount }}</h3>
-                    <p class="mt-1 text-base-60">on {{ activePlan.next_bill_date }}</p>
+                    <p class="mt-1 text-base-60 text-sm">on {{ activePlan.next_bill_date }}</p>
                 </div>
                 <div class="border-b border-base-30"></div>
                 <div class="p-6">
@@ -129,7 +129,7 @@ const CheckoutTo = (url) =>{
                         <p class="text-sm mt-1" :class="plans.length-1===index ? '' : 'text-base-80'">{{ plan?.description }}</p>
                         <div class="inline-flex items-stretch mt-6">
                             <span class="inline-block mr-2" :class="plans.length-1===index ? '' : 'text-base-50'">$</span>
-                            <strong class="text-[60px] leading-[60px]">{{ isYearlyPlan?plan.annual_charge:plan.monthly_charge }}</strong>
+                            <strong class="text-[64px] leading-[64px]">{{ isYearlyPlan?plan.annual_charge:plan.monthly_charge }}</strong>
                             <span class="text-sm ml-2 self-end" :class="plans.length-1===index ? '' : 'text-base-80'">/ {{ isYearlyPlan?'year':'month' }}</span>
                         </div>
                         <div class="border-b border-base-30 my-6"></div>

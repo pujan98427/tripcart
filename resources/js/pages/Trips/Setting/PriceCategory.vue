@@ -174,7 +174,7 @@ function orderCategories(): void {
                             <thead class="w-full">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-xs"
+                                        class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-[14px]"
                                     >
                                         <span
                                             class="align-middle inline-flex items-center gap-1 cursor-pointer"
@@ -196,7 +196,7 @@ function orderCategories(): void {
                                         class="px-6 py-3 border-b border-base-20"
                                     ></th>
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 w-24 text-base-70 font-medium text-xs text-center"
+                                        class="px-6 py-3 border-b border-base-20 w-24 text-base-70 font-medium text-[14px] text-center"
                                     >
                                         Action
                                     </th>
