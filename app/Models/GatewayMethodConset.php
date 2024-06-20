@@ -9,9 +9,9 @@ use Illuminate\Database\Eloquent\Relations\HasOne;
 class GatewayMethodConset extends Model
 {
     use HasFactory;
-    protected $fillable = ['default_payment_gateway_id', 'gateway_method_ids', 'privacy_consent', 'terms_condition_page_id', 'is_default'];
+    protected $fillable = ['agency_id','default_payment_gateway_id', 'gateway_methods', 'privacy_consent', 'terms_condition_page_id', 'is_default'];
     protected $casts = [
-        'gateway_method_ids' => 'array',
+        'gateway_methods' => 'array',
     ];
     public function termsConditionPage(): HasOne
     {

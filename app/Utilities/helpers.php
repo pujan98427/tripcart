@@ -3,7 +3,10 @@
 use App\Http\Resources\AgencySubscriptionResource;
 use App\Models\Agency;
 use App\Models\AgencySubscription;
+use App\Models\GatewayMethod;
+use App\Models\GatewayMethodConset;
 use Carbon\Carbon;
+use Illuminate\Auth\Access\Gate;
 use Illuminate\Support\Facades\Schema;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
@@ -91,6 +94,16 @@ if (!function_exists('agency')) {
             }
             return $agency;
         }
+    }
+}
+
+if (!function_exists('agencyPaymentMethods')) {
+    function agencyPaymentMethods()
+    {
+        if ($methodSlugs = optional(agency()->defaultGatewayMethodConset)->gateway_methods) {
+            return GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->get(['name', 'slug', 'icon']);
+        }
+        return [];
     }
 }
 

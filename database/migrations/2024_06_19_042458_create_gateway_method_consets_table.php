@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('gateway_method_consets', function (Blueprint $table) {
             $table->id();
             $table->unsignedBigInteger('default_payment_gateway_id');
-            $table->text('gateway_method_ids');
+            $table->text('gateway_methods');
             $table->text('privacy_consent')->nullable();
             $table->unsignedBigInteger('terms_condition_page_id')->nullable();
             $table->boolean('is_default')->default(false);

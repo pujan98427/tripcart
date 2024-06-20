@@ -29,7 +29,7 @@ class GatewayMethodConsetResource extends JsonResource
                 'name' => $this->name,
                 'type' => $this->type,
             ],
-            'gateway_methods' => optional($this->consent)->gateway_method_ids??[],
+            'gateway_methods' => optional($this->consent)->gateway_methods??[],
             'privacy_consent' => optional($this->consent)->privacy_consent,
             'terms_condition_page' => $termsConditionPage,
             'is_default' => optional($this->consent)->is_default,

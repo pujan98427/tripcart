@@ -11,6 +11,7 @@ class Footer extends Component
 {
     public $pageToRender="footer_default";
     public $copyrightMessage = 'Copyright © 2024-2025';
+    public $paymentGateways = [];
     public $showPaymentGateways = true;
     public $style_settings = null;
     public $backgroundColor = 'rgb(16, 31, 55)';
@@ -32,7 +33,8 @@ class Footer extends Component
         $this->copyrightMessage = $layout_settings?$layout_settings[0]->value:null;
         //replace the {current_year} with the current year
         $this->copyrightMessage = str_replace('{current_year}', date('Y'), $this->copyrightMessage);
-        $this->showPaymentGateways = $layout_settings?$layout_settings[1]->value:null;
+        $this->paymentGateways = agencyPaymentMethods();
+        $this->showPaymentGateways = $this->paymentGateways?true:false;
         //convert background color from hex to rgb
         $this->backgroundColor = $this->style_settings?$this->hexToRgb($this->style_settings[0]->value):'rgb(48, 55, 79)';
         $this->textColor = $this->style_settings?$this->hexToRgb($this->style_settings[1]->value):'rgb(255, 255, 255)';
@@ -44,6 +46,7 @@ class Footer extends Component
             [
                 'backgroundColor' => $this->backgroundColor,
                 'textColor' => $this->textColor,
+                'paymentGateways' => $this->paymentGateways,
                 'showPaymentGateways' => $this->showPaymentGateways,
                 'copyrightMessage'=>$this->copyrightMessage,
                 'style_settings'=>$this->style_settings

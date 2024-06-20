@@ -41,10 +41,13 @@ class PaymentGatewayMethodRepository
                     $page_id = $page->id;
                 }
                 GatewayMethodConset::updateOrCreate(
-                    ['default_payment_gateway_id' => $default_payment_gateway_id],
+                    [
+                        'agency_id'=>userAgency('id'),
+                        'default_payment_gateway_id' => $default_payment_gateway_id
+                    ],
                     [
                         'privacy_consent' => $data['privacy_consent'],
-                        'gateway_method_ids' => $data['gateway_methods'],
+                        'gateway_methods' => $data['gateway_methods'],
                         'is_default' => true,
                         'terms_condition_page_id' => $page_id
                     ]
