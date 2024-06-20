@@ -648,7 +648,6 @@ const saveNote = (note) => {
 
         <div class="">
           <label for="setting_description" class="text-sm font-medium text-base-90">Description</label>
-<!--          <Editor v-model="seoData.description" />-->
           <Editor :note="seoData.detail_description" @save-note="saveNote" />
           <ValidationError :errors="validationErrors.description" />
         </div>
