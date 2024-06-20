@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Repositories;
 
+use App\Models\BlogPage;
 use App\Models\GatewayMethod;
 use App\Models\GatewayMethodConset;
+use App\Models\Page;
 use App\Models\PaymentGateway;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Log;
@@ -21,18 +23,22 @@ class PaymentGatewayMethodRepository
     public function activePaymentGateways(): Collection
     {
         return PaymentGateway::query()
-            ->with('consent.paymentGateway')
+            ->with('consent.termsConditionPage')
             ->where('is_active', true)
             ->get();
+    }
+    public function pages(): Collection
+    {
+        return BlogPage::query()->get(['title', 'slug']);
     }
     public function consentStore(array $data): bool
     {
         try {
-            if (issetVal($data['default_gateway']['type']) && $defaultGateway = PaymentGateway::where('type', $data['default_gateway'])->first()) {
+            if (issetVal($data['default_gateway']['type']) && $defaultGateway = PaymentGateway::where('type', $data['default_gateway']['type'])->first()) {
                 $default_payment_gateway_id = $defaultGateway->id;
-                $payment_gateway_id = NULL;
-                if (issetVal($data['payment_gateway']['type']) && $consentGateway = PaymentGateway::where('type', $data['payment_gateway'])->first()) {
-                    $payment_gateway_id = $consentGateway->id;
+                $page_id = NULL;
+                if (issetVal($data['terms_condition_page'],'slug') && $page = BlogPage::where('slug', $data['terms_condition_page']['slug'])->first()) {
+                    $page_id = $page->id;
                 }
                 GatewayMethodConset::updateOrCreate(
                     ['default_payment_gateway_id' => $default_payment_gateway_id],
@@ -40,7 +46,7 @@ class PaymentGatewayMethodRepository
                         'privacy_consent' => $data['privacy_consent'],
                         'gateway_method_ids' => $data['gateway_methods'],
                         'is_default' => true,
-                        'payment_gateway_id' => $payment_gateway_id
+                        'terms_condition_page_id' => $page_id
                     ]
                 );
                 GatewayMethodConset::where('default_payment_gateway_id', '!=', $default_payment_gateway_id)->update(['is_default' => false]);

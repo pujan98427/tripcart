@@ -26,7 +26,7 @@ class GatewayMethodSeeder extends Seeder
                 'name'=>'Visa', 'slug'=>'visa', 'icon'=>'images/payment/visa.png', 'is_active'=>true, 'sort_order'=>2
             ],
             [
-                'name'=>'American Express', 'slug'=>'american-express', 'icon'=>'images/payment/mastercard.png', 'is_active'=>true, 'sort_order'=>3
+                'name'=>'American Express', 'slug'=>'american-express', 'icon'=>'images/payment/americanExpress.png', 'is_active'=>true, 'sort_order'=>3
             ],
             [
                 'name'=>'Discover', 'slug'=>'discover', 'icon'=>'images/payment/Discover.png', 'is_active'=>true, 'sort_order'=>4

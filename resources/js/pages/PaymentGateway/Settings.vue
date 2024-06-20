@@ -20,6 +20,7 @@ const toast = createToaster();
 const paymentGateways = ref<Array<any>>([]);
 const paymentGatewayOptions = ref<Array<any>>([]);
 const gatewayMethods = ref<Array<any>>([]);
+const pages = ref<Array<any>>([]);
 
 onMounted(() => {
     fetchGatewayMethods();
@@ -44,6 +45,7 @@ const fetchGatewayMethods = async (): void => {
             }
         }
         gatewayMethods.value = gatewayMethodResponse?.data?.data?.payment_gateway_methods;    
+        pages.value = gatewayMethodResponse?.data?.data?.pages;    
     } catch (error) {
         toast.error(error.response.data.message);
     } finally {
@@ -134,11 +136,11 @@ watch(
             <div class="flex-1 ">
                     
                     <v-select
-                        v-model="gatewayMethodConsent.payment_gateway"
-                        :options="paymentGatewayOptions"
-                        label="name"
+                        v-model="gatewayMethodConsent.terms_condition_page"
+                        :options="pages"
+                        label="title"
                         class="max-w-[355px] w-full"
-                        track-by="id"
+                        track-by="slug"
                         :clearable="false"
                         :searchable="false"
                     />

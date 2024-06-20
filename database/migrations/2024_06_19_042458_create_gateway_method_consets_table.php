@@ -12,14 +12,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::create('gateway_method_consets', function (Blueprint $table) {
-            $table->id(); 
-            $table->unsignedBigInteger('default_payment_gateway_id');             
+            $table->id();
+            $table->unsignedBigInteger('default_payment_gateway_id');
             $table->text('gateway_method_ids');
             $table->text('privacy_consent')->nullable();
-            $table->foreignId('payment_gateway_id')->nullable()->constrained()->onDelete('cascade');
+            $table->unsignedBigInteger('terms_condition_page_id')->nullable();
             $table->boolean('is_default')->default(false);
             $table->timestamps();
             $table->foreign('default_payment_gateway_id')->references('id')->on('payment_gateways');
+            $table->foreign('terms_condition_page_id')->references('id')->on('blog_pages');
         });
     }
 

@@ -17,7 +17,7 @@ class GatewayConsentRequest extends FormRequest
             'default_gateway' => ['required'],
             'gateway_methods' => ['nullable'],
             'privacy_consent' => ['nullable'],
-            'payment_gateway' => ['nullable'],
+            'terms_condition_page' => ['nullable'],
         ];
     }
 }

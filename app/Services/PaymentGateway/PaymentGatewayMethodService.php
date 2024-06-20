@@ -21,6 +21,10 @@ class PaymentGatewayMethodService
     {
         return $this->gatewayMethodRepository->activePaymentGateways();
     }
+    public function pages(): Collection
+    {
+        return $this->gatewayMethodRepository->pages();
+    }
 
     public function consentStore(array $data): bool
     {

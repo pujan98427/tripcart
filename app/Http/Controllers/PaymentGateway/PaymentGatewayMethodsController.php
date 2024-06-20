@@ -20,6 +20,7 @@ class PaymentGatewayMethodsController extends Controller
     {
         return ApiResponse::success(
             [
+                'pages' => $this->gatewayMethodService->pages(),
                 'payment_gateways' => GatewayMethodConsetResource::collection($this->gatewayMethodService->activePaymentGateways())->resolve(),
                 'payment_gateway_methods' => PaymentGatewayMethodResource::collection($this->gatewayMethodService->findAll())->resolve()
             ]

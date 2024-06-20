@@ -17,11 +17,11 @@ class GatewayMethodConsetResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $paymentGateway = [];
-        if (optional($this->consent)->paymentGateway) {
-            $paymentGateway = [
-                'name' => optional($this->consent)->paymentGateway->name,
-                'type' => optional($this->consent)->paymentGateway->type,
+        $termsConditionPage = [];
+        if (optional($this->consent)->termsConditionPage) {
+            $termsConditionPage = [
+                'title' => optional($this->consent)->termsConditionPage->title,
+                'slug' => optional($this->consent)->termsConditionPage->slug,
             ];
         }
         return [
@@ -29,9 +29,9 @@ class GatewayMethodConsetResource extends JsonResource
                 'name' => $this->name,
                 'type' => $this->type,
             ],
-            'gateway_methods' => optional($this->consent)->gateway_method_ids,
+            'gateway_methods' => optional($this->consent)->gateway_method_ids??[],
             'privacy_consent' => optional($this->consent)->privacy_consent,
-            'payment_gateway' => $paymentGateway,
+            'terms_condition_page' => $termsConditionPage,
             'is_default' => optional($this->consent)->is_default,
         ];
     }

@@ -13,7 +13,7 @@ export const useGatewayStore = defineStore("useGatewayStore", () => {
         default_gateway: {},
         gateway_methods: [],
         privacy_consent: "",
-        payment_gateway: {},
+        terms_condition_page: {},
     });
 
     const gatewayModal = ref({
