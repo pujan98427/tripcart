@@ -24,11 +24,60 @@ class SetterService
         static::$bookingAccounting = collect();
 
         foreach ($categories as $category) {
+            // logic to check if group discount is available or not
+            $filteredDatePrice = static::$tripDatePrice
+            ->filter(fn ($price) => $price->trip_price_category_id === (int) $category['category'])
+            ->first();
+            $filteredTripPrice = static::$tripPrice
+                ->filter(fn ($price) => $price->trip_price_category_id === (int) $category['category'])
+                ->first();
+            $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $filteredDatePrice->selling_price;
+
+            if (!$filteredDatePrice->has_group_discount) {
+                if ($filteredDatePrice->selling_price === $filteredTripPrice->selling_price) {
+                    if ($filteredTripPrice->groupDiscounts->count()) {
+                        foreach ($filteredTripPrice->groupDiscounts as $discount) {
+                            if ((int) $category['quantity'] >= $discount->min_person && $discount->max_person === null) {
+                                $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
+                            } else if ((int) $category['quantity'] >= $discount->min_person && (int) $category['quantity'] <= $discount->max_person) {
+                                $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
+                            } else {
+                                $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $filteredDatePrice->selling_price;
+                            }
+                        }
+                    }
+                } else {
+                    $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $filteredDatePrice->selling_price;
+                    if ($filteredTripPrice->groupDiscounts->count()) {
+                        foreach ($filteredTripPrice->groupDiscounts as $discount) {
+                            if ((int) $category['quantity'] >= $discount->min_person && $discount->max_person === null) {
+                                $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
+                            } else if ((int) $category['quantity'] >= $discount->min_person && (int) $category['quantity'] <= $discount->max_person) {
+                                $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
+                            } else {
+                                $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $filteredDatePrice->selling_price;
+                            }
+                        }
+                    }
+                }
+            }
+
+            if ($filteredDatePrice->groupDiscounts->count()) {
+                foreach ($filteredDatePrice->groupDiscounts as $discount) {
+                    if ((int) $category['quantity'] >= $discount->min_person && $discount->max_person === null) {
+                        $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
+                    } else if ((int) $category['quantity'] >= $discount->min_person && (int) $category['quantity'] <= $discount->max_person) {
+                        $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
+                    } else {
+                        $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
+                    }
+                }
+            }
             static::$bookingAccounting->push([
                 'accountable_id' => (int) $category['category'],
                 'accountable_type' => TripPriceCategory::class,
                 'base_price' => $category['price'],
-                'discount_amount' => $category['categoryDiscountAmount'],
+                'discount_amount' => $discountAmount,
                 'quantity' => (int) $category['quantity']
             ]);
         }

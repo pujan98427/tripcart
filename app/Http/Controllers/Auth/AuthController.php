@@ -10,9 +10,10 @@ use App\Http\Resources\User\AgencyResource;
 use App\Http\Resources\User\PermissionResource;
 use App\Http\Resources\User\UserPaginatedResource;
 use App\Http\Resources\User\PublicUserResource;
-use App\Mail\ResetPassword;
-use App\Mail\ResetPasswordAdminMail;
 use App\Models\PasswordReset;
+use App\Notifications\AgencyDeletedNotification;
+use App\Notifications\UserAddedNotification;
+use App\Notifications\UserJoinedNotification;
 use App\Response\ApiResponse;
 use App\Http\Requests\PasswordUpdateRequest;
 use App\Http\Resources\InitialUserResource;
@@ -26,7 +27,6 @@ use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
-use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Password;
@@ -120,10 +120,17 @@ class AuthController extends Controller
             return ApiResponse::error([], 'Unauthorized Action.', 403);
         }
         try{
-            if ($request->security_key === $agency->title) {
+            if (strtolower($request->security_key) === strtolower($agency->title)) {
                 //delete account
                 $user = User::findOrFail($authUser->id);
-                $user->delete();
+//                $user->delete();
+
+                /*
+                 * Send agency site deleted email to admin
+                 */
+                $feedBackUrl = "https://travel-saas2.codewingsaas.com/trip/cart/dashboard";
+                $user->notify(new AgencyDeletedNotification($feedBackUrl));
+
                 return ApiResponse::success([], 'Account deleted successfully.', 200);
             }
             return ApiResponse::error([], 'Security text mismatch.', 422);
@@ -234,7 +241,7 @@ class AuthController extends Controller
                 $reset->email = $user->email;
                 $reset->token = $token;
                 $reset->save();
-                Mail::to($user->email)->send(new ResetPassword($authUser, $user, $agency, $url));
+                $user->notify(new UserAddedNotification($authUser, $user, $agency, $url));
             }
 
             return ApiResponse::successObject($userData, $returnMessage, 200);
@@ -284,7 +291,8 @@ class AuthController extends Controller
             /*
              * Get new user's roles
              */
-            $permissionName = $user->getPermissionNames()->toArray();
+            $permissions = $user->getPermissionNames()->toArray();
+            $permissionName = $this->resolvePermissionName($permissions);
             $roles = '';
             if ($permissionName){
                 $roles = implode(', ', $permissionName);
@@ -294,7 +302,7 @@ class AuthController extends Controller
             $admin = User::find($agency->user_id);
 
             // Send email to admin
-            Mail::to($user->email)->send(new ResetPasswordAdminMail($admin, $user, $roles));
+            $admin->notify(new UserJoinedNotification($admin, $user, $roles));
 
             /*
              * Authenticate user and redirect to dashboard
@@ -305,6 +313,29 @@ class AuthController extends Controller
         }catch (ModelNotFoundException|\Exception $exception) {
             return back()->withErrors(['email' => 'Invalid Credentials'])->onlyInput('email');
         }
+    }
+
+    private function resolvePermissionName($permissionName): array
+    {
+        $permission = [];
+        foreach ($permissionName as $name){
+            switch ($name) {
+                case 'manage_tours':
+                    $name = 'Manage Tours';
+                    break;
+                case 'manage_posts':
+                    $name = 'Manage Posts';
+                    break;
+                case 'manage_pages':
+                    $name = 'Manage Pages';
+                    break;
+                default:
+                    $name = '';
+                    break;
+            }
+            $permission[] = $name;
+        }
+        return $permission;
     }
 
     public function listAgencyUsers(Request $request): JsonResponse

@@ -1,0 +1,20 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
+class GatewayMethodConset extends Model
+{
+    use HasFactory;
+    protected $fillable = ['agency_id','default_payment_gateway_id', 'gateway_methods', 'privacy_consent', 'terms_condition_page_id', 'is_default'];
+    protected $casts = [
+        'gateway_methods' => 'array',
+    ];
+    public function termsConditionPage(): HasOne
+    {
+        return $this->hasOne(BlogPage::class, 'id', 'terms_condition_page_id')->where('agency_id', userAgency('id'));
+    }
+}
