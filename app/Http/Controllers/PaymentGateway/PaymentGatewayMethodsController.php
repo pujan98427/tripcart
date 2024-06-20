@@ -30,7 +30,16 @@ class PaymentGatewayMethodsController extends Controller
     public function consentStore(GatewayConsentRequest $request): JsonResponse
     {
         if ($this->gatewayMethodService->consentStore($request->validated())) {
-            return ApiResponse::success([], 'Payment gateway method saved successfully');
+            return ApiResponse::success([], 'Payment method saved successfully');
+        }
+
+        return ApiResponse::error([], 'Something went wrong. Please try again.');
+    }
+    
+    public function arrangement(Request $request): JsonResponse
+    {
+        if ($this->gatewayMethodService->arrangement($request->all())) {
+            return ApiResponse::success([], 'Payment method arranged successfully');
         }
 
         return ApiResponse::error([], 'Something went wrong. Please try again.');

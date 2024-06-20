@@ -30,4 +30,9 @@ class PaymentGatewayMethodService
     {
         return $this->gatewayMethodRepository->consentStore($data);        
     }
+    
+    public function arrangement(array $data): bool
+    {
+        return $this->gatewayMethodRepository->arrangement($data);        
+    }
 }

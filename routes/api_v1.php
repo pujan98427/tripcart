@@ -199,6 +199,7 @@ Route::middleware('auth:sanctum')->group(function () {
         ->as('methods.')
         ->group(function () {
             Route::get('/', 'index')->name('index');
+            Route::post('/arrangement', 'arrangement')->name('arrangement');
             Route::post('/consent', 'consentStore')->name('consent.store');
         });
         Route::get('/', 'index')->name('index');

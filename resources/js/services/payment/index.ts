@@ -6,6 +6,9 @@ export async function getPaymentGateways() {
 export async function paymentGatewayMethods() {
     return await Api().get("/payment-gateways/methods");
 }
+export async function arrangePaymentGatewayMethods(payload = {}) {
+    return await Api().post("/payment-gateways/methods/arrangement", { ...payload });
+}
 export async function gatewayMethodConsentSave(payload = {}) {
     return await Api().post("/payment-gateways/methods/consent", { ...payload });
 }

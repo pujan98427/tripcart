@@ -5,7 +5,7 @@ import CheckBox from "@/components/CheckBox.vue";
 import Input from "@/components/Input.vue";
 import DragSvg from "@/svgs/DragSvg.vue";
 import { onMounted, ref, watch } from "vue";
-import { paymentGatewayMethods, gatewayMethodConsentSave} from "@/services/payment";
+import { paymentGatewayMethods, gatewayMethodConsentSave, arrangePaymentGatewayMethods} from "@/services/payment";
 import { createToaster } from "@/toast";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
@@ -67,6 +67,24 @@ const saveSetting = async (): void => {
     }
 };
 
+
+const arrangePaymentMethods = async (event: any): void => {
+    const slugToIndex = gatewayMethods.value.reduce((acc, method, index) => {
+            acc[method.slug] = index;
+            return acc;
+    }, {});
+
+    loading.value = true;
+    try {
+        const response = await arrangePaymentGatewayMethods(slugToIndex);
+        toast.success(response?.data?.message);
+    } catch (error) {
+        toast.error(error.response.data.message);
+    } finally {
+        loading.value = false;
+    }
+};
+
 watch(
     () => gatewayMethodConsent.value.default_gateway,
     (default_gateway) => {
@@ -117,6 +135,7 @@ watch(
                         item-key="id"
                         @end="drag = false"
                         @start="drag = true"
+                        @update="arrangePaymentMethods"
                         class="space-y-4"
                     >
                     <template #item="{ element: gatewayMethod, methodIndex }"  >
