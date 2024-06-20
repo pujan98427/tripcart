@@ -22,8 +22,8 @@
      :is(.trip-exclude, .trip-includes) :is(ol,ul) li::before{
         -webkit-mask-size:contain;
         mask-size:contain;
-        width: 1.25rem;
-        height: 1.25rem;
+        width: 1.25em;
+        height: 1.25em;
         content: '';
         position: absolute;
         top:16px;

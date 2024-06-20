@@ -463,7 +463,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
 
         <form @submit.prevent="createTripExtraService">
             <v-select
-                class="w-full max-w-[448px] text-xs"
+                class="w-full max-w-[448px] text-[12px]"
                 :options="extraService"
                 clearable
                 select-on-tab
@@ -480,7 +480,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                     >
                         <button
                             type="button"
-                            class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
+                            class="text-primary-100 font-normal text-[14px] hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
                             @click="createExtraServiceModal"
                         >
                             Add New add-ons
@@ -496,7 +496,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                     <thead class="w-full">
                         <tr class="rounded-t-2xl bg-base-10">
                             <th
-                                class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-xs"
+                                class="px-6 py-3 border-b border-base-20 text-left text-base-70 font-medium text-[14px]"
                             >
                                 <span
                                     class="align-middle inline-flex items-center gap-1 cursor-pointer"
@@ -510,7 +510,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                             </th>
 
                             <th
-                                class="px-6 py-3 border-b border-base-20 w-24 text-base-70 font-medium text-xs text-right"
+                                class="px-6 py-3 border-b border-base-20 w-24 text-base-70 font-medium text-[14px] text-right"
                             >
                                 Action
                             </th>
@@ -518,7 +518,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                     </thead>
                     <tbody class="w-full">
                         <tr
-                            class="border-b border-light last:border-b-0"
+                            class="border-b border-base-20 last:border-b-0"
                             v-for="(
                                 service, index
                             ) in extraServiceWithItems.extraServices"
@@ -627,7 +627,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         Uploads
                                     </th>
                                 <th
-                                    class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
+                                    class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
                                 >
                                     <span
                                         class="align-middle inline-flex items-center gap-1"
@@ -635,19 +635,19 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                     </span>
                                 </th>
                                 <th
-                                    class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                    class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
                                 >
                                     Price <span v-if="currency.length > 0">({{currency}})</span>
                                 </th>
 
                                 <th
-                                    class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                    class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
                                 >
                                     Description
                                 </th>
 
                                 <th
-                                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
+                                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
                                 >
                                     Actions
                                 </th>
@@ -659,7 +659,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                 :key="index"
                             >
                                 <tr
-                                    class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                    class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                                 >
                                 <td class="px-6 py-4 text-sm">
                                         <div class="w-16 h-16 overflow-hidden group rounded-lg relative" v-if="service?.image">
@@ -682,13 +682,12 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 </div>
                                     </td>
                                     <td
-                                        class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                        class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-[14px] text-base-100 text-left align-middle"
                                     >
                                         <textarea
-                                            class="XtraTitle openInput resize-none text-sm font-medium pt-5 w-full"
+                                            class="XtraTitle openInput resize-none font-medium pt-5 w-full"
                                             placeholder="Title here"
                                             v-model="service.title"
-                                            v-autoResize
                                         ></textarea>
                                         <ValidationError
                                             :errors="
@@ -697,10 +696,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         />
                                     </td>
 
-                                    <td class="px-6 py-4 text-sm">
+                                    <td class="px-6 py-4 text-[14px]">
                                         <input
                                             type="text"
-                                            class="openInput text-sm font-medium"
+                                            class="openInput font-medium"
                                             placeholder="250"
                                             v-model="service.price"
                                             v-numericOnly
@@ -712,7 +711,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         />
                                     </td>
 
-                                    <td class="px-6 py-4 text-sm">
+                                    <td class="px-6 py-4 text-[14px]">
                                         <textarea
                                             v-model="service.description"
                                             class="w-full border p-2"
@@ -748,7 +747,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                     </table>
                 </div>
                 <ButtonOutline
-                    class="py-[7px] px-6 mt-6"
+                    class="py-[11px] px-6 mt-6"
                     @click="addExtraService"
                 >
                     <AddSvg />
@@ -758,7 +757,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                 <div class="border-t border-base-20 mb-6 mt-6"></div>
 
                 <div class="flex gap-4 mt-6">
-                    <Button type="submit" class="py-[7px] px-6"> Save</Button>
+                    <Button type="submit" class="py-[11px] px-6"> Save</Button>
                 </div>
             </form>
         </Modal>
@@ -804,7 +803,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                         Uploads
                                                     </th>
                                                     <th
-                                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
+                                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
                                                     >
                                                         <span
                                                             class="align-middle inline-flex items-center gap-1"
@@ -812,19 +811,19 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                         </span>
                                                     </th>
                                                     <th
-                                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
                                                     >
                                                         Price <span v-if="currency.length > 0">({{currency}})</span>
                                                     </th>
 
                                                     <th
-                                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
                                                     >
                                                         Description
                                                     </th>
 
                                                     <th
-                                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
+                                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
                                                     >
                                                         Actions
                                                     </th>
@@ -838,7 +837,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                     :key="index"
                                                 >
                                                     <tr
-                                                        class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                                        class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                                                     >
                                                     <td class="px-6 py-4 text-sm">
                                                         <div class="w-16 h-16 overflow-hidden group rounded-lg relative" v-if="service?.image">
@@ -861,14 +860,13 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                                 </div>
                                                     </td>
                                                         <td
-                                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-[14px] text-base-100 text-left align-middle"
                                                         >
                                                             <textarea
                                                                 type="text"
-                                                                class="XtraTitle openInput resize-none text-sm font-medium pt-5"
+                                                                class="XtraTitle openInput resize-none  font-medium pt-5"
                                                                 placeholder="Title here"
                                                                 v-model="service.title"
-                                                                v-autoResize
                                                             ></textarea>
                                                             <ValidationError
                                                                 :errors="
@@ -877,10 +875,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                             />
                                                         </td>
 
-                                                        <td class="px-6 py-4 text-sm">
+                                                        <td class="px-6 py-4 text-[14px]">
                                                             <input
                                                                 type="text"
-                                                                class="openInput text-sm font-medium"
+                                                                class="openInput font-medium"
                                                                 placeholder="250"
                                                                 v-model="service.price"
                                                                 v-numericOnly
@@ -892,7 +890,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                             />
                                                         </td>
 
-                                                        <td class="px-6 py-4 text-sm">
+                                                        <td class="px-6 py-4 text-[14px]">
                                                             <textarea
                                                                 v-model="service.description"
                                                                 class="w-full border p-2"
@@ -928,7 +926,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         </table>
                                     </div>
                                     <ButtonOutline
-                                        class="py-[7px] px-6 mt-6"
+                                        class="py-[11px] px-6 mt-6"
                                         @click="addEditExtraService"
                                     >
                                         Add More Options
@@ -937,7 +935,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                     <div class="border-t border-base-20 mb-6 mt-6"></div>
 
                                     <div class="flex gap-4 mt-6">
-                                        <Button type="submit" class="py-[7px] px-6"> Save</Button>
+                                        <Button type="submit" class="py-[11px] px-6"> Save</Button>
                                     </div>
                                 </form>
                             </Modal>

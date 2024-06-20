@@ -22,16 +22,17 @@ class PageSeoSettingRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'seoable_id' => ['required', 'numeric'],
-            'seoable_type' => ['required', 'string'],
-            'title' => ['nullable', 'string', 'max:255'],
-            'description' => ['nullable', 'string'],
-            'index' => ['boolean'],
-            'no_index' => ['boolean'],
-            'no_follow' => ['boolean'],
-            'no_archive' => ['boolean'],
+            'seoable_id'     => ['required', 'numeric'],
+            'agency_id'      => ['required', 'numeric'],
+            'seoable_type'   => ['required', 'string'],
+            'title'          => ['nullable', 'string', 'max:255'],
+            'description'    => ['nullable', 'string'],
+            'index'          => ['boolean'],
+            'no_index'       => ['boolean'],
+            'no_follow'      => ['boolean'],
+            'no_archive'     => ['boolean'],
             'no_image_index' => ['boolean'],
-            'no_snippet' => ['boolean'],
+            'no_snippet'     => ['boolean'],
         ];
     }
 }

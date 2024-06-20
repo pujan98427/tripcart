@@ -50,7 +50,7 @@ async function deleteNavigation(slug){
                     <div class="flex gap-8">
                         <div class="basis-[325px]">
                             <h3 class="text-lg">Menus</h3>
-                            <p class="mt-2">
+                            <p class="mt-2 text-lg">
                                 Menus, or link lists, help your customers
                                 navigate around your travel website.
                             </p>
@@ -61,7 +61,7 @@ async function deleteNavigation(slug){
                                     <thead class="w-full">
                                         <tr class="rounded-t-2xl bg-base-10">
                                             <th
-                                                class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
+                                                class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
                                             >
                                                 <span
                                                     class="align-middle inline-flex items-center gap-1"
@@ -72,12 +72,12 @@ async function deleteNavigation(slug){
                                                 </span>
                                             </th>
                                             <th
-                                                class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                                class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
                                             >
                                                 Menu items
                                             </th>
                                             <th
-                                                class="px-6 py-3 border-b max-w-[461px] text-right border-base-20 text-base-70 font-medium text-xs"
+                                                class="px-6 py-3 border-b max-w-[461px] text-right border-base-20 text-base-70 font-medium text-sm"
                                             >
                                                 Action
                                             </th>
@@ -90,7 +90,7 @@ async function deleteNavigation(slug){
                                         >
                                             <tr
                                                 v-if="navigations.length"
-                                                class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                                class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                                                 v-for="(
                                                     navigation, index
                                                 ) in navigations"
@@ -143,7 +143,7 @@ async function deleteNavigation(slug){
 
                                             <tr
                                                 v-else
-                                                class="bg-base-150 rounded-2xl border-light border-b-0"
+                                                class="bg-base-150 rounded-2xl border-base-20 border-b-0"
                                             >
                                                 <td
                                                     class="px-6 py-4 text-sm text-center"

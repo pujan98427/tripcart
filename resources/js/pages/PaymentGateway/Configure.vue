@@ -134,15 +134,15 @@ const cancelDelete = (): void => {
                                             v-if="!passwordTypePassword[index]"
                                             @click="passwordTypePassword[index] = !passwordTypePassword[index]"
                                         >
-                                    <EyeSvg class="stroke-base-50 w-5" />
-                                </span>
+                                            <EyeSvg class="stroke-base-50 w-5" />
+                                        </span>
                                         <span
                                             class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer"
                                             @click="passwordTypePassword[index] = !passwordTypePassword[index]"
                                             v-else
                                         >
-                                    <EyeOffSvg class="stroke-base-50 w-5" />
-                                </span>
+                                            <EyeOffSvg class="stroke-base-50 w-5" />
+                                        </span>
                                     </div>
 
                                     <ValidationError :errors="validationErrors[credential.field_name]"/>

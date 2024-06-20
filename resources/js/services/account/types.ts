@@ -1,6 +1,6 @@
 export type Profile = {
     id: number|null;
-    username: string | null;
+    slug: string | null;
     name: string | null;
     first_name: string | null;
     last_name: string | null;
@@ -25,21 +25,38 @@ export type Profile = {
     created_at: string | null;
     updated_at: string | null;
     user_type: string | null;
+    is_subscribed: boolean | null;
+    is_active: boolean | null;
+    agency: Agency | null;
+    timezone: Timezone | null;
 }
 
-export type UpdateProfileValidation = {
-    username?: Array<string>;
-    first_name?: Array<string>;
-    last_name?: Array<string>;
-    email?: Array<string>;
-    avatar?: Array<string>;
-    bio?: Array<string>;
-    facebook_link?: Array<string>;
-    instagram_link?: Array<string>;
-    twitter_link?: Array<string>;
-    linkedin_link?: Array<string>;
-    youtube_link?: Array<string>;
-    timezone?: Array<string>;
+export type PublicProfile = {
+    id: number|null;
+    username: string | null;
+    name: string | null;
+    first_name: string | null;
+    last_name: string | null;
+    avatar: string | null;
+    email: string | null;
+    phone: string | null;
+    bio: string | null;
+    designation: string | null;
+    facebook_link: string | null;
+    instagram_link: string | null;
+    twitter_link: string | null;
+    linkedin_link: string | null;
+    youtube_link: string | null;
+    created_at: string | null;
+}
+
+export type Timezone = {
+    id: number|null;
+    text: string|null;
+    value: string|null;
+    abbr: string|null;
+    offset: string|null;
+    isdst: string|null;
 }
 
 export type Agency = {
@@ -48,20 +65,32 @@ export type Agency = {
     title?: string|null;
     description?: string|null;
     travel_category_id?: number|null;
-    custom_domain?: string|null;
-    currency?: string|null;
     domain?: string|null;
     has_custom_domain?: boolean|null;
+    custom_domain?: string|null;
     country_id?: number|null;
-    phone_code?: string|null;
-    phone_number?: string|null;
+    currency?: string|null;
     address1?: string|null;
     address2?: string|null;
     city?: string|null;
     state?: string|null;
     zipcode?: string|null;
-    created_at?: string|null;
-    updated_at?: string|null;
+    phone_code?: string|null;
+    phone_number?: string|null;
+    country?: Country|null;
+}
+
+export type Country = {
+    id: number|null;
+    name: string|null;
+    iso2: string|null;
+    iso3: string|null;
+    phone_code: string|null;
+    currency: string|null;
+    currency_symbol: string|null;
+    tld: string|null;
+    native: string|null;
+    flag_emoji: string|null;
 }
 
 export type UpdateAgencyValidation = {
@@ -99,4 +128,19 @@ export type ListRequestPayload = {
     page: Number,
     filter: String,
     perPage: Number
+}
+
+export type UpdateProfileValidation = {
+    username?: Array<string>;
+    first_name?: Array<string>;
+    last_name?: Array<string>;
+    email?: Array<string>;
+    avatar?: Array<string>;
+    bio?: Array<string>;
+    facebook_link?: Array<string>;
+    instagram_link?: Array<string>;
+    twitter_link?: Array<string>;
+    linkedin_link?: Array<string>;
+    youtube_link?: Array<string>;
+    timezone?: Array<string>;
 }

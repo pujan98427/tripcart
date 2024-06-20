@@ -1,0 +1,39 @@
+<?php
+
+namespace App\Http\Resources\User;
+
+use App\Enums\UserType;
+use App\Http\Resources\TimezoneResource;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Storage;
+
+class PublicUserResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            'id' => $this->id,
+            'username' => $this->username,
+            'name' => $this->first_name . ' ' . $this->last_name,
+            'first_name' => $this->first_name,
+            'last_name' => $this->last_name,
+            'avatar' => $this->avatar ? Storage::url($this->avatar) : null,
+            'email' => $this->email,
+            'phone' => $this->phone,
+            'bio' => $this->bio,
+            'designation' => $this->designation,
+            'facebook_link' => $this->facebook_link,
+            'instagram_link' => $this->instagram_link,
+            'twitter_link' => $this->twitter_link,
+            'linkedin_link' => $this->linkedin_link,
+            'youtube_link' => $this->youtube_link,
+            'created_at' => $this->created_at->format('d M Y'),
+        ];
+    }
+}

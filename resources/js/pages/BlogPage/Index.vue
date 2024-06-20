@@ -197,7 +197,7 @@ async function fetchPages() {
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="flex items-center justify-between">
                         <h2
-                            class="inline-flex text-2xl text-base-90 items-center gap-2"
+                            class="inline-flex text-3xl text-base-90 items-center gap-2"
                         >
                             Pages
                         </h2>
@@ -232,7 +232,7 @@ async function fetchPages() {
                             <thead class="w-full">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
+                                        class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
                                     >
                                         <span class="inline-flex items-center">
                                             <input
@@ -260,17 +260,17 @@ async function fetchPages() {
                                         </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
                                     >
                                         Status
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
                                     >
                                         Date Added
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-xs"
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-sm"
                                     >
                                         Actions
                                     </th>
@@ -282,7 +282,7 @@ async function fetchPages() {
                                     :key="index"
                                 >
                                     <tr
-                                        class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                        class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                                     >
                                         <td
                                             class="px-6 py-4 tablet-md:min-w-[300px] tablet-md:max-w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
@@ -326,7 +326,7 @@ async function fetchPages() {
                                             </span>
                                         </td>
 
-                                        <td class="px-6 py-4 text-sm">
+                                        <td class="px-6 py-4">
                                             <span
                                                 v-if="page.published"
                                                 class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"

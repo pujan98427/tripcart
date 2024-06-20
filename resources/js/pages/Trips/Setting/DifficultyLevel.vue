@@ -165,7 +165,7 @@ const computeIcon = (label): void => {
                             <thead class="w-full">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-xs"
+                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
                                     >
                                         <span
                                             class="align-middle inline-flex items-center gap-1"
@@ -176,18 +176,18 @@ const computeIcon = (label): void => {
                                         </span>
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-xs"
+                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
                                     >
                                         Icon
                                     </th>
                                     <th
-                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-xs lg:w-[450px]"
+                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px] lg:w-[450px]"
                                     >
                                         Description
                                     </th>
 
                                     <th
-                                        class="px-6 py-3 border-b border-base-20 w-24 text-base-70 font-medium text-xs text-center"
+                                        class="px-6 py-3 border-b border-base-20 w-24 text-base-70 font-medium text-[14px] text-center"
                                     >
                                         Action
                                     </th>
@@ -201,7 +201,7 @@ const computeIcon = (label): void => {
                                             difficultyLevel, index
                                         ) in difficultyLevelDatas"
                                         :key="index"
-                                        class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                        class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                                     >
                                         <td
                                             class="px-6 py-4 max-w-[208px] font-medium text-sm text-base-100 text-left align-middle"
@@ -222,7 +222,7 @@ const computeIcon = (label): void => {
                                         <td class="px-6 py-4 text-sm">
                                             <v-select
                                                 :options="selectDifficultyIcon"
-                                                class="w-full text-sm min-w-[230px]"
+                                                class="w-full min-w-[230px]"
                                                 v-model="difficultyLevel.icon"
                                                 clearable
                                                 select-on-tab

@@ -6,6 +6,7 @@ use App\Enums\PaymentGatewayCredentialFieldKeyType;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
 
 class PaymentGatewayCredentialField extends Model
 {
@@ -17,9 +18,12 @@ class PaymentGatewayCredentialField extends Model
     {
         return $this->belongsTo(PaymentGateway::class);
     }
-
-    public function userPaymentGatewayCredentials(): HasMany
+    public function credentialFields(): HasMany
     {
-        return $this->hasMany(UserPaymentGatewayCredential::class);
+        return $this->hasMany(PaymentGatewayCredentialField::class);
+    }
+    public function credential(): HasOne
+    {
+        return $this->hasOne(UserPaymentGatewayCredential::class);
     }
 }

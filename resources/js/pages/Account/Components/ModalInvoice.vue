@@ -149,7 +149,7 @@ async function getInvoice() {
                             </thead>
                             <tbody class="w-full">
                                 <tr
-                                    class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                    class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                                 >
                                     <td
                                         class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
@@ -186,7 +186,7 @@ async function getInvoice() {
                             <span class="">Total Tax</span>
                             <span>{{ invoice.plan.tax }}</span>
                         </div>
-                        <div class="separator my-4 border-t border-light"></div>
+                        <div class="separator my-4 border-t border-base-20"></div>
                         <div
                             class="flex items-center gap-4 justify-between text-base-500"
                         >

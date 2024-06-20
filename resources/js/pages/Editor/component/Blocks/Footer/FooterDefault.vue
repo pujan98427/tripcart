@@ -1,4 +1,6 @@
 <script lang="ts" setup>
+import { getAgencyPaymentGateways } from "@/services/editor";
+import { onMounted, ref } from "vue";
 
 interface PropsInterface {
     name: string;
@@ -11,6 +13,12 @@ interface Styles {
     backgroundColor: string;
     textColor: string;
 }
+interface PaymentGateway {
+    name: string;
+    icon: string;
+    slug: string;
+}
+const paymentGateways = ref<Array<PaymentGateway>>([]);
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: "Default Section",
     index: 0,
@@ -39,6 +47,18 @@ const replaceToken = (str: string) => {
     //replace {curent_year} with current year
     return str.replace("{current_year}", new Date().getFullYear().toString());
 };
+const getPaymentGateways = async () => {
+    try{
+        const response = await getAgencyPaymentGateways();
+        paymentGateways.value = response.data;
+    }catch (error) {
+        console.log(error);
+    }
+}
+
+onMounted(() => {
+    getPaymentGateways();
+});
 </script>
 <template>
     <component :is="'style'">
@@ -54,8 +74,8 @@ const replaceToken = (str: string) => {
                 <p class='footer-credit' v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">{{ replaceToken(props.layout_settings[0].value) }}</p>
                 <div class="payment-support flex items-center justify-center gap-4 font-semibold" v-if="(props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true)">
                     <span class="">We Accept:</span>
-                    <figure class="">
-                        <img alt="" src="/images/payByCard.png">
+                    <figure class="" v-for="(payment_gateway,index) in paymentGateways" :key="index">
+                        <img :alt="payment_gateway.name" :src="'/'+payment_gateway.icon">
                     </figure>
                 </div>
             </div>

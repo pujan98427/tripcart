@@ -27,13 +27,7 @@ class ActivityController extends Controller
 
     public function index(Request $request): AnonymousResourceCollection
     {
-        return ActivityResource::collection(TripActivity::query()
-            ->select(['id', 'name', 'slug', 'is_active', 'description'])
-            ->with('galleries')
-            ->withCount('trips')
-            ->whereUserId(auth()->id())
-            ->latest()
-            ->paginate($request->perPage));
+        return ActivityResource::collection(TripActivity::filteredActivityList());
     }
 
     public function store(ActivityRequest $request): JsonResponse
@@ -42,7 +36,6 @@ class ActivityController extends Controller
         if (!$request->filled('slug')) {
             $validatedData['slug'] = Str::slugify(TripActivity::class, $validatedData['name']);
         }
-//        $validatedData['slug'] = Str::slugify(TripActivity::class, $validatedData['name']);
 
         if ($request->has('slug')) {
             $userActivitySlugs = TripActivity::where('user_id', auth()->id())->pluck('slug')->toArray();
