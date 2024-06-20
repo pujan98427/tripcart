@@ -14,12 +14,15 @@ import { email, minLength } from '@vuelidate/validators';
 import { requiredWithCustomMessage } from '@/helpers/validatorHelper';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import EyeOffSvg from '@/svgs/EyeOffSvg.vue';
+import { createToaster } from "@/toast";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 const router = useRouter();
 
 let passwordTypePassword = ref(true);
 let confirmTypePassword = ref(true);
 const loading = ref(false);
+const toast = createToaster();
 
 const passwordType = computed(() => {
     return passwordTypePassword.value ? 'password' : 'text';
@@ -87,24 +90,29 @@ const registerSubmit = async (): Promise<void> => {
             .get('/sanctum/csrf-cookie')
             .then((response: AxiosResponse) => {
                 axios({
-                        method:'post',
-                        url:'register',
-                        baseURL: '/',
-                        data: credentials,
-                    })
+                    method:'post',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                    },
+                    url:'register',
+                    baseURL: '/',
+                    data: credentials,
+                })
                     .then((res: AxiosResponse) => {
+                        toast.success('Account created successfully. Please verify your email.');
                         router.push({ name: 'verify-email' });
                     })
                     .catch((err: AxiosError) => {
                         if (err.response?.status === 422) {
                             errorMessage.value = err.response.data.errors;
                         }
+                    })
+                    .finally(() => {
+                        loading.value = false;
                     });
             })
             .catch((error: AxiosError) => {
-            })
-            .finally(() => {
-                loading.value = false;
             });
     }
 };
@@ -123,7 +131,7 @@ const registerSubmit = async (): Promise<void> => {
                         <label
                             class="font-medium text-base-100 text-sm mb-2 inline-block"
                             for=""
-                            >First Name</label
+                        >First Name</label
                         >
                         <Input
                             type="text"
@@ -141,7 +149,7 @@ const registerSubmit = async (): Promise<void> => {
                         <label
                             class="font-medium text-base-100 text-sm mb-2 inline-block"
                             for=""
-                            >Last Name</label
+                        >Last Name</label
                         >
                         <Input
                             type="text"
@@ -157,7 +165,7 @@ const registerSubmit = async (): Promise<void> => {
                     <label
                         class="font-medium text-base-100 text-sm mb-2 inline-block"
                         for=""
-                        >Email</label
+                    >Email</label
                     >
                     <Input
                         type="email"
@@ -173,7 +181,7 @@ const registerSubmit = async (): Promise<void> => {
                     <label
                         class="font-medium text-base-100 text-sm mb-2 inline-block"
                         for=""
-                        >Password</label
+                    >Password</label
                     >
                     <div class="relative">
                         <Input
@@ -211,7 +219,7 @@ const registerSubmit = async (): Promise<void> => {
                     <label
                         class="font-medium text-base-100 text-sm mb-2 inline-block"
                         for=""
-                        >Confirm Password</label
+                    >Confirm Password</label
                     >
                     <div class="relative">
                         <Input
@@ -249,10 +257,7 @@ const registerSubmit = async (): Promise<void> => {
                         :disabled="loading"
                     >
                         <span class="inline-block align-middle mr-2 h-5 w-5">
-                            <SpinnerSvg
-                                class="animate-spin"
-                                v-if="loading !== false"
-                            />
+                            <spinner-svg1 v-if="loading" class="mr-1 mt-0.5"/>
                         </span>
                         Create an account
                     </Button>
@@ -262,13 +267,13 @@ const registerSubmit = async (): Promise<void> => {
             <div class="mt-6">
                 <p class="text-base-50 font-medium text-sm">
                     <span
-                        >By creating an account, you agree to our
+                    >By creating an account, you agree to our
                         <a
                             class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100"
                             href=""
                             target="_blank"
                             rel="noopener noreferrer"
-                            >Terms and Conditions</a
+                        >Terms and Conditions</a
                         >
                         and
                         <a
@@ -276,7 +281,7 @@ const registerSubmit = async (): Promise<void> => {
                             href=""
                             target="_blank"
                             rel="noopener noreferrer"
-                            >Privacy Policy</a
+                        >Privacy Policy</a
                         >.
                     </span>
                 </p>
