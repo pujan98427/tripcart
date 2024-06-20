@@ -39,13 +39,7 @@ class PaymentGatewayCredentialFieldSeeder extends Seeder
                 'label' => 'Secret key',
                 'field_name' => 'secretKey',
                 'key_type' => PaymentGatewayCredentialFieldKeyType::SECRET
-            ],
-            [
-                'payment_gateway_id' => PaymentGateway::query()->whereType(PaymentGatewayType::BANK_TRANSFER)->value('id'),
-                'label' => 'Payment Details',
-                'field_name' => 'payment_details',
-                'key_type' => PaymentGatewayCredentialFieldKeyType::PUBLIC
-            ],
+            ]
         ];
 
         array_walk(
