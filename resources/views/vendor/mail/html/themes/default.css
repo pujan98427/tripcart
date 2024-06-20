@@ -316,40 +316,40 @@ img {
         text-decoration-line: none;
     }
     .px-4 {
-        padding-left: 1rem
+        padding-left: 1em
             /* 16px */
         ;
-        padding-right: 1rem
+        padding-right: 1em
             /* 16px */
         ;
     }
 
     .p-8 {
-        padding: 2rem
+        padding: 2em
             /* 32px */
         ;
     }
 
     .px-6 {
-        padding-left: 1.5rem
+        padding-left: 1.5em
             /* 24px */
         ;
-        padding-right: 1.5rem
+        padding-right: 1.5em
             /* 24px */
         ;
     }
 
     .py-8 {
-        padding-top: 2rem
+        padding-top: 2em
             /* 32px */
         ;
-        padding-bottom: 2rem
+        padding-bottom: 2em
             /* 32px */
         ;
     }
 
     .p-4 {
-        padding: 1rem
+        padding: 1em
             /* 16px */
         ;
     }
@@ -367,35 +367,35 @@ img {
     }
 
     .mt-6 {
-        margin-top: 1.5rem
+        margin-top: 1.5em
             /* 24px */
         ;
     }
 
     .mb-8 {
-        margin-bottom: 2rem
+        margin-bottom: 2em
             /* 32px */
         ;
     }
 
     .mt-4 {
-        margin-top: 1rem
+        margin-top: 1em
             /* 16px */
         ;
     }
 
     .mt-5 {
-        margin-top: 1.25rem
+        margin-top: 1.25em
             /* 20px */
         ;
     }
     .my-6 {
-        margin-top: 1.5rem/* 24px */;
-        margin-bottom: 1.5rem/* 24px */;
+        margin-top: 1.5em/* 24px */;
+        margin-bottom: 1.5em/* 24px */;
     }
 
     .mb-6 {
-        margin-bottom: 1.5rem
+        margin-bottom: 1.5em
             /* 24px */
         ;
     }
@@ -406,28 +406,28 @@ img {
     }
 
     .my-8 {
-        margin-top: 2rem
+        margin-top: 2em
             /* 32px */
         ;
-        margin-bottom: 2rem
+        margin-bottom: 2em
             /* 32px */
         ;
     }
 
     .mt-1 {
-        margin-top: 0.25rem
+        margin-top: 0.25em
             /* 4px */
         ;
     }
 
     .mt-2 {
-        margin-top: 0.5rem
+        margin-top: 0.5em
             /* 8px */
         ;
     }
 
     .mt-3 {
-        margin-top: 0.75rem ;
+        margin-top: 0.75em ;
     }
 
     .bg-[rgb(var(--white-color))] {
@@ -439,7 +439,7 @@ img {
     }
 
     .rounded-2xl {
-        border-radius: 1rem
+        border-radius: 1em
             /* 16px */
         ;
     }
@@ -473,67 +473,67 @@ img {
     }
 
     .text-6xl {
-        font-size: clamp(1.75rem
+        font-size: clamp(1.75em
                 /* 28px */
-                , 0.7896rem
+                , 0.7896em
                 /* 12.6336px */
-                + 2.0033vw, 2.5rem
+                + 2.0033vw, 2.5em
                 /* 40px */
             );
         line-height: 1.4;
     }
 
     .text-2xl {
-        font-size: clamp(1.25rem
+        font-size: clamp(1.25em
                 /* 20px */
-                , calc(1.25rem
+                , calc(1.25em
                     /* 20px */
-                    + ((1vw - 7.68px) * 0.1736)), 1.375rem
+                    + ((1vw - 7.68px) * 0.1736)), 1.375em
                 /* 22px */
             );
         line-height: 1.2;
     }
 
     .text-lg {
-        font-size: 1.125rem
+        font-size: 1.125em
             /* 18px */
         ;
         line-height: 1.6;
     }
 
     .text-xl {
-        font-size: 1.25rem
+        font-size: 1.25em
             /* 20px */
         ;
         line-height: 1.6;
     }
     .mr-3 {
-        margin-right: 0.75rem/* 12px */;
+        margin-right: 0.75em/* 12px */;
     }
 
     .space-y-4> :not([hidden])~ :not([hidden]) {
         --tw-space-y-reverse: 0;
-        margin-top: calc(1rem
+        margin-top: calc(1em
                 /* 16px */
                 * calc(1 - var(--tw-space-y-reverse)));
-        margin-bottom: calc(1rem
+        margin-bottom: calc(1em
                 /* 16px */
                 * var(--tw-space-y-reverse));
     }
 
     .space-y-6> :not([hidden])~ :not([hidden]) {
         --tw-space-y-reverse: 0;
-        margin-top: calc(1.5rem
+        margin-top: calc(1.5em
                 /* 24px */
                 * calc(1 - var(--tw-space-y-reverse)));
-        margin-bottom: calc(1.5rem
+        margin-bottom: calc(1.5em
                 /* 24px */
                 * var(--tw-space-y-reverse));
     }
     .space-x-6 > :not([hidden]) ~ :not([hidden]) {
         --tw-space-x-reverse: 0;
-        margin-right: calc(1.5rem/* 24px */ * var(--tw-space-x-reverse));
-        margin-left: calc(1.5rem/* 24px */ * calc(1 - var(--tw-space-x-reverse)));
+        margin-right: calc(1.5em/* 24px */ * var(--tw-space-x-reverse));
+        margin-left: calc(1.5em/* 24px */ * calc(1 - var(--tw-space-x-reverse)));
     }
     .flex {
         display: flex;
@@ -544,22 +544,18 @@ img {
     }
 
     .rounded-lg {
-        border-radius: 0.5rem;
+        border-radius: 0.5em;
     }
 
     .leading-\[1\.5\] {
         line-height: 1.5;
     }
 
-    .text-[rgb(var(--primary-color-100))] {
-        color: #2A85FF;
-    }
-
     .py-2\.5 {
-        padding-top: 0.625rem
-            /* 10px */
+        padding-top: 0.625em
+            /* 10px */      
         ;
-        padding-bottom: 0.625rem
+        padding-bottom: 0.625em
             /* 10px */
         ;
     }

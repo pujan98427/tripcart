@@ -61,10 +61,12 @@
                             <input placeholder="DD" type="number"
                                    name="person[{{ $loop->index }}][dob_day]"
                                    form="checkout-form"
+                                   max="31"
                                    class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                             <input placeholder="MM" type="number"
                                    name="person[{{ $loop->index }}][dob_month]"
                                    form="checkout-form"
+                                   max="12"
                                    class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                             <input placeholder="YYYY" type="number"
                                    name="person[{{ $loop->index }}][dob_year]"

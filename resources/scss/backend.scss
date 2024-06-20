@@ -1,5 +1,5 @@
 body {
-    @apply text-base bg-white font-normal text-base-100;
+    @apply  bg-white font-normal text-base-100;
     font-family: var(--tripCart-fontFamily, "Inter", "sans-serif");
 }
 
@@ -230,7 +230,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 }
 
 .vs__dropdown-toggle .vs__search::placeholder {
-    @apply text-sm;
+    font-size: 14px;
 }
 
 .vs__search,
@@ -258,7 +258,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     border: 0 !important;
     padding: 3px 8px !important;
     line-height: 1.2 !important;
-    margin: 7px 0.25rem !important;
+    margin: 7px 0.25em !important;
     display: inline-flex;
     font-size: inherit !important;
 
@@ -300,7 +300,8 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     @apply overflow-x-hidden shadow-8;
 
     li {
-        @apply font-medium text-sm p-4;
+        @apply font-medium  p-4;
+        font-size: inherit !important;
 
         &:not(:last-child) {
             @apply border-b border-base-20;

@@ -588,7 +588,7 @@ function goBack(): void {
                 </div>
               </div>
               <!-- Add-ons Details -->
-              <div class="mt-12">
+              <div class="mt-12" v-if="add_ons.length > 0">
                 <h3 class="text-xl">Add-ons Details</h3>
 
                 <div

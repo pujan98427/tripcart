@@ -55,23 +55,30 @@ trait CheckoutTraits
 
                 if ($tripPrice->trip_price_category_id === $id && $tripPrice->groupDiscounts->count() > 0) {
                     $count = $this->travellerDetail[$id];
-
-                    $isDiscountLastIndex = $tripPrice->groupDiscounts->count() - 1;
-                    foreach ($tripPrice->groupDiscounts as $index => $discount) {
-                        if ($isDiscountLastIndex === $index && $discount->min_person <= $count && $discount->max_person === null) {
-                            foreach ($this->initialPriceForReference as $index => $value) {
-                                if ($value['category'] === $id) {
-                                    $this->initialPriceForReference[$index]['selling_price'] = $discount->price;
+                        $isDiscountLastIndex = $tripPrice->groupDiscounts->count() - 1;
+                        foreach ($tripPrice->groupDiscounts as $index => $discount) {
+                            if ($isDiscountLastIndex === $index && $discount->min_person <= $count && $discount->max_person === null) {
+                                foreach ($this->initialPriceForReference as $index => $value) {
+                                    if ($tripPrice->selling_price === $this->dateWithPrice->prices[$index]->selling_price) {
+                                        if ($value['category'] === $id) {
+                                            $this->initialPriceForReference[$index]['selling_price'] = $discount->price;
+                                        }
+                                    }else{
+                                        $this->initialPriceForReference[$index]['selling_price'] =  $this->dateWithPrice->prices[$index]->selling_price;
+                                    }
                                 }
-                            }
-                        } else if ($discount->min_person <= $count && $count <= $discount->max_person) {
-                            foreach ($this->initialPriceForReference as $index => $value) {
-                                if ($value['category'] === $id) {
-                                    $this->initialPriceForReference[$index]['selling_price'] = $discount->price;
+                            } else if ($discount->min_person <= $count && $count <= $discount->max_person) {
+                                foreach ($this->initialPriceForReference as $index => $value) {
+                                    if ($tripPrice->selling_price === $this->dateWithPrice->prices[$index]->selling_price) {
+                                        if ($value['category'] === $id) {
+                                            $this->initialPriceForReference[$index]['selling_price'] = $discount->price;
+                                        }
+                                    }else{
+                                        $this->initialPriceForReference[$index]['selling_price'] =  $this->dateWithPrice->prices[$index]->selling_price;
+                                    }
                                 }
                             }
                         }
-                    }
                 }
             }
         }

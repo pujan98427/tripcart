@@ -130,7 +130,7 @@ async function handleDateFilter(date, type) {
                                 </p>
                                 <h2 class="text-5xl mt-4">{{ records.total_bookings }}</h2>
                                 <p
-                                    class="inline-flex item-center gap-2 text-base-60 mt-2"
+                                    class="inline-flex item-center gap-2 text-base-60 mt-2 text-sm"
                                 >
                                     <span
                                         v-if="records.booking_difference > 0"
@@ -144,7 +144,7 @@ async function handleDateFilter(date, type) {
                                     >
                                     <span
                                         v-else
-                                        class="inline-flex items-center gap-1 text-alert-red"
+                                        class="inline-flex items-center gap-1 text-alert-red text-sm"
                                     ><TrendUpSvg class="rotate-180"/> {{ records.booking_difference }}%</span
                                     >
                                     vs last month
@@ -164,7 +164,7 @@ async function handleDateFilter(date, type) {
                                 </p>
                                 <h2 class="text-5xl mt-4">{{ records.completed_tours }}</h2>
                                 <p
-                                    class="inline-flex item-center gap-2 text-base-60 mt-2"
+                                    class="inline-flex item-center gap-2 text-base-60 mt-2 text-sm"
                                 >
                                     <span
                                         v-if="records.completed_tours_difference > 0"
@@ -196,7 +196,7 @@ async function handleDateFilter(date, type) {
                                 <p class="text-sm font-medium">Booking Value</p>
                                 <h2 class="text-5xl mt-4">${{ records.booking_value }}</h2>
                                 <p
-                                    class="inline-flex item-center gap-2 text-base-60 mt-2"
+                                    class="inline-flex item-center gap-2 text-base-60 mt-2 text-sm"
                                 >
                                     <span
                                         v-if="records.booking_value_difference > 0"

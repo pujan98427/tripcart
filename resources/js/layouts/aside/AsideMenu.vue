@@ -220,7 +220,7 @@ const model = shallowRef([
     ></div>
     <aside class="d-menu min-w-[282px] w-[282px] bg-[#EEF4F9] fixed top-0 z-[9998]">
         <div class="h-screen overflow-y-auto small-scroll">
-            <ul class="py-28 pb-10 d-menu-list mx-4">
+            <ul class="py-28 pb-10 d-menu-list mx-4 text-sm">
                 <template v-for="(item, i) in model" :key="item">
                     <app-menu-item
                         v-if="!item.separator"
