@@ -31,6 +31,8 @@ const fetchGatewayMethods = async (): void => {
     try {
         const gatewayMethodResponse = await paymentGatewayMethods();
         paymentGateways.value = gatewayMethodResponse?.data?.data?.payment_gateways;  
+        pages.value = gatewayMethodResponse?.data?.data?.pages;    
+
         if(paymentGateways){
             paymentGatewayOptions.value  = paymentGateways.value.map((gateway: any) => {
                 return {
@@ -43,10 +45,16 @@ const fetchGatewayMethods = async (): void => {
             ));
             if(defaultGateway){
                 gatewayMethodConsent.value =  {...defaultGateway};
+            }else{
+                const defaultPage = pages.value.find(page => (
+                    page.slug == 'terms-conditions'
+                ));   
+                if(defaultPage){
+                    gatewayMethodConsent.value.terms_condition_page = {...defaultPage};
+                }
             }
         }
         gatewayMethods.value = gatewayMethodResponse?.data?.data?.payment_gateway_methods;    
-        pages.value = gatewayMethodResponse?.data?.data?.pages;    
     } catch (error) {
         toast.error(error.response.data.message);
     } finally {
