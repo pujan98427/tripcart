@@ -16,6 +16,7 @@ class SeoResource extends JsonResource
     public function toArray(Request $request): array
     {
         $data = [
+            'id'                     => $this->id,
             'trip'                   => $this->trip,
             'destination'            => $this->destination,
             'activity'               => $this->activity,
@@ -35,12 +36,12 @@ class SeoResource extends JsonResource
             $seoDetail = SeoDetail::query()
                 ->join("seo_page_types", "seo_page_types.id", "=", "seo_details.seo_page_type_id")
                 ->where("seo_id", $this->id)
-                ->where("seo_page_types.identifier", request("seoDetailFor"))
+                ->where("seo_page_types.identifier", request("seoPageTypeIdentifier"))
                 ->select("seo_details.id", "seo_details.title", "seo_details.description")
                 ->first();
 
-            $data['title']       = $seoDetail->title ?? null;
-            $data['description'] = $seoDetail->description ?? null;
+            $data['detail_title']       = $seoDetail->title ?? null;
+            $data['detail_description'] = json_decode($seoDetail->description ?? null, true);
         }
 
         return $data;

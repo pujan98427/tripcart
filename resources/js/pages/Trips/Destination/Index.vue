@@ -251,9 +251,10 @@ interface ValidationErrorsInterface {
   title: Array<string>;
   description: Array<string>;
 }
+
 const validationErrors = ref<ValidationErrorsInterface>({
   title: [],
-  description: [],
+  description: []
 });
 
 function toggleDestinationSetting() {
@@ -262,11 +263,12 @@ function toggleDestinationSetting() {
 
 function saveSetting() {
   const data = {
-    title: seoData.value.title,
-    description: seoData.value.description,
+    title: seoData.value.detail_title,
+    description: JSON.stringify(seoData.value.detail_description),
+    seo_page_type_identifier: "destination"
   };
   axios
-    .post("/seo/destination", data)
+    .put("/seo/detail", data)
     .then((response: AxiosResponse) => {
       toast.success("SEO settings saved successfully");
       showDestinationSetting.value = false;
@@ -276,6 +278,10 @@ function saveSetting() {
       validationErrors.value = error.response.data.errors;
     });
 }
+
+const saveNote = (note) => {
+  seoData.value.detail_description = note;
+};
 
 </script>
 
@@ -633,20 +639,21 @@ function saveSetting() {
       @closeModal="toggleDestinationSetting"
       title="Destination Settings"
     >
-      <div class="flex flex-col gap-4">
-        <div class="flex items-center gap-4">
-          <div class="flex-1">
-            <label for="setting_title" class="text-sm font-medium text-base-90">Page Title</label>
-            <Input v-model="seoData.title" type="text" class="mt-1.5" placeholder="Enter Page Title" />
-            <ValidationError :errors="validationErrors.title" />
-          </div>
-          <div class="flex-1">
-            <label for="setting_description" class="text-sm font-medium text-base-90">Description</label>
-            <Editor v-model="seoData.description" />
-            <ValidationError :errors="validationErrors.description" />
-          </div>
-          <Button @click="saveSetting" class="bg-primary-100 text-white px-6 py-3 mt-8">Save</Button>
+      <div class="space-y-6">
+        <div class="">
+          <label for="setting_title" class="text-sm font-medium text-base-90">Page Title</label>
+          <Input v-model="seoData.detail_title" type="text" class="mt-1.5" placeholder="Enter Page Title" />
+          <ValidationError :errors="validationErrors.title" />
         </div>
+
+        <div class="">
+          <label for="setting_description" class="text-sm font-medium text-base-90">Description</label>
+<!--          <Editor v-model="seoData.description" />-->
+          <Editor :note="seoData.detail_description" @save-note="saveNote" />
+          <ValidationError :errors="validationErrors.description" />
+        </div>
+        <Button @click="saveSetting" class="bg-primary-100 text-white px-6 py-3 mt-8">Save</Button>
+
       </div>
     </Modal>
     <select-file ref="seoImage" title="Featured Image" @file-selected="selectThisImage" />

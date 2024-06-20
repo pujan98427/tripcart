@@ -7,6 +7,7 @@ use Illuminate\Database\Eloquent\Model;
 
 class SeoDetail extends Model
 {
+    protected $fillable = ['title', 'description', 'seo_page_type_id', 'seo_id'];
     use HasFactory;
 
     public function seo()

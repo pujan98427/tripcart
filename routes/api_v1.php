@@ -5,28 +5,28 @@ use App\Http\Controllers\Auth\AuthController;
 use App\Http\Controllers\Billing\BillingController;
 use App\Http\Controllers\Billing\InvoiceController;
 use App\Http\Controllers\Block\BlockController;
+use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BrevoController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DifficultyController;
+use App\Http\Controllers\Email\EmailSequenceGlobalController;
 use App\Http\Controllers\EmailIntegrationController;
 use App\Http\Controllers\EmailNotificationController;
 use App\Http\Controllers\ExtraServiceController;
 use App\Http\Controllers\ExtraServiceItemController;
+use App\Http\Controllers\FeatureController;
+use App\Http\Controllers\FeatureRedirectionController;
 use App\Http\Controllers\FileController;
 use App\Http\Controllers\Frontend\AgencyNavigationController;
 use App\Http\Controllers\GalleryController;
+use App\Http\Controllers\GlobalSettingController;
 use App\Http\Controllers\Page\PageController;
 use App\Http\Controllers\PageSeoSetting\PageSeoSettingController;
 use App\Http\Controllers\PageSocialSeoSetting\PageSocialSeoSettingController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
 use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
-use App\Http\Controllers\Blog\PageController as BlogPageController;
-use App\Http\Controllers\GlobalSettingController;
-use App\Http\Controllers\Email\EmailSequenceGlobalController;
-use App\Http\Controllers\FeatureController;
-use App\Http\Controllers\FeatureRedirectionController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayMethodsController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
@@ -34,25 +34,22 @@ use App\Http\Controllers\SmtpController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Travel\PriceCategoryController;
-use App\Http\Controllers\Trip\{
-  ActivityController,
-  DateController as TripDateController,
-  DestinationController,
-  FaqController,
-  GlobalTripInfoController,
-  IncludeExcludeController,
-  ItineraryController,
-  MapController,
-  PriceController,
-  TripCloneController,
-  TripController,
-  TripInfoController
-};
+use App\Http\Controllers\Trip\{ActivityController,
+    DateController as TripDateController,
+    DestinationController,
+    FaqController,
+    GlobalTripInfoController,
+    IncludeExcludeController,
+    ItineraryController,
+    MapController,
+    PriceController,
+    TripCloneController,
+    TripController,
+    TripInfoController};
 use App\Http\Controllers\UserPageBlock\UserPageBlockController;
 use App\Http\Controllers\UserPaymentGateway\UserPaymentGatewayController;
 use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
 use Illuminate\Support\Facades\Route;
-use Laravel\Cashier\Invoice;
 
 /*
 |--------------------------------------------------------------------------
@@ -71,123 +68,124 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/get-dashboard-records', [DashboardController::class, 'getRecords']);
     Route::get('/get-dashboard-bookings/{period}', [DashboardController::class, 'getDashboardBookingsRevenues']);
 
-  Route::prefix('auth')->group(function () {
-    Route::post('password-change', [AuthController::class, 'changePassword']);
-    Route::post('check-username', [AuthController::class, 'checkUsername']);
-    Route::post('update-profile', [AuthController::class, 'updateProfile']);
-    Route::get('get-agency-profile', [AuthController::class, 'getAgencyProfile']);
-    Route::post('update-agency-profile', [AuthController::class, 'updateAgencyProfile']);
-    Route::post('delete-agency-account', [AuthController::class, 'deleteAccount']);
-    Route::post('add-user', [AuthController::class, 'storeAgencyUser']);
-    Route::get('list-users', [AuthController::class, 'listAgencyUsers']);
-    Route::get('get-user-by-id/{userId}', [AuthController::class, 'getUserById']);
-    Route::post('delete-agency-user', [AuthController::class, 'deleteAgencyUser']);
-  });
+    Route::prefix('auth')->group(function () {
+        Route::post('password-change', [AuthController::class, 'changePassword']);
+        Route::post('check-username', [AuthController::class, 'checkUsername']);
+        Route::post('update-profile', [AuthController::class, 'updateProfile']);
+        Route::get('get-agency-profile', [AuthController::class, 'getAgencyProfile']);
+        Route::post('update-agency-profile', [AuthController::class, 'updateAgencyProfile']);
+        Route::post('delete-agency-account', [AuthController::class, 'deleteAccount']);
+        Route::post('add-user', [AuthController::class, 'storeAgencyUser']);
+        Route::get('list-users', [AuthController::class, 'listAgencyUsers']);
+        Route::get('get-user-by-id/{userId}', [AuthController::class, 'getUserById']);
+        Route::post('delete-agency-user', [AuthController::class, 'deleteAgencyUser']);
+    });
 
-  Route::prefix('travel')->group(function () {
-    Route::get('categories', CategoryController::class);
-    Route::post('agency', [AgencyController::class, 'store']);
-    Route::get('swift/price-categories', [PriceCategoryController::class, 'pricing']);
-    Route::apiResource('price-categories', PriceCategoryController::class);
-  });
+    Route::prefix('travel')->group(function () {
+        Route::get('categories', CategoryController::class);
+        Route::post('agency', [AgencyController::class, 'store']);
+        Route::get('swift/price-categories', [PriceCategoryController::class, 'pricing']);
+        Route::apiResource('price-categories', PriceCategoryController::class);
+    });
 
-  Route::get('currencies', [AgencyController::class, 'getCurrencyList']);
-  Route::post('currency', [AgencyController::class, 'saveCurrency']);
-  Route::get('/saved-currency', [AgencyController::class, 'getSavedCurrency']);
-  Route::get('navigations/lists', [AgencyNavigationController::class, 'navigation']);
-  Route::get('navigations/get-navigation-lists', [AgencyNavigationController::class, 'getNavigationLists']);
-  Route::get('navigations-details/{id}', [AgencyNavigationController::class, 'getNavigationById']);
-  Route::apiResource('navigations', AgencyNavigationController::class);
-  Route::get('trips/all-trips', [TripController::class, 'allTrips']);
-  Route::post('trips/trips-page-builder', [TripController::class, 'getTripsForPageBuilder']);
-  Route::post('trips/{trip}/restore', [TripController::class, 'restore']);
-  Route::post('trips/{tripSlug}/force-delete', [TripController::class, 'forceDelete']);
-  Route::post('trips/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo']);
-  Route::post('trips/{trip}/clone', [TripCloneController::class, 'clone']);
-  Route::get('get-durations', [TripController::class, 'getDurations']);
-  Route::get('get-trip-activities', [TripController::class, 'getActivities']);
-  Route::apiResource('trips', TripController::class)->except('show');
-  Route::apiResource('extra-services', ExtraServiceController::class);
-  Route::get('extra-services-parent', [ExtraServiceController::class, 'getExtraService']);
-  Route::get('extra-services-with-items/{services}', [ExtraServiceController::class, 'getExtraServicesWithItems']);
-  Route::post('extra-services/{slug}/update-status', [ExtraServiceController::class, 'updateStatus']);
-  Route::delete('extra-services-item/{slug}', [ExtraServiceItemController::class, 'destroy']);
-  Route::post('extra-service-items/{service}', [ExtraServiceItemController::class, 'store']);
-  Route::get('single-extra-service/{service}', [ExtraServiceController::class, 'show']);
-  Route::delete('extra-service/{service}', [ExtraServiceController::class, 'delete']);
-  Route::get('trip-extra-service/{trip}', [TripController::class, 'getTripExtraService']);
-  Route::post('trip-extra-service/{trip}/{service}', [TripController::class, 'saveTripExtraService']);
-  Route::post('clear-trip-extra-service/{trip}', [TripController::class, 'clearTripExtraService']);
-  Route::post('trips/delete-selected-trips', [TripController::class, 'deleteSelectedTrips']);
-  Route::apiResource('trips', TripController::class)->except('store');
+    Route::get('currencies', [AgencyController::class, 'getCurrencyList']);
+    Route::post('currency', [AgencyController::class, 'saveCurrency']);
+    Route::get('/saved-currency', [AgencyController::class, 'getSavedCurrency']);
+    Route::get('navigations/lists', [AgencyNavigationController::class, 'navigation']);
+    Route::get('navigations/get-navigation-lists', [AgencyNavigationController::class, 'getNavigationLists']);
+    Route::get('navigations-details/{id}', [AgencyNavigationController::class, 'getNavigationById']);
+    Route::apiResource('navigations', AgencyNavigationController::class);
+    Route::get('trips/all-trips', [TripController::class, 'allTrips']);
+    Route::post('trips/trips-page-builder', [TripController::class, 'getTripsForPageBuilder']);
+    Route::post('trips/{trip}/restore', [TripController::class, 'restore']);
+    Route::post('trips/{tripSlug}/force-delete', [TripController::class, 'forceDelete']);
+    Route::post('trips/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo']);
+    Route::post('trips/{trip}/clone', [TripCloneController::class, 'clone']);
+    Route::get('get-durations', [TripController::class, 'getDurations']);
+    Route::get('get-trip-activities', [TripController::class, 'getActivities']);
+    Route::apiResource('trips', TripController::class)->except('show');
+    Route::apiResource('extra-services', ExtraServiceController::class);
+    Route::get('extra-services-parent', [ExtraServiceController::class, 'getExtraService']);
+    Route::get('extra-services-with-items/{services}', [ExtraServiceController::class, 'getExtraServicesWithItems']);
+    Route::post('extra-services/{slug}/update-status', [ExtraServiceController::class, 'updateStatus']);
+    Route::delete('extra-services-item/{slug}', [ExtraServiceItemController::class, 'destroy']);
+    Route::post('extra-service-items/{service}', [ExtraServiceItemController::class, 'store']);
+    Route::get('single-extra-service/{service}', [ExtraServiceController::class, 'show']);
+    Route::delete('extra-service/{service}', [ExtraServiceController::class, 'delete']);
+    Route::get('trip-extra-service/{trip}', [TripController::class, 'getTripExtraService']);
+    Route::post('trip-extra-service/{trip}/{service}', [TripController::class, 'saveTripExtraService']);
+    Route::post('clear-trip-extra-service/{trip}', [TripController::class, 'clearTripExtraService']);
+    Route::post('trips/delete-selected-trips', [TripController::class, 'deleteSelectedTrips']);
+    Route::apiResource('trips', TripController::class)->except('store');
 
-  Route::get('get-seo', [SeoController::class, 'index']);
-  Route::put('seo', [SeoController::class, 'update']);
-  Route::get('domain', [AgencyController::class, 'getDomain']);
-  Route::post('check-connection', [AgencyController::class, 'checkConnection']);
-  Route::put('domain', [AgencyController::class, 'updateDomain']);
-  Route::get('get-difficulty-level', [DifficultyController::class, 'getDifficultyLevel']);
-  Route::post('difficulty-levels/store', [DifficultyController::class, 'storeDifficulty']);
-  Route::apiResource('difficulty-levels', DifficultyController::class)->except(['create', 'show', 'edit']);
+    Route::get('get-seo', [SeoController::class, 'index']);
+    Route::put('seo', [SeoController::class, 'update']);
+    Route::put('seo/detail', [SeoController::class, 'updateDetail']);
+    Route::get('domain', [AgencyController::class, 'getDomain']);
+    Route::post('check-connection', [AgencyController::class, 'checkConnection']);
+    Route::put('domain', [AgencyController::class, 'updateDomain']);
+    Route::get('get-difficulty-level', [DifficultyController::class, 'getDifficultyLevel']);
+    Route::post('difficulty-levels/store', [DifficultyController::class, 'storeDifficulty']);
+    Route::apiResource('difficulty-levels', DifficultyController::class)->except(['create', 'show', 'edit']);
 
-  Route::prefix('gallery')->group(function () {
-    Route::get('get-uploaded-images', [GalleryController::class, 'getImages']);
-    Route::get('get-uploaded-images-for-gallery', [GalleryController::class, 'getImagesForGallery']);
-    Route::post('upload-image', [GalleryController::class, 'uploadImage']);
-    Route::delete('delete-image/{id}', [GalleryController::class, 'deleteImage']);
-    Route::delete('delete-galleryable/{id}', [GalleryController::class, 'deletegalleryableImage']);
-    Route::post('delete-selected-images', [GalleryController::class, 'deleteSelectedImages']);
-    Route::put('update-image-info/{id}', [GalleryController::class, 'updateImageInfo']);
-  });
+    Route::prefix('gallery')->group(function () {
+        Route::get('get-uploaded-images', [GalleryController::class, 'getImages']);
+        Route::get('get-uploaded-images-for-gallery', [GalleryController::class, 'getImagesForGallery']);
+        Route::post('upload-image', [GalleryController::class, 'uploadImage']);
+        Route::delete('delete-image/{id}', [GalleryController::class, 'deleteImage']);
+        Route::delete('delete-galleryable/{id}', [GalleryController::class, 'deletegalleryableImage']);
+        Route::post('delete-selected-images', [GalleryController::class, 'deleteSelectedImages']);
+        Route::put('update-image-info/{id}', [GalleryController::class, 'updateImageInfo']);
+    });
 
-  Route::prefix('trip')->group(function () {
-    Route::get('default', [TripController::class, 'default']);
-    Route::get('check-if-trip-exists/{slug}', [TripController::class, 'checkIfTripExists']);
-    Route::get('get-parent-destinations', [DestinationController::class, 'getParentDestinations']);
-    Route::post('destinations-page-builder', [DestinationController::class, 'getDestinationsForPageBuilder']);
-    Route::get(
-      'get-parent-and-child-destinations',
-      [DestinationController::class, 'getParentWithChildDestination']
-    );
-    Route::post('delete-destination-image', [DestinationController::class, 'deleteDestinationImage']);
-    Route::post('delete-selected-destinations', [DestinationController::class, 'deleteSelectedDestinations']);
-    Route::get('destinations/all-destinations', [DestinationController::class, 'allDestinations']);
-    Route::apiResource('destinations', DestinationController::class);
+    Route::prefix('trip')->group(function () {
+        Route::get('default', [TripController::class, 'default']);
+        Route::get('check-if-trip-exists/{slug}', [TripController::class, 'checkIfTripExists']);
+        Route::get('get-parent-destinations', [DestinationController::class, 'getParentDestinations']);
+        Route::post('destinations-page-builder', [DestinationController::class, 'getDestinationsForPageBuilder']);
+        Route::get(
+            'get-parent-and-child-destinations',
+            [DestinationController::class, 'getParentWithChildDestination']
+        );
+        Route::post('delete-destination-image', [DestinationController::class, 'deleteDestinationImage']);
+        Route::post('delete-selected-destinations', [DestinationController::class, 'deleteSelectedDestinations']);
+        Route::get('destinations/all-destinations', [DestinationController::class, 'allDestinations']);
+        Route::apiResource('destinations', DestinationController::class);
 
-    Route::post('delete-activity-image', [ActivityController::class, 'deleteActivityImage']);
-    Route::post('activities-page-builder', [ActivityController::class, 'getActivitiesForPageBuilder']);
-    Route::post('delete-selected-activities', [ActivityController::class, 'deleteSelectedActivities']);
-    Route::apiResource('activities', ActivityController::class);
+        Route::post('delete-activity-image', [ActivityController::class, 'deleteActivityImage']);
+        Route::post('activities-page-builder', [ActivityController::class, 'getActivitiesForPageBuilder']);
+        Route::post('delete-selected-activities', [ActivityController::class, 'deleteSelectedActivities']);
+        Route::apiResource('activities', ActivityController::class);
 
-    Route::get('get-meal-list', [ItineraryController::class, 'getMealList']);
-    Route::post('create-trip-infos/{trip_slug}', [TripInfoController::class, 'createTripInfo']);
-    Route::apiResource('trip-infos', GlobalTripInfoController::class)->except(['show', 'create', 'edit']);
-    Route::get('get-trip-info', [TripInfoController::class, 'index']);
-  });
+        Route::get('get-meal-list', [ItineraryController::class, 'getMealList']);
+        Route::post('create-trip-infos/{trip_slug}', [TripInfoController::class, 'createTripInfo']);
+        Route::apiResource('trip-infos', GlobalTripInfoController::class)->except(['show', 'create', 'edit']);
+        Route::get('get-trip-info', [TripInfoController::class, 'index']);
+    });
 
-  Route::prefix('trip/{slug}')->group(function () {
-    Route::post('publish', [TripController::class, 'publish']);
-    Route::post('draft', [TripController::class, 'draft']);
+    Route::prefix('trip/{slug}')->group(function () {
+        Route::post('publish', [TripController::class, 'publish']);
+        Route::post('draft', [TripController::class, 'draft']);
 
-    Route::post('update-itinerary-title', [ItineraryController::class, 'updateItineraryTitle']);
-    Route::get('get-trip-itineraries', [ItineraryController::class, 'getTripItineraries']);
-    Route::apiResource('itineraries', ItineraryController::class)->except('show');
+        Route::post('update-itinerary-title', [ItineraryController::class, 'updateItineraryTitle']);
+        Route::get('get-trip-itineraries', [ItineraryController::class, 'getTripItineraries']);
+        Route::apiResource('itineraries', ItineraryController::class)->except('show');
 
-    Route::get('get-trip-include-exclude', [IncludeExcludeController::class, 'getTripIncludeExclude']);
-    Route::apiResource('includes-excludes', IncludeExcludeController::class)->except('show', 'update');
+        Route::get('get-trip-include-exclude', [IncludeExcludeController::class, 'getTripIncludeExclude']);
+        Route::apiResource('includes-excludes', IncludeExcludeController::class)->except('show', 'update');
 
-    Route::apiResource('faqs', FaqController::class)->except('show');
+        Route::apiResource('faqs', FaqController::class)->except('show');
 
-    Route::post('delete-map-image', [MapController::class, 'deleteMapImage']);
-    Route::get('get-trip-map', [MapController::class, 'getTripMap']);
-    Route::put('update-trip-map', [MapController::class, 'update']);
+        Route::post('delete-map-image', [MapController::class, 'deleteMapImage']);
+        Route::get('get-trip-map', [MapController::class, 'getTripMap']);
+        Route::put('update-trip-map', [MapController::class, 'update']);
 
-    Route::get('get-trip-info', [TripInfoController::class, 'index']);
-    Route::post('save-trip-info', [TripInfoController::class, 'store']);
+        Route::get('get-trip-info', [TripInfoController::class, 'index']);
+        Route::post('save-trip-info', [TripInfoController::class, 'store']);
 
-    Route::apiResource('prices', PriceController::class);
-    Route::apiResource('dates', TripDateController::class);
-  });
+        Route::apiResource('prices', PriceController::class);
+        Route::apiResource('dates', TripDateController::class);
+    });
 
 
   Route::controller(PaymentGatewayController::class)
@@ -201,7 +199,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get('/', 'index')->name('index');
             Route::post('/arrangement', 'arrangement')->name('arrangement');
             Route::post('/consent', 'consentStore')->name('consent.store');
-        });
+    });
         Route::get('/', 'index')->name('index');
         Route::post('/send-request', 'sendRequestPaymentGatewayMail')->name('send-request');
         Route::get('/agency-payment-gateways','getPaymentGateways')->name('get-payment-gateways');
@@ -210,97 +208,97 @@ Route::middleware('auth:sanctum')->group(function () {
 
 
 
-  Route::prefix('user-payment-gateway-credentials')->group(function () {
-    Route::get('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'show']);
-    Route::post('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'store']);
-    Route::delete('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'destroy']);
-  });
-
-  Route::get('user-payment-gateways', UserPaymentGatewayController::class);
-
-  Route::get('bookings', [BookingController::class, 'index']);
-  Route::get('bookings/{slug}', [BookingController::class, 'show']);
-  Route::put('bookings/{slug}', [BookingController::class, 'update']);
-
-  Route::prefix('page-seo-settings')->group(function () {
-    Route::get('{seoableId}/{seoableType}/{agencyId}', [PageSeoSettingController::class, 'show']);
-    Route::post('/', [PageSeoSettingController::class, 'store']);
-  });
-
-  Route::prefix('page-social-seo-settings')->group(function () {
-    Route::get('{seoableId}/{agencyId}/{seoableType}/{type}', [PageSocialSeoSettingController::class, 'show']);
-    Route::delete('{pageSocialSeoSetting}', [PageSocialSeoSettingController::class, 'deleteImage']);
-    Route::post('/', [PageSocialSeoSettingController::class, 'store']);
-  });
-
-  Route::get('/pages', [PageController::class, 'index'])->middleware('can:manage pages');
-  Route::get('/blocks', [BlockController::class, 'index']);
-
-  Route::get('/post-category/get-parent-post-categories', [PostCategoryController::class, 'getParentPostCategories'])->middleware('can:manage posts');
-  Route::post('delete-selected-post-categories', [PostCategoryController::class, 'deleteSelectedPostCategories'])->middleware('can:manage posts');
-  Route::post('delete-post-category-image', [PostCategoryController::class, 'deleteImage'])->middleware('can:manage posts');
-  Route::apiResource('post-categories', PostCategoryController::class)->middleware('can:manage posts');
-
-  Route::post('delete-selected-posts', [PostController::class, 'deleteSelectedPosts'])->middleware('can:manage posts');
-  Route::post('delete-post-image', [PostController::class, 'deletePostImage'])->middleware('can:manage posts');
-  Route::post('post/clone', [PostController::class, 'clone'])->middleware('can:manage posts');
-  Route::post('post/get-parent-data', [PostController::class, 'getParentData'])->middleware('can:manage posts');
-  Route::get('posts/all-posts-list', [PostController::class, 'getPostsList']);
-  Route::post('posts/post-page-builder', [PostController::class, 'getPostsForPageBuilder']);
-  Route::apiResource('/posts', PostController::class)->middleware('can:manage posts');
-
-
-  Route::post('delete-selected-blog-pages', [BlogPageController::class, 'deleteSelectedPages'])->middleware('can:manage posts');
-  Route::post('delete-blog-page-image', [BlogPageController::class, 'deleteBlogPageImage'])->middleware('can:manage posts');
-  Route::post('blog-page/clone', [BlogPageController::class, 'clone'])->middleware('can:manage posts');
-  Route::post('blog-page/get-parent-data', [BlogPageController::class, 'getParentData'])->middleware('can:manage posts');
-  Route::apiResource('/blog-pages', BlogPageController::class)->middleware('can:manage posts');
-
-
-  Route::post('/user-page-blocks/{page}', [UserPageBlockController::class, 'store']);
-  Route::get('/user-page-blocks/{page}', [UserPageBlockController::class, 'index']);
-  Route::delete('/user-page-blocks/{userPageBlock}', [UserPageBlockController::class, 'destroy']);
-
-  Route::prefix('email-settings')->group(function () {
-    Route::get('/', [EmailIntegrationController::class, 'index']);
-    Route::post('/', [EmailIntegrationController::class, 'store']);
-    Route::post('/test-email-config', [EmailIntegrationController::class, 'testEmailConfig']);
-    Route::get('brevo', [BrevoController::class, 'index']);
-    Route::get('brevo/brevo-list-ids', [BrevoController::class, 'brevoListIds']);
-    Route::get('smtp', [SmtpController::class, 'index']);
-    Route::get('sendgrid', [SendGridController::class, 'index']);
-  });
-  Route::prefix('email')->group(function () {
-    Route::prefix('global')->group(function () {
-        Route::get('/', [EmailSequenceGlobalController::class, 'index']);
-        Route::post('/', [EmailSequenceGlobalController::class, 'store']);
-        Route::post('/delete-header-image', [EmailSequenceGlobalController::class, 'deleteHeaderImage']);
+    Route::prefix('user-payment-gateway-credentials')->group(function () {
+        Route::get('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'show']);
+        Route::post('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'store']);
+        Route::delete('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'destroy']);
     });
-    Route::get('/notifications', [EmailNotificationController::class, 'index']);
-    Route::post('/notifications', [EmailNotificationController::class, 'store']);
-    Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail']);
-    Route::delete('/notifications/{notification_id}', [EmailNotificationController::class, 'destroy']);
-  });
 
-  Route::prefix('global-settings')->group(function() {
-    Route::get('/', [GlobalSettingController::class, 'index']);
-    Route::post('/', [GlobalSettingController::class, 'store']);
-  });
+    Route::get('user-payment-gateways', UserPaymentGatewayController::class);
 
-  Route::prefix('billing')->group(function () {
-    Route::get('/', [BillingController::class, 'index']);
-    Route::get('invoices',[InvoiceController::class, 'index']);
-    Route::get('invoices/{id}',[InvoiceController::class, 'show']);
-    Route::get('invoices/{id}/download',[InvoiceController::class, 'pdf'])->middleware('throttle:export');
-    Route::get('upcoming', [InvoiceController::class, 'upcoming']);
-  });
+    Route::get('bookings', [BookingController::class, 'index']);
+    Route::get('bookings/{slug}', [BookingController::class, 'show']);
+    Route::put('bookings/{slug}', [BookingController::class, 'update']);
 
-  Route::prefix('features')->group(function() {
-    Route::get('/', [FeatureController::class, 'index']);
-    Route::post('/', [FeatureController::class, 'store']);
-    Route::post('/status', [FeatureController::class, 'updateStatus']);
-    Route::post('/redirection/multi-delete', [FeatureRedirectionController::class, 'multiDelete']);
-  });
+    Route::prefix('page-seo-settings')->group(function () {
+        Route::get('{seoableId}/{seoableType}/{agencyId}', [PageSeoSettingController::class, 'show']);
+        Route::post('/', [PageSeoSettingController::class, 'store']);
+    });
+
+    Route::prefix('page-social-seo-settings')->group(function () {
+        Route::get('{seoableId}/{agencyId}/{seoableType}/{type}', [PageSocialSeoSettingController::class, 'show']);
+        Route::delete('{pageSocialSeoSetting}', [PageSocialSeoSettingController::class, 'deleteImage']);
+        Route::post('/', [PageSocialSeoSettingController::class, 'store']);
+    });
+
+    Route::get('/pages', [PageController::class, 'index'])->middleware('can:manage pages');
+    Route::get('/blocks', [BlockController::class, 'index']);
+
+    Route::get('/post-category/get-parent-post-categories', [PostCategoryController::class, 'getParentPostCategories'])->middleware('can:manage posts');
+    Route::post('delete-selected-post-categories', [PostCategoryController::class, 'deleteSelectedPostCategories'])->middleware('can:manage posts');
+    Route::post('delete-post-category-image', [PostCategoryController::class, 'deleteImage'])->middleware('can:manage posts');
+    Route::apiResource('post-categories', PostCategoryController::class)->middleware('can:manage posts');
+
+    Route::post('delete-selected-posts', [PostController::class, 'deleteSelectedPosts'])->middleware('can:manage posts');
+    Route::post('delete-post-image', [PostController::class, 'deletePostImage'])->middleware('can:manage posts');
+    Route::post('post/clone', [PostController::class, 'clone'])->middleware('can:manage posts');
+    Route::post('post/get-parent-data', [PostController::class, 'getParentData'])->middleware('can:manage posts');
+    Route::get('posts/all-posts-list', [PostController::class, 'getPostsList']);
+    Route::post('posts/post-page-builder', [PostController::class, 'getPostsForPageBuilder']);
+    Route::apiResource('/posts', PostController::class)->middleware('can:manage posts');
+
+
+    Route::post('delete-selected-blog-pages', [BlogPageController::class, 'deleteSelectedPages'])->middleware('can:manage posts');
+    Route::post('delete-blog-page-image', [BlogPageController::class, 'deleteBlogPageImage'])->middleware('can:manage posts');
+    Route::post('blog-page/clone', [BlogPageController::class, 'clone'])->middleware('can:manage posts');
+    Route::post('blog-page/get-parent-data', [BlogPageController::class, 'getParentData'])->middleware('can:manage posts');
+    Route::apiResource('/blog-pages', BlogPageController::class)->middleware('can:manage posts');
+
+
+    Route::post('/user-page-blocks/{page}', [UserPageBlockController::class, 'store']);
+    Route::get('/user-page-blocks/{page}', [UserPageBlockController::class, 'index']);
+    Route::delete('/user-page-blocks/{userPageBlock}', [UserPageBlockController::class, 'destroy']);
+
+    Route::prefix('email-settings')->group(function () {
+        Route::get('/', [EmailIntegrationController::class, 'index']);
+        Route::post('/', [EmailIntegrationController::class, 'store']);
+        Route::post('/test-email-config', [EmailIntegrationController::class, 'testEmailConfig']);
+        Route::get('brevo', [BrevoController::class, 'index']);
+        Route::get('brevo/brevo-list-ids', [BrevoController::class, 'brevoListIds']);
+        Route::get('smtp', [SmtpController::class, 'index']);
+        Route::get('sendgrid', [SendGridController::class, 'index']);
+    });
+    Route::prefix('email')->group(function () {
+        Route::prefix('global')->group(function () {
+            Route::get('/', [EmailSequenceGlobalController::class, 'index']);
+            Route::post('/', [EmailSequenceGlobalController::class, 'store']);
+            Route::post('/delete-header-image', [EmailSequenceGlobalController::class, 'deleteHeaderImage']);
+        });
+        Route::get('/notifications', [EmailNotificationController::class, 'index']);
+        Route::post('/notifications', [EmailNotificationController::class, 'store']);
+        Route::post('/notifications/{notification_id}/send-test-email', [EmailNotificationController::class, 'sendTestEmail']);
+        Route::delete('/notifications/{notification_id}', [EmailNotificationController::class, 'destroy']);
+    });
+
+    Route::prefix('global-settings')->group(function () {
+        Route::get('/', [GlobalSettingController::class, 'index']);
+        Route::post('/', [GlobalSettingController::class, 'store']);
+    });
+
+    Route::prefix('billing')->group(function () {
+        Route::get('/', [BillingController::class, 'index']);
+        Route::get('invoices', [InvoiceController::class, 'index']);
+        Route::get('invoices/{id}', [InvoiceController::class, 'show']);
+        Route::get('invoices/{id}/download', [InvoiceController::class, 'pdf'])->middleware('throttle:export');
+        Route::get('upcoming', [InvoiceController::class, 'upcoming']);
+    });
+
+    Route::prefix('features')->group(function () {
+        Route::get('/', [FeatureController::class, 'index']);
+        Route::post('/', [FeatureController::class, 'store']);
+        Route::post('/status', [FeatureController::class, 'updateStatus']);
+        Route::post('/redirection/multi-delete', [FeatureRedirectionController::class, 'multiDelete']);
+    });
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);

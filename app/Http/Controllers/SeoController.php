@@ -2,18 +2,20 @@
 
 namespace App\Http\Controllers;
 
+use App\Http\Requests\SeoDetailRequest;
 use App\Http\Requests\SeoRequest;
 use App\Http\Resources\SeoResource;
 use App\Models\Seo;
+use App\Models\SeoPageType;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Route;
+
 class SeoController extends Controller
 {
     public function index(): SeoResource
     {
-        $seo             = Seo::select(['trip', 'destination', 'activity', 'post_category', 'post', 'blog_page', 'is_breadcrumb_enabled', 'breadcrumb_separator', 'homepage_label', 'is_trip_schema_enabled', 'is_post_schema_enabled', 'is_faq_schema_enabled'])
+        $seo = Seo::select(['id', 'trip', 'destination', 'activity', 'post_category', 'post', 'blog_page', 'is_breadcrumb_enabled', 'breadcrumb_separator', 'homepage_label', 'is_trip_schema_enabled', 'is_post_schema_enabled', 'is_faq_schema_enabled'])
             ->where('user_id', auth()->id())
             ->first();
         return new SeoResource($seo);
@@ -45,6 +47,24 @@ class SeoController extends Controller
         $domain = auth()->user()->agency->domain;
         Cache::forget($domain . '__default_navigation');
         Cache::forget($domain . '__default_of_many_menu');
+
+        return ApiResponse::created("Updated successfully", 200);
+    }
+
+    public function updateDetail(SeoDetailRequest $request)
+    {
+        $seo = Seo::where('user_id', auth()->id())
+            ->where("agency_id", userAgency()->id)
+            ->first();
+        if (!$seo) {
+            return ApiResponse::error([], 'SEO not found');
+        }
+        $seo->seoDetail()->updateOrCreate([
+            'seo_page_type_id' => SeoPageType::where('identifier', $request->seo_page_type_identifier)->first()->id,
+        ], [
+            'title'       => $request->title,
+            'description' => $request->description,
+        ]);
 
         return ApiResponse::created("Updated successfully", 200);
     }

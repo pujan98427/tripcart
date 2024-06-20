@@ -14,7 +14,7 @@ return new class extends Migration
         Schema::create('seo_details', function (Blueprint $table) {
             $table->id();
             $table->string('title');
-            $table->string('description');
+            $table->longText('description');
             $table->foreignId("seo_page_type_id")->constrained();
             $table->foreignId("seo_id")->constrained();
             $table->timestamps();

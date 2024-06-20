@@ -10,6 +10,10 @@ return new class extends Migration {
      */
     public function up(): void
     {
+        Schema::table('seos', function (Blueprint $table) {
+            $table->foreignId("agency_id")->nullable()->after('user_id')->constrained("agencies")->cascadeOnDelete();
+        });
+
         Schema::table('page_social_seo_settings', function (Blueprint $table) {
             $table->bigInteger("seoable_id")->nullable()->change();
             $table->string("canonical_url")->nullable()->after('description');
@@ -28,6 +32,10 @@ return new class extends Migration {
      */
     public function down(): void
     {
+        Schema::table('seos', function (Blueprint $table) {
+            $table->dropConstrainedForeignId('agency_id');
+        });
+
         Schema::table('page_social_seo_settings', function (Blueprint $table) {
             $table->dropColumn('canonical_url');
             $table->dropConstrainedForeignId('social_media_type_id');
