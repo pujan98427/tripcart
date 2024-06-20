@@ -65,6 +65,10 @@ const loginSubmit = async (): Promise<void> => {
             .then((response: AxiosResponse) => {
                 axios({
                     method: "post",
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                    },
                     url: "/login",
                     data: credentials,
                     baseURL: '/',
