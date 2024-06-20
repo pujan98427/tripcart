@@ -48,7 +48,7 @@ const selectedTab = computed(() => {
             <aside-menu />
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
-                    <h2 class="text-2xl text-base-90">Email Settings</h2>
+                    <h2 class="text-3xl text-base-90">Email Settings</h2>
                     <div
                         class="flex gap-5 bg-white mt-6 border-b border-base-30"
                     >
