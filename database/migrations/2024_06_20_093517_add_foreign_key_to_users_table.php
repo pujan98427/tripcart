@@ -12,8 +12,15 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            $table->foreignId('agency_id')->after('instagram_link')->nullable()->constrained('agencies')->cascadeOnUpdate()->cascadeOnDelete();
-            $table->foreignId('timezone_id')->after('agency_id')->nullable()->constrained('timezones')->nullOnDelete()->cascadeOnUpdate();
+            // Add agency_id column if it does not exist
+            if (!Schema::hasColumn('users', 'agency_id')) {
+                $table->foreignId('agency_id')->after('instagram_link')->nullable()->constrained('agencies')->cascadeOnUpdate()->cascadeOnDelete();
+            }
+
+            // Add timezone_id column if it does not exist
+            if (!Schema::hasColumn('users', 'timezone_id')) {
+                $table->foreignId('timezone_id')->after('agency_id')->nullable()->constrained('timezones')->nullOnDelete()->cascadeOnUpdate();
+            }
         });
     }
 
@@ -23,7 +30,15 @@ return new class extends Migration
     public function down(): void
     {
         Schema::table('users', function (Blueprint $table) {
-            //
+            // Drop columns only if they exist
+            if (Schema::hasColumn('users', 'agency_id')) {
+                $table->dropForeign(['agency_id']);
+                $table->dropColumn('agency_id');
+            }
+            if (Schema::hasColumn('users', 'timezone_id')) {
+                $table->dropForeign(['timezone_id']);
+                $table->dropColumn('timezone_id');
+            }
         });
     }
 };
