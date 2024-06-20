@@ -41,4 +41,9 @@ class PaymentGatewayController extends Controller
             return ApiResponse::error([], $e->getMessage());
         }
     }
+
+    public function getPaymentGateways()
+    {
+        return agencyPaymentMethods();
+    }
 }

@@ -204,6 +204,7 @@ Route::middleware('auth:sanctum')->group(function () {
         });
         Route::get('/', 'index')->name('index');
         Route::post('/send-request', 'sendRequestPaymentGatewayMail')->name('send-request');
+        Route::get('/agency-payment-gateways','getPaymentGateways')->name('get-payment-gateways');
         Route::post('/{type}/update-status', 'updateStatus')->name('update-status');
     });
 
