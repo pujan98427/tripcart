@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Travel;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Travel\AgencyStoreRequest;
 use App\Models\Agency;
+use App\Models\BlogPage;
 use App\Models\TravelCategory;
 use App\Notifications\CustomDomainRequestMail;
 use Illuminate\Http\JsonResponse;
@@ -51,8 +52,23 @@ class AgencyController extends Controller
         // add agencyId to user
         $authUser->agency_id = $agency->id;
         $authUser->save();
-
+        $this->createTermsConditionPage($agency);
         return ApiResponse::noContent();
+    }
+
+    public function createTermsConditionPage($agency)
+    {
+        BlogPage::create([
+            "title" => "Terms & conditions",
+            "slug" => "terms-conditions",
+            "status" => true,
+            "published" => true,
+            "description" => "",
+            "agency_id" => $agency->id,
+            "user_id" => auth()->id(),
+            "author_id" => auth()->id(),
+            "published_on" => now()
+        ]);
     }
 
     public function getCurrencyList()
