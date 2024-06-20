@@ -9,6 +9,7 @@ import { paymentGatewayMethods, gatewayMethodConsentSave} from "@/services/payme
 import { createToaster } from "@/toast";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
+import draggable from "vuedraggable";
 import { useGatewayStore } from "@/store/paymentGateway";
 
 const useGateway = useGatewayStore();
@@ -109,15 +110,26 @@ watch(
                 <label class="text-sm font-semibold text-base-100"> Payment Method Icons </label>
             </div>
             <div class="flex-1">
-                <div class="max-w-[356px] w-full space-y-4">
-                    <div v-for="(gatewayMethod, methodIndex) in gatewayMethods" class="flex items-center justify-between" :key="`payment-gateway-method-${methodIndex}`">
-                        <div class="inline-flex items-center gap-3">
-                            <CheckBox @click.prevent="useGateway.paymentConsentMethods(gatewayMethod.slug)" :checked="gatewayMethodConsent.gateway_methods.includes(gatewayMethod.slug)"/>
-                            <img :src="`/${gatewayMethod.icon}`" :alt="gatewayMethod.name" />
-                            <span class="font-medium">{{gatewayMethod.name}}</span>
+                <div class="max-w-[356px] w-full ">
+                    <draggable
+                        v-model="gatewayMethods"
+                        group="userBlockLayouts"
+                        item-key="id"
+                        @end="drag = false"
+                        @start="drag = true"
+                        class="space-y-4"
+                    >
+                    <template #item="{ element: gatewayMethod, methodIndex }"  >
+                        <div class="flex items-center justify-between" :key="`payment-gateway-method-${methodIndex}`">
+                            <div class="inline-flex items-center gap-3">
+                                <CheckBox @click.prevent="useGateway.paymentConsentMethods(gatewayMethod.slug)" :checked="gatewayMethodConsent.gateway_methods.includes(gatewayMethod.slug)"/>
+                                <img :src="`/${gatewayMethod.icon}`" :alt="gatewayMethod.name" />
+                                <span class="font-medium">{{gatewayMethod.name}}</span>
+                            </div>
+                            <DragSvg />
                         </div>
-                        <DragSvg />
-                    </div>
+                    </template>
+                </draggable>
                 </div>
             </div>
         </div>
