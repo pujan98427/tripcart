@@ -371,11 +371,7 @@ const saveNote = (note) => {
                       class="align-middle inline-flex items-center gap-1"
                     >Activities
 
-                                                <span
-                                                  class="inline-block transition-all"
-                                                >
-                                                    <ArrowDownSvg />
-                                                </span>
+                                              
                                             </span>
                   </th>
                   <th
