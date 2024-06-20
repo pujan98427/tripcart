@@ -40,7 +40,7 @@ class AuthServiceProvider extends ServiceProvider
                     ->action('Confirm Email Address', $url)
                     ->line('This link will be valid for 24 hours. After this period, you will need to request a new verification link.')
                     ->line('If you have any questions or need assistance, our support team is here to help. Reach out to us at support@tripcart.com.')
-                    ->salutation(new HtmlString("Best Regards,<br/> TripCart Team"));
+                    ->salutation(new HtmlString("Best Regards,<br/> <strong>".config('app.name', 'TripCart')."</strong>"));
             }
         );
     }

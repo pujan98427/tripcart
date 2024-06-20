@@ -11,13 +11,20 @@ class SubscriptionExpireWarningNotification2 extends Notification
 {
     use Queueable;
 
+    public mixed $planName;
+    public mixed $dueAmount;
+    public mixed $supportEmail;
+
     /**
      * Create a new notification instance.
      */
-    public function __construct()
+    public function __construct($planName, $dueAmount, $supportEmail)
     {
-        //
+        $this->planName = $planName;
+        $this->dueAmount = $dueAmount;
+        $this->supportEmail = $supportEmail;
     }
+
 
     /**
      * Get the notification's delivery channels.
@@ -38,6 +45,9 @@ class SubscriptionExpireWarningNotification2 extends Notification
             ->subject("Final Reminder: Renew Your ".config('app.name', 'TripCart')." Subscription to Avoid Site Deletion")
             ->markdown("mail.subscription-expire-warning-email-2", [
                 'notifiable' =>$notifiable,
+                'planName' => $this->planName,
+                'dueAmount' => $this->dueAmount,
+                'supportEmail' => $this->supportEmail,
             ]);
     }
 
