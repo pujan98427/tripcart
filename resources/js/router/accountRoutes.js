@@ -98,6 +98,14 @@ export default [
                     title: "Translation",
                 },
             },
+            {
+                path: "/account/usage",
+                name: "translation",
+                component: importFromComponentDir("Components", "Usage"),
+                meta: {
+                    title: "Usage",
+                },
+            },
         ],
     },
 ];
