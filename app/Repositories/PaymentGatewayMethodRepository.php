@@ -29,7 +29,7 @@ class PaymentGatewayMethodRepository
     }
     public function pages(): Collection
     {
-        return BlogPage::query()->get(['title', 'slug']);
+        return BlogPage::query()->where('agency_id',userAgency('id'))->get(['title', 'slug']);
     }
     public function consentStore(array $data): bool
     {
