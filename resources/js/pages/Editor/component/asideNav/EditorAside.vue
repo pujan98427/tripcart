@@ -37,6 +37,7 @@ import "vue-color-kit/dist/vue-color-kit.css";
 import Modal from "@/components/Modal.vue";
 import { createToaster } from "@/toast";
 import { getAllTrips, getAllDestinations, getAllActivities, getAllNavigations, getAllPosts } from "@/services/editor";
+import SeoSettingAside from "@/pages/Editor/component/asideNav/SeoSettingAside.vue";
 
 //image derivatives
 const imageId = ref(null);
@@ -1480,6 +1481,9 @@ function removeImage(block) {
         <div v-else class="">
             <div class="">
                 <EditorGlobalSettingAside @updateColorSettings="updateColorSettings" @updateTypographySettings="updateTypographySettings" @updateButtonSettings="updateButtonSettings" @updateScrollToTopSettings="updateScrollToTopSettings" />
+            </div>
+            <div>
+              <SeoSettingAside />
             </div>
             <div v-if="builderStore.showPageSettingTab">
                 <div class="pt-6">

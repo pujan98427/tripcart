@@ -3,6 +3,7 @@
 namespace App\Enums;
 
 use App\Models\BlogPage;
+use App\Models\Home;
 use App\Models\Post;
 use App\Models\PostCategory;
 use App\Models\Trip;
@@ -17,4 +18,5 @@ enum PageSeoSettingType: string
     case POST_CATEGORY = PostCategory::class;
     case POST = Post::class;
     case PAGE = BlogPage::class;
+    case HOME = Home::class;
 }
