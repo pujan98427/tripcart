@@ -111,7 +111,7 @@ watch(
                     v-model="gatewayMethodConsent.default_gateway"
                     :options="paymentGatewayOptions"
                     label="name"
-                    class="max-w-[234px]"
+                    class="max-w-[355px]"
                     track-by="type"
                     :clearable="false"
                     :searchable="false"
