@@ -14,7 +14,7 @@ class ScrollToTop extends Component
     
     public function isScrollTopEnabled(){
         $agency = agency();
-        $globalSetting = GlobalSetting::where('agency_id', $agency->id)->first();
+        $globalSetting = $agency ? GlobalSetting::where('agency_id', $agency->id)->first() : null;
         $scrollToTopSetting = $globalSetting && $globalSetting->scroll_to_top_setting ? json_decode($globalSetting->scroll_to_top_setting) : null;
         $this->scrollTopEnabled = $globalSetting && $scrollToTopSetting ? $scrollToTopSetting->enable_scroll_to_top->value : true;
     }

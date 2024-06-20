@@ -47,7 +47,7 @@ class AgencyController extends Controller
             'domain' => $domain,
             'currency' => '$' // saving currency as USD in default
         ]);
-//dd($agency->id);
+
         // add agencyId to user
         $authUser->agency_id = $agency->id;
         $authUser->save();

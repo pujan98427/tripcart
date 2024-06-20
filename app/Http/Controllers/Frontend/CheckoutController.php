@@ -172,11 +172,11 @@ class CheckoutController extends Controller
         BookingService::setUserId($agency->user_id);
         BookingService::setAgencyId($agency->id);
 
-        BookingService::setCategoryAccounting($request->category)->setExtraAccounting($request->extra);
         BookingService::setTripDatePrice($date->prices);
         BookingService::setTripPrice($trip->prices);
-
         BookingService::setTraveller($request->person);
+        BookingService::setCategoryAccounting($request->category)->setExtraAccounting($request->extra);
+
 
         if (!BookingService::verifyDetails($request->amount, $request->discount)) {
             return view('frontend.payment.fail', [

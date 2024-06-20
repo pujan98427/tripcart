@@ -1,1 +1,0 @@
-Lorem ipsum dolor sit amet, consectetur adipisicing elit. Accusamus accusantium adipisci consectetur cupiditate delectus deserunt dolorum ex explicabo fugit impedit itaque, iusto libero, mollitia pariatur praesentium sint totam vero voluptas.

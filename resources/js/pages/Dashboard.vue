@@ -130,7 +130,7 @@ async function handleDateFilter(date, type) {
                                 </p>
                                 <h2 class="text-5xl mt-4">{{ records.total_bookings }}</h2>
                                 <p
-                                    class="inline-flex item-center gap-2 text-base-60 mt-2"
+                                    class="inline-flex item-center gap-2 text-base-60 mt-2 text-sm"
                                 >
                                     <span
                                         v-if="records.booking_difference > 0"
@@ -144,7 +144,7 @@ async function handleDateFilter(date, type) {
                                     >
                                     <span
                                         v-else
-                                        class="inline-flex items-center gap-1 text-alert-red"
+                                        class="inline-flex items-center gap-1 text-alert-red text-sm"
                                     ><TrendUpSvg class="rotate-180"/> {{ records.booking_difference }}%</span
                                     >
                                     vs last month
@@ -164,7 +164,7 @@ async function handleDateFilter(date, type) {
                                 </p>
                                 <h2 class="text-5xl mt-4">{{ records.completed_tours }}</h2>
                                 <p
-                                    class="inline-flex item-center gap-2 text-base-60 mt-2"
+                                    class="inline-flex item-center gap-2 text-base-60 mt-2 text-sm"
                                 >
                                     <span
                                         v-if="records.completed_tours_difference > 0"
@@ -196,7 +196,7 @@ async function handleDateFilter(date, type) {
                                 <p class="text-sm font-medium">Booking Value</p>
                                 <h2 class="text-5xl mt-4">${{ records.booking_value }}</h2>
                                 <p
-                                    class="inline-flex item-center gap-2 text-base-60 mt-2"
+                                    class="inline-flex item-center gap-2 text-base-60 mt-2 text-sm"
                                 >
                                     <span
                                         v-if="records.booking_value_difference > 0"
@@ -430,14 +430,14 @@ async function handleDateFilter(date, type) {
                                             :key="key"
                                         >
                                             <tr
-                                                class="rounded-2xl border-b border-light last:border-b-0"
+                                                class="rounded-2xl border-b border-base-20 last:border-b-0"
                                             >
                                                 <td
                                                     class="px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle"
                                                 >
                                                     <router-link
                                                         class="align-middle text-primary-100 inline-block overflow-hidden"
-                                                        :to="{ name: 'single-booking-report', params: { slug: departure.booking_id }}"
+                                                        :to="{ name: 'single-booking-report', params: { slug: departure.slug }}"
                                                     >{{ departure.booking_id }}
                                                     </router-link>
                                                 </td>
@@ -489,7 +489,7 @@ async function handleDateFilter(date, type) {
 
                                                     <router-link
                                                         class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                                        :to="{ name: 'single-booking-report', params: { slug: departure.booking_id }}"
+                                                        :to="{ name: 'single-booking-report', params: { slug: departure.slug }}"
                                                     >
                                                         <EyeSvg />
                                                         <span
@@ -581,14 +581,14 @@ async function handleDateFilter(date, type) {
                                             :key="key"
                                         >
                                             <tr
-                                                class="rounded-2xl border-b border-light last:border-b-0"
+                                                class="rounded-2xl border-b border-base-20 last:border-b-0"
                                             >
                                                 <td
                                                     class="px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle"
                                                 >
                                                     <router-link
                                                         class="align-middle text-primary-100 inline-block overflow-hidden"
-                                                        :to="{ name: 'single-booking-report', params: { slug: booking.booking_id }}"
+                                                        :to="{ name: 'single-booking-report', params: { slug: booking.slug }}"
                                                     >{{ booking.booking_id }}
                                                     </router-link>
                                                 </td>

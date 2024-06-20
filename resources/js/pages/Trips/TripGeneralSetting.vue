@@ -886,7 +886,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
                             <v-select
                                 v-model="generalTrip.activities"
                                 :options="activitiesData"
-                                class="w-full text-xs"
+                                class="w-full text-[12px]"
                                 clearable
                                 multiple
                                 placeholder="Select Trip Activities"

@@ -2,6 +2,7 @@
 interface PropsInterface {
     label?: string;
     cssClass?: string;
+    checked?: boolean;
     modelValue?: Object | boolean | string | number;
 }
 
@@ -20,6 +21,7 @@ const unique: string = Math.random().toString(36).slice(2);
                 @change="$emit('update:modelValue', $event.target.checked)"
                 :value="unique"
                 :id="unique"
+                :checked="props.checked"
             />
             <label
                 :for="unique"

@@ -140,7 +140,7 @@ const cancelModal = () => {
                                                 service, index
                                             ) in extraService"
                                         :key="index"
-                                        class="border-b border-light last:border-b-0"
+                                        class="border-b border-base-20 last:border-b-0"
                                     >
                                         <td
                                             class="px-6 py-4 font-medium  text-sm text-base-100 text-left align-middle"

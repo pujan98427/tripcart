@@ -15,7 +15,8 @@ class DashboardResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'booking_id'     => $this->slug,
+            'slug'           => $this->slug,
+            'booking_id'     => $this->booking_id ?? $this->slug,
             'lead_traveller' => $this->leadTraveller->full_name ?? "",
             'trip_name'      => $this->trip->name,
             'date'           => $this->starts_at->format('d M Y'),

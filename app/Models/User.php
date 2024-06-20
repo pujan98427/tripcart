@@ -101,13 +101,12 @@ class User extends Authenticatable implements MustVerifyEmail
         return $this->hasMany(OAuthProvider::class);
     }
 
-    public function agency(): HasOne|bool
+    public function agency(): \Illuminate\Database\Eloquent\Relations\BelongsTo | bool
     {
         if (!in_array($this->user_type, [UserType::TRAVELADMIN->value, UserType::TRAVELAGENT->value], true)) {
             return false;
         }
-
-        return $this->hasOne(Agency::class);
+        return $this->belongsTo(Agency::class, 'agency_id');
     }
 
     public function userAgency(): \Illuminate\Database\Eloquent\Relations\BelongsTo
