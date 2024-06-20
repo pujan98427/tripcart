@@ -29,7 +29,7 @@ class PaymentGatewayMethodRepository
     }
     public function pages(): Collection
     {
-        return BlogPage::query()->where('agency_id',userAgency('id'))->get(['title', 'slug']);
+        return BlogPage::query()->filterByUserAgency()->get(['title', 'slug']);
     }
     public function consentStore(array $data): bool
     {
@@ -37,7 +37,7 @@ class PaymentGatewayMethodRepository
             if (issetVal($data['default_gateway']['type']) && $defaultGateway = PaymentGateway::where('type', $data['default_gateway']['type'])->first()) {
                 $default_payment_gateway_id = $defaultGateway->id;
                 $page_id = NULL;
-                if (issetVal($data['terms_condition_page'], 'slug') && $page = BlogPage::where('slug', $data['terms_condition_page']['slug'])->first()) {
+                if (issetVal($data['terms_condition_page'], 'slug') && $page = BlogPage::filterByUserAgency()->where('slug', $data['terms_condition_page']['slug'])->first()) {
                     $page_id = $page->id;
                 }
                 GatewayMethodConset::updateOrCreate(
