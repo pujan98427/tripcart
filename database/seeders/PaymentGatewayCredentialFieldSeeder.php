@@ -39,7 +39,7 @@ class PaymentGatewayCredentialFieldSeeder extends Seeder
                 'label' => 'Secret key',
                 'field_name' => 'secretKey',
                 'key_type' => PaymentGatewayCredentialFieldKeyType::SECRET
-            ],
+            ]
         ];
 
         array_walk(

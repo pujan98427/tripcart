@@ -140,4 +140,9 @@ class Agency extends Model
     {
         return $this->hasOne(FeatureRedirection::class);
     }
+
+    public function defaultGatewayMethodConset()
+    {
+        return $this->hasOne(GatewayMethodConset::class, 'agency_id','id')->where('is_default', true);
+    }
 }
