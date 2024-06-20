@@ -15,6 +15,6 @@ class GatewayMethodConset extends Model
     ];
     public function termsConditionPage(): HasOne
     {
-        return $this->hasOne(BlogPage::class, 'id', 'terms_condition_page_id')->where('agency_id', userAgency('id'));
+        return $this->hasOne(BlogPage::class, 'id', 'terms_condition_page_id');
     }
 }
