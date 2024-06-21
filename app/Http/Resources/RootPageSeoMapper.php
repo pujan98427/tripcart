@@ -3,7 +3,7 @@
 namespace App\Http\Resources;
 use Illuminate\Http\Request;
 
-class DestinationSeoMapper
+class RootPageSeoMapper
 {
     /**
      * Transform the resource into an array.
