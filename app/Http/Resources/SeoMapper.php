@@ -5,7 +5,7 @@ namespace App\Http\Resources;
 use App\Services\GalleryService;
 use Illuminate\Http\Request;
 
-class RootPageSeoMapper
+class SeoMapper
 {
     /**
      * Transform the resource into an array.

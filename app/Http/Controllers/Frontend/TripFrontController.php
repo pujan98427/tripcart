@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\Frontend\TripResource;
 use App\Http\Resources\PageSeoSetting\PageSeoSettingResource;
 use App\Http\Resources\PageSocialSettingResource\FrontPageSocialSeoSettingResource;
+use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
 use App\Models\BlogPage;
 use App\Models\CustomTripInfo;
@@ -37,14 +38,12 @@ class TripFrontController extends Controller
         $seo = $agency->user->seo;
         $currency = $agency->currency;
         if ($trip_url === $seo->trip) {
-            $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts'),'cutOfDetail'])->whereSlug($slug)->where('is_published', 1)->first();
+            $trip = Trip::with(["seoSetting","seoSocialSetting",'prices' => fn ($query) => $query->with('groupDiscounts'),'cutOfDetail'])->whereSlug($slug)->where('is_published', 1)->first();
             if ($trip) {
-                $seoData = $trip->seoSetting;
-                $seoFbData = $trip->seoSocialSetting()->whereType('facebook')->first();
-                $seoTwitterData = $trip->seoSocialSetting()->whereType('twitter')->first();
-                $seoData = $seoData ? (new PageSeoSettingResource($seoData))->resolve() : null;
-                $seoFbData = $seoFbData ? (new FrontPageSocialSeoSettingResource($seoFbData))->resolve() : null;
-                $seoTwitterData = $seoTwitterData ? (new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve() : null;
+                $seoMataHeader = $trip->seoSetting;
+                $seoMataHeader->socialSettings = $trip->seoSocialSetting;
+                $mapper = new SeoMapper();
+                $seoMataHeaders = $mapper->toArray($seoMataHeader);
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
                 $home_page_url = $this->useAgencyHomePage($agency);
                 $decodedDescription = null;
@@ -114,9 +113,7 @@ class TripFrontController extends Controller
                     'groupDiscounts' => $trip['groupDiscounts'],
                     'currency' => $currency,
                     'navigations' => $agency->navigationMenuProvider(),
-                    'seoData' => $seoData,
-                    'seoFacebook' => $seoFbData,
-                    'seoTwitter' => $seoTwitterData
+                    "seoMataHeaders" => $seoMataHeaders
                 ]);
             } else {
                 abort(404);

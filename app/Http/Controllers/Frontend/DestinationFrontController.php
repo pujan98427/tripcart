@@ -6,7 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\ActivityIndexResource;
 use App\Http\Resources\DestinationIndexCollection;
 use App\Http\Resources\DestinationIndexResource;
-use App\Http\Resources\RootPageSeoMapper;
+use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
 use App\Models\DifficultyLevel;
 use App\Models\PageSeoSetting;
@@ -106,7 +106,7 @@ class DestinationFrontController extends Controller
         $seoMataHeaders = [];
         if ($seoMataHeader =  PageSeoSetting::filterByAgency()->filterByDestination()->whereNull('seoable_id')->first()) {
             $seoMataHeader->socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByDestination()->whereNull('seoable_id')->get();
-            $mapper = new RootPageSeoMapper();
+            $mapper = new SeoMapper();
             $seoMataHeaders = $mapper->toArray($seoMataHeader);
         }
         return $seoMataHeaders;
