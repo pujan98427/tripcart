@@ -4,12 +4,12 @@
     // Determine robots meta tag
     $robots = "";
     if (isset($seoMataHeaders)) {
-        $robots .= issetVal($seoMataHeaders["index"]) ? "index" : "";
-        $robots .= issetVal($seoMataHeaders["no_index"]) ? " noindex" : "";
-        $robots .= issetVal($seoMataHeaders["no_follow"]) ? " nofollow" : "";
-        $robots .= issetVal($seoMataHeaders["no_image_index"]) ? " noimageindex" : "";
-        $robots .= issetVal($seoMataHeaders["no_snippet"]) ? " nosnippet" : "";
-        $robots .= issetVal($seoMataHeaders["no_archive"]) ? " noarchive" : "";
+        $robots .= issetVal($seoMataHeaders,'index')==true ? "index" : "";
+        $robots .= issetVal($seoMataHeaders,'no_index')==true ? "noindex" : "";
+        $robots .= issetVal($seoMataHeaders,'no_follow')==true ? "nofollow" : "";
+        $robots .= issetVal($seoMataHeaders,'no_image_index')==true ? "noimageindex" : "";
+        $robots .= issetVal($seoMataHeaders,'no_snippet')==true ? "nosnippet" : "";
+        $robots .= issetVal($seoMataHeaders,'no_archive')==true ? "noarchive" : "";
     } else {
         $robots = "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large";
     }
