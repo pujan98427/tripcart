@@ -128,7 +128,7 @@
                         {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value ? $layout_settings[1]->value : "Let’s Explore Next Great Adventure!" }}
                     </h2>
                     <p
-                        class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))] mt-6 text-white"
+                        class="text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white"
                     >
                         {{ $layout_settings && $layout_settings[2] && $layout_settings[2]->value ? $layout_settings[2]->value : "Explore and book a great experience." }}
                     </p>

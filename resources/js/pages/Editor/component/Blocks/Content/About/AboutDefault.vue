@@ -106,7 +106,7 @@ watch(props, () => {
                     }}
                 </h2>
                 <div
-                    class="space-y-6 mt-6 text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]"
+                    class="space-y-6 mt-6 text-[clamp(16px,5vw,_var(--descriptionFontSize))]"
                 >
                     <p
                         v-if="

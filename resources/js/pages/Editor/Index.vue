@@ -969,7 +969,7 @@ const openAsideImageGallery = (repeator_image,image_index,secondary_image,repeat
                         ? 'pl-[353px]'
                         : 'pl-0 transition-all ease-in-out'
                 "
-                class="builder-frontend [font-family:var(--tripCart-fontFamily)] "
+                class="builder-frontend base-font-size [font-family:var(--tripCart-fontFamily)] "
             >
                 <div
                     v-if="builderStore.userBlockLayouts"

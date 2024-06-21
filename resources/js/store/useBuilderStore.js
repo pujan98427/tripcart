@@ -14,6 +14,8 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         openSettingTab: false,
         openGlobalSettingTab: false,
         openSeoSettingTab: false,
+        showGlobalSettingTab: true,
+        showSeoSettingTab: true,
         showPageSettingTab: true,
         activeTab : null,
         settings : null,

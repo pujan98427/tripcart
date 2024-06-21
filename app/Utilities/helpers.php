@@ -57,7 +57,7 @@ if (!function_exists('userDomain')) {
     function userDomain()
     {
         if (auth()->check()) {
-            $agency = auth()->user()->agency;
+            $agency = userAgency();
             if ($agency->has_custom_domain == true && $agency->custom_domain) {
                 return $agency->custom_domain;
             }
@@ -98,7 +98,7 @@ if (!function_exists('agencyPaymentMethods')) {
     function agencyPaymentMethods()
     {
         if ($methodSlugs = optional(agency()->defaultGatewayMethodConset)->gateway_methods) {
-            return GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->get(['name', 'slug', 'icon']);
+            return GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->orderBy('sort_order')->get(['name', 'slug', 'icon']);
         }
         return [];
     }
@@ -108,7 +108,10 @@ if (!function_exists('userAgency')) {
     function userAgency($field = '')
     {
         if (auth()->check() && Schema::hasTable('agencies')) {
-            $agency = auth()->user()->agency;
+            if ($field == 'id') {
+                return auth()->user()->agency_id;
+            }
+            $agency = Agency::find(auth()->user()->agency_id);
             if ($field) {
                 return $agency->$field;
             }

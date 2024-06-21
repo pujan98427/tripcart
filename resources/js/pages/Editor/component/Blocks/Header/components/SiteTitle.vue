@@ -38,12 +38,12 @@ const props = withDefaults(defineProps<PropsInterface>(), {
         </a>
         <div class="">
             <p class="">
-                <a class="text-[rgb(var(--siteTitleColor))] text-5xl inline-block text-[clamp(32px,45.07vw,var(--siteTitleFontSize))] no-underline"
+                <a class="text-[rgb(var(--siteTitleColor))] text-5xl inline-block text-[clamp(32px,5vw,var(--siteTitleFontSize))] no-underline"
                 v-if="props.show_title">
                     {{ props.site_title }}
                 </a>
             </p>
-            <p class="mt-1.5 text-[rgb(var(--siteTaglineColor))] text-[clamp(14px,45.07vw,var(--siteTaglineFontSize))]" v-if="props.show_tagline">{{ props.site_tagline }}</p>
+            <p class="mt-1.5 text-[rgb(var(--siteTaglineColor))] text-[clamp(14px,5vw,var(--siteTaglineFontSize))]" v-if="props.show_tagline">{{ props.site_tagline }}</p>
 
         </div>
     </div>
