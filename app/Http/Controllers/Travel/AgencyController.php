@@ -15,6 +15,7 @@ use Illuminate\Support\Facades\Notification;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Cache;
+use App\Models\TripHighlight;
 
 class AgencyController extends Controller
 {
@@ -133,7 +134,7 @@ class AgencyController extends Controller
 
         $agency->update([
             'domain' => $request->subdomain ? $request->subdomain : $agency->domain,
-            'has_custom_domain' => $request->custom_domain && $request->custom_domain !== null ? true:false,
+            'has_custom_domain' => $request->custom_domain && $request->custom_domain !== null ? true : false,
             'custom_domain' => $request->custom_domain ? $request->custom_domain : null
         ]);
 
@@ -168,17 +169,38 @@ class AgencyController extends Controller
         $currencies = \File::get($path);
         $jsonDecodedCurrencies = json_decode($currencies, true);
 
-        if($type === 'list' && $symbol === ''){
-//            To fetch list of currencies
+        if ($type === 'list' && $symbol === '') {
+            //            To fetch list of currencies
             return $jsonDecodedCurrencies;
-        } else{
-//            To verify the symbol is from the list of the currencies array
+        } else {
+            //            To verify the symbol is from the list of the currencies array
             $_currencies = array_values($jsonDecodedCurrencies);
             $symbols = [];
-            foreach($_currencies as $curr){
-                array_push($symbols,$curr['symbol']);
+            foreach ($_currencies as $curr) {
+                array_push($symbols, $curr['symbol']);
             }
             return in_array($symbol, $symbols);
+        }
+    }
+
+    public function storeTripHighlight(Request $request)
+    {
+        $request->validate([
+            'description' => 'required'
+        ]);
+        try {
+            $agency = auth()->user()->agency;
+
+            $highlight = TripHighlight::where('agency_id', $agency->id)->first();
+            if (!$highlight) {
+                $highlight = new TripHighlight();
+            }
+            $highlight->agency_id = $agency->id;
+            $highlight->description = json_encode($request->description);
+            $highlight->save();
+            return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
+        } catch (\Exception $e) {
+            return ApiResponse::error([], $e->getMessage());
         }
     }
 }

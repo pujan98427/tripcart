@@ -123,7 +123,7 @@ class AuthController extends Controller
                 $agency->delete();
                 $user = User::findOrFail($authUser->id);
                 $user->delete();
-
+                $request->session()->flush();
                 /*
                  * Send agency site deleted email to admin
                  */

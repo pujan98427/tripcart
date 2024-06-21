@@ -27,8 +27,7 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         if (localStorage.getItem('isVerified')) {
             return [true, 'true'].includes(localStorage.getItem('isVerified'));
         }
-        // return user.value.email_verified;
-        return false;
+        return user.value.email_verified;
     });
 
     const isAgencyConfigured = computed(() => {
