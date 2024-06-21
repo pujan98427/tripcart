@@ -198,7 +198,7 @@ const overlayComputed = computed(() => {
                             }}
                         </h2>
                         <p
-                            class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))] mt-6 text-white"
+                            class="text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white"
                         >
                             {{
                                 props.layout_settings &&

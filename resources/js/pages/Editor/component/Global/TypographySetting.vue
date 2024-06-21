@@ -186,7 +186,7 @@ async function saveSetting() {
 
 <template>
     <div class="relative pb-24">
-        <ListLoader v-if="isLoading" />
+        <ListLoader v-if="isLoading" class="px-6" />
         <template
             v-for="(setting, parentKey) in typographySettings"
             v-else

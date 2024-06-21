@@ -15,9 +15,9 @@ body {
 body {
     &:not(.trip-cart-backend) {
         @apply  text-[rgb(var(--base-color-80))];
+        font-size: var(--text-base, 16px);
     }
-    font-size: var(--text-base, 16px);
-    @apply text-base bg-[rgb(var(--white-color))] font-normal ;
+    @apply  bg-[rgb(var(--white-color))] font-normal ;
     font-family: var(--tripCart-fontFamily, "Inter", "sans-serif");
     .builder-frontend{
         @apply  text-[rgb(var(--base-color-80))];
@@ -55,7 +55,7 @@ textarea:not(.openInput) {
 }
 
 // button:not(.admin, .color-picker--wrapper button, [role="switch"]) {
-//     font-size: clamp(0.75em, 45.07vw, var(--button-font-size, var(--text-base, 1em)));
+//     font-size: clamp(0.75em, 5vw, var(--button-font-size, var(--text-base, 1em)));
 //     border-radius: var(--button-border-radius-top, "8px") var(--button-border-radius-right, "8px") var(--button-border-radius-bottom, "8px") var(--button-border-radius-left, "8px");
 //     color: rgb(var(--button-font-color));
 //     background-color: rgb(var(--button-bg-color));
@@ -257,19 +257,19 @@ blockquote {
     }
 
     h1 {
-        font-size: clamp(1.75em, 45.07vw, var(--heading-h1-size, 4.5em));
+        font-size: clamp(1.75em, 5vw, var(--heading-h1-size, 4.5em));
     }
 
     h2 {
-        font-size: clamp(1.375em, 45.07vw, var(--heading-h2-size, 2.5em));
+        font-size: clamp(1.375em, 5vw, var(--heading-h2-size, 2.5em));
     }
 
     h3 {
-        font-size: clamp(1.375em, 45.07vw, var(--heading-h3-size, 2em));
+        font-size: clamp(1.375em, 5vw, var(--heading-h3-size, 2em));
     }
 
     h4 {
-        font-size: clamp(1.375em, 45.07vw, var(--heading-h4-size, 1.5em));
+        font-size: clamp(1.375em, 5vw, var(--heading-h4-size, 1.5em));
     }
 
     h5 {

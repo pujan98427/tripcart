@@ -27,6 +27,7 @@ class PageSeoSettingRequest extends FormRequest
             'seoable_type'   => ['required', 'string'],
             'title'          => ['nullable', 'string', 'max:255'],
             'description'    => ['nullable', 'string'],
+            'canonical_url'  => ['nullable', 'string'],
             'index'          => ['boolean'],
             'no_index'       => ['boolean'],
             'no_follow'      => ['boolean'],
