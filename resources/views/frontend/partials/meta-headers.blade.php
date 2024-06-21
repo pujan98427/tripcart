@@ -3,39 +3,70 @@
     $generator = $author = $articleAuthor = env("APP_NAME", "Trip Cart");
     // Determine robots meta tag
     $robots = "";
-    if (isset($seoData)) {
-        $robots .= issetVal($seoData["index"]) ? "index" : "";
-        $robots .= issetVal($seoData["no_index"]) ? " noindex" : "";
-        $robots .= issetVal($seoData["no_follow"]) ? " nofollow" : "";
-        $robots .= issetVal($seoData["no_image_index"]) ? " noimageindex" : "";
-        $robots .= issetVal($seoData["no_snippet"]) ? " nosnippet" : "";
-        $robots .= issetVal($seoData["no_archive"]) ? " noarchive" : "";
+    if (isset($seoMataHeaders)) {
+        $robots .= issetVal($seoMataHeaders["index"]) ? "index" : "";
+        $robots .= issetVal($seoMataHeaders["no_index"]) ? " noindex" : "";
+        $robots .= issetVal($seoMataHeaders["no_follow"]) ? " nofollow" : "";
+        $robots .= issetVal($seoMataHeaders["no_image_index"]) ? " noimageindex" : "";
+        $robots .= issetVal($seoMataHeaders["no_snippet"]) ? " nosnippet" : "";
+        $robots .= issetVal($seoMataHeaders["no_archive"]) ? " noarchive" : "";
     } else {
         $robots = "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large";
     }
-
     // SEO meta tags
-    $title = issetVal($seoData["title"] ?? ($title ?? ($tripTitle ?? "")));
-    $nitroVerify = issetVal($seoData["nitro_verify"] ?? "");
-    $description = issetVal($seoData["description"] ?? ($decodedDescription ?? ($decodedtripDescription ?? "")));
-    $keywords = issetVal($seoData["keywords"] ?? ($title ?? ($tripTitle ?? "")));
-
+    $title = issetVal($seoMataHeaders["title"] ?? "");
+    $nitroVerify = issetVal($seoMataHeaders["nitro_verify"] ?? "");
+    $description = issetVal($seoMataHeaders["description"] ?? "");
+    $keywords = issetVal($seoMataHeaders["keywords"] ?? $title);
+    $canonical_url = issetVal($seoMataHeaders["canonical_url"] ?? url()->current());
+    $published_time = issetVal($seoMataHeaders["published_time"] ?? "");
+    $updated_time = issetVal($seoMataHeaders["updated_time"] ?? "");
+    $modified_time = issetVal($seoMataHeaders["modified_time"] ?? "");
+    $icon = issetVal($seoMataHeaders["icon"] ?? "");
     // Facebook Open Graph meta tags
-    $ogTitle = issetVal($seoFacebook["title"] ?? ($title ?? ($tripTitle ?? "")));
-    $ogDescription = issetVal($seoFacebook["description"] ?? ($decodedDescription ?? ($decodedtripDescription ?? "")));
-    $ogImage = issetVal($seoFacebook["image"] ?? (isset($galleries) && $galleries->count() > 0 ? $galleries->first()["image"] : ""));
-    $ogUrl = url()->current();
-    $ogImageType = $ogImage ? pathinfo($ogImage, PATHINFO_EXTENSION) : "jpg";
-    // Twitter meta tags
-    $twitterTitle = issetVal($seoTwitter["title"] ?? ($title ?? ($tripTitle ?? "")));
-    $twitterDescription = issetVal($seoTwitter["description"] ?? ($decodedDescription ?? ($decodedtripDescription ?? "")));
-    $twitterImage = issetVal($seoTwitter["image"] ?? (isset($galleries) && $galleries->count() > 0 ? $galleries->first()["image"] : ""));
-    $twitterCard = "summary_large_image";
-    $twitterUrl = url()->current();
-    $twitterImageType = $twitterImage ? pathinfo($twitterImage, PATHINFO_EXTENSION) : "jpg";
+    $ogTitle = "";
+    $ogDescription = "";
+    $ogUrl = "";
+    $ogImage = "";
+    $ogImageType = "";
+    $ogImageWidth = "";
+    $ogImageHeight = "";
 
-    $published_time = $updated_time = $modified_time = '';
-    $icon = $ogImage ?? ($twitterImage ?? asset("images/TravelSassLogo.svg"));
+    // Twitter meta tags
+    $twitterTitle = "";
+    $twitterDescription = "";
+    $twitterUrl = "";
+    $twitterCard = "summary_large_image";
+    $twitterImage = "";
+    $twitterImageType = "";
+    $twitterImageWidth = "";
+    $twitterImageHeight = "";
+
+    if (issetVal($seoMataHeaders["socialMetaHeaders"])) {
+        foreach ($seoMataHeaders["socialMetaHeaders"] as $key => $social) {
+            if ($social["type"]->value == "facebook") {
+                $ogTitle = $social["title"];
+                $ogDescription = $social["description"];
+                $ogUrl = $social["canonical_url"] ? $social["canonical_url"] : url()->current();
+                if (issetVal($social["galleries"]) && count($social["galleries"]) > 0) {
+                    $ogImage = $social["galleries"][0]["full_path"];
+                    $ogImageType = pathinfo($ogImage, PATHINFO_EXTENSION);
+                    $ogImageWidth = $social["galleries"][0]["width"];
+                    $ogImageHeight = $social["galleries"][0]["height"];
+                }
+            } elseif ($social["type"]->value == "twitter") {
+                $twitterTitle = $social["title"];
+                $twitterDescription = $social["description"];
+                $twitterUrl = $social["canonical_url"] ? $social["canonical_url"] : url()->current();
+                if (issetVal($social["galleries"]) && count($social["galleries"]) > 0) {
+                    $twitterImage = $social["galleries"][0]["full_path"];
+                    $twitterImageType = pathinfo($ogImage, PATHINFO_EXTENSION);
+                    $twitterImageWidth = $social["galleries"][0]["width"];
+                    $twitterImageHeight = $social["galleries"][0]["height"];
+                }
+            }
+        }
+    }
 @endphp
 
 <!-- Title and Description Meta Tags -->
@@ -102,10 +133,10 @@
     <meta property="og:image" content="{{ $ogImage }}" />
     <meta name="og:image:secure_url" content="{{ $ogImage }}" />
     <meta property="og:image:secure_url" content="{{ $ogImage }}" />
-    <meta name="og:image:width" content="1200" />
-    <meta property="og:image:width" content="1200" />
-    <meta name="og:image:height" content="630" />
-    <meta property="og:image:height" content="630" />
+    <meta name="og:image:width" content="{{ $ogImageWidth }}" />
+    <meta property="og:image:width" content="{{ $ogImageWidth }}" />
+    <meta name="og:image:height" content="{{ $ogImageHeight }}" />
+    <meta property="og:image:height" content="{{ $ogImageHeight }}" />
     <meta name="og:image:alt" content="{{ $ogTitle }}" />
     <meta property="og:image:alt" content="{{ $ogTitle }}" />
     <meta name="og:image:type" content="image/{{ $ogImageType }}" />
@@ -140,11 +171,16 @@
 @if ($twitterImage)
     <meta name="twitter:image" content="{{ $twitterImage }}" />
     <meta property="twitter:image" content="{{ $twitterImage }}" />
+    <meta name="twitter:image:secure_url" content="{{ $twitterImage }}" />
+    <meta property="twitter:image:secure_url" content="{{ $twitterImage }}" />
+    <meta name="twitter:image:width" content="{{ $twitterImageWidth }}" />
+    <meta property="twitter:image:width" content="{{ $twitterImageWidth }}" />
+    <meta name="twitter:image:height" content="{{ $twitterImageHeight }}" />
+    <meta property="twitter:image:height" content="{{ $twitterImageHeight }}" />
+    <meta name="twitter:image:alt" content="{{ $twitterTitle }}" />
+    <meta property="twitter:image:alt" content="{{ $twitterTitle }}" />
     <meta name="twitter:image:type" content="image/{{ $twitterImageType }}" />
-    <meta
-        property="twitter:image:type"
-        content="image/{{ $twitterImageType }}"
-    />
+    <meta property="twitter:image:type" content="image/{{ $twitterImageType }}" />
 @endif
 
 <!-- Additional Meta Tags -->
@@ -177,39 +213,11 @@
     <meta property="nitro-verify" content="{{ $nitroVerify }}" />
 @endif
 
-{{--
-    <!-- Meta Google Site Verification -->
-    <meta name="google-site-verification" content="google-site-verification" />
-    <meta property="google-site-verification" content="google-site-verification" />
-    <!-- Meta Bing Site Verification -->
-    <meta name="msvalidate.01" content="msvalidate.01" />
-    <meta property="msvalidate.01" content="msvalidate.01" />
-    <!-- Meta Yandex Site Verification -->
-    <meta name="yandex-verification" content="yandex-verification" />
-    <meta property="yandex-verification" content="yandex-verification" />
-    <!-- Meta Baidu Site Verification -->
-    <meta name="baidu-site-verification" content="baidu-site-verification" />
-    <meta property="baidu-site-verification" content="baidu-site-verification" />
-    <!-- Meta Naver Site Verification -->
-    <meta name="naver-site-verification" content="naver-site-verification" />
-    <meta property="naver-site-verification" content="naver-site-verification" />
-    <!-- Meta Yahoo Site Verification -->
-    <meta name="alexaVerifyID" content="alexaVerifyID" />
-    <meta property="alexaVerifyID" content="alexaVerifyID" />
-    <!-- Meta Pinterest Site Verification -->
-    <meta name="p:domain_verify" content="p:domain_verify" />
-    <meta property="p:domain_verify" content="p:domain_verify" />
-    <!-- Meta Facebook Site Verification -->
-    <meta name="facebook-domain-verification" content="facebook-domain-verification" />
-    <meta property="facebook-domain-verification" content="facebook-domain-verification" />
-    <!-- Meta Twitter Site Verification -->
-    <meta name="twitter:site" content="twitter:site" />
-    <meta property="twitter:site" content="twitter:site" />
---}}
-
 <!-- Canonical Link Tag -->
-<link rel="canonical" href="{{ url()->current() }}" />
-<link rel="alternate" hreflang="x-default" href="{{ url()->current() }}" />
+@if ($canonical_url)
+    <link rel="canonical" href="{{ $canonical_url }}" />
+    <link rel="alternate" hreflang="x-default" href="{{ $canonical_url }}" />
+@endif
 
 <!-- Favicon and Apple Touch Icon -->
 @if ($icon)
@@ -223,39 +231,6 @@
     <meta name="msapplication-TileImage" content="{{ $icon }}" />
     <meta property="msapplication-TileImage" content="{{ $icon }}" />
 @endif
-
-{{--
-    <meta name="msapplication-TileColor" content="#ffffff" />
-    <meta property="msapplication-TileColor" content="#ffffff" />
-    <meta
-    name="msapplication-TileImage"
-    content="/sites/default/files/mstile-144x144.png"
-    />
-    <meta
-    property="msapplication-TileImage"
-    content="/sites/default/files/mstile-144x144.png"
-    />
-    <meta name="application-name" content="name=msapplication-config" />
-    <meta property="application-name" content="name=msapplication-config" />
-    <meta
-    name="msapplication-config"
-    content="/sites/default/files/browserconfig.xml"
-    />
-    <meta
-    property="msapplication-config"
-    content="/sites/default/files/browserconfig.xml"
-    />
-    <meta name="apple-mobile-web-app-capable" content="yes" />
-    <meta property="apple-mobile-web-app-capable" content="yes" />
-    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
-    <meta property="apple-mobile-web-app-status-bar-style" content="black" />
-    <meta name="apple-mobile-web-app-title" content="City of Boston" />
-    <meta property="apple-mobile-web-app-title" content="City of Boston" />
-    <meta name="apple-mobile-web-app-orientation" content="portrait" />
-    <meta property="apple-mobile-web-app-orientation" content="portrait" />
-    <meta name="apple-touch-fullscreen" content="yes" />
-    <meta property="apple-touch-fullscreen" content="yes" />
---}}
 
 <script type="application/ld+json">
     {

@@ -6,8 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\ActivityIndexResource;
 use App\Http\Resources\DestinationIndexCollection;
 use App\Http\Resources\DestinationIndexResource;
+use App\Http\Resources\DestinationSeoResource;
 use App\Models\Agency;
 use App\Models\DifficultyLevel;
+use App\Models\PageSeoSetting;
+use App\Models\PageSocialSeoSetting;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Traits\AgencyHomePage;
@@ -22,8 +25,8 @@ class DestinationFrontController extends Controller
     public function index(Request $request)
     {
         $agency               = Agency::with([
-            'defaultOfManyMenu' => fn($q) => $q->with([
-                'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+            'defaultOfManyMenu' => fn ($q) => $q->with([
+                'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
             ])
         ])->filterByDomain()->first();
         $seo                  = $agency->seo ?? $agency->user->seo;
@@ -51,7 +54,8 @@ class DestinationFrontController extends Controller
                 'breadcrumbs'         => $breadcrumbs,
                 'breadcrumb_settings' => $breadcrumb_settings,
                 'prefixUrl'           => "$homeUrl/$seo->destination",
-                'navigations'         => $agency->navigationMenuProvider()
+                'navigations'         => $agency->navigationMenuProvider(),
+                "seoMataHeaders" => $this->getSeoMetaHeaders()
             ]);
         } else {
             $destinations           = DB::table('trip_destinations')
@@ -90,11 +94,57 @@ class DestinationFrontController extends Controller
                 'breadcrumbs'         => $breadcrumbs,
                 'breadcrumb_settings' => $breadcrumb_settings,
                 'prefixUrl'           => $homeUrl . '/' . $seo->destination,
-                'navigations'         => $agency->navigationMenuProvider()
+                'navigations'         => $agency->navigationMenuProvider(),
+                "seoMataHeaders" => $this->getSeoMetaHeaders()
             ]);
         }
     }
 
+
+    public function getSeoMetaHeaders()
+    {
+        $seoMataHeaders = [];
+        if ($seoMataHeader =  PageSeoSetting::filterByAgency()->filterByDestination()->whereNull('seoable_id')->first()) {
+            $socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByDestination()->whereNull('seoable_id')->get();
+            $seoMataHeaders = [
+                "title" => $seoMataHeader->title,
+                "description" => $seoMataHeader->description,
+                "canonical_url" => $seoMataHeader->canonical_url,
+                "index" => $seoMataHeader->index,
+                "no_index" => $seoMataHeader->no_index,
+                "no_follow" => $seoMataHeader->no_follow,
+                "no_archive" => $seoMataHeader->no_archive,
+                "no_image_index" => $seoMataHeader->no_image_index,
+                "no_snippet" => $seoMataHeader->no_snippet,
+                "published_time" => $seoMataHeader->created_at,
+                "updated_time" => $seoMataHeader->updated_at,
+                "modified_time" => $seoMataHeader->updated_at,
+                "socialMetaHeaders" => $socialSettings->map(function ($social) {
+                    return [
+                        "type" => $social->type,
+                        "title" => $social->title,
+                        "description" => $social->description,
+                        "canonical_url" => $social->canonical_url,
+                        "galleries"=>$social->galleries->map(function($gallery){
+                            return [
+                                "title"=>$gallery->title,
+                                "caption"=>$gallery->caption,
+                                "alt_text"=>$gallery->alt_text,
+                                "width"=>$gallery->width,
+                                "height"=>$gallery->height,
+                                "image"=>$gallery->image,
+                                "full_path"=>$gallery->full_path
+                            ];
+                        }),
+                        "published_time" => $social->created_at,
+                        "updated_time" => $social->updated_at,
+                        "modified_time" => $social->updated_at,
+                    ];
+                })
+            ];
+        }
+        return $seoMataHeaders;
+    }
 
     public function show(Request $request, $destination_url, $destintation_slug)
     {

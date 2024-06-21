@@ -34,4 +34,12 @@ class PageSocialSeoSetting extends Model
     {
         return $this->morphToMany(Gallery::class, 'galleryable')->withTimestamps();
     }
+    public function scopeFilterByAgency($query)
+    {
+        return $query->where('agency_id', agency('id'));
+    }
+    public function scopeFilterByDestination($query)
+    {
+        return $query->where('seoable_type', TripDestination::class);
+    }
 }

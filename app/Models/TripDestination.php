@@ -104,4 +104,8 @@ class TripDestination extends Model
     {
         return $this->morphOne(Galleryable::class, 'galleryable')->oldest();
     }
+    public function scopeFilterByAgency($query)
+    {
+        return $query->where('agency_id', agency('id'));
+    }
 }

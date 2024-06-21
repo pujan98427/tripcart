@@ -1,8 +1,8 @@
 @extends('layouts.master')
-@section('title')
-    Destinations
+@section('title') Destinations @endsection
+@section('meta')
+    @include('frontend.partials.meta-headers')
 @endsection
-
 <style>
     .loader {
         width: 64px;
