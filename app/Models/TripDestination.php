@@ -19,6 +19,7 @@ class TripDestination extends Model
     use HasFactory;
 
     protected $fillable = [
+        'agency_id',
         'name',
         'slug',
         'is_active',
