@@ -2,6 +2,8 @@
 
 namespace App\Models;
 
+use App\QueryFilters\SearchRedirection;
+use Illuminate\Routing\Pipeline;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -17,6 +19,21 @@ class FeatureRedirection extends Model
         'to',
         'type',
     ];
+
+    public static function filteredRedirectionList()
+    {
+        $redirection = FeatureRedirection::query()
+                        ->where('feature_id', auth()->user()->feature->id)
+                        ->where('agency_id', auth()->user()->agency_id);
+
+        return app(Pipeline::class)
+            ->send($redirection)
+            ->through([
+                SearchRedirection::class,
+            ])
+            ->thenReturn()
+            ->paginate(request()->input('perPage', 10));
+    }
 
     public function feature(): BelongsTo
     {

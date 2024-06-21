@@ -17,9 +17,12 @@ import DeleteModal from "@/components/DeleteModal.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
-import { ref, onMounted, computed } from "vue";
+import SearchField from "@/components/SearchField.vue";
+import Pagination from "@/components/Pagination.vue";
+import { useDebounceFn } from "@vueuse/core";
+import { ref, onMounted, computed, watch } from "vue";
 import {
-    getFeature,
+    getFeatureWithRedirection,
     storeFeature,
     deleteMultiRedirection,
 } from "@/services/features/index.ts";
@@ -32,9 +35,31 @@ const redirection = ref({
     to: "",
     type: "",
 });
+const isLoading = ref(false);
 const showDeleteModal = ref(false);
 const isAllSelected = ref(false);
 const addBtnLabel = ref("Add Redirection");
+const emptyMessage = ref("No Redirections");
+
+const debounceFn = useDebounceFn(() => {
+    getRedirections();
+});
+
+const filters = ref({
+    perPage: 10,
+    page: 1,
+    search_redirection: "",
+});
+
+watch(
+    filters,
+    () => {
+        debounceFn();
+    },
+    {
+        deep: true,
+    },
+);
 
 const redirectionValidation = ref({
     from: [],
@@ -42,7 +67,9 @@ const redirectionValidation = ref({
     type: [],
 });
 
-const allRedirections = ref([]);
+const allRedirections = ref({
+    data: [],
+});
 const redirectionTypes = [
     { name: "301 - Permanent Redirect", value: "301" },
     { name: "302 - Temporary Redirect", value: "302" },
@@ -52,16 +79,30 @@ const redirectionTypes = [
 ];
 const checkedIndex = ref([]);
 
-onMounted(() => {
-    getRedirections();
+onMounted(async () => {
+    isLoading.value = true;
+    await getRedirections();
+    isLoading.value = false;
 });
 
 async function getRedirections() {
     try {
-        const response = await getFeature();
-        allRedirections.value = response.data.redirection ?? allRedirections.value;
-        currentIndex.value = allRedirections.value.length;
-    } catch (error) {}
+        const response = await getFeatureWithRedirection({params: filters.value});
+        allRedirections.value = response.data ?? allRedirections.value;
+        currentIndex.value = allRedirections.value.data.length;
+        if(filters.value.page != 1 && response.data.data.length < 1 && filters.value.search_redirection.length > 0){
+            filters.value.page = 1;
+            isLoading.value = true;
+
+        }else{
+            filters.value.page = response.data.meta.current_page;
+            isLoading.value = false;
+        }
+    } finally {
+        if(allRedirections.value.data.length < 1 && filters.value.search_redirection.length > 0){
+            emptyMessage.value = `${filters.value.search_redirection} doesn't exist`;
+        }
+    }
 }
 
 const resetData = () => {
@@ -89,8 +130,8 @@ async function addRedirection() {
             redirection: redirection.value,
         });
         checkIndex();
-        allRedirections.value[currentIndex.value] = redirection.value;
-        currentIndex.value = allRedirections.value.length;
+        allRedirections.value.data[currentIndex.value] = redirection.value;
+        currentIndex.value = allRedirections.value.data.length;
         if(addBtnLabel.value === "Add Redirection"){
             toast.success("Saved successfully");
         } else{
@@ -106,30 +147,31 @@ async function addRedirection() {
 }
 
 const checkIndex = () => {
-    allRedirections.value.map((redirect) => {
+    allRedirections.value.data.map((redirect) => {
         if(redirect.from === redirection.value.from ){
-            currentIndex.value = allRedirections.value.indexOf(redirect);
+            currentIndex.value = allRedirections.value.data.indexOf(redirect);
         }
     });
 };
 
 const updateRedirectionData = (index) => {
     addBtnLabel.value = "Update Redirection";
-    redirection.value = allRedirections.value[index];
+    redirection.value = allRedirections.value.data[index];
 };
 
 async function deleteMultipleRedirection() {
     let multiRedirects = [];
     checkedIndex.value.forEach((index) => {
-        multiRedirects.push(allRedirections.value[index].from);
+        multiRedirects.push(allRedirections.value.data[index].from);
     });
     try {
         const response = await deleteMultiRedirection(multiRedirects);
         checkedIndex.value.sort((a, b) => b - a).forEach((index) => {
-            allRedirections.value.splice(index, 1);
+            allRedirections.value.data.splice(index, 1);
         });
+        getRedirections();
         resetData();
-        currentIndex.value = allRedirections.value.length;
+        currentIndex.value = allRedirections.value.data.length;
         showDeleteModal.value = !showDeleteModal.value;
         toast.success("Deleted successfully");
     } catch (error) {
@@ -150,7 +192,7 @@ const redirectionDelete = () => {
 
 const cancelDelete = () => {
     showDeleteModal.value = false;
-    currentIndex.value = allRedirections.value.length;
+    currentIndex.value = allRedirections.value.data.length;
     isAllSelected.value = false;
     checkedIndex.value = [];
 };
@@ -159,20 +201,36 @@ const checkAllRedirections = () => {
     isAllSelected.value = !isAllSelected.value;
 
     if (isAllSelected.value == true) {
-        checkedIndex.value = allRedirections.value.map((redirect, index) => index);
+        checkedIndex.value = allRedirections.value.data.map((redirect, index) => index);
     } else {
         checkedIndex.value = [];
     }
 };
 
 const isAllChecked = computed(() => {
-    return checkedIndex.value.length === allRedirections.value?.length;
+    return checkedIndex.value.length === allRedirections.value.data?.length;
 });
 
 const cancelDeleteSelected = () => {
     checkedIndex.value = [];
     isAllSelected.value = false;
 };
+
+function paginationData(pagination_param, page_no) {
+    switch (pagination_param) {
+    case "prev":
+        filters.value.page = filters.value.page - 1;
+        break;
+    case "page":
+        filters.value.page = page_no;
+        break;
+    case "next":
+        filters.value.page = filters.value.page + 1;
+        break;
+    default:
+        break;
+    }
+}
 
 </script>
 
@@ -276,12 +334,12 @@ const cancelDeleteSelected = () => {
                         <div
                             class="border-t border-base-30 my-8 mx-[calc(50%_-_50vw)] w-screen"
                         ></div>
-                        <EmptyCase v-if="allRedirections.length < 1" title="No Redirections"/>
+                        <div class="flex justify-between items-center mb-6">
+                            <h2 class="text-3xl">All Redirections</h2>
+                            <SearchField v-model="filters.search_redirection" class="max-w-[320px]" />
+                        </div>
+                        <EmptyCase v-if="allRedirections.data.length < 1 || isLoading" :title="emptyMessage"/>
                         <template v-else>
-                            <h2 class="text-3xl">Redirections</h2>
-                            <p class="text-base-70 text-sm mt-2">
-                                Ensuring Seamless Navigation with URL Forwarding
-                            </p>
                             <div
                                 class="text-left mb-20 mt-8 bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden"
                             >
@@ -333,7 +391,7 @@ const cancelDeleteSelected = () => {
                                     </thead>
                                     <tbody class="w-full">
                                         <template
-                                            v-for="(redirect, index) in allRedirections"
+                                            v-for="(redirect, index) in allRedirections.data"
                                             :key="index"
                                         >
                                             <tr
@@ -438,6 +496,16 @@ const cancelDeleteSelected = () => {
                                     ></MultiDelete>
                                 </table>
                             </div>
+                            <Pagination
+                                v-if="
+                                    allRedirections.meta &&
+                                    allRedirections.meta.total > filters.perPage
+                                "
+                                :meta="allRedirections.meta"
+                                :class="'pb-0'"
+                                :links="allRedirections.links"
+                                @button-clicked="paginationData"
+                            ></Pagination>
                         </template>
 
                     </div>

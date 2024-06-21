@@ -5,6 +5,11 @@ export async function getFeature()
     return await Api().get("/features");
 }
 
+export async function getFeatureWithRedirection(filter = null)
+{
+    return await Api().get("/features/feature-with-redirection", filter);
+}
+
 export async function storeFeature(params)
 {
     return await Api().post("/features", params);

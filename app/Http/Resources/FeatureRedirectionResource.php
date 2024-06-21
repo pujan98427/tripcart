@@ -17,7 +17,7 @@ class FeatureRedirectionResource extends JsonResource
         return [
             'from' => $this->from,
             'to' => $this->to,
-            'type' => $this->type,
+            'type' => json_decode($this->type),
         ];
     }
 }

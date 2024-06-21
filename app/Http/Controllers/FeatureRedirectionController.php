@@ -11,9 +11,7 @@ class FeatureRedirectionController extends Controller
 {
     public function index()
     {
-        $redirections = FeatureRedirection::where('feature_id', auth()->user()->feature->id)->where('agency_id', auth()->user()->agency_id)->get();
-
-        return response()->json(new FeatureRedirectionResource($redirections));
+        return FeatureRedirectionResource::collection(FeatureRedirection::filteredRedirectionList());
     }
 
     public function multiDelete(Request $request)
