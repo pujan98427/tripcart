@@ -60,7 +60,7 @@ if (!function_exists('userDomain')) {
     function userDomain()
     {
         if (auth()->check()) {
-            $agency = auth()->user()->agency;
+            $agency = userAgency();
             if ($agency->has_custom_domain == true && $agency->custom_domain) {
                 return $agency->custom_domain;
             }
@@ -110,7 +110,7 @@ if (!function_exists('agencyPaymentMethods')) {
 if (!function_exists('userAgency')) {
     function userAgency($field = '')
     {
-        if (Schema::hasTable('agencies')) {
+        if (auth()->check() && Schema::hasTable('agencies')) {
             if ($field == 'id') {
                 return auth()->user()->agency_id;
             }
