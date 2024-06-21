@@ -109,7 +109,7 @@ const resetData = () => {
     redirection.value = {
         from: "",
         to: "",
-        type: "",
+        type: { name: "301 - Permanent Redirect", value: "301" },
     };
     redirectionValidation.value = {
         from: [],
