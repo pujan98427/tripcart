@@ -111,7 +111,10 @@ if (!function_exists('userAgency')) {
     function userAgency($field = '')
     {
         if (Schema::hasTable('agencies')) {
-            $agency = auth()->user()->agency;
+            if ($field == 'id') {
+                return auth()->user()->agency_id;
+            }
+            $agency = Agency::find(auth()->user()->agency_id);
             if ($field) {
                 return $agency->$field;
             }
