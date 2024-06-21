@@ -1,5 +1,4 @@
 <script setup>
-import AppMenuItem from "@/layouts/aside/components/AppMenuItem.vue";
 import ActivitiesSvg from "@/svgs/ActivitiesSvg.vue";
 import AppearanceSvg from "@/svgs/AppearanceSvg.vue";
 import BookingSvg from "@/svgs/BookingSvg.vue";

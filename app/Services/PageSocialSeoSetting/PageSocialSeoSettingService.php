@@ -21,8 +21,10 @@ class PageSocialSeoSettingService
     {
         $data['seoable_type'] = $this->getSeoableTypeClass($data['seoable_type']);
 
-        if (!$this->checkSeoableAccess($data['seoable_type']->value, $data['seoable_id'])) {
-            throw new ItemNotFoundException("Item not found to save this seo setting");
+        if ($data['seoable_id'] != 0){
+            if (!$this->checkSeoableAccess($data['seoable_type']->value, $data['seoable_id'])) {
+                throw new ItemNotFoundException("Item not found to save this seo setting");
+            }
         }
 
         $pageSocialSeoSetting = $this->pageSocialSeoSettingRepository->updateOrCreate($data);
@@ -51,10 +53,11 @@ class PageSocialSeoSettingService
             ->count();
     }
 
-    public function getSeoSetting(int $seoableId, string $seoableType, string $type): PageSocialSeoSetting|null
+    public function getSeoSetting(int $seoableId, int $agencyId, string $seoableType, string $type): PageSocialSeoSetting|null
     {
         return $this->pageSocialSeoSettingRepository->getSeoSetting(
             $seoableId,
+            $agencyId,
             $this->getSeoableTypeClass($seoableType),
             $type
         );
@@ -62,7 +65,7 @@ class PageSocialSeoSettingService
 
     public function deleteImage(PageSocialSeoSetting $pageSocialSeoSetting): bool
     {
-        if (auth()->id() !== $pageSocialSeoSetting->seoable->user_id) {
+        if ((($pageSocialSeoSetting->seoable && auth()->id() !== $pageSocialSeoSetting->seoable->user_id)) || auth()->user()->agency_id !== $pageSocialSeoSetting->agency_id) {
             throw new UnauthorizedException("You are not allowed to remove this image");
         }
 

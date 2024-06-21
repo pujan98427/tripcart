@@ -4,9 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ActivityIndexResource;
-use App\Models\Agency;
 use App\Models\TripActivity;
-use DB;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
 
@@ -14,12 +12,18 @@ class ActivityController extends Controller
 {
     public function index(Request $request)
     {
-        $agency = agency();
-        $seo = $agency->user->seo;
-        $agencyDomainURL = agencyDomainURL();
-        $site_url = "$agencyDomainURL/$seo->activity";
+        $agency              = agency();
+        $seo                 = $agency->seo ?? $agency->user->seo;
+        $activitySeoDetail   = $seo->seoDetails()
+            ->whereHas("seoPageType", function ($q) {
+                $q->where('identifier', 'activity');
+            })->first();
+        $page_title          = $activitySeoDetail->title ?? null;
+        $page_description    = $activitySeoDetail->description ?? null;
+        $agencyDomainURL     = agencyDomainURL();
+        $site_url            = "$agencyDomainURL/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-        $breadcrumbs = [
+        $breadcrumbs         = [
             ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
             ['url' => '#', 'label' => 'Activities'],
         ];
@@ -29,15 +33,17 @@ class ActivityController extends Controller
             return view(
                 'frontend.activities.index',
                 [
-                    'activities' => $activities,
-                    'breadcrumbs' => $breadcrumbs,
+                    'page_title'          => $page_title,
+                    'page_description'    => $page_description,
+                    'activities'          => $activities,
+                    'breadcrumbs'         => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
-                    'site_url' => $site_url,
-                    'navigations' => $agency->navigationMenuProvider()
+                    'site_url'            => $site_url,
+                    'navigations'         => $agency->navigationMenuProvider()
                 ]
             );
         } else {
-            $activities = TripActivity::where('user_id', $agency->user->id)
+            $activities           = TripActivity::where('user_id', $agency->user->id)
                 ->with([
                     'galleries',
                     'trips' => function ($query) {
@@ -49,14 +55,16 @@ class ActivityController extends Controller
             return view(
                 'frontend.activities.index',
                 [
-                    'activities' => $formatted_activities->resolve(),
-                    'breadcrumbs' => $breadcrumbs,
+                    'page_title'          => $page_title,
+                    'page_description'    => $page_description,
+                    'activities'          => $formatted_activities->resolve(),
+                    'breadcrumbs'         => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
-                    'site_url' => $site_url,
-                    'navigations' => $agency->navigationMenuProvider()
+                    'site_url'            => $site_url,
+                    'navigations'         => $agency->navigationMenuProvider()
                 ]
             );
         }
     }
-    
+
 }
