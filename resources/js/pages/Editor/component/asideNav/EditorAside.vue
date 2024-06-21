@@ -1479,10 +1479,10 @@ function removeImage(block) {
             </div>
         </div>
         <div v-else class="">
-            <div class="">
+            <div class="" v-if="builderStore.showGlobalSettingTab">
                 <EditorGlobalSettingAside @updateColorSettings="updateColorSettings" @updateTypographySettings="updateTypographySettings" @updateButtonSettings="updateButtonSettings" @updateScrollToTopSettings="updateScrollToTopSettings" />
             </div>
-            <div>
+            <div v-if="builderStore.showSeoSettingTab">
               <SeoSettingAside />
             </div>
             <div v-if="builderStore.showPageSettingTab">

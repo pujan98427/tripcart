@@ -14,14 +14,15 @@ const builderStore = useBuilderStore();
 const authStore = useAuthStore();
 const accountStore = useAccountStore();
 const switchSeoSettingsTab = () => {
-    builderStore.openSeoSettingTab = !builderStore.openSeoSettingTab;
-    builderStore.showPageSettingTab = !builderStore.showPageSettingTab;
+  builderStore.openSeoSettingTab = !builderStore.openSeoSettingTab;
+  builderStore.showGlobalSettingTab = !builderStore.showGlobalSettingTab;
+  builderStore.showPageSettingTab = !builderStore.showPageSettingTab;
 };
 const emits = defineEmits([
-    "updateColorSettings",
-    "updateTypographySettings",
-    "updateButtonSettings",
-    "updateScrollToTopSettings"
+  "updateColorSettings",
+  "updateTypographySettings",
+  "updateButtonSettings",
+  "updateScrollToTopSettings"
 ]);
 
 const homeSeo = ref(false);
@@ -31,34 +32,33 @@ const seoImage = ref(null);
 const selectedImage = ref(null);
 const galleryFormData = ref({});
 let seoData = ref({
-    name: "",
-    description: "",
-    slug: "",
+  name: "",
+  description: "",
+  slug: ""
 });
 
-// onMounted(() => {
-//   accountStore.dispatchGetAgencyProfile();
-// });
-function toggleSeoModal() {
-  // if (accountStore.companyProfile.id == undefined) {
-  //   accountStore.dispatchGetAgencyProfile();
-  // }
+onMounted(() => {
+  accountStore.dispatchGetAgencyProfile();
+});
 
+function toggleSeoModal() {
   homeSeo.value = !homeSeo.value;
 }
 
 function closeSeoModal() {
-    document.body.classList.remove("overflow-hidden");
-    homeSeo.value = false;
-    seoSocialType.value = null;
+  document.body.classList.remove("overflow-hidden");
+  homeSeo.value = false;
+  seoSocialType.value = null;
 }
 
 function toggleSeoImageDialog(socialType) {
-    seoImage.value.openDialog(socialType);
+  seoImage.value.openDialog(socialType);
 }
+
 const removeSeoSelectedImage = (socialType) => {
-    seoSelectedImage.value[socialType] = null;
+  seoSelectedImage.value[socialType] = null;
 };
+
 function selectThisImage(image: Image, socialType = null) {
   seoSocialType = socialType;
   if (seoSocialType) {
@@ -81,7 +81,7 @@ function selectThisImage(image: Image, socialType = null) {
     >
             <span class="w-5 relative">
                 <span class="">
-                  <GoogleSvg />
+                  <RankSvg />
                 </span>
             </span>
       <span class="w-full">SEO Settings</span>
@@ -102,7 +102,7 @@ function selectThisImage(image: Image, socialType = null) {
         class="ml-3 pl-3 border-l border-base-30 w-full inline-flex items-center"
       >
                 <span class="pr-2">
-                    <GoogleSvg />
+                    <RankSvg />
                 </span>
                 SEO Settings</span
       >
@@ -122,25 +122,23 @@ function selectThisImage(image: Image, socialType = null) {
       <!--            </span>-->
     </li>
   </ul>
-  <template>
-    <PageSeoSetting
-      v-if="homeSeo"
-      :description="seoData.description"
-      :agency-id="accountStore.companyProfile.id"
-      :seo-selected-image="seoSelectedImage"
-      :slug="seoData.slug"
-      :title="seoData.name"
-      :url="`${authStore.user.agency_domain}/`"
-      page-type="home"
-      @close-modal="closeSeoModal"
-      @open-seo-gallery="toggleSeoImageDialog"
-      @remove-seo-selected-image="removeSeoSelectedImage"
-      @select-seo-image="selectThisImage"
-    />
-    <select-file
-      ref="seoImage"
-      title="Featured Image"
-      @file-selected="selectThisImage"
-    />
-  </template>
+  <PageSeoSetting
+    v-if="homeSeo"
+    :description="seoData.description"
+    :agency-id="accountStore.companyProfile.id"
+    :seo-selected-image="seoSelectedImage"
+    :slug="seoData.slug"
+    :title="seoData.name"
+    :url="`${authStore.user.agency_domain}/`"
+    page-type="home"
+    @close-modal="closeSeoModal"
+    @open-seo-gallery="toggleSeoImageDialog"
+    @remove-seo-selected-image="removeSeoSelectedImage"
+    @select-seo-image="selectThisImage"
+  />
+  <select-file
+    ref="seoImage"
+    title="Featured Image"
+    @file-selected="selectThisImage"
+  />
 </template>
