@@ -13,7 +13,7 @@ class FeatureController extends Controller
 {
     public function index()
     {
-        $feature = Feature::where('user_id', auth()->id())->with('redirections')->first();
+        $feature = Feature::where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->with('redirections')->first();
         if(!$feature){
             return ApiResponse::error([], 'Feature not found');
         }
