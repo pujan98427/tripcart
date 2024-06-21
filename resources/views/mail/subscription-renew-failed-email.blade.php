@@ -1,0 +1,45 @@
+@extends('mail.partials.layout')
+@section('body')
+    <table class="inner-body" align="center" width="570" cellpadding="0" cellspacing="0" role="presentation">
+        <!-- Body content -->
+        <tr>
+            <td class="content-cell">
+                <div class="p-8 bg-white border-base-30 rounded-lg">
+                    <h1>
+                        Dear
+                        {{ $notifiable->first_name ?? '' }},
+                    </h1>
+                    <div class="mt-8">
+                        We regret to inform you that there was an issue processing the payment for your TripCart subscription renewal.
+                    </div>
+                    <div class="mt-8">
+                        Subscription plan: {{ $planName ?? '' }}
+                        Total Due: {{ $dueAmount ?? '' }}
+                        Status: Payment Overdue
+                    </div>
+                    <div class="mt-4">
+                        <a href="#" class="font-semibold block text-[rgb(var(--primary-color-100))]" target="_blank" rel="noopener">
+                            Click Here to renew
+                        </a>
+                    </div>
+                    <div class="mt-8">
+                        Please review your payment details and try again. You can update your payment information and retry the transaction by logging in to your dashboard.
+                    </div>
+                    <div class="mt-8">
+                        If you need any assistance, please contact our support team at {{ $supportEmail ?? '' }} . We’re here to help!
+                    </div>
+                    <div class="mt-8">
+                        Please note that if the subscription is not renewed, your site will be deleted in 30 days from now.
+                    </div>
+                    <div class="mt-8">
+                        Best regards,
+                        <br />
+                        <strong>
+                            {{ config('app.name') ?? 'TripCart' }}
+                        </strong>
+                    </div>
+                </div>
+            </td>
+        </tr>
+    </table>
+@endsection

@@ -39,6 +39,9 @@ const logoutUser = async () => {
     submitting.value = true;
     await axios({
         method: "post",
+        headers: {
+            'Accept': 'application/json',
+        },
         url: "/logout",
         baseURL: '/',
     }).then(async (response: AxiosResponse) => {

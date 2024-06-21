@@ -99,7 +99,7 @@ onMounted(() => {
                         <div class="ml-4 pl-4 mr-4 border-b border-base-20 pb-4 mb-3">
                             <GoBackButton @back="router.push({name: 'dashboard'})">Back</GoBackButton>
                         </div>
-                        <ul class="pb-10 d-menu-list mx-4">
+                        <ul class="pb-10 d-menu-list mx-4 text-sm">
                             <template v-for="(item, i) in model" :key="item">
                                 <sub-menu-item v-if="!item.separator" :index="i" :item="item"></sub-menu-item>
                                 <li v-if="item.separator" class="menu-separator"></li>

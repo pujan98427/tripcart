@@ -79,7 +79,7 @@ const model = shallowRef([
                 <GoBackButton @back="router.push({ name: 'dashboard' })" />
             </div>
             <div class="border-b border-base-30 mt-5 mb-3"></div>
-            <ul class="pb-10 d-menu-list [&>*:not(:first-child)]:mt-2">
+            <ul class="pb-10 d-menu-list [&>*:not(:first-child)]:mt-2 text-sm">
                 <template v-for="(item, i) in model" :key="item">
                     <sub-menu-item
                         v-if="!item.separator"

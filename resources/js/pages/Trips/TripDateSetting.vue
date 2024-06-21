@@ -591,7 +591,7 @@ function priceChange(
                             <Accordion>
                                 <template #AccodionTitle>
                                     <p
-                                        class="text-base-100 ml-3 font-medium text-sm cursor-pointer"
+                                        class="text-base-100 ml-3 font-medium cursor-pointer"
                                     >
                                         {{
                                             monthToReadableLabel(
