@@ -42,4 +42,8 @@ class PageSocialSeoSetting extends Model
     {
         return $query->where('seoable_type', TripDestination::class);
     }
+    public function scopeFilterByActivity($query)
+    {
+        return $query->where('seoable_type', TripActivity::class);
+    }
 }
