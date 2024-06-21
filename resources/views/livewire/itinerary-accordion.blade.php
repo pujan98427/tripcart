@@ -29,10 +29,10 @@
                                 <div
                                     class="sm:grid sm:grid-cols-3 max-[640px]:flex max-[640px]:item-center gap-2 max-[640px]:overflow-x-auto sm:overflow-hidden"
                                 >
-                                    @foreach ($images as $image)
-                                        <figure
+                                    @foreach ($images as $index => $image)
+                                        <a
                                             class="relative group max-h-[150px] max-[640px]:min-w-[207px]"
-                                            wire:click="toggleGallery"
+                                            onclick="openGallery('{{ json_encode($images->pluck('image')->toArray()) }}', {{ $index }})"
                                         >
                                             <img
                                                 class="w-full h-full object-cover cursor-pointer rounded-2xl"
@@ -65,7 +65,7 @@
                                                     />
                                                 </svg>
                                             </span>
-                                        </figure>
+                                        </a>
                                     @endforeach
                                 </div>
                                 @if ($images_count > 3)
