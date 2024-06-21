@@ -18,8 +18,8 @@ class UserPaymentGatewayCredentialRepository
     public function storeCredentials(int $userId, int $fieldId, string $value): void
     {
         UserPaymentGatewayCredential::query()->updateOrCreate(
-            ['user_id' => $userId, 'payment_gateway_credential_field_id' => $fieldId],
-            ['value' => $value]
+            ['agency_id'=>userAgency('id'), 'payment_gateway_credential_field_id' => $fieldId],
+            ['user_id' => $userId, 'value' => $value]
         );
     }
 
