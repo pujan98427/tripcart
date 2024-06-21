@@ -1219,6 +1219,106 @@ class BlockSeeder extends Seeder
                     ]
                 )
             ],
+            [
+                'name' => 'Top Footer',
+                'type' => 'footer',
+                'identifier' => 'top_footer',
+                'layout_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"selection_option",
+                            "text" => "Footer Image",
+                            "name"=>"footer_image",
+                            "options" => [
+                                "image" => ["text" => "Image", "value" => null, "allow_opacity"=>false],
+                            ],
+                            "value"=>'image',
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"selection_option",
+                            "text" => "Footer Logo",
+                            "name"=>"footer_logo",
+                            "options" => [
+                                "image" => ["text" => "Image", "value" => null, "allow_opacity"=>false],
+                            ],
+                            "value"=>'image',
+                            "classes"=>'my-4',
+                        ],
+                        [
+                            "type"=>"field_group",
+                            "text" => "Contact Information",
+                            "name"=>"contact_information",
+                            "fields" => [
+                                [
+                                    "type"=>"text",
+                                    "name"=>"footer_email",
+                                    "text" => "Email",
+                                    "value" => null,
+                                    "classes"=>'my-2',
+                                ],
+                                [
+                                    "type"=>"text",
+                                    "name"=>"footer_phone",
+                                    "text" => "Phone Number",
+                                    "value" => null,
+                                    "classes"=>'my-2',
+                                ],
+                                [
+                                    "type"=>"text",
+                                    "name"=>"footer_registration",
+                                    "text" => "Registration Number",
+                                    "value" => null,
+                                    "classes"=>'my-2',
+                                ],
+                                [
+                                    "type"=>"text",
+                                    "name"=>"footer_address",
+                                    "text" => "G.P.O. Box",
+                                    "value" => null,
+                                    "classes"=>'my-2',
+                                ],
+                            ],
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"switch_toggle",
+                            "name"=>"show_payment_gateways",
+                            "text" => "Show Payment Gateways",
+                            "value" => true,
+                            "description" => "Enable this option to show the available payment gateways",
+                            "classes"=>'border-b my-4',
+                        ],
+                    ]
+                ),
+                'style_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Background Color",
+                            "name"=>"background_color",
+                            "value"=>"#101F37",
+                            "default"=>"#101F37",
+                            "classes"=>'py-3',
+                        ],
+                        [
+                            "type"=>"color_picker",
+                            "text" => "Text Color",
+                            "name"=>"text_color",
+                            "value"=>"#FFFFFF",
+                            "default"=>"#FFFFFF",
+                            "classes"=>'py-3',
+                        ],
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
+                            "value" => null,
+                            "classes"=>'',
+                        ],
+                    ]
+                ),
+            ],
         ];
 
         array_walk($blocks, fn($block) => Block::create($block));

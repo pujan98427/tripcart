@@ -25,6 +25,10 @@ import BlogDefaultComponent from "../component/Blocks/Content/Blog/BlogDefault.v
 import BlogOneComponent from "../component/Blocks/Content/Blog/BlogOne.vue";
 import ClientsAndPartnersDefaultComponent
     from "../component/Blocks/Content/ClientsAndPartners/ClientsAndPartnersDefault.vue";
+import TopFooterDefaultComponent
+    from "../component/Blocks/TopFooter/TopFooterDefault.vue";
+import TopFooterOneComponent
+    from "../component/Blocks/TopFooter/TopFooterOne.vue";
 
 import { pascalCase } from "change-case";
 
@@ -54,5 +58,7 @@ export  {
     BlogOneComponent,
     ClientsAndPartnersDefaultComponent,
     TourPackagesTwoComponent,
+    TopFooterDefaultComponent,
+    TopFooterOneComponent,
     pascalCase,
 };

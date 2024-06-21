@@ -27,6 +27,8 @@ import {
     ClientsAndPartnersDefaultComponent,
     TourPackagesOneComponent,
     TourPackagesTwoComponent,
+    TopFooterDefaultComponent,
+    TopFooterOneComponent,
     pascalCase,
 } from "../Editor/helpers/builderBlockImporter";
 import { FacebookLoader } from "vue-content-loader";
@@ -57,6 +59,8 @@ export default {
         BlogOneComponent,
         TourPackagesOneComponent,
         TourPackagesTwoComponent,
+        TopFooterDefaultComponent,
+        TopFooterOneComponent,
     },
     methods: {
         getBlockComponent(blockCode) {
@@ -996,7 +1000,7 @@ const openAsideImageGallery = (repeator_image,image_index,secondary_image,repeat
                             <transition name="slide-up" appear>
                                 <editor-selection
                                     v-if="
-                                        userBlockLayout.block_type !== 'footer'
+                                        userBlockLayout.block_name !== 'Footer'
                                     "
                                     :block-layout-count="
                                         userBlockLayout.block_layout_count
