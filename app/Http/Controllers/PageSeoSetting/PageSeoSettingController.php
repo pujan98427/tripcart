@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace App\Http\Controllers\PageSeoSetting;
 
@@ -20,15 +20,14 @@ class PageSeoSettingController extends Controller
     public function store(PageSeoSettingRequest $request): JsonResponse
     {
         return ApiResponse::success(
-            PageSeoSettingResource::make($this->pageSeoSettingService->updateOrCreate($request->validated()))->resolve(
-            ),
+            PageSeoSettingResource::make($this->pageSeoSettingService->updateOrCreate($request->validated()))->resolve(),
             'SEO Setting saved successfully'
         );
     }
 
-    public function show(int $seoableId, string $seoableType): JsonResponse
+    public function show(int $seoableId, string $seoableType, int $agencyId): JsonResponse
     {
-        $pageSeoSetting = $this->pageSeoSettingService->getSeoSetting($seoableId, $seoableType);
+        $pageSeoSetting = $this->pageSeoSettingService->getSeoSetting($seoableId, $seoableType, $agencyId);
         if (!$pageSeoSetting) {
             return ApiResponse::successObject(null);
         }

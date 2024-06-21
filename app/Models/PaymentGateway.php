@@ -35,6 +35,6 @@ class PaymentGateway extends Model
 
     public function consent(): HasOne
     {
-        return $this->hasOne(GatewayMethodConset::class,'default_payment_gateway_id','id');
+        return $this->hasOne(GatewayMethodConset::class,'default_payment_gateway_id','id')->where('agency_id',userAgency('id'));
     }
 }
