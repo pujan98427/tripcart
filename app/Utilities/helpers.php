@@ -101,7 +101,7 @@ if (!function_exists('agencyPaymentMethods')) {
     function agencyPaymentMethods()
     {
         if ($methodSlugs = optional(agency()->defaultGatewayMethodConset)->gateway_methods) {
-            return GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->get(['name', 'slug', 'icon']);
+            return GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->orderBy('sort_order')->get(['name', 'slug', 'icon']);
         }
         return [];
     }

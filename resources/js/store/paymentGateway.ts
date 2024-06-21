@@ -12,7 +12,7 @@ export const useGatewayStore = defineStore("useGatewayStore", () => {
     const gatewayMethodConsent = ref({
         default_gateway: {},
         gateway_methods: [],
-        privacy_consent: "",
+        privacy_consent: "I agree to ",
         terms_condition_page: {},
     });
 
