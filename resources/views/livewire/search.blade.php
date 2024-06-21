@@ -50,7 +50,7 @@
         --slider-handle-height: 24px;
         --slider-handle-width: 24px;
         --slider-handle-bg box-shadow: 0px 4px 8px -2px rgba(16, 24, 40, 0.1), 0px 2px 4px -2px rgba(16, 24, 40, 0.06);
-        --slider-handle-border: 1.5px solid var(--primary-color, #2A85FF);
+        --slider-handle-border: 1.5px solid rgb(var(--primary-color-100));
     }
 
     .noUi-target {
