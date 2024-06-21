@@ -4,6 +4,7 @@ namespace App\Http\Controllers;
 
 use App\Http\Requests\FeatureRequest;
 use App\Http\Resources\FeatureResource;
+use App\Models\Agency;
 use App\Models\Feature;
 use App\Response\ApiResponse;
 use Illuminate\Http\Request;
@@ -21,9 +22,8 @@ class FeatureController extends Controller
 
     public function store(FeatureRequest $request)
     {
-        $agencyId = auth()->user()->agency()->first()->id;
-
-        if(!$agencyId){
+        $agency = Agency::where('id', auth()->user()->agency_id)->first();
+        if(!$agency->id){
             return response()->json([
                 'message' => "Agency not found"
             ], 404);
@@ -32,23 +32,23 @@ class FeatureController extends Controller
         if($request->has('redirection') || $request->has('custom_script') || $request->has('custom_css') || $request->has('reCaptcha')){
             auth()->user()->feature()->updateOrCreate([
                 'user_id' => auth()->id(),
-                'agency_id' => $agencyId,
+                'agency_id' => $agency->id,
                         ], [
                 'user_id' => auth()->id(),
-                'agency_id' => $agencyId,
+                'agency_id' => $agency->id,
             ]);
         }
 
         // For redirection 
         if($request->has('redirection')){
             // Validating the redirection from url to be the url from the user's subdomain or the custom domain
-            $userCustomDomain = userAgency()->has_custom_domain ? userAgency()->custom_domain : null;
+            $userCustomDomain = $agency->has_custom_domain ? $agency->custom_domain : null;
             $isFromUrlValid = false;
             if($userCustomDomain){
                 $fromUrl = parse_url($request->redirection['from'])['scheme'] . '://' . parse_url($request->redirection['from'])['host'];
                 $isFromUrlValid = ($fromUrl == $userCustomDomain);
             } else{
-                $isFromUrlValid = str_contains($request->redirection['from'], userAgency()->domain);
+                $isFromUrlValid = str_contains($request->redirection['from'], $agency->domain);
             }
             if(!$isFromUrlValid){
                 return response()->json([
@@ -56,11 +56,11 @@ class FeatureController extends Controller
                 ], 422);
             }
             auth()->user()->feature->redirections()->updateOrCreate([
-                'agency_id' => $agencyId,
+                'agency_id' => $agency->id,
                 'feature_id' => auth()->user()->feature->id,
                 'from' => $request->redirection['from'],
                                 ],[
-                'agency_id' => $agencyId,
+                'agency_id' => $agency->id,
                 'feature_id' => auth()->user()->feature->id,
                 'from' => $request->redirection['from'],
                 'to' => $request->redirection['to'],
@@ -75,10 +75,10 @@ class FeatureController extends Controller
         if($request->has('custom_script')){
             auth()->user()->feature()->updateOrCreate([
                 'user_id' => auth()->id(),
-                'agency_id' => $agencyId,
+                'agency_id' => $agency->id,
                             ], [
                 'user_id' => auth()->id(),
-                'agency_id' => $agencyId,
+                'agency_id' => $agency->id,
                 'custom_scripts_header' => json_encode($request->custom_script['header']),
                 'custom_scripts_body' => json_encode($request->custom_script['body']),
                 'custom_scripts_footer' => json_encode($request->custom_script['footer']),
@@ -89,10 +89,10 @@ class FeatureController extends Controller
         if($request->has('custom_css')){
             auth()->user()->feature()->updateOrCreate([
                 'user_id' => auth()->id(),
-                'agency_id' => $agencyId,
+                'agency_id' => $agency->id,
                             ], [
                 'user_id' => auth()->id(),
-                'agency_id' => $agencyId,
+                'agency_id' => $agency->id,
                 'custom_css' => json_encode($request->custom_css['css']),
             ]);
         }
@@ -100,10 +100,10 @@ class FeatureController extends Controller
         if($request->has('reCaptcha')){
             auth()->user()->feature()->updateOrCreate([
                 'user_id' => auth()->id(),
-                'agency_id' => $agencyId,
+                'agency_id' => $agency->id,
                             ], [
                 'user_id' => auth()->id(),
-                'agency_id' => $agencyId,
+                'agency_id' => $agency->id,
                 'reCaptcha_version' => $request->reCaptcha['version'] ? json_encode([
                     'name' => $request->reCaptcha['version']['name'],
                     'value' => $request->reCaptcha['version']['value'],
@@ -118,7 +118,7 @@ class FeatureController extends Controller
 
     public function updateStatus(Request $request)
     {
-        $agencyId = auth()->user()->agency()->first()->id;
+        $agencyId = auth()->user()->agency_id;
 
         if(!$agencyId){
             return response()->json([
