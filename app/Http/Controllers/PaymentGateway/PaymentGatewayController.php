@@ -48,7 +48,7 @@ class PaymentGatewayController extends Controller
     {
         $agency = Agency::where('id',auth()->user()->agency_id)->first();
         if ($agency && $methodSlugs = optional($agency->defaultGatewayMethodConset)->gateway_methods) {
-            return GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->orderBy('sort_order','asc')->get(['name', 'slug', 'icon']);
+            return GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->orderBy('sort_order')->get(['name', 'slug', 'icon']);
         }
         return ApiResponse::error([], 'Something went wrong. Please try again.');
     }

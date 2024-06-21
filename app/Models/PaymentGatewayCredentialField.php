@@ -24,6 +24,6 @@ class PaymentGatewayCredentialField extends Model
     }
     public function credential(): HasOne
     {
-        return $this->hasOne(UserPaymentGatewayCredential::class);
+        return $this->hasOne(UserPaymentGatewayCredential::class)->where('agency_id', userAgency('id'));
     }
 }
