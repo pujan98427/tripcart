@@ -44,11 +44,10 @@ const authStore = useAuthStore();
 const accountStore = useAccountStore();
 const router = useRouter();
 
-// const newDestinationModal = ref(false);
 
 onMounted(() => {
   fetchDestinations();
-  accountStore.dispatchGetAgencyProfile();
+  // accountStore.dispatchGetAgencyProfile();
   fetchSeo();
 });
 const debounceFn = useDebounceFn(() => {
@@ -665,7 +664,7 @@ const saveNote = (note) => {
     <Modal
       v-if="showDestinationSetting"
       @closeModal="toggleDestinationSetting"
-      title="Destination"
+      title="Destinations Settings"
     >
       <div class="border-b border-base-30 my-6"></div>
       <div class="space-y-6">

@@ -10,7 +10,6 @@ import EditorjsRender from "@/editorjs/EditorjsRender.vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
-import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
@@ -22,7 +21,6 @@ import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { getSeoData } from "@/services/seo";
 import { Image } from "@/services/gallery/types.ts";
-import Editor from "@/components/Editor.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import Modal from "@/components/Modal.vue";
 import Input from "@/components/Input.vue";
@@ -47,15 +45,14 @@ const authStore = useAuthStore();
 
 onMounted(() => {
   fetchActivities();
-  accountStore.dispatchGetAgencyProfile();
   fetchSeo();
 });
 
 const emptyMessage = ref({
-  title: "No activities available",
+  title: "No activities available"
 });
 
-const fetchActivities = async() => {
+const fetchActivities = async () => {
   try {
     const response = await getAllActivities({ params: filters.value });
     activities.value = response.data;
@@ -71,9 +68,9 @@ const fetchActivities = async() => {
       filters.value.page = response.data.meta.current_page;
       loading.value = false;
     }
-  }catch (error) {
+  } catch (error) {
     toast.error(error.response.data.message);
-  }finally {
+  } finally {
     loading.value = false;
     if (
       activities.value.data?.length < 1 &&
@@ -197,7 +194,15 @@ const isAllChecked = computed(() => {
   return checkedActivities.value.length === activities.value.data.length;
 });
 
-const seoData = ref<Array<any>>([]);
+const seoData = ref({
+  detail_title: "Activities",
+  detail_description: "",
+  slug: "",
+  name: "Activities",
+  activity: "",
+  description: ""
+});
+
 const fetchSeo = async (): void => {
   try {
     const response = await getSeoData("activity");
@@ -426,7 +431,7 @@ const saveNote = (note) => {
                   :key="index"
                 >
                   <tr
-                                            class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
+                    class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                   >
                     <td
                       class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
@@ -642,8 +647,9 @@ const saveNote = (note) => {
     <Modal
       v-if="showActivitySetting"
       @closeModal="toggleActivitySetting"
-      title="Activity Settings"
+      title="Activities Settings"
     >
+      <div class="border-b border-base-30 my-6"></div>
       <div class="space-y-6">
         <div class="">
           <label for="setting_title" class="text-sm font-medium text-base-90">Page Title</label>
@@ -659,7 +665,7 @@ const saveNote = (note) => {
             rows="2"
             class="mt-1.5 w-full border min-h-[92px] border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"
             placeholder="Enter Description"></textarea>
-<!--          <Editor :note="seoData.detail_description" @save-note="saveNote" />-->
+          <!--          <Editor :note="seoData.detail_description" @save-note="saveNote" />-->
           <ValidationError :errors="validationErrors.description" />
         </div>
         <Button @click="saveSetting" class="bg-primary-100 text-white px-6 py-3 mt-8">Save</Button>
