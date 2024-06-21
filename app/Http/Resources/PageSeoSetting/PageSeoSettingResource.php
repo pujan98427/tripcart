@@ -1,6 +1,6 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace App\Http\Resources\PageSeoSetting;
 
@@ -17,14 +17,15 @@ class PageSeoSettingResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'title' => $this->title,
-            'description' => $this->description,
-            'index' => $this->index,
-            'no_index' => $this->no_index,
-            'no_follow' => $this->no_follow,
-            'no_archive' => $this->no_archive,
+            'title'          => $this->title,
+            'description'    => $this->description,
+            'canonical_url'  => $this->canonical_url,
+            'index'          => $this->index,
+            'no_index'       => $this->no_index,
+            'no_follow'      => $this->no_follow,
+            'no_archive'     => $this->no_archive,
             'no_image_index' => $this->no_image_index,
-            'no_snippet' => $this->no_snippet
+            'no_snippet'     => $this->no_snippet
         ];
     }
 }
