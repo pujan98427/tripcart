@@ -14,6 +14,7 @@ class PageSeoSetting extends Model
         'seoable_type',
         'title',
         'description',
+        'canonical_url',
         'index',
         'no_index',
         'no_follow',

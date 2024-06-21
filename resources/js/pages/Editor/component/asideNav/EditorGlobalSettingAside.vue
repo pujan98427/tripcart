@@ -18,6 +18,7 @@ const showSingleSettingTab = ref<boolean>(false);
 
 const switchGlobalSettingsTab = () => {
     builderStore.openGlobalSettingTab = !builderStore.openGlobalSettingTab;
+    builderStore.showSeoSettingTab = !builderStore.showSeoSettingTab;
     builderStore.showPageSettingTab = !builderStore.showPageSettingTab;
 };
 const emits = defineEmits([
