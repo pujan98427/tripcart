@@ -1,10 +1,10 @@
 <div class=" rounded-[32px] px-6 py-8 border bg-[rgb(var(--white-color))]  border-[rgb(var(--base-color-20))] z-[1] shadow-6  relative top-3">
     @if ($pricing['discount_percentage']>0)
         <div class="absolute h-[150px] w-[150px] overflow-hidden -right-2.5 -top-2.5
-        before:top-0 before:left-9 before:border-t-transparent before:border-r-transparent   before:absolute before:-z-[1] before:content-['']  before:border-[5px] before:border-[#B1492A]
-            after:bottom-9 after:border-t-transparent after:border-r-transparent after:right-0 after:absolute after:-z-[1] after:content-['']   after:border-[5px] after:border-[#B1492A]
+        before:top-0 before:left-[36px] before:border-t-transparent before:border-r-transparent   before:absolute before:-z-[1] before:content-['']  before:border-[5px] before:border-[#B1492A]
+            after:bottom-[36px] after:border-t-transparent after:border-r-transparent after:right-0 after:absolute after:-z-[1] after:content-['']   after:border-[5px] after:border-[#B1492A]
         ">
-            <span class="bg-[#FF754C] text-center absolute text-xs font-bold  -left-[25px] w-[255px] rotate-45 top-[30px] text-[rgb(var(--white-color))] px-2.5 py-1.5
+            <span class="bg-[#FF754C] text-center absolute text-[12px] font-bold  -left-[25px] w-[255px] rotate-45 top-[30px] text-[rgb(var(--white-color))] px-[10px] py-[6px]
             ">{{ $pricing['discount_percentage'] }}% OFF</span>
         </div>
     @endif

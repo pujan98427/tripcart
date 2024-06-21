@@ -197,8 +197,8 @@ function showMoreDestinations(index) {
                         <figure class="relative px-4 rounded-2xl -mt-6">
                             <div class="rounded-t-2xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video "></div>
                             <!-- bg-[linear-gradient(30.59deg,_#E38415_20.8%,_#F59F18_84.66%)] -->
-                            <div class="absolute -top-4 right-10">
-                                <p class="pointed-clip rounded-t-lg text-xs font-medium text-center w-16   text-[rgb(var(--white-color))] py-2
+                            <div class="absolute -top-4 right-[40px]">
+                                <p class="pointed-clip rounded-t-lg text-[12px] font-medium text-center w-[64px]   text-[rgb(var(--white-color))] py-[8px]
                                 bg-[linear-gradient(rgba(0,0,0,0.2),_var(--batchBackgroundColor)),linear-gradient(var(--batchBackgroundColor),_var(--batchBackgroundColor))]
                                 ">20% OFF</p>
                             </div>
@@ -335,7 +335,7 @@ function showMoreDestinations(index) {
                             <div class="rounded-t-2xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video " v-else></div>
                             <div class="absolute -top-4 right-10"
                                 v-if="trip.default_price && trip.default_price.crossed_price && trip.default_price.selling_price">
-                                <p class="pointed-clip rounded-t-lg text-xs font-medium text-center w-16   text-[rgb(var(--white-color))] py-2
+                                <p class="pointed-clip rounded-t-lg text-[12px] font-medium text-center w-[64px]   text-[rgb(var(--white-color))] py-[8px]
                                 bg-[linear-gradient(rgba(0,0,0,0.2),_var(--batchBackgroundColor)),linear-gradient(var(--batchBackgroundColor),_var(--batchBackgroundColor))]
                                 ">{{ Math.ceil((trip.default_price.crossed_price - trip.default_price.selling_price)*100 /trip.default_price.crossed_price)}}% OFF</p>
                             </div>
