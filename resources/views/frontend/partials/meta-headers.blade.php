@@ -129,10 +129,10 @@
 @endif
 
 @if ($ogImage)
-    <meta name="og:image" content="{{ $ogImage }}" />
-    <meta property="og:image" content="{{ $ogImage }}" />
-    <meta name="og:image:secure_url" content="{{ $ogImage }}" />
-    <meta property="og:image:secure_url" content="{{ $ogImage }}" />
+    <meta name="og:image" content="{{ asset($ogImage) }}" />
+    <meta property="og:image" content="{{ asset($ogImage) }}" />
+    <meta name="og:image:secure_url" content="{{ asset($ogImage) }}" />
+    <meta property="og:image:secure_url" content="{{ asset($ogImage) }}" />
     <meta name="og:image:width" content="{{ $ogImageWidth }}" />
     <meta property="og:image:width" content="{{ $ogImageWidth }}" />
     <meta name="og:image:height" content="{{ $ogImageHeight }}" />
@@ -169,10 +169,10 @@
 @endif
 
 @if ($twitterImage)
-    <meta name="twitter:image" content="{{ $twitterImage }}" />
-    <meta property="twitter:image" content="{{ $twitterImage }}" />
-    <meta name="twitter:image:secure_url" content="{{ $twitterImage }}" />
-    <meta property="twitter:image:secure_url" content="{{ $twitterImage }}" />
+    <meta name="twitter:image" content="{{ asset($twitterImage) }}" />
+    <meta property="twitter:image" content="{{ asset($twitterImage) }}" />
+    <meta name="twitter:image:secure_url" content="{{ asset($twitterImage) }}" />
+    <meta property="twitter:image:secure_url" content="{{ asset($twitterImage) }}" />
     <meta name="twitter:image:width" content="{{ $twitterImageWidth }}" />
     <meta property="twitter:image:width" content="{{ $twitterImageWidth }}" />
     <meta name="twitter:image:height" content="{{ $twitterImageHeight }}" />
