@@ -1,6 +1,8 @@
 <?php
 
 namespace App\Http\Resources;
+
+use App\Services\GalleryService;
 use Illuminate\Http\Request;
 
 class RootPageSeoMapper
@@ -38,8 +40,7 @@ class RootPageSeoMapper
                             "alt_text"=>$gallery->alt_text,
                             "width"=>$gallery->width,
                             "height"=>$gallery->height,
-                            "image"=>$gallery->image,
-                            "full_path"=>$gallery->full_path
+                            'image' => GalleryService::getFullImagePathWithUser($gallery->image,$gallery->user_id),
                         ];
                     }),
                     "published_time" => $social->created_at,

@@ -49,7 +49,7 @@
                 $ogDescription = $social["description"];
                 $ogUrl = $social["canonical_url"] ? $social["canonical_url"] : url()->current();
                 if (issetVal($social["galleries"]) && count($social["galleries"]) > 0) {
-                    $ogImage = $social["galleries"][0]["full_path"];
+                    $ogImage = $social["galleries"][0]["image"];
                     $ogImageType = pathinfo($ogImage, PATHINFO_EXTENSION);
                     $ogImageWidth = $social["galleries"][0]["width"];
                     $ogImageHeight = $social["galleries"][0]["height"];
@@ -59,7 +59,7 @@
                 $twitterDescription = $social["description"];
                 $twitterUrl = $social["canonical_url"] ? $social["canonical_url"] : url()->current();
                 if (issetVal($social["galleries"]) && count($social["galleries"]) > 0) {
-                    $twitterImage = $social["galleries"][0]["full_path"];
+                    $twitterImage = $social["galleries"][0]["image"];
                     $twitterImageType = pathinfo($ogImage, PATHINFO_EXTENSION);
                     $twitterImageWidth = $social["galleries"][0]["width"];
                     $twitterImageHeight = $social["galleries"][0]["height"];
@@ -129,10 +129,10 @@
 @endif
 
 @if ($ogImage)
-    <meta name="og:image" content="{{ asset($ogImage) }}" />
-    <meta property="og:image" content="{{ asset($ogImage) }}" />
-    <meta name="og:image:secure_url" content="{{ asset($ogImage) }}" />
-    <meta property="og:image:secure_url" content="{{ asset($ogImage) }}" />
+    <meta name="og:image" content="{{ $ogImage }}" />
+    <meta property="og:image" content="{{ $ogImage }}" />
+    <meta name="og:image:secure_url" content="{{ $ogImage }}" />
+    <meta property="og:image:secure_url" content="{{ $ogImage }}" />
     <meta name="og:image:width" content="{{ $ogImageWidth }}" />
     <meta property="og:image:width" content="{{ $ogImageWidth }}" />
     <meta name="og:image:height" content="{{ $ogImageHeight }}" />
@@ -169,10 +169,10 @@
 @endif
 
 @if ($twitterImage)
-    <meta name="twitter:image" content="{{ asset($twitterImage) }}" />
-    <meta property="twitter:image" content="{{ asset($twitterImage) }}" />
-    <meta name="twitter:image:secure_url" content="{{ asset($twitterImage) }}" />
-    <meta property="twitter:image:secure_url" content="{{ asset($twitterImage) }}" />
+    <meta name="twitter:image" content="{{ $twitterImage }}" />
+    <meta property="twitter:image" content="{{ $twitterImage }}" />
+    <meta name="twitter:image:secure_url" content="{{ $twitterImage }}" />
+    <meta property="twitter:image:secure_url" content="{{ $twitterImage }}" />
     <meta name="twitter:image:width" content="{{ $twitterImageWidth }}" />
     <meta property="twitter:image:width" content="{{ $twitterImageWidth }}" />
     <meta name="twitter:image:height" content="{{ $twitterImageHeight }}" />
