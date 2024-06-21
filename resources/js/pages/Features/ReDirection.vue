@@ -130,6 +130,9 @@ async function addRedirection() {
         redirectionValidation.value.from = ["From and To URL should not be same"];
         return;
     }
+
+    if (!redirection.value.from.endsWith("/")) redirection.value.from += "/";
+    if (!redirection.value.to.endsWith("/")) redirection.value.to += "/";
     try {
         const response = await storeFeature({
             redirection: redirection.value,
