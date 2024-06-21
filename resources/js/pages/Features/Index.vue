@@ -20,10 +20,10 @@ import { createToaster } from "@/toast";
 const toast = createToaster();
 const isLoading = ref(true);
 const enabledFeatures = ref({
-    redirection: true,
-    custom_script: true,
-    custom_css: true,
-    reCaptcha: true,
+    redirection: false,
+    custom_script: false,
+    custom_css: false,
+    reCaptcha: false,
 });
 
 onMounted(() => {
