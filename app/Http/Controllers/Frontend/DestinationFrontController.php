@@ -55,7 +55,7 @@ class DestinationFrontController extends Controller
                 'breadcrumb_settings' => $breadcrumb_settings,
                 'prefixUrl'           => "$homeUrl/$seo->destination",
                 'navigations'         => $agency->navigationMenuProvider(),
-                "seoMataHeaders" => $this->getSeoMetaHeaders()
+                "seoMataHeaders" => $this->rootSeoMetaHeaders()
             ]);
         } else {
             $destinations           = DB::table('trip_destinations')
@@ -95,13 +95,13 @@ class DestinationFrontController extends Controller
                 'breadcrumb_settings' => $breadcrumb_settings,
                 'prefixUrl'           => $homeUrl . '/' . $seo->destination,
                 'navigations'         => $agency->navigationMenuProvider(),
-                "seoMataHeaders" => $this->getSeoMetaHeaders()
+                "seoMataHeaders" => $this->rootSeoMetaHeaders()
             ]);
         }
     }
 
 
-    public function getSeoMetaHeaders()
+    public function rootSeoMetaHeaders()
     {
         $seoMataHeaders = [];
         if ($seoMataHeader =  PageSeoSetting::filterByAgency()->filterByDestination()->whereNull('seoable_id')->first()) {
