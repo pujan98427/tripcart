@@ -42,7 +42,7 @@
     $twitterImageWidth = "";
     $twitterImageHeight = "";
 
-    if (issetVal($seoMataHeaders["socialMetaHeaders"])) {
+    if (issetVal($seoMataHeaders["socialMetaHeaders"] ?? "")) {
         foreach ($seoMataHeaders["socialMetaHeaders"] as $key => $social) {
             if ($social["type"]->value == "facebook") {
                 $ogTitle = $social["title"];
