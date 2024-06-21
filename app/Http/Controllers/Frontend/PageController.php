@@ -52,11 +52,11 @@ class PageController extends Controller
 
         $renderedHtmlComponents = $this->userPageBlockService->renderPage($pageType, $agency->user_id);
         $domain = $agency->domain;
-        $seoMataHeaders = $this->rootSeoMetaHeaders();
+        $seoMataHeaders = $this->seoMetaHeaders();
         return view('organization.home_builder', compact('domain', 'navigations', 'renderedHtmlComponents','seoMataHeaders'));
     }
 
-    public function rootSeoMetaHeaders()
+    public function seoMetaHeaders()
     {
         $seoMataHeaders = [];
         if ($seoMataHeader =  PageSeoSetting::filterByAgency()->filterByHome()->whereNull('seoable_id')->first()) {

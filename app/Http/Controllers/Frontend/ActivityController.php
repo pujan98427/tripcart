@@ -43,7 +43,7 @@ class ActivityController extends Controller
                     'breadcrumb_settings' => $breadcrumb_settings,
                     'site_url'            => $site_url,
                     'navigations'         => $agency->navigationMenuProvider(),
-                    "seoMataHeaders" => $this->rootSeoMetaHeaders()
+                    "seoMataHeaders" => $this->seoMetaHeaders()
                 ]
             );
         } else {
@@ -66,13 +66,13 @@ class ActivityController extends Controller
                     'breadcrumb_settings' => $breadcrumb_settings,
                     'site_url'            => $site_url,
                     'navigations'         => $agency->navigationMenuProvider(),
-                    "seoMataHeaders" => $this->rootSeoMetaHeaders()
+                    "seoMataHeaders" => $this->seoMetaHeaders()
                 ]
             );
         }
     }
 
-    public function rootSeoMetaHeaders()
+    public function seoMetaHeaders()
     {
         $seoMataHeaders = [];
         if ($seoMataHeader =  PageSeoSetting::filterByAgency()->filterByActivity()->whereNull('seoable_id')->first()) {
