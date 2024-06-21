@@ -42,13 +42,13 @@
             }
 
             .py-8 {
-                padding-top: 2rem;
-                padding-bottom: 2rem;
+                padding-top: 2em;
+                padding-bottom: 2em;
             }
 
             .px-8 {
-                padding-left: 2rem;
-                padding-right: 2rem;
+                padding-left: 2em;
+                padding-right: 2em;
             }
 
             .mx-auto {
@@ -69,15 +69,15 @@
             }
 
             .rounded-lg {
-                border-radius: 0.5rem;
+                border-radius: 0.5em;
             }
 
             .mt-4 {
-                margin-top: 1rem;
+                margin-top: 1em;
             }
 
             .space-y-4 > :not([hidden]) ~ :not([hidden]) {
-                margin-top: 1rem;
+                margin-top: 1em;
                 margin-bottom: 0;
             }
 
@@ -90,21 +90,21 @@
             }
 
             .text-xs {
-                font-size: 0.75rem;
+                font-size: 0.75em;
                 line-height: 1.5;
             }
 
             .text-sm {
-                font-size: 0.875rem;
+                font-size: 0.875em;
                 line-height: 1.42;
             }
 
             .mt-10 {
-                margin-top: 2.5rem;
+                margin-top: 2.5em;
             }
 
             .mt-4 {
-                margin-top: 1rem;
+                margin-top: 1em;
             }
 
             .text-base-100 {
@@ -112,7 +112,7 @@
             }
 
             .p-8 {
-                padding: 2rem;
+                padding: 2em;
             }
             .[rgb(var(--base-color-80))] {
                 --tw-text-opacity: 1;
@@ -134,26 +134,26 @@
                 text-decoration-line: none;
             }
             .px-4 {
-                padding-left: 1rem;
-                padding-right: 1rem;
+                padding-left: 1em;
+                padding-right: 1em;
             }
 
             .p-8 {
-                padding: 2rem;
+                padding: 2em;
             }
 
             .px-6 {
-                padding-left: 1.5rem;
-                padding-right: 1.5rem;
+                padding-left: 1.5em;
+                padding-right: 1.5em;
             }
 
             .py-8 {
-                padding-top: 2rem;
-                padding-bottom: 2rem;
+                padding-top: 2em;
+                padding-bottom: 2em;
             }
 
             .p-4 {
-                padding: 1rem;
+                padding: 1em;
             }
 
             img {
@@ -169,27 +169,27 @@
             }
 
             .mt-6 {
-                margin-top: 1.5rem;
+                margin-top: 1.5em;
             }
 
             .mb-8 {
-                margin-bottom: 2rem;
+                margin-bottom: 2em;
             }
 
             .mt-4 {
-                margin-top: 1rem;
+                margin-top: 1em;
             }
 
             .mt-5 {
-                margin-top: 1.25rem;
+                margin-top: 1.25em;
             }
             .my-6 {
-                margin-top: 1.5rem;
-                margin-bottom: 1.5rem;
+                margin-top: 1.5em;
+                margin-bottom: 1.5em;
             }
 
             .mb-6 {
-                margin-bottom: 1.5rem;
+                margin-bottom: 1.5em;
             }
 
             .my-0 {
@@ -198,20 +198,20 @@
             }
 
             .my-8 {
-                margin-top: 2rem;
-                margin-bottom: 2rem;
+                margin-top: 2em;
+                margin-bottom: 2em;
             }
 
             .mt-1 {
-                margin-top: 0.25rem;
+                margin-top: 0.25em;
             }
 
             .mt-2 {
-                margin-top: 0.5rem;
+                margin-top: 0.5em;
             }
 
             .mt-3 {
-                margin-top: 0.75rem;
+                margin-top: 0.75em;
             }
 
             .bg-[rgb(var(--white-color))] {
@@ -223,7 +223,7 @@
             }
 
             .rounded-2xl {
-                border-radius: 1rem;
+                border-radius: 1em;
             }
 
             .text-center {
@@ -255,41 +255,41 @@
             }
 
             .text-6xl {
-                font-size: clamp(1.75rem, 0.7896rem+ 2.0033vw, 2.5rem);
+                font-size: clamp(1.75em, 0.7896em+ 2.0033vw, 2.5em);
                 line-height: 1.4;
             }
 
             .text-2xl {
                 font-size: clamp(
-                    1.25rem,
-                    calc(1.25rem+ ((1vw - 7.68px) * 0.1736)),
-                    1.375rem
+                    1.25em,
+                    calc(1.25em+ ((1vw - 7.68px) * 0.1736)),
+                    1.375em
                 );
                 line-height: 1.2;
             }
 
             .text-lg {
-                font-size: 1.125rem;
+                font-size: 1.125em;
                 line-height: 1.6;
             }
 
             .text-xl {
-                font-size: 1.25rem;
+                font-size: 1.25em;
                 line-height: 1.6;
             }
             .mr-3 {
-                margin-right: 0.75rem;
+                margin-right: 0.75em;
             }
 
             .space-y-4 > :not([hidden]) ~ :not([hidden]) {
-                margin-top: 1rem;
+                margin-top: 1em;
             }
 
             .space-y-6 > :not([hidden]) ~ :not([hidden]) {
-                margin-top: 1.5rem;
+                margin-top: 1.5em;
             }
             .space-x-6 > :not([hidden]) ~ :not([hidden]) {
-                margin-left: 1.5rem;
+                margin-left: 1.5em;
             }
             .flex {
                 display: flex;
@@ -300,7 +300,7 @@
             }
 
             .rounded-lg {
-                border-radius: 0.5rem;
+                border-radius: 0.5em;
             }
 
             .leading-\[1\.5\] {
@@ -312,8 +312,8 @@
             }
 
             .py-2\.5 {
-                padding-top: 0.625rem;
-                padding-bottom: 0.625rem;
+                padding-top: 0.625em;
+                padding-bottom: 0.625em;
             }
 
             .font-medium {

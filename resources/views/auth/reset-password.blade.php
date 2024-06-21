@@ -24,13 +24,12 @@
             <h2 class="font-medium">
                 Let's change your Password
             </h2>
-            <span class="text-base-50 inline-block mt-3 leading-[1.21]" for="">Link with your google account</span>
             <form  action="/reset-password" method="post">
                 <div class="space-y-6 mt-10">
                     @csrf
                     <input type="hidden" name="token"  value="{{ request()->route('token') }}">
                     <div class="mb-4 pw-hide relative">
-                        <input readonly class="py-2.5 px-4 rounded-lg  shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40"
+                        <input readonly disabled class="py-2.5 px-4 rounded-lg  shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40"
                                type="email" name="email"  value="{{ $reset->email }}" placeholder="Email Address" />
                         @error('email')
                         <small class="text-danger">{{ $message }}</small>
@@ -50,7 +49,7 @@
                         <small class="text-danger">{{ $message }}</small>
                         @enderror
                     </div>
-                    <Button class="py-[11px] w-full px-4 font-semibold text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100">
+                    <Button class="py-[11px] w-full px-4 text-sm rounded border font-semibold text-white border-primary-100 bg-primary-100 hover:bg-white  hover:text-primary-100">
                         Change Password
                     </Button>
 

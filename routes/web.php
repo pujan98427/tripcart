@@ -8,8 +8,8 @@ use Illuminate\Support\Facades\Route;
 | Web Routes
 |--------------------------------------------------------------------------
 */
-Route::get('/reset-password/{token}', [\App\Http\Controllers\AuthController::class, 'getResetPassword'])->name('password.reset')->middleware('guest');
-Route::post('/reset-password', [\App\Http\Controllers\AuthController::class, 'resetPassword'])->name('password.reset');
+Route::get('/reset-password/{token}', [\App\Http\Controllers\Auth\AuthController::class, 'getResetPassword'])->name('password.reset')->middleware('guest');
+Route::post('/reset-password', [\App\Http\Controllers\Auth\AuthController::class, 'resetPassword'])->name('password.reset');
 
 
 Route::middleware('auth')->group(function () {

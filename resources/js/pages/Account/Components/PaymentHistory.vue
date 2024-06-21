@@ -122,7 +122,7 @@ async function downloadInvoice(id, number, date, index) {
                     <tr
                         v-for="(invoice, index) in invoices"
                         :key="index"
-                        class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                        class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                     >
                         <td
                             class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
@@ -142,9 +142,9 @@ async function downloadInvoice(id, number, date, index) {
                             {{ invoice.total }}
                         </td>
 
-                        <td class="px-6 py-4 text-sm">
+                        <td class="px-6 py-4">
                             <span
-                                class="inline-flex items-center gap-1 text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
+                                class="inline-flex items-center text-xs gap-1 font-medium px-3 py-0.5 rounded-2xl capitalize"
                                 :class="
                                     invoice.status 
                                         ? ' bg-[#E6F5EE] text-alert-green' 

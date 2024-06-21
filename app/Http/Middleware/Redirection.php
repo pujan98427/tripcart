@@ -24,8 +24,9 @@ class Redirection
             $feature = Feature::where('agency_id', $agency->id)->first();
             if($feature && $feature->is_redirection_enabled){
                 $redirectToUrl = $feature->redirections()->where('from', $requestUrl)->first();
+                $redirectStatus = $redirectToUrl && $redirectToUrl->type ? json_decode($redirectToUrl->type) : 301;
                 if($redirectToUrl){
-                    return redirect($redirectToUrl->to, 301);
+                    return redirect($redirectToUrl->to, $redirectStatus->value);
                 }
             }
         }

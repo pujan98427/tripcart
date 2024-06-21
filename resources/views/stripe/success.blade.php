@@ -3,7 +3,7 @@
 @section('title', 'Stripe payment success')
 
 @section('content')
-    <div class="max-w-[603px] w-full mx-auto border shadow-4 bg-white border-light p-8 rounded-xl ">
+    <div class="max-w-[603px] w-full mx-auto border shadow-4 bg-white border-base-30 p-8 rounded-xl ">
         <div class="text-center ">
             <svg class="inline-block width="66" height="66" viewBox="0 0 66 66" fill="none"
                 xmlns="http://www.w3.org/2000/svg">
@@ -24,7 +24,7 @@
         </div>
         <span class='text-lg block mt-6 font-medium text-center'>Payment Success!</span>
         <h1 class="text-4xl mt-2 text-center">{{ $session['amount'] }}</h1>
-        <div class="block border-t border-light mt-6 mb-8"></div>
+        <div class="block border-t border-base-30 mt-6 mb-8"></div>
         <h3 class="text-lg mb-6">Payment Details</h3>
         <div class="space-y-4">
             <div class="flex items-center justify-between">
@@ -36,13 +36,13 @@
                 <p class="text-base-500 text-sm font-medium">{{ $session['date'] }}</p>
             </div>
         </div>
-        <div class="block border-t border-dashed border-light mt-6 mb-8"></div>
+        <div class="block border-t border-dashed border-base-30 mt-6 mb-8"></div>
         <div class="flex items-center justify-between">
             <p class="text-base-200 text-sm font-medium">Total Payment</p>
             <p class="text-lg font-semibold text-alert-green">{{ $session['amount'] }}</p>
         </div>
     </div>
-    <div class="max-w-[603px] w-full mt-4 mx-auto border shadow-4  bg-white border-light py-4 px-8 rounded-xl ">
+    <div class="max-w-[603px] w-full mt-4 mx-auto border shadow-4  bg-white border-base-30 py-4 px-8 rounded-xl ">
         <div class="flex items-center justify-between">
             <div class="flex items-center gap-4">
                 <svg width="60" height="60" viewBox="0 0 60 60" fill="none" xmlns="http://www.w3.org/2000/svg">

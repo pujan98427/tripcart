@@ -92,7 +92,7 @@ const checkActiveRoute = (item) => {
 
 <template>
     <li
-        class="d-menu-list-content relative cursor-pointer font-semibold text-sm text-base-70 hyphen"
+        class="d-menu-list-content relative cursor-pointer font-semibold  text-base-70 hyphen"
         :class="{
             'layout-root-menuitem': root,
             'active-menuitem ': isActiveMenu,

@@ -20,8 +20,10 @@ class PageSeoSettingService
     {
         $data['seoable_type'] = $this->getSeoableTypeClass($data['seoable_type']);
 
-        if (!$this->checkSeoableAccess($data['seoable_type']->value, $data['seoable_id'])) {
-            throw new ItemNotFoundException("Item not found to save this seo setting");
+        if ($data['seoable_id'] != 0) {
+            if (!$this->checkSeoableAccess($data['seoable_type']->value, $data['seoable_id'])) {
+                throw new ItemNotFoundException("Item not found to save this seo setting");
+            }
         }
 
         return $this->pageSeoSettingRepository->updateOrCreate($data);
@@ -44,8 +46,13 @@ class PageSeoSettingService
             ->count();
     }
 
-    public function getSeoSetting(int $seoableId, string $seoableType): PageSeoSetting|null
+    public function getSeoSetting(int $seoableId, string $seoableType, int $agencyId): PageSeoSetting|null
     {
-        return $this->pageSeoSettingRepository->getSeoSetting($seoableId, $this->getSeoableTypeClass($seoableType));
+        return $this->pageSeoSettingRepository->getSeoSetting($seoableId, $this->getSeoableTypeClass($seoableType), $agencyId);
+    }
+
+    public function getAgencySeoSetting(int $agencyId, string $seoableType): PageSeoSetting|null
+    {
+        return $this->pageSeoSettingRepository->getGenericSeoSetting($agencyId, $this->getSeoableTypeClass($seoableType));
     }
 }

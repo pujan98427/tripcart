@@ -31,6 +31,7 @@ class PageController extends Controller
         $validatedData["user_id"] = auth()->id();
         $validatedData["author_id"] = auth()->id();
         $validatedData["published_on"] = now();
+        $validatedData["agency_id"] = userAgency('id');
         try {
             DB::beginTransaction();
             $page = BlogPage::create($validatedData);
@@ -73,7 +74,7 @@ class PageController extends Controller
     {
         $blogPage = BlogPage::whereSlug($slug)->whereUserId(auth()->id())->first();
         $validatedData = $request->validated();
-
+        $validatedData["agency_id"] = userAgency('id');
         $blogPage->update($validatedData);
 
         if ($request->filled('previous_image_id')) {

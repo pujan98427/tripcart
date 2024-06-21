@@ -106,7 +106,7 @@ watch(
 <template>
     <div>
         <div class="flex items-center justify-between">
-            <h2 class="inline-flex text-2xl text-base-90 items-center gap-2">
+            <h2 class="inline-flex text-3xl text-base-90 items-center gap-2">
                 Team Members
             </h2>
 
@@ -117,17 +117,19 @@ watch(
                 </router-link>
             </div>
         </div>
-        <div class="border-b border-base-30 my-6"></div>
+        <div
+            class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
+        ></div>
         <div v-if="loading" class="mt-8">
             <TableLoader />
         </div>
         <template v-else>
-            <EmptyCase v-if="store.users.data?.length < 1 && !loading" title="You don't have any users yet"/>
+            <EmptyCase v-if="store.users.data?.length < 1 " title="You don't have any users yet"/>
             <div v-else class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden">
                 <table class="w-full rounded-lg">
                     <thead class="w-full">
                     <tr class="rounded-t-2xl bg-base-10">
-                        <th class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs">
+                        <th class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">
                     <span class="inline-flex items-center">
                          <input
                              id="checkAllUsers"
@@ -143,10 +145,10 @@ watch(
                         <span class="inline-block transition-all"><ArrowDownSvg /></span>
                     </span>
                         </th>
-                        <th class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs">Email</th>
-                        <th class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs">Role</th>
-                        <th class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs">Date Added</th>
-                        <th class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-xs">Actions</th>
+                        <th class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm">Email</th>
+                        <th class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm">Role</th>
+                        <th class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm">Date Added</th>
+                        <th class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-sm">Actions</th>
                     </tr>
                     </thead>
                     <tbody class="w-full">
@@ -154,7 +156,7 @@ watch(
                         <TableLoader />
                     </div>
                     <template v-for="(items, index) in store.users.data" :key="index">
-                        <tr class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0">
+                        <tr class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0">
                             <td class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle">
                                 <span class="mr-3 inline-block absolute top-2/4 -translate-y-2/4">
                                     <span class="inline-flex items-center">
@@ -205,8 +207,8 @@ watch(
                     </tbody>
 
                 </table>
-                <div class="mt-8">
-                    <laravel-pagination :data="store.users" @change-page="getUsers"/>
+                <div >
+                    <laravel-pagination class="mt-8 border-t border-base-20" :data="store.users" @change-page="getUsers"/>
                 </div>
             </div>
 

@@ -15,7 +15,7 @@ class UserPaginatedResource extends ResourceCollection
     public function toArray(Request $request): array
     {
         return [
-            'data' => UserResource::collection($this->collection),
+            'data' => PublicUserResource::collection($this->collection),
         ];
     }
 }

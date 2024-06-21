@@ -40,4 +40,14 @@ return [
      * API key of pdf generator microservice
      */
     'pdf_generator_key' => env('HTML_TO_PDF_API_KEY'),
+
+    /**
+     * Brevo API Key
+     */
+    'brevo_api_key' => env('BREVO_API'),
+
+    /**
+     * Trip cart user list id
+     */
+    'trip_cart_user_list_id' => env('TRIP_CART_USER_LIST_ID'),
 ];

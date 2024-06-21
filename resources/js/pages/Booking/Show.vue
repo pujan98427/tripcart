@@ -588,7 +588,7 @@ function goBack(): void {
                 </div>
               </div>
               <!-- Add-ons Details -->
-              <div class="mt-12">
+              <div class="mt-12" v-if="add_ons.length > 0">
                 <h3 class="text-xl">Add-ons Details</h3>
 
                 <div
@@ -602,12 +602,12 @@ function goBack(): void {
 
 
                       <th
-                        class="px-6 py-3 text-base-70 font-medium text-xs text-center"
+                        class="px-6 py-3 text-base-70 font-medium text-sm text-center"
                       >
                         S.N
                       </th>
                       <th
-                        class="px-6 py-3 text-base-70 font-medium text-xs text-left"
+                        class="px-6 py-3 text-base-70 font-medium text-sm text-left"
                       >
                         Add-on
                       </th>
@@ -623,7 +623,7 @@ function goBack(): void {
                     <tbody class="w-full">
                     <template v-for="(add_on, index) in add_ons">
                       <tr
-                        class="rounded-2xl border-b border-light last:border-b-0"
+                        class="rounded-2xl border-b border-base-20 last:border-b-0"
                       >
                         <td
                           class="px-6 py-4 font-medium whitespace-nowrap text-sm text-base-90 w-[72px]"
@@ -712,7 +712,7 @@ function goBack(): void {
               <div
                 class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6"
               >
-                <h4 class="text-lg text-base-90">Booking Summary</h4>
+                <h4 class="text-xl text-base-90">Booking Summary</h4>
                 <div class="my-4 border-base-30 border-b"></div>
                 <div class="space-y-3">
                   <div
@@ -808,7 +808,7 @@ function goBack(): void {
                   <div
                     class="flex  justify-between gap-3"
                   >
-                    <strong class="basis-[135px]"
+                    <strong class="basis-[135px] text-lg"
                     >Deposit Today:</strong
                     >
                     <strong class="flex-1 text-right">

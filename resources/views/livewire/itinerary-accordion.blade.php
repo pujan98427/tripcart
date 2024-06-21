@@ -106,9 +106,9 @@
          .itineraryAccordion .location-icon::after {
     content: '';
     position: absolute;
-    top: 0.375rem;
-    width: 1.25rem;
-    height: 1.25rem;
+    top: 0.375em;
+    width: 1.25em;
+    height: 1.25em;
     background-color: #ffffff;
     color:#2A85FF;
     z-index: 1;
@@ -125,8 +125,8 @@
     content: '';
     position: absolute;
     top: 0;
-    width: 2rem;
-    height: 2rem;
+    width: 2em;
+    height: 2em;
     background-position: center;
     background-repeat: no-repeat;
     border-radius: 9999px;
@@ -138,16 +138,16 @@
 
 @media(min-width:1024px) {
     .itineraryAccordion .location-icon::after {
-        top: 0.125rem;
-        width: 1.5rem;
-        height: 1.5rem;
+        top: 0.125em;
+        width: 1.5em;
+        height: 1.5em;
         left: -51px;
     }
 
     .itineraryAccordion .location-icon::before {
-        top: -0.625rem;
-        width: 3rem;
-        height: 3rem;
+        top: -0.625em;
+        width: 3em;
+        height: 3em;
         left: -63px;
     }
 }

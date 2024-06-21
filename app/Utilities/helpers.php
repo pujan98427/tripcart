@@ -3,22 +3,28 @@
 use App\Http\Resources\AgencySubscriptionResource;
 use App\Models\Agency;
 use App\Models\AgencySubscription;
-use Carbon\Carbon;
+use App\Models\GatewayMethod;
 use Illuminate\Support\Facades\Schema;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use Illuminate\Support\Str;
 
 if (!function_exists('issetVal')) {
-    function issetVal($check)
+    function issetVal($check, $field = '')
     {
-        return isset($check) && !empty($check) ? $check : '';
+        if (isset($check)) {
+            if ($field) {
+                return isset($check[$field]) ? $check[$field] : '';
+            }
+            return $check ? $check : '';
+        }
+        return '';
     }
 }
 if (!function_exists('slug')) {
-    function slug($title='')
+    function slug($title = '')
     {
-        return $title?Str::slug($title):'';
+        return $title ? Str::slug($title) : '';
     }
 }
 if (!function_exists('defaultHeaderLink')) {
@@ -88,10 +94,20 @@ if (!function_exists('agency')) {
     }
 }
 
+if (!function_exists('agencyPaymentMethods')) {
+    function agencyPaymentMethods()
+    {
+        if ($methodSlugs = optional(agency()->defaultGatewayMethodConset)->gateway_methods) {
+            return GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->get(['name', 'slug', 'icon']);
+        }
+        return [];
+    }
+}
+
 if (!function_exists('userAgency')) {
     function userAgency($field = '')
     {
-        if (Schema::hasTable('agencies')) {
+        if (auth()->check() && Schema::hasTable('agencies')) {
             $agency = auth()->user()->agency;
             if ($field) {
                 return $agency->$field;
@@ -148,14 +164,14 @@ if (!function_exists('booleanValToNum')) {
 if (!function_exists('currentSubscription')) {
     function currentSubscription()
     {
-        $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => auth()->user()->agency_id])->latest()->first();
+        $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => userAgency('id')])->latest()->first();
         return $subscription ? AgencySubscriptionResource::make($subscription) : [];
     }
 }
 
 
 if (!function_exists('nextBill')) {
-    function nextBill($currentDate, $stripe_string, $priceKey, $nextTime=false)
+    function nextBill($currentDate, $stripe_string, $priceKey, $nextTime = false)
     {
         Stripe::setApiKey(env('STRIPE_SECRET'));
         $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
@@ -168,7 +184,7 @@ if (!function_exists('nextBill')) {
             $totalBillingDays = $ends_at->dayOfYear;
             $billingDays = $totalBillingDays - $currentDate->dayOfYear;
         }
-        if($nextTime){
+        if ($nextTime) {
             $billingDays = ++$billingDays;
         }
         $plan = $stripe->plans->retrieve($priceKey);

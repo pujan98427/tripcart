@@ -26,6 +26,12 @@ class Feature extends Model
         'reCaptcha_site_key',
         'reCaptcha_callback',
     ];
+    protected $casts = [
+        'is_redirection_enabled' => 'boolean',
+        'is_custom_script_enabled' => 'boolean',
+        'is_custom_css_enabled' => 'boolean',
+        'is_reCaptcha_enabled' => 'boolean',
+    ];
 
     public function user(): BelongsTo
     {

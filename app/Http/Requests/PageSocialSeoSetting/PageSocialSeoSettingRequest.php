@@ -24,12 +24,13 @@ class PageSocialSeoSettingRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'seoable_id' => ['required', 'numeric'],
+            'seoable_id'   => ['required', 'numeric'],
+            'agency_id'    => ['required', 'numeric'],
             'seoable_type' => ['required', 'string'],
-            'type' => ['required', Rule::enum(PageSocialSeoSettingType::class)],
-            'title' => ['required', 'string', 'max:255'],
-            'description' => ['required', 'string'],
-            'gallery_id' => ['nullable', 'numeric']
+            'type'         => ['required', Rule::enum(PageSocialSeoSettingType::class)],
+            'title'        => ['required', 'string', 'max:255'],
+            'description'  => ['required', 'string'],
+            'gallery_id'   => ['nullable', 'numeric']
         ];
     }
 }
