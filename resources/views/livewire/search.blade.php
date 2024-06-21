@@ -769,7 +769,7 @@
                                                     @endif
                                                     @if ($trip->defaultPrice !== null)
                                                         <span
-                                                            class="bg-[#FF754C] absolute top-5 font-semibold -left-1  text-[rgb(var(--white-color))] text-center text-sm inline-block max-w-[79px] px-2 py-1 rounded-r-lg rounded-bl-lg before:content-[''] before:-top-[7px] before:left-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content">
+                                                            class="bg-[#FF754C] absolute top-[20px] font-semibold -left-[4px]  text-[rgb(var(--white-color))] text-center text-[14px] inline-block max-w-[79px] px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] before:content-[''] before:-top-[7px] before:left-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content">
 
                                                             <span
                                                                 x-text="calculateSavingPercentage({{ $trip->defaultPrice->crossed_price }}, {{ $trip->defaultPrice->selling_price }})">

@@ -104,7 +104,7 @@ async function saveSetting() {
 </script>
 <template>
     <div class="pb-24">
-        <ListLoader v-if="isLoading" />
+        <ListLoader v-if="isLoading" class="px-6" />
         <div v-else class="relative p-6 [&>*:not(:first-child)]:mt-6">
             <div
                 v-for="(setting, index) in colorSettings"

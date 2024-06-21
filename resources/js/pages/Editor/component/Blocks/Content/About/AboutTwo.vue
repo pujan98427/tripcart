@@ -101,7 +101,7 @@ watch(props, () => {
                         </p>
                         <div v-else>
                             <p
-                                class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]"
+                                class="text-[clamp(16px,5vw,_var(--descriptionFontSize))]"
                             >
                                 Start your next adventure with Travel Engine –
                                 your ultimate travel companion. Let your
