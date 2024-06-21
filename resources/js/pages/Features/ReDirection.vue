@@ -33,7 +33,7 @@ const toast = createToaster();
 const redirection = ref({
     from: "",
     to: "",
-    type: "",
+    type: { name: "301 - Permanent Redirect", value: "301" },
 });
 const isLoading = ref(false);
 const showDeleteModal = ref(false);
@@ -123,6 +123,11 @@ const resetData = () => {
 async function addRedirection() {    
     if (!redirection.value.from) {
         redirectionValidation.value.from = ["The from field is required"];
+        return;
+    }
+
+    if(redirection.value.from === redirection.value.to){
+        redirectionValidation.value.from = ["From and To URL should not be same"];
         return;
     }
     try {
