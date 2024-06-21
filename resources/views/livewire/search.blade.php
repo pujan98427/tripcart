@@ -1,42 +1,5 @@
 @section('meta')
-    <link rel="canonical" href="{{ url()->current() }}" />
-    @if ($seoData)
-        <meta name="robots"
-              content="{{ $seoData['index']?' index ':'' }}{{ $seoData['no_index']?' noindex ':'' }}{{ $seoData['no_follow']?' nofollow ':'' }}{{ $seoData['no_image_index']?' noimageindex ':'' }}{{ $seoData['no_snippet']?' nosnippet ':'' }}{{ $seoData['no_archive']?' noarchive ':'' }}">
-        <meta name="title" content="{{ $seoData['title'] }}" />
-        <meta name="description"
-              content="{{ $seoData['description'] }}">
-        <meta property="og:locale" content="en_US">
-        <meta property="og:type" content="website">
-    @else
-        <meta name="robots" content="follow index">
-        <meta name="title" content="{{ $title }}">
-        <meta name="description" content="{{ strip_tags(html_entity_decode($decodedDescription))}}">
-    @endif
-    @if ($seoFacebook)
-        <meta property="og:title" content="{{ $seoFacebook['title'] }}">
-        <meta property="og:description"
-              content="{{ $seoFacebook['description'] }}">
-        <meta property="og:site_name" content="{{ env('APP_NAME') }}">
-        <meta property="og:image" content="{{$seoFacebook['image'] }}">
-    @else
-        <meta property="og:title" content="{{ $title }}">
-        <meta name="og:description" content="{{ strip_tags(html_entity_decode($decodedDescription))}}">
-        <meta property="og:site_name" content="{{ env('APP_NAME') }}">
-    @endif
-    @if ($seoTwitter)
-        <meta property="twitter:card" content="summary_large_image">
-        <meta property="twitter:url" content="{{ url('/') }}">
-        <meta property="twitter:title" content="{{ $seoTwitter['title'] }}">
-        <meta property="twitter:description"
-              content="{{ $seoTwitter['description'] }}">
-        <meta property="twitter:image" content="{{ $seoTwitter['image'] }}">
-    @else
-        <meta property="twitter:card" content="summary_large_image">
-        <meta property="twitter:url" content="{{ url('/') }}">
-        <meta property="twitter:title" content="{{ $title }}">
-        <meta name="twitter:description" content="{{ strip_tags(html_entity_decode($decodedDescription))}}">
-    @endif
+    @include('frontend.partials.meta-headers')
 @endsection
 @assets
 <link rel="stylesheet" href="{{ asset('noUiSlider/dist/nouislider.css') }}" />
@@ -769,7 +732,7 @@
                                                     @endif
                                                     @if ($trip->defaultPrice !== null)
                                                         <span
-                                                            class="bg-[#FF754C] absolute top-5 font-semibold -left-1  text-[rgb(var(--white-color))] text-center text-sm inline-block max-w-[79px] px-2 py-1 rounded-r-lg rounded-bl-lg before:content-[''] before:-top-[7px] before:left-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content">
+                                                            class="bg-[#FF754C] absolute top-[20px] font-semibold -left-[4px]  text-[rgb(var(--white-color))] text-center text-[14px] inline-block max-w-[79px] px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] before:content-[''] before:-top-[7px] before:left-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content">
 
                                                             <span
                                                                 x-text="calculateSavingPercentage({{ $trip->defaultPrice->crossed_price }}, {{ $trip->defaultPrice->selling_price }})">

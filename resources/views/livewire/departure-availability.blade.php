@@ -110,7 +110,7 @@
                         @endif
                         @if ($date["price"]["discount"])
                             <span
-                                class="absolute -top-2.5 right-6 inline-block text-sm font-bold px-3 py-0.5 text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C]"
+                                class="absolute -top-[10px] right-[24px] inline-block text-[14px] font-bold px-[12px] py-[2px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C]"
                             >
                                 {{ $date["price"]["discount_percentage"] }}%
                                 off

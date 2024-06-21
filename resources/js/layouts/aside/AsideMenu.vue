@@ -101,6 +101,11 @@ const model = shallowRef([
                         icon: false,
                         to: "/trip/settings/notifications",
                     },
+                    {
+                        label: "Miscellaneous",
+                        icon: false,
+                        to: "/trip/settings/miscellaneous",
+                    },
                 ],
             },
 

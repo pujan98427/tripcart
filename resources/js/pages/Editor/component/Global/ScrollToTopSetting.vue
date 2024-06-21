@@ -134,7 +134,7 @@ const defaultColors = [
 </script>
 <template>
     <div class="pb-24">
-        <ListLoader v-if="isLoading" />
+        <ListLoader v-if="isLoading" class="px-6" />
         <template v-for="(setting, index) in scrollToTopSettings" v-else :key="index">
             <!--                    Slider settings  -->
             <div v-if="setting.type === 'slider'" class="px-6 mt-6">
