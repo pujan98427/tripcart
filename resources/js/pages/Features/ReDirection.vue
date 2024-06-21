@@ -131,6 +131,12 @@ async function addRedirection() {
         return;
     }
 
+    const exists = allRedirections.value.data.some((redirect) => redirect.from === redirection.value.from);
+    if (exists) {
+        redirectionValidation.value.from = ["This redirection already exists"];
+        return;
+    }
+    
     if (!redirection.value.from.endsWith("/")) redirection.value.from += "/";
     if (!redirection.value.to.endsWith("/")) redirection.value.to += "/";
     try {
