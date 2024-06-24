@@ -25,7 +25,7 @@ class BookingUpdateRequest extends FormRequest
             "booking.date.booked"                 => "required",
             "booking.date.start"                  => "required",
             "booking.date.end"                    => "required",
-            "booking.note"                        => "nullable|string|min:3|max:255",
+            "booking.note"                        => "nullable|string|min:3",
             "booking.travelers.list"              => "required|array|min:1",
             "booking.travelers.list.*.honorific"  => "required|string",
             "booking.travelers.list.*.first_name" => "required|string",

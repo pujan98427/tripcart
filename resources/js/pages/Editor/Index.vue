@@ -97,8 +97,13 @@ import { Image } from "@/services/gallery/types.ts";
 import TemplateLibrary from "./component/template-library/TemplateLibrary.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import EditorSelection from "@/pages/Editor/component/Selection/EditorSelection.vue";
+import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
+import { useAccountStore } from "@/store/account.store.ts";
+import { useAuthStore } from "@/store/useAuthStore.ts";
 
 const builderStore = useBuilderStore();
+const accountStore = useAccountStore();
+const authStore = useAuthStore();
 
 onMounted(() => {
     getSetting();
@@ -854,6 +859,48 @@ const openAsideImageGallery = (repeator_image,image_index,secondary_image,repeat
     repeatorIndex.value = repeator_index?repeator_index.value:0;
     asideFeature.value.openDialog();
 };
+
+
+const homeSeo = ref(false);
+let seoSocialType = ref(null);
+let seoSelectedImage = ref({ facebook: null, twitter: null });
+const seoImage = ref(null);
+const selectedImage = ref(null);
+const galleryFormData = ref({});
+let seoData = ref({
+  name: "",
+  description: "",
+  slug: ""
+});
+
+function toggleSeoModal() {
+  homeSeo.value = !homeSeo.value;
+}
+
+function closeSeoModal() {
+  document.body.classList.remove("overflow-hidden");
+  homeSeo.value = false;
+  seoSocialType.value = null;
+}
+
+function toggleSeoImageDialog(socialType) {
+  seoImage.value.openDialog(socialType);
+}
+
+const removeSeoSelectedImage = (socialType) => {
+  seoSelectedImage.value[socialType] = null;
+};
+
+function seoSelectThisImage(image: Image, socialType = null) {
+  seoSocialType = socialType;
+  if (seoSocialType) {
+    seoSelectedImage.value[seoSocialType] = image;
+  } else {
+    selectedImage.value = image;
+    galleryFormData.value = <Image>{};
+  }
+}
+
 </script>
 
 <template>
@@ -957,10 +1004,9 @@ const openAsideImageGallery = (repeator_image,image_index,secondary_image,repeat
                             @updateColorSettings="updateColorSettings"
                             @updateTypographySettings="updateTypographySettings"
                             @updateButtonSettings="updateButtonSettings"
-                            @updateScrollToTopSettings="
-                                updateScrollToTopSettings
-                            "
+                            @updateScrollToTopSettings="updateScrollToTopSettings"
                             @openImageGallery="openAsideImageGallery"
+                            @toggleSeoModal="toggleSeoModal"
                         />
                     </div>
                 </transition>
@@ -1080,9 +1126,29 @@ const openAsideImageGallery = (repeator_image,image_index,secondary_image,repeat
             leave-from-class="transform opacity-100 scale-100"
             leave-to-class="transform opacity-0 scale-95"
         >
-            <select-file ref="asideFeature" @file-selected="selectThisImage"/>
         </transition>
+      <select-file ref="asideFeature" @file-selected="selectThisImage"/>
+      <PageSeoSetting
+        v-if="homeSeo"
+        :description="seoData.description"
+        :agency-id="accountStore.companyProfile.id"
+        :seo-selected-image="seoSelectedImage"
+        :slug="seoData.slug"
+        :title="seoData.name || 'Home'"
+        :url="`${authStore.user.agency_domain}/`"
+        page-type="home"
+        @close-modal="closeSeoModal"
+        @open-seo-gallery="toggleSeoImageDialog"
+        @remove-seo-selected-image="removeSeoSelectedImage"
+        @select-seo-image="seoSelectThisImage"
+      />
+      <select-file
+        ref="seoImage"
+        title="Featured Image"
+        @file-selected="seoSelectThisImage"
+      />
     </div>
+
 </template>
 <style lang="scss">
 @import "../../../scss/frontend.scss";
