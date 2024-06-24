@@ -350,10 +350,15 @@ const emits = defineEmits([
     "updateButtonSettings",
     "updateScrollToTopSettings",
     "openImageGallery",
+    "toggleSeoModal",
 ]);
 
 const updateColorSettings = (colorSetting) =>{
     emits("updateColorSettings", colorSetting);
+};
+
+const toggleSeoModal = () =>{
+  emits("toggleSeoModal");
 };
 
 const updateTypographySettings = (colorSetting) =>{
@@ -1483,7 +1488,7 @@ function removeImage(block) {
                 <EditorGlobalSettingAside @updateColorSettings="updateColorSettings" @updateTypographySettings="updateTypographySettings" @updateButtonSettings="updateButtonSettings" @updateScrollToTopSettings="updateScrollToTopSettings" />
             </div>
             <div v-if="builderStore.showSeoSettingTab">
-              <SeoSettingAside />
+              <SeoSettingAside @toggleSeoModal="toggleSeoModal"/>
             </div>
             <div v-if="builderStore.showPageSettingTab">
                 <div class="pt-6">
