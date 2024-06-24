@@ -1402,7 +1402,7 @@ class BlockSeeder extends Seeder
                                     "type"=>"text",
                                     "name"=>"social_media_label",
                                     "text" => "Label",
-                                    "value" => "Follow Us:",
+                                    "value" => "Follow Us",
                                     "classes"=>'my-2',
                                 ],
                             ],
@@ -1417,7 +1417,7 @@ class BlockSeeder extends Seeder
                                     "type"=>"text",
                                     "name"=>"affiliated_with_label",
                                     "text" => "Label",
-                                    "value" => "Affiliated With:",
+                                    "value" => "Affiliated With",
                                     "classes"=>'my-2',
                                 ],
                                 [
@@ -1463,7 +1463,7 @@ class BlockSeeder extends Seeder
                                     "type"=>"text",
                                     "name"=>"recommended_on_label",
                                     "text" => "Label",
-                                    "value" => "Recommended On:",
+                                    "value" => "Recommended On",
                                     "classes"=>'my-2',
                                 ],
                                 [
