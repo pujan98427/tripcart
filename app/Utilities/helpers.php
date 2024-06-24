@@ -4,9 +4,6 @@ use App\Http\Resources\AgencySubscriptionResource;
 use App\Models\Agency;
 use App\Models\AgencySubscription;
 use App\Models\GatewayMethod;
-use App\Models\GatewayMethodConset;
-use Carbon\Carbon;
-use Illuminate\Auth\Access\Gate;
 use Illuminate\Support\Facades\Schema;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
@@ -170,7 +167,7 @@ if (!function_exists('booleanValToNum')) {
 if (!function_exists('currentSubscription')) {
     function currentSubscription()
     {
-        $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => auth()->user()->agency_id])->latest()->first();
+        $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => userAgency('id')])->latest()->first();
         return $subscription ? AgencySubscriptionResource::make($subscription) : [];
     }
 }

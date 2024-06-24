@@ -4,8 +4,11 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Enums\PageType;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
 use App\Models\BlogPage;
+use App\Models\PageSeoSetting;
+use App\Models\PageSocialSeoSetting;
 use App\Models\Post;
 use App\Services\GalleryService;
 use App\Services\UserPageBlock\UserPageBlockService;
@@ -49,7 +52,19 @@ class PageController extends Controller
 
         $renderedHtmlComponents = $this->userPageBlockService->renderPage($pageType, $agency->user_id);
         $domain = $agency->domain;
-        return view('organization.home_builder', compact('domain', 'navigations', 'renderedHtmlComponents'));
+        $seoMataHeaders = $this->seoMetaHeaders();
+        return view('organization.home_builder', compact('domain', 'navigations', 'renderedHtmlComponents','seoMataHeaders'));
+    }
+
+    public function seoMetaHeaders()
+    {
+        $seoMataHeaders = [];
+        if ($seoMataHeader =  PageSeoSetting::filterByAgency()->filterByHome()->whereNull('seoable_id')->first()) {
+            $seoMataHeader->socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByHome()->whereNull('seoable_id')->get();
+            $mapper = new SeoMapper();
+            $seoMataHeaders = $mapper->toArray($seoMataHeader);
+        }
+        return $seoMataHeaders;
     }
 
     public function show($slug)

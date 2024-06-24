@@ -4,6 +4,9 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Resources\ActivityIndexResource;
+use App\Http\Resources\SeoMapper;
+use App\Models\PageSeoSetting;
+use App\Models\PageSocialSeoSetting;
 use App\Models\TripActivity;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -39,7 +42,8 @@ class ActivityController extends Controller
                     'breadcrumbs'         => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
                     'site_url'            => $site_url,
-                    'navigations'         => $agency->navigationMenuProvider()
+                    'navigations'         => $agency->navigationMenuProvider(),
+                    "seoMataHeaders" => $this->seoMetaHeaders()
                 ]
             );
         } else {
@@ -61,10 +65,22 @@ class ActivityController extends Controller
                     'breadcrumbs'         => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
                     'site_url'            => $site_url,
-                    'navigations'         => $agency->navigationMenuProvider()
+                    'navigations'         => $agency->navigationMenuProvider(),
+                    "seoMataHeaders" => $this->seoMetaHeaders()
                 ]
             );
         }
+    }
+
+    public function seoMetaHeaders()
+    {
+        $seoMataHeaders = [];
+        if ($seoMataHeader =  PageSeoSetting::filterByAgency()->filterByActivity()->whereNull('seoable_id')->first()) {
+            $seoMataHeader->socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByActivity()->whereNull('seoable_id')->get();
+            $mapper = new SeoMapper();
+            $seoMataHeaders = $mapper->toArray($seoMataHeader);
+        }
+        return $seoMataHeaders;
     }
 
 }
