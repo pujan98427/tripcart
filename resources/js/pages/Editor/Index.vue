@@ -29,6 +29,10 @@ import {
     TourPackagesTwoComponent,
     TopFooterDefaultComponent,
     TopFooterOneComponent,
+    TopFooterTwoComponent,
+    MidFooterDefaultComponent,
+    MidFooterOneComponent,
+    MidFooterTwoComponent,
     pascalCase,
 } from "../Editor/helpers/builderBlockImporter";
 import { FacebookLoader } from "vue-content-loader";
@@ -61,6 +65,10 @@ export default {
         TourPackagesTwoComponent,
         TopFooterDefaultComponent,
         TopFooterOneComponent,
+        TopFooterTwoComponent,
+        MidFooterDefaultComponent,
+        MidFooterOneComponent,
+        MidFooterTwoComponent,
     },
     methods: {
         getBlockComponent(blockCode) {

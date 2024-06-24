@@ -1223,18 +1223,13 @@ class BlockSeeder extends Seeder
                 'name' => 'Top Footer',
                 'type' => 'footer',
                 'identifier' => 'top_footer',
+            ],
+            [
+                'name' => 'Mid Footer',
+                'type' => 'footer',
+                'identifier' => 'mid_footer',
                 'layout_settings'=>json_encode(
                     [
-                        [
-                            "type"=>"selection_option",
-                            "text" => "Footer Image",
-                            "name"=>"footer_image",
-                            "options" => [
-                                "image" => ["text" => "Image", "value" => null, "allow_opacity"=>false],
-                            ],
-                            "value"=>'image',
-                            "classes"=>'border-b my-4',
-                        ],
                         [
                             "type"=>"selection_option",
                             "text" => "Footer Logo",
