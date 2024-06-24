@@ -72,6 +72,10 @@ const model = shallowRef([
                 label: "Translation",
                 to: "/account/translation",
             },
+            {
+                label: "Usage",
+                to: "/account/usage",
+            },
         ],
     },
 ]);

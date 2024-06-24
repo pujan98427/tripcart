@@ -89,7 +89,7 @@
                 @foreach ($galleries as $image)
                     <img
                         class="rounded-2xl  align-top w-full h-full object-cover"
-                        src="{{ Storage::url( DIRECTORY_SEPARATOR . 'user-' . $userId . '-gallery' . DIRECTORY_SEPARATOR . $image->image) }}"
+                        src="{{ Storage::url( DIRECTORY_SEPARATOR . storageOrigin('gallery', $userId) . DIRECTORY_SEPARATOR . $image->image) }}"
                         width="321" height="250" alt="">
                 @endforeach
             </div>
