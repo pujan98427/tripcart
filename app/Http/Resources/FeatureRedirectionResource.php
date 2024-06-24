@@ -15,9 +15,10 @@ class FeatureRedirectionResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            'identifier' => encrypt($this->id),
             'from' => $this->from,
             'to' => $this->to,
-            'type' => $this->type,
+            'type' => json_decode($this->type),
         ];
     }
 }

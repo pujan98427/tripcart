@@ -42,6 +42,15 @@ class FeatureController extends Controller
         // For redirection 
         if($request->has('redirection')){
             // Validating the redirection from url to be the url from the user's subdomain or the custom domain
+            $featureRedirectionId = $request->redirection['identifier'] ? decrypt($request->redirection['identifier']) : null;
+            $fromRedirectionUrl = $request->redirection['from'];
+            $toRedirectionUrl = $request->redirection['to'];
+            if(!str_ends_with($request->redirection['from'], '/') && $request->redirection['from']){
+                $fromRedirectionUrl .= '/';
+            }
+            if(!str_ends_with($request->redirection['to'], '/') && $request->redirection['to']){
+                $toRedirectionUrl .= '/';
+            }
             $userCustomDomain = $agency->has_custom_domain ? $agency->custom_domain : null;
             $isFromUrlValid = false;
             if($userCustomDomain){
@@ -58,12 +67,12 @@ class FeatureController extends Controller
             auth()->user()->feature->redirections()->updateOrCreate([
                 'agency_id' => $agency->id,
                 'feature_id' => auth()->user()->feature->id,
-                'from' => $request->redirection['from'],
+                'id' => $featureRedirectionId,
                                 ],[
                 'agency_id' => $agency->id,
                 'feature_id' => auth()->user()->feature->id,
-                'from' => $request->redirection['from'],
-                'to' => $request->redirection['to'],
+                'from' => $fromRedirectionUrl,
+                'to' => $toRedirectionUrl,
                 'type' => json_encode([
                     'name' => $request->redirection['type']['name'],
                     'value' => $request->redirection['type']['value'],
