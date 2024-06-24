@@ -12,6 +12,7 @@ use App\Models\BlogPage;
 use App\Models\CustomTripInfo;
 use App\Models\Seo;
 use App\Models\Trip;
+use App\Models\TripHighlight;
 use App\Models\UserTripInfo;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
@@ -34,6 +35,21 @@ class TripFrontController extends Controller
                 'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
             ])
         ])->filterByDomain()->first();
+
+        /*
+         * Trip Highlight
+         */
+        $highlightData = null;
+        $activity_cache_name = "trip_highlight_" . slug($agency->title);
+        if (Cache::get($activity_cache_name)) {
+            $highlightData = Cache::get($activity_cache_name);
+        } else {
+            $highlightData = TripHighlight::where('agency_id', $agency->id)->first();
+        }
+
+        if ($highlightData) {
+            $highlight = $highlightData->description;
+        }
 
         $seo = $agency->user->seo;
         $currency = $agency->currency;
@@ -112,15 +128,13 @@ class TripFrontController extends Controller
                     'cutOfDetail' => $trip['cutOfDetail'],
                     'groupDiscounts' => $trip['groupDiscounts'],
                     'currency' => $currency,
+                    'highlight' => $highlight,
                     'navigations' => $agency->navigationMenuProvider(),
                     "seoMataHeaders" => $seoMataHeaders
                 ]);
             } else {
                 abort(404);
             }
-            // } else {
-            //     abort(404);
-            // }
         } else {
             abort(404);
         }

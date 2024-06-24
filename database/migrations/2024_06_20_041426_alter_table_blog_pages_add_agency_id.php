@@ -12,7 +12,7 @@ return new class extends Migration
     public function up(): void
     {
         Schema::table('blog_pages', function (Blueprint $table) {
-            $table->foreignId("agency_id")->after('id')->nullable()->constrained("agencies");
+            $table->foreignId("agency_id")->after('id')->nullable()->constrained("agencies")->cascadeOnDelete()->cascadeOnUpdate();
         });
     }
 

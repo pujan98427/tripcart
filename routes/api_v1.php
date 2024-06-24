@@ -34,7 +34,8 @@ use App\Http\Controllers\SmtpController;
 use App\Http\Controllers\Travel\AgencyController;
 use App\Http\Controllers\Travel\CategoryController;
 use App\Http\Controllers\Travel\PriceCategoryController;
-use App\Http\Controllers\Trip\{ActivityController,
+use App\Http\Controllers\Trip\{
+    ActivityController,
     DateController as TripDateController,
     DestinationController,
     FaqController,
@@ -45,7 +46,8 @@ use App\Http\Controllers\Trip\{ActivityController,
     PriceController,
     TripCloneController,
     TripController,
-    TripInfoController};
+    TripInfoController
+};
 use App\Http\Controllers\UserPageBlock\UserPageBlockController;
 use App\Http\Controllers\UserPaymentGateway\UserPaymentGatewayController;
 use App\Http\Controllers\UserPaymentGatewayCredential\UserPaymentGatewayCredentialController;
@@ -127,6 +129,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('get-difficulty-level', [DifficultyController::class, 'getDifficultyLevel']);
     Route::post('difficulty-levels/store', [DifficultyController::class, 'storeDifficulty']);
     Route::apiResource('difficulty-levels', DifficultyController::class)->except(['create', 'show', 'edit']);
+    Route::get('get-trip-highlight', [AgencyController::class, 'getTripHighlight']);
+    Route::post('save-trip-highlight', [AgencyController::class, 'storeTripHighlight']);
 
     Route::prefix('gallery')->group(function () {
         Route::get('get-uploaded-images', [GalleryController::class, 'getImages']);
@@ -188,23 +192,23 @@ Route::middleware('auth:sanctum')->group(function () {
     });
 
 
-  Route::controller(PaymentGatewayController::class)
-    ->prefix('payment-gateways')
-    ->as('payment-gateways.')
-    ->group(function () {
-        Route::controller(PaymentGatewayMethodsController::class)
-        ->prefix('methods')
-        ->as('methods.')
+    Route::controller(PaymentGatewayController::class)
+        ->prefix('payment-gateways')
+        ->as('payment-gateways.')
         ->group(function () {
+            Route::controller(PaymentGatewayMethodsController::class)
+                ->prefix('methods')
+                ->as('methods.')
+                ->group(function () {
+                    Route::get('/', 'index')->name('index');
+                    Route::post('/arrangement', 'arrangement')->name('arrangement');
+                    Route::post('/consent', 'consentStore')->name('consent.store');
+                });
             Route::get('/', 'index')->name('index');
-            Route::post('/arrangement', 'arrangement')->name('arrangement');
-            Route::post('/consent', 'consentStore')->name('consent.store');
-    });
-        Route::get('/', 'index')->name('index');
-        Route::post('/send-request', 'sendRequestPaymentGatewayMail')->name('send-request');
-        Route::get('/agency-payment-gateways','getPaymentGateways')->name('get-payment-gateways');
-        Route::post('/{type}/update-status', 'updateStatus')->name('update-status');
-    });
+            Route::post('/send-request', 'sendRequestPaymentGatewayMail')->name('send-request');
+            Route::get('/agency-payment-gateways', 'getPaymentGateways')->name('get-payment-gateways');
+            Route::post('/{type}/update-status', 'updateStatus')->name('update-status');
+        });
 
 
 
