@@ -31,6 +31,7 @@ import { createToaster } from "@/toast";
 const currentIndex = ref(0);
 const toast = createToaster();
 const redirection = ref({
+    identifier: "",
     from: "",
     to: "",
     type: { name: "301 - Permanent Redirect", value: "301" },
@@ -107,6 +108,7 @@ async function getRedirections() {
 
 const resetData = () => {
     redirection.value = {
+        identifier: "",
         from: "",
         to: "",
         type: { name: "301 - Permanent Redirect", value: "301" },
@@ -120,23 +122,7 @@ const resetData = () => {
     checkedIndex.value = [];
 };
 
-async function addRedirection() {    
-    if (!redirection.value.from) {
-        redirectionValidation.value.from = ["The from field is required"];
-        return;
-    }
-
-    if(redirection.value.from === redirection.value.to){
-        redirectionValidation.value.from = ["From and To URL should not be same"];
-        return;
-    }
-
-    const exists = allRedirections.value.data.some((redirect) => redirect.from === redirection.value.from);
-    if (exists) {
-        redirectionValidation.value.from = ["This redirection already exists"];
-        return;
-    }
-    
+async function addRedirection() {
     if (!redirection.value.from.endsWith("/")) redirection.value.from += "/";
     if (!redirection.value.to.endsWith("/")) redirection.value.to += "/";
     try {
@@ -154,7 +140,8 @@ async function addRedirection() {
         resetData();
     } catch (error) {
         if(error.response.status === 422) {
-            redirectionValidation.value.from = [error.response.data.message];
+            redirectionValidation.value.from = error.response.data.errors["redirection.from"] ?? [];
+            redirectionValidation.value.to = error.response.data.errors["redirection.to"] ?? [];
         }
         toast.error("Error while adding redirection");
     }
@@ -303,6 +290,7 @@ function paginationData(pagination_param, page_no) {
                                         class=""
                                         placeholder="The target URL you want to redirect"
                                     />
+                                    <ValidationError :errors="redirectionValidation.to" />
                                 </div>
                             </div>
                             <div
