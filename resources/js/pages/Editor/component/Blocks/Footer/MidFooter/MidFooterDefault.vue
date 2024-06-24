@@ -1,11 +1,11 @@
 <script lang="ts" setup>
-import EmailSvg from "@/svgs/EmailSvg.vue";
-import PhoneSvg from "@/svgs/PhoneSvg.vue";
 import Navigation from "@/pages/Editor/component/Blocks/Footer/MidFooter/Navigation.vue";
 import Recommendations from "@/pages/Editor/component/Blocks/Footer/MidFooter/Recommendations.vue";
 import Affiliations from "@/pages/Editor/component/Blocks/Footer/MidFooter/Affiliations.vue";
 import FollowUs from "@/pages/Editor/component/Blocks/Footer/MidFooter/FollowUs.vue";
+import { useBuilderStore } from "@/store/useBuilderStore.js";
 import { onMounted, ref } from "vue";
+const builderStore = useBuilderStore();
 
 interface PropsInterface {
     name: string;
@@ -63,8 +63,13 @@ const hexToRgb = (hex: string) => {
                                     :src="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value ?props.layout_settings[1].options.image.value.path:null"
                                 />
                             </a>
-                            <!-- import image from header -->
-                            <!-- <img src="/images/TravelSassLogoPng.png" alt="" srcset="" v-else-if=""/> -->
+                            <a href="#" class="inline-block no-underline max-w-[var(--logoMaxWidth)]" v-if="builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[0] && builderStore.userBlockLayouts[0].layout_settings[0].options && builderStore.userBlockLayouts[0].layout_settings[0].options.image && builderStore.userBlockLayouts[0].layout_settings[0].options.image.value">
+                                <img
+                                    alt=" Logo"
+                                    class="mx-auto "
+                                    :src="builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[0] && builderStore.userBlockLayouts[0].layout_settings[0].options && builderStore.userBlockLayouts[0].layout_settings[0].options.image && builderStore.userBlockLayouts[0].layout_settings[0].options.image.value ?builderStore.userBlockLayouts[0].layout_settings[0].options.image.value.path:null"
+                                />
+                            </a>
                         </figure>
                         <p class="mt-2" v-if="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value">{{ props.layout_settings[3].value }}</p>
 
@@ -119,6 +124,8 @@ const hexToRgb = (hex: string) => {
                     <!-- Follow Us: -->
                     <FollowUs v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[0] && props.layout_settings[9].fields[0].value==true"
                         :follow_label="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1]?props.layout_settings[9].fields[1].value:null"
+                        :social_icons="(builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].value)?builderStore.userBlockLayouts[0].layout_settings[10].value:null" 
+                        :urls="(builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].url)?builderStore.userBlockLayouts[0].layout_settings[10].url:null"
                     />
                 </div>
             </div>
