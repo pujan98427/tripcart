@@ -31,7 +31,7 @@ class DestinationIndexCollection extends ResourceCollection
 
     public function getFullImagePathWithUser($imageName, $userId)
     {
-        $imagePath = public_path('storage' . DIRECTORY_SEPARATOR . 'user-' . $userId . '-gallery' . DIRECTORY_SEPARATOR . $imageName);
+        $imagePath = public_path('storage' . DIRECTORY_SEPARATOR . storageOrigin('gallery', $userId) . DIRECTORY_SEPARATOR . $imageName);
         if (file_exists($imagePath)) {
             return "data:image/jpeg;base64," . base64_encode(file_get_contents($imagePath));
         }

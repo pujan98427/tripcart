@@ -12,6 +12,7 @@ class SequenceEntry extends Model
     protected $table = 'sequence_entries';
 
     protected $fillable = [
+        'agency_id',
         'user_id',
         'resourceable_type',
         'resourceable_id',
@@ -40,5 +41,11 @@ class SequenceEntry extends Model
     public function sequenceEmail()
     {
         return $this->belongsTo(EmailSequenceEmail::class, 'sequence_email_id');
+    }
+
+    // Define the scope to handle both cases
+    public function scopeFilterByAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));
     }
 }

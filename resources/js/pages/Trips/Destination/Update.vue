@@ -268,11 +268,6 @@ function closeSeoModal() {
 const updateSlug = (slug) => {
     formData.value.slug = generateSlug(slug);
 };
-
-const galleryDirective = reactive({
-    attachmentDetail: false,
-    selectedOption: "library",
-});
 </script>
 
 <template>
