@@ -18,22 +18,22 @@ class GalleryService
 {
     public static function getImageStoragePath(): string
     {
-        return 'public' . DIRECTORY_SEPARATOR . 'user-' . auth()->id() . '-gallery';
+        return 'public' . DIRECTORY_SEPARATOR . storageOrigin('gallery', auth()->id());
     }
 
     public static function getFullImagePath(string $imageName): string
     {
-        return asset('storage' . DIRECTORY_SEPARATOR . 'user-' . auth()->id() . '-gallery' . DIRECTORY_SEPARATOR . $imageName);
+        return asset('storage' . DIRECTORY_SEPARATOR . storageOrigin('gallery', auth()->id()) . DIRECTORY_SEPARATOR . $imageName);
     }
 
     public static function getFullImagePathWithUser(string $imageName, $userId): string
     {
-        $imagePath = public_path('storage' . DIRECTORY_SEPARATOR . 'user-' . $userId . '-gallery' . DIRECTORY_SEPARATOR . $imageName);
+        $imagePath = public_path('storage' . DIRECTORY_SEPARATOR . storageOrigin('gallery', $userId) . DIRECTORY_SEPARATOR . $imageName);
         if (file_exists($imagePath)) {
             if (App::Environment() === 'local') {
-                return asset('storage' . URI_SEPARATOR . 'user-' . $userId . '-gallery' . URI_SEPARATOR . $imageName);
+                return asset('storage' . URI_SEPARATOR . storageOrigin('gallery', $userId) . URI_SEPARATOR . $imageName);
             }
-            return secure_asset('storage' . URI_SEPARATOR . 'user-' . $userId . '-gallery' . URI_SEPARATOR . $imageName);
+            return secure_asset('storage' . URI_SEPARATOR . storageOrigin('gallery', $userId) . URI_SEPARATOR . $imageName);
             // return "data:image/jpeg;base64," . base64_encode(file_get_contents($imagePath));
         }
         return "";
@@ -52,7 +52,7 @@ class GalleryService
             $fullPath = $fileSize = $imageName = '';
             $size = [];
             if (in_array($extension, ["jpeg", "jpg", "png", "webp"])) {
-                $fullPath = 'storage' . DIRECTORY_SEPARATOR . 'user-' . auth()->id() . '-gallery' . DIRECTORY_SEPARATOR . $filename;
+                $fullPath = 'storage' . DIRECTORY_SEPARATOR . storageOrigin('gallery', auth()->id()) . DIRECTORY_SEPARATOR . $filename;
                 $webp = public_path($fullPath);
                 $size = getimagesize($image->getRealPath());
                 $fileSize = round(filesize($image->getRealPath())/(1024*1024),3);
@@ -115,7 +115,7 @@ class GalleryService
 
     private static function getImageHash($img): string
     {
-        $path = Storage::disk('public')->path('user-' . auth()->id() . '-gallery' . DIRECTORY_SEPARATOR . $img);
+        $path = Storage::disk('public')->path(storageOrigin('gallery', auth()->id()) . DIRECTORY_SEPARATOR . $img);
         $fullPath = File::get($path);
 
         $image = imagecreatefromstring($fullPath);

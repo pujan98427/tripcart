@@ -12,6 +12,7 @@ use App\Models\BlogPage;
 use App\Models\CustomTripInfo;
 use App\Models\Seo;
 use App\Models\Trip;
+use App\Models\TripHighlight;
 use App\Models\UserTripInfo;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
@@ -35,15 +36,34 @@ class TripFrontController extends Controller
             ])
         ])->filterByDomain()->first();
 
+        /*
+         * Trip Highlight
+         */
+        $highlightData = null;
+        $activity_cache_name = "trip_highlight_" . slug($agency->title);
+        if (Cache::get($activity_cache_name)) {
+            $highlightData = Cache::get($activity_cache_name);
+        } else {
+            $highlightData = TripHighlight::where('agency_id', $agency->id)->first();
+        }
+
+        if ($highlightData) {
+            $highlight = $highlightData->description;
+        }
+
         $seo = $agency->user->seo;
         $currency = $agency->currency;
         if ($trip_url === $seo->trip) {
             $trip = Trip::with(["seoSetting","seoSocialSetting.galleries",'prices' => fn ($query) => $query->with('groupDiscounts'),'cutOfDetail'])->whereSlug($slug)->where('is_published', 1)->first();
             if ($trip) {
+                $seoMataHeaders = [];
                 $seoMataHeader = $trip->seoSetting;
-                $seoMataHeader->socialSettings = $trip->seoSocialSetting;
-                $mapper = new SeoMapper();
-                $seoMataHeaders = $mapper->toArray($seoMataHeader);
+                if($seoMataHeader){
+                    $seoMataHeader->socialSettings = $trip->seoSocialSetting;
+                    $mapper = new SeoMapper();
+                    $seoMataHeaders = $mapper->toArray($seoMataHeader);
+                }
+                
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
                 $home_page_url = $this->useAgencyHomePage($agency);
                 $decodedDescription = null;
@@ -112,15 +132,13 @@ class TripFrontController extends Controller
                     'cutOfDetail' => $trip['cutOfDetail'],
                     'groupDiscounts' => $trip['groupDiscounts'],
                     'currency' => $currency,
+                    'highlight' => $highlight,
                     'navigations' => $agency->navigationMenuProvider(),
                     "seoMataHeaders" => $seoMataHeaders
                 ]);
             } else {
                 abort(404);
             }
-            // } else {
-            //     abort(404);
-            // }
         } else {
             abort(404);
         }

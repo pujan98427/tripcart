@@ -14,7 +14,7 @@ export const useAuthStore = defineStore("useAuthStore", () => {
 
     const isAuthenticated = computed(() => {
         if (localStorage.getItem('isAuthenticated')) {
-            return [true,'true'].includes(localStorage.getItem('isAuthenticated'));
+            return [true, 'true'].includes(localStorage.getItem('isAuthenticated'));
         }
         return authenticated.value;
     });
@@ -25,14 +25,14 @@ export const useAuthStore = defineStore("useAuthStore", () => {
 
     const isVerified = computed(() => {
         if (localStorage.getItem('isVerified')) {
-            return [true,'true'].includes(localStorage.getItem('isVerified'));
+            return [true, 'true'].includes(localStorage.getItem('isVerified'));
         }
         return user.value.email_verified;
     });
 
     const isAgencyConfigured = computed(() => {
         if (localStorage.getItem('isAgencyConfigured')) {
-            return [true,'true'].includes(localStorage.getItem('isAgencyConfigured'));
+            return [true, 'true'].includes(localStorage.getItem('isAgencyConfigured'));
         }
         return user.value.agency_configured;
     });
@@ -48,16 +48,16 @@ export const useAuthStore = defineStore("useAuthStore", () => {
 
     const getUser = () => {
         return new Promise((resolve, reject) => {
-            try{
+            try {
                 fetchData().then(r => resolve(user));
-            }catch(error){
+            } catch (error) {
                 reject(error);
             }
 
         });
     };
     async function fetchData() {
-        try{
+        try {
             const response = await fetchUserData();
             const deciphered = decipher(
                 import.meta.env.VITE_TRAVEL_SASS_SIGNATURE,
@@ -67,15 +67,15 @@ export const useAuthStore = defineStore("useAuthStore", () => {
                 user.value = response.data.data;
                 authenticated.value = true;
                 fetched.value = true;
-                let isVerified = response?.data?.data?.email_verified??false;
-                let isAgencyConfigured = response?.data?.data?.agency_configured??false;
-                localStorage.setItem('isAuthenticated','true');
-                localStorage.setItem('isVerified',isVerified.toString());
-                localStorage.setItem('isAgencyConfigured',isAgencyConfigured.toString());
-            }else{
+                let isVerified = response?.data?.data?.email_verified ?? false;
+                let isAgencyConfigured = response?.data?.data?.agency_configured ?? false;
+                localStorage.setItem('isAuthenticated', 'true');
+                localStorage.setItem('isVerified', isVerified.toString());
+                localStorage.setItem('isAgencyConfigured', isAgencyConfigured.toString());
+            } else {
                 clearAuthLocalStates();
             }
-        }catch (error){
+        } catch (error) {
             clearAuthLocalStates();
             console.log(error);
         }
@@ -86,7 +86,7 @@ export const useAuthStore = defineStore("useAuthStore", () => {
         authenticated.value = false;
     }
 
-    function clearAuthLocalStates(){
+    function clearAuthLocalStates() {
         localStorage.removeItem('isAuthenticated');
         localStorage.removeItem('isVerified');
         localStorage.removeItem('isAgencyConfigured');

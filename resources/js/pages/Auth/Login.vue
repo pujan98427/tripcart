@@ -27,7 +27,7 @@ const authStore = useAuthStore();
 const router = useRouter();
 let passwordTypePassword = ref(true);
 let submitting = ref(false);
-let btnLabel = ref('Login');
+let btnLabel = ref("Login");
 
 interface credentialInterface {
     email: string;
@@ -60,34 +60,37 @@ const loginSubmit = async (): Promise<void> => {
     const isValid = await v$.value.$validate();
     if (isValid) {
         submitting.value = true;
-        btnLabel.value = 'Logging in...';
-        axios.get("/sanctum/csrf-cookie")
+        btnLabel.value = "Logging in...";
+        axios
+            .get("/sanctum/csrf-cookie")
             .then((response: AxiosResponse) => {
                 axios({
                     method: "post",
                     headers: {
-                        'Content-Type': 'application/json',
-                        'Accept': 'application/json',
+                        "Content-Type": "application/json",
+                        Accept: "application/json",
                     },
                     url: "/login",
                     data: credentials,
-                    baseURL: '/',
-                }).then(async (res: AxiosResponse) => {
-                    await authStore.fetchUser();
-                    await router.push({ name: "dashboard" });
-                    router.go(0);
-                }).catch((err: AxiosError) => {
-                    if (err.response?.status === 422) {
-                        // @ts-expect-error
-                        errorMessage.value = err.response.data.errors;
-                    }
-                }).finally(() => {
-                    btnLabel.value = 'Login';
-                    submitting.value = false;
-                });
+                    baseURL: "/",
+                })
+                    .then(async (res: AxiosResponse) => {
+                        await authStore.fetchUser();
+                        await router.push({ name: "dashboard" });
+                        router.go(0);
+                    })
+                    .catch((err: AxiosError) => {
+                        if (err.response?.status === 422) {
+                            // @ts-expect-error
+                            errorMessage.value = err.response.data.errors;
+                        }
+                    })
+                    .finally(() => {
+                        btnLabel.value = "Login";
+                        submitting.value = false;
+                    });
             })
-            .catch((error: AxiosError) => {})
-
+            .catch((error: AxiosError) => {});
     }
 };
 
@@ -106,13 +109,17 @@ const authLogin = (provider) => {
         popupWindow.close();
     }
     popupWindow = loginWindow();
-    axios.get("/sanctum/csrf-cookie")
+    axios
+        .get("/sanctum/csrf-cookie")
         .then((response) => {
-            axios.get(`/oauth/${provider}`)
+            axios
+                .get(`/oauth/${provider}`)
                 .then((response) => {
                     popupWindow.location.href = response.data.url;
-                }).catch((error) => {});
-        }).catch((error) => {});
+                })
+                .catch((error) => {});
+        })
+        .catch((error) => {});
 };
 const apprehendOAuthSignal = (event) => {
     if (event.origin !== window.origin || !event.data.userEmail) {
@@ -138,9 +145,15 @@ const passwordType = computed(() => {
 
 <template>
     <AuthContainer>
-        <Card title="Let's create your Account" subTitle="Link with your google account">
+        <Card
+            title="Let's create your Account"
+            subTitle="Link with your google account"
+        >
             <div class="space-y-6 mt-10">
-                <SocialButton @clicked="authLogin('google')" label="Continue with Google">
+                <SocialButton
+                    @clicked="authLogin('google')"
+                    label="Continue with Google"
+                >
                     <GoogleSvg />
                 </SocialButton>
 
@@ -180,10 +193,15 @@ const passwordType = computed(() => {
                         <EyeOffSvg class="stroke-base-50 w-5" />
                     </span>
                 </div>
-                <Button @click="loginSubmit" classes="py-[11px] inline-flex items-center justify-center gap-2 w-full px-4  font-semibold"
-                        :class="submitting ? 'pointer-events-none' : ''"
+                <Button
+                    @click="loginSubmit"
+                    classes="py-[11px] inline-flex items-center justify-center gap-2 w-full px-4  font-semibold"
+                    :class="submitting ? 'pointer-events-none' : ''"
                 >
-                    <span class="inline-flex"><spinner-svg1 class="mr-1 mt-0.5" v-if="submitting"/></span> {{btnLabel}}
+                    <span class="inline-flex"
+                        ><spinner-svg1 class="mr-1 mt-0.5" v-if="submitting"
+                    /></span>
+                    {{ btnLabel }}
                 </Button>
                 <ButtonOutlinePrimary
                     @click="gotoCreateAccount"
@@ -191,13 +209,33 @@ const passwordType = computed(() => {
                 >
                     Sign up with Email
                 </ButtonOutlinePrimary>
-                <p class="text-base-50 text-sm max-w-[360px] mx-auto font-medium text-center">
+                <p
+                    class="text-base-50 text-sm max-w-[360px] mx-auto font-medium text-center"
+                >
                     By clicking either button, you agree to our
-                    <a class="hover:text-primary-100" href="javascript:;" rel="noopener noreferrer" target="_blank">Terms</a>
+                    <a
+                        class="hover:text-primary-100"
+                        href="javascript:;"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        >Terms</a
+                    >
                     ,
-                    <a class="hover:text-primary-100" href="javascript:;" rel="noopener noreferrer" target="_blank">Privacy Policy</a>
+                    <a
+                        class="hover:text-primary-100"
+                        href="javascript:;"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        >Privacy Policy</a
+                    >
                     and
-                    <a class="hover:text-primary-100" href="javascript:;" rel="noopener noreferrer" target="_blank">Security Policy.</a>
+                    <a
+                        class="hover:text-primary-100"
+                        href="javascript:;"
+                        rel="noopener noreferrer"
+                        target="_blank"
+                        >Security Policy.</a
+                    >
                 </p>
             </div>
         </Card>

@@ -81,6 +81,7 @@ class ProcessSequenceEntriesJob implements ShouldQueue
                 }
             }
             SequenceEntry::create([
+                'agency_id' => userIdToAgency($this->userId, 'id'),
                 'user_id' => $this->userId,
                 'resourceable_type' => $this->resourceType,
                 'resourceable_id' => $this->resourceId,
