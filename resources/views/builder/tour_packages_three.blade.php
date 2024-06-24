@@ -30,7 +30,7 @@
                         @if ($trip->defaultImage)
                         <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}">
                             <img
-                            src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
+                            src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
                             class="rounded-t-2xl aspect-video object-cover" alt="" srcset="">
                         </a>
                             @else
