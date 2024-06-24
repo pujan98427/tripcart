@@ -389,7 +389,7 @@ async function handleDateFilter(date, type) {
                                                     </span>
                                             </th>
                                             <th
-                                                class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-sm"
+                                                class="px-6 py-3  whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                             >
                                                 Lead Traveller
                                             </th>
@@ -448,10 +448,14 @@ async function handleDateFilter(date, type) {
                                                     {{ departure.lead_traveller }}
                                                 </td>
 
+                                               
                                                 <td
-                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-70"
+                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-70  overflow-hidden"
                                                 >
-                                                    {{ departure.trip_name }}
+                                                    <span class="line-clamp-2">
+
+                                                        {{ departure.trip_name }}
+                                                    </span>
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 text-sm whitespace-nowrap text-base-70"
@@ -540,7 +544,7 @@ async function handleDateFilter(date, type) {
                                                     </span>
                                             </th>
                                             <th
-                                                class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-sm"
+                                                class="px-6 py-3  whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                             >
                                                 Lead Traveller
                                             </th>
@@ -600,9 +604,12 @@ async function handleDateFilter(date, type) {
                                                 </td>
 
                                                 <td
-                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-70"
+                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-70  overflow-hidden"
                                                 >
-                                                    {{ booking.trip_name }}
+                                                    <span class="line-clamp-2">
+
+                                                        {{ booking.trip_name }}
+                                                    </span>
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 text-sm whitespace-nowrap text-base-70"
