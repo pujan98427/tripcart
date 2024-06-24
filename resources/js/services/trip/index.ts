@@ -322,6 +322,10 @@ export async function deletePriceCategory(slug) {
     return await Api().delete(`/travel/price-categories/${slug}`);
 }
 
+export async function getTourHighlight() {
+    return await Api().get("get-trip-highlight");
+}
+
 export async function saveTourHighlight(formData) {
     return await Api().post("save-trip-highlight", formData);
 }

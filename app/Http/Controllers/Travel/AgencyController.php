@@ -183,12 +183,34 @@ class AgencyController extends Controller
         }
     }
 
-    public function storeTripHighlight(Request $request)
+    public function getTripHighlight()
+    {
+        /*
+         * Auth user
+         */
+        $authUser = auth()->user();
+
+        /*
+         * Agency
+         */
+        $agency = $authUser->agency;
+
+        /*
+         * Trip highlight
+         */
+        $highlight = TripHighlight::where('agency_id', $agency->id)->first();
+        return ApiResponse::successObject($highlight, 'Tour highlight fetched successfully');
+    }
+
+    public function storeTripHighlight(Request $request): JsonResponse
     {
         $request->validate([
             'description' => 'required'
         ]);
         try {
+            /*
+             * Auth user Agency
+             */
             $agency = auth()->user()->agency;
 
             $highlight = TripHighlight::where('agency_id', $agency->id)->first();
@@ -196,8 +218,15 @@ class AgencyController extends Controller
                 $highlight = new TripHighlight();
             }
             $highlight->agency_id = $agency->id;
-            $highlight->description = json_encode($request->description);
+            $highlight->description = $request->description;
             $highlight->save();
+
+            /*
+             * Cache the trip highlight
+             */
+            $activity_cache_name = "trip_highlight_" . slug($agency->title);
+            Cache::put($activity_cache_name, $highlight);
+
             return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage());

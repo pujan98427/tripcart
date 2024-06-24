@@ -1,22 +1,38 @@
 <script setup lang="ts">
-import { ref } from "vue";
+import { onBeforeMount, ref } from "vue";
 import { createToaster } from "@/toast";
 import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Button from "@/components/Button.vue";
 import Editor from "@/components/Editor.vue";
-import { saveTourHighlight } from "@/services/trip";
+import { getTourHighlight, saveTourHighlight } from "@/services/trip";
+import List from "@editorjs/list";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import { OutputData } from "@editorjs/editorjs";
 
 const toast = createToaster();
-const submitting = ref(true);
-const description = ref(null);
+const submitting = ref(false);
+const description = ref<OutputData>(null);
+const loadEditor = ref(false);
+
+async function getTripHighlight() {
+    try {
+        const response = await getTourHighlight();
+        if (response) {
+            description.value = response.data.data?.description;
+            loadEditor.value = true;
+        }
+    } catch (e) {
+        toast.error("Error submitting form");
+    }
+}
 
 async function submitForm() {
     try {
         submitting.value = true;
         const response = await saveTourHighlight({
-            description: description.value,
+            description: description.value
         });
         if (response) {
             toast.success(response.data.message);
@@ -31,6 +47,10 @@ async function submitForm() {
 async function updateValue(value) {
     description.value = value;
 }
+
+onBeforeMount(async() => {
+    await getTripHighlight();
+});
 </script>
 
 <template>
@@ -47,17 +67,17 @@ async function updateValue(value) {
                     <form class="space-y-6" @submit.prevent="submitForm">
                         <div class="flex flex-col tablet-md:flex-row gap-4">
                             <div class="basis-[248px]">
-                                <label
-                                    class="text-sm font-semibold text-base-100 block"
-                                    for="email_address"
-                                >
+                                <label class="text-sm font-semibold text-base-100 block" for="email_address">
                                     Tour Highlight
                                 </label>
                             </div>
-                            <div class="min-h-[230px] relative z-[100]">
+                            <div v-if="loadEditor" class="min-h-[230px] relative z-[100]">
                                 <Editor
+                                    :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
                                     :note="description"
+                                    default-block="unorderedList"
                                     class=""
+                                    :autofocus="true"
                                     @save-note="updateValue"
                                 />
                             </div>
@@ -66,7 +86,7 @@ async function updateValue(value) {
                         <div class="border-t border-base-20 pb-2"></div>
 
                         <Button type="submit" classes="py-[11px] px-6 ">
-                            Save
+                            <spinner-svg1 v-if="submitting" class="inline-block mr-2 mb-1"/>Save
                         </Button>
                     </form>
                 </div>
@@ -74,3 +94,8 @@ async function updateValue(value) {
         </main>
     </Layout>
 </template>
+<style>
+.ce-toolbar__plus {
+    display: none;
+}
+</style>
