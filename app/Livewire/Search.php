@@ -110,9 +110,11 @@ class Search extends Component
             }
 
             $seoMataHeader = $destination->seoSetting;
-            $seoMataHeader->socialSettings = $destination->seoSocialSetting;
-            $mapper = new SeoMapper();
-            $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
+            if($seoMataHeader){
+                $seoMataHeader->socialSettings = $destination->seoSocialSetting;
+                $mapper = new SeoMapper();
+                $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
+            }            
         }
 
         if (!empty($this->activitySlug)) {
@@ -136,9 +138,11 @@ class Search extends Component
                 $this->decodedDescription = $activity && json_decode($activity->description) && json_decode($activity->description)->blocks[0] ? json_decode($activity->description)->blocks[0]->data->text : null;
             }
             $seoMataHeader = $activity->seoSetting;
-            $seoMataHeader->socialSettings = $activity->seoSocialSetting;
-            $mapper = new SeoMapper();
-            $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
+            if($seoMataHeader){
+                $seoMataHeader->socialSettings = $activity->seoSocialSetting;
+                $mapper = new SeoMapper();
+                $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
+            }            
         }
 
 
