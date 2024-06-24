@@ -4,6 +4,7 @@ use App\Http\Resources\AgencySubscriptionResource;
 use App\Models\Agency;
 use App\Models\AgencySubscription;
 use App\Models\GatewayMethod;
+use App\Models\User;
 use Illuminate\Support\Facades\Schema;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
@@ -13,8 +14,12 @@ if (!function_exists('storageOrigin')) {
     function storageOrigin($origin = 'default', $userID = '')
     {
         $userID = $userID ? $userID : auth()->id();
-        $agencyID = userAgency('id');
-        return "agency-$agencyID/user-$userID-$origin";
+        if($user = User::find($userID)){
+            $agencyID = $user->agency_id;
+        }else{
+            $agencyID = agency('id');
+        } 
+        return "agency-$agencyID/user-$userID-$origin";     
     }
 }
 
