@@ -40,10 +40,14 @@ class TripFrontController extends Controller
         if ($trip_url === $seo->trip) {
             $trip = Trip::with(["seoSetting","seoSocialSetting.galleries",'prices' => fn ($query) => $query->with('groupDiscounts'),'cutOfDetail'])->whereSlug($slug)->where('is_published', 1)->first();
             if ($trip) {
+                $seoMataHeaders = [];
                 $seoMataHeader = $trip->seoSetting;
-                $seoMataHeader->socialSettings = $trip->seoSocialSetting;
-                $mapper = new SeoMapper();
-                $seoMataHeaders = $mapper->toArray($seoMataHeader);
+                if($seoMataHeader){
+                    $seoMataHeader->socialSettings = $trip->seoSocialSetting;
+                    $mapper = new SeoMapper();
+                    $seoMataHeaders = $mapper->toArray($seoMataHeader);
+                }
+                
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
                 $home_page_url = $this->useAgencyHomePage($agency);
                 $decodedDescription = null;
