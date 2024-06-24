@@ -3,8 +3,11 @@ import { onMounted } from "vue";
 
 import ServerSvg from "@/svgs/ServerSvg.vue";
 import EmailSvg from "@/svgs/EmailSvg.vue";
+import { useAccountStore } from "@/store/account.store.ts";
+const store = useAccountStore();
 
 onMounted(() => {
+    fetchAgencyUsages();
     const sytemUsages = document.querySelectorAll(".usageValue");
     console.log(sytemUsages);
 
@@ -20,6 +23,17 @@ onMounted(() => {
         }, 500);
     });
 });
+
+async function fetchAgencyUsages(){
+    try{
+        const response = await store.dispatchAgencyUsages()
+        // console.log(response.data);
+    }catch (error){
+        toast.error("something went wrong.");
+    }finally {
+        toast.success("success.....");
+    }
+}
 </script>
 
 <template>

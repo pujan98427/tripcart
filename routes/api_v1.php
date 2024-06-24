@@ -79,6 +79,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('list-users', [AuthController::class, 'listAgencyUsers']);
         Route::get('get-user-by-id/{userId}', [AuthController::class, 'getUserById']);
         Route::post('delete-agency-user', [AuthController::class, 'deleteAgencyUser']);
+        Route::post('agency-usages', [AuthController::class, 'AgencyUsages']);
     });
 
     Route::prefix('travel')->group(function () {

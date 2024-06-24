@@ -9,6 +9,7 @@ use Illuminate\Support\Facades\Schema;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\Storage;
 
 if (!function_exists('storageOrigin')) {
     function storageOrigin($origin = 'default', $userID = '')
@@ -20,6 +21,50 @@ if (!function_exists('storageOrigin')) {
             $agencyID = agency('id');
         } 
         return "agency-$agencyID/user-$userID-$origin";     
+    }
+}
+
+if (!function_exists('userAgencyUsages')) {
+    function userAgencyUsages($userID = '')
+    {
+        $userID = $userID ? $userID : auth()->id();
+        if($user = User::find($userID)){
+            $agencyID = $user->agency_id;
+        }else{
+            $agencyID = agency('id');
+        } 
+        $rootDirectory = "public/agency-{$agencyID}";
+        if (Storage::exists($rootDirectory)) {
+            $sizeInBytes = directorySize($rootDirectory);
+            $sizeInKb = $sizeInBytes / 1024; // Size in KB
+            $sizeInMb = $sizeInBytes / 1024 / 1024; // Size in MB   
+            $sizeInGb = $sizeInBytes / 1024 / 1024 / 1024; // Size in GB
+            return [
+                'Bytes' => round($sizeInBytes,2),
+                'Kb' => round($sizeInKb,2),
+                'Mb' => round($sizeInMb,2),
+                'Gb' => round($sizeInGb,2)
+            ]; 
+        }     
+    }
+}
+if (!function_exists('directorySize')) {
+    function directorySize($directory)
+    {
+        $totalSize = 0;
+        // Get all files in the directory
+        $files = Storage::files($directory);
+        // Calculate size of each file
+        foreach ($files as $file) {
+            $totalSize += Storage::size($file);
+        }
+        // Get all subdirectories in the directory
+        $directories = Storage::directories($directory);
+        // Recursively calculate size of each subdirectory
+        foreach ($directories as $dir) {
+            $totalSize += directorySize($dir);
+        }
+        return $totalSize;
     }
 }
 

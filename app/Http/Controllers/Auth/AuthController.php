@@ -434,4 +434,15 @@ class AuthController extends Controller
             return ApiResponse::error([], $exception->getMessage(), 200);
         }
     }
+
+    public function AgencyUsages() : JsonResponse {
+        try{
+            return ApiResponse::success([
+                'space_usages'=>userAgencyUsages(),
+            ], 'Agency Usages', 200);
+        }
+        catch (ModelNotFoundException|\Exception $exception){
+            return ApiResponse::error([], $exception->getMessage(), 200);
+        }
+    }
 }
