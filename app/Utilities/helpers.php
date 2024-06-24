@@ -179,6 +179,22 @@ if (!function_exists('userAgency')) {
     }
 }
 
+if (!function_exists('userIdToAgency')) {
+    function userIdToAgency($userId, $field = '')
+    {
+        if (Schema::hasTable('agencies') && $user = User::find($userId)) {
+            if ($field == 'id') {
+                return $user->agency_id;
+            }
+            $agency = Agency::find($user->agency_id);
+            if ($field) {
+                return $agency->$field;
+            }
+            return $agency;
+        }
+    }
+}
+
 if (!function_exists('agencyDomain')) {
     function agencyDomain($agency = [])
     {

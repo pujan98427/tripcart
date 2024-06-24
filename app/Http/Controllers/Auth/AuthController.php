@@ -450,7 +450,7 @@ class AuthController extends Controller
                     return ApiResponse::error([], 'Agency Usages not available', 200);
                 }
                 $email_size = $current_subscription->plan->email_size;
-                $email_used = SequenceEntry::count(); //count of email used where('agency_id', auth()->user()->agency_id)->
+                $email_used = SequenceEntry::filterByAgency()->count();
                 $email_used_percentage = 0; 
                 if($email_size>0 && $email_used){
                     $email_used_percentage = round(($email_used/$email_size)*100, 2);
