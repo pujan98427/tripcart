@@ -389,14 +389,21 @@ function toggleGallery(index = 0) {
     imageIndex.value = index;
     secondaryImage.value = index == 0 ? false : true;
     validationError.value.image = [];
-    emits("openImageGallery", repeatorImage,imageIndex,secondaryImage,0);
+    emits("openImageGallery", repeatorImage,imageIndex,secondaryImage,0,0,false);
 }
 function toggleRepeaterGallery(index) {
     clickedImage.value = null;
     repeatorImage.value = true;
     repeatorIndex.value = index;
     validationError.value.image = [];
-    emits("openImageGallery", repeatorImage,0,false,repeatorIndex);
+    emits("openImageGallery", repeatorImage,0,false,repeatorIndex,0,false);
+}
+function toggleFieldsetRepeaterGallery(index,blockindex) {
+    clickedImage.value = null;
+    repeatorImage.value = true;
+    repeatorIndex.value = index;
+    validationError.value.image = [];
+    emits("openImageGallery", repeatorImage,0,false,repeatorIndex,blockindex,true);
 }
 
 const emits = defineEmits([
@@ -1466,8 +1473,8 @@ function removeImage(block) {
                                                                                     <Button
                                                                                         class="py-2.5 px-6"
                                                                                         @click.prevent="
-                                                                                            toggleRepeaterGallery(
-                                                                                                featureindex,
+                                                                                            toggleFieldsetRepeaterGallery(
+                                                                                                featureindex,index
                                                                                             )
                                                                                         "
                                                                                     >
@@ -1495,8 +1502,8 @@ function removeImage(block) {
                                                                                     <div
                                                                                         class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
                                                                                         @click.prevent="
-                                                                                            toggleRepeaterGallery(
-                                                                                                featureindex,
+                                                                                            toggleFieldsetRepeaterGallery(
+                                                                                                featureindex,index
                                                                                             )
                                                                                         "
                                                                                     >
