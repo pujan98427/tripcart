@@ -19,9 +19,9 @@ import RocketSvg from "@/svgs/RocketSvg.vue";
 let pageDescription = "";
 const toast = createToaster();
 const navigation = ref([
-    { label: "General", href: "#", icon: SettingSvg, current: true },
-    { label: "Social", href: "#", icon: ShareSvg, current: false },
-    { label: "Advanced", href: "#", icon: RocketSvg, current: false },
+  { label: "General", href: "#", icon: SettingSvg, current: true },
+  { label: "Social", href: "#", icon: ShareSvg, current: false },
+  { label: "Advanced", href: "#", icon: RocketSvg, current: false }
 ]);
 
 const props = defineProps({
@@ -64,6 +64,7 @@ const props = defineProps({
 interface FormDataInterface {
   title: string;
   description: string;
+  canonical_url: string;
   index: boolean;
   no_index: boolean;
   no_follow: boolean;
@@ -106,6 +107,7 @@ interface SocialValidationErrorsInterface {
 const formData = ref<FormDataInterface>({
   title: null,
   description: null,
+  canonical_url: null,
   index: true,
   no_index: false,
   no_follow: false,
@@ -185,6 +187,7 @@ const fetchSeoSetting = async (): void => {
     } else {
       formData.value = response.data.data;
     }
+    formData.value.canonical_url = formData.value.canonical_url?formData.value.canonical_url:props.url;
   } catch (error) {
     toast.error(error.response.data.message);
   }
@@ -256,12 +259,12 @@ const saveAdvancedSeoSetting = async (): void => {
     advancedFormData.seoable_type = props.pageType;
     advancedFormData.title = formData.value.title;
     advancedFormData.index = formData.value.index;
+    advancedFormData.canonical_url = formData.value.canonical_url;
     advancedFormData.no_index = formData.value.no_index;
     advancedFormData.no_follow = formData.value.no_follow;
     advancedFormData.no_archive = formData.value.no_archive;
     advancedFormData.no_image_index = formData.value.no_image_index;
     advancedFormData.no_snippet = formData.value.no_snippet;
-
     const response = await saveGeneralSeo({ ...advancedFormData });
 
     toast.success(response.data.message);
@@ -398,9 +401,9 @@ const generalDescriptionPercentage = computed(() =>
     class="z-[999999]"
     @close-modal="closeModal"
   >
-        <div class="border-b border-base-30 my-4"></div>
+    <div class="border-b border-base-30 my-4"></div>
     <!-- toogle button -->
-        <div class="border-b border-base-30 mb-2">
+    <div class="border-b border-base-30 mb-2">
       <nav aria-label="Tabs" class="-mb-px flex space-x-5">
         <button
           v-for="(item, index) in navigation"
@@ -436,22 +439,22 @@ const generalDescriptionPercentage = computed(() =>
                 <a
                   v-if="props.url"
                   :href="props.url"
-                                    class="text-[13px] block text-base-90 hover:text-primary-100"
+                  class="text-[13px] block text-base-90 hover:text-primary-100"
                   target="_blank"
                 >
                   {{ props.url }}
                 </a>
-                                <h3 class="text-base  mt-0.5">
+                <h3 class="text-base  mt-0.5">
                   {{ formData.title }}
                 </h3>
 
                 <p
-                                    class="text-base-90 text-sm mt-1 line-clamp-2"
+                  class="text-base-90 text-sm mt-1 line-clamp-2"
                 >
                   {{ formData.description }}
                 </p>
                 <div
-                                    class="bg-primary-10 px-6 py-4 rounded-lg mt-2 border border-base-30"
+                  class="bg-primary-10 px-6 py-4 rounded-lg mt-2 border border-base-30"
                 >
                   <div
                     class="flex items-center justify-between"
@@ -552,7 +555,7 @@ const generalDescriptionPercentage = computed(() =>
 
                   <Input
                     v-model="formData.title"
-                                        class="text-base-100 mt-1.5"
+                    class="text-base-100 mt-1.5"
                     type="text"
                   />
                   <p
@@ -564,7 +567,7 @@ const generalDescriptionPercentage = computed(() =>
                   </p>
                 </div>
                 <div
-                                    class="bg-primary-10 px-6 py-4 rounded-lg mt-2 border border-base-30"
+                  class="bg-primary-10 px-6 py-4 rounded-lg mt-2 border border-base-30"
                 >
                   <div
                     class="flex items-center justify-between"
@@ -693,7 +696,7 @@ const generalDescriptionPercentage = computed(() =>
                     v-model="formData.description"
                     v-autoResize
                     rows="2"
-                                        class="mt-1.5 w-full border min-h-[92px] border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"
+                    class="mt-1.5 w-full border min-h-[92px] border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"
                     placeholder="Description here"
                   >
                                     </textarea>
@@ -704,7 +707,7 @@ const generalDescriptionPercentage = computed(() =>
                   </p>
                 </div>
                 <Button
-                                    class="py-[10px] px-6 mt-2"
+                  class="py-[10px] px-6 mt-2"
                   type="submit"
                 >
                   Save
@@ -728,7 +731,7 @@ const generalDescriptionPercentage = computed(() =>
                                       @change="handleOptionChange"
                                     />
                                     <label
-                                        class="inline-flex gap-2 py-2 rounded-md cursor-pointer text-sm font-semibold peer-checked:bg-white peer-checked:text-[#3C5997] peer-checked:shadow-8 hover:text-[#3C5997] hover:shadow-8 hover:bg-white transition-all duration-300 ease-in-out px-12"
+                                      class="inline-flex gap-2 py-2 rounded-md cursor-pointer text-sm font-semibold peer-checked:bg-white peer-checked:text-[#3C5997] peer-checked:shadow-8 hover:text-[#3C5997] hover:shadow-8 hover:bg-white transition-all duration-300 ease-in-out px-12"
                                       for="facebook_toggle"
                                     >
                                         <span>
@@ -748,7 +751,7 @@ const generalDescriptionPercentage = computed(() =>
                                       @change="handleOptionChange"
                                     />
                                     <label
-                                        class="inline-flex gap-2 py-2 rounded-md cursor-pointer text-sm font-semibold peer-checked:bg-white peer-checked:text-[#3C5997] peer-checked:shadow-8 hover:text-[#3C5997] hover:shadow-8 hover:bg-white transition-all duration-300 ease-in-out px-12"
+                                      class="inline-flex gap-2 py-2 rounded-md cursor-pointer text-sm font-semibold peer-checked:bg-white peer-checked:text-[#3C5997] peer-checked:shadow-8 hover:text-[#3C5997] hover:shadow-8 hover:bg-white transition-all duration-300 ease-in-out px-12"
                                       for="twitter_toggle"
                                     >
                                         <span>
@@ -769,25 +772,27 @@ const generalDescriptionPercentage = computed(() =>
               >
                 <div v-if="selectedOption === 'Facebook'">
                   <form @submit.prevent="saveSocialSeoSetting">
-                                        <div class="border border-base-30 rounded-lg mt-2">
+                    <div class="border border-base-30 rounded-lg mt-2">
                       <div class="flex items-center gap-4 p-6">
-                                                <img class="rounded-full w-16 h-16 bg-base-20" src="/images/avatar.png" alt="">
+                        <img class="rounded-full w-16 h-16 bg-base-20" src="/images/avatar.png" alt="">
                         <div>
-                                                    <h4 class="text-xl text-[#3C5997]">Elena Santiago</h4>
+                          <h4 class="text-xl text-[#3C5997]">Elena Santiago</h4>
                           <span class="text-base-70">2 hrs</span>
                         </div>
                       </div>
-                                            <figure class="max-h-[400px] overflow-hidden mb-6" v-if="props.seoSelectedImage.facebook">
-                                                <img class="object-center max-h-[400px] w-full object-cover"  :src="props.seoSelectedImage.facebook.path" alt="" />
+                      <figure class="max-h-[400px] overflow-hidden mb-6" v-if="props.seoSelectedImage.facebook">
+                        <img class="object-center max-h-[400px] w-full object-cover"
+                             :src="props.seoSelectedImage.facebook.path" alt="" />
                       </figure>
-                                            <div class="p-6 pt-0">
-                                                <a v-if="props.url" :href="props.url" class="text-[13px] block hover:text-primary-100" target="_blank">
+                      <div class="p-6 pt-0">
+                        <a v-if="props.url" :href="props.url" class="text-[13px] block hover:text-primary-100"
+                           target="_blank">
                           {{ props.url }}
                         </a>
-                                                <h4 class=" mt-1">
+                        <h4 class=" mt-1">
                           {{ socialFormData.facebook.title }}
                         </h4>
-                                                <p class=" text-lg text-base-90">
+                        <p class=" text-lg text-base-90">
                                                     <span class="line-clamp-2">
                           {{ socialFormData.facebook.description }}
                                                     </span>
@@ -795,8 +800,8 @@ const generalDescriptionPercentage = computed(() =>
                         </p>
                       </div>
                     </div>
-                                        <div class="bg-[#FFF5EB] border border-[#E3B98E] font-medium py-3 px-4 rounded-md mt-2">
-                                            <div class="space-y-1  text-[#F79009]">
+                    <div class="bg-[#FFF5EB] border border-[#E3B98E] font-medium py-3 px-4 rounded-md mt-2">
+                      <div class="space-y-1  text-[#F79009]">
                         <label>
                           Customize the title,
                           description and images of
@@ -804,13 +809,13 @@ const generalDescriptionPercentage = computed(() =>
                           on Facebook and Twitter.
                         </label>
                         <router-link
-                                                    class=" underline-offset-4 hover:underline-offset-[6px]  underline"
+                          class=" underline-offset-4 hover:underline-offset-[6px]  underline"
                           to="/"
                         >Read More
                         </router-link>
                       </div>
                     </div>
-                                        <div class="mt-2" v-if="!props.seoSelectedImage.facebook">
+                    <div class="mt-2" v-if="!props.seoSelectedImage.facebook">
                       <div class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
                            @click.prevent="openSeoGallery">
                                                 <span class="inline-block text-center text-primary-100">
@@ -821,13 +826,13 @@ const generalDescriptionPercentage = computed(() =>
                         </p>
                       </div>
                     </div>
-                                        <div class="mt-2" v-if="props.seoSelectedImage.facebook">
+                    <div class="mt-2" v-if="props.seoSelectedImage.facebook">
                       <div class="w-[212px] group h-[128px] mx-auto relative">
                         <img :src="props.seoSelectedImage.facebook.path"
                              class="rounded-md w-full h-full object-cover" />
 
                       </div>
-                                            <div class="mt-2 flex items-center justify-center gap-4">
+                      <div class="mt-2 flex items-center justify-center gap-4">
                         <Button @click.prevent="openSeoGallery">
                           Replace
                         </Button>
@@ -837,15 +842,15 @@ const generalDescriptionPercentage = computed(() =>
                         </Button>
                       </div>
                     </div>
-                                        <div class="bg-primary-10 py-4 px-6 rounded-lg mt-2 border border-base-30">
+                    <div class="bg-primary-10 py-4 px-6 rounded-lg mt-2 border border-base-30">
                       <label class="font-medium text-sm" for="">Title</label>
                       <Input v-model="socialFormData.facebook.title" placeholder="Title" type="text" />
                       <ValidationError :errors="socialValidationErrors.facebook.title" />
                     </div>
-                                        <div class="bg-primary-10 py-4 px-6 rounded-lg mt-2 border border-base-30">
+                    <div class="bg-primary-10 py-4 px-6 rounded-lg mt-2 border border-base-30">
                       <label class="font-medium text-sm" for="">Description</label>
                       <textarea v-model="socialFormData.facebook.description"
-                                                class="mt-1.5 w-full border border-base-30 text-sm rounded-lg shadow-1 min-h-[92px] py-2.5 px-4"
+                                class="mt-1.5 w-full border border-base-30 text-sm rounded-lg shadow-1 min-h-[92px] py-2.5 px-4"
                                 placeholder="Description" />
                       <ValidationError
                         :errors="
@@ -855,7 +860,7 @@ const generalDescriptionPercentage = computed(() =>
                       />
                     </div>
                     <Button
-                                            class="py-[11px] px-6 mt-2"
+                      class="py-[11px] px-6 mt-2"
                       type="submit"
                     >
                       Save
@@ -876,26 +881,27 @@ const generalDescriptionPercentage = computed(() =>
                   <form @submit.prevent="saveSocialSeoSetting">
                     <div class="border border-base-30 rounded-lg mt-6">
                       <div class="flex items-center gap-4 p-6">
-                                                <img class="rounded-full w-16 h-16 bg-base-20" src="/images/avatar.png" alt="">
+                        <img class="rounded-full w-16 h-16 bg-base-20" src="/images/avatar.png" alt="">
                         <div>
-                                                    <h4 class="text-xl">Elena Santiago </h4>
+                          <h4 class="text-xl">Elena Santiago </h4>
                           <span class="text-base-70">2 hrs</span>
                         </div>
                       </div>
-                                            <figure class="max-h-[400px] overflow-hidden mb-6"     v-if="props.seoSelectedImage.twitter">
-                                                <img class="object-center max-h-[400px] w-full object-cover"
+                      <figure class="max-h-[400px] overflow-hidden mb-6" v-if="props.seoSelectedImage.twitter">
+                        <img class="object-center max-h-[400px] w-full object-cover"
 
-                          :src="props.seoSelectedImage.twitter.path"
-                          alt="" />
+                             :src="props.seoSelectedImage.twitter.path"
+                             alt="" />
                       </figure>
-                                            <div class="p-6 pt-0">
-                                                <a v-if="props.url" :href="props.url" class="text-[13px] block hover:text-primary-100" target="_blank">
+                      <div class="p-6 pt-0">
+                        <a v-if="props.url" :href="props.url" class="text-[13px] block hover:text-primary-100"
+                           target="_blank">
                           {{ props.url }}
                         </a>
-                                                <h4 class="mt-1">
+                        <h4 class="mt-1">
                           {{ socialFormData.twitter.title }}
                         </h4>
-                                                <p class="text-lg text-base-90">
+                        <p class="text-lg text-base-90">
                                                     <span class="line-clamp-2">
                           {{ socialFormData.twitter.description }}
 
@@ -903,7 +909,7 @@ const generalDescriptionPercentage = computed(() =>
                         </p>
                       </div>
                     </div>
-                                        <div class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4 rounded-md mt-2">
+                    <div class="bg-[#FFF5EB] border border-[#E3B98E] py-3 px-4 rounded-md mt-2">
                       <div class="space-y-1 font-medium text-[#F79009]">
                         <label>
                           Customize the title,
@@ -911,11 +917,14 @@ const generalDescriptionPercentage = computed(() =>
                           your post used while sharing
                           on Facebook and Twitter.
                         </label>
-                                                <router-link class=" underline-offset-4 hover:underline-offset-[6px] underline" to="/">Read More</router-link>
+                        <router-link class=" underline-offset-4 hover:underline-offset-[6px] underline" to="/">Read
+                          More
+                        </router-link>
                       </div>
                     </div>
-                                        <div class="mt-2" v-if="!props.seoSelectedImage.twitter">
-                                            <div class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full" @click.prevent="openSeoGallery">
+                    <div class="mt-2" v-if="!props.seoSelectedImage.twitter">
+                      <div class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                           @click.prevent="openSeoGallery">
                                                 <span class="inline-block text-center text-primary-100">
                                                     <UploadSvg />
                                                 </span>
@@ -924,12 +933,12 @@ const generalDescriptionPercentage = computed(() =>
                         </p>
                       </div>
                     </div>
-                                        <div class="mt-2" v-if="props.seoSelectedImage.twitter">
+                    <div class="mt-2" v-if="props.seoSelectedImage.twitter">
                       <div class="w-[212px] group h-[128px] mx-auto relative">
                         <img :src="props.seoSelectedImage.twitter.path" class="rounded-lg w-full h-full object-cover" />
 
                       </div>
-                                            <div class="mt-2 flex items-center justify-center gap-4">
+                      <div class="mt-2 flex items-center justify-center gap-4">
                         <Button @click.prevent="openSeoGallery">
                           Replace
                         </Button>
@@ -940,7 +949,7 @@ const generalDescriptionPercentage = computed(() =>
                       </div>
                     </div>
                     <div
-                                            class="bg-primary-10 py-4 px-6 rounded-lg mt-2 border border-base-30"
+                      class="bg-primary-10 py-4 px-6 rounded-lg mt-2 border border-base-30"
                     >
                       <label
                         class="font-medium text-sm"
@@ -962,7 +971,7 @@ const generalDescriptionPercentage = computed(() =>
                       />
                     </div>
                     <div
-                                            class="bg-primary-10 py-4 px-6 rounded-lg mt-2 border border-base-30"
+                      class="bg-primary-10 py-4 px-6 rounded-lg mt-2 border border-base-30"
                     >
                       <label
                         class="font-medium text-sm"
@@ -985,7 +994,7 @@ const generalDescriptionPercentage = computed(() =>
                       />
                     </div>
                     <Button
-                                            class="py-[11px] px-6 mt-6"
+                      class="py-[11px] px-6 mt-6"
                       type="submit"
                     >
                       Save
@@ -1000,7 +1009,7 @@ const generalDescriptionPercentage = computed(() =>
                 <h4 class="text-lg font-semibold">
                   ROBOTS META
                 </h4>
-                                <div class="grid grid-cols-3 gap-4 mt-2">
+                <div class="grid grid-cols-3 gap-4 mt-2">
                   <div class="flex items-center gap-1.5">
                     <div class="inline-flex items-center">
                                             <span
@@ -1215,7 +1224,7 @@ const generalDescriptionPercentage = computed(() =>
                                         </span>
                   </div>
                 </div>
-                                <div class="border-b border-base-30 my-2.5"></div>
+                <div class="border-b border-base-30 my-2.5"></div>
                 <div class="">
                   <label class="font-semibold text-lg" for=""
                   >Canonical URL
@@ -1231,14 +1240,14 @@ const generalDescriptionPercentage = computed(() =>
                                         </span>
                   </label>
                   <Input
-                                        class="mt-3"
-                    disabled
+                    class="mt-3"
+                    v-model="formData.canonical_url"
                     :placeholder="props.url"
                     type="text"
                   />
                 </div>
                 <Button
-                                    class="py-[11px ] px-6 mt-2"
+                  class="py-[11px ] px-6 mt-2"
                   type="submit"
                 >
                   Save

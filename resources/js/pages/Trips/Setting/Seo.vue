@@ -706,7 +706,7 @@ const finalUrl = computed<string>(() => {
 
                             <div class="border-t border-base-20"></div>
 
-                            <Button type="submit" classes="py-[7px] px-6 ">
+                            <Button type="submit" classes="py-[11px] px-6 ">
                                 Save
                             </Button>
                         </form>

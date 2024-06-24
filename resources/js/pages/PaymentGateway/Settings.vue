@@ -46,12 +46,12 @@ const fetchGatewayMethods = async (): void => {
             if(defaultGateway){
                 gatewayMethodConsent.value =  {...defaultGateway};
             }else{
-                const defaultPage = pages.value.find(page => (
-                    page.slug == 'terms-conditions'
-                ));   
-                if(defaultPage){
-                    gatewayMethodConsent.value.terms_condition_page = {...defaultPage};
-                }
+                const defaultGatewaySelection = paymentGatewayOptions.value.find(gateway => (
+                    gateway.type == 'book_now_and_pay_later'
+                ));  
+                if(defaultGatewaySelection){
+                    gatewayMethodConsent.value.default_gateway = {...defaultGatewaySelection};
+                }                
             }
         }
         gatewayMethods.value = gatewayMethodResponse?.data?.data?.payment_gateway_methods;    
@@ -101,6 +101,17 @@ watch(
         ));
         if(defaultGateway){
             gatewayMethodConsent.value =  {...defaultGateway};
+        }
+        if(!gatewayMethodConsent.value.terms_condition_page?.slug){
+            const defaultPage = pages.value.find(page => (
+                page.slug == 'terms-conditions'
+            ));   
+            if(defaultPage){
+                gatewayMethodConsent.value.terms_condition_page = {...defaultPage};
+            }
+        }
+        if(!gatewayMethodConsent.value.privacy_consent){
+            gatewayMethodConsent.value.privacy_consent = "I agree to ";
         }
     },
 );

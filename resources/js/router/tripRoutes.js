@@ -142,7 +142,15 @@ export default [
         name: "notifications",
         component: importFromTripsSettingDir("Email", "Index"),
         meta: {
-            title: "SEO",
+            title: "Notifications",
+        },
+    },
+    {
+        path: "/trip/settings/miscellaneous",
+        name: "miscellaneouss",
+        component: importFromTripsDir("Setting", "Miscellaneous"),
+        meta: {
+            title: "Miscellaneous",
         },
     },
     {

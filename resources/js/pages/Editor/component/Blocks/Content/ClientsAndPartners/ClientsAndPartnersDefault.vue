@@ -36,8 +36,8 @@ watch( props, () => {
     </component>
     <div class="m-[var(--section-spacing)] relative">
         <div class=" container-1320 mx-auto">
-            <h2 class=" text-center   relative before:content-[''] before:absolute before:top-4 before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:z-[0]">
-                <span class="bg-[rgb(var(--white-color))] relative text-[clamp(16px,45.07vw,_var(--titleFontSize))]  inline-block px-6">
+            <h2 class=" text-center   relative before:content-[''] before:absolute before:top-[50%] before:-translate-y-[50%] before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:z-[0]">
+                <span class="bg-[#F7F7F7] relative text-[clamp(16px,5vw,_var(--titleFontSize))]  inline-block px-6">
                     {{props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value? props.layout_settings[0].value : 'Associated with:' }}
                 </span>
             </h2>

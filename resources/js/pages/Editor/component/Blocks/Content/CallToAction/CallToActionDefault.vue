@@ -96,7 +96,7 @@ watch(props, () => {
                             class="space-y-6 mt-6 text-[rgb(var(--white-color))] text-lg"
                         >
                             <p
-                                class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]"
+                                class="text-[clamp(16px,5vw,_var(--descriptionFontSize))]"
                                 v-if="
                                     props.layout_settings &&
                                     props.layout_settings[3] &&
@@ -106,7 +106,7 @@ watch(props, () => {
                                 {{ props.layout_settings[3].value }}
                             </p>
                             <p
-                                class="text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]"
+                                class="text-[clamp(16px,5vw,_var(--descriptionFontSize))]"
                                 v-else
                             >
                                 Start your next adventure with Travel Engine –
