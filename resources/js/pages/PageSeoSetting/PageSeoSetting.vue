@@ -187,6 +187,7 @@ const fetchSeoSetting = async (): void => {
     } else {
       formData.value = response.data.data;
     }
+    formData.value.canonical_url = formData.value.canonical_url?formData.value.canonical_url:props.url;
   } catch (error) {
     toast.error(error.response.data.message);
   }

@@ -4,9 +4,6 @@ use App\Http\Resources\AgencySubscriptionResource;
 use App\Models\Agency;
 use App\Models\AgencySubscription;
 use App\Models\GatewayMethod;
-use App\Models\GatewayMethodConset;
-use Carbon\Carbon;
-use Illuminate\Auth\Access\Gate;
 use Illuminate\Support\Facades\Schema;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
@@ -60,7 +57,7 @@ if (!function_exists('userDomain')) {
     function userDomain()
     {
         if (auth()->check()) {
-            $agency = auth()->user()->agency;
+            $agency = userAgency();
             if ($agency->has_custom_domain == true && $agency->custom_domain) {
                 return $agency->custom_domain;
             }
@@ -101,7 +98,7 @@ if (!function_exists('agencyPaymentMethods')) {
     function agencyPaymentMethods()
     {
         if ($methodSlugs = optional(agency()->defaultGatewayMethodConset)->gateway_methods) {
-            return GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->get(['name', 'slug', 'icon']);
+            return GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->orderBy('sort_order')->get(['name', 'slug', 'icon']);
         }
         return [];
     }
@@ -110,8 +107,11 @@ if (!function_exists('agencyPaymentMethods')) {
 if (!function_exists('userAgency')) {
     function userAgency($field = '')
     {
-        if (Schema::hasTable('agencies')) {
-            $agency = auth()->user()->agency;
+        if (auth()->check() && Schema::hasTable('agencies')) {
+            if ($field == 'id') {
+                return auth()->user()->agency_id;
+            }
+            $agency = Agency::find(auth()->user()->agency_id);
             if ($field) {
                 return $agency->$field;
             }
@@ -167,7 +167,7 @@ if (!function_exists('booleanValToNum')) {
 if (!function_exists('currentSubscription')) {
     function currentSubscription()
     {
-        $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => auth()->user()->agency_id])->latest()->first();
+        $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => userAgency('id')])->latest()->first();
         return $subscription ? AgencySubscriptionResource::make($subscription) : [];
     }
 }

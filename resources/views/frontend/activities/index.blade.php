@@ -2,6 +2,9 @@
 @section('title')
     Activities
 @endsection
+@section('meta')
+    @include('frontend.partials.meta-headers')
+@endsection
     <style>
         .loader {
             width: 64px;

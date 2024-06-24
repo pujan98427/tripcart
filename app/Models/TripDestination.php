@@ -19,6 +19,7 @@ class TripDestination extends Model
     use HasFactory;
 
     protected $fillable = [
+        'agency_id',
         'name',
         'slug',
         'is_active',
@@ -102,5 +103,9 @@ class TripDestination extends Model
     public function defaultImage(): MorphOne
     {
         return $this->morphOne(Galleryable::class, 'galleryable')->oldest();
+    }
+    public function scopeFilterByAgency($query)
+    {
+        return $query->where('agency_id', agency('id'));
     }
 }
