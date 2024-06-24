@@ -11,15 +11,19 @@
         {{ config('app.name') }}
     </title>
 
+    @livewire("show-master")
     @livewireStyles
     @vite('resources/scss/app.scss')
     @vite('resources/scss/frontend.scss')
     @vite('resources/js/livewire.js')
+    @livewire("custom_script_header")
+    @livewire("custom-css")
     @stack('styles')
 
 </head>
 
 <body class="antialiased ">
+    @livewire("custom_script_body")
 <div class=" min-h-full  relative ">
     <div id="main ">
         {{ $slot }}
@@ -30,6 +34,6 @@
 @livewireScripts
 
 @stack('scripts')
-
+@livewire("custom_script_footer")
 </body>
 </html>
