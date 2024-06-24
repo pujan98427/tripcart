@@ -1265,11 +1265,11 @@ class BlockSeeder extends Seeder
                             "classes"=>'border-b my-4',
                         ],
                         [
-                            "type"=>"footer_repeater",
+                            "type"=>"repeater",
                             "name"=>"repeator",
                             "text" => "Contact Info",
                             "classes"=>'border-b my-4',
-                            "footer_repeaters"=>[
+                            "features"=>[
                                 [
                                     [
                                         "type"=>"icon_selector",
