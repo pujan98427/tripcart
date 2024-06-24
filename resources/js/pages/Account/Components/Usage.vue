@@ -1,20 +1,24 @@
 <script setup>
-import { ref, onMounted, computed } from "vue";
+import { onMounted } from "vue";
 
 import ServerSvg from "@/svgs/ServerSvg.vue";
 import EmailSvg from "@/svgs/EmailSvg.vue";
-const usageValue = ref(null);
-let rotationStyle = ref({ transform: `rotate(45deg)` });
 
 onMounted(() => {
-    setTimeout(() => {
-        const usageValueText = usageValue.value
-            ? usageValue.value.textContent
-            : "0";
-        const usageValueNumber = parseFloat(usageValueText);
-        const rotation = 45 + usageValueNumber * 1.8;
-        rotationStyle.value = { transform: `rotate(${rotation}deg)` };
-    }, 500);
+    const sytemUsages = document.querySelectorAll(".usageValue");
+    console.log(sytemUsages);
+
+    sytemUsages.forEach((element) => {
+        setTimeout(() => {
+            const usageValueText = element.textContent;
+            const usageValueNumber = parseFloat(usageValueText);
+            const rotation = 45 + usageValueNumber * 1.8;
+            const parElement = element.closest(".usage-grid");
+            console.log(parElement.querySelector(".usageValue"));
+            parElement.querySelector(".progressBar").style.transform =
+                `rotate(${rotation}deg)`;
+        }, 500);
+    });
 });
 </script>
 
@@ -30,7 +34,7 @@ onMounted(() => {
         ></div>
 
         <div class="grid gap-5 grid-cols-2">
-            <div class="border border-base-30 rounded-xl">
+            <div class="border border-base-30 rounded-xl usage-grid">
                 <div class="p-6 flex items-center justify-between">
                     <div class="">
                         <div class="inline-flex items-center gap-3">
@@ -48,23 +52,20 @@ onMounted(() => {
                         <div
                             class="relative overflow-hidden w-[160px] h-[80px]"
                         >
-                           
-                                <div
-                                    class="absolute top-0 transition-all duration-1000 ease-in-out left-0 w-[160px] h-[160px] rounded-full border-[16px] border-primary-10 border-b-primary-100 border-r-primary-100"
-                                    :style="rotationStyle"
-                                ></div>
-                           
+                            <div
+                                class="absolute top-0 transition-all duration-1000 ease-in-out left-0 w-[160px] h-[160px] rounded-full border-[16px] border-primary-10 border-b-primary-100 border-r-primary-100 rotate-45 progressBar"
+                            ></div>
                         </div>
                         <div class="text-center -mt-[50px]">
                             <p class="text-base-60 text-xs">Used</p>
-                            <strong ref="usageValue" class="text-3xl mt-1"
+                            <strong class="text-3xl mt-1 usageValue"
                                 >80.2%</strong
                             >
                         </div>
                     </div>
                 </div>
             </div>
-            <div class="border border-base-30 rounded-xl">
+            <div class="border border-base-30 rounded-xl usage-grid">
                 <div class="p-6 flex items-center justify-between">
                     <div class="">
                         <div class="inline-flex items-center gap-3">
@@ -82,16 +83,13 @@ onMounted(() => {
                         <div
                             class="relative overflow-hidden w-[160px] h-[80px]"
                         >
-                           
-                                <div
-                                    class="absolute top-0 transition-all duration-1000 ease-in-out left-0 w-[160px] h-[160px] rounded-full border-[16px] border-primary-10 border-b-primary-100 border-r-primary-100"
-                                    :style="rotationStyle"
-                                ></div>
-                           
+                            <div
+                                class="absolute top-0 transition-all duration-1000 ease-in-out left-0 w-[160px] h-[160px] rounded-full border-[16px] border-primary-10 border-b-primary-100 border-r-primary-100 rotate-45 progressBar"
+                            ></div>
                         </div>
                         <div class="text-center -mt-[50px]">
                             <p class="text-base-60 text-xs">Used</p>
-                            <strong ref="mailUsage" class="text-3xl mt-1"
+                            <strong class="text-3xl mt-1 usageValue"
                                 >50%</strong
                             >
                         </div>
@@ -101,13 +99,3 @@ onMounted(() => {
         </div>
     </div>
 </template>
-<style scoped>
-.rotate-enter-active,
-.rotate-leave-active {
-    transition: transform 1s;
-}
-.rotate-enter,
-.rotate-leave-to {
-    transform: rotate(0deg);
-}
-</style>
