@@ -2,7 +2,7 @@ body {
     @apply  break-words;
 }
 
-:is(h1,h2,h3,h4,h5,h6):not(.admin,.text-white,.text-\[rgb\(var\(--white-color\)\)\]){
+:is(h1,h2,h3,h4,h5,h6):not(.admin,.text-white,.text-\[rgb\(var\(--white-color\)\)\],.text-\[rgb\(var\(--footerTextColor\)\)\]){
     @apply font-semibold;
     color: rgb(var(--base-color-100));
 }

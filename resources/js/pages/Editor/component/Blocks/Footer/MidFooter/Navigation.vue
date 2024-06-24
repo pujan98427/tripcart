@@ -33,7 +33,7 @@ watch( props, () => {
 <template>
     <div class="">
                 <div class="space-y-6">
-                    <h2 class="widget-title text-2xl">{{ props.navigation_name }}</h2>
+                    <h2 class="widget-title text-[rgb(var(--footerTextColor))] text-2xl">{{ props.navigation_name }}</h2>
                     <ul class="footer-menu text-[rgb(var(--footerTextColor))] space-y-5">
                         <li
                             v-for="(navigation, index) in navigations"

@@ -1,4 +1,10 @@
 <script lang="ts" setup>
+import EmailSvg from "@/svgs/EmailSvg.vue";
+import PhoneSvg from "@/svgs/PhoneSvg.vue";
+import Navigation from "@/pages/Editor/component/Blocks/Footer/MidFooter/Navigation.vue";
+import Recommendations from "@/pages/Editor/component/Blocks/Footer/MidFooter/Recommendations.vue";
+import Affiliations from "@/pages/Editor/component/Blocks/Footer/MidFooter/Affiliations.vue";
+import FollowUs from "@/pages/Editor/component/Blocks/Footer/MidFooter/FollowUs.vue";
 import { onMounted, ref } from "vue";
 
 interface PropsInterface {
@@ -21,17 +27,13 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     style_settings: null,
 });
 
-
 //function to convert hex color code to rgb
 const hexToRgb = (hex: string) => {
     if (!hex) {
         return null;
     }
     const shorthandRegex = /^#?([a-f\d])([a-f\d])([a-f\d])$/i;
-    hex = hex.replace(
-        shorthandRegex,
-        (m, r, g, b) => r + r + g + g + b + b
-    );
+    hex = hex.replace(shorthandRegex, (m, r, g, b) => r + r + g + g + b + b);
     const result = /^#?([a-f\d]{2})([a-f\d]{2})([a-f\d]{2})$/i.exec(hex);
     return result
         ? `${parseInt(result[1], 16)},${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}`
@@ -39,19 +41,99 @@ const hexToRgb = (hex: string) => {
 };
 </script>
 <template>
-    <footer class=" footer m-[var(--section-spacing)]  "
-    >
-        <div class="bg-[rgb(var(--bg-color))]   text-center md:text-left py-6 px-4  text-[rgb(var(--footer-text-color))]"
-       >
-            <div class="flex  container-1320 mx-auto md:items-center gap-4 flex-wrap flex-col md:flex-row flex-wrap md:flex-nowrap md:justify-between ">
-                <p class='footer-credit'>Wow2</p>
-                <div class="payment-support flex items-center justify-center gap-4 font-semibold">
-                    <span class="">We Accept:</span>
-                    <figure class="">
-                        <img alt="payment_gateway.name" src="">
-                    </figure>
-                </div>
+    <component :is="'style'">
+        {{ props.style_settings[2]?props.style_settings[2].value:'' }}
+        .mid-footer{
+            --footerTextColor: {{ props.style_settings[1] && props.style_settings[1].value ?hexToRgb(props.style_settings[1].value):'rgb(255,255,255)' }};
+            --footerBgColor: {{ props.style_settings[0] && props.style_settings[0].value ?hexToRgb(props.style_settings[0].value):'rgb(16,31,55)' }};
+            --logoMaxWidth: {{ props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:'120' }}px;
+        }
+    </component>
+    <div class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer">
+
+        <div class="py-10 border-y  border-white/80">
+            <div class="container-1320 mx-auto">
+                <Recommendations 
+                                :recommendation_label="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null"
+                                :recommendations="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1]?props.layout_settings[11].fields[1].features:null"
+                            />
             </div>
+
         </div>
-    </footer>
+
+        <div class="container-1320 mx-auto">
+                <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16">
+                    <!-- column 1 -->
+                    <div class="space-y-6">
+                        <div class=""v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true)">
+                            <figure >
+                                <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="#" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value" >
+                                    <img
+                                        alt=" Logo"
+                                        class="mx-auto "
+                                        :src="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value ?props.layout_settings[1].options.image.value.path:null"
+                                    />
+                                </a>
+                                <!-- import image from header -->
+                                <!-- <img src="/images/TravelSassLogoPng.png" alt="" srcset="" v-else-if=""/> -->
+                            </figure>
+                            <p class="mt-2" v-if="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value">{{ props.layout_settings[3].value }}</p>
+
+                        </div>
+
+                        <div class="space-y-5" v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].features && props.layout_settings[4].features.length >0">
+                            <div
+                                class="flex items-center gap-2 text-sm text-[rgb(var(--footerTextColor))]"
+                                v-for="(field, contactindex) in props.layout_settings[4].features" :key="contactindex"
+                            >
+                                <span
+                                    class="inline-block align-middle text-[rgb(var(--footerTextColor))]"
+                                >
+                                    <i
+                                        :class="`fas fa-${field && field[0].value ?field[0].value:'phone-volume'}`"
+                                    ></i>
+                                </span>
+                                <p><a :href="field && field[2].value? field[2].value:'#'">{{ field && field[1].value ?field[1].value:'' }}</a></p>
+                            </div>
+                        </div>
+                        
+                    </div>
+                    <!-- column 2 -->
+                    <Navigation v-if="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].menu_id" 
+                        :navigation_id="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].menu_id?props.layout_settings[5].menu_id.slug:'default'"
+                        :navigation_name="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].menu_id?props.layout_settings[5].menu_id.name:'Default'"
+                    />
+                    <Navigation v-if="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id" 
+                        :navigation_id="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id?props.layout_settings[6].menu_id.slug:'default'"
+                        :navigation_name="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id?props.layout_settings[6].menu_id.name:'Default'"
+                    />
+                    <Navigation v-if="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id" 
+                        :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
+                        :navigation_name="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.name:'Default'"
+                    />
+                    <Navigation v-if="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id" 
+                        :navigation_id="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id?props.layout_settings[8].menu_id.slug:'default'"
+                        :navigation_name="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id?props.layout_settings[8].menu_id.name:'Default'"
+                    />
+                </div>
+        </div>
+            <div class="py-10 border-y  border-white/80">
+                <div class="container-1320 mx-auto ">
+                    <div class="flex items-center justify-between gap-6 ">
+                       
+                        <!-- Affiliated With: -->
+                        <Affiliations 
+                            :affiliation_label="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null"
+                            :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
+                        />
+                        <!-- Follow Us: -->
+                        <FollowUs v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[0] && props.layout_settings[9].fields[0].value==true"
+                            :follow_label="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1]?props.layout_settings[9].fields[1].value:null"
+                        />
+                    
+                    </div>
+                </div>
+
+        </div>
+    </div>
 </template>

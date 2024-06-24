@@ -50,72 +50,79 @@ const hexToRgb = (hex: string) => {
         }
     </component>
     <div class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer">
-        <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(260px,_1fr))] py-16">
-            <!-- column 1 -->
-            <div class="space-y-6">
-                <figure v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true)">
-                    <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="#" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value" >
-                        <img
-                            alt="Trip Cart Logo"
-                            class="mx-auto "
-                            :src="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value ?props.layout_settings[1].options.image.value.path:null"
-                        />
-                    </a>
-                    <p v-if="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value">{{ props.layout_settings[3].value }}</p>
-                    <!-- import image from header -->
-                    <!-- <img src="/images/TravelSassLogoPng.png" alt="" srcset="" v-else-if=""/> -->
-                </figure>
-                <div class="space-y-5" v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].features && props.layout_settings[4].features.length >0">
-                    <div
-                        class="flex items-center gap-2 text-sm text-[rgb(var(--footerTextColor))]"
-                        v-for="(field, contactindex) in props.layout_settings[4].features" :key="contactindex"
-                    >
-                        <span
-                            class="inline-block align-middle text-[rgb(var(--footerTextColor))]"
+        <div class="container-1320 mx-auto">
+            <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16">
+                <!-- column 1 -->
+                <div class="space-y-6">
+                    <div class=""v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true)">
+                        <figure >
+                            <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="#" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value" >
+                                <img
+                                    alt=" Logo"
+                                    class="mx-auto "
+                                    :src="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value ?props.layout_settings[1].options.image.value.path:null"
+                                />
+                            </a>
+                            <!-- import image from header -->
+                            <!-- <img src="/images/TravelSassLogoPng.png" alt="" srcset="" v-else-if=""/> -->
+                        </figure>
+                        <p class="mt-2" v-if="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value">{{ props.layout_settings[3].value }}</p>
+
+                    </div>
+
+                    <div class="space-y-5" v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].features && props.layout_settings[4].features.length >0">
+                        <div
+                            class="flex items-center gap-2 text-sm text-[rgb(var(--footerTextColor))]"
+                            v-for="(field, contactindex) in props.layout_settings[4].features" :key="contactindex"
                         >
-                            <i
-                                :class="`fas fa-${field && field[0].value ?field[0].value:'phone-volume'}`"
-                            ></i>
-                        </span>
-                        <p><a :href="field && field[2].value? field[2].value:'#'">{{ field && field[1].value ?field[1].value:'' }}</a></p>
+                            <span
+                                class="inline-block align-middle text-[rgb(var(--footerTextColor))]"
+                            >
+                                <i
+                                    :class="`fas fa-${field && field[0].value ?field[0].value:'phone-volume'}`"
+                                ></i>
+                            </span>
+                            <p><a :href="field && field[2].value? field[2].value:'#'">{{ field && field[1].value ?field[1].value:'' }}</a></p>
+                        </div>
                     </div>
                 </div>
+                <!-- column 2 -->
+                 <Navigation v-if="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].menu_id" 
+                    :navigation_id="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].menu_id?props.layout_settings[5].menu_id.slug:'default'"
+                    :navigation_name="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].menu_id?props.layout_settings[5].menu_id.name:'Default'"
+                 />
+                 <Navigation v-if="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id" 
+                    :navigation_id="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id?props.layout_settings[6].menu_id.slug:'default'"
+                    :navigation_name="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id?props.layout_settings[6].menu_id.name:'Default'"
+                 />
+                 <Navigation v-if="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id" 
+                    :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
+                    :navigation_name="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.name:'Default'"
+                 />
+                 <Navigation v-if="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id" 
+                    :navigation_id="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id?props.layout_settings[8].menu_id.slug:'default'"
+                    :navigation_name="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id?props.layout_settings[8].menu_id.name:'Default'"
+                 />
             </div>
-            <!-- column 2 -->
-             <Navigation v-if="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].menu_id" 
-                :navigation_id="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].menu_id?props.layout_settings[5].menu_id.slug:'default'"
-                :navigation_name="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].menu_id?props.layout_settings[5].menu_id.name:'Default'"
-             />
-             <Navigation v-if="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id" 
-                :navigation_id="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id?props.layout_settings[6].menu_id.slug:'default'"
-                :navigation_name="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id?props.layout_settings[6].menu_id.name:'Default'"
-             />
-             <Navigation v-if="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id" 
-                :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
-                :navigation_name="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.name:'Default'"
-             />
-             <Navigation v-if="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id" 
-                :navigation_id="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id?props.layout_settings[8].menu_id.slug:'default'"
-                :navigation_name="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id?props.layout_settings[8].menu_id.name:'Default'"
-             />
-        </div>
-        <div class="py-10 border-y  border-white/80">
-            <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(260px,_1fr))]">
-                <!-- //recommended -->
-                <Recommendations 
-                    :recommendation_label="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null"
-                    :recommendations="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1]?props.layout_settings[11].fields[1].features:null"
-                />
-                 <!-- Affiliated With: -->
-                <Affiliations 
-                    :affiliation_label="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null"
-                    :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
-                />
-                <!-- Follow Us: -->
-                <FollowUs v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[0] && props.layout_settings[9].fields[0].value==true"
-                    :follow_label="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1]?props.layout_settings[9].fields[1].value:null"
-                />
+            <div class="py-10 border-y  border-white/80">
+                <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(260px,_1fr))]">
+                    <!-- //recommended -->
+                    <Recommendations 
+                        :recommendation_label="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null"
+                        :recommendations="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1]?props.layout_settings[11].fields[1].features:null"
+                    />
+                     <!-- Affiliated With: -->
+                    <Affiliations 
+                        :affiliation_label="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null"
+                        :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
+                    />
+                    <!-- Follow Us: -->
+                    <FollowUs v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[0] && props.layout_settings[9].fields[0].value==true"
+                        :follow_label="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1]?props.layout_settings[9].fields[1].value:null"
+                    />
+                </div>
             </div>
+
         </div>
     </div>
 </template>
