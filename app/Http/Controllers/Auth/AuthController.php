@@ -437,6 +437,10 @@ class AuthController extends Controller
 
     public function AgencyUsages() : JsonResponse {
         try{
+            $space_usages=userAgencyUsages();
+            if (blank($space_usages)){
+                return ApiResponse::error([], 'Agency Usages not available', 200);
+            }
             return ApiResponse::success([
                 'space_usages'=>userAgencyUsages(),
             ], 'Agency Usages', 200);
