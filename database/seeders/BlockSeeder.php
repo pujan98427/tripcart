@@ -1231,6 +1231,14 @@ class BlockSeeder extends Seeder
                 'layout_settings'=>json_encode(
                     [
                         [
+                            "type"=>"switch_toggle",
+                            "name"=>"show_logo",
+                            "text" => "Show Logo",
+                            "value" => true,
+                            "description" => "Enable this option to show logo at Footer section",
+                            "classes"=>'my-2',
+                        ],
+                        [
                             "type"=>"selection_option",
                             "text" => "Footer Logo",
                             "name"=>"footer_logo",
@@ -1238,50 +1246,258 @@ class BlockSeeder extends Seeder
                                 "image" => ["text" => "Image", "value" => null, "allow_opacity"=>false],
                             ],
                             "value"=>'image',
-                            "classes"=>'my-4',
+                            "classes"=>'my-2',
+                        ],
+                        [
+                            "type"=>"slider",
+                            "name"=>"image_width",
+                            "text" => "Image Width",
+                            "value"=>120,
+                            "default"=>120,
+                            "max"=>300,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "name"=>"description",
+                            "type"=>"description",
+                            "text" => "Short Description",
+                            "value" => null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"footer_repeater",
+                            "name"=>"repeator",
+                            "text" => "Contact Info",
+                            "classes"=>'border-b my-4',
+                            "footer_repeaters"=>[
+                                [
+                                    [
+                                        "type"=>"icon_selector",
+                                        "name"=>"contact_icon",
+                                        "text" => "Icon",
+                                        "value" => "phone-volume",
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"footer_content",
+                                        "text" => "Content",
+                                        "value" => "(+12) 123 456 7890",
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"footer_link",
+                                        "text" => "Link",
+                                        "value" => "tel:(+12) 123 456 7890",
+                                        "classes"=>'my-2',
+                                    ],
+                                ],
+                                [
+                                    [
+                                        "type"=>"icon_selector",
+                                        "name"=>"feature_icon",
+                                        "text" => "Icon",
+                                        "value" => "envelope",
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"footer_content",
+                                        "text" => "Content",
+                                        "value" => "email@company.com",
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"footer_link",
+                                        "text" => "Link",
+                                        "value" => "mailto:email@company.com",
+                                        "classes"=>'my-2',
+                                    ],
+                                ],
+                                [
+                                    [
+                                        "type"=>"icon_selector",
+                                        "name"=>"feature_icon",
+                                        "text" => "Icon",
+                                        "value" => "location-dot",
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"footer_content",
+                                        "text" => "Content",
+                                        "value" => "10960,Dylan Loren, Orlando, FL",
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"footer_link",
+                                        "text" => "Link",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                ],
+                            ]
+                        ],
+                        [
+                            "type"=>"select",
+                            "name"=>"column_two_menu",
+                            "text" => "Column Two Menu",
+                            "value"=>"custom",
+                            "options"=>[
+                                "custom"
+                            ],
+                            "menu_id"=>null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"select",
+                            "name"=>"column_three_menu",
+                            "text" => "Column Three Menu",
+                            "value"=>"custom",
+                            "options"=>[
+                                "custom"
+                            ],
+                            "menu_id"=>null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"select",
+                            "name"=>"column_four_menu",
+                            "text" => "Column Four Menu",
+                            "value"=>"custom",
+                            "options"=>[
+                                "custom"
+                            ],
+                            "menu_id"=>null,
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"select",
+                            "name"=>"column_five_menu",
+                            "text" => "Column Five Menu",
+                            "value"=>"custom",
+                            "options"=>[
+                                "custom"
+                            ],
+                            "menu_id"=>null,
+                            "classes"=>'border-b my-4',
                         ],
                         [
                             "type"=>"field_group",
-                            "text" => "Contact Information",
-                            "name"=>"contact_information",
+                            "text" => "Social Media Settings",
+                            "name"=>"social_media_settings",
                             "fields" => [
                                 [
-                                    "type"=>"text",
-                                    "name"=>"footer_email",
-                                    "text" => "Email",
-                                    "value" => null,
+                                    "type"=>"switch_toggle",
+                                    "name"=>"show_social_media_icons",
+                                    "text" => "Display Social Media",
+                                    "value" => true,
+                                    "description" => "This shows the social networks set in the header section.",
                                     "classes"=>'my-2',
                                 ],
                                 [
                                     "type"=>"text",
-                                    "name"=>"footer_phone",
-                                    "text" => "Phone Number",
-                                    "value" => null,
-                                    "classes"=>'my-2',
-                                ],
-                                [
-                                    "type"=>"text",
-                                    "name"=>"footer_registration",
-                                    "text" => "Registration Number",
-                                    "value" => null,
-                                    "classes"=>'my-2',
-                                ],
-                                [
-                                    "type"=>"text",
-                                    "name"=>"footer_address",
-                                    "text" => "G.P.O. Box",
-                                    "value" => null,
+                                    "name"=>"social_media_label",
+                                    "text" => "Label",
+                                    "value" => "Follow Us:",
                                     "classes"=>'my-2',
                                 ],
                             ],
                             "classes"=>'border-b my-4',
                         ],
                         [
-                            "type"=>"switch_toggle",
-                            "name"=>"show_payment_gateways",
-                            "text" => "Show Payment Gateways",
-                            "value" => true,
-                            "description" => "Enable this option to show the available payment gateways",
+                            "type"=>"field_group",
+                            "text" => "Affiliated With",
+                            "name"=>"affiliated_with",
+                            "fields" => [
+                                [
+                                    "type"=>"text",
+                                    "name"=>"affiliated_with_label",
+                                    "text" => "Label",
+                                    "value" => "Affiliated With:",
+                                    "classes"=>'my-2',
+                                ],
+                                [
+                                    "type"=>"repeater",
+                                    "name"=>"repeator",
+                                    "text" => "Brands",
+                                    "classes"=>'border-b my-4',
+                                    "features"=>[
+                                        [
+                                            [
+                                                "type"=>"image_picker",
+                                                "name"=>"brand_logo",
+                                                "text" => "Logo",
+                                                "value" => null,
+                                                "classes"=>'my-2',
+                                            ],
+                                            [
+                                                "type"=>"text",
+                                                "name"=>"brand_name",
+                                                "text" => "Brand Name",
+                                                "value" => null,
+                                                "classes"=>'my-2',
+                                            ],
+                                            [
+                                                "type"=>"text",
+                                                "name"=>"brand_link",
+                                                "text" => "Brand Link",
+                                                "value" => null,
+                                                "classes"=>'my-2',
+                                            ],
+                                        ],
+                                    ]
+                                ],
+                            ],
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"field_group",
+                            "text" => "Recommended On",
+                            "name"=>"recommended_on",
+                            "fields" => [
+                                [
+                                    "type"=>"text",
+                                    "name"=>"recommended_on_label",
+                                    "text" => "Label",
+                                    "value" => "Recommended On:",
+                                    "classes"=>'my-2',
+                                ],
+                                [
+                                    "type"=>"repeater",
+                                    "name"=>"repeator",
+                                    "text" => "Brands",
+                                    "classes"=>'border-b my-4',
+                                    "features"=>[
+                                        [
+                                            [
+                                                "type"=>"image_picker",
+                                                "name"=>"brand_logo",
+                                                "text" => "Logo",
+                                                "value" => null,
+                                                "classes"=>'my-2',
+                                            ],
+                                            [
+                                                "type"=>"text",
+                                                "name"=>"brand_name",
+                                                "text" => "Brand Name",
+                                                "value" => null,
+                                                "classes"=>'my-2',
+                                            ],
+                                            [
+                                                "type"=>"text",
+                                                "name"=>"brand_link",
+                                                "text" => "Brand Link",
+                                                "value" => null,
+                                                "classes"=>'my-2',
+                                            ],
+                                        ],
+                                    ]
+                                ],
+                            ],
                             "classes"=>'border-b my-4',
                         ],
                     ]
