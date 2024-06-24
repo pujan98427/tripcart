@@ -54,3 +54,8 @@ export async function deleteAgencyUser(formData)
 {
     return await Api().post("/auth/delete-agency-user", formData);
 }
+
+export async function fetchAgencyUsages()
+{
+    return await Api().post("/auth/agency-usages");
+}

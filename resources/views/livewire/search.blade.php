@@ -662,7 +662,7 @@
                                                                         <figure
                                                                             class="overflow-hidden rounded-2xl  pt-[75%] w-full h-full">
                                                                             <img
-                                                                                src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $image->image) }}"
+                                                                                src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $trip->user_id) . DIRECTORY_SEPARATOR . $image->image) }}"
                                                                                 class="rounded-2xl top-0 left-0 absolute align-top h-full object-cover block w-full"
                                                                                 alt="..." />
 
