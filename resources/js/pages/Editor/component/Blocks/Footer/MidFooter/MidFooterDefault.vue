@@ -1,6 +1,10 @@
 <script lang="ts" setup>
 import EmailSvg from "@/svgs/EmailSvg.vue";
 import PhoneSvg from "@/svgs/PhoneSvg.vue";
+import Navigation from "@/pages/Editor/component/Blocks/Footer/MidFooter/Navigation.vue";
+import Recommendations from "@/pages/Editor/component/Blocks/Footer/MidFooter/Recommendations.vue";
+import Affiliations from "@/pages/Editor/component/Blocks/Footer/MidFooter/Affiliations.vue";
+import FollowUs from "@/pages/Editor/component/Blocks/Footer/MidFooter/FollowUs.vue";
 import { onMounted, ref } from "vue";
 
 interface PropsInterface {
@@ -37,159 +41,81 @@ const hexToRgb = (hex: string) => {
 };
 </script>
 <template>
-    <div class="bg-[rgb(var(--footerBgColor))]">
+    <component :is="'style'">
+        {{ props.style_settings[2]?props.style_settings[2].value:'' }}
+        .mid-footer{
+            --footerTextColor: {{ props.style_settings[1] && props.style_settings[1].value ?hexToRgb(props.style_settings[1].value):'rgb(255,255,255)' }};
+            --footerBgColor: {{ props.style_settings[0] && props.style_settings[0].value ?hexToRgb(props.style_settings[0].value):'rgb(16,31,55)' }};
+            --logoMaxWidth: {{ props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:'120' }}px;
+        }
+    </component>
+    <div class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer">
         <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(260px,_1fr))] py-16">
             <!-- column 1 -->
             <div class="space-y-6">
-                <figure>
-                    <img src="/images/TravelSassLogoPng.png" alt="" srcset="" />
+                <figure v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true)">
+                    <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="#" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value" >
+                        <img
+                            alt="Trip Cart Logo"
+                            class="mx-auto "
+                            :src="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value ?props.layout_settings[1].options.image.value.path:null"
+                        />
+                    </a>
+                    <p v-if="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value">{{ props.layout_settings[3].value }}</p>
+                    <!-- import image from header -->
+                    <!-- <img src="/images/TravelSassLogoPng.png" alt="" srcset="" v-else-if=""/> -->
                 </figure>
-                <div class="space-y-5">
+                <div class="space-y-5" v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].features && props.layout_settings[4].features.length >0">
                     <div
                         class="flex items-center gap-2 text-sm text-[rgb(var(--footerTextColor))]"
+                        v-for="(field, contactindex) in props.layout_settings[4].features" :key="contactindex"
                     >
                         <span
                             class="inline-block align-middle text-[rgb(var(--footerTextColor))]"
                         >
-                            <PhoneSvg />
+                            <i
+                                :class="`fas fa-${field && field[0].value ?field[0].value:'phone-volume'}`"
+                            ></i>
                         </span>
-                        <p>(+12) 123 456 7890</p>
-                    </div>
-                    <div
-                        class="flex items-center gap-2 text-sm text-[rgb(var(--footerTextColor))]"
-                    >
-                        <span
-                            class="inline-block align-middle "
-                        >
-                            <EmailSvg />
-                        </span>
-                        <p>email@companyname.com</p>
-                    </div>
-                    <div
-                        class="flex items-center gap-2 text-sm text-[rgb(var(--footerTextColor))]"
-                    >
-                        <span
-                            class="inline-block align-middle "
-                        >
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                width="20"
-                                height="21"
-                                viewBox="0 0 20 21"
-                                fill="none"
-                            >
-                                <path
-                                    d="M9.99998 11.7492C11.3807 11.7492 12.5 10.6299 12.5 9.24919C12.5 7.86847 11.3807 6.74919 9.99998 6.74919C8.61927 6.74919 7.49998 7.86847 7.49998 9.24919C7.49998 10.6299 8.61927 11.7492 9.99998 11.7492Z"
-                                    stroke="white"
-                                    stroke-width="1.5"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                />
-                                <path
-                                    d="M9.99998 19.2492C13.3333 15.9159 16.6666 12.9311 16.6666 9.24919C16.6666 5.56729 13.6819 2.58252 9.99998 2.58252C6.31808 2.58252 3.33331 5.56729 3.33331 9.24919C3.33331 12.9311 6.66665 15.9159 9.99998 19.2492Z"
-                                    stroke="white"
-                                    stroke-width="1.5"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                />
-                            </svg>
-                        </span>
-                        <p>
-                            G.P.O. Box:12589, Chandol Marg 2, Bishalnagar,
-                            Kathmandu, Nepal
-                        </p>
+                        <p><a :href="field && field[2].value? field[2].value:'#'">{{ field && field[1].value ?field[1].value:'' }}</a></p>
                     </div>
                 </div>
             </div>
             <!-- column 2 -->
-             <div class="">
-                <div class="space-y-6">
-                    <h2 class="widget-title text-2xl">Top Destinations</h2>
-                    <ul class="footer-menu text-[rgb(var(--footerTextColor))] space-y-5">
-                        <li>
-                            <a href="#" class="hover:text-[rgb(var(--primary-color-100))]">Everest Region</a>
-                        </li>
-                        <li>
-                            <a href="#" class="hover:text-[rgb(var(--primary-color-100))]">Annapurna Region</a>
-                        </li>
-                        <li>
-                            <a href="#" class="hover:text-[rgb(var(--primary-color-100))]">Langtang Region</a>
-                        </li>
-                        <li>
-                            <a href="#" class="hover:text-[rgb(var(--primary-color-100))]">Short Trekking</a>
-                        </li>
-                        <li>
-                            <a href="#" class="hover:text-[rgb(var(--primary-color-100))]">Newly Opened Trails</a>
-                        </li>
-                    </ul>
-                </div>
-             </div>
+             <Navigation v-if="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].menu_id" 
+                :navigation_id="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].menu_id?props.layout_settings[5].menu_id.slug:'default'"
+                :navigation_name="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].menu_id?props.layout_settings[5].menu_id.name:'Default'"
+             />
+             <Navigation v-if="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id" 
+                :navigation_id="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id?props.layout_settings[6].menu_id.slug:'default'"
+                :navigation_name="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id?props.layout_settings[6].menu_id.name:'Default'"
+             />
+             <Navigation v-if="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id" 
+                :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
+                :navigation_name="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.name:'Default'"
+             />
+             <Navigation v-if="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id" 
+                :navigation_id="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id?props.layout_settings[8].menu_id.slug:'default'"
+                :navigation_name="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id?props.layout_settings[8].menu_id.name:'Default'"
+             />
         </div>
         <div class="py-10 border-y  border-white/80">
             <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(260px,_1fr))]">
                 <!-- //recommended -->
-                <div class="space-y-6">
-                    <label for="" class="text-2xl font-semibold">Recommended on:</label>
-                    <div class="flex items-center gap-4">
-                        <figure class="basis-[110px]">
-                            <img src="/images/TravelSassLogoPng.png" alt="">
-                        </figure>
-                        <figure class="basis-[110px]">
-                            <img src="/images/TravelSassLogoPng.png" alt="">
-                        </figure>
-                        <figure class="basis-[110px]">
-                            <img src="/images/TravelSassLogoPng.png" alt="">
-                        </figure>
-                        <figure class="basis-[110px]">
-                            <img src="/images/TravelSassLogoPng.png" alt="">
-                        </figure>
-                    </div>
-                </div>
+                <Recommendations 
+                    :recommendation_label="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null"
+                    :recommendations="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1]?props.layout_settings[11].fields[1].features:null"
+                />
                  <!-- Affiliated With: -->
-                <div class="space-y-6">
-                    <label for="" class="text-2xl font-semibold">Affiliated With:</label>
-                    <div class="flex items-center gap-4">
-                        <figure class="basis-7" >
-                            <img src="/images/travelLogo.svg" alt="">
-                        </figure>
-                        <figure class="basis-7">
-                            <img src="/images/travelLogo.svg" alt="">
-                        </figure>
-                        <figure class="basis-7">
-                            <img src="/images/travelLogo.svg" alt="">
-                        </figure>
-                        <figure class="basis-7">
-                            <img src="/images/travelLogo.svg" alt="">
-                        </figure>
-                    </div>
-                </div>
-
+                <Affiliations 
+                    :affiliation_label="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null"
+                    :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
+                />
                 <!-- Follow Us: -->
-                <div class="space-y-6">
-                    <label for="" class="text-2xl font-semibold">Follow Us:</label>
-                    <div class="flex items-center gap-4">
-                        <figure class="basis-7" >
-                            <img src="/images/travelLogo.svg" alt="">
-                        </figure>
-                        <figure class="basis-7">
-                            <img src="/images/travelLogo.svg" alt="">
-                        </figure>
-                        <figure class="basis-7">
-                            <img src="/images/travelLogo.svg" alt="">
-                        </figure>
-                        <figure class="basis-7">
-                            <img src="/images/travelLogo.svg" alt="">
-                        </figure>
-                    </div>
-                </div>
-
+                <FollowUs v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[0] && props.layout_settings[9].fields[0].value==true"
+                    :follow_label="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1]?props.layout_settings[9].fields[1].value:null"
+                />
             </div>
         </div>
     </div>
 </template>
-<style>
-footer{
-    --footerTextColor: #fff;
-    --footerBgColor: #000;
-}
-</style>
