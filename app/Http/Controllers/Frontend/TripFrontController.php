@@ -39,7 +39,7 @@ class TripFrontController extends Controller
         /*
          * Trip Highlight
          */
-        $highlightData = null;
+        $highlight = null;
         $activity_cache_name = "trip_highlight_" . slug($agency->title);
         if (Cache::get($activity_cache_name)) {
             $highlightData = Cache::get($activity_cache_name);
