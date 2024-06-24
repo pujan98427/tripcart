@@ -82,7 +82,7 @@ const hexToRgb = (hex: string) => {
                                         :class="`fas fa-${field && field[0].value ?field[0].value:'phone-volume'}`"
                                     ></i>
                                 </span>
-                                <p><a :href="field && field[2].value? field[2].value:'#'">{{ field && field[1].value ?field[1].value:'' }}</a></p>
+                                <a :href="field && field[2].value? field[2].value:'#'">{{ field && field[1].value ?field[1].value:'' }}</a>
                             </div>
                         </div>
                         <!-- Follow Us: -->
@@ -109,19 +109,27 @@ const hexToRgb = (hex: string) => {
                     />
                 </div>
         </div>
-            <div class="py-10 border-y  border-white/80">
+            <div class="py-10 border-y  border-white/[0.08]">
                 <div class="container-1320 mx-auto ">
                     <div class="flex items-center justify-between gap-6 ">
                         <!-- //recommended -->
-                        <Recommendations 
-                            :recommendation_label="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null"
-                            :recommendations="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1]?props.layout_settings[11].fields[1].features:null"
-                        />
+                        <div class="flex items-center  gap-1.5 ">
+                            
+                            <label for="" class="text-sm  max-w-[129px] w-full">{{ props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null }}:</label>
+                            <Recommendations 
+                                :recommendations="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1]?props.layout_settings[11].fields[1].features:null"
+                                :imageSize="'basis-[110px]'"
+                                />
+                        </div>
                         <!-- Affiliated With: -->
-                        <Affiliations 
-                            :affiliation_label="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null"
-                            :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
-                        />
+                        <div class="flex items-center justify-end gap-1.5 ">
+                            <label for="" class="text-sm max-w-[100px] w-full">{{ props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null }}:</label>
+                            <Affiliations 
+                                :affiliation_label="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null"
+                                :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
+                                 :imageSize="'basis-7'"
+                                />
+                        </div>
                     
                     </div>
                 </div>

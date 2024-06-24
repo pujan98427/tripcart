@@ -87,7 +87,7 @@ const hexToRgb = (hex: string) => {
                                     :class="`fas fa-${field && field[0].value ?field[0].value:'phone-volume'}`"
                                 ></i>
                             </span>
-                            <p><a :href="field && field[2].value? field[2].value:'#'">{{ field && field[1].value ?field[1].value:'' }}</a></p>
+                            <a :href="field && field[2].value? field[2].value:'#'">{{ field && field[1].value ?field[1].value:'' }}</a>
                         </div>
                     </div>
                 </div>
@@ -109,24 +109,37 @@ const hexToRgb = (hex: string) => {
                     :navigation_name="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id?props.layout_settings[8].menu_id.name:'Default'"
                  />
             </div>
-            <div class="py-10 border-y  border-white/80">
+        </div>
+        <div class="py-10 border-y  border-white/[0.08]">
+            <div class=" container-1320 mx-auto">
                 <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(260px,_1fr))]">
                     <!-- //recommended -->
-                    <Recommendations 
-                        :recommendation_label="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null"
-                        :recommendations="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1]?props.layout_settings[11].fields[1].features:null"
-                    />
+                    <div class="space-y-6">
+                        <label for="" class="text-2xl font-semibold">{{ props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null }}:</label>
+                        <Recommendations 
+                            :recommendation_label="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null"
+                            :recommendations="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1]?props.layout_settings[11].fields[1].features:null"
+                            :imageSize="'basis-[110px]'"
+                        />
+                    </div>
                      <!-- Affiliated With: -->
-                    <Affiliations 
-                        :affiliation_label="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null"
-                        :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
-                    />
+                     <div class="space-y-6">
+                        <label for="" class="text-2xl font-semibold">{{ props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null }}:</label>
+                        <Affiliations 
+                            
+                            :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
+                            :imageSize="'basis-7'"
+                        />
+                    </div>
                     <!-- Follow Us: -->
-                    <FollowUs v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[0] && props.layout_settings[9].fields[0].value==true"
-                        :follow_label="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1]?props.layout_settings[9].fields[1].value:null"
+                    <div class="space-y-6" v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[0] && props.layout_settings[9].fields[0].value==true">
+                        <label for="" class="text-2xl font-semibold">{{ props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null }}:</label>
+                        <FollowUs 
                         :social_icons="(builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].value)?builderStore.userBlockLayouts[0].layout_settings[10].value:null" 
                         :urls="(builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].url)?builderStore.userBlockLayouts[0].layout_settings[10].url:null"
                     />
+                    </div>
+                
                 </div>
             </div>
 

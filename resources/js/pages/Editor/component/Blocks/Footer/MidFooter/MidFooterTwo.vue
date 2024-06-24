@@ -51,13 +51,19 @@ const hexToRgb = (hex: string) => {
     </component>
     <div class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer">
 
-        <div class="py-10 border-y  border-white/80">
+        <div class="py-10 border-y  border-white/[0.08]">
             <div class="container-1320 mx-auto">
-                <Recommendations 
-                                :recommendation_label="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null"
+                <div class="text-center ">
+                            
+                            <label for="" class="text-2xl font-semibold">{{ props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null }}:</label>
+                            <Recommendations 
                                 :recommendations="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1]?props.layout_settings[11].fields[1].features:null"
-                            />
+                                :imageSize="'basis-[130px] mt-10'"
+                                class="justify-center"
+                                />
+                        </div>
             </div>
+            
 
         </div>
 
@@ -119,17 +125,26 @@ const hexToRgb = (hex: string) => {
         </div>
             <div class="py-10 border-y  border-white/80">
                 <div class="container-1320 mx-auto ">
+                  
+
                     <div class="flex items-center justify-between gap-6 ">
-                       
+                        <!-- //recommended -->
+                        <div class="flex items-center  gap-1.5 ">
+                            
+                            <label for="" class="text-sm max-w-[100px] w-full">{{ props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null }}:</label>
+                            <Affiliations 
+                                :affiliation_label="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null"
+                                :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
+                                 :imageSize="'basis-7'"
+                                />
+                        </div>
                         <!-- Affiliated With: -->
-                        <Affiliations 
-                            :affiliation_label="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null"
-                            :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
-                        />
-                        <!-- Follow Us: -->
-                        <FollowUs v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[0] && props.layout_settings[9].fields[0].value==true"
-                            :follow_label="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1]?props.layout_settings[9].fields[1].value:null"
-                        />
+                        <div class="flex items-center justify-end gap-1.5 ">
+                            <label for="" class="text-sm max-w-[100px] w-full">{{ props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1]?props.layout_settings[9].fields[1].value:null }}:</label>
+                            <FollowUs v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[0] && props.layout_settings[9].fields[0].value==true"
+                            
+                            />
+                        </div>
                     
                     </div>
                 </div>
