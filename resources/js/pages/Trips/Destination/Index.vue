@@ -207,11 +207,23 @@ function paginationData(pagination_param, page_no) {
   }
 }
 
-const seoData = ref<Array<any>>([]);
+const seoData = ref({
+  detail_title: "Destinations",
+  detail_description: "",
+  slug: "",
+  name: "Destinations",
+  activity: "",
+  description: ""
+});
 const fetchSeo = async (): void => {
   try {
     const response = await getSeoData("destination");
-    seoData.value = response.data.data;
+    for (const [key, value] of Object.entries(response.data.data)) {
+      if (value !== null) {
+        seoData.value[key] = value;
+      }
+    }
+    // seoData.value = response.data.data;
   } catch (error) {
     console.log(error);
   }
