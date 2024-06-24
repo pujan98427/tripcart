@@ -1,37 +1,41 @@
 <script setup>
-import { onMounted } from "vue";
+import { onMounted,ref } from "vue";
 
 import ServerSvg from "@/svgs/ServerSvg.vue";
 import EmailSvg from "@/svgs/EmailSvg.vue";
+import { createToaster } from "@/toast";
 import { useAccountStore } from "@/store/account.store.ts";
 const store = useAccountStore();
+const toast = createToaster();
 
+const agencyUsages = ref({});
 onMounted(() => {
-    fetchAgencyUsages();
-    const sytemUsages = document.querySelectorAll(".usageValue");
-    console.log(sytemUsages);
-
-    sytemUsages.forEach((element) => {
-        setTimeout(() => {
-            const usageValueText = element.textContent;
-            const usageValueNumber = parseFloat(usageValueText);
-            const rotation = 45 + usageValueNumber * 1.8;
-            const parElement = element.closest(".usage-grid");
-            console.log(parElement.querySelector(".usageValue"));
-            parElement.querySelector(".progressBar").style.transform =
-                `rotate(${rotation}deg)`;
-        }, 500);
-    });
+    fetchAgencyUsages();    
 });
 
 async function fetchAgencyUsages(){
     try{
         const response = await store.dispatchAgencyUsages()
-        // console.log(response.data);
+        if(response.data?.status=='success'){
+            agencyUsages.value = response.data.data;
+        }else{
+            toast.error(response.data?.message);
+        }
     }catch (error){
         toast.error("something went wrong.");
     }finally {
-        toast.success("success.....");
+        const sytemUsages = document.querySelectorAll(".usageValue");
+        sytemUsages.forEach((element) => {
+            setTimeout(() => {
+                const usageValueText = element.textContent;
+                const usageValueNumber = parseFloat(usageValueText);
+                const rotation = 45 + usageValueNumber * 1.8;
+                const parElement = element.closest(".usage-grid");
+                console.log(parElement.querySelector(".usageValue"));
+                parElement.querySelector(".progressBar").style.transform =
+                    `rotate(${rotation}deg)`;
+            }, 500);
+        });
     }
 }
 </script>
@@ -59,8 +63,8 @@ async function fetchAgencyUsages(){
                             </span>
                             <span class="font-semibold">Usage Overview</span>
                         </div>
-                        <h3 class="mt-4 text-5xl">4.2 GB</h3>
-                        <p class="mt-1 text-base-60">/ 5 GB</p>
+                        <h3 class="mt-4 text-5xl">{{ agencyUsages.storage_used }} {{ agencyUsages.storage_used_unit }}</h3>
+                        <p class="mt-1 text-base-60">/ {{ agencyUsages.storage_space }} GB</p>
                     </div>
                     <div class="relative text-center">
                         <div
@@ -72,8 +76,7 @@ async function fetchAgencyUsages(){
                         </div>
                         <div class="text-center -mt-[50px]">
                             <p class="text-base-60 text-xs">Used</p>
-                            <strong class="text-3xl mt-1 usageValue"
-                                >80.2%</strong
+                            <strong class="text-3xl mt-1 usageValue">{{agencyUsages.storage_used_percentage}}%</strong
                             >
                         </div>
                     </div>
@@ -90,8 +93,8 @@ async function fetchAgencyUsages(){
                             </span>
                             <span class="font-semibold">Email Sent</span>
                         </div>
-                        <h3 class="mt-4 text-5xl">712</h3>
-                        <p class="mt-1 text-base-60">/ 1000 Emails</p>
+                        <h3 class="mt-4 text-5xl">{{ agencyUsages.email_used }}</h3>
+                        <p class="mt-1 text-base-60">/ {{ agencyUsages.email_size }} Emails</p>
                     </div>
                     <div class="relative text-center">
                         <div
@@ -103,9 +106,7 @@ async function fetchAgencyUsages(){
                         </div>
                         <div class="text-center -mt-[50px]">
                             <p class="text-base-60 text-xs">Used</p>
-                            <strong class="text-3xl mt-1 usageValue"
-                                >50%</strong
-                            >
+                            <strong class="text-3xl mt-1 usageValue">{{agencyUsages.email_used_percentage}}%</strong>
                         </div>
                     </div>
                 </div>
