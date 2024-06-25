@@ -103,7 +103,7 @@
                 @if ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[0] && $layout_settings[9]->fields[0]->value==true)
                     <div class="space-y-6">
                         <label for="" class="text-2xl font-semibold">{{ $layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[1]? $layout_settings[9]->fields[1]->value :null }}:</label>
-                        <livewire:footer.follow-us
+                        <livewire:footer.followus
                             :social_icons="$social_icons"
                             :social_icon_urls="$social_icon_urls"
                         />

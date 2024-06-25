@@ -51,7 +51,7 @@
                         </div>
                     @endif
                     @if ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[0] && $layout_settings[9]->fields[0]->value==true)
-                        <livewire:footer.follow-us
+                        <livewire:footer.followus
                             :social_icons="$social_icons"
                             :social_icon_urls="$social_icon_urls"
                         />
