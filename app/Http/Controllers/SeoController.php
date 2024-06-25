@@ -21,8 +21,7 @@ class SeoController extends Controller
             ->first();
         if ($seo) {
             return new SeoResource($seo);
-        }
-        else {
+        } else {
             return ApiResponse::error([], 'SEO not found');
         }
     }
@@ -34,8 +33,8 @@ class SeoController extends Controller
             return ApiResponse::error([], 'SEO not updated');
         }
         Seo::updateOrCreate([
-            'user_id' => auth()->id(),
-            'agency_id' => auth()->user()->agency_id,
+            'user_id'   => auth()->id(),
+            'agency_id' => userAgency('id'),
         ], [
             'trip'                   => $request->trip,
             'destination'            => $request->destination,

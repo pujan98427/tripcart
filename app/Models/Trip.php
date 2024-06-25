@@ -158,7 +158,7 @@ class Trip extends Model
 
     public function defaultImage(): MorphOne
     {
-        return $this->morphOne(Galleryable::class, 'galleryable')->oldest();
+        return $this->morphOne(Galleryable::class, 'galleryable')->orderBy('created_at')->orderBy('id');
     }
 
     public function galleries(): MorphToMany

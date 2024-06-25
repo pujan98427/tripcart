@@ -26,7 +26,6 @@
     // Facebook Open Graph meta tags
     $ogTitle = "";
     $ogDescription = "";
-    $ogUrl = "";
     $ogImage = "";
     $ogImageType = "";
     $ogImageWidth = "";
@@ -35,7 +34,6 @@
     // Twitter meta tags
     $twitterTitle = "";
     $twitterDescription = "";
-    $twitterUrl = "";
     $twitterCard = "summary_large_image";
     $twitterImage = "";
     $twitterImageType = "";
@@ -47,7 +45,6 @@
             if ($social["type"]->value == "facebook") {
                 $ogTitle = $social["title"];
                 $ogDescription = $social["description"];
-                $ogUrl = $social["canonical_url"] ? $social["canonical_url"] : url()->current();
                 if (issetVal($social["galleries"]) && count($social["galleries"]) > 0) {
                     $ogImage = $social["galleries"][0]["image"];
                     $ogImageType = pathinfo($ogImage, PATHINFO_EXTENSION);
@@ -57,7 +54,6 @@
             } elseif ($social["type"]->value == "twitter") {
                 $twitterTitle = $social["title"];
                 $twitterDescription = $social["description"];
-                $twitterUrl = $social["canonical_url"] ? $social["canonical_url"] : url()->current();
                 if (issetVal($social["galleries"]) && count($social["galleries"]) > 0) {
                     $twitterImage = $social["galleries"][0]["image"];
                     $twitterImageType = pathinfo($ogImage, PATHINFO_EXTENSION);
@@ -103,9 +99,9 @@
     <meta property="og:description" content="{{ $ogDescription }}" />
 @endif
 
-@if ($ogUrl)
-    <meta name="og:url" content="{{ $ogUrl }}" />
-    <meta property="og:url" content="{{ $ogUrl }}" />
+@if ($canonical_url)
+    <meta name="og:url" content="{{ $canonical_url }}" />
+    <meta property="og:url" content="{{ $canonical_url }}" />
 @endif
 
 @if ($siteName)
@@ -144,8 +140,8 @@
 @endif
 
 <!-- Twitter Card Meta Tags -->
-<meta name="twitter:url" content="{{ url()->current() }}" />
-<meta property="twitter:url" content="{{ url()->current() }}" />
+<meta name="twitter:url" content="{{ $canonical_url }}" />
+<meta property="twitter:url" content="{{ $canonical_url }}" />
 @if ($twitterCard)
     <meta name="twitter:card" content="{{ $twitterCard }}" />
     <meta property="twitter:card" content="{{ $twitterCard }}" />
@@ -237,7 +233,7 @@
         "@context": "http://schema.org",
         "@type": "Trip",
         "name": "{{ $title }}",
-        "url": "{{ url()->current() }}",
+        "url": "{{ $canonical_url }}",
         "description": "{{ $description }}",
         "provider": {
             "@type": "Organization",
