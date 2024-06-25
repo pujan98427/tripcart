@@ -68,6 +68,7 @@ class GalleryService
             $image = Gallery::create([
                 'image' => $imageName,
                 'user_id' => auth()->id(),
+                'agency_id' => auth()->user()->agency_id,
                 'title' => $originalName,
                 'alt_text' => $originalName,
                 'width' => $size[0],

@@ -36,6 +36,6 @@ class PriceResurce extends JsonResource
 
     private function provisionPriceCategory(): object
     {
-        return (TripPriceCategory::select(['id', 'user_id', 'label', 'slug', 'status'])->where('user_id', auth()->id())->where('id', $this->trip_price_category_id)->first());
+        return (TripPriceCategory::select(['id', 'user_id', 'label', 'slug', 'status', 'agency_id'])->where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->where('id', $this->trip_price_category_id)->first());
     }
 }

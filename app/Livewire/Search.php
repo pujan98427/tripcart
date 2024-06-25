@@ -89,7 +89,8 @@ class Search extends Component
                 ->where(
                     [
                         'slug' => $this->destinationSlug,
-                        'user_id' => $this->userId
+                        'user_id' => $this->userId,
+                        'agency_id' => $agency->id,
                     ]
                 )
                 ->select('id', 'name', 'slug', 'description', 'parent_id')
@@ -123,7 +124,8 @@ class Search extends Component
                 ->where(
                     [
                         'slug' => $this->activitySlug,
-                        'user_id' => $this->userId
+                        'user_id' => $this->userId,
+                        'agency_id' => $agency->id,
                     ]
                 )
                 ->select('id', 'slug', 'name')
@@ -147,6 +149,7 @@ class Search extends Component
 
 
         $this->destinations = TripDestination::whereUserId($agency->user->id)
+            ->where('agency_id', $agency->id)
             ->where('parent_id', null)
             ->with(
                 [
@@ -164,6 +167,7 @@ class Search extends Component
             ->sortByDesc('created_by');
 
         $this->durations = Trip::whereUserId($agency->user->id)
+            ->where('agency_id', $agency->id)
             ->where('duration_value_day', '<>', null)
             ->where('is_published', true)
             ->select('duration_value_day')
@@ -174,11 +178,11 @@ class Search extends Component
         if ($this->durations->isEmpty()) {
             $this->durations = collect([5]);
         }
-        $this->activities = TripActivity::whereUserId($agency->user->id)->withCount(['trips'=>function($builder){
+        $this->activities = TripActivity::whereUserId($agency->user->id)->where('agency_id', agency()->id)->withCount(['trips'=>function($builder){
                 $builder->where('is_published',true);
             }])->get();
 
-        $this->difficultyLevels = DifficultyLevel::whereUserId($agency->user->id)->withCount(['trips'=>function($builder){
+        $this->difficultyLevels = DifficultyLevel::whereUserId($agency->user->id)->where('agency_id', agency()->id)->withCount(['trips'=>function($builder){
                 $builder->where('is_published',true);
             }])->get();
 
@@ -214,6 +218,7 @@ class Search extends Component
         return Trip::query()
             ->with(['destinations', 'activities', 'difficultyLevel', 'defaultPrice', 'galleries'])
             ->where('user_id', $this->userId)
+            ->where('agency_id', agency()->id)
             ->where('is_published', true)
             ->where('initial_factory', false)
             ->when(!empty($this->filterDestinations) || !empty($this->parentFilterDestinations), function ($query) {
@@ -221,7 +226,7 @@ class Search extends Component
                 $parentFilters = $this->parentFilterDestinations;
                 foreach ($parentFilters as $parentFilterId) {
                     $filters[] = $parentFilterId;
-                    $parentDestination = TripDestination::with('childDestinations')->whereId($parentFilterId)->first();
+                    $parentDestination = TripDestination::with('childDestinations')->where('agency_id', agency()->id)->whereId($parentFilterId)->first();
                     $filters = array_merge($filters, $parentDestination->childDestinations->pluck('id')->toArray());
                     $filters = array_unique($filters);
                 }

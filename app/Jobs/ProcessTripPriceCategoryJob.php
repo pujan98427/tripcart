@@ -30,6 +30,7 @@ class ProcessTripPriceCategoryJob implements ShouldQueue
         foreach ($categories as $category) {
             TripPriceCategory::create([
                 'user_id' => $this->id,
+                'agency_id' => agency()->id,
                 'label' => $category,
                 'slug' => strtolower($category),
                 'is_default' => $category === 'Adult',

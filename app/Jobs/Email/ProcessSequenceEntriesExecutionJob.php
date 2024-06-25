@@ -33,6 +33,7 @@ class ProcessSequenceEntriesExecutionJob implements ShouldQueue
     public function handle()
     {
         $entries = SequenceEntry::where('is_pending', 0)
+            ->where('agency_id', auth()->user()->agency_id)
             ->where('is_executed', 0)
             ->get();
 

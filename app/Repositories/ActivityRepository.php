@@ -23,7 +23,8 @@ class ActivityRepository
             ->withCount('trips')
             ->where([
                 'user_id' => $userId,
-                'is_active' => true
+                'is_active' => true,
+                'agency_id' => agency()->id,
             ])
             ->when($activityIds, fn($query) => $query->whereIn('id', $activityIds))
             ->limit($count)

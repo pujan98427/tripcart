@@ -118,15 +118,15 @@ class DestinationFrontController extends Controller
         $agencyDomainURL = agencyDomainURL();
         $seo             = $agency->user->seo;
         //all destinations name in filter
-        $destinations = TripDestination::whereUserId($agency->user->id)->withCount('trips')->get()->sortByDesc('created_by')->groupBy('parent_id');
+        $destinations = TripDestination::whereUserId($agency->user->id->where('agency_id', $agency->id))->withCount('trips')->get()->sortByDesc('created_by')->groupBy('parent_id');
         if (count($destinations) > 0) {
             $destinations['root'] = $destinations[''];
             unset($destinations['']);
         }
         //all activities name in filter
-        $activities = TripActivity::whereUserId($agency->user->id)->withCount('trips')->get();
+        $activities = TripActivity::whereUserId($agency->user->id)->where('agency_id', auth()->user()->agency_id)->withCount('trips')->get();
         //all difficulty level in filter
-        $difficulty_levels = DifficultyLevel::whereUserId($agency->user->id)->withCount('trips')->get();
+        $difficulty_levels = DifficultyLevel::whereUserId($agency->user->id)->where('agency_id', $agency->id)->withCount('trips')->get();
         //search trips based on the filter parameters
         $url                 = env('HOSTING_DOMAIN_URL');
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
@@ -139,7 +139,7 @@ class DestinationFrontController extends Controller
                     ['url' => "#", 'label' => $destination->name],
                 ];
                 return view('frontend.destinations.show', ['destination' => $destination, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
-            } elseif ($destination = TripDestination::whereSlug($destintation_slug)->whereUserId($agency->user->id)->first()) {
+            } elseif ($destination = TripDestination::whereSlug($destintation_slug)->whereUserId($agency->user->id)->where('agency_id', $agency->id)->first()) {
                 $destination = new DestinationIndexResource($destination);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
@@ -160,7 +160,7 @@ class DestinationFrontController extends Controller
                     ['url' => "#", 'label' => $activity->name],
                 ];
                 return view('frontend.activities.show', ['activity' => $activity, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
-            } elseif ($activity = TripActivity::whereSlug($destintation_slug)->whereUserId($agency->user->id)->first()) {
+            } elseif ($activity = TripActivity::whereSlug($destintation_slug)->whereUserId($agency->user->id)->where('agency_id', auth()->user()->agency_id)->first()) {
                 $activity    = new ActivityIndexResource($activity);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
@@ -183,15 +183,15 @@ class DestinationFrontController extends Controller
         $agencyDomainURL = agencyDomainURL();
         $seo             = $agency->user->seo;
         //all destinations name in filter
-        $destinations = TripDestination::whereUserId($agency->user->id)->withCount('trips')->get()->sortByDesc('created_by')->groupBy('parent_id');
+        $destinations = TripDestination::whereUserId($agency->user->id)->where('agency_id', $agency->id)->withCount('trips')->get()->sortByDesc('created_by')->groupBy('parent_id');
         if (count($destinations) > 0) {
             $destinations['root'] = $destinations[''];
             unset($destinations['']);
         }
         //all activities name in filter
-        $activities = TripActivity::whereUserId($agency->user->id)->withCount('trips')->get();
+        $activities = TripActivity::whereUserId($agency->user->id)->where('agency_id', auth()->user()->agency_id)->withCount('trips')->get();
         //all difficulty level in filter
-        $difficulty_levels = DifficultyLevel::whereUserId($agency->user->id)->withCount('trips')->get();
+        $difficulty_levels = DifficultyLevel::whereUserId($agency->user->id)->where('agency_id', $agency->id)->withCount('trips')->get();
         //search trips based on the filter parameters
         $url                 = env('HOSTING_DOMAIN_URL');
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
@@ -204,7 +204,7 @@ class DestinationFrontController extends Controller
                     ['url' => "#", 'label' => $destination->name],
                 ];
                 return view('frontend.destinations.show', ['destination' => $destination, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
-            } elseif ($destination = TripDestination::whereSlug($destintation_slug)->whereUserId($agency->user->id)->first()) {
+            } elseif ($destination = TripDestination::whereSlug($destintation_slug)->whereUserId($agency->user->id)->where('agency_id', $agency->id)->first()) {
                 $destination = new DestinationIndexResource($destination);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
@@ -225,7 +225,7 @@ class DestinationFrontController extends Controller
                     ['url' => "#", 'label' => $activity->name],
                 ];
                 return view('frontend.activities.show', ['activity' => $activity, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
-            } elseif ($activity = TripActivity::whereSlug($destintation_slug)->whereUserId($agency->user->id)->first()) {
+            } elseif ($activity = TripActivity::whereSlug($destintation_slug)->whereUserId($agency->user->id)->where('agency_id', auth()->user()->agency_id)->first()) {
                 $activity    = new ActivityIndexResource($activity);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],

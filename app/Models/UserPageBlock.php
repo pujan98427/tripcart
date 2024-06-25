@@ -12,6 +12,7 @@ class UserPageBlock extends Model
 
     protected $fillable = [
         'user_id',
+        'agency_id',
         'page_id',
         'block_layout_id',
         'order',

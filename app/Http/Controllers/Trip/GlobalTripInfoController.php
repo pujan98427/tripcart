@@ -19,7 +19,7 @@ class GlobalTripInfoController extends Controller
      */
     public function index()
     {
-        $tripinfos = CustomTripInfo::where('user_id', auth()->user()->id)->get();
+        $tripinfos = CustomTripInfo::where('user_id', auth()->user()->id)->where('agency_id', auth()->user()->agency_id)->get();
         return ApiResponse::successObject(GlobalTripInfoResource::collection($tripinfos), 'Trip Info loaded');
     }
 
@@ -33,6 +33,7 @@ class GlobalTripInfoController extends Controller
             $info = CustomTripInfo::updateOrCreate([
                 'slug' => $info['slug'],
                 'user_id' => auth()->user()->id,
+                'agency_id' => auth()->user()->agency_id
             ], [
                 'name' => $info['name'],
                 'slug' => $info['slug'] ?: Str::slug($info['name']),
@@ -63,7 +64,7 @@ class GlobalTripInfoController extends Controller
             'activities',
             'difficulty',
         ];
-        if ($info = CustomTripInfo::whereSlug($slug)->whereUserId(auth()->user()->id)->whereNotIn('slug', $const_infos)->first()) {
+        if ($info = CustomTripInfo::whereSlug($slug)->whereUserId(auth()->user()->id)->where('agency_id', auth()->user()->agency_id)->whereNotIn('slug', $const_infos)->first()) {
             $info->delete();
             return ApiResponse::created('Deleted successfully', Response::HTTP_OK);
         }

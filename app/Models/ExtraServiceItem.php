@@ -10,6 +10,7 @@ class ExtraServiceItem extends Model
 {
     protected $fillable = [
         'user_id',
+        'agency_id',
         'extra_service_id',
         'title',
         'slug',

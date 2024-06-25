@@ -35,6 +35,7 @@ class SeoController extends Controller
         }
         Seo::updateOrCreate([
             'user_id' => auth()->id(),
+            'agency_id' => auth()->user()->agency_id,
         ], [
             'trip'                   => $request->trip,
             'destination'            => $request->destination,

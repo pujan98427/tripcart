@@ -26,7 +26,7 @@ class StripeCheckoutController extends Controller
     }
     public function cancel()
     {
-        $subscribed = Auth::user()->subscriptions()->active()->latest()->first();
+        $subscribed = Auth::user()->subscriptions()->where('agency_id', auth()->user()->agency_id)->active()->latest()->first();
         if (!$subscribed) {
             return response()->json([
                 'message' => 'You haven\'t subscribed to any plan'
@@ -49,7 +49,7 @@ class StripeCheckoutController extends Controller
     public function create(string $planString)
     {
         $user = Auth::user();
-        $subscribed = $user->subscriptions()->active()->latest()->first();
+        $subscribed = $user->subscriptions()->where('agency_id', auth()->user()->agency_id)->active()->latest()->first();
         if ($subscribed) {
             $subscribedPlan = $this->getPaymentPlan($subscribed->name);
             return view('stripe.subscribed', compact('subscribedPlan'));

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Travel\AgencyStoreRequest;
 use App\Models\Agency;
 use App\Models\BlogPage;
+use App\Models\Seo;
 use App\Models\TravelCategory;
 use App\Notifications\CustomDomainRequestMail;
 use Illuminate\Http\JsonResponse;

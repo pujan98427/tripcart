@@ -15,6 +15,7 @@ class FaqGroup extends Model
 
     protected $fillable = [
         'user_id',
+        'agency_id',
         'title',
         'description',
         'slug',

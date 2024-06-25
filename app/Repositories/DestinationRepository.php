@@ -22,7 +22,8 @@ class DestinationRepository
             ->with(['defaultImage','trips'])
             ->where([
                 'user_id' => $userId,
-                'is_active' => true
+                'is_active' => true,
+                'agency_id' => agency()->id,
             ])
             ->when($destinationIds, fn($query) => $query->whereIn('id', $destinationIds))
             ->limit($count)

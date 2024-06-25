@@ -23,6 +23,7 @@ class PostCategory extends Model
             ->with(['galleries', 'childPostCategories.galleries', 'parentPostCategory'])
             ->withCount('posts')
             ->whereUserId(auth()->id())
+            ->where('agency_id', auth()->user()->agency_id)
             ->latest();
 
         return app(Pipeline::class)

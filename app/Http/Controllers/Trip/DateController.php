@@ -21,7 +21,7 @@ class DateController extends Controller
      */
     public function index(string $slug)
     {
-        $trip = Trip::with(['dates.prices.groupDiscounts'])->where('slug', $slug)->where('initial_factory', 0)->first('id');
+        $trip = Trip::with(['dates.prices.groupDiscounts'])->where('slug', $slug)->where('agency_id', auth()->user()->agency_id)->where('initial_factory', 0)->first('id');
 
         if (!$trip) {
             return ApiResponse::error(message: 'Tour not found');
@@ -32,7 +32,7 @@ class DateController extends Controller
 
     public function store(string $slug, DateStoreRequest $request)
     {
-        $trip = Trip::where('slug', $slug)->where('user_id', auth()->id())->first();
+        $trip = Trip::where('slug', $slug)->where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->first();
 
         if (!$trip) {
             ApiResponse::error([], 'Trip not found');
@@ -53,7 +53,7 @@ class DateController extends Controller
 
         $trip->save();
 
-        $categoryArray = TripPriceCategory::where('user_id', auth()->id())->get(['id', 'slug'])->mapWithKeys(function ($category) {
+        $categoryArray = TripPriceCategory::where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->get(['id', 'slug'])->mapWithKeys(function ($category) {
             return [$category->slug => $category->id];
         })
             ->all();
@@ -120,6 +120,7 @@ class DateController extends Controller
     {
         $trip = Trip::where('slug', $slug)
             ->where('user_id', auth()->id())
+            ->where('agency_id', auth()->user()->agency_id)
             ->first('id');
 
         if (!$trip) {

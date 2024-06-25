@@ -42,6 +42,7 @@ class PostCategoryController extends Controller
 
 //        $validatedData['slug'] = Str::slugify(PostCategory::class, $validatedData['title']);
         $validatedData["user_id"] = auth()->id();
+        $validatedData["agency_id"] = auth()->user()->agency_id;
         $postCategory = PostCategory::create($validatedData);
 
         if ($request->filled('gallery_id')) {
@@ -60,6 +61,7 @@ class PostCategoryController extends Controller
             ->with(['galleries', 'parentPostCategory'])
             ->whereSlug($slug)
             ->where('user_id', auth()->id())
+            ->where('agency_id', auth()->user()->agency_id)
             ->first();
 
         return ApiResponse::success([
@@ -70,7 +72,7 @@ class PostCategoryController extends Controller
     public function update(PostCategoryRequest $request, string $slug): JsonResponse
     {
         $validatedData = $request->validated();
-        $postCategory = PostCategory::whereSlug($slug)->whereUserId(auth()->id())->first();
+        $postCategory = PostCategory::whereSlug($slug)->whereUserId(auth()->id())->where('agency_id', auth()->user()->agency_id)->first();
 
         if ($postCategory->title != $validatedData['title']) {
             $validatedData['slug'] = Str::slugify(PostCategory::class, $validatedData['title']);
@@ -79,7 +81,7 @@ class PostCategoryController extends Controller
         $validatedData['parent_id'] = null;
 
         if ($request->filled('parent_id')) {
-            $parentCategory = PostCategory::where('title', $request->parent_id)->where('user_id', auth()->id())->first();
+            $parentCategory = PostCategory::where('title', $request->parent_id)->where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->first();
             $validatedData['parent_id'] = $parentCategory->id;
         }
 
@@ -98,7 +100,7 @@ class PostCategoryController extends Controller
 
     public function destroy(string $slug): JsonResponse
     {
-        if ($postCategory = PostCategory::whereSlug($slug)->whereUserId(auth()->id())->first()) {
+        if ($postCategory = PostCategory::whereSlug($slug)->whereUserId(auth()->id())->where('agency_id', auth()->user()->agency_id)->first()) {
             Galleryable::where([
                 ['galleryable_id', $postCategory->id],
                 ['galleryable_type', PostCategory::class],
@@ -115,6 +117,7 @@ class PostCategoryController extends Controller
             'parentPostCategories' => PostCategory::query()
                 ->select(['id', 'title as label', 'slug'])
                 ->whereUserId(auth()->id())
+                ->where('agency_id', auth()->user()->agency_id)
                 ->whereStatus(true)
                 ->whereNull('parent_id')
                 ->latest()
@@ -125,7 +128,7 @@ class PostCategoryController extends Controller
 
     public function deleteImage(Request $request): void
     {
-        if ($galleryableId = PostCategory::whereSlug($request->slug)->whereUserId(auth()->id())->first()->id) {
+        if ($galleryableId = PostCategory::whereSlug($request->slug)->whereUserId(auth()->id())->where('agency_id', auth()->user()->agency_id)->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, PostCategory::class);
         }
         ApiResponse::noContent();
@@ -133,7 +136,7 @@ class PostCategoryController extends Controller
 
     public function deleteSelectedPostCategories(Request $request): void
     {
-        PostCategory::whereUserId(auth()->id())->whereIn('slug', $request->post_category_slugs)->delete();
+        PostCategory::whereUserId(auth()->id())->where('agency_id', auth()->user()->agency_id)->whereIn('slug', $request->post_category_slugs)->delete();
 //        foreach ($request->post_category_slugs as $post_category_slug) {
 //            Cache::forget($post_category_slug);
 //        }

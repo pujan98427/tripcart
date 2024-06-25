@@ -13,6 +13,7 @@ class EmailSequenceGlobal extends Model
 
     protected $fillable = [
         'user_id',
+        'agency_id',
         'header_image',
         'footer_note',
     ];

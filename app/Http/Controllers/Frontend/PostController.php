@@ -42,6 +42,7 @@ class PostController extends Controller
 
         $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
             ->whereUserId($agency->user_id)
+            ->where('agency_id', $agency->id)
             ->wherePublished(true)
             ->latest()
             ->paginate(config('travel-sass.search_per_page'));;
