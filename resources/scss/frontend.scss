@@ -85,6 +85,14 @@ input {
     }
 }
 
+.ce-block__content {
+    position: relative;
+    max-width: none;
+    margin: 0 auto;
+    -webkit-transition: background-color 0.15s ease;
+    transition: background-color 0.15s ease;
+}
+
 // select
 
 .bg-gradient-custom {
