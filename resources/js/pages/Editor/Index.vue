@@ -551,7 +551,7 @@ const styles = reactive<Styles>({
                 type: "",
                 text: "",
                 unit: "px",
-                value: 24,
+                value: 16,
             },
         },
         heading_font: {

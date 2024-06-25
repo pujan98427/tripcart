@@ -33,7 +33,7 @@
         </style>
     @endif
 </footer>
-@push("scritps")
+@push("scripts")
     <script>
         const injectFooterHeight = {
             init: function () {
