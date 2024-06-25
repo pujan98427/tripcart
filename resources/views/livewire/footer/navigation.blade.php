@@ -5,9 +5,9 @@
             @foreach ($navigations as $navigation)
                 <li>
                     <a
-                        href="{{ $navigation->link }}"
+                        href="{{ $navigation['link'] }}"
                         class="hover:text-[rgb(var(--primary-color-100))]"
-                        >{{ $navigation->label }}
+                        >{{ $navigation['name'] }}
                     </a>
                 </li>
             @endforeach

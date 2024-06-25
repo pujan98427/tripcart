@@ -57,25 +57,25 @@
             <!-- column 2 -->
             @if ($navigations_2)
                 <livewire:footer.navigation
-                    :navigation_title="$navigation_2_title"
+                    :navigation_title="$navigations_2_title"
                     :navigations="$navigations_2"
                 >
             @endif
             @if ($navigations_3)
                 <livewire:footer.navigation
-                    :navigation_title="$navigation_3_title"
+                    :navigation_title="$navigations_3_title"
                     :navigations="$navigations_3"
                 >
             @endif
             @if ($navigations_4)
                 <livewire:footer.navigation
-                    :navigation_title="$navigation_4_title"
+                    :navigation_title="$navigations_4_title"
                     :navigations="$navigations_4"
                 >
             @endif
             @if ($navigations_5)
                 <livewire:footer.navigation
-                    :navigation_title="$navigation_5_title"
+                    :navigation_title="$navigations_5_title"
                     :navigations="$navigations_5"
                 >
             @endif
