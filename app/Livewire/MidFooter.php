@@ -76,21 +76,45 @@ class MidFooter extends Component
             if ($menu_id_2) {
                 $this->navigations_2_title = $this->layout_settings && $this->layout_settings[5] && $this->layout_settings[5]->menu_id && property_exists($this->layout_settings[5]->menu_id, 'name') && $this->layout_settings[5]->menu_id->name?$this->layout_settings[5]->menu_id->name:'Default';
                 $this->navigations_2 = $this->getMenuNavigations($menu_id_2,$agency);
+            }else{
+                $menu_id_2 = $this->layout_settings && $this->layout_settings[5] && $this->layout_settings[5]->menu_id && property_exists($this->layout_settings[5]->menu_id, 'value') && $this->layout_settings[5]->menu_id->value?$this->layout_settings[5]->menu_id->value:null;
+                if ($menu_id_2) {
+                    $this->navigations_2_title = $this->layout_settings && $this->layout_settings[5] && $this->layout_settings[5]->menu_id && property_exists($this->layout_settings[5]->menu_id, 'name') && $this->layout_settings[5]->menu_id->name?$this->layout_settings[5]->menu_id->name:'Default';
+                    $this->navigations_2 = $this->getMenuNavigations($menu_id_2,$agency);
+                }
             }
             $menu_id_3 = $this->layout_settings && $this->layout_settings[6] && $this->layout_settings[6]->menu_id && property_exists($this->layout_settings[6]->menu_id, 'slug') && $this->layout_settings[6]->menu_id->slug?$this->layout_settings[6]->menu_id->slug:null;
             if ($menu_id_3) {
                 $this->navigations_3_title = $this->layout_settings && $this->layout_settings[6] && $this->layout_settings[6]->menu_id && property_exists($this->layout_settings[6]->menu_id, 'name') && $this->layout_settings[6]->menu_id->name?$this->layout_settings[6]->menu_id->name:'Default';
                 $this->navigations_3 = $this->getMenuNavigations($menu_id_3,$agency);
+            }else{
+                $menu_id_3 = $this->layout_settings && $this->layout_settings[6] && $this->layout_settings[6]->menu_id && property_exists($this->layout_settings[6]->menu_id, 'value') && $this->layout_settings[6]->menu_id->value?$this->layout_settings[6]->menu_id->value:null;
+                if ($menu_id_3) {
+                    $this->navigations_3_title = $this->layout_settings && $this->layout_settings[6] && $this->layout_settings[6]->menu_id && property_exists($this->layout_settings[6]->menu_id, 'name') && $this->layout_settings[6]->menu_id->name?$this->layout_settings[6]->menu_id->name:'Default';
+                    $this->navigations_3 = $this->getMenuNavigations($menu_id_3,$agency);
+                }
             }
             $menu_id_4 = $this->layout_settings && $this->layout_settings[7] && $this->layout_settings[7]->menu_id && property_exists($this->layout_settings[7]->menu_id, 'slug') && $this->layout_settings[7]->menu_id->slug?$this->layout_settings[7]->menu_id->slug:null;
             if ($menu_id_4) {
                 $this->navigations_4_title = $this->layout_settings && $this->layout_settings[7] && $this->layout_settings[7]->menu_id && property_exists($this->layout_settings[7]->menu_id, 'name') && $this->layout_settings[7]->menu_id->name?$this->layout_settings[7]->menu_id->name:'Default';
                 $this->navigations_4 = $this->getMenuNavigations($menu_id_4,$agency);
+            }else{
+                $menu_id_4 = $this->layout_settings && $this->layout_settings[7] && $this->layout_settings[7]->menu_id && property_exists($this->layout_settings[7]->menu_id, 'value') && $this->layout_settings[7]->menu_id->value?$this->layout_settings[7]->menu_id->value:null;
+                if ($menu_id_4) {
+                    $this->navigations_4_title = $this->layout_settings && $this->layout_settings[7] && $this->layout_settings[7]->menu_id && property_exists($this->layout_settings[7]->menu_id, 'name') && $this->layout_settings[7]->menu_id->name?$this->layout_settings[7]->menu_id->name:'Default';
+                    $this->navigations_4 = $this->getMenuNavigations($menu_id_4,$agency);
+                }
             }
             $menu_id_5 = $this->layout_settings && $this->layout_settings[8] && $this->layout_settings[8]->menu_id && property_exists($this->layout_settings[8]->menu_id, 'slug') && $this->layout_settings[8]->menu_id->slug?$this->layout_settings[8]->menu_id->slug:null;
             if ($menu_id_5) {
                 $this->navigations_5_title = $this->layout_settings && $this->layout_settings[8] && $this->layout_settings[8]->menu_id && property_exists($this->layout_settings[8]->menu_id, 'name') && $this->layout_settings[8]->menu_id->name?$this->layout_settings[8]->menu_id->name:'Default';
                 $this->navigations_5 = $this->getMenuNavigations($menu_id_5,$agency);
+            }else{
+                $menu_id_5 = $this->layout_settings && $this->layout_settings[8] && $this->layout_settings[8]->menu_id && property_exists($this->layout_settings[8]->menu_id, 'value') && $this->layout_settings[8]->menu_id->value?$this->layout_settings[8]->menu_id->value:null;
+                if ($menu_id_5) {
+                    $this->navigations_5_title = $this->layout_settings && $this->layout_settings[8] && $this->layout_settings[8]->menu_id && property_exists($this->layout_settings[8]->menu_id, 'name') && $this->layout_settings[8]->menu_id->name?$this->layout_settings[8]->menu_id->name:'Default';
+                    $this->navigations_5 = $this->getMenuNavigations($menu_id_5,$agency);
+                }
             }
         }
     }
@@ -136,8 +160,10 @@ class MidFooter extends Component
             $showService = new NavigationShowService($menu->menus);
             $slugs = $showService->flatten()->group()->slugify($agency->user_id)->generate();
             return $slugs;
-        }else{
+        }elseif ($menu_id=='default'){
             return $agency->navigationMenuProvider();
+        }else{
+            return ;
         }
     }
 }
