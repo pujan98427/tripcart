@@ -7,7 +7,7 @@
             @foreach ($slide_galleries as $index => $gallery)
                 <a
                     class="relative group first:row-span-2 first:col-span-8 max-h-[282px] first:max-h-[569px] {{ $index >= 5 ? "hidden" : "" }}"
-                   onclick="openGallery('{{ json_encode($slide_galleries->pluck('image')->toArray()) }}', {{ $index }})"
+                   onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', {{ $index }})"
                 >
                     <img
                         class="w-full h-full max-[767px]:max-h-[414px] object-cover cursor-pointer"
@@ -76,7 +76,9 @@
 </div>
 <script src="{{ asset("js/fslightbox.js") }}"></script>
 <script>
-    function openGallery(images, startIndex) {
+    function openGallery(images, imageName='') {
+        console.log(imageName,images);
+        let startIndex=0;
         images = JSON.parse(images);
         var lightbox = new FsLightbox();
         lightbox.props.sources = images;
