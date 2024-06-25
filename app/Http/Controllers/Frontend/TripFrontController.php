@@ -51,7 +51,7 @@ class TripFrontController extends Controller
             $highlight = $highlightData->description;
         }
 
-        $seo = userAgency()->seo;
+        $seo = agency()->seo;
         $currency = $agency->currency;
         if ($trip_url === $seo->trip) {
             $trip = Trip::with(["seoSetting","seoSocialSetting.galleries",'prices' => fn ($query) => $query->with('groupDiscounts'),'cutOfDetail'])->whereSlug($slug)->where('is_published', 1)->first();
