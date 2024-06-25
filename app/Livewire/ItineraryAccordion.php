@@ -17,7 +17,8 @@ class ItineraryAccordion extends Component
     public $accommodation = '';
     public $activeAccordion = false;
     public $durationType = '';
-    public function mount($index, $total_itineraries, $title, $description, $day, $images, $images_count, $meals, $accommodation, $activeAccordion, $durationType): void
+    public $galleries = [];
+    public function mount($index, $total_itineraries, $title, $description, $day, $images, $images_count, $meals, $accommodation, $activeAccordion, $durationType,$galleries): void
     {
         $this->index = $index;
         $this->total_itineraries = $total_itineraries;
@@ -30,6 +31,7 @@ class ItineraryAccordion extends Component
         $this->accommodation = $accommodation;
         $this->activeAccordion = true;
         $this->durationType = $durationType;
+        $this->galleries = $galleries;
     }
     protected $listeners = ['toggleSwitchUpdatedItinerary' => 'updateExpandItinerary'];
     public function updateExpandItinerary($data): void

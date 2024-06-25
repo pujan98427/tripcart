@@ -16,8 +16,10 @@ import axios, { AxiosError, AxiosResponse } from 'axios';
 import EyeOffSvg from '@/svgs/EyeOffSvg.vue';
 import { createToaster } from "@/toast";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import useAuthHelper from "@/composables/useAuthHelper";
 
 const router = useRouter();
+const { redirectIfAuthenticated } = useAuthHelper();
 
 let passwordTypePassword = ref(true);
 let confirmTypePassword = ref(true);
@@ -116,6 +118,10 @@ const registerSubmit = async (): Promise<void> => {
             });
     }
 };
+
+onMounted(async () => {
+    await redirectIfAuthenticated();
+});
 </script>
 
 <template>
