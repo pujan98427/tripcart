@@ -25,7 +25,11 @@
         {{ $slot }}
     </div>
     @livewire("scroll-to-top")
-    @livewire("footer")
+    <footer>
+        @livewire("top-footer")
+        @livewire("mid-footer")
+        @livewire("footer")
+    </footer>
     </div>
 @livewireScripts
 
