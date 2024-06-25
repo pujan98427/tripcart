@@ -21,7 +21,7 @@ class TripInfoController extends Controller
     {
         $tripInfos = [];
         if ($slug) {
-            if ($trip = Trip::whereSlug($slug)->whereUserId(auth()->user()->id)->where('agency_id', auth()->user()->agency_id)->first()) {
+            if ($trip = Trip::whereSlug($slug)->whereUserId(auth()->user()->id)->where('agency_id', userAgency('id'))->first()) {
                 $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get();
                 if ($savedInfos->count() > 0) {
                     $tripInfos = SavedTripInfoResource::collection($savedInfos);
@@ -34,7 +34,7 @@ class TripInfoController extends Controller
     }
     public function store(string $slug, TripInfoRequest $request)
     {
-        $trip = Trip::where('slug', $slug)->where('user_id', auth()->user()->id)->where('agency_id', auth()->user()->agency_id)->first();
+        $trip = Trip::where('slug', $slug)->where('user_id', auth()->user()->id)->where('agency_id', userAgency('id'))->first();
 
         if (!$trip) {
             ApiResponse::error([], 'Tour not found', Response::HTTP_NOT_FOUND);
@@ -74,7 +74,7 @@ class TripInfoController extends Controller
 
     public function createTripInfo(Request $request, string $slug)
     {
-        $trip = Trip::where('slug', $slug)->where('user_id', auth()->user()->id)->where('agency_id', auth()->user()->agency_id)->first();
+        $trip = Trip::where('slug', $slug)->where('user_id', auth()->user()->id)->where('agency_id', userAgency('id'))->first();
 
         $request->validate([
             'name' => 'required|min:2',
@@ -84,7 +84,7 @@ class TripInfoController extends Controller
         $info = CustomTripInfo::create([
             'slug' => Str::slug($request->name),
             'user_id' => auth()->user()->id,
-            'agency_id' => auth()->user()->agency_id,
+            'agency_id' => userAgency('id'),
             'name' => $request->name,
             'order' => $order,
             'icon' => $request->icon,

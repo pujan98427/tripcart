@@ -77,7 +77,7 @@ class InvoiceController extends Controller
     public function upcoming()
     {
         $upcomingInvoice = auth()->user()->upcomingInvoice();
-        $subscription = auth()->user()->subscriptions()->where('agency_id', auth()->user()->agency_id)->latest()->first();
+        $subscription = auth()->user()->subscriptions()->where('agency_id', userAgency('id'))->latest()->first();
 
         if (!$upcomingInvoice) {
             return response()->json([

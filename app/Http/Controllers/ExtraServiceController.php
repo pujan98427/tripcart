@@ -39,7 +39,7 @@ class ExtraServiceController extends Controller
 
         $extraService = auth()->user()?->extra_services()->create([
             'title' => $validatedData['title'],
-            'agency_id' => auth()->user()->agency_id,
+            'agency_id' => userAgency('id'),
             'slug' => $slug,
             'status' => 1,
         ]);
@@ -49,7 +49,7 @@ class ExtraServiceController extends Controller
 
             $serviceItem = auth()->user()?->extra_service_items()->create([
                 'extra_service_id' => $extraService->id,
-                'agency_id' => auth()->user()->agency_id,
+                'agency_id' => userAgency('id'),
                 'title' => $item['title'],
                 'slug' => $slug,
                 'price' => $item['price'],
@@ -111,7 +111,7 @@ class ExtraServiceController extends Controller
                     $serviceItem = $extraService->extra_service_items()->create(
                         [
                             'title' => $item['title'],
-                            'agency_id' => auth()->user()->agency_id,
+                            'agency_id' => userAgency('id'),
                             'slug' => $item_slug,
                             'price' => $item['price'],
                             'user_id' => auth()->user()->id,

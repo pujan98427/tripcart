@@ -35,7 +35,7 @@ class TripActivity extends Model
             ->with('galleries')
             ->withCount('trips')
             ->whereUserId(auth()->id())
-            ->where('agency_id', auth()->user()->agency_id)
+            ->where('agency_id', userAgency('id'))
             ->latest();
 
         return app(Pipeline::class)

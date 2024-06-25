@@ -40,7 +40,7 @@ class DestinationController extends Controller
 //        $validatedData['slug'] = Str::slugify(TripDestination::class, $validatedData['name']);
 
         if ($request->has('slug')) {
-            $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->pluck('slug')->toArray();
+            $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->where('agency_id', userAgency('id'))->pluck('slug')->toArray();
             if (in_array($request->slug, $userDestinationSlugs, true)) {
                 return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
             } else{
@@ -48,7 +48,7 @@ class DestinationController extends Controller
             }
         }
         if ($request->filled('parent_id')) {
-            $parentDestination = TripDestination::where('name', $request->parent_id)->where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->first()->id;
+            $parentDestination = TripDestination::where('name', $request->parent_id)->where('user_id', auth()->id())->where('agency_id', userAgency('id'))->first()->id;
 
             $validatedData['parent_id'] = $parentDestination;
         }
@@ -70,7 +70,7 @@ class DestinationController extends Controller
             ->with('galleries')
             ->whereSlug($slug)
             ->where('user_id', auth()->id())
-            ->where('agency_id', auth()->user()->agency_id)
+            ->where('agency_id', userAgency('id'))
             ->first();
 
         return ApiResponse::success([
@@ -82,9 +82,9 @@ class DestinationController extends Controller
     {
         $validatedData = $request->validated();
         $validatedData['agency_id'] = userAgency('id');
-        $destination = TripDestination::whereSlug($slug)->whereUserId(auth()->id())->where('agency_id', auth()->user()->agency_id)->first();
+        $destination = TripDestination::whereSlug($slug)->whereUserId(auth()->id())->where('agency_id', userAgency('id'))->first();
 
-        $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->whereNot('id', $destination->id)->pluck('slug')->toArray();
+        $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->where('agency_id', userAgency('id'))->whereNot('id', $destination->id)->pluck('slug')->toArray();
         if (in_array($request->slug, $userDestinationSlugs, true)) {
             return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
         }
@@ -92,7 +92,7 @@ class DestinationController extends Controller
         $validatedData['parent_id'] = null;
 
         if ($request->filled('parent_id')) {
-            $parentDestination = TripDestination::where('name', $request->parent_id)->where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->first();
+            $parentDestination = TripDestination::where('name', $request->parent_id)->where('user_id', auth()->id())->where('agency_id', userAgency('id'))->first();
             $validatedData['parent_id'] = $parentDestination->id;
         }
 
@@ -132,7 +132,7 @@ class DestinationController extends Controller
             'destinations' => TripDestination::query()
                 ->select(['id', 'name as label', 'slug'])
                 ->whereUserId(auth()->id())
-                ->where('agency_id', auth()->user()->agency_id)
+                ->where('agency_id', userAgency('id'))
                 ->whereIsActive(true)
                 ->whereNull('parent_id')
                 ->latest()
@@ -146,7 +146,7 @@ class DestinationController extends Controller
             ->select(['id', 'name', 'slug'])
             ->with('childDestinations:id,name,slug,parent_id')
             ->whereUserId(auth()->id())
-            ->where('agency_id', auth()->user()->agency_id)
+            ->where('agency_id', userAgency('id'))
             ->whereIsActive(true)
             ->whereNull('parent_id')
             ->latest()
@@ -155,7 +155,7 @@ class DestinationController extends Controller
 
     public function deleteDestinationImage(Request $request): void
     {
-        if ($galleryableId = TripDestination::whereSlug($request->slug)->whereUserId(auth()->id())->where('agency_id', auth()->user()->agency_id)->first()->id) {
+        if ($galleryableId = TripDestination::whereSlug($request->slug)->whereUserId(auth()->id())->where('agency_id', userAgency('id'))->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, TripDestination::class);
         }
         Cache::forget("destinations_list_" . slug(userAgency('title')));
@@ -164,7 +164,7 @@ class DestinationController extends Controller
 
     public function deleteSelectedDestinations(Request $request): void
     {
-        TripDestination::whereUserId(auth()->id())->where('agency_id', auth()->user()->agency_id)->whereIn('slug', $request->destination_slugs)->delete();
+        TripDestination::whereUserId(auth()->id())->where('agency_id', userAgency('id'))->whereIn('slug', $request->destination_slugs)->delete();
         Cache::forget("destinations_list_" . slug(userAgency('title')));
         foreach ($request->destination_slugs as $destination_slug) {
             Cache::forget($destination_slug);

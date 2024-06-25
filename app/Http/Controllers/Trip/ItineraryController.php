@@ -32,7 +32,7 @@ class ItineraryController extends Controller
     public function store(string $tripSlug, ItineraryRequest $request): JsonResponse
     {
         try {
-            $trip = Trip::whereSlug($tripSlug)->whereUserId(auth()->id())->where('agency_id', auth()->user()->agency_id)->first();
+            $trip = Trip::whereSlug($tripSlug)->whereUserId(auth()->id())->where('agency_id', userAgency('id'))->first();
             $trip->itineraries()->delete();
             if (!$trip) {
                 ApiResponse::error([], 'Tour not found');
@@ -105,7 +105,7 @@ class ItineraryController extends Controller
 
     public function updateItineraryTitle(string $tripSlug, ItineraryTitleRequest $request): JsonResponse
     {
-        $trip = Trip::whereSlug($tripSlug)->where('agency_id', auth()->user()->agency_id)->first();
+        $trip = Trip::whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
 
         if (!$trip) {
             ApiResponse::error([], 'Tour not found');
@@ -118,7 +118,7 @@ class ItineraryController extends Controller
 
     public function getTripItineraries(string $tripSlug): JsonResponse
     {
-        $trip = Trip::whereSlug($tripSlug)->where('agency_id', auth()->user()->agency_id)->first();
+        $trip = Trip::whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
 
         return ApiResponse::success([
             'trip_itineraries' => TripItineraryResource::collection($trip->itineraries()->get())

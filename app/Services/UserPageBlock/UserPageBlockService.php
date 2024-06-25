@@ -43,7 +43,7 @@ class UserPageBlockService
         foreach ($blockLayouts['user_block_layouts'] as $blockLayout) {
             $userBlockLayouts[] = [
                 'user_id' => $userId,
-                'agency_id' => auth()->user()->agency_id,
+                'agency_id' => userAgency('id'),
                 'page_id' => $page->id,
                 'block_layout_id' => $blockLayout['block_layout_id'],
                 'order' => $blockLayout['order'],
@@ -93,7 +93,7 @@ class UserPageBlockService
         $pageLayout->userPageLayouts()->updateOrCreate(
             [
                 'user_id' => $userId,
-                'agency_id' => auth()->user()->agency_id,
+                'agency_id' => userAgency('id'),
                 'page_layout_id' => $pageLayout->id
             ]
         );

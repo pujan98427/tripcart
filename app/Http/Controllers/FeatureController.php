@@ -13,7 +13,7 @@ class FeatureController extends Controller
 {
     public function index()
     {
-        $feature = Feature::where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->with('redirections')->first();
+        $feature = Feature::where('user_id', auth()->id())->where('agency_id', userAgency('id'))->with('redirections')->first();
         if(!$feature){
             return ApiResponse::error([], 'Feature not found');
         }
@@ -22,7 +22,7 @@ class FeatureController extends Controller
 
     public function store(FeatureRequest $request)
     {
-        $agency = Agency::where('id', auth()->user()->agency_id)->first();
+        $agency = Agency::where('id', userAgency('id'))->first();
         if(!$agency->id){
             return response()->json([
                 'message' => "Agency not found"
@@ -127,7 +127,7 @@ class FeatureController extends Controller
 
     public function updateStatus(Request $request)
     {
-        $agencyId = auth()->user()->agency_id;
+        $agencyId = userAgency('id');
 
         if(!$agencyId){
             return response()->json([

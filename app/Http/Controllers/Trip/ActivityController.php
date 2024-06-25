@@ -38,7 +38,7 @@ class ActivityController extends Controller
         }
 
         if ($request->has('slug')) {
-            $userActivitySlugs = TripActivity::where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->pluck('slug')->toArray();
+            $userActivitySlugs = TripActivity::where('user_id', auth()->id())->where('agency_id', userAgency('id'))->pluck('slug')->toArray();
             if (in_array($request->slug, $userActivitySlugs, true)) {
                 return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple activities']]], 422);
             } else {
@@ -72,7 +72,7 @@ class ActivityController extends Controller
                     ->with('galleries')
                     ->whereSlug($slug)
                     ->whereUserId(auth()->id())
-                    ->where('agency_id', auth()->user()->agency_id)
+                    ->where('agency_id', userAgency('id'))
                     ->first()
             )
         ]);
@@ -82,7 +82,7 @@ class ActivityController extends Controller
     {
         $activity = TripActivity::whereSlug($slug)->whereUserId(auth()->id())->first();
         $validatedData = $request->validated();
-        $userActivitySlugs = TripActivity::where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->whereNot('id', $activity->id)->pluck('slug')->toArray();
+        $userActivitySlugs = TripActivity::where('user_id', auth()->id())->where('agency_id', userAgency('id'))->whereNot('id', $activity->id)->pluck('slug')->toArray();
 
         if (in_array($request->slug, $userActivitySlugs, true)) {
             return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple activities']]], 422);
@@ -105,7 +105,7 @@ class ActivityController extends Controller
 
     public function destroy(string $slug): JsonResponse
     {
-        if ($activity = TripActivity::whereSlug($slug)->whereUserId(auth()->user()->id)->where('agency_id', auth()->user()->agency_id)->first()) {
+        if ($activity = TripActivity::whereSlug($slug)->whereUserId(auth()->user()->id)->where('agency_id', userAgency('id'))->first()) {
             Galleryable::where([
                 ['galleryable_id', $activity->id],
                 ['galleryable_type', TripActivity::class],
@@ -120,7 +120,7 @@ class ActivityController extends Controller
 
     public function deleteActivityImage(Request $request): void
     {
-        if ($galleryableId = TripActivity::whereSlug($request->slug)->whereUserId(auth()->id())->where('agency_id', auth()->user()->agency_id)->first()->id) {
+        if ($galleryableId = TripActivity::whereSlug($request->slug)->whereUserId(auth()->id())->where('agency_id', userAgency('id'))->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, TripActivity::class);
         }
         Cache::forget("activities_list_" . slug(userAgency('title')));
@@ -130,7 +130,7 @@ class ActivityController extends Controller
 
     public function deleteSelectedActivities(Request $request): void
     {
-        TripActivity::whereUserId(auth()->id())->where('agency_id', auth()->user()->agency_id)->whereIn('slug', $request->activity_slugs)->delete();
+        TripActivity::whereUserId(auth()->id())->where('agency_id', userAgency('id'))->whereIn('slug', $request->activity_slugs)->delete();
         Cache::forget("activities_list_" . slug(userAgency('title')));
         foreach ($request->activity_slugs as $activity_slug) {
             Cache::forget($activity_slug);

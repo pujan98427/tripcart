@@ -27,7 +27,7 @@ class GalleryController extends Controller
     public function getImages(): AnonymousResourceCollection
     {
         return GalleryResource::collection(
-            Gallery::query()->select(['id', 'image','caption','title','alt_text','width','height','size','created_at', 'agency_id'])->where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->get()
+            Gallery::query()->select(['id', 'image','caption','title','alt_text','width','height','size','created_at', 'agency_id'])->where('user_id', auth()->id())->where('agency_id', userAgency('id'))->get()
         );
     }
 
@@ -50,7 +50,7 @@ class GalleryController extends Controller
 
     public function deleteImage($id): JsonResponse
     {
-        Gallery::where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->where('id', $id)->first()->delete();
+        Gallery::where('user_id', auth()->id())->where('agency_id', userAgency('id'))->where('id', $id)->first()->delete();
         return ApiResponse::noContent();
     }
     public function deletegalleryableImage($id): JsonResponse
@@ -63,7 +63,7 @@ class GalleryController extends Controller
 
     public function updateImageInfo(GalleryInfoRequest $request, $id): JsonResponse
     {
-        Gallery::query()->where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->where('id', $id)->update([
+        Gallery::query()->where('user_id', auth()->id())->where('agency_id', userAgency('id'))->where('id', $id)->update([
             'title' => $request->title,
             'caption' => $request->caption,
             'alt_text'=>$request->alt_text,
@@ -75,7 +75,7 @@ class GalleryController extends Controller
     public function deleteSelectedImages(Request $request): JsonResponse
     {
         try{
-            $galleries = Gallery::where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->whereIn('id', $request->image_ids)->get();
+            $galleries = Gallery::where('user_id', auth()->id())->where('agency_id', userAgency('id'))->whereIn('id', $request->image_ids)->get();
             foreach ($galleries as $gallery){
                 $gallery->delete();
             }

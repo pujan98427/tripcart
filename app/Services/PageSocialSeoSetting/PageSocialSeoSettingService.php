@@ -65,7 +65,7 @@ class PageSocialSeoSettingService
 
     public function deleteImage(PageSocialSeoSetting $pageSocialSeoSetting): bool
     {
-        if ((($pageSocialSeoSetting->seoable && auth()->id() !== $pageSocialSeoSetting->seoable->user_id)) || auth()->user()->agency_id !== $pageSocialSeoSetting->agency_id) {
+        if ((($pageSocialSeoSetting->seoable && auth()->id() !== $pageSocialSeoSetting->seoable->user_id)) || userAgency('id') !== $pageSocialSeoSetting->agency_id) {
             throw new UnauthorizedException("You are not allowed to remove this image");
         }
 

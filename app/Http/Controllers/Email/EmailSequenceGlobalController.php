@@ -13,7 +13,7 @@ class EmailSequenceGlobalController extends Controller
 {
     public function index()
     {
-        $email_sequence_global = EmailSequenceGlobal::where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->first();
+        $email_sequence_global = EmailSequenceGlobal::where('user_id', auth()->id())->where('agency_id', userAgency('id'))->first();
         if ($email_sequence_global) {
             return new EmailSequenceGlobalResource($email_sequence_global);
         } else {
@@ -29,10 +29,10 @@ class EmailSequenceGlobalController extends Controller
 
         $email_sequence_global = EmailSequenceGlobal::updateOrCreate([
             'user_id' => auth()->id(),
-            'agency_id' => auth()->user()->agency_id,
+            'agency_id' => userAgency('id'),
         ], [
             'user_id' => auth()->id(),
-            'agency_id' => auth()->user()->agency_id,
+            'agency_id' => userAgency('id'),
             'header_image' => $request->gallery_id?'filled':null,
             'footer_note' => $request->footer_note,
         ]);
@@ -47,7 +47,7 @@ class EmailSequenceGlobalController extends Controller
     }
     public function deleteHeaderImage(Request $request): void
     {
-        if ($galleryableId = EmailSequenceGlobal::whereUserId(auth()->id())->where('agency_id', auth()->user()->agency_id)->first()->id) {
+        if ($galleryableId = EmailSequenceGlobal::whereUserId(auth()->id())->where('agency_id', userAgency('id'))->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, EmailSequenceGlobal::class);
         }
 

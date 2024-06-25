@@ -16,8 +16,8 @@ class EmailNotificationController extends Controller
 {
     public function index(Request $request)
     {
-        $admin_email_notifications = EmailSequenceEmail::where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->whereType('admin')->get();
-        $customer_email_notifications = EmailSequenceEmail::where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->whereType('customer')->get();
+        $admin_email_notifications = EmailSequenceEmail::where('user_id', auth()->id())->where('agency_id', userAgency('id'))->whereType('admin')->get();
+        $customer_email_notifications = EmailSequenceEmail::where('user_id', auth()->id())->where('agency_id', userAgency('id'))->whereType('customer')->get();
 
         if(!$admin_email_notifications && !$customer_email_notifications){
             return ApiResponse::error([],"Notifications not found");
@@ -39,10 +39,10 @@ class EmailNotificationController extends Controller
         $email_notification = EmailSequenceEmail::updateOrCreate([
             'user_id' => auth()->id(),
             'id'=>$reqest->id,
-            'agency_id' => auth()->user()->agency_id,
+            'agency_id' => userAgency('id'),
         ],[
             'user_id' => auth()->id(),
-            'agency_id' => auth()->user()->agency_id,
+            'agency_id' => userAgency('id'),
             'type' => $reqest->type=='admin'?'admin':'customer',
             'name' => $reqest->name,
             'subject' => $reqest->subject,
@@ -59,7 +59,7 @@ class EmailNotificationController extends Controller
 
     public function sendTestEmail(Request $request, $notification_id)
     {
-        $notification = EmailSequenceEmail::where('id', $notification_id)->where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->first();
+        $notification = EmailSequenceEmail::where('id', $notification_id)->where('user_id', auth()->id())->where('agency_id', userAgency('id'))->first();
         if (!$notification) {
             return ApiResponse::error([], 'Email notification not found', Response::HTTP_NOT_FOUND);
         }else{
@@ -74,7 +74,7 @@ class EmailNotificationController extends Controller
 
     public function destroy($notification_id)
     {
-        $notification = EmailSequenceEmail::where('id', $notification_id)->where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->first();
+        $notification = EmailSequenceEmail::where('id', $notification_id)->where('user_id', auth()->id())->where('agency_id', userAgency('id'))->first();
         if ($notification) {
             $notification->delete();
             return ApiResponse::success([], 'Email notification deleted successfully', Response::HTTP_OK);

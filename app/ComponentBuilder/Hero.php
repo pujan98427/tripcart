@@ -29,7 +29,7 @@ class Hero extends ComponentBuilder
             }
         })->toArray();
 
-        $userActivities = TripActivity::select(['name', 'slug', 'agency_id'])->where('user_id', $userPageBlock->user->id)->where('agency_id', auth()->user()->agency_id)->get()->toArray();
+        $userActivities = TripActivity::select(['name', 'slug', 'agency_id'])->where('user_id', $userPageBlock->user->id)->where('agency_id', userAgency('id'))->get()->toArray();
 
         $settings = $userPageBlock->settings?json_decode($userPageBlock->settings):null;
         $layout_settings = $settings?$settings[0]->layout_settings:null;

@@ -15,7 +15,7 @@ class DifficultyController extends Controller
 {
     public function index()
     {
-        $difficultyLevels = auth()->user()->difficulty_levels()->where('agency_id', auth()->user()->agency_id)->get();
+        $difficultyLevels = auth()->user()->difficulty_levels()->where('agency_id', userAgency('id'))->get();
         return ApiResponse::successObject(DifficultyLevelResource::collection($difficultyLevels), 'Loaded successfully', Response::HTTP_OK);
     }
 
@@ -26,14 +26,14 @@ class DifficultyController extends Controller
             $difficulty_level = DifficultyLevel::updateOrCreate([
                 'slug' => $difficulty_level['slug'],
                 'user_id' => auth()->user()->id,
-                'agency_id' => auth()->user()->agency_id
+                'agency_id' => userAgency('id')
             ], [
                 'title' => $difficulty_level['title'],
                 'slug' => $difficulty_level['slug'] ?: Str::slug($difficulty_level['title']),
                 'icon' => $difficulty_level['icon']['IconName'],
                 'description' => $difficulty_level['description'],
                 'user_id' => auth()->user()->id,
-                'agency_id' => auth()->user()->agency_id,
+                'agency_id' => userAgency('id'),
             ]);
         }
         return ApiResponse::created('Created successfully');
@@ -52,7 +52,7 @@ class DifficultyController extends Controller
     public function getDifficultyLevel(): JsonResponse
     {
         return ApiResponse::success([
-            'difficulties' => auth()->user()?->difficulty_levels()->select(['id', 'slug', 'title as label'])->where('agency_id', auth()->user()->agency_id)->get()
+            'difficulties' => auth()->user()?->difficulty_levels()->select(['id', 'slug', 'title as label'])->where('agency_id', userAgency('id'))->get()
         ]);
     }
 
@@ -69,7 +69,7 @@ class DifficultyController extends Controller
             'description' => $request->description,
             'icon' => $request->icon['IconName'],
             'user_id' => auth()->user()->id,
-            'agency_id' => auth()->user()->agency_id,
+            'agency_id' => userAgency('id'),
         ]);
         return ApiResponse::success([
             'difficulty' =>  auth()->user()?->difficulty_levels()->whereSlug($difficulty->slug)->select(['id', 'slug', 'title as label'])->first()

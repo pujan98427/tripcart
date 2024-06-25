@@ -16,7 +16,7 @@ class MapController extends Controller
 {
     public function update(string $tripSlug, MapRequest $request): JsonResponse
     {
-        $trip = Trip::whereSlug($tripSlug)->whereUserId(auth()->id())->where('agency_id', auth()->user()->agency_id)->first();
+        $trip = Trip::whereSlug($tripSlug)->whereUserId(auth()->id())->where('agency_id', userAgency('id'))->first();
         if (!$trip) {
             ApiResponse::error([], 'Trip not found');
         }
@@ -41,7 +41,7 @@ class MapController extends Controller
 
     public function getTripMap(string $tripSlug): JsonResponse
     {
-        $trip = Trip::with(['map'])->whereUserId(auth()->id())->where('agency_id', auth()->user()->agency_id)->whereSlug($tripSlug)->first();
+        $trip = Trip::with(['map'])->whereUserId(auth()->id())->where('agency_id', userAgency('id'))->whereSlug($tripSlug)->first();
 
         return ApiResponse::success([
             'map' => new TripMapSingleResource($trip->map)

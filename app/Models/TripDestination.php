@@ -40,7 +40,7 @@ class TripDestination extends Model
             ->with('galleries', 'childDestinations.galleries','parentDestination')
             ->withCount('trips')
             ->whereUserId(auth()->id())
-            ->where('agency_id', auth()->user()->agency_id)
+            ->where('agency_id', userAgency('id'))
             ->orderBy('created_at','asc');
 
         return app(Pipeline::class)

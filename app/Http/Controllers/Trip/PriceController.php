@@ -16,7 +16,7 @@ class PriceController extends Controller
 {
     public function index(string $slug)
     {
-        $trip = Trip::with(['prices' => fn($query) => $query->with('groupDiscounts')])->where('slug', $slug)->where('agency_id', auth()->user()->agency_id)->where('initial_factory', 0)->first('id');
+        $trip = Trip::with(['prices' => fn($query) => $query->with('groupDiscounts')])->where('slug', $slug)->where('agency_id', userAgency('id'))->where('initial_factory', 0)->first('id');
 
         if (!$trip) {
             return ApiResponse::error(message: 'Tour not found');
@@ -29,14 +29,14 @@ class PriceController extends Controller
     {
         $trip = Trip::where('slug', $slug)
             ->where('user_id', auth()->id())
-            ->where('agency_id', auth()->user()->agency_id)
+            ->where('agency_id', userAgency('id'))
             ->first();
 
         if (!$trip) {
             return ApiResponse::error([], 'Trip not found');
         }
 
-        $categoryArray = TripPriceCategory::where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->get(['id', 'slug'])->mapWithKeys(function ($category) {
+        $categoryArray = TripPriceCategory::where('user_id', auth()->id())->where('agency_id', userAgency('id'))->get(['id', 'slug'])->mapWithKeys(function ($category) {
             return [$category->slug => $category->id];
         })
             ->all();

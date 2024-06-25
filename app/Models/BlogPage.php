@@ -41,7 +41,7 @@ class BlogPage extends Model
             ->with(['galleries', 'parent'])
             ->select(['id', 'title', 'slug', 'status', 'published', 'parent_id', 'author_id', 'published_on', 'description', 'created_at'])
             ->whereUserId(auth()->id())
-            ->where('agency_id', auth()->user()->agency_id)
+            ->where('agency_id', userAgency('id'))
             ->latest();
 
         return app(Pipeline::class)
