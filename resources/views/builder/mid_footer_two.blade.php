@@ -93,8 +93,8 @@
         <div class="container-1320 mx-auto ">
             <div class="flex items-center flex-wrap tablet-md:flex-nowrap gap-6 ">
                 <!-- //recommended -->
-                <div class="flex items-center flex-wrap  gap-1.5 tablet-md:flex-1 ">
-                    <div for="" class="text-xl  basis-[129px] w-full">{{ $layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0]?$layout_settings[10]->fields[0]->value:null }}:</div>
+                <div class="flex items-center flex-wrap  gap-6 tablet-md:flex-1 ">
+                    <div for="" class="text-xl  shrink-0">{{ $layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0]?$layout_settings[10]->fields[0]->value:null }}:</div>
                     <livewire:footer.affiliations
                         :affiliations="$layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1]?$layout_settings[10]->fields[1]->features:null"
                         :imageSize="'basis-7'"
@@ -102,7 +102,7 @@
                     />
                 </div>
                 @if ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[0] && $layout_settings[9]->fields[0]->value==true)
-                    <div class="flex items-center flex-wrap tablet-md:flex-nowrap gap-1.5 tablet-md:justify-end tablet-md:flex-1">
+                    <div class="flex items-center flex-wrap tablet-md:flex-nowrap gap-6 tablet-md:justify-end tablet-md:flex-1">
                         <div for="" class="text-xl shrink-0">{{ $layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[1]? $layout_settings[9]->fields[1]->value :null }}:</div>
                         <livewire:footer.follow-us
                             :social_icons="$social_icons"
