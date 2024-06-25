@@ -524,9 +524,7 @@ function goBack(): void {
                             v-model="traveller.dob.day"
                             :readonly="!editable"
                           />
-                          <ValidationError
-                            :errors="validationErrors[`booking.travelers.list.${index}.dob.day`]"
-                          />
+                         
 
                           <Input
                             placeholder="MM"
@@ -535,9 +533,7 @@ function goBack(): void {
                             v-model="traveller.dob.month"
                             :readonly="!editable"
                           />
-                          <ValidationError
-                            :errors="validationErrors[`booking.travelers.list.${index}.dob.month`]"
-                          />
+                         
 
                           <Input
                             placeholder="YYYY"
@@ -546,10 +542,17 @@ function goBack(): void {
                             v-model="traveller.dob.year"
                             :readonly="!editable"
                           />
-                          <ValidationError
+                         
+                        </div>
+                        <ValidationError
                             :errors="validationErrors[`booking.travelers.list.${index}.dob.year`]"
                           />
-                        </div>
+                        <ValidationError
+                            :errors="validationErrors[`booking.travelers.list.${index}.dob.month`]"
+                          />
+                        <ValidationError
+                            :errors="validationErrors[`booking.travelers.list.${index}.dob.day`]"
+                          />
                       </div>
 
                       <div class="space-y-3 flex-1">
