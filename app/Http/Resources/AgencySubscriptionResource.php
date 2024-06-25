@@ -40,7 +40,9 @@ class AgencySubscriptionResource extends JsonResource
             'expires_at'=>$this->expires_at,
             'is_expired' => $expirationDate->isPast(),
             'days' => $daysRemaining,
-            'subscription_string' => $this->stripe_string
+            'subscription_string' => $this->stripe_string,
+            'storage_space' => $this->plan ? $this->plan->storage_space : '',
+            'email_size' => $this->plan ? $this->plan->email_size : '',
         ]+$bill;
     }
 }

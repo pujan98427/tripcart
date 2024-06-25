@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\Frontend\TripResource;
 use App\Http\Resources\PageSeoSetting\PageSeoSettingResource;
 use App\Http\Resources\PageSocialSettingResource\FrontPageSocialSeoSettingResource;
+use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
 use App\Models\BlogPage;
 use App\Models\CustomTripInfo;
@@ -38,7 +39,7 @@ class TripFrontController extends Controller
         /*
          * Trip Highlight
          */
-        $highlightData = null;
+        $highlight = null;
         $activity_cache_name = "trip_highlight_" . slug($agency->title);
         if (Cache::get($activity_cache_name)) {
             $highlightData = Cache::get($activity_cache_name);
@@ -49,18 +50,19 @@ class TripFrontController extends Controller
         if ($highlightData) {
             $highlight = $highlightData->description;
         }
-
-        $seo = $agency->user->seo;
+        $seo = $agency->seo;
         $currency = $agency->currency;
         if ($trip_url === $seo->trip) {
-            $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts'),'cutOfDetail'])->whereSlug($slug)->where('is_published', 1)->first();
+            $trip = Trip::with(["seoSetting","seoSocialSetting.galleries",'prices' => fn ($query) => $query->with('groupDiscounts'),'cutOfDetail'])->whereSlug($slug)->where('is_published', 1)->first();
             if ($trip) {
-                $seoData = $trip->seoSetting;
-                $seoFbData = $trip->seoSocialSetting()->whereType('facebook')->first();
-                $seoTwitterData = $trip->seoSocialSetting()->whereType('twitter')->first();
-                $seoData = $seoData ? (new PageSeoSettingResource($seoData))->resolve() : null;
-                $seoFbData = $seoFbData ? (new FrontPageSocialSeoSettingResource($seoFbData))->resolve() : null;
-                $seoTwitterData = $seoTwitterData ? (new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve() : null;
+                $seoMataHeaders = [];
+                $seoMataHeader = $trip->seoSetting;
+                if($seoMataHeader){
+                    $seoMataHeader->socialSettings = $trip->seoSocialSetting;
+                    $mapper = new SeoMapper();
+                    $seoMataHeaders = $mapper->toArray($seoMataHeader);
+                }
+                
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
                 $home_page_url = $this->useAgencyHomePage($agency);
                 $decodedDescription = null;
@@ -131,9 +133,7 @@ class TripFrontController extends Controller
                     'currency' => $currency,
                     'highlight' => $highlight,
                     'navigations' => $agency->navigationMenuProvider(),
-                    'seoData' => $seoData,
-                    'seoFacebook' => $seoFbData,
-                    'seoTwitter' => $seoTwitterData
+                    "seoMataHeaders" => $seoMataHeaders
                 ]);
             } else {
                 abort(404);

@@ -33,8 +33,9 @@ class DestinationController extends Controller
     public function store(DestinationRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
+        $validatedData['agency_id'] = userAgency('id');
         if (!$request->filled('slug')) {
-            $validatedData['slug'] = Str::slugify(TripDestination::class, $validatedData['name']);
+            $validatedData['slug'] = Str::slugify(TripDestination::class, $validatedData['name']);            
         }
 //        $validatedData['slug'] = Str::slugify(TripDestination::class, $validatedData['name']);
 
@@ -79,6 +80,7 @@ class DestinationController extends Controller
     public function update(DestinationRequest $request, string $slug): JsonResponse
     {
         $validatedData = $request->validated();
+        $validatedData['agency_id'] = userAgency('id');
         $destination = TripDestination::whereSlug($slug)->whereUserId(auth()->id())->first();
 
         $userDestinationSlugs = TripDestination::where('user_id', auth()->id())->whereNot('id', $destination->id)->pluck('slug')->toArray();

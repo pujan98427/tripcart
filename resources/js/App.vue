@@ -3,9 +3,11 @@ import { useGalleryStore } from "@/store/gallery.store.ts";
 import { onMounted, ref } from "vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import { useAccountStore } from "@/store/account.store.ts";
 
 const authStore = useAuthStore();
 const galleryStore = useGalleryStore();
+const accountStore = useAccountStore();
 const loading = ref(false);
 async function init() {
     loading.value = true;
@@ -13,6 +15,7 @@ async function init() {
     loading.value = false;
     if (authStore.isAuthenticated) {
         await galleryStore.dispatchGetGalleryImages();
+        accountStore.dispatchGetAgencyProfile();
     }
 }
 
@@ -32,10 +35,11 @@ onMounted(() => {
 <style lang="scss" scoped>
 .fade-enter-active,
 .face-leave-active {
-    transition: opacity 0.5s ease;
+  transition: opacity 0.5s ease;
 }
+
 .fade-enter-from,
 .fade-leave-to {
-    @apply opacity-0;
+  @apply opacity-0;
 }
 </style>

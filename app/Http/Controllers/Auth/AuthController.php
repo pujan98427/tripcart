@@ -31,6 +31,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Password;
 use App\Http\Controllers\Controller;
+use App\Models\SequenceEntry;
 
 class AuthController extends Controller
 {
@@ -425,6 +426,65 @@ class AuthController extends Controller
 
             return ApiResponse::success([], 'User removed successfully.', 200);
         } catch (ModelNotFoundException | \Exception $exception) {
+            return ApiResponse::error([], $exception->getMessage(), 200);
+        }
+    }
+
+    public function AgencyUsages() : JsonResponse {
+        try{
+            $current_subscription=currentSubscription();
+            if(!$current_subscription){
+                return ApiResponse::error([], 'Subscription not available', 200);
+            }
+            if($current_subscription->is_expired){
+                return ApiResponse::error([], 'Subscription was expired', 200);
+            }else{
+                $space_usages=userAgencyUsages();    
+                if (blank($space_usages)){
+                    return ApiResponse::error([], 'Agency Usages not available', 200);
+                }
+                $email_size = $current_subscription->plan->email_size;
+                $email_used = SequenceEntry::filterByAgency()->count();
+                $email_used_percentage = 0; 
+                if($email_size>0 && $email_used){
+                    $email_used_percentage = round(($email_used/$email_size)*100, 2);
+                }
+                
+                $storage_space = $current_subscription->plan->storage_space;
+                $storage_used = 0;        
+                $storage_used_percentage = 0;        
+                $storage_used_unit = '';        
+                if($space_usages['Gb']>0){
+                    $storage_used = $space_usages['Gb'];
+                    $storage_used_unit = 'GB';
+                    $storage_used_percentage = round(($storage_used/$storage_space)*100, 2);
+                }else if($space_usages['Mb']>0){
+                    $storage_used = $space_usages['Mb'];
+                    $storage_used_percentage = round(($storage_used/($storage_space * 1024))*100, 2);
+                    $storage_used_unit = 'MB';
+                }else if($space_usages['Kb']>0){
+                    $storage_used = $space_usages['Kb'];
+                    $storage_used_percentage = round(($storage_used/($storage_space * 1024 * 1024))*100, 2);
+                    $storage_used_unit = 'KB';
+                }else if($space_usages['Bytes']>0){
+                    $storage_used = $space_usages['Bytes'];
+                    $storage_used_percentage = round(($storage_used/($storage_space * 1024 * 1024 * 1024))*100, 2);
+                    $storage_used_unit = 'Bytes';
+                }
+
+                return ApiResponse::success([
+                    'storage_space'=>$storage_space,
+                    'storage_used'=>$storage_used,
+                    'storage_used_unit'=>$storage_used_unit,
+                    'storage_used_percentage'=>$storage_used_percentage,
+                    'email_size'=>$email_size,
+                    'email_used'=>$email_used,
+                    'email_used_percentage'=>$email_used_percentage,
+                    'current_subscription'=>$current_subscription,
+                ], 'Agency Usages', 200);
+            }
+        }
+        catch (ModelNotFoundException|\Exception $exception){
             return ApiResponse::error([], $exception->getMessage(), 200);
         }
     }

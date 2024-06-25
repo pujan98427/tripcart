@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use App\Http\Resources\PageSeoSetting\PageSeoSettingResource;
 use App\Http\Resources\PageSocialSettingResource\FrontPageSocialSeoSettingResource;
+use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
 use App\Models\DifficultyLevel;
 use App\Models\Trip;
@@ -37,6 +38,7 @@ class Search extends Component
     public $maxPrice = null;
     //seo variables
     public $decodedDescription = null;
+    public $seoMataHeaders = [];
     public $seoData = null;
     public $seoFacebook = null;
     public $seoTwitter = null;
@@ -83,6 +85,7 @@ class Search extends Component
 
         if (!empty($this->destinationSlug)) {
             $destination = TripDestination::query()
+            ->with(["seoSetting","seoSocialSetting.galleries"])
                 ->where(
                     [
                         'slug' => $this->destinationSlug,
@@ -105,16 +108,18 @@ class Search extends Component
             {
                 $this->decodedDescription = $destination && json_decode($destination->description) && json_decode($destination->description)->blocks[0] ? json_decode($destination->description)->blocks[0]->data->text : null;
             }
-            $seo_data = $destination->seoSetting;
-            $seoFbData = $destination->seoSocialSetting()->whereType('facebook')->first();
-            $seoTwitterData = $destination->seoSocialSetting()->whereType('twitter')->first();
-            $this->seoData = $seo_data ? (new PageSeoSettingResource($seo_data))->resolve() : null;
-            $this->seoFacebook = $seoFbData ? (new FrontPageSocialSeoSettingResource($seoFbData))->resolve() : null;
-            $this->seoTwitter = $seoTwitterData ? (new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve() : null;
+
+            $seoMataHeader = $destination->seoSetting;
+            if($seoMataHeader){
+                $seoMataHeader->socialSettings = $destination->seoSocialSetting;
+                $mapper = new SeoMapper();
+                $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
+            }            
         }
 
         if (!empty($this->activitySlug)) {
             $activity = TripActivity::query()
+                ->with(["seoSetting","seoSocialSetting.galleries"])
                 ->where(
                     [
                         'slug' => $this->activitySlug,
@@ -132,12 +137,12 @@ class Search extends Component
             {
                 $this->decodedDescription = $activity && json_decode($activity->description) && json_decode($activity->description)->blocks[0] ? json_decode($activity->description)->blocks[0]->data->text : null;
             }
-            $seo_data = $activity->seoSetting;
-            $seoFbData = $activity->seoSocialSetting()->whereType('facebook')->first();
-            $seoTwitterData = $activity->seoSocialSetting()->whereType('twitter')->first();
-            $this->seoData = $seo_data ? (new PageSeoSettingResource($seo_data))->resolve() : null;
-            $this->seoFacebook = $seoFbData ? (new FrontPageSocialSeoSettingResource($seoFbData))->resolve() : null;
-            $this->seoTwitter = $seoTwitterData ? (new FrontPageSocialSeoSettingResource($seoTwitterData))->resolve() : null;
+            $seoMataHeader = $activity->seoSetting;
+            if($seoMataHeader){
+                $seoMataHeader->socialSettings = $activity->seoSocialSetting;
+                $mapper = new SeoMapper();
+                $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
+            }            
         }
 
 

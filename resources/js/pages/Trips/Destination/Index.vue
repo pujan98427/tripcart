@@ -44,11 +44,10 @@ const authStore = useAuthStore();
 const accountStore = useAccountStore();
 const router = useRouter();
 
-// const newDestinationModal = ref(false);
 
 onMounted(() => {
   fetchDestinations();
-  accountStore.dispatchGetAgencyProfile();
+  // accountStore.dispatchGetAgencyProfile();
   fetchSeo();
 });
 const debounceFn = useDebounceFn(() => {
@@ -208,11 +207,23 @@ function paginationData(pagination_param, page_no) {
   }
 }
 
-const seoData = ref<Array<any>>([]);
+const seoData = ref({
+  detail_title: "Destinations",
+  detail_description: "",
+  slug: "",
+  name: "Destinations",
+  activity: "",
+  description: ""
+});
 const fetchSeo = async (): void => {
   try {
     const response = await getSeoData("destination");
-    seoData.value = response.data.data;
+    for (const [key, value] of Object.entries(response.data.data)) {
+      if (value !== null) {
+        seoData.value[key] = value;
+      }
+    }
+    // seoData.value = response.data.data;
   } catch (error) {
     console.log(error);
   }
@@ -665,7 +676,7 @@ const saveNote = (note) => {
     <Modal
       v-if="showDestinationSetting"
       @closeModal="toggleDestinationSetting"
-      title="Destination"
+      title="Destinations Settings"
     >
       <div class="border-b border-base-30 my-6"></div>
       <div class="space-y-6">

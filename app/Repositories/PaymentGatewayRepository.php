@@ -12,7 +12,7 @@ class PaymentGatewayRepository
 {
     public function findAll(): Collection
     {
-        return PaymentGateway::query()->with('credentialFields.credential')->get();
+        return PaymentGateway::query()->with('credentialFields.credential')->orderBy('sort_order')->get();
     }
 
     /**

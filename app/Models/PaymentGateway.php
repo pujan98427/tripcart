@@ -16,7 +16,9 @@ class PaymentGateway extends Model
     protected $fillable = [
         'name',
         'type',
-        'is_active'
+        'description',
+        'is_active',
+        'sort_order'
     ];
 
     protected $casts = [

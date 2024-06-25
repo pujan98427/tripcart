@@ -81,6 +81,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('list-users', [AuthController::class, 'listAgencyUsers']);
         Route::get('get-user-by-id/{userId}', [AuthController::class, 'getUserById']);
         Route::post('delete-agency-user', [AuthController::class, 'deleteAgencyUser']);
+        Route::post('agency-usages', [AuthController::class, 'AgencyUsages']);
     });
 
     Route::prefix('travel')->group(function () {
@@ -299,6 +300,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
     Route::prefix('features')->group(function () {
         Route::get('/', [FeatureController::class, 'index']);
+        Route::get('/feature-with-redirection', [FeatureRedirectionController::class, 'index']);
         Route::post('/', [FeatureController::class, 'store']);
         Route::post('/status', [FeatureController::class, 'updateStatus']);
         Route::post('/redirection/multi-delete', [FeatureRedirectionController::class, 'multiDelete']);

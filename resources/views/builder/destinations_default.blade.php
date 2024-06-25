@@ -24,7 +24,7 @@
                     @if ($destination->defaultImage)
                     <a  href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}">
                         <img
-                            src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
+                            src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
                             class="rounded-lg md:aspect-square m-auto object-cover"
                         />

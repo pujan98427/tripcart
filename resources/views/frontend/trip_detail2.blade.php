@@ -3,50 +3,7 @@
     {{ ucwords($tripTitle) }} | Trip Details
 @endsection
 @section('meta')
-    <link rel="canonical" href="{{ url()->current() }}" />
-    @if ($seoData)
-        <meta name="robots"
-              content="{{ $seoData['index']?' index ':'' }}{{ $seoData['no_index']?' noindex ':'' }}{{ $seoData['no_follow']?' nofollow ':'' }}{{ $seoData['no_image_index']?' noimageindex ':'' }}{{ $seoData['no_snippet']?' nosnippet ':'' }}{{ $seoData['no_archive']?' noarchive ':'' }}">
-        <meta name="title" content="{{ $seoData['title'] }}" />
-        <meta name="description"
-              content="{{ $seoData['description'] }}">
-        <meta property="og:locale" content="en_US">
-        <meta property="og:type" content="website">
-    @else
-        <meta name="robots" content="follow index">
-        <meta name="title" content="{{ $tripTitle }}">
-        <meta name="description" content="{{ strip_tags(html_entity_decode($decodedtripDescription))}}">
-    @endif
-    @if ($seoFacebook)
-        <meta property="og:title" content="{{ $seoFacebook['title'] }}">
-        <meta property="og:description"
-              content="{{ $seoFacebook['description'] }}">
-        <meta property="og:site_name" content="{{ env('APP_NAME') }}">
-        <meta property="og:image" content="{{$seoFacebook['image'] }}">
-    @else
-        <meta property="og:title" content="{{ $tripTitle }}">
-        <meta name="og:description" content="{{ strip_tags(html_entity_decode($decodedtripDescription))}}">
-        <meta property="og:site_name" content="{{ env('APP_NAME') }}">
-        @if ($galleries->count()>0)
-            <meta property="og:image" content="{{$galleries->first()['image'] }}">
-        @endif
-    @endif
-    @if ($seoTwitter)
-        <meta property="twitter:card" content="summary_large_image">
-        <meta property="twitter:url" content="{{ url('/') }}">
-        <meta property="twitter:title" content="{{ $seoTwitter['title'] }}">
-        <meta property="twitter:description"
-              content="{{ $seoTwitter['description'] }}">
-        <meta property="twitter:image" content="{{ $seoTwitter['image'] }}">
-    @else
-        <meta property="twitter:card" content="summary_large_image">
-        <meta property="twitter:url" content="{{ url('/') }}">
-        <meta property="twitter:title" content="{{ $tripTitle }}">
-        <meta name="twitter:description" content="{{ strip_tags(html_entity_decode($decodedtripDescription))}}">
-        @if ($galleries->count()>0)
-            <meta property="twitter:image" content="{{$galleries->first()['image'] }}">
-        @endif
-    @endif
+    @include('frontend.partials.meta-headers')
 @endsection
 @section('content')
     @livewire('header', ['navigations' => $navigations])

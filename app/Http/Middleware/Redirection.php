@@ -18,12 +18,16 @@ class Redirection
     {
         $requestUrl = $request->url();
 
+        if(!str_ends_with($requestUrl, '/')){
+            $requestUrl .= '/';
+        }
+
         $agency = agency();
 
         if($agency){
-            $feature = Feature::where('agency_id', $agency->id)->first();
+            $feature = Feature::where('agency_id', $agency->id)->with('redirections')->first();
             if($feature && $feature->is_redirection_enabled){
-                $redirectToUrl = $feature->redirections()->where('from', $requestUrl)->first();
+                $redirectToUrl = $feature->redirections->where('from', $requestUrl)->first();
                 $redirectStatus = $redirectToUrl && $redirectToUrl->type ? json_decode($redirectToUrl->type) : 301;
                 if($redirectToUrl){
                     return redirect($redirectToUrl->to, $redirectStatus->value);

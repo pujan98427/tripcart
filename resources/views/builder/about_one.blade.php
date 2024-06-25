@@ -69,7 +69,7 @@ alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value
                 {{ $layout_settings && $layout_settings[3] && $layout_settings[3]->value ? $layout_settings[3]->value : "Unleashing the Power of Your Wanderlust" }}
             </h2>
             <div
-                class="space-y-6 mt-6 text-[clamp(16px,45.07vw,_var(--descriptionFontSize))]"
+                class="space-y-6 mt-6 text-[clamp(16px,5vw,_var(--descriptionFontSize))]"
             >
                 @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                     <p>{{ $layout_settings[4]->value }}</p>

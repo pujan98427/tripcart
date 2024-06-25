@@ -1,5 +1,7 @@
 @extends('layouts.master')
-
+@section('meta')
+    @include('frontend.partials.meta-headers')
+@endsection
 <style>
     :root {
         --section-spacing: 40px 0 0 0;
