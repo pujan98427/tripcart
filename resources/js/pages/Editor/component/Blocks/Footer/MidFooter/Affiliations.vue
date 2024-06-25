@@ -10,9 +10,9 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 });
 </script>
 <template>
-        <div class="flex items-center gap-4" v-if="props.affiliations">
+        <div class="flex items-center gap-4 " v-if="props.affiliations">
             <figure :class="props.imageSize"  v-for="(affiliation, affiliationindex) in props.affiliations" :key="affiliationindex">
-                <a :href="affiliation[2].value?affiliation[2].value:'#'" target="_blank">
+                <a class="inline-block" :href="affiliation[2].value?affiliation[2].value:'#'" target="_blank">
                     <img :src="affiliation[0].value?affiliation[0].value.path:null" :alt="affiliation[1].value">
                 </a>
             </figure>

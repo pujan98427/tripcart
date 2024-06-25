@@ -1,11 +1,13 @@
 <script lang="ts" setup>
+import { onMounted, ref } from "vue";
 import EmailSvg from "@/svgs/EmailSvg.vue";
 import PhoneSvg from "@/svgs/PhoneSvg.vue";
 import Navigation from "@/pages/Editor/component/Blocks/Footer/MidFooter/Navigation.vue";
 import Recommendations from "@/pages/Editor/component/Blocks/Footer/MidFooter/Recommendations.vue";
 import Affiliations from "@/pages/Editor/component/Blocks/Footer/MidFooter/Affiliations.vue";
 import FollowUs from "@/pages/Editor/component/Blocks/Footer/MidFooter/FollowUs.vue";
-import { onMounted, ref } from "vue";
+import { useBuilderStore } from "@/store/useBuilderStore.js";
+const builderStore = useBuilderStore();
 
 interface PropsInterface {
     name: string;
@@ -49,7 +51,7 @@ const hexToRgb = (hex: string) => {
             --logoMaxWidth: {{ props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:'120' }}px;
         }
     </component>
-    <div class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer">
+    <div class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer relative">
 
         <div class="py-10 border-y  border-white/[0.08]">
             <div class="container-1320 mx-auto">
@@ -123,27 +125,28 @@ const hexToRgb = (hex: string) => {
                     />
                 </div>
         </div>
-            <div class="py-10 border-y  border-white/80">
+            <div class="py-10 border-y  border-white/[0.08]">
                 <div class="container-1320 mx-auto ">
-                  
+               
 
-                    <div class="flex items-center justify-between gap-6 ">
+                    <div class="flex items-center  gap-6 ">
                         <!-- //recommended -->
-                        <div class="flex items-center  gap-1.5 ">
+                        <div class="flex items-center  gap-1.5 flex-1 ">
                             
-                            <label for="" class="text-sm max-w-[100px] w-full">{{ props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null }}:</label>
+                            <div for="" class="text-sm  basis-[129px] w-full"> {{ props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null }}:</div>
                             <Affiliations 
-                                :affiliation_label="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null"
-                                :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
-                                 :imageSize="'basis-7'"
+                               :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
+                                class="flex-1"
+                                :imageSize="'basis-7'"
                                 />
                         </div>
                         <!-- Affiliated With: -->
-                        <div class="flex items-center justify-end gap-1.5 ">
-                            <label for="" class="text-sm max-w-[100px] w-full">{{ props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1]?props.layout_settings[9].fields[1].value:null }}:</label>
-                            <FollowUs v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[0] && props.layout_settings[9].fields[0].value==true"
-                            
-                            />
+                        <div class="flex items-center  gap-1.5 justify-end flex-1" v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[0] && props.layout_settings[9].fields[0].value==true">
+                            <div for="" class="text-sm ">{{ props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1]?props.layout_settings[9].fields[1].value:null }}:</div>
+                            <FollowUs   
+                        :social_icons="(builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].value)?builderStore.userBlockLayouts[0].layout_settings[10].value:null" 
+                        :urls="(builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].url)?builderStore.userBlockLayouts[0].layout_settings[10].url:null"
+                    />
                         </div>
                     
                     </div>

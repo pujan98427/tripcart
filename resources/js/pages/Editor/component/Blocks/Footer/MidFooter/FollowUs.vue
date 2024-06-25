@@ -8,13 +8,11 @@ import FacebookSvgVue from "@/svgs/FacebookSvg.vue";
 import InstagramSvgVue from "@/svgs/InstagramSvg.vue";
 
 interface PropsInterface {
-    follow_label: string|null;
     social_icons: Array<string>;
     urls: Array<string>;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
-
     social_icons: [],
     urls: [],
 });

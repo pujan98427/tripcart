@@ -49,7 +49,7 @@ const hexToRgb = (hex: string) => {
             --logoMaxWidth: {{ props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:'120' }}px;
         }
     </component>
-    <div class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer">
+    <div class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer relative">
         <div class="container-1320 mx-auto">
             <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16">
                 <!-- column 1 -->
@@ -112,9 +112,9 @@ const hexToRgb = (hex: string) => {
         </div>
         <div class="py-10 border-y  border-white/[0.08]">
             <div class=" container-1320 mx-auto">
-                <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(260px,_1fr))]">
+                <div class="flex gap-7 item-center justify-between">
                     <!-- //recommended -->
-                    <div class="space-y-6">
+                    <div class="space-y-6 flex-1">
                         <label for="" class="text-2xl font-semibold">{{ props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null }}:</label>
                         <Recommendations 
                             :recommendation_label="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null"
@@ -123,7 +123,7 @@ const hexToRgb = (hex: string) => {
                         />
                     </div>
                      <!-- Affiliated With: -->
-                     <div class="space-y-6">
+                     <div class="space-y-6 flex-1">
                         <label for="" class="text-2xl font-semibold">{{ props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null }}:</label>
                         <Affiliations 
                             
@@ -132,8 +132,8 @@ const hexToRgb = (hex: string) => {
                         />
                     </div>
                     <!-- Follow Us: -->
-                    <div class="space-y-6" v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[0] && props.layout_settings[9].fields[0].value==true">
-                        <label for="" class="text-2xl font-semibold">{{ props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null }}:</label>
+                    <div class="space-y-6 " v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[0] && props.layout_settings[9].fields[0].value==true">
+                        <label for="" class="text-2xl font-semibold">{{ props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1]?props.layout_settings[9].fields[1].value:null }}:</label>
                         <FollowUs 
                         :social_icons="(builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].value)?builderStore.userBlockLayouts[0].layout_settings[10].value:null" 
                         :urls="(builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].url)?builderStore.userBlockLayouts[0].layout_settings[10].url:null"
