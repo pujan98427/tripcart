@@ -1,33 +1,35 @@
-import { useAuthStore } from "@/store/useAuthStore";
-import { useRoute, useRouter } from "vue-router";
+import { useRouter } from "vue-router";
 
 export default function useAuthHelper() {
     const router = useRouter();
-    const location = useRoute();
 
-    const authStore = useAuthStore();
+    const redirectIfAuthenticated = async () => {
+        const isAuthenticated = JSON.parse(localStorage.getItem("isAuthenticated"));
+        const isVerified = JSON.parse(localStorage.getItem("isVerified"));
+        const isAgencyConfigured = JSON.parse(localStorage.getItem("isAgencyConfigured"));
 
-    const redirectIfAuthenticated = () => {
-        if (!authStore.isVerified) {
-            return router.push({
-                name: "verify-email",
-            });
+        /*
+         * redirect to Dashboard if
+         * user is authenticated, email is verified, agency is configured
+         */
+        if (isAuthenticated && isVerified && isAgencyConfigured) {
+            router.push({ name: "dashboard", });
         }
 
-        if (!authStore.isAgencyConfigured) {
-            return router.push({
-                name: "agency-details",
-            });
+        /*
+         * redirect to Verify Email page if
+         * user is authenticated, email is not verified
+         */
+        if (isAuthenticated && !isVerified) {
+            router.push({ name: "verify-email", });
         }
 
-        if (authStore.isVerified && authStore.isAgencyConfigured && authStore.isAuthenticated) {
-            if (location.query.redirect) {
-                return router.push({path:location.query.redirect});
-            }else{
-                return router.push({
-                    name: "dashboard",
-                });
-            }
+        /*
+        * redirect to Agency Details page if
+        * user is authenticated, email is verified and agency is not configured
+        */
+        if (isAuthenticated && isVerified && !isAgencyConfigured) {
+            router.push({ name: "agency-details", });
         }
     };
 
