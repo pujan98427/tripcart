@@ -1,4 +1,4 @@
-<div class="flex items-center gap-2 ">
+<div class="flex items-center flex-wrap gap-2 ">
     @foreach ($social_icons as $social_icon)
         @php
             $icon = [

@@ -40,7 +40,7 @@ const getComponent = (icon: string) => {
 
 <template>
 
-        <div class="flex items-center   gap-2 ">
+        <div class="flex items-center flex-wrap  gap-2 ">
             <figure class="basis-7"  v-for="(icon,index) in props.social_icons" :key="index">
                 <a
                  class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
