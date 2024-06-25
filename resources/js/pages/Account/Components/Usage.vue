@@ -34,7 +34,7 @@ async function fetchAgencyUsages(){
                 console.log(parElement.querySelector(".usageValue"));
                 parElement.querySelector(".progressBar").style.transform =
                     `rotate(${rotation}deg)`;
-            }, 500);
+            }, 100);
         });
     }
 }
