@@ -1,4 +1,4 @@
-<footer class="footer m-[var(--section-spacing)]">
+<div class="footer m-[var(--section-spacing)]">
     <div
         class="bg-[rgb(var(--bg-color))] text-center md:text-left py-6 px-4 text-[rgb(var(--footer-text-color))]"
         style="
@@ -32,7 +32,7 @@
             {{ $style_settings[2]->value }}
         </style>
     @endif
-</footer>
+</div>
 @push("scripts")
     <script>
         const injectFooterHeight = {

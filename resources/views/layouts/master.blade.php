@@ -23,7 +23,11 @@
             @yield('content')
         </div>
         @livewire("scroll-to-top")
-        @livewire("footer")
+        <footer>
+            @livewire("top-footer")
+            @livewire("mid-footer")
+            @livewire("footer")
+        </footer>
         @livewireScripts
         @stack("scripts")
         @livewire("custom_script_footer")

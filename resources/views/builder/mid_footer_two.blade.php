@@ -1,4 +1,3 @@
-@vite('resources/scss/font-awesome.scss')
 <style>
     .mid-footer{
             --footerTextColor: {{ $footerTextColor }};
