@@ -16,6 +16,7 @@ use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Cache;
 use App\Models\TripHighlight;
+use App\Services\InitialResourceCreatorService;
 
 class AgencyController extends Controller
 {
@@ -53,6 +54,7 @@ class AgencyController extends Controller
         // add agencyId to user
         $authUser->agency_id = $agency->id;
         $authUser->save();
+        InitialResourceCreatorService::initialResourceCreate($authUser,$agency);
         $this->createTermsConditionPage($agency);
         return ApiResponse::noContent();
     }
