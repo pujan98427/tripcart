@@ -23,7 +23,7 @@
             @yield('content')
         </div>
         @livewire("scroll-to-top")
-        <footer>
+        <footer class="footer m-[var(--section-spacing)]">
             @livewire("footer")
         </footer>
         @livewireScripts
