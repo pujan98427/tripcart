@@ -12,7 +12,9 @@ import LineChart from "@/chart/LineChart.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 
+import useAuthHelper from "@/composables/useAuthHelper";
 
+const { redirectIfAuthenticated } = useAuthHelper();
 const chartBookings = ref([]);
 const chartRevenues = ref([]);
 const chartBookingLabels = ref([]);
@@ -62,6 +64,7 @@ const fetchData = async () => {
 };
 // onMounted get data from api
 onMounted(() => {
+    redirectIfAuthenticated();
     fetchData();
 });
 
@@ -420,7 +423,7 @@ async function handleDateFilter(date, type) {
                                                 Total Cost
                                             </th>
                                             <th
-                                                class="px-6 py-3 text-base-70 font-medium text-sm"  
+                                                class="px-6 py-3 text-base-70 font-medium text-sm"
                                             ></th>
                                         </tr>
                                         </thead>

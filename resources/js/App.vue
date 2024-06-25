@@ -1,14 +1,18 @@
 <script setup lang="ts">
 import { useGalleryStore } from "@/store/gallery.store.ts";
-import { onMounted } from "vue";
+import { onMounted, ref } from "vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 const authStore = useAuthStore();
 const galleryStore = useGalleryStore();
-
-function init() {
+const loading = ref(false);
+async function init() {
+    loading.value = true;
+    await authStore.fetchUser();
+    loading.value = false;
     if (authStore.isAuthenticated) {
-        galleryStore.dispatchGetGalleryImages();
+        await galleryStore.dispatchGetGalleryImages();
     }
 }
 
@@ -20,7 +24,8 @@ onMounted(() => {
 <template>
     <router-view v-slot="{ Component }">
         <transition>
-            <component :is="Component" />
+            <component v-if="!loading" :is="Component" />
+            <div class="flex items-center justify-center min-h-screen" v-else><spinner-svg1/></div>
         </transition>
     </router-view>
 </template>

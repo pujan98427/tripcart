@@ -186,13 +186,9 @@ class AgencyController extends Controller
     public function getTripHighlight()
     {
         /*
-         * Auth user
+         * Auth user & Agency
          */
         $authUser = auth()->user();
-
-        /*
-         * Agency
-         */
         $agency = $authUser->agency;
 
         /*
@@ -211,7 +207,8 @@ class AgencyController extends Controller
             /*
              * Auth user Agency
              */
-            $agency = auth()->user()->agency;
+            $authUser = auth()->user();
+            $agency = $authUser->agency;
 
             $highlight = TripHighlight::where('agency_id', $agency->id)->first();
             if (!$highlight) {
