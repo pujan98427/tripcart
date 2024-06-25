@@ -56,8 +56,8 @@ class MidFooter extends Component
             $query->where('identifier','like', '%mid_footer%');
         })
         ->first() : null;
-        $this->pageToRender = $userPageBlock? $userPageBlock->blockLayout->identifier:'footer_default';
-        $settings = $userPageBlock->settings?json_decode($userPageBlock->settings):null;
+        $this->pageToRender = $userPageBlock? $userPageBlock->blockLayout->identifier:'mid_footer_default';
+        $settings = $userPageBlock && $userPageBlock->settings?json_decode($userPageBlock->settings):null;
         $this->layout_settings = $settings?$settings[0]->layout_settings:null;
         $this->style_settings = $settings?$settings[1]->style_settings:null;
         $this->componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock? $userPageBlock->id:'108812')));
