@@ -101,7 +101,7 @@ const hexToRgb = (hex: string) => {
                                         :class="`fas fa-${field && field[0].value ?field[0].value:'phone-volume'}`"
                                     ></i>
                                 </span>
-                                <p><a :href="field && field[2].value? field[2].value:'#'">{{ field && field[1].value ?field[1].value:'' }}</a></p>
+                                <a :href="field && field[2].value? field[2].value:'#'">{{ field && field[1].value ?field[1].value:'' }}</a>
                             </div>
                         </div>
                         
