@@ -10,10 +10,10 @@ class InitialResourceCreatorService
     public static function initialResourceCreate($user,$agency): void
     {
         static::createDestination($user,$agency);
-        static::createActivity($user);
+        static::createActivity($user,$agency);
         static::createSeo($user,$agency);
         static::createTripInfo($user);
-        static::createDifficultyLevel($user);
+        static::createDifficultyLevel($user,$agency);
         static::createDefaultEmailTemplate($user);
     }
 
@@ -34,10 +34,11 @@ class InitialResourceCreatorService
         return;
     }
 
-    public static function createActivity($user): void
+    public static function createActivity($user, $agency): void
     {
         $globalActivities = [
             [
+                'agency_id' => $agency->id,
                 'name' => 'Mountaineering',
                 'slug' => 'mountaineering',
                 'is_active' => 1
@@ -81,22 +82,25 @@ class InitialResourceCreatorService
         return;
     }
 
-    public static function createDifficultyLevel($user): void
+    public static function createDifficultyLevel($user, $agency): void
     {
         $globalDifficultyLevels = [
             [
+                'agency_id' => $agency->id,
                 'title' => 'Easy',
                 'slug' => 'easy',
                 'icon' => 'Easy',
                 'description' => "The tour is easy and suitable for everyone, including children and older people. It does not require any skills in mountain climbing or traversing difficult terrain."
             ],
             [
+                'agency_id' => $agency->id,
                 'title' => 'Medium',
                 'slug' => 'medium',
                 'icon' => 'Medium',
                 'description' => "You need to have good physical condition and be in top form. You’ll also require the right clothes for weather conditions and food items such as snacks or lunch breaks from your hiking adventure; water is essential too! This type of activity takes time, so ensure you’re physically able to get enough rest before starting any tours."
             ],
             [
+                'agency_id' => $agency->id,
                 'title' => 'Hard',
                 'slug' => 'hard',
                 'icon' => 'Hard',
