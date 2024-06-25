@@ -27,6 +27,12 @@ import {
     ClientsAndPartnersDefaultComponent,
     TourPackagesOneComponent,
     TourPackagesTwoComponent,
+    TopFooterDefaultComponent,
+    TopFooterOneComponent,
+    TopFooterTwoComponent,
+    MidFooterDefaultComponent,
+    MidFooterOneComponent,
+    MidFooterTwoComponent,
     pascalCase,
 } from "../Editor/helpers/builderBlockImporter";
 import { FacebookLoader } from "vue-content-loader";
@@ -57,6 +63,12 @@ export default {
         BlogOneComponent,
         TourPackagesOneComponent,
         TourPackagesTwoComponent,
+        TopFooterDefaultComponent,
+        TopFooterOneComponent,
+        TopFooterTwoComponent,
+        MidFooterDefaultComponent,
+        MidFooterOneComponent,
+        MidFooterTwoComponent,
     },
     methods: {
         getBlockComponent(blockCode) {
@@ -113,6 +125,8 @@ const repeatorImage = ref(false);
 const imageIndex = ref(0);
 const secondaryImage = ref(false);
 const repeatorIndex = ref(0);
+const blockIndex = ref(0);
+const isFieldSet = ref(false);
 
 function handleCustomizer() {
     toggleCustomizer.value = !toggleCustomizer.value;
@@ -537,7 +551,7 @@ const styles = reactive<Styles>({
                 type: "",
                 text: "",
                 unit: "px",
-                value: 24,
+                value: 16,
             },
         },
         heading_font: {
@@ -830,21 +844,27 @@ watch(globalSettings, (newData) => {
 
 function selectThisImage(image) {
     if (repeatorImage.value == true) {
-        builderStore.activeTab.layout_settings[1].features[
-            repeatorIndex.value
-        ][0].value = image;
+        if(isFieldSet.value == true){
+            builderStore.activeTab.layout_settings[blockIndex.value].fields[1].features[repeatorIndex.value][0].value = image;
+        }else{
+            builderStore.activeTab.layout_settings[1].features[
+                repeatorIndex.value
+            ][0].value = image;
+        }
     } else {
         builderStore.activeTab.layout_settings[imageIndex.value].options.image.value =
             image;
     }
 }
 
-const openAsideImageGallery = (repeator_image,image_index,secondary_image,repeator_index) => {
+const openAsideImageGallery = (repeator_image,image_index,secondary_image,repeator_index,block_index,is_fieldset) => {
     clickedImage.value = null;
     repeatorImage.value = repeator_image?repeator_image.value:false;
     imageIndex.value = image_index?image_index.value:0;
     secondaryImage.value = secondary_image?secondary_image.value:false;
     repeatorIndex.value = repeator_index?repeator_index.value:0;
+    blockIndex.value = block_index?block_index:0;
+    isFieldSet.value = is_fieldset?is_fieldset:false;
     asideFeature.value.openDialog();
 };
 
@@ -1042,7 +1062,7 @@ function seoSelectThisImage(image: Image, socialType = null) {
                             <transition name="slide-up" appear>
                                 <editor-selection
                                     v-if="
-                                        userBlockLayout.block_type !== 'footer'
+                                        userBlockLayout.block_name !== 'Footer'
                                     "
                                     :block-layout-count="
                                         userBlockLayout.block_layout_count
