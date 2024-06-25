@@ -29,9 +29,8 @@ class TripCloneController extends Controller
 
 
             if ($trip->galleries->count()) {
-                $galleries = $trip->galleries->sortBy(function ($gallery) {
-                    return strtotime($gallery->created_at);
-                });
+//               sort galleries by created_at and id
+                $galleries = $trip->galleries->sortBy("created_at")->sortBy("id");
 
                 foreach ($galleries as $gallery) {
                     GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $gallery->id, 'galleryable_id' => $newTrip->id, 'galleryable_type' => Trip::class]);
