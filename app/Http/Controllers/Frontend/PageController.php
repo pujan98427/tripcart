@@ -80,7 +80,7 @@ class PageController extends Controller
             ->with(["parent:id,slug,title"])
             ->whereSlug($slug)
             ->whereUserId($agency->user_id)
-            ->where('agency_id', userAgency('id'))
+            ->where('agency_id', agency('id'))
             ->wherePublished(true)
             ->first();
 

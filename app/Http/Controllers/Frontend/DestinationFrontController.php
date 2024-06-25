@@ -124,7 +124,7 @@ class DestinationFrontController extends Controller
             unset($destinations['']);
         }
         //all activities name in filter
-        $activities = TripActivity::whereUserId($agency->user->id)->where('agency_id', userAgency('id'))->withCount('trips')->get();
+        $activities = TripActivity::whereUserId($agency->user->id)->where('agency_id', agency('id'))->withCount('trips')->get();
         //all difficulty level in filter
         $difficulty_levels = DifficultyLevel::whereUserId($agency->user->id)->where('agency_id', $agency->id)->withCount('trips')->get();
         //search trips based on the filter parameters
@@ -160,7 +160,7 @@ class DestinationFrontController extends Controller
                     ['url' => "#", 'label' => $activity->name],
                 ];
                 return view('frontend.activities.show', ['activity' => $activity, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
-            } elseif ($activity = TripActivity::whereSlug($destintation_slug)->whereUserId($agency->user->id)->where('agency_id', userAgency('id'))->first()) {
+            } elseif ($activity = TripActivity::whereSlug($destintation_slug)->whereUserId($agency->user->id)->where('agency_id', agency('id'))->first()) {
                 $activity    = new ActivityIndexResource($activity);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
@@ -189,7 +189,7 @@ class DestinationFrontController extends Controller
             unset($destinations['']);
         }
         //all activities name in filter
-        $activities = TripActivity::whereUserId($agency->user->id)->where('agency_id', userAgency('id'))->withCount('trips')->get();
+        $activities = TripActivity::whereUserId($agency->user->id)->where('agency_id', agency('id'))->withCount('trips')->get();
         //all difficulty level in filter
         $difficulty_levels = DifficultyLevel::whereUserId($agency->user->id)->where('agency_id', $agency->id)->withCount('trips')->get();
         //search trips based on the filter parameters
@@ -225,7 +225,7 @@ class DestinationFrontController extends Controller
                     ['url' => "#", 'label' => $activity->name],
                 ];
                 return view('frontend.activities.show', ['activity' => $activity, 'breadcrumbs' => $breadcrumbs, 'breadcrumb_settings' => $breadcrumb_settings, 'destinations' => $destinations, 'activities' => $activities, 'difficulty_levels' => $difficulty_levels]);
-            } elseif ($activity = TripActivity::whereSlug($destintation_slug)->whereUserId($agency->user->id)->where('agency_id', userAgency('id'))->first()) {
+            } elseif ($activity = TripActivity::whereSlug($destintation_slug)->whereUserId($agency->user->id)->where('agency_id', agency('id'))->first()) {
                 $activity    = new ActivityIndexResource($activity);
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
