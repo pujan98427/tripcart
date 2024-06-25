@@ -351,8 +351,8 @@ class BlockSeeder extends Seeder
                             "type"=>"color_picker",
                             "text" => "Background Color",
                             "name"=>"background_color",
-                            "value"=>"#101F37",
-                            "default"=>"#101F37",
+                            "value"=>"#101011",
+                            "default"=>"#101011",
                             "classes"=>'py-3',
                         ],
                         [
@@ -1430,7 +1430,7 @@ class BlockSeeder extends Seeder
                                             [
                                                 "type"=>"image_picker",
                                                 "name"=>"brand_logo",
-                                                "text" => "Logo",
+                                                "text" => "Affiliation Logo",
                                                 "value" => null,
                                                 "classes"=>'my-2',
                                             ],
@@ -1476,7 +1476,7 @@ class BlockSeeder extends Seeder
                                             [
                                                 "type"=>"image_picker",
                                                 "name"=>"brand_logo",
-                                                "text" => "Logo",
+                                                "text" => "Recommendation Logo",
                                                 "value" => null,
                                                 "classes"=>'my-2',
                                             ],
@@ -1508,8 +1508,8 @@ class BlockSeeder extends Seeder
                             "type"=>"color_picker",
                             "text" => "Background Color",
                             "name"=>"background_color",
-                            "value"=>"#101F37",
-                            "default"=>"#101F37",
+                            "value"=>"#101011",
+                            "default"=>"#101011",
                             "classes"=>'py-3',
                         ],
                         [

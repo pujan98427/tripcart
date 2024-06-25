@@ -1461,7 +1461,8 @@ function removeImage(block) {
                                                                                                     .value
                                                                                                     .path
                                                                                             "
-                                                                                        class="rounded-lg w-full h-full object-cover"
+                                                                                        class="rounded-lg object-cover"
+                                                                                        :class="fieldset.text=='Affiliation Logo' || fieldset.text =='Recommendation Logo' ?'':'w-full h-full'"
                                                                                     />
                                                                                 </div>
                                                                                 <div
@@ -1731,6 +1732,19 @@ function removeImage(block) {
                                                     v-model="field.value"
                                                     placeholder="Enter text here"
                                                     type="text"
+                                                    :name="field.name"
+                                                />
+                                            </fieldset>
+                                        </div>
+                                        <div class="" v-if="field.type == 'url'">
+                                            <label class="text-sm block font-medium">
+                                                {{ field.text }} 
+                                            </label>
+                                            <fieldset class="mt-1.5">
+                                                <Input
+                                                    v-model="field.value"
+                                                    placeholder="Enter text here"
+                                                    type="url"
                                                     :name="field.name"
                                                 />
                                             </fieldset>
