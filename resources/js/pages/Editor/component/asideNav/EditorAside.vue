@@ -1000,7 +1000,7 @@ function removeImage(block) {
                                                     >
                                                 </div>
                                                 <span
-                                                    class="absolute top-1 right-0 flex items-center gap-4"
+                                                    class="absolute top-0.5 right-0 flex items-center gap-4 bg-white pl-2"
                                                 >
                                                     <button
                                                         class="inline-block text-base-70 hover:text-primary-100 cursor-pointer"

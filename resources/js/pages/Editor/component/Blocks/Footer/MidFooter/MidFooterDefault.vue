@@ -112,7 +112,7 @@ const hexToRgb = (hex: string) => {
         </div>
         <div class="py-10 border-y  border-white/[0.08]">
             <div class=" container-1320 mx-auto">
-                <div class="flex gap-7 item-center justify-between">
+                <div class="flex gap-7 item-center justify-between flex-wrap tablet-md:flex-nowrap">
                     <!-- //recommended -->
                     <div class="space-y-6 flex-1">
                         <label for="" class="text-2xl font-semibold">{{ props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null }}:</label>
