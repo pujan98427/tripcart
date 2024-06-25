@@ -85,17 +85,17 @@ onBeforeUnmount(() => {
 });
 
 let popupWindow: Window | false = false;
-const authLogin = (provider) => {
+const authLogin = async (provider) => {
     if (popupWindow) {
         popupWindow.close();
     }
     popupWindow = loginWindow();
 
     try{
-        const response = oAuthLogin(provider);
+        const response = await oAuthLogin(provider);
         popupWindow.location.href = response.data.url;
     }catch (error) {
-        popupWindow.close();
+        console.info(error.message);
     }
 };
 const apprehendOAuthSignal = (event) => {
