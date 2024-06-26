@@ -84,7 +84,7 @@
         <div class=" container-1320 mx-auto">
             <div class="flex gap-7 item-center justify-between flex-wrap tablet-md:flex-nowrap">
                 <!-- //recommended -->
-                <div class="space-y-6 ">
+                <div class="space-y-6 md:max-w-[429px]">
                     <label for="" class="text-2xl font-semibold">{{ $layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0]?$layout_settings[11]->fields[0]->value:null }}:</label>
                     <livewire:footer.recommendations
                         :recommendations="$layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1]?$layout_settings[11]->fields[1]->features:null"
@@ -92,7 +92,7 @@
                     />
                 </div>
                  <!-- Affiliated With: -->
-                 <div class="space-y-6 ">
+                 <div class="space-y-6 md:max-w-[223px]">
                     <label for="" class="text-2xl font-semibold">{{ $layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0]?$layout_settings[10]->fields[0]->value:null }}:</label>
                     <livewire:footer.affiliations
                         :affiliations="$layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1]?$layout_settings[10]->fields[1]->features:null"

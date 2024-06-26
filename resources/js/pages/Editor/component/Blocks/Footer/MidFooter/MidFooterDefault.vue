@@ -114,7 +114,7 @@ const hexToRgb = (hex: string) => {
             <div class=" container-1320 mx-auto">
                 <div class="flex gap-7 item-center justify-between flex-wrap tablet-md:flex-nowrap">
                     <!-- //recommended -->
-                    <div class="space-y-6 flex-1">
+                    <div class="space-y-6 md:max-w-[429px]">
                         <label for="" class="text-2xl font-semibold">{{ props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null }}:</label>
                         <Recommendations 
                             :recommendation_label="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null"
@@ -123,7 +123,7 @@ const hexToRgb = (hex: string) => {
                         />
                     </div>
                      <!-- Affiliated With: -->
-                     <div class="space-y-6 flex-1">
+                     <div class="space-y-6 md:max-w-[223px]">
                         <label for="" class="text-2xl font-semibold">{{ props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null }}:</label>
                         <Affiliations 
                             
