@@ -19,7 +19,7 @@
                         <strong>Status:</strong> {{ ucfirst($subscription->payment_status) ?? '' }}
                     </div>
                     <div class="mt-8">
-                        You may review your invoice history at any time by logging in <a href="{{ $dashboardUrl ?? "" }}">to your dashboard</a>.
+                        You may review your invoice history at any time by logging in <a href="{{ userDomain() }}">to your dashboard</a>.
                     </div>
                     <div class="mt-8">
                         Best regards,

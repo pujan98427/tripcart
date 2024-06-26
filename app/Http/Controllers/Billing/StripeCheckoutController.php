@@ -57,15 +57,18 @@ class StripeCheckoutController extends Controller
         }
         $priceKey = "";
         $planID = "";
+        $planName = "";
         $currentDate = Carbon::now();
         if (str_ends_with($planString, 'monthly')) {
             $plan = PaymentPlan::whereMonthlyStripeString($planString)->first();
             $priceKey = $plan->monthly_price_key;
             $planID = $plan->id;
+            $planName = $plan->title;
         } else if (str_ends_with($planString, 'annual')) {
             $plan = PaymentPlan::whereAnnualStripeString($planString)->first();
             $priceKey = $plan->annual_price_key;
             $planID = $plan->id;
+            $planName = $plan->title;
         } else {
             abort(404);
         }
@@ -110,7 +113,7 @@ class StripeCheckoutController extends Controller
                 'proration_behavior' => 'create_prorations',
             ],
             'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
-            'cancel_url' => route('stripe-checkout-error'),
+            'cancel_url' => route('stripe-checkout-error',["plan"=>base64_encode(json_encode(['plan_id' => $planID, 'plan_name'=>$planName,'bill_amount'=>$bills['next_bill_prorated_amount']]))]),
         ]);
         return redirect($session->url);
     }
@@ -166,6 +169,7 @@ class StripeCheckoutController extends Controller
 
     public function error()
     {
+        $this->paymentMailService->subscriptionFailedNotification();
         return view('stripe.error');
     }
 
