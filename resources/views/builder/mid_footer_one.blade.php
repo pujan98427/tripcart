@@ -12,100 +12,106 @@
     </style>
 @endif
 <div  id="userBlockLayout-{{ $componentIndex }}" class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer relative">
-    <div class="container-1320 mx-auto">
-            <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16">
-                <!-- column 1 -->
-                <div class="space-y-6">
-                    @if ($showLogo)
-                        <div class="">
-                            <figure >
-                                <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="/">
-                                    @if ($siteLogo)
-                                        <img
-                                            alt="Logo"
-                                            class="mx-auto "
-                                            src="{{ $siteLogo }}"
-                                        />
-                                    @endif
-                                </a>
-                            </figure>
-                            @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
-                                <p class="mt-2">{{ $layout_settings[3]->value }}</p>
-                            @endif
-                        </div>
+    @if ($layout_settings || $style_settings)
+        <div class="container-1320 mx-auto">
+                <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16">
+                    <!-- column 1 -->
+                    <div class="space-y-6">
+                        @if ($showLogo)
+                            <div class="">
+                                <figure >
+                                    <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="/">
+                                        @if ($siteLogo)
+                                            <img
+                                                alt="Logo"
+                                                class="mx-auto "
+                                                src="{{ $siteLogo }}"
+                                            />
+                                        @endif
+                                    </a>
+                                </figure>
+                                @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
+                                    <p class="mt-2">{{ $layout_settings[3]->value }}</p>
+                                @endif
+                            </div>
+                        @endif
+                        @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->features && count($layout_settings[4]->features) >0)
+                            <div class="space-y-5">
+                                @foreach ($layout_settings[4]->features as $field)
+                                    <div class="flex items-center gap-2 text-sm text-[rgb(var(--footerTextColor))]">
+                                        <span
+                                            class="inline-block align-middle text-[rgb(var(--footerTextColor))]"
+                                        >
+                                            <i
+                                                class="fas fa-{{ $field && $field[0]->value ? $field[0]->value:'phone-volume' }}"
+                                            ></i>
+                                        </span>
+                                        <a href="{{ $field && $field[2]->value? $field[2]->value:'#' }}">{{ $field && $field[1]->value ? $field[1]->value:'' }}</a>
+                                    </div>
+                                @endforeach
+                            </div>
+                        @endif
+                        @if ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[0] && $layout_settings[9]->fields[0]->value==true)
+                            <livewire:footer.followus
+                                :social_icons="$social_icons"
+                                :social_icon_urls="$social_icon_urls"
+                            />
+                        @endif
+                    </div>
+                    <!-- column 2 -->
+                    @if ($navigations_2)
+                        <livewire:footer.navigation
+                            :navigation_title="$navigations_2_title"
+                            :navigations="$navigations_2"
+                        >
                     @endif
-                    @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->features && count($layout_settings[4]->features) >0)
-                        <div class="space-y-5">
-                            @foreach ($layout_settings[4]->features as $field)
-                                <div class="flex items-center gap-2 text-sm text-[rgb(var(--footerTextColor))]">
-                                    <span
-                                        class="inline-block align-middle text-[rgb(var(--footerTextColor))]"
-                                    >
-                                        <i
-                                            class="fas fa-{{ $field && $field[0]->value ? $field[0]->value:'phone-volume' }}"
-                                        ></i>
-                                    </span>
-                                    <a href="{{ $field && $field[2]->value? $field[2]->value:'#' }}">{{ $field && $field[1]->value ? $field[1]->value:'' }}</a>
-                                </div>
-                            @endforeach
-                        </div>
+                    @if ($navigations_3)
+                        <livewire:footer.navigation
+                            :navigation_title="$navigations_3_title"
+                            :navigations="$navigations_3"
+                        >
                     @endif
-                    @if ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[0] && $layout_settings[9]->fields[0]->value==true)
-                        <livewire:footer.followus
-                            :social_icons="$social_icons"
-                            :social_icon_urls="$social_icon_urls"
-                        />
+                    @if ($navigations_4)
+                        <livewire:footer.navigation
+                            :navigation_title="$navigations_4_title"
+                            :navigations="$navigations_4"
+                        >
+                    @endif
+                    @if ($navigations_5)
+                        <livewire:footer.navigation
+                            :navigation_title="$navigations_5_title"
+                            :navigations="$navigations_5"
+                        >
                     @endif
                 </div>
-                <!-- column 2 -->
-                @if ($navigations_2)
-                    <livewire:footer.navigation
-                        :navigation_title="$navigations_2_title"
-                        :navigations="$navigations_2"
-                    >
-                @endif
-                @if ($navigations_3)
-                    <livewire:footer.navigation
-                        :navigation_title="$navigations_3_title"
-                        :navigations="$navigations_3"
-                    >
-                @endif
-                @if ($navigations_4)
-                    <livewire:footer.navigation
-                        :navigation_title="$navigations_4_title"
-                        :navigations="$navigations_4"
-                    >
-                @endif
-                @if ($navigations_5)
-                    <livewire:footer.navigation
-                        :navigation_title="$navigations_5_title"
-                        :navigations="$navigations_5"
-                    >
-                @endif
-            </div>
-    </div>
-    <div class="py-10 border-y  border-white/[0.08]">
-        <div class="container-1320 mx-auto ">
-            <div class="flex items-center justify-between flex-wrap tablet-md:flex-nowrap
-             gap-6 ">
-                <!-- //recommended -->
-                <div class="flex items-center  gap-1.5 tablet-md:flex-1 ">
-                    <div for="" class="text-sm shrink-0  basis-[129px] w-full">{{ $layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0]?$layout_settings[11]->fields[0]->value:null }}:</div>
-                    <livewire:footer.recommendations
-                        :recommendations="$layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1]?$layout_settings[11]->fields[1]->features:null"
-                        class="flex-1"
-                        :imageSize="'basis-[110px]'"
-                    />
-                </div>
-                <!-- Affiliated With: -->
-                <div class="flex items-center  gap-1.5 justify-end tablet-md:flex-1">
-                    <div for="" class="text-sm max-w-[100px] w-full">{{ $layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0]?$layout_settings[10]->fields[0]->value:null }}:</div>
-                    <livewire:footer.affiliations
-                        :affiliations="$layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1]?$layout_settings[10]->fields[1]->features:null"
-                        :imageSize="'basis-7'"
-                    />
+        </div>
+        <div class="py-10 border-y  border-white/[0.08]">
+            <div class="container-1320 mx-auto ">
+                <div class="flex items-center justify-between flex-wrap tablet-md:flex-nowrap
+                gap-6 ">
+                    <!-- //recommended -->
+                    @if ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1] && $layout_settings[11]->fields[1]->features && count($layout_settings[11]->fields[1]->features) >0)
+                        <div class="flex items-center  gap-1.5 tablet-md:flex-1 ">
+                            <div for="" class="text-sm shrink-0  basis-[129px] w-full">{{ $layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0]?$layout_settings[11]->fields[0]->value:null }}:</div>
+                            <livewire:footer.recommendations
+                                :recommendations="$layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1]?$layout_settings[11]->fields[1]->features:null"
+                                class="flex-1"
+                                :imageSize="'basis-[110px]'"
+                            />
+                        </div>
+                    @endif
+                    <!-- Affiliated With: -->
+                    @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features && count($layout_settings[10]->fields[1]->features) >0)
+                        <div class="flex items-center  gap-1.5 justify-end tablet-md:flex-1">
+                            <div for="" class="text-sm max-w-[100px] w-full">{{ $layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0]?$layout_settings[10]->fields[0]->value:null }}:</div>
+                            <livewire:footer.affiliations
+                                :affiliations="$layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1]?$layout_settings[10]->fields[1]->features:null"
+                                :imageSize="'basis-7'"
+                            />
+                        </div>
+                    @endif
                 </div>
             </div>
         </div>
-    </div>
+    @endif
 </div>
