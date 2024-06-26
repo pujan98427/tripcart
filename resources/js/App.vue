@@ -28,7 +28,7 @@ onMounted(() => {
     <router-view v-slot="{ Component }">
         <transition>
             <component v-if="!loading" :is="Component" />
-            <div class="flex items-center justify-center min-h-screen" v-else><spinner-svg1/></div>
+            <Preloader v-else/>
         </transition>
     </router-view>
 </template>
