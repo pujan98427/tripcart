@@ -240,7 +240,7 @@ const isAllChecked = computed(() => {
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
                                         <th
-                                            class="px-6 py-3 flex items-center gap-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
+                                            class="px-6 py-3 flex  items-center gap-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
                                         >
                                             <span
                                                 class="inline-flex items-center"
@@ -280,7 +280,7 @@ const isAllChecked = computed(() => {
                                             Date Added
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-right font-medium text-xs"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-xs"
                                         >
                                             Actions
                                         </th>
@@ -299,7 +299,7 @@ const isAllChecked = computed(() => {
                                                 class="rounded-2xl border-b border-base-20 last:border-b-0"
                                             >
                                                 <td
-                                                    class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                                    class="px-6 py-4 w-[300px]  tablet-md:w-[600px]  relative font-medium text-sm text-base-100 text-left align-middle"
                                                 >
                                                     <span
                                                         class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
@@ -324,40 +324,44 @@ const isAllChecked = computed(() => {
                                                             ></label>
                                                         </span>
                                                     </span>
-                                                    <span
-                                                        class="align-middle pl-8 inline-block mr-3"
-                                                        v-if="trip.image"
-                                                    >
-                                                        <img
-                                                            :src="trip.image"
-                                                            :alt="trip.name"
-                                                            class="w-10 h-10 rounded-lg"
-                                                        />
-                                                    </span>
-                                                    <span
-                                                        class="align-middle pl-8 inline-block mr-3"
-                                                        v-else
-                                                    >
-                                                        <PlaceholderSvg
-                                                            class="w-10 h-10 rounded-lg"
-                                                        />
-                                                    </span>
-
-                                                    <span
-                                                        class="align-middle inline-block overflow-hidden"
-                                                    >
-                                                        <router-link
-                                                            class="line-clamp-1 hover:text-primary-100"
-                                                            :to="{
-                                                                name: 'trips-edit',
-                                                                params: {
-                                                                    slug: trip.slug,
-                                                                },
-                                                            }"
+                                                    <div class="flex  items-center pl-8">
+                                                        
+                                                        <span
+                                                            class="align-middle  basis-10 inline-block mr-3"
+                                                            v-if="trip.image"
                                                         >
-                                                            {{ trip.name }}
-                                                        </router-link>
-                                                    </span>
+                                                            <img
+                                                                :src="trip.image"
+                                                                :alt="trip.name"
+                                                                class="w-10 h-10 rounded-lg"
+                                                            />
+                                                        </span>
+                                                        <span
+                                                            class="align-middle basis-10  inline-block mr-3"
+                                                            v-else
+                                                        >
+                                                            <PlaceholderSvg
+                                                                class="w-10 h-10 rounded-lg"
+                                                            />
+                                                        </span>
+    
+                                                        <span
+                                                            class="align-middle inline-block overflow-hidden flex-1"
+                                                        >
+                                                            <router-link
+                                                                class="line-clamp-2 hover:text-primary-100 "
+                                                                :to="{
+                                                                    name: 'trips-edit',
+                                                                    params: {
+                                                                        slug: trip.slug,
+                                                                    },
+                                                                }"
+                                                            >
+                                                                {{ trip.name }}
+                                                            </router-link>
+                                                        </span>
+
+                                                    </div>
                                                 </td>
                                                 <td class="px-6 py-4 text-sm" v-if="trip.status === 'Published'">
                                                     <span
@@ -377,7 +381,7 @@ const isAllChecked = computed(() => {
                                                     </span>
                                                 </td>
                                                 <td
-                                                    class="px-6 py-4 whitespace-nowrap text-right"
+                                                    class="px-6 py-4 whitespace-nowrap text-center w-[200px]"
                                                 >
                                                     <span class="space-x-4">
                                                         <a

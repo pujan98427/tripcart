@@ -37,7 +37,8 @@ class User extends Authenticatable implements MustVerifyEmail
         'email_verified_at',
         'user_type',
         'last_login_at',
-        'is_active'
+        'is_active',
+        'trial_ends_at'
     ];
 
     /**
