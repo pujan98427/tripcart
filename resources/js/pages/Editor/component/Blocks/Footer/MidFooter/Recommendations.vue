@@ -1,0 +1,40 @@
+<script setup lang="ts">
+
+
+interface PropsInterface {
+  
+    recommendations: Array<Object>;
+        imageSize: string;
+}
+
+const props = withDefaults(defineProps<PropsInterface>(), {
+    
+    recommendations: [],
+    imageSize: '',
+});
+</script>
+<template>
+
+        <div class="flex items-center gap-4" v-if="props.recommendations">
+            <figure :class="props.imageSize" v-for="(recommendation, recommendationindex) in props.recommendations" :key="recommendationindex">
+                <a :href="recommendation[2].value?recommendation[2].value:'#'" target="_blank">
+                    <img :src="recommendation[0].value?recommendation[0].value.path:null" :alt="recommendation[1].value">
+                </a>
+            </figure>
+        </div>
+        <div class="flex items-center gap-4" v-else>
+            <figure class="basis-[110px]">
+                <img src="/images/TravelSassLogoPng.png" alt="">
+            </figure>
+            <figure class="basis-[110px]">
+                <img src="/images/TravelSassLogoPng.png" alt="">
+            </figure>
+            <figure class="basis-[110px]">
+                <img src="/images/TravelSassLogoPng.png" alt="">
+            </figure>
+            <figure class="basis-[110px]">
+                <img src="/images/TravelSassLogoPng.png" alt="">
+            </figure>
+        </div>
+
+</template>

@@ -8,13 +8,14 @@ import ValidationError from "@/components/ValidationError.vue";
 import { createToaster } from "@/toast";
 import { onMounted,onUnmounted, ref } from "vue";
 import { useRouter } from "vue-router";
-import Editor from "@/components/ListEditor.vue";
+import Editor from "@/components/Editor.vue";
 import { useEventBus } from '@/eventBus';
 import {
     checkTripExists,
     createTripIncludesExcludes,
     getTripIncludesExcludes,
 } from "@/services/trip";
+import List from "@editorjs/list";
 
 const toast = createToaster();
 const router = useRouter();
@@ -169,6 +170,8 @@ onUnmounted(() => {
                                             (includesExcludes.includes_list =
                                                 data)
                                     "
+                                    :autofocus="true"
+                                    :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
                                 />
                             </div>
                             <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.includes_list"/> -->
@@ -225,6 +228,8 @@ onUnmounted(() => {
                                             (includesExcludes.excludes_list =
                                                 data)
                                     "
+                                    :autofocus="true"
+                                    :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
                                 />
                             </div>
                             <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.excludes_list"/> -->

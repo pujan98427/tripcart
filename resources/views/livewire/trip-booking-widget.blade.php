@@ -63,7 +63,10 @@
 
         @if(!blank($highlight))
             <div class="price-highlights">
-                <x-editor-description :content="json_encode($highlight)" />
+{{--                <x-editor-description :content="json_encode($highlight)" />--}}
+                <div id="editorJsBookingWidget"></div>
+                <textarea type="hidden" id="blocksBookingWidget" class="hidden" name="blocks"
+                          hidden>{{ json_encode($highlight) }}</textarea>
             </div>
         @else
             <li class="flex items-start gap-3 text-sm font-medium">
@@ -98,4 +101,15 @@
 
 
 </div>
-
+@if(!blank($highlight))
+@push("scripts")
+    <script>
+        {{--        push to window.editors if window.editors is defined and is array--}}
+            window.editors = window.editors || [];
+        window.editors.push({
+            editorId: "editorJsBookingWidget",
+            blocksId: "blocksBookingWidget"
+        });
+    </script>
+@endpush
+@endif

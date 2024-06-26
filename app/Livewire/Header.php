@@ -98,7 +98,6 @@ class Header extends Component
             $this->buttonTextColor = $style_settings && $style_settings[11] && $style_settings[11]->value? $this->hexToRgb($style_settings[11]->value) :'255, 255, 255';
             $this->customcss = $style_settings && $style_settings[12] ? $style_settings[12] : null;
         }
-        //convert background color from hex to rgb
         $this->navigations = $navigations;
         if ($this->menu_id === 'default' || $this->menu_id===null) {
             $this->navigations = $navigations;
