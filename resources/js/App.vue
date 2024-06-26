@@ -4,10 +4,12 @@ import { onMounted, ref } from "vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { useAccountStore } from "@/store/account.store.ts";
+import { useRouter } from 'vue-router';
 
 const authStore = useAuthStore();
 const galleryStore = useGalleryStore();
 const accountStore = useAccountStore();
+const router = useRouter();
 const loading = ref(false);
 async function init() {
     loading.value = true;
@@ -17,6 +19,12 @@ async function init() {
         await galleryStore.dispatchGetGalleryImages();
         accountStore.dispatchGetAgencyProfile();
     }
+    if(!authStore.user?.trial_remaining_days && !authStore.user?.is_subscribed){
+        router.push({
+            name: 'plans',
+        });
+    }
+    
 }
 
 onMounted(() => {

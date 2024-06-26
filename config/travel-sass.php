@@ -54,7 +54,7 @@ return [
     /**
      * Trip cart user expired days
      */
-    'trip_cart_user_expired_days' => env('TRIP_CART_USER_EXPIRED_DAYS',7),
+    'trip_cart_user_expired_days' => env('TRIP_CART_USER_EXPIRED_DAYS',30),
 
     /*
     * URLs
