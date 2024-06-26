@@ -4,7 +4,7 @@ namespace App\Http\Controllers\Billing;
 
 use App\Http\Controllers\Controller;
 use App\Models\PaymentPlan;
-use App\Models\User;
+use App\Services\PaymentGateway\PaymentMailService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -20,7 +20,7 @@ use Stripe\Invoice;
 class StripeCheckoutController extends Controller
 {
     protected $stripe;
-    public function __construct()
+    public function __construct(private readonly PaymentMailService $paymentMailService)
     {
         Stripe::setApiKey(env('STRIPE_SECRET'));
         $this->stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
@@ -57,15 +57,18 @@ class StripeCheckoutController extends Controller
         }
         $priceKey = "";
         $planID = "";
+        $planName = "";
         $currentDate = Carbon::now();
         if (str_ends_with($planString, 'monthly')) {
             $plan = PaymentPlan::whereMonthlyStripeString($planString)->first();
             $priceKey = $plan->monthly_price_key;
             $planID = $plan->id;
+            $planName = $plan->title;
         } else if (str_ends_with($planString, 'annual')) {
             $plan = PaymentPlan::whereAnnualStripeString($planString)->first();
             $priceKey = $plan->annual_price_key;
             $planID = $plan->id;
+            $planName = $plan->title;
         } else {
             abort(404);
         }
@@ -110,7 +113,7 @@ class StripeCheckoutController extends Controller
                 'proration_behavior' => 'create_prorations',
             ],
             'success_url' => route('stripe-checkout-success') . '?session_id={CHECKOUT_SESSION_ID}',
-            'cancel_url' => route('stripe-checkout-error'),
+            'cancel_url' => route('stripe-checkout-error',["plan"=>base64_encode(json_encode(['plan_id' => $planID, 'plan_name'=>$planName,'bill_amount'=>$bills['next_bill_prorated_amount']]))]),
         ]);
         return redirect($session->url);
     }
@@ -148,7 +151,7 @@ class StripeCheckoutController extends Controller
 
         // return Carbon::createFromTimestamp($checkoutSession->expires_at);
         // Create the subscription for the authenticated user
-        Auth::user()->agencySubscriptions()->updateOrCreate(
+        $subscription  = Auth::user()->agencySubscriptions()->updateOrCreate(
             [
                 'subscription_id' => $checkoutSession->subscription,
                 'invoice' => $checkoutSession->invoice
@@ -159,12 +162,14 @@ class StripeCheckoutController extends Controller
         $user = Auth::user();
         $user->stripe_id = $customerID;
         $user->save();
-        // User::where('agency_id', userAgency('id'))->update(['trial_ends_at' => $expires_at]);
+        // Send email notification
+        $this->paymentMailService->subscriptionNotification($subscription);
         return view('stripe.success', compact('session'));
     }
 
     public function error()
     {
+        $this->paymentMailService->subscriptionFailedNotification();
         return view('stripe.error');
     }
 

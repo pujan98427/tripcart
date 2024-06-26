@@ -7,6 +7,7 @@ use App\Models\Agency;
 use App\Services\EncipherService;
 use App\Traits\AgencyHomePage;
 use App\Traits\Avatarable;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -54,6 +55,7 @@ class AuthUserResource extends JsonResource
             'is_active' => $this->is_active,
             'agency' => new AgencyResource($agency),
             'timezone' => new TimezoneResource($this->timezone),
+            'trial_remaining_days' => Carbon::parse($this->trial_ends_at)->isPast()?0:Carbon::now()->diffInDays(Carbon::parse($this->trial_ends_at))
         ];
     }
 }

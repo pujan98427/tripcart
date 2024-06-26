@@ -11,10 +11,12 @@ import { fetchRecords, getBookingsAndRevenues } from "@/services/dashboard";
 import LineChart from "@/chart/LineChart.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
+import { useAuthStore } from "@/store/useAuthStore";
 
 import useAuthHelper from "@/composables/useAuthHelper";
 
 const { redirectIfAuthenticated } = useAuthHelper();
+const authStore = useAuthStore();
 const chartBookings = ref([]);
 const chartRevenues = ref([]);
 const chartBookingLabels = ref([]);
@@ -125,7 +127,7 @@ async function handleDateFilter(date, type) {
                 <div class="max-w-[1139px] p-8 2xl:mx-auto">
                     <div
                         class="bg-[#FFF5EB] border border-[#E3B98E] p-6 rounded-2xl mb-6"
-                       
+                        v-if="authStore.user?.trial_remaining_days && authStore.user?.is_subscribed === false"
                     >
                         <div class="space-y-1">
                             <h2 class="text-lg pl-9 relative">
@@ -144,17 +146,11 @@ async function handleDateFilter(date, type) {
                                             fill="#F2983E"
                                         />
                                     </svg> </span
-                                >Your Free Trial Ends in
-                                80 Days
+                                > Your Free Trial Ends in {{ authStore.user?.trial_remaining_days }} Days                                
                             </h2>
                             <p class="ml-10">
-                                When your trial expires, you'll revert to our
-                                Free plan. To keep using our paid features,
-                                upgrade to our paid plan.
-                                <router-link
-                                    :to="{ name: 'dashboard' }"
-                                    class="text-primary-100 font-semibold underline-offset-4 mt-1  underline hover:underline-offset-[6px]"
-                                >
+                                When your trial expires, you'll revert to our Free plan. To keep using our paid features, upgrade to our paid plan.
+                                <router-link :to="{ name: 'plans' }" class="text-primary-100 font-semibold underline-offset-4 mt-1  underline hover:underline-offset-[6px]">
                                     Upgrade your plan
                                 </router-link>
                             </p>
