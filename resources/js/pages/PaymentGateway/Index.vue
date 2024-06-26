@@ -208,7 +208,7 @@ const saveGateway = async () => {
                                         </p>
                                     </div>
                                 </div>
-                                <div class=" inline-flex gap-4 items-center mt-4" :class="paymentGateway?.credential_fields?.length ? 'flex-[0_0_150px]':''">
+                                <div class=" inline-flex gap-4 items-center mt-4" :class="paymentGateway?.credential_fields?.length ? 'flex-[0_0_178px]':''">
                                     <SwitchToggle
                                         v-model="paymentGateway.is_active"
                                         @click="
