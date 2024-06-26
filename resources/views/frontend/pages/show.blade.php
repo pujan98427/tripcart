@@ -16,13 +16,7 @@
     .header-bg {
         background: url(/images/background.png) lightgray 50% / cover no-repeat;
     }
-    .ce-block__content {
-        position: relative;
-        max-width: none;
-        margin: 0 auto;
-        -webkit-transition: background-color 0.15s ease;
-        transition: background-color 0.15s ease;
-    }
+
     .has-featured-image :is(.title,.breadcrumb span a){
         color:rgb(var(--white-color))
     }

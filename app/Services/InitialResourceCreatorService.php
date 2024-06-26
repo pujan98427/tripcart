@@ -7,11 +7,11 @@ use Illuminate\Support\Str;
 
 class InitialResourceCreatorService
 {
-    public static function initialResourceCreate($user): void
+    public static function initialResourceCreate($user,$agency): void
     {
-        static::createDestination($user);
+        static::createDestination($user,$agency);
         static::createActivity($user);
-        static::createSeo($user);
+        static::createSeo($user,$agency);
         static::createTripInfo($user);
         static::createDifficultyLevel($user);
         static::createDefaultEmailTemplate($user);
@@ -20,10 +20,11 @@ class InitialResourceCreatorService
     /*
      * Helper functions
      */
-    public static function createDestination($user): void
+    public static function createDestination($user,$agency): void
     {
         $globalDestinations = [
             [
+                'agency_id' => $agency->id,
                 'name' => 'Nepal',
                 'slug' => 'nepal',
                 'is_active' => 1
@@ -60,9 +61,10 @@ class InitialResourceCreatorService
         return;
     }
 
-    public static function createSeo($user): void
+    public static function createSeo($user,$agency): void
     {
         $user->seo()->create([
+            'agency_id' => $agency->id,
             'trip' => 'tour',
             'destination' => 'destinations',
             'activity' => 'activities',

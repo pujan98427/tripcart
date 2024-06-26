@@ -39,7 +39,7 @@ class TripFrontController extends Controller
         /*
          * Trip Highlight
          */
-        $highlightData = null;
+        $highlight = null;
         $activity_cache_name = "trip_highlight_" . slug($agency->title);
         if (Cache::get($activity_cache_name)) {
             $highlightData = Cache::get($activity_cache_name);
@@ -50,8 +50,7 @@ class TripFrontController extends Controller
         if ($highlightData) {
             $highlight = $highlightData->description;
         }
-
-        $seo = $agency->user->seo;
+        $seo = $agency->seo;
         $currency = $agency->currency;
         if ($trip_url === $seo->trip) {
             $trip = Trip::with(["seoSetting","seoSocialSetting.galleries",'prices' => fn ($query) => $query->with('groupDiscounts'),'cutOfDetail'])->whereSlug($slug)->where('is_published', 1)->first();

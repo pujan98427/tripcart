@@ -16,6 +16,7 @@ use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Cache;
 use App\Models\TripHighlight;
+use App\Services\InitialResourceCreatorService;
 
 class AgencyController extends Controller
 {
@@ -53,6 +54,7 @@ class AgencyController extends Controller
         // add agencyId to user
         $authUser->agency_id = $agency->id;
         $authUser->save();
+        InitialResourceCreatorService::initialResourceCreate($authUser,$agency);
         $this->createTermsConditionPage($agency);
         return ApiResponse::noContent();
     }
@@ -186,13 +188,9 @@ class AgencyController extends Controller
     public function getTripHighlight()
     {
         /*
-         * Auth user
+         * Auth user & Agency
          */
         $authUser = auth()->user();
-
-        /*
-         * Agency
-         */
         $agency = $authUser->agency;
 
         /*
@@ -211,7 +209,8 @@ class AgencyController extends Controller
             /*
              * Auth user Agency
              */
-            $agency = auth()->user()->agency;
+            $authUser = auth()->user();
+            $agency = $authUser->agency;
 
             $highlight = TripHighlight::where('agency_id', $agency->id)->first();
             if (!$highlight) {

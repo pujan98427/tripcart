@@ -170,9 +170,10 @@ class PageController extends Controller
                 ['url' => route("agency.blog"), 'label' => $seo->post_label ?: 'Blog'],
                 ['url' => '#', 'label' => $post->title],
             ];
-            $description = json_decode($post->description, true);
+//            $description = json_decode($post->description, true);
             //            $post->description = $description;
-            $post->blocks = is_array($description) ? $description["blocks"] : [];
+//            $post->blocks = is_array($description) ? $description["blocks"] : [];
+
             $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $agency->user_id) : null;
 
             return view(

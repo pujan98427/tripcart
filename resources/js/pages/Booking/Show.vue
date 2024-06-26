@@ -170,7 +170,6 @@ async function fetchBooking(): void {
   }
 }
 
-const route = useRoute();
 const addTraveller = (): void => {
   booking.value.travelers.list.push({
     leader: false,
@@ -199,7 +198,7 @@ const addTraveller = (): void => {
     const group_discounts = booking.value.trip.group_discounts[category.id];
     Object.entries(price_details.value).forEach(entry => {
       const [key, detail] = entry;
-      if (category.slug === "adult" && key === "adult") {
+      if (category.slug == "adult" && key == "adult") {
         price_details.value[category.slug].quantity = booking.value.travelers.list.filter(
           (traveller) => traveller[key]
         ).length;
@@ -216,7 +215,7 @@ const addTraveller = (): void => {
         detail.cost = detail.quantity * detail.price;
         booking.value.payment.total += (detail.quantity * detail.price);
       }
-      if (category.slug === "child" && key === "child") {
+      if (category.slug == "child" && key == "child") {
         price_details.value[category.slug].quantity = booking.value.travelers.list.filter(
           (traveller) => traveller[key]
         ).length;
@@ -524,9 +523,7 @@ function goBack(): void {
                             v-model="traveller.dob.day"
                             :readonly="!editable"
                           />
-                          <ValidationError
-                            :errors="validationErrors[`booking.travelers.list.${index}.dob.day`]"
-                          />
+                         
 
                           <Input
                             placeholder="MM"
@@ -535,9 +532,7 @@ function goBack(): void {
                             v-model="traveller.dob.month"
                             :readonly="!editable"
                           />
-                          <ValidationError
-                            :errors="validationErrors[`booking.travelers.list.${index}.dob.month`]"
-                          />
+                         
 
                           <Input
                             placeholder="YYYY"
@@ -546,10 +541,17 @@ function goBack(): void {
                             v-model="traveller.dob.year"
                             :readonly="!editable"
                           />
-                          <ValidationError
+                         
+                        </div>
+                        <ValidationError
                             :errors="validationErrors[`booking.travelers.list.${index}.dob.year`]"
                           />
-                        </div>
+                        <ValidationError
+                            :errors="validationErrors[`booking.travelers.list.${index}.dob.month`]"
+                          />
+                        <ValidationError
+                            :errors="validationErrors[`booking.travelers.list.${index}.dob.day`]"
+                          />
                       </div>
 
                       <div class="space-y-3 flex-1">
