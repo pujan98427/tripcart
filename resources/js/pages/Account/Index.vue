@@ -2,87 +2,39 @@
 import GoBackButton from "@/pages/Trips/nav/GoBackButton.vue";
 import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
-import { useRouter } from "vue-router";
+import { useRoute, useRouter } from "vue-router";
 import { onMounted, shallowRef } from "vue";
 import BillingSvg from "@/svgs/BillingSvg.vue";
 import UserEditSvg from "@/svgs/UserEditSvg.vue";
 import AccountSettingSvg from "@/svgs/AccountSettingSvg.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
-import { useGalleryStore } from "@/store/gallery.store.ts";
-import SubMenuItem from "@/pages/Account/Components/AcountAside/SubMenuItem.vue";
 import { useAccountStore } from "@/store/account.store";
+import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 
-const store = useGalleryStore();
 const accountStore = useAccountStore();
 const router = useRouter();
 
-const model = shallowRef([
-    {
-        label: "Account Setting",
-        icon: UserCircleSvg,
-        items: [
-            {
-                label: "Personal Info",
-                to: "/account/personal-info",
-            },
-
-            {
-                label: "Company Info",
-                to: "/account/company-info",
-            },
-            {
-                label: "Change Password",
-                to: "/account/change-password",
-            },
-        ],
-    },
-    {
-        label: "User Management",
-        icon: UserEditSvg,
-        items: [
-            {
-                label: "Team Member",
-                to: "/account/team-members",
-            },
-        ],
-    },
-    {
-        label: "Billing",
-        icon: BillingSvg,
-        items: [
-            {
-                label: "Plans",
-                to: "/account/plans",
-            },
-            {
-                label: "Payment History",
-                to: "/account/payment-history",
-            },
-        ],
-    },
-    {
-        label: "Misc Settings",
-        icon: AccountSettingSvg,
-        items: [
-            {
-                label: "Custom Domain",
-                to: "/account/custom-domain",
-            },
-            {
-                label: "Translation",
-                to: "/account/translation",
-            },
-            {
-                label: "Usage",
-                to: "/account/usage",
-            },
-        ],
-    },
+const menuItems = shallowRef([
+    { type: "Header", label: "Account Setting", icon: UserCircleSvg },
+    { type: "ITEM", label: "Personal Info", to: "/account/personal-info", },
+    { type: "ITEM", label: "Company Info", to: "/account/company-info", },
+    { type: "ITEM", label: "Change Password", to: "/account/change-password", },
+    { type: "Header", label: "User Management", icon: UserEditSvg },
+    { type: "ITEM", label: "Team Member", to: "/account/team-members", },
+    { type: "Header", label: "Billing", icon: BillingSvg },
+    { type: "ITEM", label: "Plans", to: "/account/plans", },
+    { type: "ITEM", label: "Payment History", to: "/account/payment-history", },
+    { type: "Header", label: "Misc Settings", icon: AccountSettingSvg },
+    { type: "ITEM", label: "Custom Domain", to: "/account/custom-domain", },
+    { type: "ITEM", label: "Translation", to: "/account/translation", },
+    { type: "ITEM", label: "Usage", to: "/account/usage", },
 ]);
 
+const route = useRoute();
+const checkActiveRoute = (item) => {
+    return route.path === item.to;
+};
 async function initData() {
-    // await store.dispatchGetGalleryImages();
-    // await accountStore.dispatchGetAgencyProfile();
     await accountStore.dispatchGetCountries();
     await accountStore.dispatchGetTimezones();
 }
@@ -103,9 +55,40 @@ onMounted(() => {
                         <div class="ml-4 pl-4 mr-4 border-b border-base-20 pb-4 mb-3">
                             <GoBackButton @back="router.push({name: 'dashboard'})">Back</GoBackButton>
                         </div>
-                        <ul class="pb-10 d-menu-list mx-4 text-sm">
-                            <template v-for="(item, i) in model" :key="item">
-                                <sub-menu-item v-if="!item.separator" :index="i" :item="item"></sub-menu-item>
+                        <ul class="pb-10 d-menu-list mx-4 text-sm ">
+                            <template v-for="(item, i) in menuItems" :key="item">
+                                <li
+                                    v-if="item.type === 'Header'"
+                                    class="d-menu-list-content relative cursor-pointer font-medium  text-base-50 hyphen">
+                                    <div class="layout-menuitem-root-text inline-flex items-center" :class="item.label ? 'px-3 py-3  text-base-50 ' : 'hidden'">
+
+                                    <span class="inline-flex items-center">
+                                        <template v-if="item.icon">
+                                            <component :is="item.icon" class="text-base-50" />
+                                        </template>
+                                        <span class="layout-menuitem-text ml-3">{{ item.label }}</span>
+                                    </span>
+                                    </div>
+                                </li>
+                                <li v-else class=" mt-[2px]">
+
+                                    <router-link
+                                        class="flex items-center gap-4 ml-5 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:bg-black/[0.06] group"
+                                        :class="[{'active-route bg-black/[0.06] ': checkActiveRoute(item)}]"
+                                        tabindex="0"
+                                        :to="item.to">
+                                    <span class="inline-flex items-center gap-3">
+                                        <span class="layout-menuitem-text ml-2">{{ item.label }}</span>
+                                    </span>
+                                        <span
+                                            v-if="item.items"
+                                            class="d-menu-toggle layout-submenu-toggler absolute right-0 top-1.5 text-base-100 hover:text-inherit"
+                                            :class="[{ ' text-primary-100': checkActiveRoute(item) }]">
+                                        <ChevronDownSvg />
+                                    </span>
+                                    </router-link>
+                                </li>
+
                                 <li v-if="item.separator" class="menu-separator"></li>
                             </template>
                         </ul>
