@@ -120,3 +120,4 @@
 @endsection
 @push('scripts')
 @endpush
+@vite('resources/js/multi_editor.js')
