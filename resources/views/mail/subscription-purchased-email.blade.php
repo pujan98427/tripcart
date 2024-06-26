@@ -10,13 +10,13 @@
                         {{ $notifiable->first_name ?? '' }},
                     </h1>
                     <div class="mt-8">
-                        Congratulations on subscribing to {{ $planName ?? '' }}!
+                        Congratulations on subscribing to {{ optional($subscription->plan)->title ?? '' }}!
                         We are thrilled to have you as a premium member and look forward to helping you take your travel business to new heights.
                     </div>
 
                     <div class="mt-8">
                         Our dedicated support team is here to ensure you get the most out of your premium subscription.
-                        If you have any questions or need help, don’t hesitate to contact us at {{ $supportEmail ?? '' }} .
+                        If you have any questions or need help, don’t hesitate to contact us at {{ config('travel-sass.support_email') }} .
                     </div>
                     <div class="mt-8">
                         Best regards,

@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Billing;
 
 use App\Http\Controllers\Controller;
 use App\Models\PaymentPlan;
+use App\Services\PaymentGateway\PaymentMailService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -19,7 +20,7 @@ use Stripe\Invoice;
 class StripeCheckoutController extends Controller
 {
     protected $stripe;
-    public function __construct()
+    public function __construct(private readonly PaymentMailService $paymentMailService)
     {
         Stripe::setApiKey(env('STRIPE_SECRET'));
         $this->stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
@@ -147,7 +148,7 @@ class StripeCheckoutController extends Controller
 
         // return Carbon::createFromTimestamp($checkoutSession->expires_at);
         // Create the subscription for the authenticated user
-        Auth::user()->agencySubscriptions()->updateOrCreate(
+        $subscription  = Auth::user()->agencySubscriptions()->updateOrCreate(
             [
                 'subscription_id' => $checkoutSession->subscription,
                 'invoice' => $checkoutSession->invoice
@@ -158,6 +159,8 @@ class StripeCheckoutController extends Controller
         $user = Auth::user();
         $user->stripe_id = $customerID;
         $user->save();
+        // Send email notification
+        $this->paymentMailService->subscriptionNotification($subscription);
         return view('stripe.success', compact('session'));
     }
 
