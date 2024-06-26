@@ -50,4 +50,10 @@ return [
      * Trip cart user list id
      */
     'trip_cart_user_list_id' => env('TRIP_CART_USER_LIST_ID'),
+
+    /*
+    * URLs
+    */
+    'support_email' => env('SUPPORT_EMAIL', 'support@tripcart.com'),
+    'feedback_url' => env('FEEDBACK_URL', 'https://feedback.tripcart.com'),
 ];
