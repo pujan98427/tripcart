@@ -11,14 +11,14 @@ class SubscriptionRenewNotification extends Notification
 {
     use Queueable;
 
-    public $invoiceNumber;
+    public $subscription;
 
     /**
      * Create a new notification instance.
      */
-    public function __construct($invoiceNumber)
+    public function __construct($subscription)
     {
-        $this->invoiceNumber = $invoiceNumber;
+        $this->subscription = $subscription;
     }
 
     /**
@@ -37,9 +37,9 @@ class SubscriptionRenewNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject("Payment for ".config('app.name', 'TripCart')." invoice ".$this->invoiceNumber." successful")
+            ->subject("Payment for ".config('app.name', 'TripCart')." invoice ".$this->subscription->invoice." successful")
             ->markdown("mail.subscription-renew-email", [
-                'notifiable' =>$notifiable,
+                'subscription' =>$this->subscription,
             ]);
     }
 
