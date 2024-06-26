@@ -24,6 +24,11 @@ class AuthUserResource extends JsonResource
     {
         $agency = $this->agency;
 
+        $permissionsJson = auth()->check() ? auth()->user()->jsPermissions() : 0;
+        $permissionsArray = json_decode($permissionsJson);
+        $permissionsArray->permissions[] = auth()->user()->getUserType();
+
+
         return [
             'id' => $this->id,
             'username' => $this->slug,
@@ -55,7 +60,8 @@ class AuthUserResource extends JsonResource
             'is_active' => $this->is_active,
             'agency' => new AgencyResource($agency),
             'timezone' => new TimezoneResource($this->timezone),
-            'trial_remaining_days' => Carbon::parse($this->trial_ends_at)->isPast()?0:Carbon::now()->diffInDays(Carbon::parse($this->trial_ends_at))
+            'trial_remaining_days' => Carbon::parse($this->trial_ends_at)->isPast()?0:Carbon::now()->diffInDays(Carbon::parse($this->trial_ends_at)),
+            'permissions' => $permissionsArray
         ];
     }
 }
