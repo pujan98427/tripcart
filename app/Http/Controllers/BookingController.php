@@ -125,6 +125,8 @@ class BookingController extends Controller
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
+            dd($e);
+            return ApiResponse::error([], $e->getMessage(), 500);
         }
 
         return ApiResponse::success([], "Updated Successfully");

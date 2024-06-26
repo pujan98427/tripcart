@@ -44,34 +44,34 @@
         <h2 class="text-5xl ">{{$includeExcludes['includes_title']}}</h2>
 
         <div class="mt-8 trip-includes ">
-        <x-editor-description :content="$includeExcludes['includes_list']" />
-{{--            <div id="editorJsIncludes"></div>--}}
-{{--            <textarea type="hidden" id="blocksIncludes" class="hidden" name="blocks"--}}
-{{--                      hidden>{{ $includeExcludes['includes_list'] }}</textarea>--}}
+{{--        <x-editor-description :content="$includeExcludes['includes_list']" />--}}
+            <div id="editorJsIncludes"></div>
+            <textarea type="hidden" id="blocksIncludes" class="hidden" name="blocks"
+                      hidden>{{ $includeExcludes['includes_list'] }}</textarea>
         </div>
 
     </div>
     <div class="">
         <h2 class="text-4xl ">{{$includeExcludes['excludes_title']}}</h2>
         <div class="mt-8 trip-exclude">
-            <x-editor-description :content="$includeExcludes['excludes_list']" />
-{{--            <div id="editorJsExcludes"></div>--}}
-{{--            <textarea type="hidden" id="blocksExcludes" class="hidden" name="blocks"--}}
-{{--                      hidden>{{ $includeExcludes['excludes_list'] }}</textarea>--}}
+{{--            <x-editor-description :content="$includeExcludes['excludes_list']" />--}}
+            <div id="editorJsExcludes"></div>
+            <textarea type="hidden" id="blocksExcludes" class="hidden" name="blocks"
+                      hidden>{{ $includeExcludes['excludes_list'] }}</textarea>
         </div>
 
     </div>
 </div>
 
 
-{{--@push("scripts")--}}
-{{--    <script>--}}
-{{--        push to window.editors if window.editors is defined and is array--}}
-{{--            window.editors = window.editors || [];--}}
-{{--        //     push includes and excludes editor to window.editors--}}
-{{--            window.editors.push(--}}
-{{--                { editorId: "editorJsIncludes", blocksId: "blocksIncludes" },--}}
-{{--                { editorId: "editorJsExcludes", blocksId: "blocksExcludes" },--}}
-{{--            );--}}
-{{--    </script>--}}
-{{--@endpush--}}
+@push("scripts")
+    <script>
+        // push to window.editors if window.editors is defined and is array
+            window.editors = window.editors || [];
+        //     push includes and excludes editor to window.editors
+            window.editors.push(
+                { editorId: "editorJsIncludes", blocksId: "blocksIncludes" },
+                { editorId: "editorJsExcludes", blocksId: "blocksExcludes" },
+            );
+    </script>
+@endpush

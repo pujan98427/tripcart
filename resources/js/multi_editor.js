@@ -38,6 +38,7 @@ function initializeEditor(editorId, blocksId) {
                     defaultStyle: "unordered",
                 },
             },
+            unorderedList: {class: List,inlineToolbar: true},
             embed: Embed
         }
     });
