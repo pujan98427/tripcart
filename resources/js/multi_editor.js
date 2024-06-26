@@ -9,6 +9,7 @@ import Checklist from "@editorjs/checklist";
 import NestedList from "@editorjs/nested-list";
 import Embed from "@editorjs/embed";
 import GalleryImage from "./editorjs/GalleryImage";
+import List from "@editorjs/list";
 
 function initializeEditor(editorId, blocksId) {
     const data = JSON.parse(document.getElementById(blocksId).value.replace("&quot;", "") || "{}");
@@ -31,12 +32,13 @@ function initializeEditor(editorId, blocksId) {
             image: { class: GalleryImage, config: { readOnly: true } },
             nestedList: NestedList,
             list: {
-                class: NestedList,
+                class: List,
                 inlineToolbar: true,
                 config: {
                     defaultStyle: "unordered",
                 },
             },
+            unorderedList: {class: List,inlineToolbar: true},
             embed: Embed
         }
     });
