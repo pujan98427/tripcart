@@ -35,7 +35,7 @@ class UserPageBlockRepository
             ->where([
                 'user_id' => $userId,
                 'page_id' => $pageId,
-                'agency_id' => agency()->id,
+                'agency_id' => userAgency('id'),
             ])
             ->delete();
     }

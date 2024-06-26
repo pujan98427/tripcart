@@ -43,7 +43,7 @@ class UserPageBlockService
         foreach ($blockLayouts['user_block_layouts'] as $blockLayout) {
             $userBlockLayouts[] = [
                 'user_id' => $userId,
-                'agency_id' => userAgency('id'),
+                'agency_id' => auth()->user()->agency_id,
                 'page_id' => $page->id,
                 'block_layout_id' => $blockLayout['block_layout_id'],
                 'order' => $blockLayout['order'],
@@ -111,6 +111,7 @@ class UserPageBlockService
                     'page_id' => $page->id,
                     'block_layout_id' => $blockLayoutId,
                     'order' => $index + 1,
+                    'agency_id' => userAgency('id'),
                     'settings' => $block?json_encode([['layout_settings'=>$layout_settings],['style_settings'=>$style_settings]]):null,
                 ];
             }
@@ -118,7 +119,7 @@ class UserPageBlockService
             $page->userPageBlocks()->createMany($userPageBlocksData);
         }
 
-        return $page->userPageBlocks;
+        return $page->userPageBlocks->where('agency_id', userAgency('id'));
     }
 
     private function getComponentBuilder(string $componentType, int $userId): ComponentBuilder|null
