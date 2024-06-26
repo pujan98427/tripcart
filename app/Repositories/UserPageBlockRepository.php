@@ -17,7 +17,7 @@ class UserPageBlockRepository
                 [
                     'user_id' => $userId,
                     'page_id' => $pageId,
-                    'agency_id' => userAgency('id'),
+                    'agency_id' => userAgency('id') ?? agency('id'),
                 ]
             )
             ->orderBy('order')
