@@ -1,16 +1,18 @@
 <script setup lang="ts">
 import { useGalleryStore } from "@/store/gallery.store.ts";
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { useAccountStore } from "@/store/account.store.ts";
-import { useRouter } from 'vue-router';
+import { useRoute,useRouter } from 'vue-router';
 
 const authStore = useAuthStore();
 const galleryStore = useGalleryStore();
 const accountStore = useAccountStore();
+const route = useRoute();
 const router = useRouter();
 const loading = ref(false);
+
 async function init() {
     loading.value = true;
     await authStore.fetchUser();
@@ -18,17 +20,24 @@ async function init() {
     if (authStore.isAuthenticated) {
         await galleryStore.dispatchGetGalleryImages();
         accountStore.dispatchGetAgencyProfile();
-    }
-    if(!authStore.user?.trial_remaining_days && !authStore.user?.is_subscribed){
-        router.push({
-            name: 'plans',
-        });
-    }
-    
+        if(!authStore.user?.trial_remaining_days && !authStore.user?.is_subscribed){
+            router.push({
+                name: 'plans'
+            });
+        }
+    } 
 }
 
 onMounted(() => {
     init();
+});
+
+watch(() => route.name, (name) => {
+    if(!authStore.user?.trial_remaining_days && !authStore.user?.is_subscribed && name !== 'plans'){
+        router.push({
+            name: 'plans'
+        });
+    }
 });
 </script>
 
