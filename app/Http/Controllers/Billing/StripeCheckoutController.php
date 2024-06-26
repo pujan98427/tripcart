@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Billing;
 
 use App\Http\Controllers\Controller;
 use App\Models\PaymentPlan;
+use App\Models\User;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Auth;
@@ -158,6 +159,7 @@ class StripeCheckoutController extends Controller
         $user = Auth::user();
         $user->stripe_id = $customerID;
         $user->save();
+        User::where('agency_id', userAgency('id'))->update(['trial_ends_at' => $expires_at]);
         return view('stripe.success', compact('session'));
     }
 
