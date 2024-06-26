@@ -36,17 +36,17 @@ class Header extends Component
     public $siteTaglineFont='14px';
     public $siteNavigationMenuFont='16px';
 
-    public $siteTitleColor='rgb(255, 255, 255)';
-    public $siteTaglineColor='rgb(255, 255, 255)';
-    public $navigationMenuColor='rgb(255, 255, 255)';
-    public $topBackgroundColor='rgb(48, 55, 79)';
-    public $topTextColor='rgb(255, 255, 255)';
-    public $topIconColor = 'rgb(42, 133, 255)';
-    public $topSocialColor = 'rgb(217, 217, 217)';
-    public $mainBackgroundColor = 'rgb(217, 217, 217)';
-    public $mainBackgroundTextColor = 'rgb(0, 0, 0)';
-    public $buttonBackgroundColor = 'rgb(42, 133, 255)';
-    public $buttonTextColor = 'rgb(255, 255, 255)';
+    public $siteTitleColor='255, 255, 255';
+    public $siteTaglineColor='255, 255, 255';
+    public $navigationMenuColor='255, 255, 255';
+    public $topBackgroundColor='48, 55, 79';
+    public $topTextColor='255, 255, 255';
+    public $topIconColor = '42, 133, 255';
+    public $topSocialColor = '217, 217, 217';
+    public $mainBackgroundColor = '217, 217, 217';
+    public $mainBackgroundTextColor = '0, 0, 0';
+    public $buttonBackgroundColor = '42, 133, 255';
+    public $buttonTextColor = '255, 255, 255';
     public $componentIndex;
     public $customcss;
 
@@ -97,7 +97,6 @@ class Header extends Component
             $this->buttonTextColor = $style_settings && $style_settings[11] && $style_settings[11]->value? $this->hexToRgb($style_settings[11]->value) :'255, 255, 255';
             $this->customcss = $style_settings && $style_settings[12] ? $style_settings[12] : null;
         }
-        //convert background color from hex to rgb
         $this->navigations = $navigations;
         if ($this->menu_id === 'default' || $this->menu_id===null) {
             $this->navigations = $navigations;

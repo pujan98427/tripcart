@@ -50,41 +50,41 @@
                     </div>
 
                     @if ($hasTripDescription)
-                        <section id="overview" class="lg:mb-16 mb-8  scroll-mt-20">
+                        <section id="overview" class="lg:mb-16 mb-8  scroll-mt-10">
                             <x-overview :content="$tripDescription" />
                         </section>
                     @endif
 
                     @if ($itineraries && count($itineraries))
-                        <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-20">
+                        <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-10">
                             <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title? :'Tour Itinerary'" :itineraries="$itineraries" :durationType="$durationType" :galleries="$galleries"/>
                         </section>
                     @endif
 
                     @if ($includeExcludes)
-                        <section id="includeExclude" class="lg:mb-16 mb-8 scroll-mt-20">
+                        <section id="includeExclude" class="lg:mb-16 mb-8 scroll-mt-10">
                             <livewire:trip-include-exclude :includeExcludes="$includeExcludes" />
                         </section>
                     @endif
 
                     @if ($dates && count($dates['dates']) > 0)
-                        <section id="availability" class="lg:mb-16 mb-8 scroll-mt-20">
+                        <section id="availability" class="lg:mb-16 mb-8 scroll-mt-10">
                             <livewire:departure-availability :dates="$dates" :currency="$currency" :groupDiscounts="$groupDiscounts" :cutOfTime="$cutOfDetail['cutoff_time']" :cutOfUnit="$cutOfDetail['cutoff_type']" />
                         </section>
                     @endif
 
                     @if ($map)
-                        <section id="map" class="lg:mb-16 mb-8 scroll-mt-20">
+                        <section id="map" class="lg:mb-16 mb-8 scroll-mt-10">
                             <livewire:trip-map :map="$map" />
                         </section>
                     @endif
                     @if ($faqs && count($faqs))
-                        <section id="faq" class="lg:mb-16 mb-8 scroll-mt-20">
+                        <section id="faq" class="lg:mb-16 mb-8 scroll-mt-10">
                             <livewire:trip-faqs :faqs="$faqs" :faqSectionTitle="$faq_section_title" />
                         </section>
                     @endif
                     @if ($other_info)
-                        <section id="other_infos" class="lg:mb-16 mb-8 scroll-mt-20">
+                        <section id="other_infos" class="lg:mb-16 mb-8 scroll-mt-10">
                             <x-overview :content="$other_info" title=""/>
                         </section>
                     @endif
@@ -120,3 +120,4 @@
 @endsection
 @push('scripts')
 @endpush
+@vite('resources/js/multi_editor.js')

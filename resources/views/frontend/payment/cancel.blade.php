@@ -1,4 +1,4 @@
-@extends('layouts.master')
+@extends('layouts.checkout-master')
 
 @section('title')
     Payment Canceled

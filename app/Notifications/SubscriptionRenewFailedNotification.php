@@ -11,18 +11,18 @@ class SubscriptionRenewFailedNotification extends Notification
 {
     use Queueable;
 
+    public mixed $operation;
     public mixed $planName;
-    public mixed $dueAmount;
-    public mixed $supportEmail;
+    public mixed $billAmount;
 
     /**
      * Create a new notification instance.
      */
-    public function __construct($planName, $dueAmount, $supportEmail)
+    public function __construct($operation, $planName, $billAmount)
     {
+        $this->operation = $operation;
         $this->planName = $planName;
-        $this->dueAmount = $dueAmount;
-        $this->supportEmail = $supportEmail;
+        $this->billAmount = $billAmount;
     }
 
     /**
@@ -41,12 +41,12 @@ class SubscriptionRenewFailedNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject("Your ".config('app.name', 'TripCart')." Subscription Renewal failed!")
+            ->subject("Your ".config('app.name', 'TripCart')." Subscription $this->operation failed!")
             ->markdown("mail.subscription-renew-failed-email", [
                 'notifiable' =>$notifiable,
+                'operation' => $this->operation,
                 'planName' => $this->planName,
-                'dueAmount' => $this->dueAmount,
-                'supportEmail' => $this->supportEmail
+                'billAmount' => $this->billAmount,
             ]);
     }
 
