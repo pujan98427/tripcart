@@ -38,6 +38,7 @@ class UserVerifiedNotification extends Notification
             ->subject("Welcome to ".config('app.name', 'TripCart')." – Your Account is Now Active!")
             ->markdown("mail.user-verified-email", [
                 'notifiable' =>$notifiable,
+                'supportEmail' => config('travel-saas.support_email')
             ]);
     }
 
