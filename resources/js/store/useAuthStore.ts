@@ -38,6 +38,7 @@ export const useAuthStore = defineStore("useAuthStore", {
             try {
                 const response = await fetchUserData();
                 const deciphered = decipher(
+                    //@ts-ignore
                     import.meta.env.VITE_TRAVEL_SASS_SIGNATURE,
                     response.data.data.signature,
                 );
@@ -46,6 +47,8 @@ export const useAuthStore = defineStore("useAuthStore", {
                     let isVerified = response?.data?.data?.email_verified ?? false;
                     let isAgencyConfigured = response?.data?.data?.agency_configured ?? false;
                     await this.setAuthSession(isVerified, isAgencyConfigured);
+                    //@ts-ignore
+                    window.Laravel.jsPermissions = response.data.data.permissions;
                 }
             } catch (error) {
                 this.clearAuthSession();

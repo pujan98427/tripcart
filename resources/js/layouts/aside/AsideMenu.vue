@@ -1,5 +1,6 @@
 <script setup>
-import AppMenuItem from "@/layouts/aside/components/AppMenuItem.vue";
+import { ref, getCurrentInstance, watch, shallowRef, onBeforeMount } from "vue";
+import { useRoute } from "vue-router";
 import ActivitiesSvg from "@/svgs/ActivitiesSvg.vue";
 import AppearanceSvg from "@/svgs/AppearanceSvg.vue";
 import BookingSvg from "@/svgs/BookingSvg.vue";
@@ -12,229 +13,214 @@ import BuilderSvg from "@/svgs/BuilderSvg.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import TripSvg from "@/svgs/TripSvg.vue";
 import PinSvg from "@/svgs/PinSvg.vue";
-import { shallowRef } from "vue";
 import FileCheckSvg from "@/svgs/FileCheckSvg.vue";
 import PuzzlePieceSvg from "@/svgs/PuzzlePieceSvg.vue";
+import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
+const { proxy } = getCurrentInstance();
 
-const model = shallowRef([
-    {
-        items: [
-            {
-                label: "Dashboard",
-                icon: DashboardSvg,
-                to: "/dashboard",
-                root: false,
-                permission: "travel_admin | travel_agent",
-            },
-            {
-                label: "Tour",
-                icon: TripSvg,
-                permission: "travel_admin | manage_tours",
-                items: [
-                    {
-                        label: "All Tours",
-                        icon: false,
-                        to: "/tours",
-                    },
-                    {
-                        label: "Add New",
-                        icon: false,
-                        to: "/tours/create",
-                    },
-                ],
-            },
-        ],
-    },
-    {
-        items: [
-            {
-                label: "Destinations",
-                icon: DestinationSvg,
-                to: "/destinations",
-                root: false,
-                permission: "travel_admin | travel_agent"
-            },
-            {
-                label: "Activities",
-                icon: ActivitiesSvg,
-                to: "/activities",
-                root: false,
-                permission: "travel_admin | travel_agent"
-            },
-        ],
-    },
-    {
-        label: "",
-        items: [
-            {
-                label: "Tour Settings",
-                icon: SettingSvg,
-                permission: "travel_admin | manage_tours",
-                items: [
-                    {
-                        label: "SEO",
-                        icon: false,
-                        to: "/trip/settings/seo",
-                    },
-                    {
-                        label: "Tour Info",
-                        icon: false,
-                        to: "/tour/settings/info",
-                    },
-                    {
-                        label: "Difficulty Level",
-                        icon: false,
-                        to: "/trip/settings/difficulties",
-                    },
-                    {
-                        label: "Pricing Category",
-                        icon: false,
-                        to: "/trip/settings/price-categories",
-                    },
-                    {
-                        label: "Add-ons",
-                        icon: false,
-                        to: "/trip/settings/extra-services/index",
-                    },
-                    {
-                        label: "Notifications",
-                        icon: false,
-                        to: "/trip/settings/notifications",
-                    },
-                    {
-                        label: "Misc",
-                        icon: false,
-                        to: "/trip/settings/miscellaneous",
-                    },
-                ],
-            },
+const menuItems = shallowRef([]);
+const route = useRoute();
+const activeSubmenus = ref({});
 
-            {
-                label: "Booking",
-                icon: BookingSvg,
-                to: "/bookings",
-                permission: "travel_admin | travel_agent"
-            },
-            {
-                label: "Navigation",
-                icon: NavigationSvg,
-                to: "/navigations",
-                permission: "travel_admin | travel_agent"
-            },
-            {
-                label: "Currency",
-                icon: DashboardSvg,
-                to: "/tour/currency",
-                permission: "travel_admin | travel_agent"
-            },
-            {
-                label: "Account Setting",
-                icon: SettingSvg,
-                to: "/account/personal-info",
-                permission: "travel_admin | travel_agent"
-            },
-        ],
-    },
-    {
-        label: "Admin Center",
-        icon: DashboardSvg,
-        items: [
-            {
-                label: "Integration",
-                icon: IntegrationSvg,
-                to: "/integration",
-                permission: "travel_admin | travel_agent"
-            },
+const allMenuItems = [
 
-            {
-                label: "Appearance",
-                icon: AppearanceSvg,
-                permission: "travel_admin | travel_agent",
-            },
-            {
-                label: " Builder",
-                icon: BuilderSvg,
-                to: "/editor",
-                permission: "travel_admin |travel_agent",
-            },
-            {
-                label: "Media",
-                icon: MediaSvg,
-                to: "/media",
-                permission: "travel_admin | travel_agent",
-            },
-            {
-                label: "Pages",
-                icon:  FileCheckSvg,
-                permission: "manage_pages | travel_admin",
-                items: [
-                    {
-                        label: "All Pages",
-                        icon: false,
-                        to: "/blog-page",
-                    },
-                    {
-                        label: "Add New Page",
-                        icon: false,
-                        to: "/blog-page/create",
-                    },
+    { type: "LEVEL_1", label: "Dashboard", icon: DashboardSvg, to: "/dashboard" },
+    { type: "LEVEL_2", label: "Tour", icon: TripSvg, permission: "travel_admin | manage_tours",
+        submenu: [
+            { label: "All Tours", icon: false, to: "/tours" },
+            { label: "Add New", icon: false, to: "/tours/create" },
+        ]},
+    { type: "LEVEL_1", label: "Destinations", icon: DestinationSvg, to: "/destinations"},
+    { type: "LEVEL_1", label: "Activities", icon: ActivitiesSvg, to: "/activities" },
+    { type: "LEVEL_2", label: "Tour Settings", icon: SettingSvg, permission: "travel_admin | manage_tours",
+        submenu: [
+            { label: "SEO", icon: false, to: "/trip/settings/seo" },
+            { label: "Tour Info", icon: false, to: "/tour/settings/info" },
+            { label: "Difficulty Level", icon: false, to: "/trip/settings/difficulties" },
+            { label: "Pricing Category", icon: false, to: "/trip/settings/price-categories" },
+            { label: "Add-ons", icon: false, to: "/trip/settings/extra-services/index" },
+            { label: "Notifications", icon: false, to: "/trip/settings/notifications" },
+            { label: "Miscellaneous", icon: false, to: "/trip/settings/miscellaneous" },
+        ]},
+    { type: "LEVEL_1", label: "Booking", icon: BookingSvg, to: "/bookings" },
+    { type: "LEVEL_1", label: "Navigation", icon: NavigationSvg, to: "/navigations" },
+    { type: "LEVEL_1", label: "Currency", icon: DashboardSvg, to: "/tour/currency"},
+    { type: "LEVEL_1", label: "Account Setting", icon: SettingSvg, to: "/account/personal-info"},
 
-                ],
-            },
+    { type: "HEADER", label: "Admin Center" },
 
-            {
-                label: "Posts",
-                icon:  PinSvg,
-                permission: "manage_posts | travel_admin",
-                items: [
+    { type: "LEVEL_1", label: "Integration", icon: IntegrationSvg, to: "/integration"},
+    { type: "LEVEL_1", label: "Appearance", icon: AppearanceSvg, to: "/"},
+    { type: "LEVEL_1", label: "Builder", icon: BuilderSvg, to: "/editor"},
+    { type: "LEVEL_1", label: "Media", icon: MediaSvg, to: "/media"},
+    { type: "LEVEL_2", label: "Pages", icon: FileCheckSvg, permission: "manage_pages | travel_admin",
+        submenu: [
+            { label: "All Pages", icon: false, to: "/blog-page" },
+            { label: "Add New Page", icon: false, to: "/blog-page/create" },
+        ]},
+    { type: "LEVEL_2", label: "Posts", icon: PinSvg, permission: "manage_posts | travel_admin",
+        submenu: [
+            { label: "All Posts", icon: false, to: "/post" },
+            { label: "Add New Post", icon: false, to: "/post/create" },
+            { label: "Categories", icon: false, to: "/post-category" },
+        ]},
+    { type: "LEVEL_1", label: "Features", icon: PuzzlePieceSvg, to: "/features"},
+];
 
-                    {
-                        label: "All Posts",
-                        icon: false,
-                        to: "/post",
-                    },
-                    {
-                        label: "Add New Post",
-                        icon: false,
-                        to: "/post/create",
-                    },
-                    {
-                        label: "Categories",
-                        icon: false,
-                        to: "/post-category",
-                    },
-                ],
-            },
-            {
-                label: "Features",
-                icon: PuzzlePieceSvg,
-                to: "/features",
-                permission: "travel_admin | travel_agent",
-            },
+const toggleMenu = (item) => {
+    activeSubmenus.value[item.label] = !activeSubmenus.value[item.label];
+};
 
+const checkActiveRoute = (item) => route.path === item.to || item.submenu?.some(submenu => route.path === submenu.to);
 
+const setActiveSubmenus = () => {
+    menuItems.value.forEach(item => {
+        if (item.type === "LEVEL_2") {
+            activeSubmenus.value[item.label] = checkActiveRoute(item);
+        }
+    });
+};
 
-        ],
-    },
-]);
+const initializeMenuItems = async () => {
+    menuItems.value = allMenuItems.filter((item) => {
+        if (item.type !== "HEADER" && item.permission) {
+            return proxy.can(item.permission.toString());
+        }
+        return true;
+    });
+};
+
+watch(route, setActiveSubmenus, { immediate: true });
+
+const getArrowRotationClass = (item) => activeSubmenus.value[item.label] ? "rotate-0" : "rotate-180";
+
+onBeforeMount(() => {
+    initializeMenuItems();
+    setActiveSubmenus();
+});
 </script>
 
 <template>
-    <div
-        class="aside-overlay w-[282px] bg-[#EEF4F9] fixed top-0 z-[1] left-0 bottom-0"
-    ></div>
+    <div class="aside-overlay w-[282px] bg-[#EEF4F9] fixed top-0 z-[1] left-0 bottom-0"></div>
     <aside class="d-menu min-w-[282px] w-[282px] bg-[#EEF4F9] fixed top-0 z-[9998]">
         <div class="h-screen overflow-y-auto small-scroll">
-            <ul class="py-28 pb-10 d-menu-list mx-4 text-sm">
-                <template v-for="(item, i) in model" :key="item">
-                    <app-menu-item
-                        v-if="!item.separator"
-                        :index="i"
-                        :item="item"
-                    ></app-menu-item>
-                    <li v-if="item.separator" class="menu-separator"></li>
+            <ul class="py-28 pb-10 d-menu-list text-sm mx-4 space-y-[2px]">
+                <template v-for="(item, index) in menuItems" :key="index" >
+                    <!-- HEADER -->
+                    <li v-if="item.type === 'HEADER'" class="menu-separator">
+                        <div class="layout-menuitem-root-text font-semibold px-3 py-2.5  text-primary-100 uppercase">
+                            {{ item.label }}
+                        </div>
+                    </li>
+
+                    <!-- LEVEL 1 -->
+                    <li v-if="item.type === 'LEVEL_1'" class="d-menu-list-content cursor-pointer font-semibold  text-base-70 hyphen">
+                        <router-link
+                            :to="item.to"
+                            :class="checkActiveRoute(item) ? 'bg-primary-20 text-primary-100 ' : 'layout-root-menuitem'"
+                            class="flex items-center gap-4 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-20 group">
+                                <span class="inline-flex items-center gap-3">
+                                    <component :is="item.icon" class="text-base-50 group-hover:text-primary-100" />
+                                    <span class="layout-menuitem-text">{{ item.label }}</span>
+                                </span>
+                        </router-link>
+                    </li>
+
+                    <!-- LEVEL 2 -->
+                    <li v-if="item.type === 'LEVEL_2'" class="d-menu-list-content cursor-pointer font-semibold  text-base-70 hyphen">
+                        <a
+                            href="#"
+                            class="flex items-center justify-between transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-20 group"
+                            @click.prevent="toggleMenu(item)">
+                                <span class="inline-flex items-center gap-3">
+                                    <component :is="item.icon" class="text-base-50 group-hover:text-primary-100" />
+                                    <span class="layout-menuitem-text">{{ item.label }}</span>
+                                </span>
+                            <span
+                                :class="[
+                                    'd-menu-toggle layout-submenu-toggler text-base-50 group-hover:text-primary-100 transition-transform duration-300',
+                                    getArrowRotationClass(item)]">
+                                <ChevronDownSvg />
+                            </span>
+                        </a>
+                        <ul :class="{'open': activeSubmenus[item.label]}" class="layout-submenu space-y-[2px]">
+                            <li v-for="(submenu, ind) in item.submenu" :key="ind" class="d-menu-list-content cursor-pointer font-semibold  text-base-70 hyphen">
+                                <router-link
+                                    :to="submenu.to"
+                                    :class="checkActiveRoute(submenu) ? 'bg-primary-20 text-primary-100 ' : ''"
+                                    class="flex items-center gap-4 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-20 group">
+                                    <span class="inline-flex items-center gap-3 ">
+                                        <component :is="submenu.icon" class="text-base-50 group-hover:text-primary-100"></component>
+                                        <span class="layout-menuitem-text">{{ submenu.label }}</span>
+                                    </span>
+                                </router-link>
+                            </li>
+                        </ul>
+                    </li>
                 </template>
             </ul>
         </div>
     </aside>
 </template>
+
+<style lang="scss">
+
+.layout-submenu {
+    display: none;
+}
+
+.layout-submenu.open {
+    display: block;
+}
+
+.rotate-0 {
+    transform: rotate(0deg) !important;
+}
+
+.rotate-180 {
+    transform: rotate(180deg) !important;
+}
+
+.d-menu-list .layout-root-menuitem > a {
+    display: none;
+}
+
+.active-menuitem > a {
+    @apply text-base-100 bg-primary-20;
+}
+
+.d-menu-list  .layout-submenu {
+    @apply px-4 my-2 mx-6 relative;
+
+    &:before {
+        @apply absolute content-[''] h-[calc(100%_-_30px)] top-[47%] -left-[4px] -translate-y-2/4 border-l w-1 border-primary-20;
+    }
+
+    li {
+        @apply relative;
+
+        &:before {
+            @apply absolute content-[''] h-5 top-[3px] -left-[20px] rounded-lg border-b-2 w-4 border-primary-20;
+        }
+    }
+}
+
+.d-menu-list .layout-submenu :has(.router-link-exact-active) {
+    display: block !important;
+}
+.layout-submenu.show{
+
+    overflow-y: hidden;
+    max-height: 1500px !important;
+    transition: max-height 200ms ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+.layout-submenu.hide {
+    animation: 200ms ease 0s 1 normal none running cySQeB;
+    max-height: 0 !important;
+    transition: max-height 200ms ease-in-out;
+    animation-iteration-count: infinite;
+    animation-direction: alternate;
+}
+</style>
