@@ -24,7 +24,7 @@ class ActivityRepository
             ->where([
                 'user_id' => $userId,
                 'is_active' => true,
-                'agency_id' => agency()->id,
+                'agency_id' => userAgency('id'),
             ])
             ->when($activityIds, fn($query) => $query->whereIn('id', $activityIds))
             ->limit($count)

@@ -32,7 +32,7 @@ class AgencyNavigationLinksService
 
         $trips = Trip::where('user_id', $userId)
             ->where('initial_factory', 0)
-            ->where('agency_id', agency()->id)
+            ->where('agency_id', userAgency('id'))
             ->where('is_active', 1)
             ->get(['name', 'slug', 'id']);
 
@@ -66,6 +66,7 @@ class AgencyNavigationLinksService
         ];
 
         $activities = TripActivity::where('user_id', $userId)
+            ->where('agency_id', userAgency('id'))
             ->where('is_active', 1)
             ->get(['name', 'slug', 'id']);
 
@@ -98,7 +99,7 @@ class AgencyNavigationLinksService
         ];
 
         $destinations = TripDestination::where('user_id', $userId)
-            ->where('agency_id', agency()->id)
+            ->where('agency_id', userAgency('id'))
             ->where('is_active', 1)
             ->get(['name', 'slug', 'id', 'parent_id']);
 

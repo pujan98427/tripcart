@@ -23,7 +23,7 @@ class DestinationRepository
             ->where([
                 'user_id' => $userId,
                 'is_active' => true,
-                'agency_id' => agency()->id,
+                'agency_id' => userAgency('id'),
             ])
             ->when($destinationIds, fn($query) => $query->whereIn('id', $destinationIds))
             ->limit($count)
