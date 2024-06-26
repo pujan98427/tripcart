@@ -159,7 +159,7 @@ class StripeCheckoutController extends Controller
         $user = Auth::user();
         $user->stripe_id = $customerID;
         $user->save();
-        User::where('agency_id', userAgency('id'))->update(['trial_ends_at' => $expires_at]);
+        // User::where('agency_id', userAgency('id'))->update(['trial_ends_at' => $expires_at]);
         return view('stripe.success', compact('session'));
     }
 
