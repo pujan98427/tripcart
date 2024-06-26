@@ -2,8 +2,10 @@
 
 namespace App\Http\Controllers\Travel;
 
+use App\Enums\UserType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Travel\AgencyStoreRequest;
+use App\Jobs\ProcessTripPriceCategoryJob;
 use App\Models\Agency;
 use App\Models\BlogPage;
 use App\Models\Seo;
@@ -18,6 +20,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Cache;
 use App\Models\TripHighlight;
 use App\Services\InitialResourceCreatorService;
+use Exception;
+use Illuminate\Support\Facades\DB;
 
 class AgencyController extends Controller
 {
@@ -44,19 +48,31 @@ class AgencyController extends Controller
         }
 
         $authUser = auth()->user();
-        $agency = Agency::create([
-            'user_id' => $authUser->id,
-            'title' => $request->title,
-            'travel_category_id' => $category->id,
-            'domain' => $domain,
-            'currency' => '$' // saving currency as USD in default
-        ]);
-
-        // add agencyId to user
-        $authUser->agency_id = $agency->id;
-        $authUser->save();
-        InitialResourceCreatorService::initialResourceCreate($authUser,$agency);
-        $this->createTermsConditionPage($agency);
+        try{
+            DB::beginTransaction();
+            $agency = Agency::create([
+                'user_id' => $authUser->id,
+                'title' => $request->title,
+                'travel_category_id' => $category->id,
+                'domain' => $domain,
+                'currency' => '$' // saving currency as USD in default
+            ]);
+            
+            // add agencyId to user
+            $authUser->agency_id = $agency->id;
+            $authUser->save();
+            InitialResourceCreatorService::initialResourceCreate($authUser,$agency);
+            
+            // Adding default price categories
+            if ($authUser->user_type === UserType::TRAVELADMIN->value) {
+                ProcessTripPriceCategoryJob::dispatch($authUser->id);
+            }
+            $this->createTermsConditionPage($agency);
+            DB::commit();
+        } catch(Exception $e){
+            DB::rollBack();
+            return ApiResponse::error([], $e->getMessage());
+        }
         return ApiResponse::noContent();
     }
 
