@@ -176,9 +176,9 @@ watch(
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div class="flex items-center justify-between">
-                        <h2 class="text-3xl text-base-90 pr-2">
+                        <h2 class="text-3xl text-base-90 ">
                             Files
-                            <span class="inline-block text-xs font-medium px-3 py-0.5 text-primary-100 rounded-2xl capitalize bg-primary-10">{{ store.galleryImages.length }} files</span>
+                            
                         </h2>
                         <div class="">
                             <Button class="inline-flex items-center text-sm font-semibold gap-2 py-[11px] px-6" @click="toggleMediaUpload">
@@ -189,27 +189,31 @@ watch(
                     </div>
 
                     <div class="border-b border-base-30 mt-6 mb-4"></div>
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-3">
+                    <div class=" transition-all duration-300 ease-in-out" :class="mediaLayout.grid ? 'flex items-center justify-between':''">
+                        <div class="flex items-center gap-3" :class="mediaLayout.grid ? '':'justify-between'">
                             <SearchField class="lg:!w-[320px]" v-model="gallery_search" />
-                            <Button :outline="true"
-                                    class="w-11 h-11 !p-0 flex items-center justify-center !bg-white hover:!text-primary-100"
-                                    :class="mediaLayout.list? 'text-primary-100 border-primary-100' : ''"
-                                    @click="handleListLayout">
-                                <ListSvg />
-                            </Button>
-                            <Button
-                                :outline="true"
-                                class="w-11 h-11 !p-0 flex items-center justify-center !bg-white hover:!text-primary-100"
-                                :class="mediaLayout.grid ? 'text-primary-100 border-primary-100' : ''"
-                                @click="handleGridLayout">
-                                <GridSvg />
-                            </Button>
+                            <div class="flex items-center gap-3">
+                                    <Button :outline="true"
+                                            class="w-11 h-11 !p-0 flex items-center justify-center !bg-white hover:!text-primary-100"
+                                            :class="mediaLayout.list? 'text-primary-100 border-primary-100' : ''"
+                                            @click="handleListLayout">
+                                        <ListSvg />
+                                    </Button>
+                                    <Button
+                                        :outline="true"
+                                        class="w-11 h-11 !p-0 flex items-center justify-center !bg-white hover:!text-primary-100"
+                                        :class="mediaLayout.grid ? 'text-primary-100 border-primary-100' : ''"
+                                        @click="handleGridLayout">
+                                        <GridSvg />
+                                    </Button>
+    
+                                </div>
+                            
                         </div>
-                        <div class="flex items-center gap-3">
+                        <div class="flex items-center gap-3"  v-if="mediaLayout.grid">
                             <Button
                                 :outline="true"
-                                v-if="mediaLayout.grid"
+                              
                                 class="py-[11px] px-5 text-sm min-w-[124px] !inline-block"
                                 :class="mediaLayout.bulkSelect ? 'bg-primary-100 border-primary-100 text-white' : ''"
                                 @click="handleMediaBulk">
@@ -272,7 +276,9 @@ watch(
                                                     </span>
                                                 </span>
                                             <span class="align-middle pl-8 inline-block mr-3">
-                                                <img :alt="image.alt_text" v-lazy="{ src: image.path}" class="w-10 h-10 rounded-full"  />
+                                                <figure class="w-10 h-10 flex items-center rounded-full relative align-middle">
+                                                    <img :alt="image.alt_text" v-lazy="{ src: image.path}" class=" object-fit object-center rounded-full"  />
+                                                </figure>
                                             </span>
 
                                             <span class="align-middle inline-block overflow-hidden">

@@ -466,19 +466,22 @@ function removeImage(block) {
         leave-to-class="transform opacity-0 scale-95"
     >
         <div v-if="builderStore.openSettingTab" class="">
-            <h2 class="admin text-xl px-6 py-4 inline-flex items-center">
-                <button
-                    class="admin -rotate-90 inline-block"
-                    @click="collapseSetting"
-                >
-                    <ChevronDownSvg />
-                </button>
-                <span
-                    class="border-l border-base-30 pl-3 ml-4 inline-flex items-center leading-[1.3]"
-                    >{{ builderStore.settingTitle }}</span
-                >
-            </h2>
-            <div class="border-b border-base-20"></div>
+            <div class="sticky top-0 bg-white z-[9999]">
+
+                <h2 class="admin text-xl px-6 py-4 inline-flex group items-center">
+                    <button
+                        class="admin -rotate-90 inline-block hover:text-primary-100 transition-all duration-300 ease-in-out"
+                        @click="collapseSetting"
+                    >
+                        <ChevronDownSvg />
+                    </button>
+                    <span
+                        class="border-l border-base-30 pl-3 ml-4 inline-flex items-center leading-[1.3]"
+                        >{{ builderStore.settingTitle }}</span
+                    >
+                </h2>
+                <div class="border-b border-base-20"></div>
+            </div>
             <div class="flex bg-white">
                 <span class="flex-1">
                     <input

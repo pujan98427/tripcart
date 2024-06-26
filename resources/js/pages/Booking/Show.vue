@@ -170,7 +170,6 @@ async function fetchBooking(): void {
   }
 }
 
-const route = useRoute();
 const addTraveller = (): void => {
   booking.value.travelers.list.push({
     leader: false,
@@ -199,7 +198,7 @@ const addTraveller = (): void => {
     const group_discounts = booking.value.trip.group_discounts[category.id];
     Object.entries(price_details.value).forEach(entry => {
       const [key, detail] = entry;
-      if (category.slug === "adult" && key === "adult") {
+      if (category.slug == "adult" && key == "adult") {
         price_details.value[category.slug].quantity = booking.value.travelers.list.filter(
           (traveller) => traveller[key]
         ).length;
@@ -216,7 +215,7 @@ const addTraveller = (): void => {
         detail.cost = detail.quantity * detail.price;
         booking.value.payment.total += (detail.quantity * detail.price);
       }
-      if (category.slug === "child" && key === "child") {
+      if (category.slug == "child" && key == "child") {
         price_details.value[category.slug].quantity = booking.value.travelers.list.filter(
           (traveller) => traveller[key]
         ).length;
