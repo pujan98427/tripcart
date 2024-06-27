@@ -5,7 +5,6 @@ namespace App\Http\Middleware;
 use App\Models\Feature;
 use Closure;
 use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
 
 class Redirection
@@ -32,12 +31,6 @@ class Redirection
                 ->orWhereRaw("REPLACE(`from`, 'https://', '') = ?", [$requestUrl]);
             }])
             ->first();
-
-            Log::info('Feature: '.json_encode([
-                'feature' => $feature,
-                'requestUrl' => $requestUrl,
-                'agency_id'=> agency('id')
-            ]));
 
         if($feature && $feature->is_redirection_enabled){
             $redirectUrl = $feature->redirections[0]->to;
