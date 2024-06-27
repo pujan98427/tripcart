@@ -21,9 +21,9 @@ class AgencyTest extends TestCase
      */
     public function test_unauthenticated_user_cannot_access_user_admin_panel(): void
     {
-        $response = $this->get('/');
+        $response = $this->get('/api/v1/get-dashboard-records');
 
-        $response->assertStatus(200);
+        $response->assertStatus(401);
     }
     public function test_authenticated_user_can_change_password(): void
     {

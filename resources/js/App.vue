@@ -15,7 +15,7 @@ async function init() {
     loading.value = false;
     if (authStore.isAuthenticated) {
         await galleryStore.dispatchGetGalleryImages();
-        accountStore.dispatchGetAgencyProfile();
+        await accountStore.dispatchGetAgencyProfile();
     }
 }
 
