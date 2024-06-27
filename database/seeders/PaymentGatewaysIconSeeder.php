@@ -16,22 +16,22 @@ class PaymentGatewaysIconSeeder extends Seeder
         $paymentGateways = [
             [
                 'type' => 'paypal',
-                'icon' => 'paypal'
+                'icon' => 'images/payment/paypal.png'
             ],
             [
                 'type' => 'stripe',
-                'icon' => 'stripe'
+                'icon' => 'images/payment/stripe.png'
             ],
             [
                 'type' => 'book_now_and_pay_later',
-                'icon' => 'book_now_and_pay_later'
+                'icon' => 'images/payment/book_now_and_pay_later.png'
             ],
             [
                 'type' => 'bank_transfer',
-                'icon' => 'bank_transfer'
+                'icon' => 'images/payment/bank_transfer.png'
             ]
         ];
 
-        array_walk($paymentGateways, fn ($paymentGateway) => PaymentGateway::where('type', $paymentGateway['type'])->update(['icon' => $paymentGateway['type']]));
+        array_walk($paymentGateways, fn ($paymentGateway) => PaymentGateway::where('type', $paymentGateway['type'])->update(['icon' => $paymentGateway['icon']]));
     }
 }
