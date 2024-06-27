@@ -16,29 +16,26 @@ class Redirection
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
-    {
-        $requestUrl = $request->url();
-
-        if(!str_ends_with($requestUrl, '/')){
+    {       
+        $requestUrl = request()->url();
+        if (!str_ends_with($requestUrl, '/')) {
             $requestUrl .= '/';
-        }
+        } 
+        $feature = Feature::filterByAgency()
+            ->whereHas('redirections', function ($query) use($requestUrl){
+                $query->where('from', $requestUrl);
+            })
+            ->with(['redirections' => function ($query) use($requestUrl){
+                $query->where('from', $requestUrl)->first();
+            }])
+            ->first();
 
-        Log::info("Request Url: " . $requestUrl);
-        $agency = agency();
-
-        Log::info("Agency: " . $agency);
-
-        if($agency){
-            $feature = Feature::where('agency_id', $agency->id)->with('redirections')->first();
-            Log::info("Feature: " . $feature);
-            if($feature && $feature->is_redirection_enabled){
-                $redirectToUrl = $feature->redirections->where('from', $requestUrl)->first();
-                Log::info("Redirect To Url: " . $redirectToUrl);
-                $redirectStatus = $redirectToUrl && $redirectToUrl->type ? json_decode($redirectToUrl->type) : 301;
-                Log::info("Redirect Status: " . $redirectStatus);
-                if($redirectToUrl){
-                    return redirect($redirectToUrl->to, $redirectStatus->value);
-                }
+        if($feature && $feature->is_redirection_enabled){
+            $redirectUrl = $feature->redirections[0]->to;
+            $redirectType = $feature->redirections[0]->type;
+            $redirectStatusCode = $redirectType?json_decode($feature->redirections[0]->type)->value:301;
+            if($redirectUrl && $redirectStatusCode){
+                return redirect($redirectUrl, $redirectStatusCode);
             }
         }
         

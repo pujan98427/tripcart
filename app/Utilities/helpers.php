@@ -11,6 +11,7 @@ use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Redirect;
 
 if (!function_exists('storageOrigin')) {
     function storageOrigin($origin = 'default', $userID = '')
@@ -148,10 +149,16 @@ if (!function_exists('agency')) {
         if (Cache::get($agency_cache_name)) {
             $agency = Cache::get($agency_cache_name);
         } else {
-            $agency = Agency::filterByDomain()->first();
-            Cache::put($agency_cache_name, $agency);
+            if(isDevEnv()){
+              $agency = Agency::first();
+            }else{
+              $agency = Agency::filterByDomain()->first();
+              Cache::put($agency_cache_name, $agency);
+            }
         }
-
+        if(!$agency){
+            return [];        
+        }
         if ($field) {
             return $agency->$field;
         }
@@ -230,8 +237,7 @@ if (!function_exists('agencyDomainURL')) {
 if (!function_exists('isDevEnv')) {
     function isDevEnv()
     {
-        $domain = domainName();
-        return str_contains($domain, '127.') || str_contains($domain, 'localhost') || str_contains($domain, '.local') || str_contains($domain, '.test');
+        return str_contains(hostOrigin(), '127.');
     }
 }
 if (!function_exists('booleanValToNum')) {
