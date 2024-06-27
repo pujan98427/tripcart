@@ -194,7 +194,7 @@ const saveGateway = async () => {
                                 <div class="flex gap-4 flex-1">
                                     <figure>
                                         <img
-                                            :src="`/images/${paymentGateway.name}.png`"
+                                            :src="`/${paymentGateway.icon}`"
                                             alt=""
                                             class="rounded-lg"
                                         />
