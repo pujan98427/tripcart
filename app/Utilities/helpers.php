@@ -145,16 +145,10 @@ if (!function_exists('isDomain')) {
 if (!function_exists('agency')) {
     function agency($field = '')
     {
-        $agency_cache_name = "agency_" . domainName();
-        if (Cache::get($agency_cache_name)) {
-            $agency = Cache::get($agency_cache_name);
-        } else {
-            if(isDevEnv()){
-              $agency = Agency::first();
-            }else{
-              $agency = Agency::filterByDomain()->first();
-              Cache::put($agency_cache_name, $agency);
-            }
+        if(isDevEnv()){
+            $agency = Agency::first();
+        }else{
+            $agency = Agency::filterByDomain()->first();
         }
         if(!$agency){
             return [];        
