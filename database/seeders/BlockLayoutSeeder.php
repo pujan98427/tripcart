@@ -74,6 +74,16 @@ class BlockLayoutSeeder extends Seeder
                 'block_id' => 12,
                 'identifier' => 'clients_and_partners_default'
             ],
+            [
+                'name' => 'Top Footer Default',
+                'block_id' => 13,
+                'identifier' => 'top_footer_default'
+            ],
+            [
+                'name' => 'Mid Footer Default',
+                'block_id' => 14,
+                'identifier' => 'mid_footer_default'
+            ],
             //dummy: for testing purposes
             [
                 'name' => 'About One',
@@ -140,6 +150,26 @@ class BlockLayoutSeeder extends Seeder
                 'name' => 'Header Four',
                 'block_id' => 1,
                 'identifier' => 'header_four'
+            ],
+            [
+                'name' => 'Top Footer One',
+                'block_id' => 13,
+                'identifier' => 'top_footer_one'
+            ],
+            [
+                'name' => 'Top Footer Two',
+                'block_id' => 13,
+                'identifier' => 'top_footer_two'
+            ],
+            [
+                'name' => 'Mid Footer One',
+                'block_id' => 14,
+                'identifier' => 'mid_footer_one'
+            ],
+            [
+                'name' => 'Mid Footer Two',
+                'block_id' => 14,
+                'identifier' => 'mid_footer_two'
             ],
 
         ];

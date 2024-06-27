@@ -23,8 +23,13 @@ import AboutOneComponent from "../component/Blocks/Content/About/AboutOne.vue";
 import AboutTwoComponent from "../component/Blocks/Content/About/AboutTwo.vue";
 import BlogDefaultComponent from "../component/Blocks/Content/Blog/BlogDefault.vue";
 import BlogOneComponent from "../component/Blocks/Content/Blog/BlogOne.vue";
-import ClientsAndPartnersDefaultComponent
-    from "../component/Blocks/Content/ClientsAndPartners/ClientsAndPartnersDefault.vue";
+import ClientsAndPartnersDefaultComponent from "../component/Blocks/Content/ClientsAndPartners/ClientsAndPartnersDefault.vue";
+import TopFooterDefaultComponent from "../component/Blocks/Footer/TopFooter/TopFooterDefault.vue";
+import TopFooterOneComponent from "../component/Blocks/Footer/TopFooter/TopFooterOne.vue";
+import TopFooterTwoComponent from "../component/Blocks/Footer/TopFooter/TopFooterTwo.vue";
+import MidFooterDefaultComponent from "../component/Blocks/Footer/MidFooter/MidFooterDefault.vue";
+import MidFooterOneComponent from "../component/Blocks/Footer/MidFooter/MidFooterOne.vue";
+import MidFooterTwoComponent from "../component/Blocks/Footer/MidFooter/MidFooterTwo.vue";
 
 import { pascalCase } from "change-case";
 
@@ -54,5 +59,11 @@ export  {
     BlogOneComponent,
     ClientsAndPartnersDefaultComponent,
     TourPackagesTwoComponent,
+    TopFooterDefaultComponent,
+    TopFooterOneComponent,
+    TopFooterTwoComponent,
+    MidFooterDefaultComponent,
+    MidFooterOneComponent,
+    MidFooterTwoComponent,
     pascalCase,
 };

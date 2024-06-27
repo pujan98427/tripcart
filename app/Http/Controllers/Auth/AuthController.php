@@ -16,7 +16,6 @@ use App\Notifications\UserAddedNotification;
 use App\Notifications\UserJoinedNotification;
 use App\Response\ApiResponse;
 use App\Http\Requests\PasswordUpdateRequest;
-use App\Http\Resources\InitialUserResource;
 use App\Jobs\ProcessBrevoJob;
 use App\Http\Resources\User\AuthUserResource;
 use App\Models\User;
@@ -128,7 +127,7 @@ class AuthController extends Controller
                 /*
                  * Send agency site deleted email to admin
                  */
-                $feedBackUrl = "https://travel-saas2.codewingsaas.com/trip/cart/dashboard";
+                $feedBackUrl = config('travel-sass.feedback_url');
                 $user->notify(new AgencyDeletedNotification($feedBackUrl));
 
                 DB::commit();
@@ -202,6 +201,7 @@ class AuthController extends Controller
                 $returnMessage = 'User updated successfully.';
             } else {
                 $user = new User();
+                $user->password = Hash::make('tripcart');
             }
             $user->slug = Str::slugify(User::class, $request->first_name . ' ' . $request->last_name);
             $user->first_name = $request->first_name;
@@ -210,7 +210,6 @@ class AuthController extends Controller
             $user->designation = $request->designation;
             $user->agency_id = $agency->id;
             $user->user_type = UserType::TRAVELAGENT;
-            $user->password = Hash::make('tripcart');
             $user->save();
 
             ProcessBrevoJob::dispatch(config('travel-sass.trip_cart_user_list_id'), $user->email, $user->first_name, $user->last_name);
@@ -439,21 +438,21 @@ class AuthController extends Controller
             if($current_subscription->is_expired){
                 return ApiResponse::error([], 'Subscription was expired', 200);
             }else{
-                $space_usages=userAgencyUsages();    
+                $space_usages=userAgencyUsages();
                 if (blank($space_usages)){
                     return ApiResponse::error([], 'Agency Usages not available', 200);
                 }
                 $email_size = $current_subscription->plan->email_size;
                 $email_used = SequenceEntry::filterByAgency()->count();
-                $email_used_percentage = 0; 
+                $email_used_percentage = 0;
                 if($email_size>0 && $email_used){
                     $email_used_percentage = round(($email_used/$email_size)*100, 2);
                 }
-                
+
                 $storage_space = $current_subscription->plan->storage_space;
-                $storage_used = 0;        
-                $storage_used_percentage = 0;        
-                $storage_used_unit = '';        
+                $storage_used = 0;
+                $storage_used_percentage = 0;
+                $storage_used_unit = '';
                 if($space_usages['Gb']>0){
                     $storage_used = $space_usages['Gb'];
                     $storage_used_unit = 'GB';

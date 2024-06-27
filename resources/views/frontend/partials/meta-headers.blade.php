@@ -26,8 +26,9 @@
     // Facebook Open Graph meta tags
     $ogTitle = "";
     $ogDescription = "";
-    $ogUrl = "";
     $ogImage = "";
+    $ogImageTitle = "";
+    $ogImageAlt = "";
     $ogImageType = "";
     $ogImageWidth = "";
     $ogImageHeight = "";
@@ -35,9 +36,10 @@
     // Twitter meta tags
     $twitterTitle = "";
     $twitterDescription = "";
-    $twitterUrl = "";
     $twitterCard = "summary_large_image";
     $twitterImage = "";
+    $twitterImageTitle = "";
+    $twitterImageAlt = "";
     $twitterImageType = "";
     $twitterImageWidth = "";
     $twitterImageHeight = "";
@@ -47,9 +49,10 @@
             if ($social["type"]->value == "facebook") {
                 $ogTitle = $social["title"];
                 $ogDescription = $social["description"];
-                $ogUrl = $social["canonical_url"] ? $social["canonical_url"] : url()->current();
                 if (issetVal($social["galleries"]) && count($social["galleries"]) > 0) {
                     $ogImage = $social["galleries"][0]["image"];
+                    $ogImageTitle = ucwords(str_replace(["-","_"]," ", $social["galleries"][0]["title"]));
+                    $ogImageAlt = ucwords(str_replace(["-","_"]," ", $social["galleries"][0]["alt_text"]));
                     $ogImageType = pathinfo($ogImage, PATHINFO_EXTENSION);
                     $ogImageWidth = $social["galleries"][0]["width"];
                     $ogImageHeight = $social["galleries"][0]["height"];
@@ -57,10 +60,11 @@
             } elseif ($social["type"]->value == "twitter") {
                 $twitterTitle = $social["title"];
                 $twitterDescription = $social["description"];
-                $twitterUrl = $social["canonical_url"] ? $social["canonical_url"] : url()->current();
                 if (issetVal($social["galleries"]) && count($social["galleries"]) > 0) {
                     $twitterImage = $social["galleries"][0]["image"];
-                    $twitterImageType = pathinfo($ogImage, PATHINFO_EXTENSION);
+                    $twitterImageTitle = ucwords(str_replace(["-","_"]," ", $social["galleries"][0]["title"]));
+                    $twitterImageAlt = ucwords(str_replace(["-","_"]," ", $social["galleries"][0]["alt_text"]));
+                    $twitterImageType = pathinfo($twitterImage, PATHINFO_EXTENSION);
                     $twitterImageWidth = $social["galleries"][0]["width"];
                     $twitterImageHeight = $social["galleries"][0]["height"];
                 }
@@ -103,9 +107,9 @@
     <meta property="og:description" content="{{ $ogDescription }}" />
 @endif
 
-@if ($ogUrl)
-    <meta name="og:url" content="{{ $ogUrl }}" />
-    <meta property="og:url" content="{{ $ogUrl }}" />
+@if ($canonical_url)
+    <meta name="og:url" content="{{ $canonical_url }}" />
+    <meta property="og:url" content="{{ $canonical_url }}" />
 @endif
 
 @if ($siteName)
@@ -137,15 +141,17 @@
     <meta property="og:image:width" content="{{ $ogImageWidth }}" />
     <meta name="og:image:height" content="{{ $ogImageHeight }}" />
     <meta property="og:image:height" content="{{ $ogImageHeight }}" />
-    <meta name="og:image:alt" content="{{ $ogTitle }}" />
-    <meta property="og:image:alt" content="{{ $ogTitle }}" />
+    <meta name="og:image:title" content="{{ $ogImageTitle }}" />
+    <meta property="og:image:title" content="{{ $ogImageTitle }}" />
+    <meta name="og:image:alt" content="{{ $ogImageAlt }}" />
+    <meta property="og:image:alt" content="{{ $ogImageAlt }}" />
     <meta name="og:image:type" content="image/{{ $ogImageType }}" />
     <meta property="og:image:type" content="image/{{ $ogImageType }}" />
 @endif
 
 <!-- Twitter Card Meta Tags -->
-<meta name="twitter:url" content="{{ url()->current() }}" />
-<meta property="twitter:url" content="{{ url()->current() }}" />
+<meta name="twitter:url" content="{{ $canonical_url }}" />
+<meta property="twitter:url" content="{{ $canonical_url }}" />
 @if ($twitterCard)
     <meta name="twitter:card" content="{{ $twitterCard }}" />
     <meta property="twitter:card" content="{{ $twitterCard }}" />
@@ -177,8 +183,10 @@
     <meta property="twitter:image:width" content="{{ $twitterImageWidth }}" />
     <meta name="twitter:image:height" content="{{ $twitterImageHeight }}" />
     <meta property="twitter:image:height" content="{{ $twitterImageHeight }}" />
-    <meta name="twitter:image:alt" content="{{ $twitterTitle }}" />
-    <meta property="twitter:image:alt" content="{{ $twitterTitle }}" />
+    <meta name="twitter:image:title" content="{{ $twitterImageTitle }}" />
+    <meta property="twitter:image:title" content="{{ $twitterImageTitle }}" />
+    <meta name="twitter:image:alt" content="{{ $twitterImageAlt }}" />
+    <meta property="twitter:image:alt" content="{{ $twitterImageAlt }}" />
     <meta name="twitter:image:type" content="image/{{ $twitterImageType }}" />
     <meta property="twitter:image:type" content="image/{{ $twitterImageType }}" />
 @endif
@@ -237,7 +245,7 @@
         "@context": "http://schema.org",
         "@type": "Trip",
         "name": "{{ $title }}",
-        "url": "{{ url()->current() }}",
+        "url": "{{ $canonical_url }}",
         "description": "{{ $description }}",
         "provider": {
             "@type": "Organization",

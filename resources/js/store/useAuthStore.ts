@@ -1,107 +1,72 @@
-import { computed, ref } from "vue";
-
-import { decipher } from "@/helpers/decipherhelper.js";
 import { defineStore } from "pinia";
-import { fetchUserData } from "@/services/account/index.ts";
-import { useRouter } from "vue-router";
 import type { Profile } from "../services/account/types";
+import { fetchUserData } from "@/services/account/index.ts";
+import { decipher } from "@/helpers/decipherhelper.js";
+import { login } from "../services/auth";
 
-export const useAuthStore = defineStore("useAuthStore", () => {
-    const fetched = ref(false);
-    const authenticated = ref(false);
-    const user = ref<Profile>(<Profile>{});
-    const router = useRouter();
+export const useAuthStore = defineStore("useAuthStore", {
+    state: () => ({
+        user: {} as Profile,
+    }),
 
-    const isAuthenticated = computed(() => {
-        if (localStorage.getItem('isAuthenticated')) {
-            return [true, 'true'].includes(localStorage.getItem('isAuthenticated'));
+    getters: {
+        isAuthenticated() {
+            return JSON.parse(localStorage.getItem('isAuthenticated'));
+        },
+        isVerified() {
+            return JSON.parse(localStorage.getItem('isVerified'));
+        },
+        isAgencyConfigured() {
+            return JSON.parse(localStorage.getItem('isAgencyConfigured'));
+        },
+        getAvatar() {
+            return this.user.avatar;
+        },
+        getUser() {
+            return this.user;
         }
-        return authenticated.value;
-    });
+    },
 
-    const isFetched = computed(() => {
-        return fetched.value;
-    });
+    actions: {
+        async dispatchLogin(payload: any) {
+            const response = await login(payload);
+            await this.fetchUser();
+            return response;
+        },
 
-    const isVerified = computed(() => {
-        if (localStorage.getItem('isVerified')) {
-            return [true, 'true'].includes(localStorage.getItem('isVerified'));
-        }
-        return user.value.email_verified;
-    });
-
-    const isAgencyConfigured = computed(() => {
-        if (localStorage.getItem('isAgencyConfigured')) {
-            return [true, 'true'].includes(localStorage.getItem('isAgencyConfigured'));
-        }
-        return user.value.agency_configured;
-    });
-
-    const getAvatar = computed(() => {
-        return user.value.avatar;
-    });
-
-    const fetchUser = async () => {
-        fetched.value = true;
-        await fetchData();
-    };
-
-    const getUser = () => {
-        return new Promise((resolve, reject) => {
+        async fetchUser() {
             try {
-                fetchData().then(r => resolve(user));
+                const response = await fetchUserData();
+                const deciphered = decipher(
+                    //@ts-ignore
+                    import.meta.env.VITE_TRAVEL_SASS_SIGNATURE,
+                    response.data.data.signature,
+                );
+                if (["travel_admin", "travel_agent"].includes(deciphered)) {
+                    this.user = response.data.data;
+                    let isVerified = response?.data?.data?.email_verified ?? false;
+                    let isAgencyConfigured = response?.data?.data?.agency_configured ?? false;
+                    await this.setAuthSession(isVerified, isAgencyConfigured);
+                    //@ts-ignore
+                    window.Laravel.jsPermissions = response.data.data.permissions;
+                }
             } catch (error) {
-                reject(error);
+                this.clearAuthSession();
             }
+        },
 
-        });
-    };
-    async function fetchData() {
-        try {
-            const response = await fetchUserData();
-            const deciphered = decipher(
-                import.meta.env.VITE_TRAVEL_SASS_SIGNATURE,
-                response.data.data.signature,
-            );
-            if (["travel_admin", "travel_agent"].includes(deciphered)) {
-                user.value = response.data.data;
-                authenticated.value = true;
-                fetched.value = true;
-                let isVerified = response?.data?.data?.email_verified ?? false;
-                let isAgencyConfigured = response?.data?.data?.agency_configured ?? false;
-                localStorage.setItem('isAuthenticated', 'true');
-                localStorage.setItem('isVerified', isVerified.toString());
-                localStorage.setItem('isAgencyConfigured', isAgencyConfigured.toString());
-            } else {
-                clearAuthLocalStates();
-            }
-        } catch (error) {
-            clearAuthLocalStates();
-            console.log(error);
+        async setAuthSession(isVerified, isAgencyConfigured) {
+            localStorage.setItem('isAuthenticated', JSON.stringify(true));
+            localStorage.setItem('isVerified', JSON.stringify(isVerified));
+            localStorage.setItem('isAgencyConfigured', JSON.stringify(isAgencyConfigured));
+        },
+
+        clearAuthSession() {
+            localStorage.removeItem('isAuthenticated');
+            localStorage.removeItem('isVerified');
+            localStorage.removeItem('isAgencyConfigured');
+            this.user = <Profile>{};
         }
     }
-    async function deAuthenticateUser() {
-        clearAuthLocalStates();
-        user.value = <Profile>{};
-        authenticated.value = false;
-    }
 
-    function clearAuthLocalStates() {
-        localStorage.removeItem('isAuthenticated');
-        localStorage.removeItem('isVerified');
-        localStorage.removeItem('isAgencyConfigured');
-        router.push({ name: "login" });
-    }
-
-    return {
-        user,
-        fetchUser,
-        getUser,
-        isAuthenticated,
-        isFetched,
-        isVerified,
-        deAuthenticateUser,
-        isAgencyConfigured,
-        getAvatar,
-    };
 });

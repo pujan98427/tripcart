@@ -98,4 +98,15 @@
 
 
 </div>
-
+@if(!blank($highlight))
+@push("scripts")
+    <script>
+        {{--        push to window.editors if window.editors is defined and is array--}}
+            window.editors = window.editors || [];
+        window.editors.push({
+            editorId: "editorJsBookingWidget",
+            blocksId: "blocksBookingWidget"
+        });
+    </script>
+@endpush
+@endif
