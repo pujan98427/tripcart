@@ -39,7 +39,6 @@ class TripDestination extends Model
             ->select(['id', 'name', 'slug', 'description', 'is_active','created_at','parent_id'])
             ->with('galleries', 'childDestinations.galleries','parentDestination')
             ->withCount('trips')
-            ->whereUserId(auth()->id())
             ->where('agency_id', userAgency('id'))
             ->orderBy('created_at','asc');
 

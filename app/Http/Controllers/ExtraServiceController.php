@@ -20,7 +20,7 @@ class ExtraServiceController extends Controller
         return ExtraServiceResource::collection(
             ExtraService::query()
                 ->with('extra_service_items.defaultImage')
-                ->where('user_id', auth()->id())
+                ->where("agency_id", userAgency('id'))
                 ->get()
         );
     }
@@ -29,7 +29,7 @@ class ExtraServiceController extends Controller
     {
         $validatedData = $request->validated();
 
-        $extraServiceNames = ExtraService::where('user_id', auth()->id())->pluck('title')->toArray();
+        $extraServiceNames = ExtraService::where("agency_id", userAgency('id'))->pluck('title')->toArray();
 
         if (in_array($validatedData['title'], $extraServiceNames, true)) {
             return response()->json(['errors' => ['title' => ['Same title cannot be used in multiple services']]], 422);
@@ -71,7 +71,7 @@ class ExtraServiceController extends Controller
         $extraService = ExtraService::query()
             ->with('extra_service_items.defaultImage')
             ->where('slug', $slug)
-            ->where('user_id', auth()->id())
+            ->where("agency_id", userAgency('id'))
             ->first();
             if ($extraService) {
                 $extraService->extra_service_items->transform(function ($item) {
@@ -93,8 +93,8 @@ class ExtraServiceController extends Controller
     {
         try {
             $validatedData = $request->validated();
-            if ($extraService = ExtraService::where('user_id', auth()->id())->where('slug', $slug)->first()) {
-                $extraServiceNames = ExtraService::where('user_id', auth()->id())->whereNot('slug', $slug)->pluck('title')->toArray();
+            if ($extraService = ExtraService::where("agency_id", userAgency('id'))->where('slug', $slug)->first()) {
+                $extraServiceNames = ExtraService::where("agency_id", userAgency('id'))->whereNot('slug', $slug)->pluck('title')->toArray();
                 if (in_array($validatedData['title'], $extraServiceNames, true)) {
                     return response()->json(['errors' => ['title' => ['Same title cannot be used in multiple services']]], 422);
                 }
@@ -131,7 +131,7 @@ class ExtraServiceController extends Controller
 
     public function updateStatus(string $slug)
     {
-        if ($extraService = ExtraService::where('user_id', auth()->id())->where('slug', $slug)->first()) {
+        if ($extraService = ExtraService::where("agency_id", userAgency('id'))->where('slug', $slug)->first()) {
             $extraService->update(['status' => !$extraService->status]);
             return ApiResponse::noContent();
         } else {
@@ -141,7 +141,7 @@ class ExtraServiceController extends Controller
 
     public function delete(string $slug): void
     {
-        ExtraService::where('user_id', auth()->id())->where('slug', $slug)->delete();
+        ExtraService::where("agency_id", userAgency('id'))->where('slug', $slug)->delete();
 
         ApiResponse::noContent();
     }
@@ -151,7 +151,7 @@ class ExtraServiceController extends Controller
         return ApiResponse::success([
             'extraServices' => ExtraService::query()
                 ->select(['id', 'title', 'slug'])
-                ->where('user_id', auth()->id())
+                ->where("agency_id", userAgency('id'))
                 ->where('status', 1)
                 ->get()
         ], 'Fetched successfully');
@@ -163,7 +163,7 @@ class ExtraServiceController extends Controller
         return ApiResponse::success([
             'extraServices' => ExtraService::query()
                 ->with('extra_service_items')
-                ->where('user_id', auth()->id())
+                ->where("agency_id", userAgency('id'))
                 ->whereIn('slug', $extraServiceSlugs)
                 ->get()
         ]);

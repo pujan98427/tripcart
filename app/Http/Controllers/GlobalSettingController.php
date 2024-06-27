@@ -13,7 +13,7 @@ class GlobalSettingController extends Controller
 {
     public function index() : JsonResponse
     {
-        $globalSetting = GlobalSetting::where('user_id', auth()->id())->first();
+        $globalSetting = GlobalSetting::where("agency_id", userAgency('id'))->first();
 
         if(!$globalSetting){
             return ApiResponse::error([], 'Setting not found');
@@ -34,7 +34,6 @@ class GlobalSettingController extends Controller
         $data = $request->params;
         if(array_key_exists('color_settings', $data)){
             auth()->user()->globalSetting()->updateOrCreate([
-                'user_id' => auth()->id(),
                 'agency_id' => $agencyId,
                     ],[
                 'user_id' => auth()->id(),
@@ -44,7 +43,6 @@ class GlobalSettingController extends Controller
         }
         if(array_key_exists('typography_settings', $data)){
             auth()->user()->globalSetting()->updateOrCreate([
-                'user_id' => auth()->id(),
                 'agency_id' => $agencyId,
                     ],[
                 'user_id' => auth()->id(),
@@ -54,7 +52,6 @@ class GlobalSettingController extends Controller
         }
         if(array_key_exists('button_settings', $data)){
             auth()->user()->globalSetting()->updateOrCreate([
-                'user_id' => auth()->id(),
                 'agency_id' => $agencyId,
                     ],[
                 'user_id' => auth()->id(),
@@ -64,7 +61,6 @@ class GlobalSettingController extends Controller
         }
         if(array_key_exists('scroll_to_top_settings', $data)){
             auth()->user()->globalSetting()->updateOrCreate([
-                'user_id' => auth()->id(),
                 'agency_id' => $agencyId,
                     ],[
                 'user_id' => auth()->id(),

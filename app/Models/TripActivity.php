@@ -34,7 +34,6 @@ class TripActivity extends Model
             ->select(['id', 'name', 'slug', 'is_active', 'description'])
             ->with('galleries')
             ->withCount('trips')
-            ->whereUserId(auth()->id())
             ->where('agency_id', userAgency('id'))
             ->latest();
 

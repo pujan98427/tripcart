@@ -92,7 +92,6 @@ class UserPageBlockService
 
         $pageLayout->userPageLayouts()->updateOrCreate(
             [
-                'user_id' => $userId,
                 'agency_id' => userAgency('id'),
                 'page_layout_id' => $pageLayout->id
             ]

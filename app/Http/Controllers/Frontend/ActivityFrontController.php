@@ -16,7 +16,7 @@ class ActivityFrontController extends Controller
         $agency = agency();
         $seo = $agency->user->seo;
         if ($activity_url === $seo->activity) {
-            $activities = TripActivity::where('user_id', $agency->user->id)->where('agency_id', agency('id'))->with('galleries', 'trips')->get();
+            $activities = TripActivity::where('user_id', $agency->user->id)->where('agency_id', $agency->id)->with('galleries', 'trips')->get();
             $activities = ActivityIndexResource::collection($activities);
             $breadcrumbs = [
                 ['url' => '#', 'label' => 'Home'],
@@ -37,7 +37,7 @@ class ActivityFrontController extends Controller
             if (Cache::has($activity_slug)) {
                 $activity = Cache::get($activity_slug);
                 return view('frontend.activities.show', compact('activity'));
-            } elseif ($activity = TripActivity::whereSlug($activity_slug)->where('agency_id', agency('id'))->first()) {
+            } elseif ($activity = TripActivity::whereSlug($activity_slug)->where('agency_id', $agency->id)->first()) {
                 Cache::put($activity->slug, $activity);
                 return view('frontend.activities.show', compact('activity'));
             } else {
@@ -50,7 +50,7 @@ class ActivityFrontController extends Controller
 
     public function indexList()
     {
-        $activities = TripActivity::where('user_id', auth()->user()->id)->where('agency_id', agency('id'))->with('galleries', 'trips')->get();
+        $activities = TripActivity::where('agency_id', agency('id'))->with('galleries', 'trips')->get();
         $breadcrumbs = [
             ['url' => '#', 'label' => 'Home'],
             ['url' => '#', 'label' => 'Destination'],

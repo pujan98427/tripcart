@@ -32,7 +32,7 @@ class DateController extends Controller
 
     public function store(string $slug, DateStoreRequest $request)
     {
-        $trip = Trip::where('slug', $slug)->where('user_id', auth()->id())->where('agency_id', userAgency('id'))->first();
+        $trip = Trip::where('slug', $slug)->where('agency_id', userAgency('id'))->first();
 
         if (!$trip) {
             ApiResponse::error([], 'Trip not found');
@@ -53,7 +53,7 @@ class DateController extends Controller
 
         $trip->save();
 
-        $categoryArray = TripPriceCategory::where('user_id', auth()->id())->where('agency_id', userAgency('id'))->get(['id', 'slug'])->mapWithKeys(function ($category) {
+        $categoryArray = TripPriceCategory::where('agency_id', userAgency('id'))->get(['id', 'slug'])->mapWithKeys(function ($category) {
             return [$category->slug => $category->id];
         })
             ->all();
@@ -119,7 +119,6 @@ class DateController extends Controller
     public function destroy(string $slug, string $date)
     {
         $trip = Trip::where('slug', $slug)
-            ->where('user_id', auth()->id())
             ->where('agency_id', userAgency('id'))
             ->first('id');
 

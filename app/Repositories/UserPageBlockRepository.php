@@ -15,7 +15,6 @@ class UserPageBlockRepository
             ->with(['blockLayout', 'blockLayout.block', 'user'])
             ->where(
                 [
-                    'user_id' => $userId,
                     'page_id' => $pageId,
                     'agency_id' => userAgency('id') ?? agency('id'),
                 ]
@@ -33,7 +32,6 @@ class UserPageBlockRepository
     {
         return UserPageBlock::query()
             ->where([
-                'user_id' => $userId,
                 'page_id' => $pageId,
                 'agency_id' => userAgency('id'),
             ])

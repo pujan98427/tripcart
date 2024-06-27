@@ -13,7 +13,7 @@ class FeatureController extends Controller
 {
     public function index()
     {
-        $feature = Feature::where('user_id', auth()->id())->where('agency_id', userAgency('id'))->with('redirections')->first();
+        $feature = Feature::where('agency_id', userAgency('id'))->with('redirections')->first();
         if(!$feature){
             return ApiResponse::error([], 'Feature not found');
         }
@@ -31,7 +31,6 @@ class FeatureController extends Controller
 
         if($request->has('redirection') || $request->has('custom_script') || $request->has('custom_css') || $request->has('reCaptcha')){
             auth()->user()->feature()->updateOrCreate([
-                'user_id' => auth()->id(),
                 'agency_id' => $agency->id,
                         ], [
                 'user_id' => auth()->id(),
@@ -65,8 +64,6 @@ class FeatureController extends Controller
                 ], 422);
             }
             auth()->user()->feature->redirections()->updateOrCreate([
-                'agency_id' => $agency->id,
-                'feature_id' => auth()->user()->feature->id,
                 'id' => $featureRedirectionId,
                                 ],[
                 'agency_id' => $agency->id,
@@ -83,7 +80,6 @@ class FeatureController extends Controller
         // For Custom Scripts
         if($request->has('custom_script')){
             auth()->user()->feature()->updateOrCreate([
-                'user_id' => auth()->id(),
                 'agency_id' => $agency->id,
                             ], [
                 'user_id' => auth()->id(),
@@ -97,7 +93,6 @@ class FeatureController extends Controller
         // For Custom CSS
         if($request->has('custom_css')){
             auth()->user()->feature()->updateOrCreate([
-                'user_id' => auth()->id(),
                 'agency_id' => $agency->id,
                             ], [
                 'user_id' => auth()->id(),
@@ -108,7 +103,6 @@ class FeatureController extends Controller
 
         if($request->has('reCaptcha')){
             auth()->user()->feature()->updateOrCreate([
-                'user_id' => auth()->id(),
                 'agency_id' => $agency->id,
                             ], [
                 'user_id' => auth()->id(),
@@ -146,7 +140,6 @@ class FeatureController extends Controller
 
         if($dbField){
             auth()->user()->feature()->updateOrCreate([
-                'user_id' => auth()->id(),
                 'agency_id' => $agencyId,
                         ], [
                 'user_id' => auth()->id(),

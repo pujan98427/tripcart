@@ -29,7 +29,7 @@ class IncludeExcludeController extends Controller
      */
     public function store(string $tripSlug, IncludeExcludeRequest $request): JsonResponse
     {
-        $trip = Trip::whereSlug($tripSlug)->where('user_id', auth()->id())->where('agency_id', userAgency('id'))->first();
+        $trip = Trip::whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
 
         if (!$trip) {
             ApiResponse::error([], 'Trip not found');

@@ -28,7 +28,6 @@ class PriceController extends Controller
     public function store(string $slug, PriceStoreRequest $request): JsonResponse
     {
         $trip = Trip::where('slug', $slug)
-            ->where('user_id', auth()->id())
             ->where('agency_id', userAgency('id'))
             ->first();
 
@@ -36,7 +35,7 @@ class PriceController extends Controller
             return ApiResponse::error([], 'Trip not found');
         }
 
-        $categoryArray = TripPriceCategory::where('user_id', auth()->id())->where('agency_id', userAgency('id'))->get(['id', 'slug'])->mapWithKeys(function ($category) {
+        $categoryArray = TripPriceCategory::where('agency_id', userAgency('id'))->get(['id', 'slug'])->mapWithKeys(function ($category) {
             return [$category->slug => $category->id];
         })
             ->all();

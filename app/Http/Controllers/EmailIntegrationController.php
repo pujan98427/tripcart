@@ -12,7 +12,7 @@ class EmailIntegrationController extends Controller
 {
     public function index()
     {
-        $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', auth()->id())->first();
+        $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where("agency_id", userAgency('id'))->first();
 
         if(!$userIntegration){
             return ApiResponse::error([],"Integration not found");
@@ -24,7 +24,6 @@ class EmailIntegrationController extends Controller
     public function store(EmailIntegrationRequest $request)
     {
         $emailIntegration = EmailIntegration::updateOrCreate([
-            'user_id' => auth()->id(),
             'agency_id' => userAgency('id'),
                 ],[
             'user_id' => auth()->id(),
@@ -36,7 +35,6 @@ class EmailIntegrationController extends Controller
 
         if ($request->integration_type == 'brevo') {
             auth()->user()->brevo()->updateOrCreate([
-                'user_id' => auth()->id(),
                 'agency_id' => userAgency('id'),
                     ],[
                 'user_id' => auth()->id(),
@@ -46,7 +44,6 @@ class EmailIntegrationController extends Controller
             ]);
         } elseif($request->integration_type == 'other'){
             auth()->user()->smtp()->updateOrCreate([
-                'user_id' => auth()->id(),
                 'agency_id' => userAgency('id'),
                     ],[
                 'user_id' => auth()->id(),
@@ -59,7 +56,6 @@ class EmailIntegrationController extends Controller
             // add sendGrid after adding it
         }elseif($request->integration_type == 'sendgrid'){
             auth()->user()->sendgrid()->updateOrCreate([
-                'user_id' => auth()->id(),
                 'agency_id' => userAgency('id'),
                     ],[
                 'user_id' => auth()->id(),
@@ -70,7 +66,6 @@ class EmailIntegrationController extends Controller
             return ApiResponse::success([], "Saved Successfully");
         }else{
             auth()->user()->brevo()->updateOrCreate([
-                'user_id' => auth()->id(),
                 'agency_id' => userAgency('id'),
                     ],[
                 'user_id' => auth()->id(),

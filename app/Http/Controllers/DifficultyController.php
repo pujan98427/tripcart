@@ -25,7 +25,6 @@ class DifficultyController extends Controller
         foreach ($difficulty_levels['difficulty_levels'] as $key => $difficulty_level) {
             $difficulty_level = DifficultyLevel::updateOrCreate([
                 'slug' => $difficulty_level['slug'],
-                'user_id' => auth()->user()->id,
                 'agency_id' => userAgency('id')
             ], [
                 'title' => $difficulty_level['title'],

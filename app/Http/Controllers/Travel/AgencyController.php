@@ -108,7 +108,7 @@ class AgencyController extends Controller
             return ApiResponse::error([], "Currency Not Detected");
         }
 
-        $agency = Agency::where('user_id', auth()->id())->first();
+        $agency = userAgency();
 
         if (!$agency) {
             return ApiResponse::error([], "User Not Found");
@@ -123,7 +123,7 @@ class AgencyController extends Controller
 
     public function getSavedCurrency()
     {
-        $agency = Agency::where('user_id', auth()->id())->first();
+        $agency = userAgency();
 
         if (!$agency) {
             return ApiResponse::error([], "User Not Found");
@@ -134,7 +134,7 @@ class AgencyController extends Controller
 
     public function getDomain()
     {
-        $agency = auth()->user()->agency;
+        $agency = userAgency();
         return ApiResponse::success([
             'subdomain' => $agency->domain,
             'has_custom_domain' => boolval($agency->has_custom_domain),
@@ -144,7 +144,7 @@ class AgencyController extends Controller
 
     public function updateDomain(Request $request)
     {
-        $agency = auth()->user()->agency;
+        $agency = userAgency();
 
         $this->validate($request, [
             'subdomain' => "required|unique:agencies,domain,{$agency->id}",
@@ -208,7 +208,7 @@ class AgencyController extends Controller
          * Auth user & Agency
          */
         $authUser = auth()->user();
-        $agency = $authUser->agency;
+        $agency = userAgency();
 
         /*
          * Trip highlight
@@ -227,7 +227,7 @@ class AgencyController extends Controller
              * Auth user Agency
              */
             $authUser = auth()->user();
-            $agency = $authUser->agency;
+            $agency = userAgency();
 
             $highlight = TripHighlight::where('agency_id', $agency->id)->first();
             if (!$highlight) {

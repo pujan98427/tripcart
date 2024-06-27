@@ -32,7 +32,7 @@ class ItineraryController extends Controller
     public function store(string $tripSlug, ItineraryRequest $request): JsonResponse
     {
         try {
-            $trip = Trip::whereSlug($tripSlug)->whereUserId(auth()->id())->where('agency_id', userAgency('id'))->first();
+            $trip = Trip::whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
             $trip->itineraries()->delete();
             if (!$trip) {
                 ApiResponse::error([], 'Tour not found');

@@ -48,7 +48,7 @@ class CheckoutController extends Controller
 
         $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
             ->where('slug', $request->query('trip'))
-            ->where('agency_id', agency()->id)
+            ->where('agency_id', $agency->id)
             ->where('is_active', 1)
             ->first();
 
@@ -66,7 +66,6 @@ class CheckoutController extends Controller
             $extraServices = ExtraService::query()
                 ->with('extra_service_items')
                 ->has('extra_service_items', '>', '0')
-                ->where('user_id', $trip->user_id)
                 ->where('status',1)
                 ->whereIn('id', $tripExtraServiceIds)
                 ->get();
@@ -130,7 +129,7 @@ class CheckoutController extends Controller
 
         $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts')])
             ->where('slug', $request->query('trip'))
-            ->where('agency_id', agency()->id)
+            ->where('agency_id', $agency->id)
             ->where('is_active', 1)
             ->first();
         $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);

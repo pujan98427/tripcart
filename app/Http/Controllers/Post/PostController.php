@@ -69,7 +69,6 @@ class PostController extends Controller
                 Post::query()
                     ->with('galleries')
                     ->whereSlug($slug)
-                    ->whereUserId(auth()->id())
                     ->where('agency_id', userAgency('id'))
                     ->first()
             )
@@ -78,7 +77,7 @@ class PostController extends Controller
 
     public function update(PostRequest $request, string $slug): JsonResponse
     {
-        $post = Post::whereSlug($slug)->whereUserId(auth()->id())->where('agency_id', userAgency('id'))->first();
+        $post = Post::whereSlug($slug)->where('agency_id', userAgency('id'))->first();
         $validatedData = $request->validated();
 
         $post->update($validatedData);
@@ -99,7 +98,7 @@ class PostController extends Controller
 
     public function destroy(string $slug): JsonResponse
     {
-        if ($post = Post::whereSlug($slug)->whereUserId(auth()->user()->id)->where('agency_id', userAgency('id'))->first()) {
+        if ($post = Post::whereSlug($slug)->where('agency_id', userAgency('id'))->first()) {
             Galleryable::where([
                 ['galleryable_id', $post->id],
                 ['galleryable_type', Post::class],
@@ -112,7 +111,7 @@ class PostController extends Controller
 
     public function deletePostImage(Request $request): void
     {
-        if ($galleryableId = Post::whereSlug($request->slug)->whereUserId(auth()->id())->where('agency_id', userAgency('id'))->first()->id) {
+        if ($galleryableId = Post::whereSlug($request->slug)->where('agency_id', userAgency('id'))->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, Post::class);
         }
         Cache::forget("posts_list_" . auth()->user()->slug);
@@ -122,7 +121,7 @@ class PostController extends Controller
 
     public function deleteSelectedPosts(Request $request): void
     {
-        Post::whereUserId(auth()->id())->where('agency_id', userAgency('id'))->whereIn('slug', $request->post_slugs)->delete();
+        Post::where('agency_id', userAgency('id'))->whereIn('slug', $request->post_slugs)->delete();
         Cache::forget("posts_list_" . auth()->user()->slug);
         foreach ($request->post_slugs as $post_slug) {
             Cache::forget($post_slug);
@@ -133,7 +132,6 @@ class PostController extends Controller
     public function clone(Request $request)
     {
         $oldPost = Post::query()
-            ->whereUserId(auth()->id())
             ->where('agency_id', userAgency('id'))
             ->whereSlug($request["slug"])
             ->first();
@@ -173,7 +171,6 @@ class PostController extends Controller
         return ApiResponse::success([
             'postCategories' => PostCategory::query()
                 ->select(['id', 'title as label', 'slug'])
-                ->whereUserId(auth()->id())
                 ->where('agency_id', userAgency('id'))
                 ->whereStatus(true)
                 ->latest()
@@ -196,7 +193,7 @@ class PostController extends Controller
     public function getPostsList()
     {
         return ApiResponse::success([
-            'posts' => Post::where('user_id',auth()->user()->id)->where('agency_id', userAgency('id'))->select(['id', 'title as label'])->where('published', 1)->get()
+            'posts' => Post::where('agency_id', userAgency('id'))->select(['id', 'title as label'])->where('published', 1)->get()
         ]);
     }
 
@@ -208,7 +205,6 @@ class PostController extends Controller
         if ($layout_settings && $layout_settings[2]) {
             if ($layout_settings[2]['value'] == 'latest_posts') {
                 $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
-                    ->whereUserId(auth()->user()->id)
                     ->where('agency_id', userAgency('id'))
                     ->wherePublished(true)
                     ->latest()
@@ -218,7 +214,6 @@ class PostController extends Controller
                 if ($layout_settings[2]['posts_id']) {
                     $post_ids = Arr::pluck($layout_settings[2]['posts_id'], 'id');
                     $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
-                    ->whereUserId(auth()->user()->id)
                     ->where('agency_id', userAgency('id'))
                     ->wherePublished(true)
                     ->whereIn('id', $post_ids)
@@ -230,7 +225,6 @@ class PostController extends Controller
                     ->get();
                 }else{
                     $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
-                    ->whereUserId(auth()->user()->id)
                     ->where('agency_id', userAgency('id'))
                     ->wherePublished(true)
                     ->latest()
@@ -240,7 +234,6 @@ class PostController extends Controller
             }
         } else {
             $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
-            ->whereUserId(auth()->user()->id)
             ->where('agency_id', userAgency('id'))
             ->wherePublished(true)
             ->latest()
