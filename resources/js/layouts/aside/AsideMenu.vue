@@ -120,7 +120,7 @@ onBeforeMount(() => {
                             :class="checkActiveRoute(item) ? 'bg-primary-20 text-primary-100 ' : 'layout-root-menuitem'"
                             class="flex items-center gap-4 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-20 group">
                                 <span class="inline-flex items-center gap-3">
-                                    <component :is="item.icon" class="text-base-50 group-hover:text-primary-100" />
+                                    <component :is="item.icon" :class="checkActiveRoute(item) ? 'text-primary-100':''" class="text-base-50 group-hover:text-primary-100" />
                                     <span class="layout-menuitem-text">{{ item.label }}</span>
                                 </span>
                         </router-link>
@@ -209,7 +209,6 @@ onBeforeMount(() => {
     display: block !important;
 }
 .layout-submenu.show{
-
     overflow-y: hidden;
     max-height: 1500px !important;
     transition: max-height 200ms ease-in-out;
