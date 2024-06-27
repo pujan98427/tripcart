@@ -26,9 +26,15 @@ class Redirection
                 $query->where('from', $requestUrl);
             })
             ->with(['redirections' => function ($query) use($requestUrl){
-                $query->where('from', $requestUrl)->first();
+                $query->where('from', $requestUrl);
             }])
             ->first();
+
+            Log::info('Feature: '.json_encode([
+                'feature' => $feature,
+                'requestUrl' => $requestUrl,
+                'agency_id'=> agency('id')
+            ]));
 
         if($feature && $feature->is_redirection_enabled){
             $redirectUrl = $feature->redirections[0]->to;
