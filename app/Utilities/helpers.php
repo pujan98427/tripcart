@@ -172,7 +172,7 @@ if (!function_exists('agencyPaymentMethods')) {
 if (!function_exists('userAgency')) {
     function userAgency($field = '')
     {
-        if (auth()->check() && Schema::hasTable('agencies')) {
+        if (auth()->check()) {
             if ($field == 'id') {
                 return auth()->user()->agency_id;
             }
@@ -188,7 +188,7 @@ if (!function_exists('userAgency')) {
 if (!function_exists('userIdToAgency')) {
     function userIdToAgency($userId, $field = '')
     {
-        if (Schema::hasTable('agencies') && $user = User::find($userId)) {
+        if ($user = User::find($userId)) {
             if ($field == 'id') {
                 return $user->agency_id;
             }
