@@ -277,7 +277,7 @@ watch(
                                                 </span>
                                             <span class="align-middle pl-8 inline-block mr-3">
                                                 <figure class="w-10 h-10 flex items-center rounded-full relative align-middle">
-                                                    <img :alt="image.alt_text" v-lazy="{ src: image.path}" class=" object-fit object-center rounded-full"  />
+                                                    <img :alt="image.alt_text" v-lazy="{ src: image.path}" class=" object-cover aspect-[1] aspect-h-[1] object-center rounded-full"  />
                                                 </figure>
                                             </span>
 

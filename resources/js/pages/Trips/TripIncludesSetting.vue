@@ -44,7 +44,7 @@ const emits = defineEmits<{
 }>();
 
 const createIncludeExcludes = async (payload:any): void => {
-    if(apiResource.hitStatus('tour-includes-update')){        
+    if(apiResource.hitStatus('tour-includes-update')){
         return;
     }
     apiResource.keepHit('tour-includes-update',{timeout:0,state:true})
@@ -70,14 +70,14 @@ const createIncludeExcludes = async (payload:any): void => {
             emits("saved", "PriceSetting");
         }else{
             checkIfTripExists(generalTrip.value.slug);
-        }  
-        if (showToast) {                      
+        }
+        if (showToast) {
             toast.success("Saved successfully");
         }
     } catch (error) {
         apiResource.keepHit('tour-includes-update',{timeout:0,state:false})
         validationError.value = error.response.data.errors;
-    }    
+    }
 };
 const checkIfTripExists = async (slug = "") => {
     try{
@@ -171,6 +171,7 @@ onUnmounted(() => {
                                                 data)
                                     "
                                     :autofocus="true"
+                                    default-block="unorderedList"
                                     :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
                                 />
                             </div>
@@ -228,7 +229,7 @@ onUnmounted(() => {
                                             (includesExcludes.excludes_list =
                                                 data)
                                     "
-                                    :autofocus="true"
+                                    default-block="unorderedList"
                                     :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
                                 />
                             </div>

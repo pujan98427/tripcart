@@ -5,6 +5,7 @@ use App\Models\Agency;
 use App\Models\AgencySubscription;
 use App\Models\GatewayMethod;
 use App\Models\User;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
@@ -20,8 +21,8 @@ if (!function_exists('storageOrigin')) {
             $agencyID = $user->agency_id;
         }else{
             $agencyID = agency('id');
-        } 
-        return "agency-$agencyID/user-$userID-$origin";     
+        }
+        return "agency-$agencyID/user-$userID-$origin";
     }
 }
 
@@ -33,20 +34,20 @@ if (!function_exists('userAgencyUsages')) {
             $agencyID = $user->agency_id;
         }else{
             $agencyID = agency('id');
-        } 
+        }
         $rootDirectory = "public/agency-{$agencyID}";
         if (Storage::exists($rootDirectory)) {
             $sizeInBytes = directorySize($rootDirectory);
             $sizeInKb = $sizeInBytes / 1024; // Size in KB
-            $sizeInMb = $sizeInBytes / 1024 / 1024; // Size in MB   
+            $sizeInMb = $sizeInBytes / 1024 / 1024; // Size in MB
             $sizeInGb = $sizeInBytes / 1024 / 1024 / 1024; // Size in GB
             return [
                 'Bytes' => round($sizeInBytes,2),
                 'Kb' => round($sizeInKb,2),
                 'Mb' => round($sizeInMb,2),
                 'Gb' => round($sizeInGb,2)
-            ]; 
-        }     
+            ];
+        }
     }
 }
 if (!function_exists('directorySize')) {
@@ -144,10 +145,16 @@ if (!function_exists('isDomain')) {
 if (!function_exists('agency')) {
     function agency($field = '')
     {
-        if(isDevEnv()){
-            $agency = Agency::first();
-        }else{
-            $agency = Agency::filterByDomain()->first();
+        $agency_cache_name = "agency_" . domainName();
+        if (Cache::get($agency_cache_name)) {
+            $agency = Cache::get($agency_cache_name);
+        } else {
+            if(isDevEnv()){
+              $agency = Agency::first();
+            }else{
+              $agency = Agency::filterByDomain()->first();
+              Cache::put($agency_cache_name, $agency);
+            }
         }
         if(!$agency){
             return [];        

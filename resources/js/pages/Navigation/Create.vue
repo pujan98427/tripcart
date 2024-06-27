@@ -201,9 +201,7 @@ function errorMessage(
                             {{ computedMenuTitle }}
                         </router-link>
                     </h2>
-                    <subdued class="mt-4">
-                        The menu can have up to 3 layers.
-                    </subdued>
+                    
                     <div class="border-b border-base-20 my-6"></div>
                     <div>
                         <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -245,7 +243,7 @@ function errorMessage(
                                 />
                             </template>
                             <div
-                                class="px-6 py-4 whitespace-nowrap text-center bg-base-150 rounded-2xl"
+                                class="px-6 py-4 whitespace-nowrap text-center text-sm bg-base-150 rounded-2xl"
                                 v-else
                             >
                                 Menu doesn't have any items.
