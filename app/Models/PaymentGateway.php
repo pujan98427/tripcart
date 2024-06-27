@@ -15,6 +15,7 @@ class PaymentGateway extends Model
 
     protected $fillable = [
         'name',
+        'icon',
         'type',
         'description',
         'is_active',

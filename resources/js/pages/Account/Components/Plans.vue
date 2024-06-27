@@ -88,7 +88,7 @@ const CheckoutTo = (url) =>{
             </div>
         </div>
         <h2 class="text-3xl text-center mt-12">
-            Choose Your Excurlo Plan 
+            Choose Your Tripcart Plan 
         </h2>
         <p class="text-sm mt-2 text-center text-base-80">
             Simple Pricing. No Hidden Fees. Advanced Features for your Agency.
@@ -189,10 +189,10 @@ const CheckoutTo = (url) =>{
                     </svg>
                 </span>
                 <span class="text-lg font-semibold ">Secure payments provided by</span>
-                <img class="ml-2" src="/images/dimstripe.png" alt="">
+                <img class="ml-2" src="/images/payment/dimstripe.png" alt="">
             </div>
             <figure>
-                <img src="/images/payment-support.png" alt="">
+                <img src="/images/payment/payment-support.png" alt="">
             </figure>
         </div>
 

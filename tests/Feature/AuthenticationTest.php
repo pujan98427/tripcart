@@ -14,6 +14,36 @@ class AuthenticationTest extends TestCase
         return User::factory()->create();
     }
 
+    public function test_user_can_register()
+    {
+        $payload = [
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'email' => 'jonn'.time().'@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ];
+
+        $response = $this->json('POST', '/register', $payload);
+
+        $response->assertStatus(200);
+    }
+
+    public function test_password_check_on_register()
+    {
+        $payload = [
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'email' => 'jonn'.time().'@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password1',
+        ];
+
+        $response = $this->json('POST', '/register', $payload);
+
+        $response->assertStatus(422);
+    }
+
     public function test_admin_can_login()
     {
         $user = User::factory()->create();
