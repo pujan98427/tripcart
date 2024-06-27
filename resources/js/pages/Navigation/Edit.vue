@@ -214,9 +214,7 @@ onMounted(() => {
                             {{ computedMenuTitle }}
                         </router-link>
                     </h2>
-                    <subdued class="mt-4">
-                        The menu can have up to 3 layers.
-                    </subdued>
+               
                     <div class="border-b border-base-20 my-6"></div>
                     <div>
                         <div class="flex flex-col tablet-md:flex-row gap-4">

@@ -189,10 +189,10 @@ const CheckoutTo = (url) =>{
                     </svg>
                 </span>
                 <span class="text-lg font-semibold ">Secure payments provided by</span>
-                <img class="ml-2" src="/images/dimstripe.png" alt="">
+                <img class="ml-2" src="/images/payment/dimstripe.png" alt="">
             </div>
             <figure>
-                <img src="/images/payment-support.png" alt="">
+                <img src="/images/payment/payment-support.png" alt="">
             </figure>
         </div>
 
