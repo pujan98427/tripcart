@@ -137,8 +137,8 @@ const CheckoutTo = (url) =>{
                             <p class="text-sm">Featured Include:</p>
                             <ul class="text-sm space-y-4 mt-4">
                                 <li v-for="(feature,fIndex) in plan.features" :key="fIndex">
-                                    <CheckedCircleSvg class="inline-flex w-5 h-5 mr-4 text-alert-green" v-if="feature.is_available"/>
-                                    <CheckedCircleSvg class="inline-flex w-5 h-5 mr-4 text-alert-green/40" v-else/>
+                                    <CheckedCircleSvg class="inline-flex w-5 h-5 mr-4 " :class="plans.length-1===index ? 'text-white' : 'text-alert-green'" v-if="feature.is_available"/>
+                                    <CheckedCircleSvg class="inline-flex w-5 h-5 mr-4 " :class="plans.length-1===index ? 'text-white' : 'text-alert-green'" v-else/>
                                     <span v-if="feature.is_available">{{feature.title}}</span>
                                     <del class="text-base-50" v-else>{{feature.title}}</del>
                                 </li>
