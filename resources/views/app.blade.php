@@ -8,8 +8,6 @@
     <title>{{ config('app.name') }}</title>
     @vite('resources/scss/app.scss')
     @vite('resources/scss/backend.scss')
-
-
 </head>
 
 <body class="antialiased trip-cart-backend">
@@ -19,20 +17,6 @@
 @php
     \Debugbar::disable();
 @endphp
-<?php
-$permissionsArray = [];
-if(auth()->check()){
-    $permissionsJson = auth()->check() ? auth()->user()->jsPermissions() : 0;
-    $permissionsArray = json_decode($permissionsJson);
-    $permissionsArray->permissions[] = auth()->user()->getUserType();
-}
-?>
-<script type="text/javascript">
-    window.Laravel = {
-        csrfToken: "{{ csrf_token() }}",
-        jsPermissions: {!! json_encode($permissionsArray) !!},
-    }
-</script>
 </body>
 
 </html>
