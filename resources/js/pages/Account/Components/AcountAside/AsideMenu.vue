@@ -61,10 +61,10 @@ const model = shallowRef([
                 label: "Custom Domain",
                 to: "/account/custom-domain",
             },
-            {
-                label: "Translation",
-                to: "/account/translation",
-            },
+            // {
+            //     label: "Translation",
+            //     to: "/account/translation",
+            // },
         ],
     },
 ]);

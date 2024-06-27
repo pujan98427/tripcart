@@ -158,10 +158,10 @@ async function getInvoice() {
                                     </td>
 
                                     <td class="px-6 py-4 text-sm text-base-100">
-                                        {{ invoice.plan.unit_price }}
+                                        {{ invoice.plan.subtotal }}
                                     </td>
                                     <td class="px-6 py-4 text-sm text-base-100">
-                                        {{ invoice.plan.unit_price }}
+                                        {{ invoice.plan.subtotal }}
                                     </td>
                                 </tr>
                             </tbody>

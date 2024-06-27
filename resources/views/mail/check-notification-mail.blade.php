@@ -145,7 +145,7 @@
                                                         class=" inline-block">
                                                         <img width="auto" height="32" class=""
                                                             src="https://saas.codewingproducts.com/images/TravelSassLogoMain.svg"
-                                                            alt="Excurlo logo"></a>
+                                                            alt="Tripcart logo"></a>
                                                 </h1>
 
                                             </header>
@@ -165,7 +165,7 @@
                                                     booked a tour on our website.
                                                    
                                                 </p >
-                                                <p class="text-center"> © 2024 Excurlo. All rights reserved.</p>
+                                                <p class="text-center"> © 2024 Tripcart. All rights reserved.</p>
 
                                             </footer>
 
