@@ -13,14 +13,14 @@ class CountryTest extends TestCase
      */
     public function test_countries_listing(): void
     {
-        $response = $this->get('/countries');
+        $response = $this->json('GET','/countries');
 
         $response->assertStatus(200);
     }
 
     public function test_timezone_listing()
     {
-        $response = $this->get('/timezones');
+        $response = $this->json('GET', '/timezones');
 
         $response->assertStatus(200);
     }

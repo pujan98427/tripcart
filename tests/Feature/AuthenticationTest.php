@@ -14,9 +14,41 @@ class AuthenticationTest extends TestCase
         return User::factory()->create();
     }
 
+    public function test_admin_can_login()
+    {
+        $user = User::factory()->create();
+
+        $response = $this->json('POST','/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ]);
+
+        $response->assertStatus(200);
+    }
+
+    public function test_admin_cannot_login_with_wrong_credentials()
+    {
+        $user = User::factory()->create();
+
+        $response = $this->json('POST','/login', [
+            'email' => $user->email,
+            'password' => 'wrong-password',
+        ]);
+
+        $response->assertStatus(422);
+    }
+
     public function test_unauthenticated_user_cannot_get_user_data(): void
     {
-        $response = $this->get('/user');
+        $response = $this->json('GET', '/api/v1/user');
+
+        $response->assertStatus(401);
+    }
+
+    public function test_authenticated_user_can_get_user_data(): void
+    {
+        $user = $this->createUser();
+        $response = $this->actingAs($user)->json('GET','/api/v1/user');
 
         $response->assertStatus(200);
     }
@@ -24,7 +56,7 @@ class AuthenticationTest extends TestCase
     public function test_authenticated_user_can_change_password(): void
     {
         $user = $this->createUser();
-        $response = $this->actingAs($user)->post('/api/v1/auth/password-change', [
+        $response = $this->actingAs($user)->json('POST', '/api/v1/auth/password-change', [
             'old_password' => 'password',
             'new_password' => 'new_password',
             'new_password_confirmation' => 'new_password',
@@ -35,38 +67,32 @@ class AuthenticationTest extends TestCase
 
     public function test_unauthenticated_user_cannot_change_password(): void
     {
-        $response = $this->post('/api/v1/auth/password-change', [
+        $response = $this->json('POST','/api/v1/auth/password-change', [
             'old_password' => 'password',
             'new_password' => 'new_password',
             'new_password_confirmation' => 'new_password',
         ]);
 
-        $response->assertStatus(302);
+        $response->assertStatus(401);
     }
 
     public function test_authenticated_user_cannot_change_password_if_old_password_mismatch(): void
     {
         $user = $this->createUser();
-        $response = $this->actingAs($user)->post('/api/v1/auth/password-change', [
+        $response = $this->actingAs($user)->json('POST','/api/v1/auth/password-change', [
             'old_password' => 'mistake_password',
             'new_password' => 'new_password',
             'new_password_confirmation' => 'new_password',
         ]);
 
-        $response->assertStatus(302);
+        $response->assertStatus(422);
     }
 
-    public function test_unique_username(): void
+    public function test_authenticated_user_can_logout(): void
     {
-        $response = $this->get('/');
+        $user = $this->createUser();
+        $response = $this->actingAs($user)->json('POST', '/logout');
 
-        $response->assertStatus(200);
-    }
-
-    public function test_authenticated_user_can_upload_avatar(): void
-    {
-        $response = $this->get('/');
-
-        $response->assertStatus(200);
+        $response->assertStatus(204);
     }
 }
