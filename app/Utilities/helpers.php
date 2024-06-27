@@ -10,6 +10,7 @@ use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Redirect;
 
 if (!function_exists('storageOrigin')) {
     function storageOrigin($origin = 'default', $userID = '')
@@ -148,7 +149,10 @@ if (!function_exists('agency')) {
                 $agency = Agency::first();
             }else{
                 $agency = Agency::filterByDomain()->first();
-            }            
+            }
+            if(!$agency){
+                return Redirect::to(env('APP_URL'));        
+            }
             if ($field) {
                 return $agency->$field;
             }
