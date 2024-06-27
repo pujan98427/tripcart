@@ -63,10 +63,7 @@
 
         @if(!blank($highlight))
             <div class="price-highlights">
-{{--                <x-editor-description :content="json_encode($highlight)" />--}}
-                <div id="editorJsBookingWidget"></div>
-                <textarea type="hidden" id="blocksBookingWidget" class="hidden" name="blocks"
-                          hidden>{{ json_encode($highlight) }}</textarea>
+                <x-editor-description :content="json_encode($highlight)" />
             </div>
         @else
             <li class="flex items-start gap-3 text-sm font-medium">
