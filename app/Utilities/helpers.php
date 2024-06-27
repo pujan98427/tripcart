@@ -144,20 +144,18 @@ if (!function_exists('isDomain')) {
 if (!function_exists('agency')) {
     function agency($field = '')
     {
-        if (Schema::hasTable('agencies')) {
-            if(isDevEnv()){
-                $agency = Agency::first();
-            }else{
-                $agency = Agency::filterByDomain()->first();
-            }
-            if(!$agency){
-                return Redirect::to(env('APP_URL'));        
-            }
-            if ($field) {
-                return $agency->$field;
-            }
-            return $agency;
+        if(isDevEnv()){
+            $agency = Agency::first();
+        }else{
+            $agency = Agency::filterByDomain()->first();
         }
+        if(!$agency){
+            return [];        
+        }
+        if ($field) {
+            return $agency->$field;
+        }
+        return $agency;
     }
 }
 
@@ -178,11 +176,7 @@ if (!function_exists('userAgency')) {
             if ($field == 'id') {
                 return auth()->user()->agency_id;
             }
-            if(isDevEnv()){
-                $agency = Agency::first();
-            }else{
-                $agency = Agency::find(auth()->user()->agency_id);
-            }
+            $agency = Agency::find(auth()->user()->agency_id);
             if ($field) {
                 return $agency->$field;
             }

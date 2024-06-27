@@ -25,7 +25,7 @@ class SubdomainValidation
             return Redirect::to('/trip/cart/login');
         }
         if (isDevEnv()) {
-            return $next($request);
+            return agency()?$next($request):Redirect::to(env('APP_URL'));
         }
         $available_domains = [];
         if (Cache::has('available_domains')) {
@@ -48,10 +48,10 @@ class SubdomainValidation
                 Cache::put('available_domains', $available_domains);
                 return $next($request);
             }
-            if (Agency::count()) {
-                return Redirect::to(env('APP_URL'));
+            if(hostOrigin() == env('APP_URL')){
+                return Redirect::to('/trip/cart/login');
             }
-            return Redirect::to('/login');
+            return Redirect::to(env('APP_URL'));
         }
     }
 }
