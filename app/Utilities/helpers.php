@@ -144,7 +144,11 @@ if (!function_exists('agency')) {
     function agency($field = '')
     {
         if (Schema::hasTable('agencies')) {
-            $agency = Agency::filterByDomain()->first();
+            if(isDevEnv()){
+                $agency = Agency::first();
+            }else{
+                $agency = Agency::filterByDomain()->first();
+            }            
             if ($field) {
                 return $agency->$field;
             }
@@ -170,7 +174,11 @@ if (!function_exists('userAgency')) {
             if ($field == 'id') {
                 return auth()->user()->agency_id;
             }
-            $agency = Agency::find(auth()->user()->agency_id);
+            if(isDevEnv()){
+                $agency = Agency::first();
+            }else{
+                $agency = Agency::find(auth()->user()->agency_id);
+            }
             if ($field) {
                 return $agency->$field;
             }
@@ -224,8 +232,7 @@ if (!function_exists('agencyDomainURL')) {
 if (!function_exists('isDevEnv')) {
     function isDevEnv()
     {
-        $domain = domainName();
-        return str_contains($domain, '127.') || str_contains($domain, 'localhost') || str_contains($domain, '.local') || str_contains($domain, '.test');
+        return str_contains(hostOrigin(), '127.');
     }
 }
 if (!function_exists('booleanValToNum')) {

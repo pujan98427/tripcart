@@ -51,6 +51,6 @@ class Feature extends Model
     // Define the scope to handle cases
     public function scopeFilterByAgency($query)
     {
-        return $query->where('agency_id', userAgency('id'));
+        return $query->where('agency_id', agency('id'));
     }
 }
