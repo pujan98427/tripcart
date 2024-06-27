@@ -20,13 +20,16 @@ class Redirection
         $requestUrl = request()->url();
         if (!str_ends_with($requestUrl, '/')) {
             $requestUrl .= '/';
-        } 
+        }
+        $requestUrl = str_replace(array("http://", "https://"), "", $requestUrl);
         $feature = Feature::filterByAgency()
             ->whereHas('redirections', function ($query) use($requestUrl){
-                $query->where('from', $requestUrl);
+                $query->whereRaw("REPLACE(`from`, 'http://', '') = ?", [$requestUrl])
+                ->orWhereRaw("REPLACE(`from`, 'https://', '') = ?", [$requestUrl]);
             })
             ->with(['redirections' => function ($query) use($requestUrl){
-                $query->where('from', $requestUrl);
+                $query->whereRaw("REPLACE(`from`, 'http://', '') = ?", [$requestUrl])
+                ->orWhereRaw("REPLACE(`from`, 'https://', '') = ?", [$requestUrl]);
             }])
             ->first();
 
