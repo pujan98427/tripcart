@@ -14,7 +14,9 @@
         @if($map['map_type'] === 'iframe')
             {!! $map['iframe'] !!}
         @else
-            <img src="{{$map['map_image']}}" alt="map">
+            @if ($map['map_image'])
+                <img src="{{$map['map_image']}}" alt="map">
+            @endif
         @endif
     </div>
 </div>
