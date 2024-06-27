@@ -190,14 +190,13 @@ async function downloadInvoice(id, number, date, index) {
                                         )
                                     "
                                 >
+                                <span  class="text-base-100 w-5 h-5 inline-block"  v-if="downloadButtonIndex === index">
                                     <SpinnerSvg
-                                        :class="
-                                            downloadButtonIndex === index
-                                                ? 'animate-spin'
-                                                : ''
-                                        "
-                                        v-if="downloadButtonIndex === index"
+                                class="animate-spin"
+                                       
                                     />
+                                </span>
+                               
                                     <span v-else>
                                         <DownloadSvg />
                                         <span
