@@ -4,6 +4,7 @@ declare(strict_types = 1);
 
 namespace App\Services\UserPaymentGatewayCredential;
 
+use App\Models\GatewayMethodConset;
 use App\Repositories\AgencyRepository;
 use App\Repositories\PaymentGatewayRepository;
 use App\Repositories\UserPaymentGatewayCredentialRepository;
@@ -76,5 +77,13 @@ class UserPaymentGatewayCredentialService
     {
         $agency = $this->agencyRepository->findByDomain();
         return $this->paymentGatewayRepository->getUserPaymentGateways($agency->user_id);
+    }
+    public function defaultConsent()
+    {
+        return GatewayMethodConset::query()->filterByAgency()->with(['termsConditionPage'=>function($query){
+            $query->select('id','title','slug');
+        }])->where('is_default', true)
+        ->select('privacy_consent','terms_condition_page_id')
+        ->first();
     }
 }
