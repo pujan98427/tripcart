@@ -388,7 +388,7 @@ const saveNote = (note) => {
                 <thead class="w-full">
                 <tr class="rounded-t-2xl bg-base-10">
                   <th
-                    class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
+                    class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
                   >
                                             <span
                                               class="inline-flex items-center"
@@ -415,24 +415,24 @@ const saveNote = (note) => {
                                             </span>
                   </th>
                   <th
-                    class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                    class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
                   >
                     Description
                   </th>
 
                   <th
-                    class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                    class="px-6 py-3 border-b max-w-[461px] text-center border-base-20 text-base-70 font-medium text-sm"
                   >
                     Status
                   </th>
 
                   <th
-                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs text-center"
+                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
                   >
                     Trip
                   </th>
                   <th
-                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
+                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
                   >
                     Actions
                   </th>
@@ -449,7 +449,7 @@ const saveNote = (note) => {
                                         class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                   >
                     <td
-                      class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                      class="px-6 py-4 w-[200px] md:w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
                     >
                                                 <span
                                                   class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
@@ -478,27 +478,35 @@ const saveNote = (note) => {
                                                         ></label>
                                                     </span>
                                                 </span>
+                                                <div
+                                                    class="flex items-center pl-8"
+                                                >
                       <span
-                        class="align-middle pl-8 inline-block mr-3"
+                        class="align-middle basis-10 inline-block mr-3"
+                          v-if="destination.image"
                       >
                                                     <img
-                                                      v-if="destination.image"
+                                                    
                                                       :src="destination.image"
                                                       alt="Destination image"
                                                       class="w-10 h-10 object-cover rounded-lg"
                                                     />
-
+                                                    </span>
+                                                    <span
+                                                        class="align-middle basis-10 inline-block mr-3"
+                                                        v-else
+                                                    >
                                                     <PlaceholderSvg
-                                                      v-else
+                                                     
                                                       class="w-10 h-10 rounded-lg"
                                                     />
                                                 </span>
 
                       <span
-                        class="align-middle inline-block overflow-hidden"
+                        class="align-middle inline-block overflow-hidden flex-1"
                       >
                                                     <router-link
-                                                      class="line-clamp-1 hover:text-primary-100"
+                                                      class="line-clamp-2 hover:text-primary-100"
                                                       :to="{
                                                             name: 'update-destination',
                                                             params: {
@@ -513,9 +521,10 @@ const saveNote = (note) => {
                                                       }}{{ destination.name }}
                                                     </router-link>
                                                 </span>
+                                                </div>
                     </td>
 
-                    <td class="px-6 py-4 text-sm">
+                    <td class="px-6 py-4 text-sm w-[200px] md:w-[400px]">
                                                 <span class="line-clamp-2">
                                                     <editorjs-render
                                                       v-if="
@@ -538,7 +547,7 @@ const saveNote = (note) => {
                                                 </span>
                     </td>
 
-                    <td class="px-6 py-4 text-sm">
+                    <td class="px-6 py-4 ">
                                                 <span
                                                   class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
                                                   :class="
@@ -558,7 +567,7 @@ const saveNote = (note) => {
                     </td>
 
                     <td
-                      class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]"
+                      class="px-6 py-4 text-sm text-center w-[100px]"
                     >
                       {{
                         destination.trips_count > 0
