@@ -2,7 +2,7 @@
     @foreach($breadcrumbs as $breadcrumb)
         @if($breadcrumb['url'])
             <span class="inline-block align-middle">
-                <a class="hover:text-[rgb(var(--primary-color-100))]" href="{{ $breadcrumb['url'] }}">
+                <a class="hover:text-[rgb(var(--primary-color-100))]" href="{{ $breadcrumb['url'] }}" aria-label="{{ $breadcrumb['label'] }}">
                     {{ $breadcrumb['label'] }}
                 </a>
             </span>

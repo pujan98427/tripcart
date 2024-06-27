@@ -16,6 +16,7 @@
             <a
                 class="{{$mobile_button?'':'text-[rgb(var(--socialIconColor))]'}} hover:text-[rgb(var(--primary-color-100))] text-sm"
                 href="{{ $social_icon_urls->$social_icon->value }}"
+                aria-label="{{ $social_icon }}"
             >
                 <x-svgs.{{ $svgComponent }} />
             </a>
