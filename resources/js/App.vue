@@ -2,8 +2,8 @@
 import { useGalleryStore } from "@/store/gallery.store.ts";
 import { onMounted, ref } from "vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
-import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { useAccountStore } from "@/store/account.store.ts";
+import Preloader from "@/components/Preloader.vue";
 
 const authStore = useAuthStore();
 const galleryStore = useGalleryStore();
