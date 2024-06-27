@@ -70,7 +70,7 @@ const logoutUser = async () => {
                 alt="profile image"
                 loading="lazy"
                 referrerpolicy="no-referrer"
-                class="rounded-full"
+                class="rounded-full aspect-[1] aspect-h-[1] object-cover "
                 draggable="false"
             />
         </button>

@@ -245,7 +245,7 @@ function errorMessage(
                                 />
                             </template>
                             <div
-                                class="px-6 py-4 whitespace-nowrap text-center bg-base-150 rounded-2xl"
+                                class="px-6 py-4 whitespace-nowrap text-center text-sm bg-base-150 rounded-2xl"
                                 v-else
                             >
                                 Menu doesn't have any items.

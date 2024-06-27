@@ -50,7 +50,7 @@ async function deleteNavigation(slug){
                     <div class="flex gap-8">
                         <div class="basis-[325px]">
                             <h3 class="text-lg">Menus</h3>
-                            <p class="mt-2 text-lg">
+                            <p class="mt-2 text-sm">
                                 Menus, or link lists, help your customers
                                 navigate around your travel website.
                             </p>
@@ -106,7 +106,7 @@ async function deleteNavigation(slug){
                                                                 slug: navigation.slug,
                                                             },
                                                         }"
-                                                        class="underline-offset-4 text-sm font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90"
+                                                        class="underline-offset-4  font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90"
                                                     >
                                                         {{ navigation.name }}
                                                     </router-link>
@@ -147,7 +147,7 @@ async function deleteNavigation(slug){
                                             >
                                                 <td
                                                     class="px-6 py-4 text-sm text-center"
-                                                    colspan="2"
+                                                    colspan="3"
                                                 >
                                                     Add menus to view them.
                                                 </td>
