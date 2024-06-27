@@ -11,7 +11,7 @@
         {{ $style_settings[2]->value }}
     </style>
 @endif
-<div  id="userBlockLayout-{{ $componentIndex }}" class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer relative">
+<div  id="userBlockLayout-{{ $componentIndex }}" class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer ">
     @if ($layout_settings || $style_settings)
         <div class="container-1320 mx-auto">
                 <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16">
