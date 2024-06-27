@@ -253,13 +253,9 @@ const fetchSeo = async (): void => {
                                             </span>
 
                                             <span
-                                                class="inline-flex items-center gap-1"
+                                                class=""
                                                 >Title
-                                                <span
-                                                    class="inline-block transition-all"
-                                                >
-                                                    <ArrowDownSvg />
-                                                </span>
+                                              
                                             </span>
                                         </th>
                                         <th

@@ -390,7 +390,10 @@ function fileSelected(file) {
 
 </script>
 <template>
-    <TableLoader v-if="!loaded"/>
+     <div class="max-w-[1127px] mt-16  mx-auto px-8" v-if="!loaded"   >
+        
+        <TableLoader/>
+    </div>
 
     <div v-else class="bg-white min-h-full">
         <select-file ref="pageCover" title="Featured Image" @file-selected="selectThisImage"/>
