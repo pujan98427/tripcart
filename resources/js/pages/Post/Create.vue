@@ -374,7 +374,10 @@ function closeModal2() {
 }
 </script>
 <template>
-    <TableLoader v-if="!loaded" />
+    <div class="max-w-[1127px] mt-16  mx-auto px-8" v-if="!loaded"   >
+        
+        <TableLoader/>
+    </div>
     <div v-else class="bg-white min-h-full">
         <select-file ref="blogFeature" @file-selected="selectThisImage"/>
         <Header
