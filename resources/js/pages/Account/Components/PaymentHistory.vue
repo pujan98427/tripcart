@@ -229,3 +229,13 @@ async function downloadInvoice(id, number, date, index) {
         />
     </div>
 </template>
+<style lang="scss" scoped>
+@keyframes spin {
+    to {
+        transform: rotate(360deg);
+    }
+}
+.animate-spin {
+    animation: spin 1s linear infinite;
+}
+</style>
