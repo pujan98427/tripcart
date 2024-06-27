@@ -201,6 +201,7 @@ class AuthController extends Controller
                 $returnMessage = 'User updated successfully.';
             } else {
                 $user = new User();
+                $user->password = Hash::make('tripcart');
             }
             $user->slug = Str::slugify(User::class, $request->first_name . ' ' . $request->last_name);
             $user->first_name = $request->first_name;
@@ -209,7 +210,6 @@ class AuthController extends Controller
             $user->designation = $request->designation;
             $user->agency_id = $agency->id;
             $user->user_type = UserType::TRAVELAGENT;
-            $user->password = Hash::make('tripcart');
             $user->save();
 
             ProcessBrevoJob::dispatch(config('travel-sass.trip_cart_user_list_id'), $user->email, $user->first_name, $user->last_name);
