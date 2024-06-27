@@ -25,8 +25,8 @@ class DestinationFrontController extends Controller
     public function index(Request $request)
     {
         $agency               = Agency::with([
-            'defaultOfManyMenu' => fn ($q) => $q->with([
-                'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+            'defaultOfManyMenu' => fn($q) => $q->with([
+                'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
             ])
         ])->filterByDomain()->first();
         $seo                  = $agency->seo ?? $agency->user->seo;
@@ -55,7 +55,7 @@ class DestinationFrontController extends Controller
                 'breadcrumb_settings' => $breadcrumb_settings,
                 'prefixUrl'           => "$homeUrl/$seo->destination",
                 'navigations'         => $agency->navigationMenuProvider(),
-                "seoMataHeaders" => $this->seoMetaHeaders()
+                "seoMataHeaders"      => $this->seoMetaHeaders()
             ]);
         } else {
             $destinations           = DB::table('trip_destinations')
@@ -95,7 +95,7 @@ class DestinationFrontController extends Controller
                 'breadcrumb_settings' => $breadcrumb_settings,
                 'prefixUrl'           => $homeUrl . '/' . $seo->destination,
                 'navigations'         => $agency->navigationMenuProvider(),
-                "seoMataHeaders" => $this->seoMetaHeaders()
+                "seoMataHeaders"      => $this->seoMetaHeaders()
             ]);
         }
     }
@@ -104,10 +104,10 @@ class DestinationFrontController extends Controller
     public function seoMetaHeaders()
     {
         $seoMataHeaders = [];
-        if ($seoMataHeader =  PageSeoSetting::filterByAgency()->filterByDestination()->whereNull('seoable_id')->first()) {
+        if ($seoMataHeader = PageSeoSetting::filterByAgency()->filterByDestination()->whereNull('seoable_id')->first()) {
             $seoMataHeader->socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByDestination()->whereNull('seoable_id')->get();
-            $mapper = new SeoMapper();
-            $seoMataHeaders = $mapper->toArray($seoMataHeader);
+            $mapper                        = new SeoMapper();
+            $seoMataHeaders                = $mapper->toArray($seoMataHeader);
         }
         return $seoMataHeaders;
     }
@@ -118,7 +118,13 @@ class DestinationFrontController extends Controller
         $agencyDomainURL = agencyDomainURL();
         $seo             = $agency->user->seo;
         //all destinations name in filter
-        $destinations = TripDestination::whereUserId($agency->user->id->where('agency_id', $agency->id))->withCount('trips')->get()->sortByDesc('created_by')->groupBy('parent_id');
+        $destinations = TripDestination::query()
+            ->whereUserId($agency->user->id)
+            ->where('agency_id', $agency->id)
+            ->withCount('trips')->get()
+            ->sortByDesc('created_by')
+            ->groupBy('parent_id');
+
         if (count($destinations) > 0) {
             $destinations['root'] = $destinations[''];
             unset($destinations['']);

@@ -65,7 +65,7 @@ class AgencyController extends Controller
             
             // Adding default price categories
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {
-                ProcessTripPriceCategoryJob::dispatch($authUser->id);
+                ProcessTripPriceCategoryJob::dispatch($authUser->id, $agency->id);
             }
             $this->createTermsConditionPage($agency);
             DB::commit();

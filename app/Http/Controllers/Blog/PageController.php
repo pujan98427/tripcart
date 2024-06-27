@@ -27,12 +27,11 @@ class PageController extends Controller
 
     public function store(PageRequest $request): JsonResponse
     {
-        $validatedData = $request->validated();
-        $validatedData["user_id"] = auth()->id();
-        $validatedData["agency_id"] = userAgency('id');
-        $validatedData["author_id"] = auth()->id();
+        $validatedData                 = $request->validated();
+        $validatedData["user_id"]      = auth()->id();
+        $validatedData["author_id"]    = auth()->id();
         $validatedData["published_on"] = now();
-        $validatedData["agency_id"] = userAgency('id');
+        $validatedData["agency_id"]    = userAgency('id');
         try {
             DB::beginTransaction();
             $page = BlogPage::create($validatedData);
@@ -74,8 +73,8 @@ class PageController extends Controller
 
     public function update(PageRequest $request, string $slug): JsonResponse
     {
-        $blogPage = BlogPage::whereSlug($slug)->whereUserId(auth()->id())->where('agency_id', userAgency('id'))->first();
-        $validatedData = $request->validated();
+        $blogPage                   = BlogPage::whereSlug($slug)->whereUserId(auth()->id())->where('agency_id', userAgency('id'))->first();
+        $validatedData              = $request->validated();
         $validatedData["agency_id"] = userAgency('id');
         $blogPage->update($validatedData);
 

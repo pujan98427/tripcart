@@ -4,7 +4,6 @@ namespace App\Jobs;
 
 use App\Models\TripPriceCategory;
 use Illuminate\Bus\Queueable;
-use Illuminate\Contracts\Queue\ShouldBeUnique;
 use Illuminate\Contracts\Queue\ShouldQueue;
 use Illuminate\Foundation\Bus\Dispatchable;
 use Illuminate\Queue\InteractsWithQueue;
@@ -14,11 +13,14 @@ class ProcessTripPriceCategoryJob implements ShouldQueue
 {
     use Dispatchable, InteractsWithQueue, Queueable, SerializesModels;
 
+    public int $agencyId;
+
     /**
      * Create a new job instance.
      */
-    public function __construct(public int $id)
+    public function __construct(public int $id, int $agencyId)
     {
+        $this->agencyId = $agencyId;
     }
 
     /**
@@ -29,13 +31,13 @@ class ProcessTripPriceCategoryJob implements ShouldQueue
         $categories = ['Adult', 'Child'];
         foreach ($categories as $category) {
             TripPriceCategory::create([
-                'user_id' => $this->id,
-                'agency_id' => userAgency('id'),
-                'label' => $category,
-                'slug' => strtolower($category),
-                'is_default' => $category === 'Adult',
+                'user_id'             => $this->id,
+                'agency_id'           => $this->agencyId,
+                'label'               => $category,
+                'slug'                => strtolower($category),
+                'is_default'          => $category === 'Adult',
                 'is_system_populated' => 1,
-                'status' => $category === 'Adult' ? 1 : 0, // Only setting status of 'adult' category to active in default
+                'status'              => $category === 'Adult' ? 1 : 0, // Only setting status of 'adult' category to active in default
             ]);
         }
     }
