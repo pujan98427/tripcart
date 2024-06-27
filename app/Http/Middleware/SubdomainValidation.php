@@ -48,7 +48,7 @@ class SubdomainValidation
                 Cache::put('available_domains', $available_domains);
                 return $next($request);
             }
-            if(hostOrigin() == env('APP_URL')){
+            if(str_replace(array("http://", "https://"), "", hostOrigin()) == str_replace(array("http://", "https://"), "", env('APP_URL'))){
                 return Redirect::to('/trip/cart/login');
             }
             return Redirect::to(env('APP_URL'));
