@@ -85,7 +85,7 @@ async function getInvoice() {
                                 <h3 class="text-2xl mt-8">
                                     {{ store.companyProfile.title }}
                                 </h3>
-                                <p class="text-base-70 mt-1">{{ store.companyProfile.address1 }}</p>
+                                <p class="text-base-70 mt-1">{{ store.companyProfile.address1 }}{{ store.companyProfile.address2?','+store.companyProfile.address2:'' }}</p>
                                 <p class="text-base-70">
                                     {{ store.companyProfile.city?store.companyProfile.city + ', ':''}}
                                     {{ store.companyProfile.state }}
