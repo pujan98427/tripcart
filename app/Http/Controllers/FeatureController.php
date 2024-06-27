@@ -62,7 +62,7 @@ class FeatureController extends Controller
             }
             if(!$isFromUrlValid){
                 return response()->json([
-                    'message' => "Invalid redirection from url"
+                    'errors' => ['redirection.from' => ["Invalid redirection from url"]]
                 ], 422);
             }
             auth()->user()->feature->redirections()->updateOrCreate([
