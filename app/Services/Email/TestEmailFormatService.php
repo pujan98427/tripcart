@@ -58,7 +58,7 @@ class TestEmailFormatService
             '{tour_booked_date}' => now()->format('j M, Y (D)'),
             '{tour_start_date}' => now()->addDay()->format('j M, Y (D)'),
             '{tour_end_date}' => now()->addDays(2)->format('j M, Y (D)'),
-            '{site_name}' =>$agency?$agency->title:'Excurlo',
+            '{site_name}' =>$agency?$agency->title:'Tripcart',
         ];
 
         $keyWordsArray = [
@@ -82,7 +82,7 @@ class TestEmailFormatService
             $fillUpTable['{tour_booked_date}'],
             $fillUpTable['{tour_start_date}'],
             $fillUpTable['{tour_end_date}'],
-            $fillUpTable['{site_name}']??'Excurlo',
+            $fillUpTable['{site_name}']??'Tripcart',
         ];
 
         $formattedSubject = str_replace(

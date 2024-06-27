@@ -88,7 +88,7 @@ const CheckoutTo = (url) =>{
             </div>
         </div>
         <h2 class="text-3xl text-center mt-12">
-            Choose Your Excurlo Plan 
+            Choose Your Tripcart Plan 
         </h2>
         <p class="text-sm mt-2 text-center text-base-80">
             Simple Pricing. No Hidden Fees. Advanced Features for your Agency.

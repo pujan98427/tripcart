@@ -144,7 +144,7 @@ const overlayComputed = computed(() => {
                     <img
                     v-else
                         src="/images/static/hero_bg.jpg"
-                        alt="excurlo static hero banner image"
+                        alt="tripcart static hero banner image"
                         class="object-cover w-full h-full mx-auto"
                     />
                   
@@ -165,7 +165,7 @@ const overlayComputed = computed(() => {
                   
                     <img  v-else
                         src="/images/static/hero_bg.jpg"
-                        alt="excurlo static hero banner image"
+                        alt="tripcart static hero banner image"
                         class="object-cover w-full h-full mx-auto"
                     />
                 </template>

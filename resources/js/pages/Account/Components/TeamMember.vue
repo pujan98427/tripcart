@@ -142,7 +142,6 @@ watch(
                         <label for="checkAllUsers" class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
                     </span>
                             <span class="inline-flex items-center gap-1">Users
-                        <span class="inline-block transition-all"><ArrowDownSvg /></span>
                     </span>
                         </th>
                         <th class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm">Email</th>
