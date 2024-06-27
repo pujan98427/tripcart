@@ -2,7 +2,6 @@
 import EditorJS, { OutputData } from "@editorjs/editorjs";
 import Header from "@editorjs/header";
 import List from "@editorjs/list";
-import EditorjsRender from "@/editorjs/EditorjsRender.vue";
 import { ref } from "vue";
 
 interface PropsInterface {
