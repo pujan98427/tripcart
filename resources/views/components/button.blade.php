@@ -17,6 +17,7 @@
 @if ($link)
     <a
         href="{{ $href }}"
+        aria-label="link"
         {{ $attributes->merge(["class" => $class . " " . $baseClasses . " " . $finalClasses]) }}
     >
         {{ $slot }}
