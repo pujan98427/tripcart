@@ -28,6 +28,7 @@ const menuItems = shallowRef([
     { type: "ITEM", label: "Custom Domain", to: "/account/custom-domain", },
     { type: "ITEM", label: "Translation", to: "/account/translation", },
     { type: "ITEM", label: "Usage", to: "/account/usage", },
+    { type: "ITEM", label: "Cache Settings", to: "/account/cache-settings", },
 ]);
 
 const route = useRoute();
