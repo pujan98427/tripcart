@@ -145,7 +145,9 @@
                                                    value="1"><label for="1-0-0"
                                                                     class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label></span><label
                                                 for="1-0-0"
-                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">{{$defaultConsent->privacy_consent}} {{optional($defaultConsent->termsConditionPage)->title}}.</label>
+                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">{{$defaultConsent->privacy_consent}} 
+                                                <a href="/{{optional($defaultConsent->termsConditionPage)->slug}}" target="_blank">{{optional($defaultConsent->termsConditionPage)->title}}</a>
+                                                .</label>
                                     </div>
                                 </div>
                                 @endif
