@@ -15,16 +15,18 @@ class CacheController extends Controller
     }
     public function purgeCloudflareCache()
     {
-        $url = config('services.cloudflare.purge.url');
-        // $email = config('services.cloudflare.purge.email');
-        // $key = config('services.cloudflare.purge.key');
-        $token = config('services.cloudflare.purge.token');
+        $url = config('travel-sass.cloudflare.purge.url');
+        $email = config('travel-sass.cloudflare.purge.email');
+        $key = config('travel-sass.cloudflare.purge.key');
+        $token = config('travel-sass.cloudflare.purge.token');
         $client = new Client();
 
         try {
             $response = $client->post($url, [
                 'headers' => [
-                    'Authorization' => 'Bearer ' . $token,
+                    'Authorization' => "Bearer $token",
+                    'X-Auth-Email' => $email,
+                    'X-Auth-Key' => $key,
                     'Content-Type' => 'application/json',
                 ],
                 'json' => [
@@ -32,27 +34,10 @@ class CacheController extends Controller
                 ],
             ]);
 
-            return $response->getBody()->getContents();
+            $response->getBody()->getContents();
+            return response()->json(['success' => 'Cloudflare cache purged successfully.'], 200);
         } catch (\Exception $e) {
             return response()->json(['error' => 'Failed to purge Cloudflare cache.'], 500);
         }
-        // $client = new Client();
-
-        // try {
-        //     $response = $client->post($url, [
-        //         'headers' => [
-        //             'X-Auth-Email' => $email,
-        //             'X-Auth-Key' => $key,
-        //             'Content-Type' => 'application/json',
-        //         ],
-        //         'json' => [
-        //             'purge_everything' => true,
-        //         ],
-        //     ]);
-
-        //     return $response->getBody()->getContents();
-        // } catch (\Exception $e) {
-        //     return response()->json(['error' => 'Failed to purge Cloudflare cache.'], 500);
-        // }
     }
 }
