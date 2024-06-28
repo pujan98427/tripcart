@@ -273,11 +273,11 @@ blockquote {
     }
 
     h5 {
-        font-size: clamp(1.25em, 0.5747em, var(--heading-h5-size, 1.375em));
+        font-size: clamp(1.25em, 5vw, var(--heading-h5-size, 1.375em));
     }
 
     h6 {
-        font-size: clamp(1.25em, 0.5747em, var(--heading-h6-size, 1.25em));
+        font-size: clamp(1.25em, 5vw, var(--heading-h6-size, 1.25em));
     }
 
     .editorjs-content {
@@ -324,7 +324,7 @@ blockquote {
     width: 100%;
     top: 0 !important;
     z-index: 99999;
-    
+
 }
 
 input.simple-checkbox {
