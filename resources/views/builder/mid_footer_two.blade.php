@@ -17,7 +17,7 @@
             <div class="py-10 border-y  border-white/[0.08]">
                 <div class="container-1320 mx-auto">
                     <div class="text-center ">
-                        <label for="" class="text-2xl font-semibold">{{ $layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0]?$layout_settings[11]->fields[0]->value:null }}:</label>
+                        <div for="" class="text-2xl font-semibold">{{ $layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0]?$layout_settings[11]->fields[0]->value:null }}:</div>
                         <livewire:footer.recommendations
                             :recommendations="$layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1]?$layout_settings[11]->fields[1]->features:null"
                             :imageSize="'basis-[130px] mt-10'"

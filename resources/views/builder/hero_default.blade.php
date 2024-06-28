@@ -164,7 +164,7 @@
                             />
                         </svg>
                     </span>
-                    <select id="" class="w-full sass-ui openInput pl-2" name="">
+                    <select id="" class="w-full sass-ui openInput pl-2" name="" aria-label="destinations">
                         <option disabled selected>Destinations</option>
                         @foreach ($userDestinations as $destinations)
                             @foreach ($destinations as $destination)
@@ -196,7 +196,7 @@
                             />
                         </svg>
                     </span>
-                    <select id="" class="w-full sass-ui openInput pl-2" name="">
+                    <select id="" class="w-full sass-ui openInput pl-2" name="" aria-label="activities">
                         <option disabled selected>Activities</option>
                         @foreach ($userActivities as $activity)
                             <option value="{{ $activity["slug"] }}">
@@ -225,7 +225,7 @@
                             />
                         </svg>
                     </span>
-                    <select id="" class="w-full sass-ui openInput pl-2" name="">
+                    <select id="" class="w-full sass-ui openInput pl-2" name="" aria-label="pricing">
                         <option>Budget</option>
                         <option>Hiking</option>
                         <option>Skiing</option>
@@ -255,7 +255,7 @@
                     <select
                         id=""
                         class="w-full sass-ui outline-none border-0 openInput pl-2"
-                        name=""
+                         aria-label="duration"
                     >
                         <option>Duration</option>
                         <option>Hiking</option>
@@ -266,7 +266,7 @@
                 <div class="flex items-center basis-[57px]">
                     <a
                         class="flex justify-center items-center p-[17px] w-full md:w-auto bg-gradient-custom rounded-lg"
-                        href="{{ "/" . $userSeo["trip"] }}"
+                        href="{{ "/" . $userSeo["trip"] }}" aria-label="link"
                     >
                         <svg
                             fill="none"
