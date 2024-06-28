@@ -168,11 +168,9 @@ const computeIcon = (label): void => {
                                         class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
                                     >
                                         <span
-                                            class="align-middle inline-flex items-center gap-1"
+                                            class="align-middle "
                                             >Level
-                                            <span class="inline-block">
-                                                <ArrowDownSvg />
-                                            </span>
+                                          
                                         </span>
                                     </th>
                                     <th

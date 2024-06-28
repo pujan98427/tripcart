@@ -24,6 +24,7 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
@@ -174,6 +175,12 @@ class AuthController extends Controller
             $agency->zipcode = $request->zipcode;
             $agency->save();
 
+            /*
+             * Clear agency cache
+             */
+            $agency_cache_name = "agency_" . domainName();
+            Cache::forget($agency_cache_name);
+
             DB::commit();
             return ApiResponse::success([], 'Agency profile updated successfully.', 200);
         } catch (ModelNotFoundException | \Exception $exception) {
@@ -201,7 +208,7 @@ class AuthController extends Controller
                 $returnMessage = 'User updated successfully.';
             } else {
                 $user = new User();
-                $user->password = Hash::make('tripcart');
+                $user->password = Hash::make(Str::random(15));
             }
             $user->slug = Str::slugify(User::class, $request->first_name . ' ' . $request->last_name);
             $user->first_name = $request->first_name;

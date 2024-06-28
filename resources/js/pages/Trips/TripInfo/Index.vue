@@ -126,12 +126,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
                             <thead class="w-full rounded-lg">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3 gap-1 w-full inline-flex items-center border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
+                                        class="px-6 py-3  w-full  border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
                                     >
                                         Title
-                                        <span>
-                                            <ArrowDownSvg />
-                                        </span>
+                                        
                                     </th>
                                     <th
                                         class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"

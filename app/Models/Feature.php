@@ -47,4 +47,10 @@ class Feature extends Model
     {
         return $this->hasMany(FeatureRedirection::class);
     }
+
+    // Define the scope to handle cases
+    public function scopeFilterByAgency($query)
+    {
+        return $query->where('agency_id', agency('id'));
+    }
 }
