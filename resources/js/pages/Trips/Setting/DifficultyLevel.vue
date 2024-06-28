@@ -151,7 +151,7 @@ const computeIcon = (label): void => {
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <h2 class="text-3xl">Difficulty Level</h2>
-                    <div class="border-t border-base-20 my-6"></div>
+                    <div class="border-t border-base-30 my-6"></div>
                     <div class="mt-8" v-if="loading">
                         <TableLoader />
                     </div>
@@ -170,7 +170,7 @@ const computeIcon = (label): void => {
                                         <span
                                             class="align-middle "
                                             >Level
-                                          
+
                                         </span>
                                     </th>
                                     <th
