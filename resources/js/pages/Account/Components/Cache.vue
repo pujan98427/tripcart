@@ -15,7 +15,7 @@ async function purgeCloudflareCache(){
         const response = await store.purgeCloudflareCache();
         toast.success(response?.data?.success);
     }catch (error){
-        toast.error(error?.response?.data?.error);
+        toast.error(error?.response?.data?.message);
         loading.value = false;
     }finally {
         loading.value = false;

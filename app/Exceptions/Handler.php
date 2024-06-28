@@ -12,6 +12,9 @@ use Illuminate\Support\ItemNotFoundException;
 use Illuminate\Validation\UnauthorizedException;
 use Symfony\Component\HttpFoundation\Response as HttpResponse;
 use Throwable;
+use Illuminate\Http\Exceptions\ThrottleRequestsException;
+use Illuminate\Cache\RateLimiting\Limit;
+use Illuminate\Support\Carbon;
 
 class Handler extends ExceptionHandler
 {
@@ -50,6 +53,20 @@ class Handler extends ExceptionHandler
             return ApiResponse::error([], $e->getMessage());
         }
 
+        if ($e instanceof ThrottleRequestsException) {
+            $retryAfter = $e->getHeaders()['Retry-After'] ?? null;
+
+            $message = 'Too Many Requests.';
+            if ($retryAfter) {
+                $waitingTime = $this->formatRetryAfter($retryAfter);
+
+                $message .= " Please try again in $waitingTime later.";
+            } else {
+                $message .= ' You have exceeded the rate limit. Please try again later.';
+            }
+            return ApiResponse::error([], $message);
+        }
+    
         return parent::render($request, $e);
     }
 
@@ -61,5 +78,21 @@ class Handler extends ExceptionHandler
         $this->reportable(function (Throwable $e) {
             //
         });
+    }
+
+
+    private function formatRetryAfter($retryAfter)
+    {
+        $seconds = (int) $retryAfter;
+
+        if ($seconds < 60) {
+            return $seconds . ' seconds';
+        } elseif ($seconds < 3600) {
+            return round($seconds / 60) . ' minutes';
+        } elseif ($seconds < 86400) {
+            return round($seconds / 3600) . ' hours';
+        } else {
+            return round($seconds / 86400) . ' days';
+        }
     }
 }
