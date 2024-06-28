@@ -114,14 +114,13 @@
                                     </div>
                                 </div>
 
+                                @if($paymentGateways && count($paymentGateways)>0)
                                 <div class="mt-8">
-                                    <label class="font-semibold ">Select Your Payment Method<span
-                                                class="text-alert-red">*</span></label>
+                                    <label class="font-semibold ">Select Your Payment Method<span class="text-alert-red">*</span></label>
                                     @foreach ($paymentGateways as $paymentGateway)
                                         <div class=" gap-4 space-y-4  mt-3">
                                             <span key="index"
                                                   class="border flex items-center justify-between border-[rgb(var(--base-color-30))] shadow-10 rounded-xl py-5 px-4">
-                                                {{-- radio component --}}
                                                 <span class="inline-flex gap-4 items-center">
                                                 @php
                                                     $payment_gateway_id = $defaultConsent?$defaultConsent['payment_gateway_id']:'';
@@ -137,6 +136,7 @@
                                         </div>
                                     @endforeach
                                 </div>
+                                @endif
                                 @if($defaultConsent)
                                 <div class="mt-6">
                                     <div class="inline-flex items-center">
