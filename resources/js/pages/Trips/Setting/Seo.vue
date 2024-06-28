@@ -192,7 +192,7 @@ const finalUrl = computed<string>(() => {
                     </div>
                     <div class="text-left" v-if="isSeoDataFetched">
                         <h2 class="text-3xl text-base-90">SEO</h2>
-                        <div class="border-t border-base-20 my-6"></div>
+                        <div class="border-t border-base-30 my-6"></div>
                         <h3 class="text-base-90">Permalink</h3>
                         <p class="text-base-70 text-sm mt-2">
                             Customize the unique URL structure for your

@@ -26,7 +26,7 @@ onMounted(() => {
 
 <template>
     <router-view v-slot="{ Component }">
-        <transition>
+        <transition name="fade">
             <component v-if="!loading" :is="Component" />
             <Preloader v-else/>
         </transition>
