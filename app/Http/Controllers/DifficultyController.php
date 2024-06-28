@@ -15,7 +15,7 @@ class DifficultyController extends Controller
 {
     public function index()
     {
-        $difficultyLevels = userAgency()?->difficulty_levels()->where('agency_id', userAgency('id'))->get();
+        $difficultyLevels = userAgency()?->difficulty_levels()->get();
         return ApiResponse::successObject(DifficultyLevelResource::collection($difficultyLevels), 'Loaded successfully', Response::HTTP_OK);
     }
 
