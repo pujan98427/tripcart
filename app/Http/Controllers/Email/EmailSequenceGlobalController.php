@@ -23,15 +23,16 @@ class EmailSequenceGlobalController extends Controller
 
     public function store(Request $request)
     {
+        $agency = userAgency();
         $request->validate([
             'footer_note' => 'nullable|string',
         ]);
 
         $email_sequence_global = EmailSequenceGlobal::updateOrCreate([
-            'agency_id' => userAgency('id'),
+            'agency_id' => $agency->id,
             ], [
             'user_id' => auth()->id(),
-            'agency_id' => userAgency('id'),
+            'agency_id' => $agency->id,
             'header_image' => $request->gallery_id?'filled':null,
             'footer_note' => $request->footer_note,
         ]);

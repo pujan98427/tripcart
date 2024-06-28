@@ -32,6 +32,7 @@ class DestinationController extends Controller
 
     public function store(DestinationRequest $request): JsonResponse
     {
+        $agency = userAgency();
         $validatedData = $request->validated();
         $validatedData['user_id'] = auth()->id();
         if (!$request->filled('slug')) {
@@ -40,7 +41,7 @@ class DestinationController extends Controller
 //        $validatedData['slug'] = Str::slugify(TripDestination::class, $validatedData['name']);
 
         if ($request->has('slug')) {
-            $userDestinationSlugs = TripDestination::where('agency_id', userAgency('id'))->pluck('slug')->toArray();
+            $userDestinationSlugs = TripDestination::where('agency_id', $agency->id)->pluck('slug')->toArray();
             if (in_array($request->slug, $userDestinationSlugs, true)) {
                 return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
             } else{
@@ -48,7 +49,7 @@ class DestinationController extends Controller
             }
         }
         if ($request->filled('parent_id')) {
-            $parentDestination = TripDestination::where('name', $request->parent_id)->where('agency_id', userAgency('id'))->first()->id;
+            $parentDestination = TripDestination::where('name', $request->parent_id)->where('agency_id', $agency->id)->first()->id;
 
             $validatedData['parent_id'] = $parentDestination;
         }
@@ -79,11 +80,12 @@ class DestinationController extends Controller
 
     public function update(DestinationRequest $request, string $slug): JsonResponse
     {
+        $agency = userAgency();
         $validatedData = $request->validated();
-        $validatedData['agency_id'] = userAgency('id');
-        $destination = TripDestination::whereSlug($slug)->where('agency_id', userAgency('id'))->first();
+        $validatedData['agency_id'] = $agency->id;
+        $destination = TripDestination::whereSlug($slug)->where('agency_id', $agency->id)->first();
 
-        $userDestinationSlugs = TripDestination::where('agency_id', userAgency('id'))->whereNot('id', $destination->id)->pluck('slug')->toArray();
+        $userDestinationSlugs = TripDestination::where('agency_id', $agency->id)->whereNot('id', $destination->id)->pluck('slug')->toArray();
         if (in_array($request->slug, $userDestinationSlugs, true)) {
             return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
         }
@@ -91,7 +93,7 @@ class DestinationController extends Controller
         $validatedData['parent_id'] = null;
 
         if ($request->filled('parent_id')) {
-            $parentDestination = TripDestination::where('name', $request->parent_id)->where('agency_id', userAgency('id'))->first();
+            $parentDestination = TripDestination::where('name', $request->parent_id)->where('agency_id', $agency->id)->first();
             $validatedData['parent_id'] = $parentDestination->id;
         }
 
@@ -104,7 +106,7 @@ class DestinationController extends Controller
         }
 
         $destination->update($validatedData);
-        Cache::forget("destinations_list_" . slug(userAgency('title')));
+        Cache::forget("destinations_list_" . slug($agency->title));
         Cache::forget($destination->slug);
 
         return ApiResponse::created('Updated successfully', Response::HTTP_OK);
@@ -112,13 +114,14 @@ class DestinationController extends Controller
 
     public function destroy(string $slug): JsonResponse
     {
-        if ($destination = TripDestination::whereSlug($slug)->where('agency_id', userAgency('id'))->first()) {
+        $agency = userAgency();
+        if ($destination = TripDestination::whereSlug($slug)->where('agency_id', $agency->id)->first()) {
             Galleryable::where([
                 ['galleryable_id', $destination->id],
                 ['galleryable_type', TripDestination::class],
             ])->delete();
             $destination->delete();
-            Cache::forget("destinations_list_" . slug(userAgency('title')));
+            Cache::forget("destinations_list_" . slug($agency->title));
             Cache::forget($destination->slug);
         }
 
@@ -152,17 +155,20 @@ class DestinationController extends Controller
 
     public function deleteDestinationImage(Request $request): void
     {
-        if ($galleryableId = TripDestination::whereSlug($request->slug)->where('agency_id', userAgency('id'))->first()->id) {
+        $agency = userAgency();
+        if ($galleryableId = TripDestination::whereSlug($request->slug)->where('agency_id', $agency->id)->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, TripDestination::class);
         }
-        Cache::forget("destinations_list_" . slug(userAgency('title')));
+        Cache::forget("destinations_list_" . slug($agency->title));
         ApiResponse::noContent();
     }
 
     public function deleteSelectedDestinations(Request $request): void
     {
-        TripDestination::where('agency_id', userAgency('id'))->whereIn('slug', $request->destination_slugs)->delete();
-        Cache::forget("destinations_list_" . slug(userAgency('title')));
+        $agency = userAgency();
+
+        TripDestination::where('agency_id', $agency->id)->whereIn('slug', $request->destination_slugs)->delete();
+        Cache::forget("destinations_list_" . slug($agency->title));
         foreach ($request->destination_slugs as $destination_slug) {
             Cache::forget($destination_slug);
         }

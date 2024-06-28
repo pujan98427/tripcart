@@ -20,6 +20,7 @@ class Blog extends ComponentBuilder
     {
         $count = 3;
         $settings = $userPageBlock->settings;
+        $agencyId = userAgency('id');
 
         $seoPostSlug = $userPageBlock->user->seo->post;
         $settings = $userPageBlock->settings?json_decode($userPageBlock->settings):null;
@@ -31,7 +32,7 @@ class Blog extends ComponentBuilder
             if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value == 'latest_posts') {
                 $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
                     ->whereUserId($this->userId)
-                    ->where('agency_id', userAgency('id'))
+                    ->where('agency_id', $agencyId)
                     ->wherePublished(true)
                     ->latest()
                     ->take($count)
@@ -41,7 +42,7 @@ class Blog extends ComponentBuilder
                     $post_ids = Arr::pluck($layout_settings[2]->posts_id, 'id');
                     $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
                     ->whereUserId($this->userId)
-                    ->where('agency_id', userAgency('id'))
+                    ->where('agency_id', $agencyId)
                     ->wherePublished(true)
                     ->whereIn('id', $post_ids)
                     ->take($count)
@@ -53,7 +54,7 @@ class Blog extends ComponentBuilder
                 }else{
                     $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
                     ->whereUserId($this->userId)
-                    ->where('agency_id', userAgency('id'))
+                    ->where('agency_id', $agencyId)
                     ->wherePublished(true)
                     ->latest()
                     ->take($count)

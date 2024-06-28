@@ -168,18 +168,19 @@ class PostController extends Controller
 
     public function getParentData(Request $request)
     {
+        $agency = userAgency();
         return ApiResponse::success([
             'postCategories' => PostCategory::query()
                 ->select(['id', 'title as label', 'slug'])
-                ->where('agency_id', userAgency('id'))
+                ->where('agency_id', $agency->id)
                 ->whereStatus(true)
                 ->latest()
                 ->get(),
 
             'authors'       => User::query()
                 ->selectRaw('id, CONCAT(first_name, " ", last_name) as label, slug')
-                    ->where(function($q){
-                        $q->where('agency_id', userAgency('id'))
+                    ->where(function($q) use($agency){
+                        $q->where('agency_id', $agency->id)
                             ->orWhere('agency_id', null);
                     })
                 ->where("is_active", true)
@@ -199,13 +200,14 @@ class PostController extends Controller
 
     public function getPostsForPageBuilder(Request $request)
     {
+        $agency = userAgency();
         $count = $request->count?($request->count):3;
         $layout_settings = $request->layout_settings ? ($request->layout_settings) : null;
 
         if ($layout_settings && $layout_settings[2]) {
             if ($layout_settings[2]['value'] == 'latest_posts') {
                 $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
-                    ->where('agency_id', userAgency('id'))
+                    ->where('agency_id', $agency->id)
                     ->wherePublished(true)
                     ->latest()
                     ->take($count)
@@ -214,7 +216,7 @@ class PostController extends Controller
                 if ($layout_settings[2]['posts_id']) {
                     $post_ids = Arr::pluck($layout_settings[2]['posts_id'], 'id');
                     $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
-                    ->where('agency_id', userAgency('id'))
+                    ->where('agency_id', $agency->id)
                     ->wherePublished(true)
                     ->whereIn('id', $post_ids)
                     ->take($count)
@@ -225,7 +227,7 @@ class PostController extends Controller
                     ->get();
                 }else{
                     $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
-                    ->where('agency_id', userAgency('id'))
+                    ->where('agency_id', $agency->id)
                     ->wherePublished(true)
                     ->latest()
                     ->take($count)
@@ -234,7 +236,7 @@ class PostController extends Controller
             }
         } else {
             $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
-            ->where('agency_id', userAgency('id'))
+            ->where('agency_id', $agency->id)
             ->wherePublished(true)
             ->latest()
             ->take($count)

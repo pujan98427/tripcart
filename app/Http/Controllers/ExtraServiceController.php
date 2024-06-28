@@ -27,9 +27,10 @@ class ExtraServiceController extends Controller
 
     public function store(ExtraServiceItemRequest $request): JsonResponse
     {
+        $agency = userAgency();
         $validatedData = $request->validated();
 
-        $extraServiceNames = ExtraService::where("agency_id", userAgency('id'))->pluck('title')->toArray();
+        $extraServiceNames = ExtraService::where("agency_id", $agency->id)->pluck('title')->toArray();
 
         if (in_array($validatedData['title'], $extraServiceNames, true)) {
             return response()->json(['errors' => ['title' => ['Same title cannot be used in multiple services']]], 422);
@@ -37,7 +38,7 @@ class ExtraServiceController extends Controller
 
         $slug = Str::slugify(ExtraService::class, $validatedData['title']);
 
-        $extraService = userAgency()?->extra_services()->create([
+        $extraService = $agency?->extra_services()->create([
             'title' => $validatedData['title'],
             'user_id' => auth()->id(),
             'slug' => $slug,
@@ -47,7 +48,7 @@ class ExtraServiceController extends Controller
         foreach ($request->serviceItems as $item) {
             $slug = Str::slugify(ExtraServiceItem::class, $item['title']);
 
-            $serviceItem = userAgency()?->extra_service_items()->create([
+            $serviceItem = $agency?->extra_service_items()->create([
                 'extra_service_id' => $extraService->id,
                 'user_id' => auth()->id(),
                 'title' => $item['title'],
@@ -91,10 +92,11 @@ class ExtraServiceController extends Controller
 
     public function update(ExtraServiceItemRequest $request, string $slug)
     {
+        $agency = userAgency();
         try {
             $validatedData = $request->validated();
-            if ($extraService = ExtraService::where("agency_id", userAgency('id'))->where('slug', $slug)->first()) {
-                $extraServiceNames = ExtraService::where("agency_id", userAgency('id'))->whereNot('slug', $slug)->pluck('title')->toArray();
+            if ($extraService = ExtraService::where("agency_id", $agency->id)->where('slug', $slug)->first()) {
+                $extraServiceNames = ExtraService::where("agency_id", $agency->id)->whereNot('slug', $slug)->pluck('title')->toArray();
                 if (in_array($validatedData['title'], $extraServiceNames, true)) {
                     return response()->json(['errors' => ['title' => ['Same title cannot be used in multiple services']]], 422);
                 }
@@ -111,7 +113,7 @@ class ExtraServiceController extends Controller
                     $serviceItem = $extraService->extra_service_items()->create(
                         [
                             'title' => $item['title'],
-                            'agency_id' => userAgency('id'),
+                            'agency_id' => $agency->id,
                             'slug' => $item_slug,
                             'price' => $item['price'],
                             'user_id' => auth()->user()->id,

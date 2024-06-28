@@ -21,18 +21,19 @@ class DifficultyController extends Controller
 
     public function store(DifficultyRequest $request)
     {
+        $agency = userAgency();
         $difficulty_levels = $request->validated();
         foreach ($difficulty_levels['difficulty_levels'] as $key => $difficulty_level) {
             $difficulty_level = DifficultyLevel::updateOrCreate([
                 'slug' => $difficulty_level['slug'],
-                'agency_id' => userAgency('id')
+                'agency_id' => $agency->id
             ], [
                 'title' => $difficulty_level['title'],
                 'slug' => $difficulty_level['slug'] ?: Str::slug($difficulty_level['title']),
                 'icon' => $difficulty_level['icon']['IconName'],
                 'description' => $difficulty_level['description'],
                 'user_id' => auth()->user()->id,
-                'agency_id' => userAgency('id'),
+                'agency_id' => $agency->id,
             ]);
         }
         return ApiResponse::created('Created successfully');
@@ -57,6 +58,7 @@ class DifficultyController extends Controller
 
     public function storeDifficulty(Request $request)
     {
+        $agency = userAgency();
         $request->validate([
             'title' => 'required|min:2',
             'description' => 'nullable|max:5000',
@@ -68,10 +70,10 @@ class DifficultyController extends Controller
             'description' => $request->description,
             'icon' => $request->icon['IconName'],
             'user_id' => auth()->user()->id,
-            'agency_id' => userAgency('id'),
+            'agency_id' => $agency->id,
         ]);
         return ApiResponse::success([
-            'difficulty' =>  userAgency()?->difficulty_levels()->whereSlug($difficulty->slug)->select(['id', 'slug', 'title as label'])->first()
+            'difficulty' =>  $agency?->difficulty_levels()->whereSlug($difficulty->slug)->select(['id', 'slug', 'title as label'])->first()
         ]);
     }
 }

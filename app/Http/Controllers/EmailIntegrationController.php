@@ -23,11 +23,12 @@ class EmailIntegrationController extends Controller
 
     public function store(EmailIntegrationRequest $request)
     {
+        $agency = userAgency();
         $emailIntegration = EmailIntegration::updateOrCreate([
-            'agency_id' => userAgency('id'),
+            'agency_id' => $agency->id,
                 ],[
             'user_id' => auth()->id(),
-            'agency_id' => userAgency('id'),
+            'agency_id' => $agency->id,
             'integration_type' => $request->integration_type,
             'sender_name' => $request->sender_name,
             'sender_email' => $request->sender_email,
@@ -35,19 +36,19 @@ class EmailIntegrationController extends Controller
 
         if ($request->integration_type == 'brevo') {
             auth()->user()->brevo()->updateOrCreate([
-                'agency_id' => userAgency('id'),
+                'agency_id' => $agency->id,
                     ],[
                 'user_id' => auth()->id(),
-                'agency_id' => userAgency('id'),
+                'agency_id' => $agency->id,
                 'api_key' => $request->integration_data['api_key'],
                 'list_id' => $request->integration_data['list_id'],
             ]);
         } elseif($request->integration_type == 'other'){
             auth()->user()->smtp()->updateOrCreate([
-                'agency_id' => userAgency('id'),
+                'agency_id' => $agency->id,
                     ],[
                 'user_id' => auth()->id(),
-                'agency_id' => userAgency('id'),
+                'agency_id' => $agency->id,
                 'host' => $request->integration_data['host'],
                 'port' => $request->integration_data['port'],
                 'username' => $request->integration_data['username'],
@@ -56,20 +57,20 @@ class EmailIntegrationController extends Controller
             // add sendGrid after adding it
         }elseif($request->integration_type == 'sendgrid'){
             auth()->user()->sendgrid()->updateOrCreate([
-                'agency_id' => userAgency('id'),
+                'agency_id' => $agency->id,
                     ],[
                 'user_id' => auth()->id(),
-                'agency_id' => userAgency('id'),
+                'agency_id' => $agency->id,
                 'api_key' => $request->integration_data['api_key'],
             ]);
         }elseif($request->integration_type == 'custom'){
             return ApiResponse::success([], "Saved Successfully");
         }else{
             auth()->user()->brevo()->updateOrCreate([
-                'agency_id' => userAgency('id'),
+                'agency_id' => $agency->id,
                     ],[
                 'user_id' => auth()->id(),
-                'agency_id' => userAgency('id'),
+                'agency_id' => $agency->id,
                 'api_key' => $request->integration_data['api_key'],
                 'list_id' => $request->integration_data['list_id'],
             ]);

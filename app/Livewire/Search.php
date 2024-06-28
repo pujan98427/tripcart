@@ -89,7 +89,6 @@ class Search extends Component
                 ->where(
                     [
                         'slug' => $this->destinationSlug,
-                        'user_id' => $this->userId,
                         'agency_id' => $agency->id,
                     ]
                 )
@@ -115,7 +114,7 @@ class Search extends Component
                 $seoMataHeader->socialSettings = $destination->seoSocialSetting;
                 $mapper = new SeoMapper();
                 $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
-            }            
+            }
         }
 
         if (!empty($this->activitySlug)) {
@@ -124,7 +123,6 @@ class Search extends Component
                 ->where(
                     [
                         'slug' => $this->activitySlug,
-                        'user_id' => $this->userId,
                         'agency_id' => $agency->id,
                     ]
                 )
@@ -144,7 +142,7 @@ class Search extends Component
                 $seoMataHeader->socialSettings = $activity->seoSocialSetting;
                 $mapper = new SeoMapper();
                 $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
-            }            
+            }
         }
 
 
@@ -217,7 +215,6 @@ class Search extends Component
     {
         return Trip::query()
             ->with(['destinations', 'activities', 'difficultyLevel', 'defaultPrice', 'galleries'])
-            ->where('user_id', $this->userId)
             ->where('agency_id', agency()->id)
             ->where('is_published', true)
             ->where('initial_factory', false)

@@ -38,7 +38,7 @@ class BookingController extends Controller
 
         $price_details    = [];
         $extra_services   = [];
-        $price_categories = TripPriceCategory::select("id", "slug", "label", "agency_id", "status")->where('user_id', auth()->id())->where('agency_id', userAgency('id'))->where("status", 1)->get();
+        $price_categories = TripPriceCategory::select("id", "slug", "label", "agency_id", "status")->where('agency_id', userAgency('id'))->where("status", 1)->get();
         $trip_prices      = $booking->trip->prices;
 
         foreach ($booking->bookkeepings as $bookkeeping) {
@@ -77,7 +77,6 @@ class BookingController extends Controller
         }
         $bookkeepings          = $booking->bookkeepings;
         $trip_price_categories = TripPriceCategory::whereIn("slug", array_keys($request["price_details"]))
-            ->where("user_id", auth()->user()->id)
             ->where('agency_id', userAgency('id'))
             ->get();
 

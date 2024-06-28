@@ -58,7 +58,8 @@ class PriceCategoryController extends Controller
 
     public function update(Request $request, string $slug): JsonResponse
     {
-        $category = TripPriceCategory::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
+        $agency = userAgency();
+        $category = TripPriceCategory::where('agency_id', $agency->id)->where('slug', $slug)->first();
 
         if (!$category) {
             return ApiResponse::error(message: 'Price category not found');
@@ -91,7 +92,7 @@ class PriceCategoryController extends Controller
                 return ApiResponse::error(message: 'Cannot change set the disabled category to default', statusCode: 400);
             }
 
-            $previousActive = TripPriceCategory::where('agency_id', userAgency('id'))->where('is_default', 1)->first();
+            $previousActive = TripPriceCategory::where('agency_id', $agency->id)->where('is_default', 1)->first();
             TripPrice::where('trip_price_category_id', $previousActive->id)->where('is_default', 1)->update(['is_default' => 0]);
             if ($previousActive && $previousActive->slug !== $category->slug) {
                 $previousActive->is_default = 0;

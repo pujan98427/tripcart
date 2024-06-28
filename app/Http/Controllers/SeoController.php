@@ -59,7 +59,7 @@ class SeoController extends Controller
     public function updateDetail(SeoDetailRequest $request)
     {
         $seo = Seo::query()
-            ->where("agency_id", userAgency()->id)
+            ->where("agency_id", userAgency('id'))
             ->first();
         if (!$seo) {
             return ApiResponse::error([], 'SEO not found');
