@@ -1,17 +1,21 @@
 <script setup lang="ts">
 import { useGalleryStore } from "@/store/gallery.store.ts";
-import { onMounted } from "vue";
+import { onMounted, ref } from "vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import { useAccountStore } from "@/store/account.store.ts";
+import Preloader from "@/components/Preloader.vue";
 
 const authStore = useAuthStore();
 const galleryStore = useGalleryStore();
 const accountStore = useAccountStore();
-
-function init() {
+const loading = ref(false);
+async function init() {
+    loading.value = true;
+    await authStore.fetchUser();
+    loading.value = false;
     if (authStore.isAuthenticated) {
-        galleryStore.dispatchGetGalleryImages();
-        accountStore.dispatchGetAgencyProfile();
+        await galleryStore.dispatchGetGalleryImages();
+        await accountStore.dispatchGetAgencyProfile();
     }
 }
 
@@ -21,11 +25,12 @@ onMounted(() => {
 </script>
 
 <template>
-  <router-view v-slot="{ Component }">
-    <transition>
-      <component :is="Component" />
-    </transition>
-  </router-view>
+    <router-view v-slot="{ Component }">
+        <transition name="fade">
+            <component v-if="!loading" :is="Component" />
+            <Preloader v-else/>
+        </transition>
+    </router-view>
 </template>
 <style lang="scss" scoped>
 .fade-enter-active,

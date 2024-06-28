@@ -8,13 +8,14 @@ import ValidationError from "@/components/ValidationError.vue";
 import { createToaster } from "@/toast";
 import { onMounted,onUnmounted, ref } from "vue";
 import { useRouter } from "vue-router";
-import Editor from "@/components/ListEditor.vue";
+import Editor from "@/components/Editor.vue";
 import { useEventBus } from '@/eventBus';
 import {
     checkTripExists,
     createTripIncludesExcludes,
     getTripIncludesExcludes,
 } from "@/services/trip";
+import List from "@editorjs/list";
 
 const toast = createToaster();
 const router = useRouter();
@@ -43,7 +44,7 @@ const emits = defineEmits<{
 }>();
 
 const createIncludeExcludes = async (payload:any): void => {
-    if(apiResource.hitStatus('tour-includes-update')){        
+    if(apiResource.hitStatus('tour-includes-update')){
         return;
     }
     apiResource.keepHit('tour-includes-update',{timeout:0,state:true})
@@ -69,14 +70,14 @@ const createIncludeExcludes = async (payload:any): void => {
             emits("saved", "PriceSetting");
         }else{
             checkIfTripExists(generalTrip.value.slug);
-        }  
-        if (showToast) {                      
+        }
+        if (showToast) {
             toast.success("Saved successfully");
         }
     } catch (error) {
         apiResource.keepHit('tour-includes-update',{timeout:0,state:false})
         validationError.value = error.response.data.errors;
-    }    
+    }
 };
 const checkIfTripExists = async (slug = "") => {
     try{
@@ -169,6 +170,9 @@ onUnmounted(() => {
                                             (includesExcludes.includes_list =
                                                 data)
                                     "
+                                    :autofocus="true"
+                                    default-block="unorderedList"
+                                    :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
                                 />
                             </div>
                             <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.includes_list"/> -->
@@ -225,6 +229,8 @@ onUnmounted(() => {
                                             (includesExcludes.excludes_list =
                                                 data)
                                     "
+                                    default-block="unorderedList"
+                                    :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
                                 />
                             </div>
                             <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.excludes_list"/> -->

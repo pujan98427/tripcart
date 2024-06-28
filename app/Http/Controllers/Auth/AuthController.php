@@ -16,7 +16,6 @@ use App\Notifications\UserAddedNotification;
 use App\Notifications\UserJoinedNotification;
 use App\Response\ApiResponse;
 use App\Http\Requests\PasswordUpdateRequest;
-use App\Http\Resources\InitialUserResource;
 use App\Jobs\ProcessBrevoJob;
 use App\Http\Resources\User\AuthUserResource;
 use App\Models\User;
@@ -25,12 +24,14 @@ use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Auth;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Password;
 use App\Http\Controllers\Controller;
+use App\Models\SequenceEntry;
 
 class AuthController extends Controller
 {
@@ -41,7 +42,7 @@ class AuthController extends Controller
 
     public function changePassword(PasswordUpdateRequest $request): JsonResponse
     {
-        try{
+        try {
             $user = User::where('id', auth()->id())->first();
 
             if (!$user) {
@@ -52,8 +53,7 @@ class AuthController extends Controller
             $user->save();
 
             return ApiResponse::success([], 'Password changed successfully.', 200);
-        }
-        catch (ModelNotFoundException|\Exception $exception){
+        } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();
             return ApiResponse::error([], $exception->getMessage(), 200);
         }
@@ -74,8 +74,7 @@ class AuthController extends Controller
             }
 
             return ApiResponse::success([], 'Username is available', 200);
-        }
-        catch (ModelNotFoundException|\Exception $exception){
+        } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();
             return ApiResponse::error([], $exception->getMessage(), 500);
         }
@@ -84,7 +83,7 @@ class AuthController extends Controller
 
     public function updateProfile(UpdateProfileRequest $request): JsonResponse
     {
-        try{
+        try {
             $authUser = auth()->user();
 
             $authUser->slug = $request->username;
@@ -101,8 +100,7 @@ class AuthController extends Controller
             $authUser->save();
 
             return ApiResponse::success([], 'Profile uploaded successfully.', 200);
-        }
-        catch (ModelNotFoundException|\Exception $exception){
+        } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();
             return ApiResponse::error([], $exception->getMessage(), 200);
         }
@@ -116,52 +114,54 @@ class AuthController extends Controller
         $authUser = auth()->user();
         $agency = $authUser->agency;
 
-        if ($authUser->getUserType() != UserType::TRAVELADMIN->value){
+        if ($authUser->getUserType() != UserType::TRAVELADMIN->value) {
             return ApiResponse::error([], 'Unauthorized Action.', 403);
         }
-        try{
+        DB::beginTransaction();
+        try {
             if (strtolower($request->security_key) === strtolower($agency->title)) {
                 //delete account
+                $agency->delete();
                 $user = User::findOrFail($authUser->id);
-//                $user->delete();
-
+                $user->delete();
+                $request->session()->flush();
                 /*
                  * Send agency site deleted email to admin
                  */
-                $feedBackUrl = "https://travel-saas2.codewingsaas.com/trip/cart/dashboard";
+                $feedBackUrl = config('travel-sass.feedback_url');
                 $user->notify(new AgencyDeletedNotification($feedBackUrl));
 
+                DB::commit();
                 return ApiResponse::success([], 'Account deleted successfully.', 200);
             }
             return ApiResponse::error([], 'Security text mismatch.', 422);
-        }
-        catch (ModelNotFoundException|\Exception $exception){
+        } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();
+            dd($exception->getMessage());
             return ApiResponse::error([], $exception->getMessage(), 200);
         }
     }
 
     public function getAgencyProfile(): JsonResponse
     {
-        try{
+        try {
             $authUser = auth()->user();
             $agencyData = $authUser->agency;
-            if (!blank($agencyData)){
+            if (!blank($agencyData)) {
                 $agency = new AgencyResource($agencyData);
                 return ApiResponse::successObject($agency, 'success', 200);
-            }else{
+            } else {
                 throw new \Exception('Agency profile not available');
             }
-
-        }catch (\Exception $exception){
-            return ApiResponse::error([],$exception->getMessage());
+        } catch (\Exception $exception) {
+            return ApiResponse::error([], $exception->getMessage());
         }
     }
 
     public function updateAgencyProfile(UpdateAgencyProfileRequest $request): JsonResponse
     {
         DB::beginTransaction();
-        try{
+        try {
             $authUser = auth()->user();
             $agency = $authUser->agency;
             $agency->title = $request->title;
@@ -175,9 +175,15 @@ class AuthController extends Controller
             $agency->zipcode = $request->zipcode;
             $agency->save();
 
+            /*
+             * Clear agency cache
+             */
+            $agency_cache_name = "agency_" . domainName();
+            Cache::forget($agency_cache_name);
+
             DB::commit();
             return ApiResponse::success([], 'Agency profile updated successfully.', 200);
-        }catch (ModelNotFoundException|\Exception $exception){
+        } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();
             return ApiResponse::error([], $exception->getMessage(), 200);
         }
@@ -186,7 +192,7 @@ class AuthController extends Controller
     public function storeAgencyUser(AgencyUserRequest $request): JsonResponse
     {
         DB::beginTransaction();
-        try{
+        try {
             /*
              * Get agency and Auth user
              */
@@ -197,11 +203,12 @@ class AuthController extends Controller
              * Create or update user
              */
             $returnMessage = 'User added successfully.';
-            if (isset($request->id) AND !blank($request->id)){
+            if (isset($request->id) and !blank($request->id)) {
                 $user = User::findOrFail($request->id);
                 $returnMessage = 'User updated successfully.';
-            }else{
+            } else {
                 $user = new User();
+                $user->password = Hash::make(Str::random(15));
             }
             $user->slug = Str::slugify(User::class, $request->first_name . ' ' . $request->last_name);
             $user->first_name = $request->first_name;
@@ -210,7 +217,6 @@ class AuthController extends Controller
             $user->designation = $request->designation;
             $user->agency_id = $agency->id;
             $user->user_type = UserType::TRAVELAGENT;
-            $user->password = Hash::make('tripcart');
             $user->save();
 
             ProcessBrevoJob::dispatch(config('travel-sass.trip_cart_user_list_id'), $user->email, $user->first_name, $user->last_name);
@@ -218,11 +224,11 @@ class AuthController extends Controller
              * Assign roles to user
              */
             $userPermissionInput = $request->permission;
-            if (!blank($userPermissionInput)){
-                foreach ($userPermissionInput as $key => $value){
-                    if ($value){
+            if (!blank($userPermissionInput)) {
+                foreach ($userPermissionInput as $key => $value) {
+                    if ($value) {
                         $user->givePermissionTo($key);
-                    }else{
+                    } else {
                         $user->revokePermissionTo($key);
                     }
                 }
@@ -245,8 +251,7 @@ class AuthController extends Controller
             }
 
             return ApiResponse::successObject($userData, $returnMessage, 200);
-        }
-        catch (ModelNotFoundException|\Exception $exception){
+        } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();
             return ApiResponse::error([], $exception->getMessage(), 200);
         }
@@ -254,10 +259,10 @@ class AuthController extends Controller
 
     public function getResetPassword($token)
     {
-        try{
+        try {
             $reset = PasswordReset::where('token', $token)->firstOrFail();
             return view('auth.reset-password', ['token' => $token, 'reset' => $reset]);
-        }catch (ModelNotFoundException|\Exception $exception) {
+        } catch (ModelNotFoundException | \Exception $exception) {
             return redirect('/dashboard');
         }
     }
@@ -294,7 +299,7 @@ class AuthController extends Controller
             $permissions = $user->getPermissionNames()->toArray();
             $permissionName = $this->resolvePermissionName($permissions);
             $roles = '';
-            if ($permissionName){
+            if ($permissionName) {
                 $roles = implode(', ', $permissionName);
             }
 
@@ -310,7 +315,7 @@ class AuthController extends Controller
             Auth::login($user, true);
             $request->session()->regenerate();
             return redirect('/dashboard');
-        }catch (ModelNotFoundException|\Exception $exception) {
+        } catch (ModelNotFoundException | \Exception $exception) {
             return back()->withErrors(['email' => 'Invalid Credentials'])->onlyInput('email');
         }
     }
@@ -318,7 +323,7 @@ class AuthController extends Controller
     private function resolvePermissionName($permissionName): array
     {
         $permission = [];
-        foreach ($permissionName as $name){
+        foreach ($permissionName as $name) {
             switch ($name) {
                 case 'manage_tours':
                     $name = 'Manage Tours';
@@ -340,7 +345,7 @@ class AuthController extends Controller
 
     public function listAgencyUsers(Request $request): JsonResponse
     {
-        try{
+        try {
             /*
              * Get agency and Auth user
              */
@@ -355,28 +360,26 @@ class AuthController extends Controller
              */
             $query = User::query();
             $query->where('agency_id', $agency->id);
-            $query->where('user_type','<>', UserType::TRAVELADMIN->value);
-            if (!blank($filter)){
-                $query->where(function($q) use ($filter) {
-                    $q->orWhere('first_name', 'LIKE', '%'.$filter.'%');
-                    $q->orWhere('last_name', 'LIKE', '%'.$filter.'%');
+            $query->where('user_type', '<>', UserType::TRAVELADMIN->value);
+            if (!blank($filter)) {
+                $query->where(function ($q) use ($filter) {
+                    $q->orWhere('first_name', 'LIKE', '%' . $filter . '%');
+                    $q->orWhere('last_name', 'LIKE', '%' . $filter . '%');
                 });
-
             }
 
             $result = $query->paginate($perPage)->withQueryString();
             $users = (new UserPaginatedResource($result))->response()->getData(true);
 
             return ApiResponse::successObject($users, 'success', 200);
-        }
-        catch (ModelNotFoundException|\Exception $exception){
+        } catch (ModelNotFoundException | \Exception $exception) {
             return ApiResponse::error([], $exception->getMessage(), 200);
         }
     }
 
     public function getUserById($userId): JsonResponse
     {
-        try{
+        try {
             /*
              * Get agency and Auth user
              */
@@ -395,8 +398,7 @@ class AuthController extends Controller
             $permission = PermissionResource::collection($result->getAllPermissions());
 
             return ApiResponse::successObject((object)compact('user', 'permission'), 'success', 200);
-        }
-        catch (ModelNotFoundException|\Exception $exception){
+        } catch (ModelNotFoundException | \Exception $exception) {
             return ApiResponse::error([], $exception->getMessage(), 200);
         }
     }
@@ -404,31 +406,89 @@ class AuthController extends Controller
     public function deleteAgencyUser(Request $request): JsonResponse
     {
         $input = $request->userId;
-        try{
-            if (is_array($input)){
+        try {
+            if (is_array($input)) {
                 $users = User::whereIn('id', $input)->get();
 
                 /*
                  * Delete users from array
                  */
-                foreach ($users as $user){
-                    if (!blank($user->avatar)){
+                foreach ($users as $user) {
+                    if (!blank($user->avatar)) {
                         Storage::delete($user->avatar);
                     }
                     $user->delete();
                 }
-            }else{
+            } else {
                 /*
                  * Delete user by id
                  */
                 $user = User::findOrFail($input);
-                if (!blank($user->avatar)){
+                if (!blank($user->avatar)) {
                     Storage::delete($user->avatar);
                 }
                 $user->delete();
             }
 
             return ApiResponse::success([], 'User removed successfully.', 200);
+        } catch (ModelNotFoundException | \Exception $exception) {
+            return ApiResponse::error([], $exception->getMessage(), 200);
+        }
+    }
+
+    public function AgencyUsages() : JsonResponse {
+        try{
+            $current_subscription=currentSubscription();
+            if(!$current_subscription){
+                return ApiResponse::error([], 'Subscription not available', 200);
+            }
+            if($current_subscription->is_expired){
+                return ApiResponse::error([], 'Subscription was expired', 200);
+            }else{
+                $space_usages=userAgencyUsages();
+                if (blank($space_usages)){
+                    return ApiResponse::error([], 'Agency Usages not available', 200);
+                }
+                $email_size = $current_subscription->plan->email_size;
+                $email_used = SequenceEntry::filterByAgency()->count();
+                $email_used_percentage = 0;
+                if($email_size>0 && $email_used){
+                    $email_used_percentage = round(($email_used/$email_size)*100, 2);
+                }
+
+                $storage_space = $current_subscription->plan->storage_space;
+                $storage_used = 0;
+                $storage_used_percentage = 0;
+                $storage_used_unit = '';
+                if($space_usages['Gb']>0){
+                    $storage_used = $space_usages['Gb'];
+                    $storage_used_unit = 'GB';
+                    $storage_used_percentage = round(($storage_used/$storage_space)*100, 2);
+                }else if($space_usages['Mb']>0){
+                    $storage_used = $space_usages['Mb'];
+                    $storage_used_percentage = round(($storage_used/($storage_space * 1024))*100, 2);
+                    $storage_used_unit = 'MB';
+                }else if($space_usages['Kb']>0){
+                    $storage_used = $space_usages['Kb'];
+                    $storage_used_percentage = round(($storage_used/($storage_space * 1024 * 1024))*100, 2);
+                    $storage_used_unit = 'KB';
+                }else if($space_usages['Bytes']>0){
+                    $storage_used = $space_usages['Bytes'];
+                    $storage_used_percentage = round(($storage_used/($storage_space * 1024 * 1024 * 1024))*100, 2);
+                    $storage_used_unit = 'Bytes';
+                }
+
+                return ApiResponse::success([
+                    'storage_space'=>$storage_space,
+                    'storage_used'=>$storage_used,
+                    'storage_used_unit'=>$storage_used_unit,
+                    'storage_used_percentage'=>$storage_used_percentage,
+                    'email_size'=>$email_size,
+                    'email_used'=>$email_used,
+                    'email_used_percentage'=>$email_used_percentage,
+                    'current_subscription'=>$current_subscription,
+                ], 'Agency Usages', 200);
+            }
         }
         catch (ModelNotFoundException|\Exception $exception){
             return ApiResponse::error([], $exception->getMessage(), 200);

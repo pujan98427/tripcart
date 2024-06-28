@@ -160,7 +160,7 @@ function orderCategories(): void {
                         Organize and categorize your listings based on pricing
                         tiers.
                     </subdued>
-                    <div class="border-t border-base-20 my-6"></div>
+                    <div class="border-t border-base-30 my-6"></div>
 
                     <div class="mt-8" v-if="isLoading">
                         <TableLoader />

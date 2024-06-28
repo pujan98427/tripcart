@@ -11,15 +11,14 @@ class FeatureRedirectionController extends Controller
 {
     public function index()
     {
-        $redirections = FeatureRedirection::where('feature_id', auth()->user()->feature->id)->get();
-
-        return response()->json(new FeatureRedirectionResource($redirections));
+        return FeatureRedirectionResource::collection(FeatureRedirection::filteredRedirectionList());
     }
 
     public function multiDelete(Request $request)
     {
+        $feature = auth()->user()->feature->where('agency_id', auth()->user()->agency_id)->first();
         foreach ($request->redirect as $redirect) {
-            $redirection = auth()->user()->feature->redirections()->where('from', $redirect)->first();
+            $redirection = $feature->redirections()->where('from', $redirect)->first();
             $redirection->delete();
         }
 

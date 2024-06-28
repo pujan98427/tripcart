@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Auth;
 
 use App\Enums\UserType;
 use App\Models\User;
-use App\Services\InitialResourceCreatorService;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\OAuthProvider;
@@ -123,7 +122,6 @@ class OAuthController extends Controller
         ]);
 
         // $currentUser->createAsStripeCustomer();
-        InitialResourceCreatorService::initialResourceCreate($currentUser);
         ProcessBrevoJob::dispatch(config('travel-sass.trip_cart_user_list_id'), $currentUser->email, $currentUser->first_name, $currentUser->last_name);
         return $currentUser;
     }

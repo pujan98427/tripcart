@@ -4,7 +4,7 @@
             <figure class="max-w-[120px]">
                 @if ($trip->defaultImage)
                     <img class="rounded-2xl "
-                        src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
+                        src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
                         height="100" width="120" alt="{{ $trip->defaultImage->image->title }}">
                 @else
                     <img class="rounded-2xl " src="https://placehold.co/120x100" alt="">

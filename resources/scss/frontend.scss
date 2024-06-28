@@ -1,8 +1,5 @@
-body {
-    @apply  break-words;
-}
 
-:is(h1,h2,h3,h4,h5,h6):not(.admin,.text-white,.text-\[rgb\(var\(--white-color\)\)\]){
+:is(h1,h2,h3,h4,h5,h6):not(.admin,.text-white,.text-\[rgb\(var\(--white-color\)\)\],.text-\[rgb\(var\(--footerTextColor\)\)\]){
     @apply font-semibold;
     color: rgb(var(--base-color-100));
 }
@@ -18,6 +15,7 @@ body {
         font-size: var(--text-base, 16px);
     }
     @apply  bg-[rgb(var(--white-color))] font-normal ;
+    word-break: break-word;
     font-family: var(--tripCart-fontFamily, "Inter", "sans-serif");
     .builder-frontend{
         @apply  text-[rgb(var(--base-color-80))];
@@ -85,6 +83,14 @@ input {
     &::placeholder {
         @apply text-[rgb(var(--base-color-40))];
     }
+}
+
+.ce-block__content {
+    position: relative;
+    max-width: none;
+    margin: 0 auto;
+    -webkit-transition: background-color 0.15s ease;
+    transition: background-color 0.15s ease;
 }
 
 // select

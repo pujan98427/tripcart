@@ -1,17 +1,31 @@
 <script setup lang="ts">
-import EditorJS from "@editorjs/editorjs";
+import EditorJS, { OutputData } from "@editorjs/editorjs";
 import Header from "@editorjs/header";
 import List from "@editorjs/list";
-import EditorjsRender from "@/editorjs/EditorjsRender.vue";
 import { ref } from "vue";
 
 interface PropsInterface {
-    note?: object;
+    note?: OutputData;
     placeholder?: string;
+    tools?: object;
+    defaultBlock?: string;
+    autofocus?: boolean;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     placeholder: "Type text or paste a link",
+    tools: {
+        header: {
+            class: Header,
+            inlineToolbar: ["link"],
+        },
+        list: {
+            class: List,
+            inlineToolbar: true,
+        },
+    },
+    defaultBlock: 'paragraph',
+    autofocus: false,
 });
 
 const notes = ref(props.note);
@@ -25,24 +39,13 @@ const editor = new EditorJS({
     config: {
         minHeight: 100,
     },
-    tools: {
-        header: {
-            class: Header,
-            inlineToolbar: ["link"],
-        },
-        list: {
-            class: List,
-            inlineToolbar: true,
-        },
-        // image: {
-        //     class: ImageTool,
-        //     inlineToolbar: true,
-        // },
-    },
+    tools: props.tools,
     onChange: () => {
         autoSave();
     },
     data: notes.value,
+    defaultBlock: props.defaultBlock,
+    autofocus: props.autofocus,
 });
 
 const emit = defineEmits<{

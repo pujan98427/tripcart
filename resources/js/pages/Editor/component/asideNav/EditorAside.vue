@@ -248,76 +248,131 @@ const showHideRepeater = (feature_block) => {
     }
 };
 
-const addField = (block_name) => {
-    builderStore.activeTab.layout_settings.forEach((block) => {
-        if (block.name == "repeator") {
-            if (block_name == "Features") {
-                block.features.push([
-                    {
-                        type: "icon_selector",
-                        name: "feature_icon",
-                        text: "Icon",
-                        value: null,
-                        classes: "my-2",
-                    },
-                    {
-                        type: "color_picker",
-                        text :  "Icon Color",
-                        name: "icon_color",
-                        value: '#FFAF4E',
-                        default: "#FFAF4E",
-                        classes: 'py-2',
-                    },
-                    {
-                        type: "text",
-                        name: "feature_title",
-                        text: "Feature Title",
-                        value: null,
-                        classes: "my-2",
-                    },
-                    {
-                        type: "description",
-                        name: "feature_description",
-                        text: "Feature Description",
-                        value: null,
-                        classes: "my-2",
-                    },
-                ]);
-            } else if (block_name == "Brands") {
-                block.features.push([
-                    {
-                        type: "image_picker",
-                        name: "brand_logo",
-                        text: "Logo",
-                        value: null,
-                        classes: "my-2",
-                    },
-                    {
-                        type: "text",
-                        name: "brand_name",
-                        text: "Brand Name",
-                        value: null,
-                        classes: "my-2",
-                    },
-                    {
-                        type: "text",
-                        name: "brand_link",
-                        text: "Brand Link",
-                        value: null,
-                        classes: "my-2",
-                    },
-                ]);
+const addField = (block_name,blockindex=null,fieldindex=null) => {
+    if(fieldindex && blockindex){
+        builderStore.activeTab.layout_settings[blockindex].fields[fieldindex].features.push(
+        [
+            {
+                type: "image_picker",
+                name: "brand_logo",
+                text: "Logo",
+                value: null,
+                classes: "my-2",
+            },
+            {
+                type: "text",
+                name: "brand_name",
+                text: "Brand Name",
+                value: null,
+                classes: "my-2",
+            },
+            {
+                type: "text",
+                name: "brand_link",
+                text: "Brand Link",
+                value: null,
+                classes: "my-2",
+            },
+        ]);
+    }else{
+        builderStore.activeTab.layout_settings.forEach((block) => {
+            if (block.name == "repeator") {
+                if (block_name == "Features") {
+                    block.features.push([
+                        {
+                            type: "icon_selector",
+                            name: "feature_icon",
+                            text: "Icon",
+                            value: null,
+                            classes: "my-2",
+                        },
+                        {
+                            type: "color_picker",
+                            text :  "Icon Color",
+                            name: "icon_color",
+                            value: '#FFAF4E',
+                            default: "#FFAF4E",
+                            classes: 'py-2',
+                        },
+                        {
+                            type: "text",
+                            name: "feature_title",
+                            text: "Feature Title",
+                            value: null,
+                            classes: "my-2",
+                        },
+                        {
+                            type: "description",
+                            name: "feature_description",
+                            text: "Feature Description",
+                            value: null,
+                            classes: "my-2",
+                        },
+                    ]);
+                } else if (block_name == "Brands") {
+                    block.features.push([
+                        {
+                            type: "image_picker",
+                            name: "brand_logo",
+                            text: "Logo",
+                            value: null,
+                            classes: "my-2",
+                        },
+                        {
+                            type: "text",
+                            name: "brand_name",
+                            text: "Brand Name",
+                            value: null,
+                            classes: "my-2",
+                        },
+                        {
+                            type: "text",
+                            name: "brand_link",
+                            text: "Brand Link",
+                            value: null,
+                            classes: "my-2",
+                        },
+                    ]);
+                } else if (block_name == "Contact Info") {
+                    block.features.push([
+                        {
+                            type: "icon_selector",
+                            name: "contact_icon",
+                            text: "Icon",
+                            value: null,
+                            classes: "my-2",
+                        },
+                        {
+                            type: "text",
+                            name: "footer_content",
+                            text: "Content",
+                            value: null,
+                            classes: "my-2",
+                        },
+                        {
+                            type: "text",
+                            name: "footer_link",
+                            text: "Link",
+                            value: null,
+                            classes: "my-2",
+                        },
+                    ]);
+                }
             }
-        }
-    });
+        });
+    }
 };
 
-const deleteFeature = (index) => {
-    builderStore.activeTab.layout_settings.forEach((block) => {
-        if (block.name == "repeator") {
-            block.features.splice(index, 1);
-        }
-    });
+const deleteFeature = (index,blockindex=null,fieldindex=null) => {
+    if(fieldindex && blockindex){
+        builderStore.activeTab.layout_settings[blockindex].fields[fieldindex].features.splice(index,1);
+    }else{
+        builderStore.activeTab.layout_settings.forEach((block) => {
+            if (block.name == "repeator") {
+                block.features.splice(index, 1);
+            }
+        });
+    }
 };
 
 //image upload logic
@@ -334,14 +389,21 @@ function toggleGallery(index = 0) {
     imageIndex.value = index;
     secondaryImage.value = index == 0 ? false : true;
     validationError.value.image = [];
-    emits("openImageGallery", repeatorImage,imageIndex,secondaryImage,0);
+    emits("openImageGallery", repeatorImage,imageIndex,secondaryImage,0,0,false);
 }
 function toggleRepeaterGallery(index) {
     clickedImage.value = null;
     repeatorImage.value = true;
     repeatorIndex.value = index;
     validationError.value.image = [];
-    emits("openImageGallery", repeatorImage,0,false,repeatorIndex);
+    emits("openImageGallery", repeatorImage,0,false,repeatorIndex,0,false);
+}
+function toggleFieldsetRepeaterGallery(index,blockindex) {
+    clickedImage.value = null;
+    repeatorImage.value = true;
+    repeatorIndex.value = index;
+    validationError.value.image = [];
+    emits("openImageGallery", repeatorImage,0,false,repeatorIndex,blockindex,true);
 }
 
 const emits = defineEmits([
@@ -350,10 +412,15 @@ const emits = defineEmits([
     "updateButtonSettings",
     "updateScrollToTopSettings",
     "openImageGallery",
+    "toggleSeoModal",
 ]);
 
 const updateColorSettings = (colorSetting) =>{
     emits("updateColorSettings", colorSetting);
+};
+
+const toggleSeoModal = () =>{
+  emits("toggleSeoModal");
 };
 
 const updateTypographySettings = (colorSetting) =>{
@@ -399,19 +466,22 @@ function removeImage(block) {
         leave-to-class="transform opacity-0 scale-95"
     >
         <div v-if="builderStore.openSettingTab" class="">
-            <h2 class="admin text-xl px-6 py-4 inline-flex items-center">
-                <button
-                    class="admin -rotate-90 inline-block"
-                    @click="collapseSetting"
-                >
-                    <ChevronDownSvg />
-                </button>
-                <span
-                    class="border-l border-base-30 pl-3 ml-4 inline-flex items-center leading-[1.3]"
-                    >{{ builderStore.settingTitle }}</span
-                >
-            </h2>
-            <div class="border-b border-base-20"></div>
+            <div class="sticky top-0 bg-white z-[9999]">
+
+                <h2 class="admin text-xl px-6 py-4 inline-flex group items-center">
+                    <button
+                        class="admin -rotate-90 inline-block hover:text-primary-100 transition-all duration-300 ease-in-out"
+                        @click="collapseSetting"
+                    >
+                        <ChevronDownSvg />
+                    </button>
+                    <span
+                        class="border-l border-base-30 pl-3 ml-4 inline-flex items-center leading-[1.3]"
+                        >{{ builderStore.settingTitle }}</span
+                    >
+                </h2>
+                <div class="border-b border-base-20"></div>
+            </div>
             <div class="flex bg-white">
                 <span class="flex-1">
                     <input
@@ -933,7 +1003,7 @@ function removeImage(block) {
                                                     >
                                                 </div>
                                                 <span
-                                                    class="absolute top-1 right-0 flex items-center gap-4"
+                                                    class="absolute top-0.5 right-0 flex items-center gap-4 bg-white pl-2"
                                                 >
                                                     <button
                                                         class="inline-block text-base-70 hover:text-primary-100 cursor-pointer"
@@ -1259,7 +1329,404 @@ function removeImage(block) {
                                 <div class="">
                                     <label class=" block font-medium">{{ block.text }}</label>
                                     <div class="mt-4 space-y-4" v-for="(field,fieldindex) in block.fields" :key="fieldindex">
-                                        <div class="">
+                                        <div class="mt-6" v-if="field.type == 'repeater'">
+                                            <Accordion class="">
+                                                <template #AccodionTitle>
+                                                    <strong class="text-sm font-semibold">{{
+                                                        field.text
+                                                    }}</strong>
+                                                </template>
+
+                                                <div class="mt-4 space-y-6 px-4 -mx-4">
+                                                    <div
+                                                        :class="
+                                                            showRepeater ==
+                                                            'feature_' + featureindex
+                                                                ? 'p-3'
+                                                                : 'p-2'
+                                                        "
+                                                        v-for="(
+                                                            feature, featureindex
+                                                        ) in field.features"
+                                                        :key="featureindex"
+                                                        class="border border-base-20 rounded-lg transition-all ease-in-out"
+                                                    >
+                                                        <div class="relative">
+                                                            <div
+                                                                class="w-full cursor-pointer"
+                                                                @click="
+                                                                    showHideRepeater(
+                                                                        'feature_' +
+                                                                            featureindex,
+                                                                    )
+                                                                "
+                                                            >
+                                                                <label
+                                                                    class="text-sm font-medium cursor-pointer"
+                                                                    >{{
+                                                                        field.text ==
+                                                                        "Features"
+                                                                            ? feature[2]
+                                                                                .value
+                                                                                ? feature[2]
+                                                                                    .value
+                                                                                : "Feature"
+                                                                            : feature[1]
+                                                                                    .value
+                                                                            ? feature[1]
+                                                                                    .value
+                                                                            : "Brand"
+                                                                    }}</label
+                                                                >
+                                                            </div>
+                                                            <span
+                                                                class="absolute top-1 right-0 flex items-center gap-4"
+                                                            >
+                                                                <button
+                                                                    class="inline-block text-base-70 hover:text-primary-100 cursor-pointer"
+                                                                    type="button"
+                                                                    @click="
+                                                                        showHideRepeater(
+                                                                            'feature_' +
+                                                                                featureindex,
+                                                                        )
+                                                                    "
+                                                                >
+                                                                    <EditSvg />
+                                                                </button>
+                                                                <button
+                                                                    class="inline-block text-base-70 hover:text-alert-red cursor-pointer"
+                                                                    @click="
+                                                                        deleteFeature(
+                                                                            featureindex,index,fieldindex
+                                                                        )
+                                                                    "
+                                                                    type="button"
+                                                                >
+                                                                    <DeleteSvg />
+                                                                </button>
+                                                            </span>
+                                                        </div>
+                                                        <form
+                                                            v-if="
+                                                                showRepeater ==
+                                                                'feature_' + featureindex
+                                                            "
+                                                            class="mt-4"
+                                                        >
+                                                            <!--  -->
+                                                            <fieldset class="space-y-4">
+                                                                <template
+                                                                    v-for="(
+                                                                        fieldset, fieldsetindex
+                                                                    ) in feature"
+                                                                    :key="fieldsetindex"
+                                                                >
+                                                                    <template
+                                                                        v-if="
+                                                                            fieldset.type ==
+                                                                            'image_picker'
+                                                                        "
+                                                                    >
+                                                                        <div class="">
+                                                                            <span
+                                                                                class="text-sm inline-flex items-center gap-2"
+                                                                            >
+                                                                                Select Image
+                                                                                <span
+                                                                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                                                                >
+                                                                                    <HelpToolSvg />
+                                                                                    <ToolTip
+                                                                                        class="max-w-[200px!important]"
+                                                                                        :centerMode="
+                                                                                            true
+                                                                                        "
+                                                                                        >Recommended
+                                                                                        image
+                                                                                        size
+                                                                                        187px
+                                                                                        x
+                                                                                        187px</ToolTip
+                                                                                    >
+                                                                                </span>
+                                                                            </span>
+                                                                            <div class="mt-2">
+                                                                                <div
+                                                                                    v-if="
+                                                                                            fieldset.value
+                                                                                        "
+                                                                                    class="group mx-auto relative max-h-[198px] rounded-lg overflow-hidden"
+                                                                                >
+                                                                                    <img
+                                                                                        :src="
+                                                                                                fieldset
+                                                                                                    .value
+                                                                                                    .path
+                                                                                            "
+                                                                                        class="rounded-lg object-cover"
+                                                                                        :class="fieldset.text=='Affiliation Logo' || fieldset.text =='Recommendation Logo' ?'':'w-full h-full'"
+                                                                                    />
+                                                                                </div>
+                                                                                <div
+                                                                                    class="mt-4 flex items-center justify-center gap-4"
+                                                                                    v-if="
+                                                                                        fieldset.value
+                                                                                    "
+                                                                                >
+                                                                                    <Button
+                                                                                        class="py-2.5 px-6"
+                                                                                        @click.prevent="
+                                                                                            toggleFieldsetRepeaterGallery(
+                                                                                                featureindex,index
+                                                                                            )
+                                                                                        "
+                                                                                    >
+                                                                                        Replace
+                                                                                    </Button>
+
+                                                                                    <Button
+                                                                                        :danger="true"
+                                                                                        type="button"
+                                                                                        @click.prevent="
+                                                                                            fieldset.value = null
+                                                                                        "
+                                                                                    >
+                                                                                        Delete
+                                                                                    </Button>
+                                                                                </div>
+                                                                            </div>
+                                                                            <div
+                                                                                class="mt-4"
+                                                                                v-if="!fieldset.value"
+                                                                            >
+                                                                                <label
+                                                                                    for="gallery-upload"
+                                                                                >
+                                                                                    <div
+                                                                                        class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                                                                        @click.prevent="
+                                                                                            toggleFieldsetRepeaterGallery(
+                                                                                                featureindex,index
+                                                                                            )
+                                                                                        "
+                                                                                    >
+                                                                                        <span
+                                                                                            class="inline-block text-center text-primary-100"
+                                                                                        >
+                                                                                            <UploadSvg />
+                                                                                        </span>
+                                                                                        <p
+                                                                                            class="text-sm mt-2 max-w-[112px] mx-auto"
+                                                                                        >
+                                                                                            <span
+                                                                                                class="font-semibold text-primary-100"
+                                                                                                >Click
+                                                                                                to
+                                                                                                upload</span
+                                                                                            >
+                                                                                            or
+                                                                                            drag
+                                                                                            and
+                                                                                            drop
+                                                                                        </p>
+                                                                                    </div>
+                                                                                </label>
+                                                                            </div>
+                                                                        </div>
+                                                                    </template>
+                                                                    <template
+                                                                        v-if="
+                                                                            fieldset.type ==
+                                                                            'icon_selector'
+                                                                        "
+                                                                    >
+                                                                        <div class="">
+                                                                            <label
+                                                                                class="text-sm inline-block font-semibold text-base-500 mb-1.5"
+                                                                                >{{
+                                                                                    fieldset.text
+                                                                                }}</label
+                                                                            >
+                                                                            <IconList
+                                                                                class="six-cols"
+                                                                                style="
+                                                                                    --vs-border-radius: 8px;
+                                                                                "
+                                                                                v-model="
+                                                                                    fieldset.value
+                                                                                "
+                                                                            />
+                                                                        </div>
+                                                                    </template>
+                                                                    <template
+                                                                        v-if="
+                                                                            fieldset.type ==
+                                                                            'color_picker'
+                                                                        "
+                                                                    >
+                                                                        <div
+                                                                            class="flex items-center justify-between"
+                                                                        >
+                                                                            <label
+                                                                                class="text-sm inline-block"
+                                                                            >
+                                                                                {{
+                                                                                    fieldset.text
+                                                                                }}
+                                                                            </label>
+                                                                            <div
+                                                                                class="relative inline-flex"
+                                                                            >
+                                                                                <span
+                                                                                    :style="`background-color: ${fieldset.value}`"
+                                                                                    class="w-5 h-5 rounded-full inline-flex selected-color cursor-pointer border border-base-30"
+                                                                                    @click="
+                                                                                        colorPicker(
+                                                                                            fieldset.name +
+                                                                                                '_' +
+                                                                                                featureindex,
+                                                                                        )
+                                                                                    "
+                                                                                >
+                                                                                </span>
+                                                                                <div
+                                                                                    v-if="
+                                                                                        showColorPicker ==
+                                                                                        fieldset.name +
+                                                                                            '_' +
+                                                                                            featureindex
+                                                                                    "
+                                                                                    class="color-picker--wrapper right-0 top-[calc(100%_+_10px)]"
+                                                                                >
+                                                                                    <ColorPicker
+                                                                                        :color="
+                                                                                            fieldset.value
+                                                                                        "
+                                                                                        :colors-default="
+                                                                                            defaultColors
+                                                                                        "
+                                                                                        :sucker-area="[]"
+                                                                                        :sucker-canvas="
+                                                                                            null
+                                                                                        "
+                                                                                        theme="light"
+                                                                                        @changeColor="
+                                                                                            travelColorPicker
+                                                                                        "
+                                                                                        @openSucker="
+                                                                                            openSucker
+                                                                                        "
+                                                                                    />
+                                                                                    <button
+                                                                                        @click="
+                                                                                            () =>
+                                                                                                (showColorPicker = false)
+                                                                                        "
+                                                                                    >
+                                                                                        Close
+                                                                                    </button>
+                                                                                </div>
+                                                                            </div>
+                                                                        </div>
+                                                                    </template>
+                                                                    <template
+                                                                        v-if="
+                                                                            fieldset.type ==
+                                                                            'text'
+                                                                        "
+                                                                    >
+                                                                        <div class="">
+                                                                            <label
+                                                                                class="text-sm inline-block font-semibold text-base-500 mb-1.5"
+                                                                                >{{
+                                                                                    fieldset.text
+                                                                                }}</label
+                                                                            >
+                                                                            <Input
+                                                                                inputType="text"
+                                                                                placeholder="Enter your title"
+                                                                                v-model="
+                                                                                    fieldset.value
+                                                                                "
+                                                                            />
+                                                                        </div>
+                                                                    </template>
+                                                                    <template
+                                                                        v-if="
+                                                                            fieldset.type ==
+                                                                            'description'
+                                                                        "
+                                                                    >
+                                                                        <div class="">
+                                                                            <label
+                                                                                class="inline-block text-sm font-semibold text-base-500 mb-1.5"
+                                                                                >{{
+                                                                                    fieldset.text
+                                                                                }}</label
+                                                                            >
+                                                                            <textarea
+                                                                                class="mt-1.5 w-full border border-base-30 text-sm placeholder:text-base-40 rounded-lg shadow-1 py-2.5 px-4"
+                                                                                v-model="
+                                                                                    fieldset.value
+                                                                                "
+                                                                                cols="50"
+                                                                                placeholder="Enter text here"
+                                                                                :name="
+                                                                                    fieldset.name
+                                                                                "
+                                                                                v-autoResize
+                                                                            ></textarea>
+                                                                        </div>
+                                                                    </template>
+                                                                </template>
+                                                            </fieldset>
+                                                        </form>
+                                                    </div>
+                                                    <div class="">
+                                                        <button
+                                                            class="flex items-center justify-between text-sm font-normal rounded-lg text-primary-100 hover:text-primary-100/80 group cursor-pointer"
+                                                            @click="addField(field.text, index, fieldindex)"
+                                                        >
+                                                            <span
+                                                                class="flex items-center gap-2 group-hover:gap-2.5 transition-all duration-100 ease-in-out"
+                                                            >
+                                                                <AddInsideCircleSvg />
+                                                                Add
+                                                            </span>
+                                                        </button>
+                                                    </div>
+                                                </div>
+                                            </Accordion>
+                                        </div>
+                                        <div
+                                            class="px-6 flex items-center justify-between"
+                                            v-if="field.type == 'switch_toggle'"
+                                        >
+                                            <div class="inline-flex items-center gap-1">
+                                                <span
+                                                    class="text-sm inline-block font-medium"
+                                                    >{{ field.text }}
+                                                </span>
+                                                <span
+                                                    class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                                >
+                                                    <HelpToolSvg />
+                                                    <ToolTip
+                                                        class="max-w-[200px!important]"
+                                                        :centerMode="true"
+                                                        >{{ field.description }}</ToolTip
+                                                    >
+                                                </span>
+                                            </div>
+                                            <div class="">
+                                                <SwitchToggle
+                                                    v-model="field.value"
+                                                    :name="field.name"
+                                                />
+                                            </div>
+                                        </div>
+                                        <div class="" v-if="field.type == 'text'">
                                             <label class="text-sm block font-medium">
                                                 {{ field.text }} 
                                             </label>
@@ -1268,6 +1735,19 @@ function removeImage(block) {
                                                     v-model="field.value"
                                                     placeholder="Enter text here"
                                                     type="text"
+                                                    :name="field.name"
+                                                />
+                                            </fieldset>
+                                        </div>
+                                        <div class="" v-if="field.type == 'url'">
+                                            <label class="text-sm block font-medium">
+                                                {{ field.text }} 
+                                            </label>
+                                            <fieldset class="mt-1.5">
+                                                <Input
+                                                    v-model="field.value"
+                                                    placeholder="Enter text here"
+                                                    type="url"
                                                     :name="field.name"
                                                 />
                                             </fieldset>
@@ -1483,7 +1963,7 @@ function removeImage(block) {
                 <EditorGlobalSettingAside @updateColorSettings="updateColorSettings" @updateTypographySettings="updateTypographySettings" @updateButtonSettings="updateButtonSettings" @updateScrollToTopSettings="updateScrollToTopSettings" />
             </div>
             <div v-if="builderStore.showSeoSettingTab">
-              <SeoSettingAside />
+              <SeoSettingAside @toggleSeoModal="toggleSeoModal"/>
             </div>
             <div v-if="builderStore.showPageSettingTab">
                 <div class="pt-6">

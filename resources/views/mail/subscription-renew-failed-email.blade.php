@@ -10,23 +10,23 @@
                         {{ $notifiable->first_name ?? '' }},
                     </h1>
                     <div class="mt-8">
-                        We regret to inform you that there was an issue processing the payment for your TripCart subscription renewal.
+                        We regret to inform you that there was an issue processing the payment for your TripCart subscription {{$operation}}.
                     </div>
                     <div class="mt-8">
                         Subscription plan: {{ $planName ?? '' }}
-                        Total Due: {{ $dueAmount ?? '' }}
+                        Total Due: {{ $billAmount ?? '' }}
                         Status: Payment Overdue
                     </div>
                     <div class="mt-4">
-                        <a href="#" class="font-semibold block text-[rgb(var(--primary-color-100))]" target="_blank" rel="noopener">
-                            Click Here to renew
+                        <a href="{{userDomain()}}" class="font-semibold block text-[rgb(var(--primary-color-100))]" target="_blank" rel="noopener">
+                            Click Here to {{$operation=='renewal'?'Renew':ucfirst($operation)}} Subscription
                         </a>
                     </div>
                     <div class="mt-8">
                         Please review your payment details and try again. You can update your payment information and retry the transaction by logging in to your dashboard.
                     </div>
                     <div class="mt-8">
-                        If you need any assistance, please contact our support team at {{ $supportEmail ?? '' }} . We’re here to help!
+                        If you need any assistance, please contact our support team at {{ config('travel-sass.support_email') }}. We’re here to help!
                     </div>
                     <div class="mt-8">
                         Please note that if the subscription is not renewed, your site will be deleted in 30 days from now.

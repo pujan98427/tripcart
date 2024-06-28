@@ -1,4 +1,4 @@
-@extends('layouts.master')
+@extends('layouts.checkout-master')
 @section('title')
     Checkout
 @endsection
@@ -114,38 +114,30 @@
                                     </div>
                                 </div>
 
+                                @if($paymentGateways && count($paymentGateways)>0)
                                 <div class="mt-8">
-                                    <label class="font-semibold ">Select Your Payment Method<span
-                                                class="text-alert-red">*</span></label>
+                                    <label class="font-semibold ">Select Your Payment Method<span class="text-alert-red">*</span></label>
                                     @foreach ($paymentGateways as $paymentGateway)
                                         <div class=" gap-4 space-y-4  mt-3">
                                             <span key="index"
                                                   class="border flex items-center justify-between border-[rgb(var(--base-color-30))] shadow-10 rounded-xl py-5 px-4">
-                                                {{-- radio component --}}
                                                 <span class="inline-flex gap-4 items-center">
-                                                    <input type="radio" name="payment_type"
-                                                           id="{{ $paymentGateway['type'] }}"
-                                                           value="{{ $paymentGateway->type }}"
-                                                           class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput   " />
-                                                    <label
-                                                            class="inline-block cursor-pointer text-sm font-medium text-[rgb(var(--base-color-100))]">
+                                                @php
+                                                    $payment_gateway_id = $defaultConsent?$defaultConsent['payment_gateway_id']:'';
+                                                @endphp
+                                                    <input type="radio" name="payment_type" id="{{ $paymentGateway['type'] }}" value="{{ $paymentGateway->type }}" class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput" @if($paymentGateway['id']==$payment_gateway_id) checked @endif/>
+                                                    <label class="inline-block cursor-pointer text-sm font-medium text-[rgb(var(--base-color-100))]">
                                                         <slot></slot>
                                                     </label>
-                                                    <label class="text-sm font-semibold text-[rgb(var(--base-color-100))] cursor-pointer"
-                                                           for="{{ $paymentGateway['type'] }}">
-                                                        {{ $paymentGateway->name }}</label>
+                                                    <label class="text-sm font-semibold text-[rgb(var(--base-color-100))] cursor-pointer" for="{{ $paymentGateway['type'] }}"> {{ $paymentGateway->name }}</label>
                                                 </span>
-                                                @if(\App\Enums\PaymentGatewayType::STRIPE== $paymentGateway['type'])
-                                                <img
-                                                     src="/images/payByCard.png" alt="">
-                                                @else
-                                                <img class="max-h-32"
-                                                src="/images/{{ $paymentGateway['type'] }}.png" alt="">
-                                                @endif
+                                                <img class="max-h-32" src="{{ asset($paymentGateway['icon']) }}" alt="">
                                             </span>
                                         </div>
                                     @endforeach
                                 </div>
+                                @endif
+                                @if($defaultConsent)
                                 <div class="mt-6">
                                     <div class="inline-flex items-center">
                                         <span class="inline-flex items-center">
@@ -153,10 +145,12 @@
                                                    value="1"><label for="1-0-0"
                                                                     class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label></span><label
                                                 for="1-0-0"
-                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">I accept Terms & Conditions and Privacy Policy.</label>
+                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">{{$defaultConsent->privacy_consent}} 
+                                                <a href="/{{optional($defaultConsent->termsConditionPage)->slug}}" target="_blank">{{optional($defaultConsent->termsConditionPage)->title}}</a>
+                                                .</label>
                                     </div>
-
                                 </div>
+                                @endif
                                 <div class="mt-6">
                                     <x-button class="py-3 w-full px-4">
                                         Confirm Booking

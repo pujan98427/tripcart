@@ -30,7 +30,7 @@
                         Best regards,
                         <br />
                         <strong>
-                            {{ config("app.name", 'TripCart') }}
+                            {{ config("app.name", 'TripCart') }} Team
                         </strong>
                     </div>
                 </div>

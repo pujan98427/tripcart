@@ -35,10 +35,10 @@
                     <div class="bg-[rgba(var(--white-color),1)] shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out">
                         <figure class="relative">
                             @if ($trip->defaultImage)
-                            <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}" class="block ">
+                            <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}" class="block " aria-label="link">
                                 <img
 
-                                src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
+                                src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
                                 class="rounded-t-2xl aspect-video object-cover" alt="" srcset="">
                             </a>
 
@@ -51,7 +51,7 @@
                             @endif
                             @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)
                                 <div
-                                    class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[2px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-0 after:border-b-transparent after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)] before:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]
+                                    class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:[border-image-slice:5!important] after:[border-image-slice:5!important] before:right-[2px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-0 after:border-b-transparent after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)] before:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)]
                                     "
                                 >
                                     <span
@@ -72,7 +72,7 @@
                                     :key="'destinations-' . $trip->destinations" />
                             </div>
                             <h3 class="text-xl mt-2">
-                                <a class="hover:text-[rgba(var(--primary-color-100),1)]" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}">{{ $trip->name }}</a>
+                                <a class="hover:text-[rgba(var(--primary-color-100),1)]" aria-label="link" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}">{{ $trip->name }}</a>
                             </h3>
                             <div class="border-t border-[rgba(var(--base-color-20),1)] my-4"></div>
                             <div class="">

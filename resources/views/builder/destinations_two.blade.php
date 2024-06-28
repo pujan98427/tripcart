@@ -36,9 +36,9 @@
 
                 <figure class=" w-full h-full {{ $destination->defaultImage ? '' : 'rounded-3xl ' }}">
                     @if ($destination->defaultImage)
-                        <a  href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}">
+                        <a  href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}" aria-label="link">
                         <img
-                            src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
+                            src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
                             class="rounded-lg aspect-video md:aspect-square w-full h-full object-cover"
                         />
@@ -56,7 +56,7 @@
                         >
                             <h3 class="text-lg text-white">
                                 <a
-                                    class="hover:text-[rgb(var(--primary-color-100))]"
+                                    class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link"
                                     href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}"
                                 >{{ $destination->name }}</a
                                 >

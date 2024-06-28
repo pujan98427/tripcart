@@ -11,16 +11,14 @@ class SubscriptionPurchasedNotification extends Notification
 {
     use Queueable;
 
-    public mixed $planName;
-    public mixed $supportEmail;
+    public $subscription;
 
     /**
      * Create a new notification instance.
      */
-    public function __construct($planName, $supportEmail)
+    public function __construct($subscription)
     {
-        $this->planName = $planName;
-        $this->supportEmail = $supportEmail;
+        $this->subscription = $subscription;
     }
 
     /**
@@ -39,11 +37,10 @@ class SubscriptionPurchasedNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject("Welcome to ".config('app.name', 'TripCart')." Premium – Your Subscription is Active!")
+            ->subject("Welcome to ". config('app.name', 'TripCart'). "\n". ucfirst(optional($this->subscription->plan)->title) ." – Your Subscription is Active!")
                     ->markdown("mail.subscription-purchased-email", [
                         'notifiable' =>$notifiable,
-                        'planName' => $this->planName,
-                        'supportEmail' => $this->supportEmail
+                        'subscription' => $this->subscription
                     ]);
     }
 

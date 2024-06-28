@@ -17,4 +17,10 @@ class GatewayMethodConset extends Model
     {
         return $this->hasOne(BlogPage::class, 'id', 'terms_condition_page_id');
     }
+
+    // Define the scope to handle both cases
+    public function scopeFilterByAgency($query)
+    {
+        return $query->where('agency_id', agency('id'));
+    }
 }

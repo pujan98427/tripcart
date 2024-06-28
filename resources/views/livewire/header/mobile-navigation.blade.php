@@ -1,4 +1,9 @@
-<div class="" x-data="{ activeNav: false }">
+<div
+    class=""
+    x-data="{ activeNav: false }"
+    x-init="{ activeNav: false }"
+    @click.outside="activeNav = false"
+>
     <div class="flex items-center justify-between lg:hidden">
         @if ($siteLogo || $siteTitle || $siteTagline)
             <livewire:site-branding
@@ -16,14 +21,22 @@
             type="button"
             class="inline-flex items-center justify-center rounded-md p-2.5 text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))]"
             x-on:click="activeNav = !activeNav"
+            aria-label="menu"
         >
             <span class="sr-only">Open main menu</span>
             <x-svgs.Bars3IconSvg />
         </button>
     </div>
     <div
-        class="lg:hidden transition-all overflow-y-auto ease-in-out duration-300"
-        :class="activeNav ? 'translate-x-100' : 'translate-x-0'"
+        x-show="activeNav"
+        x-transition:enter="transition ease-out duration-500 origin-top"
+        x-transition:enter-start=" translate-x-0 opacity-0 scale-90"
+        x-transition:enter-end="translate-x-100 opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-500 origin-top"
+        x-transition:leave-start="translate-x-100 opacity-100 scale-100"
+        x-transition:leave-end="translate-x-0 opacity-0 scale-90"
+        x-cloak
+        class="lg:hidden overflow-y-auto"
     >
         <div
             class="fixed inset-y-0 right-0 z-[9999] w-full h-screen bg-[rgb(var(--white-color))] px-6 py-6 sm:max-w-sm sm:ring-1 sm:ring-gray-900/10"
@@ -33,6 +46,7 @@
                     type="button"
                     class="-m-2.5 rounded-md p-2.5 text-[rgb(var(--base-color-100))]"
                     x-on:click="activeNav = !activeNav"
+                    aria-label="close menu"
                 >
                     <span class="sr-only">Close menu</span>
                     <x-svgs.CrossSvg aria-hidden="true" />
@@ -41,7 +55,7 @@
             <div class="mt-6 flow-root">
                 <div class="-my-6 divide-y divide-[rgb(var(--base-color-20))]">
                     <div class="space-y-2 py-6">
-                        <ul class="mobile-menu">
+                        <ul class="mobile-menu"  role="list">
                             @foreach ($mobileNavigations as $navigation)
                                 <li
                                     class="relative group text-[rgb(var(--header-nav-text-color))] {{ count($navigation["links"]) ? "has-children" : "" }}"
@@ -51,7 +65,8 @@
                                         <a
                                             href="{{ $navigation["link"] }}"
                                             class="inline-block py-2 group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]"
-                                        >
+                                        aria-label="{{ $navigation["link"] }}"
+                                            >
                                             {{ $navigation["name"] }}
                                         </a>
                                     @else
@@ -69,8 +84,9 @@
                                         <ul
                                             class="sub-menu"
                                             :class="showSubmenu ? 'show-list' : ''"
+                                             role="list"
                                         >
-                                            @foreach ($navigation['links'] as $secondLevel)
+                                            @foreach ($navigation["links"] as $secondLevel)
                                                 <li
                                                     class="relative group {{ count($secondLevel["links"]) ? "has-children" : "" }}"
                                                     @if (count($secondLevel['links'])) x-data="{ secondSubmenu: false }" @endif
@@ -90,14 +106,16 @@
                                                         <ul
                                                             class="sub-menu"
                                                             :class="secondSubmenu ? 'show-list' : ''"
+                                                             role="list"
                                                         >
-                                                            @foreach ($secondLevel['links'] as $thirdLevel)
+                                                            @foreach ($secondLevel["links"] as $thirdLevel)
                                                                 <li
                                                                     class="relative group"
                                                                 >
                                                                     <a
                                                                         href="{{ $thirdLevel["link"] }}"
                                                                         class="py-2 inline-block hover:text-[rgb(var(--primary-color-100))]"
+                                                                         aria-label="{{ $thirdLevel["link"] }}"
                                                                     >
                                                                         {{ $thirdLevel["name"] }}
                                                                     </a>
@@ -108,6 +126,7 @@
                                                         <a
                                                             href="{{ $secondLevel["link"] }}"
                                                             class="py-2 inline-block hover:text-[rgb(var(--primary-color-100))]"
+                                                                aria-label="{{ $secondLevel["name"] }}"
                                                         >
                                                             {{ $secondLevel["name"] }}
                                                         </a>
@@ -148,7 +167,6 @@
                         :social_icon_urls="$socialIconUrls"
                     />
                 </div>
-
             </div>
         </div>
     </div>
@@ -165,8 +183,7 @@
                 } else {
                     document.body.classList.remove('overflow-hidden');
                 }
-            }
-        }
+            },
+        };
     }
 </script>
-

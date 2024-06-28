@@ -23,9 +23,9 @@
                 class="border border-base-30 rounded-[32px] p-6 shadow-[0_0_0_0px_#00000000] hover:shadow-[16px_32px_40px_0px_#00000014] transition-all duration-300 ease-in-out">
                 <figure>
                     @if ($activity->defaultImage)
-                    <a href="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $activity->user_id . '-gallery' . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}">
+                    <a href="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}" aria-label="link">
                         <img
-                            src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $activity->user_id . '-gallery' . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
+                            src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
                             alt=""
                             class="rounded-2xl object-cover w-[72px] h-[72px]"
                             srcset=""
@@ -39,6 +39,7 @@
                 <div class="pt-6">
                     <h3 class="text-xl">
                         <a
+                        aria-label="link"
                             class="hover:text-[rgb(var(--primary-color-100))]"
                             href="{{ '/' . $seoActivitySlug . '/' . $activity->slug }}"
                         >{{ $activity->name }}

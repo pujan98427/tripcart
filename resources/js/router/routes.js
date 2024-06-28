@@ -216,19 +216,6 @@ let routes = [
         },
     },
     {
-        path: "/:pathMatch(.*)*",
-        redirect: "/404",
-    },
-    {
-        name: "404",
-        path: "/404",
-        component: importPage("404"),
-        meta: {
-            title: "404 - Not Found",
-            auth: false,
-        },
-    },
-    {
         path: "/blog-page",
         name: "blog-page",
         component: importPageFromDir("BlogPage", "Index"),
@@ -306,6 +293,32 @@ let routes = [
         component: importPageFromDir("FormBuilder", "Index"),
         meta: {
             title: "FormBuilder",
+        },
+    },
+    {
+        path: "/:pathMatch(.*)*",
+        redirect: "/404",
+    },
+    {
+        name: "not-found",
+        path: "/not-found",
+        component: () => import("@/pages/Errors/404.vue"),
+        meta: {
+            title: "404 - Not Found",
+            auth: false,
+        },
+    },
+    {
+        path: "/:pathMatch(.*)*",
+        redirect: "/404",
+    },
+    {
+        name: "forbidden",
+        path: "/forbidden",
+        component: () => import("@/pages/Errors/403.vue"),
+        meta: {
+            title: "403 - Forbidden",
+            auth: false,
         },
     },
 ];

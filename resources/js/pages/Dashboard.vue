@@ -12,7 +12,9 @@ import LineChart from "@/chart/LineChart.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 
+import useAuthHelper from "@/composables/useAuthHelper";
 
+const { redirectIfAuthenticated } = useAuthHelper();
 const chartBookings = ref([]);
 const chartRevenues = ref([]);
 const chartBookingLabels = ref([]);
@@ -62,6 +64,7 @@ const fetchData = async () => {
 };
 // onMounted get data from api
 onMounted(() => {
+    redirectIfAuthenticated();
     fetchData();
 });
 
@@ -259,7 +262,7 @@ async function handleDateFilter(date, type) {
                                         v-model="bookingDate"
                                         placeholder="Select dates"
                                         :enable-time-picker="false"
-                                        class="w-full max-w-[300px]"
+                                        class="w-full max-w-[300px] [--dp-font-size:14px;]"
                                         format="yyyy-MM-dd"
                                         range
                                         utc
@@ -389,7 +392,7 @@ async function handleDateFilter(date, type) {
                                                     </span>
                                             </th>
                                             <th
-                                                class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-sm"
+                                                class="px-6 py-3  whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                             >
                                                 Lead Traveller
                                             </th>
@@ -420,7 +423,7 @@ async function handleDateFilter(date, type) {
                                                 Total Cost
                                             </th>
                                             <th
-                                                class="px-6 py-3 text-base-70 font-medium text-sm"  
+                                                class="px-6 py-3 text-base-70 font-medium text-sm"
                                             ></th>
                                         </tr>
                                         </thead>
@@ -448,10 +451,14 @@ async function handleDateFilter(date, type) {
                                                     {{ departure.lead_traveller }}
                                                 </td>
 
+                                               
                                                 <td
-                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-70"
+                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-70  overflow-hidden"
                                                 >
-                                                    {{ departure.trip_name }}
+                                                    <span class="line-clamp-2">
+
+                                                        {{ departure.trip_name }}
+                                                    </span>
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 text-sm whitespace-nowrap text-base-70"
@@ -507,7 +514,8 @@ async function handleDateFilter(date, type) {
                                         </tbody>
                                     </table>
                                     <p
-                                        class="text-center p-5 border-t border-base-30"
+                                      v-if="records && records.upcoming_departures && records.upcoming_departures.length > 0"
+                                      class="text-center p-5 border-t border-base-30"
                                     >
                                         <router-link
                                             :to="{ name: 'booking-report' }"
@@ -516,6 +524,9 @@ async function handleDateFilter(date, type) {
                                             View All
                                         </router-link>
                                     </p>
+                                  <p v-else class="text-center p-5 border-t border-base-30">
+                                    No booking data available.
+                                  </p>
                                 </div>
                             </div>
 
@@ -540,7 +551,7 @@ async function handleDateFilter(date, type) {
                                                     </span>
                                             </th>
                                             <th
-                                                class="px-6 py-3 border-b whitespace-nowrap text-left text-base-70 font-medium text-sm"
+                                                class="px-6 py-3  whitespace-nowrap text-left text-base-70 font-medium text-sm"
                                             >
                                                 Lead Traveller
                                             </th>
@@ -600,9 +611,12 @@ async function handleDateFilter(date, type) {
                                                 </td>
 
                                                 <td
-                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-70"
+                                                    class="px-6 py-4 text-sm min-w-[200px] text-base-70  overflow-hidden"
                                                 >
-                                                    {{ booking.trip_name }}
+                                                    <span class="line-clamp-2">
+
+                                                        {{ booking.trip_name }}
+                                                    </span>
                                                 </td>
                                                 <td
                                                     class="px-6 py-4 text-sm whitespace-nowrap text-base-70"
@@ -656,16 +670,20 @@ async function handleDateFilter(date, type) {
                                         </template>
                                         </tbody>
                                     </table>
-                                    <p
-                                        class="text-center p-5 border-t border-base-30"
+                                  <p
+                                    v-if="records.recent_bookings.length > 0"
+                                    class="text-center p-5 border-t border-base-30"
+                                  >
+                                    <router-link
+                                      :to="{ name: 'booking-report' }"
+                                      class="text-primary-100 text-sm font-medium"
                                     >
-                                        <router-link
-                                            :to="{ name: 'booking-report' }"
-                                            class="text-primary-100 text-sm font-medium"
-                                        >
-                                            View All
-                                        </router-link>
-                                    </p>
+                                      View All
+                                    </router-link>
+                                  </p>
+                                  <p v-else class="text-center p-5 border-t border-base-30">
+                                    No booking data available.
+                                  </p>
                                 </div>
                             </div>
                         </div>

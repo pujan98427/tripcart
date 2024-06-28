@@ -6,8 +6,11 @@ use App\Http\Controllers\Controller;
 use App\Http\Resources\ActivityIndexResource;
 use App\Http\Resources\DestinationIndexCollection;
 use App\Http\Resources\DestinationIndexResource;
+use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
 use App\Models\DifficultyLevel;
+use App\Models\PageSeoSetting;
+use App\Models\PageSocialSeoSetting;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Traits\AgencyHomePage;
@@ -22,8 +25,8 @@ class DestinationFrontController extends Controller
     public function index(Request $request)
     {
         $agency               = Agency::with([
-            'defaultOfManyMenu' => fn($q) => $q->with([
-                'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+            'defaultOfManyMenu' => fn ($q) => $q->with([
+                'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
             ])
         ])->filterByDomain()->first();
         $seo                  = $agency->seo ?? $agency->user->seo;
@@ -51,7 +54,8 @@ class DestinationFrontController extends Controller
                 'breadcrumbs'         => $breadcrumbs,
                 'breadcrumb_settings' => $breadcrumb_settings,
                 'prefixUrl'           => "$homeUrl/$seo->destination",
-                'navigations'         => $agency->navigationMenuProvider()
+                'navigations'         => $agency->navigationMenuProvider(),
+                "seoMataHeaders" => $this->seoMetaHeaders()
             ]);
         } else {
             $destinations           = DB::table('trip_destinations')
@@ -90,11 +94,23 @@ class DestinationFrontController extends Controller
                 'breadcrumbs'         => $breadcrumbs,
                 'breadcrumb_settings' => $breadcrumb_settings,
                 'prefixUrl'           => $homeUrl . '/' . $seo->destination,
-                'navigations'         => $agency->navigationMenuProvider()
+                'navigations'         => $agency->navigationMenuProvider(),
+                "seoMataHeaders" => $this->seoMetaHeaders()
             ]);
         }
     }
 
+
+    public function seoMetaHeaders()
+    {
+        $seoMataHeaders = [];
+        if ($seoMataHeader =  PageSeoSetting::filterByAgency()->filterByDestination()->whereNull('seoable_id')->first()) {
+            $seoMataHeader->socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByDestination()->whereNull('seoable_id')->get();
+            $mapper = new SeoMapper();
+            $seoMataHeaders = $mapper->toArray($seoMataHeader);
+        }
+        return $seoMataHeaders;
+    }
 
     public function show(Request $request, $destination_url, $destintation_slug)
     {

@@ -11,25 +11,33 @@
         {{ config('app.name') }}
     </title>
 
+    @livewire("show-master")
     @livewireStyles
     @vite('resources/scss/app.scss')
     @vite('resources/scss/frontend.scss')
     @vite('resources/js/livewire.js')
+    @livewire("custom_script_header")
+    @livewire("custom-css")
     @stack('styles')
 
 </head>
 
 <body class="antialiased ">
+    @livewire("custom_script_body")
 <div class=" min-h-full  relative ">
     <div id="main ">
         {{ $slot }}
     </div>
     @livewire("scroll-to-top")
-    @livewire("footer")
+    <footer class="footer m-[var(--section-spacing)]">
+        @livewire("top-footer")
+        @livewire("mid-footer")
+        @livewire("footer")
+    </footer>
     </div>
 @livewireScripts
 
 @stack('scripts')
-
+@livewire("custom_script_footer")
 </body>
 </html>

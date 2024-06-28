@@ -7,7 +7,7 @@
             @foreach ($slide_galleries as $index => $gallery)
                 <a
                     class="relative group first:row-span-2 first:col-span-8 max-h-[282px] first:max-h-[569px] {{ $index >= 5 ? "hidden" : "" }}"
-                   onclick="openGallery('{{ json_encode($slide_galleries->pluck('image')->toArray()) }}', {{ $index }})"
+                   onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '{{ json_encode($gallery) }}')"
                 >
                     <img
                         class="w-full h-full max-[767px]:max-h-[414px] object-cover cursor-pointer"
@@ -48,7 +48,7 @@
             <button
                 id="openGallery"
                 class="absolute bottom-10 right-4 shadow-1 md:bottom-6 md:right-20 bg-[rgb(var(--white-color))] lg:inline-flex hidden text-[rgb(var(--base-color-100))] items-center gap-4 text-sm rounded-2xl px-6 py-3 hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))]"
-               onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', 0)"
+               onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '')"
             >
                 <span>
                     <svg
@@ -76,8 +76,18 @@
 </div>
 <script src="{{ asset("js/fslightbox.js") }}"></script>
 <script>
-    function openGallery(images, startIndex) {
+    function openGallery(images, imageDetail='') {        
+        let startIndex=0;
         images = JSON.parse(images);
+
+        if(imageDetail){
+            const image = JSON.parse(imageDetail);
+            const index = images.indexOf(image.image);
+            if (index !== -1) {
+                startIndex  = index;
+            }
+        }
+
         var lightbox = new FsLightbox();
         lightbox.props.sources = images;
         lightbox.props.startIndex = startIndex;

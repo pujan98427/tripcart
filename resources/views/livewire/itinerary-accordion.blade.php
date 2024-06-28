@@ -22,7 +22,10 @@
                 <div class="mt-6 md:pr-8">
                     <div class="space-y-6">
                         <div class="editor-content">
-                            <x-editor-description :content="$description" />
+{{--                            <x-editor-description :content="$description" />--}}
+                            <div id="editorJsItinerary{{$index}}"></div>
+                            <textarea type="hidden" id="blocksItinerary{{$index}}" class="hidden" name="blocks"
+                                      hidden>{{ $description }}</textarea>
                         </div>
                         <div>
                             <div class="relative">
@@ -32,7 +35,7 @@
                                     @foreach ($images as $index => $image)
                                         <a
                                             class="relative group max-h-[150px] max-[640px]:min-w-[207px]"
-                                            onclick="openGallery('{{ json_encode($images->pluck('image')->toArray()) }}', {{ $index }})"
+                                            onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '{{ json_encode($image) }}')"
                                         >
                                             <img
                                                 class="w-full h-full object-cover cursor-pointer rounded-2xl"
@@ -197,3 +200,14 @@
         }
     </style>
 </div>
+
+@push("scripts")
+    <script>
+{{--        push to window.editors if window.editors is defined and is array--}}
+        window.editors = window.editors || [];
+        window.editors.push({
+            editorId: "editorJsItinerary{{$index}}",
+            blocksId: "blocksItinerary{{$index}}"
+        });
+    </script>
+@endpush

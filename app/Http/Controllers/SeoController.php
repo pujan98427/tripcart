@@ -13,12 +13,17 @@ use Illuminate\Support\Facades\Cache;
 
 class SeoController extends Controller
 {
-    public function index(): SeoResource
+    public function index()
     {
         $seo = Seo::select(['id', 'trip', 'destination', 'activity', 'post_category', 'post', 'blog_page', 'is_breadcrumb_enabled', 'breadcrumb_separator', 'homepage_label', 'is_trip_schema_enabled', 'is_post_schema_enabled', 'is_faq_schema_enabled'])
             ->where('user_id', auth()->id())
+            ->where("agency_id", userAgency()->id)
             ->first();
-        return new SeoResource($seo);
+        if ($seo) {
+            return new SeoResource($seo);
+        } else {
+            return ApiResponse::error([], 'SEO not found');
+        }
     }
 
     public function update(SeoRequest $request): JsonResponse
@@ -28,7 +33,8 @@ class SeoController extends Controller
             return ApiResponse::error([], 'SEO not updated');
         }
         Seo::updateOrCreate([
-            'user_id' => auth()->id(),
+            'user_id'   => auth()->id(),
+            'agency_id' => userAgency()->id,
         ], [
             'trip'                   => $request->trip,
             'destination'            => $request->destination,

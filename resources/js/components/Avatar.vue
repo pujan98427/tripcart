@@ -45,7 +45,7 @@ const logoutUser = async () => {
         url: "/logout",
         baseURL: '/',
     }).then(async (response: AxiosResponse) => {
-        await authStore.deAuthenticateUser();
+        await authStore.clearAuthSession();
     }).catch((error: AxiosError) => {
         console.log("Error logging out", error.message);
     }).finally(() => {
@@ -70,7 +70,7 @@ const logoutUser = async () => {
                 alt="profile image"
                 loading="lazy"
                 referrerpolicy="no-referrer"
-                class="rounded-full"
+                class="rounded-full aspect-[1] aspect-h-[1] object-cover "
                 draggable="false"
             />
         </button>

@@ -25,9 +25,9 @@
             <div>
                 <figure>
                     @if ($trip->defaultImage)
-                        <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}">
+                        <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"  aria-label="link">
                             <img
-                            src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
+                            src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
                             class="rounded-t-2xl aspect-video object-cover" alt="" srcset="">
                         </a>
                         @else
@@ -51,7 +51,7 @@
                             :key="'destinations-' . $trip->destinations" />
                     </div>
                     <h3 class="text-3xl mt-2">
-                        <a class="hover:text-[rgba(var(--primary-color-100),1)]" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
+                        <a class="hover:text-[rgba(var(--primary-color-100),1)]" aria-label="link" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
                         >{{ $trip->name }}</a
                         >
                     </h3>

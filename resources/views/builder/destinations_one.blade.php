@@ -22,9 +22,9 @@
                 class="relative group ">
                 <figure class="md:group-hover:scale-y-[0.9] rounded-lg overflow-hidden md:origin-top md:scale-100 duration-300 transition-all ease-in-out flex items-center justify-center md:min-h-[280px]">
                     @if ($destination->defaultImage)
-                    <a  href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}">
+                    <a  href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}" aria-label="link">
                         <img
-                            src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $destination->user_id . '-gallery' . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
+                            src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
                             class="rounded-lg aspect-video md:aspect-square object-cover "
                         />
@@ -44,7 +44,7 @@
                         >
                             <h3 class="text-2xl text-base-100">
                                 <a
-                                    class="hover:text-[rgb(var(--primary-color-100))]"
+                                    class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link"
                                     href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}"
                                 >{{ $destination->name }}</a
                                 >

@@ -2,6 +2,9 @@
 @section('title')
     Activities
 @endsection
+@section('meta')
+    @include('frontend.partials.meta-headers')
+@endsection
     <style>
         .loader {
             width: 64px;
@@ -85,11 +88,11 @@
                     </figure>
                     <div class="absolute bottom-0 text-center left-0 right-0  ">
                         <div
-                            class="pb-8 rounded-b-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
+                            class="pb-8 px-4 rounded-b-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
                             <div
                                 class=" group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out">
-                                <h3 class="text-2xl text-[rgb(var(--white-color))]"><a href="{{ $site_url . '/' . $activity['slug'] . '/' }}"
-                                        class="hover:text-[rgb(var(--primary-color-100))]">{{ $activity['name'] }}</a> </h3>
+                                <h2 class="text-2xl text-[rgb(var(--white-color))]"><a href="{{ $site_url . '/' . $activity['slug'] . '/' }}" aria-label="link"
+                                        class="hover:text-[rgb(var(--primary-color-100))]">{{ $activity['name'] }}</a> </h2>
                                 @if ($activity['trips_count'] > 0)
                                     <p class=" text-[rgb(var(--white-color))] mt-2 text-lg">
                                         {{ $activity['trips_count'] }} tours
@@ -127,8 +130,8 @@
                         @endif
                     </figure>
                     <div class="group-hover:opacity-0  absolute top-6 z-10 left-6 duration-300 transition-all ease-in-out">
-                        <h3 class="text-xl text-[rgb(var(--white-color))]"><a href=""
-                                class="hover:text-[rgb(var(--primary-color-100))]">{{ $activity['name'] }}</a> </h3>
+                        <h2 class="text-xl text-[rgb(var(--white-color))]"><a href="{{ $site_url . '/' . $activity['slug'] . '/' }}" aria-label="link"
+                                class="hover:text-[rgb(var(--primary-color-100))]">{{ $activity['name'] }}</a> </h2>
                         @if ($activity['trips_count'] > 0)
                             <p class=" text-[rgb(var(--white-color))] mt-2 text-lg">
                                 {{ $activity['trips_count'] }} tours
@@ -137,11 +140,11 @@
                     </div>
                     <div class="absolute bottom-0 text-center left-0 right-0  ">
                         <div
-                            class="pb-8 rounded-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
+                            class="pb-8 rounded-lg px-4  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
                             <div
                                 class=" group-hover:translate-y-0 opacity-0 group-hover:opacity-100 translate-y-full duration-300 transition-all ease-in-out">
-                                <h3 class="text-xl  text-[rgb(var(--white-color))]"><a href="{{ $site_url . '/' . $activity['slug'] . '/' }}"
-                                        class="hover:text-[rgb(var(--primary-color-100))]">{{ $activity['name'] }}</a> </h3>
+                                <h2 class="text-xl  text-[rgb(var(--white-color))]"><a href="{{ $site_url . '/' . $activity['slug'] . '/' }}"  aria-label="link"
+                                        class="hover:text-[rgb(var(--primary-color-100))]">{{ $activity['name'] }}</a> </h2>
                                 @if ($activity['trips_count'] > 0)
                                     <p class=" text-[rgb(var(--white-color))] mt-2 text-lg">
                                         {{ $activity['trips_count'] }} tours

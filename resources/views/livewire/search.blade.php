@@ -340,9 +340,9 @@
                 <div class="w-full mb-8 md:mb-12">
                     <div class="max-[1024px]:px-4 ">
                         <div class="flex items-center justify-between">
-                            <h1 class="text-5xl">{{ $title }}</h1>
+                            <h2 class="text-5xl">{{ $title }}</h2>
                             @if ($trips->total() > 0)
-                                <select wire:change="setSorting($event.target.value)"
+                                <select wire:change="setSorting($event.target.value)" aria-label="trip sorting"
                                         class="sass-ui text-sm border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl hidden lg:block   max-w-[260px]">
                                     <option value="created_at,desc"
                                         {{ $sorting === 'created_at,desc' ? 'selected' : '' }}>
@@ -600,7 +600,7 @@
                             </div>
 
                             @if ($trips->total() > 0)
-                                <select wire:change="setSorting($event.target.value)"
+                                <select wire:change="setSorting($event.target.value)" aria-label="trip sorting"
                                         class="sass-ui text-sm border border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl block lg:hidden   max-w-[260px]">
                                     <option value="created_at,desc"
                                         {{ $sorting === 'created_at,desc' ? 'selected' : '' }}>
@@ -636,7 +636,7 @@
                                                             <!--Carousel indicators-->
                                                                 <div
                                                                     class="absolute bottom-0 left-0 right-0 z-[2] mx-[15%]
-                                                                    mb-4 flex list-none justify-center p-0"
+                                                                    mb-4 flex list-none justify-center flex-wrap p-0"
                                                                     data-te-carousel-indicators>
                                                                     @foreach ($trip->galleries as $image)
                                                                         <button
@@ -662,7 +662,7 @@
                                                                         <figure
                                                                             class="overflow-hidden rounded-2xl  pt-[75%] w-full h-full">
                                                                             <img
-                                                                                src="{{ Storage::url(DIRECTORY_SEPARATOR . 'user-' . $trip->user_id . '-gallery' . DIRECTORY_SEPARATOR . $image->image) }}"
+                                                                                src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $trip->user_id) . DIRECTORY_SEPARATOR . $image->image) }}"
                                                                                 class="rounded-2xl top-0 left-0 absolute align-top h-full object-cover block w-full"
                                                                                 alt="..." />
 
