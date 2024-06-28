@@ -45,7 +45,7 @@ class CheckoutController extends Controller
         }
 
         $defaultConsent = $this->credentialService->defaultConsent();
-        $payment_gateway_id = $defaultConsent?$defaultConsent->payment_gateway_id:null;
+        $payment_gateway_id = $defaultConsent?$defaultConsent->payment_gateway_id:0;
         $paymentGateways = $this->credentialService->paymentGatewaysWithDefaultTop($payment_gateway_id);
 
         $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
