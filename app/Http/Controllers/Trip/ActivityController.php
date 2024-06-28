@@ -33,7 +33,7 @@ class ActivityController extends Controller
     public function store(ActivityRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
-        $validatedData['agency_id'] = userAgency('id');
+        $validatedData['user_id'] = auth()->id();
         if (!$request->filled('slug')) {
             $validatedData['slug'] = Str::slugify(TripActivity::class, $validatedData['name']);
         }
@@ -51,7 +51,7 @@ class ActivityController extends Controller
             $validatedData['is_active'] = $request->is_active ? 1 : 0;
         }
 
-        $activity = auth()->user()?->activities()->create($validatedData);
+        $activity = userAgency()?->activities()->create($validatedData);
 
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $activity->id, TripActivity::class);

@@ -37,9 +37,9 @@ class ExtraServiceController extends Controller
 
         $slug = Str::slugify(ExtraService::class, $validatedData['title']);
 
-        $extraService = auth()->user()?->extra_services()->create([
+        $extraService = userAgency()?->extra_services()->create([
             'title' => $validatedData['title'],
-            'agency_id' => userAgency('id'),
+            'user_id' => auth()->id(),
             'slug' => $slug,
             'status' => 1,
         ]);
@@ -47,9 +47,9 @@ class ExtraServiceController extends Controller
         foreach ($request->serviceItems as $item) {
             $slug = Str::slugify(ExtraServiceItem::class, $item['title']);
 
-            $serviceItem = auth()->user()?->extra_service_items()->create([
+            $serviceItem = userAgency()?->extra_service_items()->create([
                 'extra_service_id' => $extraService->id,
-                'agency_id' => userAgency('id'),
+                'user_id' => auth()->id(),
                 'title' => $item['title'],
                 'slug' => $slug,
                 'price' => $item['price'],
@@ -85,7 +85,7 @@ class ExtraServiceController extends Controller
                     ]);
                 });
             }
-            
+
         return $extraService;
     }
 
@@ -126,7 +126,7 @@ class ExtraServiceController extends Controller
             }
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
-        }        
+        }
     }
 
     public function updateStatus(string $slug)

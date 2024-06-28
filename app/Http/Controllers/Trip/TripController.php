@@ -217,7 +217,7 @@ class TripController extends Controller
     public function getActivities(): JsonResponse
     {
         return ApiResponse::success([
-            'activities' => auth()->user()?->activities()->select(['id', 'name as label'])->where('is_active', 1)->get()
+            'activities' => userAgency()?->activities()->select(['id', 'name as label'])->where('is_active', 1)->get()
         ]);
     }
 
@@ -311,7 +311,7 @@ class TripController extends Controller
     public function allTrips()
     {
         return ApiResponse::success([
-            'trips' => auth()->user()?->trips()->select(['id', 'name as label'])->where('initial_factory', 0)->where('agency_id', userAgency('id'))->where('is_active', 1)->get()
+            'trips' => userAgency()?->trips()->select(['id', 'name as label'])->where('initial_factory', 0)->where('is_active', 1)->get()
         ]);
     }
 

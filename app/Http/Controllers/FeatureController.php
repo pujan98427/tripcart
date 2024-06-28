@@ -30,15 +30,14 @@ class FeatureController extends Controller
         }
 
         if($request->has('redirection') || $request->has('custom_script') || $request->has('custom_css') || $request->has('reCaptcha')){
-            auth()->user()->feature()->updateOrCreate([
+            userAgency()?->feature()->updateOrCreate([
                 'agency_id' => $agency->id,
                         ], [
                 'user_id' => auth()->id(),
-                'agency_id' => $agency->id,
             ]);
         }
 
-        // For redirection 
+        // For redirection
         if($request->has('redirection')){
             // Validating the redirection from url to be the url from the user's subdomain or the custom domain
             $featureRedirectionId = $request->redirection['identifier'] ? decrypt($request->redirection['identifier']) : null;
@@ -79,11 +78,10 @@ class FeatureController extends Controller
 
         // For Custom Scripts
         if($request->has('custom_script')){
-            auth()->user()->feature()->updateOrCreate([
+            userAgency()?->feature()->updateOrCreate([
                 'agency_id' => $agency->id,
                             ], [
                 'user_id' => auth()->id(),
-                'agency_id' => $agency->id,
                 'custom_scripts_header' => json_encode($request->custom_script['header']),
                 'custom_scripts_body' => json_encode($request->custom_script['body']),
                 'custom_scripts_footer' => json_encode($request->custom_script['footer']),
@@ -92,21 +90,19 @@ class FeatureController extends Controller
 
         // For Custom CSS
         if($request->has('custom_css')){
-            auth()->user()->feature()->updateOrCreate([
+            userAgency()?->feature()->updateOrCreate([
                 'agency_id' => $agency->id,
                             ], [
                 'user_id' => auth()->id(),
-                'agency_id' => $agency->id,
                 'custom_css' => json_encode($request->custom_css['css']),
             ]);
         }
 
         if($request->has('reCaptcha')){
-            auth()->user()->feature()->updateOrCreate([
+            userAgency()?->feature()->updateOrCreate([
                 'agency_id' => $agency->id,
                             ], [
                 'user_id' => auth()->id(),
-                'agency_id' => $agency->id,
                 'reCaptcha_version' => $request->reCaptcha['version'] ? json_encode([
                     'name' => $request->reCaptcha['version']['name'],
                     'value' => $request->reCaptcha['version']['value'],
@@ -135,15 +131,14 @@ class FeatureController extends Controller
             'custom_css' => 'is_custom_css_enabled',
             'reCaptcha' => 'is_reCaptcha_enabled',
         ];
-        
+
         $dbField = $sections[$request->section] ?? null;
 
         if($dbField){
-            auth()->user()->feature()->updateOrCreate([
+            userAgency()?->feature()->updateOrCreate([
                 'agency_id' => $agencyId,
                         ], [
                 'user_id' => auth()->id(),
-                'agency_id' => $agencyId,
                 $dbField => $request->value,
             ]);
         } else{

@@ -39,7 +39,8 @@ class GlobalTripInfoController extends Controller
                 'order' => $key,
                 'icon' => $info['icon'],
                 'status' => $info['status'],
-                'user_id' => auth()->user()->id
+                'user_id' => auth()->id(),
+                'agency_id' => userAgency('id')
             ]);
         }
     }

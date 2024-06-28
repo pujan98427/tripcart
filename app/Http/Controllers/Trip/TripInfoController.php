@@ -80,11 +80,10 @@ class TripInfoController extends Controller
             'name' => 'required|min:2',
             'icon' => 'nullable'
         ]);
-        $order = auth()->user()->custom_trip_infos()->count();
+        $order = userAgency()?->custom_trip_infos()->count();
         $info = CustomTripInfo::create([
             'slug' => Str::slug($request->name),
-            'user_id' => auth()->user()->id,
-            'agency_id' => userAgency('id'),
+            'user_id' => auth()->id(),
             'name' => $request->name,
             'order' => $order,
             'icon' => $request->icon,

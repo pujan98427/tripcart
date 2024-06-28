@@ -146,8 +146,79 @@ class Agency extends Model
         return $this->hasOne(FeatureRedirection::class);
     }
 
-    public function defaultGatewayMethodConset()
+    public function defaultGatewayMethodConset(): HasOne
     {
         return $this->hasOne(GatewayMethodConset::class, 'agency_id','id')->where('is_default', true);
     }
+
+    public function emailIntegration(): HasMany
+    {
+        return $this->hasMany(EmailIntegration::class, 'user_id');
+    }
+
+    public function trips(): HasMany
+    {
+        return $this->hasMany(Trip::class);
+    }
+
+    public function destinations(): HasMany
+    {
+        return $this->hasMany(TripDestination::class);
+    }
+
+    public function activities(): HasMany
+    {
+        return $this->hasMany(TripActivity::class);
+    }
+
+    public function authProviders(): HasMany
+    {
+        return $this->hasMany(OAuthProvider::class);
+    }
+
+    public function faqGroups(): HasMany
+    {
+        return $this->hasMany(FaqGroup::class);
+    }
+
+    public function custom_trip_metas(): HasMany
+    {
+        return $this->hasMany(CustomTripMeta::class);
+    }
+
+    public function custom_trip_infos(): HasMany
+    {
+        return $this->hasMany(CustomTripInfo::class);
+    }
+
+    public function difficulty_levels(): HasMany
+    {
+        return $this->hasMany(DifficultyLevel::class);
+    }
+
+    public function extra_services(): HasMany
+    {
+        return $this->hasMany(ExtraService::class);
+    }
+
+    public function extra_service_items(): HasMany
+    {
+        return $this->hasMany(ExtraServiceItem::class);
+    }
+
+    public function priceCategories(): HasMany
+    {
+        return $this->hasMany(TripPriceCategory::class);
+    }
+
+    public function emailSequenceEmails(): HasMany
+    {
+        return $this->hasMany(EmailSequenceEmail::class);
+    }
+
+    public function emailSequenceGlobals(): HasOne
+    {
+        return $this->hasOne(EmailSequenceGlobal::class);
+    }
+
 }

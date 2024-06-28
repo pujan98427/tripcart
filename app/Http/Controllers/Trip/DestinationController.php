@@ -33,9 +33,9 @@ class DestinationController extends Controller
     public function store(DestinationRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
-        $validatedData['agency_id'] = userAgency('id');
+        $validatedData['user_id'] = auth()->id();
         if (!$request->filled('slug')) {
-            $validatedData['slug'] = Str::slugify(TripDestination::class, $validatedData['name']);            
+            $validatedData['slug'] = Str::slugify(TripDestination::class, $validatedData['name']);
         }
 //        $validatedData['slug'] = Str::slugify(TripDestination::class, $validatedData['name']);
 
@@ -53,7 +53,7 @@ class DestinationController extends Controller
             $validatedData['parent_id'] = $parentDestination;
         }
 
-        $destination = auth()->user()?->destinations()->create($validatedData);
+        $destination = userAgency()?->destinations()->create($validatedData);
 
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $destination->id, TripDestination::class);
@@ -172,7 +172,7 @@ class DestinationController extends Controller
     public function allDestinations()
     {
         return ApiResponse::success([
-            'destinations' => auth()->user()?->destinations()->select(['id', 'name as label'])->where('agency_id', userAgency('id'))->where('is_active', 1)->get()
+            'destinations' => userAgency()?->destinations()->select(['id', 'name as label'])->where('is_active', 1)->get()
         ]);
     }
 

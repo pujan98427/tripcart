@@ -15,7 +15,7 @@ class DifficultyController extends Controller
 {
     public function index()
     {
-        $difficultyLevels = auth()->user()->difficulty_levels()->where('agency_id', userAgency('id'))->get();
+        $difficultyLevels = userAgency()?->difficulty_levels()->where('agency_id', userAgency('id'))->get();
         return ApiResponse::successObject(DifficultyLevelResource::collection($difficultyLevels), 'Loaded successfully', Response::HTTP_OK);
     }
 
@@ -40,7 +40,7 @@ class DifficultyController extends Controller
 
     public function destroy(string $slug)
     {
-        if ($difficulty = auth()->user()->difficulty_levels()->whereSlug($slug)->first()) {
+        if ($difficulty = userAgency()?->difficulty_levels()->whereSlug($slug)->first()) {
             $difficulty->delete();
             return ApiResponse::created('Deleted successfully');
         } else {
@@ -51,7 +51,7 @@ class DifficultyController extends Controller
     public function getDifficultyLevel(): JsonResponse
     {
         return ApiResponse::success([
-            'difficulties' => auth()->user()?->difficulty_levels()->select(['id', 'slug', 'title as label'])->where('agency_id', userAgency('id'))->get()
+            'difficulties' => userAgency()?->difficulty_levels()->select(['id', 'slug', 'title as label'])->get()
         ]);
     }
 
@@ -71,7 +71,7 @@ class DifficultyController extends Controller
             'agency_id' => userAgency('id'),
         ]);
         return ApiResponse::success([
-            'difficulty' =>  auth()->user()?->difficulty_levels()->whereSlug($difficulty->slug)->select(['id', 'slug', 'title as label'])->first()
+            'difficulty' =>  userAgency()?->difficulty_levels()->whereSlug($difficulty->slug)->select(['id', 'slug', 'title as label'])->first()
         ]);
     }
 }
