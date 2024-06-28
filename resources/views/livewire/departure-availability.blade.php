@@ -19,6 +19,7 @@
             class="sass-ui lg:hidden border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-lg"
             wire:model="selectedIndex"
             wire:change="selectHandler"
+            aria-labelledby="dates-selector"
         >
             @foreach ($dates["selectors"] as $index => $item)
                 <option value="{{ $index }}">{{ $item["label"] }}</option>
