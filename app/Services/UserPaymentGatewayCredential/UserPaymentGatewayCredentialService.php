@@ -78,6 +78,12 @@ class UserPaymentGatewayCredentialService
         $agency = $this->agencyRepository->findByDomain();
         return $this->paymentGatewayRepository->getUserPaymentGateways($agency->user_id);
     }
+    
+    public function paymentGatewaysWithDefaultTop($payment_gateway_id): \Illuminate\Database\Eloquent\Collection
+    {
+        $agency = $this->agencyRepository->findByDomain();
+        return $this->paymentGatewayRepository->paymentGatewaysWithDefaultTop($agency->user_id,$payment_gateway_id);
+    }
     public function defaultConsent()
     {
         return GatewayMethodConset::query()->filterByAgency()->with(['termsConditionPage'=>function($query){

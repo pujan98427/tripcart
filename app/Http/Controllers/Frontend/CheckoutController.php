@@ -44,8 +44,9 @@ class CheckoutController extends Controller
             return abort(404, 'please provide query string to get');
         }
 
-        $paymentGateways = $this->credentialService->getPaymentGateways($agency->domain);
         $defaultConsent = $this->credentialService->defaultConsent();
+        $payment_gateway_id = $defaultConsent?$defaultConsent->payment_gateway_id:null;
+        $paymentGateways = $this->credentialService->paymentGatewaysWithDefaultTop($payment_gateway_id);
 
         $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
             ->where('slug', $request->query('trip'))
