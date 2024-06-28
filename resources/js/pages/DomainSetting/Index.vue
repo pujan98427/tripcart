@@ -105,7 +105,7 @@ function SaveCustomDomain() {
             Custom Domain
         </h2>
         <p class="text-base-70 text-sm mt-1">
-            Your site receives a free Excurlo subdomain by default.
+            Your site receives a free Tripcart subdomain by default.
             You can enhance branding by adding your own domain.
         </p>
         <div class="border-t border-base-20 my-6"></div>

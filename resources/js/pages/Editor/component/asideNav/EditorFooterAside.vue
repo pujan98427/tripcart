@@ -5,7 +5,9 @@ import { useBuilderStore } from "@/store/useBuilderStore.js";
 
 const builderStore = useBuilderStore();
 const settingClick = (block) => {
-    builderStore.changeSettingTab(block);
+    if (! block.identifier.includes("top_footer")) {
+        builderStore.changeSettingTab(block);
+    }
 };
 </script>
 

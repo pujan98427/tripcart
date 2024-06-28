@@ -73,7 +73,7 @@
                                     <span class="line-clamp-1">{{ $invoice['plan']['title'] }}</span>
                                 </td>
                                 <td class="px-6 py-3 font-medium">
-                                    {{ $invoice['plan']['unit_price'] }}
+                                    {{ $invoice['plan']['subtotal'] }}
                                 </td>
                             </tr>
                         </tbody>

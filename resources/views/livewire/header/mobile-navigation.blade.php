@@ -21,6 +21,7 @@
             type="button"
             class="inline-flex items-center justify-center rounded-md p-2.5 text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))]"
             x-on:click="activeNav = !activeNav"
+            aria-label="menu"
         >
             <span class="sr-only">Open main menu</span>
             <x-svgs.Bars3IconSvg />
@@ -45,6 +46,7 @@
                     type="button"
                     class="-m-2.5 rounded-md p-2.5 text-[rgb(var(--base-color-100))]"
                     x-on:click="activeNav = !activeNav"
+                    aria-label="close menu"
                 >
                     <span class="sr-only">Close menu</span>
                     <x-svgs.CrossSvg aria-hidden="true" />
@@ -53,7 +55,7 @@
             <div class="mt-6 flow-root">
                 <div class="-my-6 divide-y divide-[rgb(var(--base-color-20))]">
                     <div class="space-y-2 py-6">
-                        <ul class="mobile-menu">
+                        <ul class="mobile-menu"  role="list">
                             @foreach ($mobileNavigations as $navigation)
                                 <li
                                     class="relative group text-[rgb(var(--header-nav-text-color))] {{ count($navigation["links"]) ? "has-children" : "" }}"
@@ -63,7 +65,8 @@
                                         <a
                                             href="{{ $navigation["link"] }}"
                                             class="inline-block py-2 group-hover:text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]"
-                                        >
+                                        aria-label="{{ $navigation["link"] }}"
+                                            >
                                             {{ $navigation["name"] }}
                                         </a>
                                     @else
@@ -81,6 +84,7 @@
                                         <ul
                                             class="sub-menu"
                                             :class="showSubmenu ? 'show-list' : ''"
+                                             role="list"
                                         >
                                             @foreach ($navigation["links"] as $secondLevel)
                                                 <li
@@ -102,6 +106,7 @@
                                                         <ul
                                                             class="sub-menu"
                                                             :class="secondSubmenu ? 'show-list' : ''"
+                                                             role="list"
                                                         >
                                                             @foreach ($secondLevel["links"] as $thirdLevel)
                                                                 <li
@@ -110,6 +115,7 @@
                                                                     <a
                                                                         href="{{ $thirdLevel["link"] }}"
                                                                         class="py-2 inline-block hover:text-[rgb(var(--primary-color-100))]"
+                                                                         aria-label="{{ $thirdLevel["link"] }}"
                                                                     >
                                                                         {{ $thirdLevel["name"] }}
                                                                     </a>
@@ -120,6 +126,7 @@
                                                         <a
                                                             href="{{ $secondLevel["link"] }}"
                                                             class="py-2 inline-block hover:text-[rgb(var(--primary-color-100))]"
+                                                                aria-label="{{ $secondLevel["name"] }}"
                                                         >
                                                             {{ $secondLevel["name"] }}
                                                         </a>

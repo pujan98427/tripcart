@@ -3,6 +3,7 @@ import DownloadSvg from "@/svgs/DownloadSvg.vue";
 import CheckedSmallSvg from "@/svgs/CheckedSmallSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import SpinnerSvg from "@/svgs/SpinnerSvg.vue";
+import EmptyCase from "@/components/EmptyCase.vue";
 import ModalInvoice from "./ModalInvoice.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import { createToaster } from "@/toast";
@@ -86,7 +87,12 @@ async function downloadInvoice(id, number, date, index) {
             class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
             v-else
         >
-            <table class="w-full rounded-lg">
+            <EmptyCase
+                v-if="invoices.length < 1"
+                title="No invoice data are available."
+                >
+            </EmptyCase>
+            <table class="w-full rounded-lg" v-else>
                 <thead class="w-full">
                     <tr class="rounded-t-2xl bg-base-10">
                         <th

@@ -51,13 +51,27 @@ class PaymentGatewayRepository
     public function getUserPaymentGateways(int $userId): Collection
     {
         return PaymentGateway::query()
-            ->whereHas(
-                'userCredentials',
-                function ($q) use ($userId) {
+        ->where(function ($query) use ($userId) {
+            $query->whereHas('userCredentials', function ($q) use ($userId) {
                     $q->where('user_id', '=', $userId);
-                }
-            )
-            ->orWhere('type', PaymentGatewayType::BOOK_NOW_AND_PAY_LATER)
+                })
+                ->orWhere('type', PaymentGatewayType::BOOK_NOW_AND_PAY_LATER);
+        })
+        ->where('is_active', true)
+        ->orderBy('sort_order')
+        ->get();
+    }
+    public function paymentGatewaysWithDefaultTop(int $userId,$payment_gateway_id): Collection
+    {
+        return PaymentGateway::query()
+            ->where(function ($query) use ($userId) {
+                $query->whereHas('userCredentials', function ($q) use ($userId) {
+                        $q->where('user_id', '=', $userId);
+                    })
+                    ->orWhere('type', PaymentGatewayType::BOOK_NOW_AND_PAY_LATER);
+            })
+            ->where('is_active', true)
+            ->orderByRaw("CASE WHEN id = $payment_gateway_id THEN 0 ELSE sort_order END")
             ->get();
     }
     public function paymentGatewayByType($type)
