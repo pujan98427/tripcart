@@ -36,16 +36,16 @@ import { getAllActivities } from "@/services/activity";
 const toast = createToaster();
 const activities = ref<Array<any>>([]);
 const router = useRouter();
-const totalActivities = ref<Number>(0);
 const loading = ref(true);
+const fetchedSeoData = ref(false);
 const show_delete_modal = ref(false);
 const deleteSlug = ref("");
 const accountStore = useAccountStore();
 const authStore = useAuthStore();
 
 onMounted(() => {
-    fetchActivities();
-    fetchSeo();
+  fetchSeo();
+  fetchActivities();
 });
 
 const emptyMessage = ref({
@@ -211,8 +211,10 @@ const fetchSeo = async (): void => {
                 seoData.value[key] = value;
             }
         }
+      fetchedSeoData.value = true;
         // seoData.value = response.data.data;
     } catch (error) {
+      fetchedSeoData.value = false;
         console.log(error);
     }
 };
@@ -324,7 +326,7 @@ const saveNote = (note) => {
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div
                         class="flex items-center justify-between"
-                        v-if="activities"
+                        v-if="activities && fetchedSeoData"
                     >
                         <div class="flex items-center gap-4 flex-1">
                             <div class="flex items-center4">
@@ -646,7 +648,7 @@ const saveNote = (note) => {
                     </template>
                 </div>
                 <PageSeoSetting
-                    v-if="activitySeo"
+                    v-if="activitySeo && accountStore.companyProfile.id"
                     :description="seoData.description"
                     :agency-id="accountStore.companyProfile.id"
                     :seoSelectedImage="seoSelectedImage"

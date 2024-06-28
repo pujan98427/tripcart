@@ -16,13 +16,26 @@ use Illuminate\Support\Facades\Redirect;
 if (!function_exists('storageOrigin')) {
     function storageOrigin($origin = 'default', $userID = '')
     {
-        $userID = $userID ? $userID : auth()->id();
-        if($user = User::find($userID)){
-            $agencyID = $user->agency_id;
+        $userID = $userID ?: auth()->id();
+        $cacheName = "storageOrigin-$userID-$origin";
+        if (Cache::has($cacheName)) {
+            return Cache::get($cacheName);
         }else{
-            $agencyID = agency('id');
+            return Cache::remember($cacheName, 60 * 60 * 24, function () use ($userID, $origin) {
+                if ($userID) {
+                    $agencyID = User::find($userID)->agency_id;
+                } else {
+                    $agencyID = agency('id');
+                }
+                return "agency-$agencyID/user-$userID-$origin";
+            });
         }
-        return "agency-$agencyID/user-$userID-$origin";
+//        if($user = User::find($userID)){
+//            $agencyID = $user->agency_id;
+//        }else{
+//            $agencyID = agency('id');
+//        }
+//        return "agency-$agencyID/user-$userID-$origin";
     }
 }
 
