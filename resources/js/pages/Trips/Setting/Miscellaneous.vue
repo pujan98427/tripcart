@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { onBeforeMount, ref } from "vue";
 import { createToaster } from "@/toast";
-import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Button from "@/components/Button.vue";
@@ -54,16 +53,16 @@ onBeforeMount(async() => {
 </script>
 
 <template>
-    <Layout>
+ 
         <Header />
-        <main class="">
-            <AsideMenu />
+        <AsideMenu />
+        <main class="bg-white min-h-full overflow-hidden">
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <h2 class="text-3xl text-base-90">
                         Miscellaneous Settings
                     </h2>
-                    <div class="border-t border-base-30 my-6"></div>
+                    <div class="border-t border-base-30  mx-[calc(50%_-_50vw)] w-screen my-6"></div>
                     <form class="space-y-6" @submit.prevent="submitForm">
                         <div class="flex flex-col tablet-md:flex-row gap-4">
                             <div class="basis-[248px]">
@@ -92,7 +91,7 @@ onBeforeMount(async() => {
                 </div>
             </section>
         </main>
-    </Layout>
+  
 </template>
 <style>
 .ce-toolbar__plus {

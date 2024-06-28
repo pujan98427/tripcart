@@ -107,14 +107,13 @@ function errorMessage(index: number, field: string): Array<string | null> {
 </script>
 
 <template>
-    <Layout>
         <Header />
-        <main class="">
             <AsideMenu />
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <main class="pl-[298px] bg-white min-h-full overflow-hidden">
+            <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+                
                     <h2 class="text-3xl">Tour Info</h2>
-                    <div class="border-t border-base-30 mt-6 mb-8"></div>
+                    <div class="border-t border-base-30  mt-6 mb-8 mx-[calc(50%_-_50vw)] w-screen "></div>
                     <div class="mt-8" v-if="loading">
                         <TableLoader />
                     </div>
@@ -126,7 +125,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                             <thead class="w-full rounded-lg">
                                 <tr class="rounded-t-2xl bg-base-10">
                                     <th
-                                        class="px-6 py-3  w-full  border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
+                                        class="px-6 py-3    border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
                                     >
                                         Title
 
@@ -154,7 +153,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                             class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                                         >
                                             <td
-                                                class="px-6 py-4 relative font-medium text-sm text-base-100 text-left align-middle"
+                                                class="px-6 py-4 md:w-[350px] relative font-medium text-sm text-base-100 text-left align-middle"
                                             >
                                                 <!-- <input type="text" class="tripInfoTitle openInput  text-sm font-medium flex-1"
                                                 placeholder="Enter info text" v-model="info.name" /> -->
@@ -269,8 +268,8 @@ function errorMessage(index: number, field: string): Array<string | null> {
                     <Button classes="py-[7px] px-6" @click="saveInfo">
                         Save
                     </Button>
-                </div>
+               
             </section>
         </main>
-    </Layout>
+
 </template>
