@@ -9,7 +9,7 @@ class Recurrence
 {
     public string $frequency = 'daily';
     public string $cutoffType = 'day';
-    public string $cutoffTime = '';
+    public $cutoffTime = 0;
 
     public array $frequencyFrom = [];
 
