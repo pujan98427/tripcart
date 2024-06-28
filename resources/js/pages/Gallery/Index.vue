@@ -169,12 +169,13 @@ watch(
 
 </script>
 <template>
-    <layout>
+
         <heading />
-        <main>
+        
             <aside-menu />
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <main class="pl-[298px] bg-white min-h-full overflow-hidden">
+            <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+               
                     <div class="flex items-center justify-between">
                         <h2 class="text-3xl text-base-90 ">
                             Files
@@ -187,8 +188,7 @@ watch(
                             </Button>
                         </div>
                     </div>
-
-                    <div class="border-b border-base-30 mt-6 mb-4"></div>
+                    <div class="border-t border-base-30 mt-6 mb-4 mx-[calc(50%_-_50vw)] w-screen "></div>
                     <div class=" transition-all duration-300 ease-in-out" :class="mediaLayout.grid ? 'flex items-center justify-between':''">
                         <div class="flex items-center gap-3" :class="mediaLayout.grid ? '':'justify-between'">
                             <SearchField class="lg:!w-[320px]" v-model="gallery_search" />
@@ -378,7 +378,7 @@ watch(
                         </div>
                     </template>
 
-                </div>
+               
 
                 <template v-for="(errors, index, position) in ImageValidationErrors">
                     <transition enter-active-class="transition ease-out duration-100"
@@ -429,7 +429,7 @@ watch(
                 </transition>
             </section>
         </main>
-    </layout>
+
 </template>
 <style scoped>
 .pulse-primary {

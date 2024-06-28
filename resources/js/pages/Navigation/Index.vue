@@ -40,14 +40,13 @@ async function deleteNavigation(slug){
 </script>
 
 <template>
-    <Layout>
         <Header />
-        <main class="">
             <AsideMenu />
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <main class="pl-[298px] bg-white min-h-full overflow-hidden">
+            <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+              
                     <h2 class="text-3xl">Navigation</h2>
-                    <div class="border-b border-base-20 my-6"></div>
+                    <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>
                     <div class="flex gap-8">
                         <div class="basis-[325px]">
                             <h3 class="text-lg">Menus</h3>
@@ -177,8 +176,7 @@ async function deleteNavigation(slug){
                             </router-link>
                         </div>
                     </div>
-                </div>
+               
             </section>
         </main>
-    </Layout>
 </template>
