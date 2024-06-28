@@ -35,7 +35,7 @@
                             <span class="inline-flex items-center gap-2">
                                 @foreach ($posts->first()->postCategories as $category)
                                     <a
-                                        href="{{ route("category.index", ["slug" => $category->slug]) }}/"
+                                        href="{{ route("category.index", ["slug" => $category->slug]) }}/"  aria-label="link"
                                         class="rounded-[30px] px-4 inline-block bg-[rgba(var(--white-color),0.8)] text-[rgb(var(--text-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                     >
                                         {{ $category->title }}
@@ -47,7 +47,7 @@
                     <div class="pt-6 px-6">
                         <h2 class="text-3xl">
                             <a
-                                href="{{ route("page.show", ["slug" => $posts->first()->slug]) }}/"
+                                href="{{ route("page.show", ["slug" => $posts->first()->slug]) }}/"   aria-label="link"
                                 class="hover:text-[rgb(var(--primary-color-100))]"
                             >
                                 {{ $posts->first()->title }}
@@ -85,7 +85,7 @@
                                 <span class="inline-flex items-center gap-2">
                                     @foreach ($post->postCategories as $category)
                                         <a
-                                            href="{{ route("category.index", ["slug" => $category->slug]) }}/"
+                                            href="{{ route("category.index", ["slug" => $category->slug]) }}/"   aria-label="link"
                                             class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                         >
                                             {{ $category->title }}
@@ -95,7 +95,7 @@
                             </div>
                             <h2 class="text-xl mt-3">
                                 <a
-                                    href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                    href="{{ route("page.show", ["slug" => $post->slug]) }}/"   aria-label="link"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                 >
                                     {{ $post->title }}

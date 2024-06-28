@@ -23,7 +23,7 @@
                 class="text-center">
                 <figure class="pt-[139%] relative">
                     @if ($activity->defaultImage)
-                        <a href="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}">
+                        <a href="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}" aria-label="link">
                             <img
                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
                                 alt=""
@@ -39,7 +39,7 @@
                 <div class="pt-6">
                     <h3 class="text-2xl">
                         <a
-                            class="hover:text-[rgb(var(--primary-color-100))]"
+                            class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link"
                             href="{{ '/' . $seoActivitySlug . '/' . $activity->slug }}"
                         >{{ $activity->name }}
                         </a>

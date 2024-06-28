@@ -514,7 +514,7 @@ async function handleDateFilter(date, type) {
                                         </tbody>
                                     </table>
                                     <p
-                                      v-if="records.upcoming_departures.length > 0"
+                                      v-if="records && records.upcoming_departures && records.upcoming_departures.length > 0"
                                       class="text-center p-5 border-t border-base-30"
                                     >
                                         <router-link
