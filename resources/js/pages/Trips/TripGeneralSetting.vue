@@ -886,7 +886,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
                             <v-select
                                 v-model="generalTrip.activities"
                                 :options="activitiesData"
-                                class="w-full text-[12px]"
+                                class="w-full text-[12px] font-medium"
                                 clearable
                                 multiple
                                 placeholder="Select Trip Activities"
@@ -900,7 +900,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
                                         class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full"
                                     >
                                         <button
-                                            class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
+                                            class="text-primary-100 font-normal text-[14px] hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
                                             type="button"
                                             @click="toggleActivityModal"
                                         >
@@ -934,7 +934,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
                                 <template #list-footer>
                                     <div class="text-right pt-2.5 pb-4 px-2 border-t font-normal border-base-20 bg-white w-full">
                                         <button
-                                            class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
+                                            class="text-primary-100 font-normal text-[14px] hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
                                             type="button"
                                             @click="toggleDifficultyModal">
                                             Add New Difficulty Level
@@ -1069,7 +1069,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
             v-if="newDestinationModal"
             :max-height="'max-height-auto'"
             :overflow-true="'overflow-y-hidden'"
-            title="Add New Destinations"
+            title="Add New Destination"
             @closeModal="closeModal"
         >
             <form @submit.prevent="createDestination">
@@ -1090,7 +1090,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
                         <div class="flex-1">
                             <Input
                                 v-model="destinationFormData.name"
-                                class="w-full"
+                                class="w-full "
                                 placeholder="Enter Destination Name"
                                 type="text"
                             />
@@ -1113,7 +1113,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
                             <v-select
                                 v-model="destinationFormData.parent_id"
                                 :options="parentDestinations"
-                                class="w-full"
+                                class="w-full text-[14px] font-normal"
                                 clearable
                                 placeholder="Select Parent Destination"
                                 selectOnTab
