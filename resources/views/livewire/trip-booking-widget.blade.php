@@ -88,10 +88,12 @@
             </li>
         @endif
         {{-- @endfor --}}
-    </ul>
-    <x-button link="true" href="#availability" class=" py-3 w-full px-4 mt-6 lg:uppercase inline-block text-center capitalize whitespace-nowrap max-[1024px]:mt-5">
-        Choose your date
-    </x-button>
+</ul>
+    @if ($isChooseDateButtonEnabled)
+        <x-button link="true" href="#availability" class=" py-3 w-full px-4 mt-6 lg:uppercase inline-block text-center capitalize whitespace-nowrap max-[1024px]:mt-5">
+            Choose your date
+        </x-button>
+    @endif
     <x-button type="button"  outline="true"   class="py-3 w-full px-4 mt-4 lg:uppercase capitalize">
         Inquire Now
     </x-button>

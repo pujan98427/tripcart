@@ -29,7 +29,7 @@
                         <livewire:trip-info :tripInfos="$tripInfos" />
 
                         <div class="lg:hidden mt-6 ">
-                            <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency" :highlight="$highlight"/>
+                            <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency" :highlight="$highlight" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0" />
                         </div>
                     </div>
 
@@ -92,7 +92,7 @@
 
                 <div class="flex-[0_0_380px] hidden lg:block ">
                     <div class="sticky top-0">
-                        <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency" :highlight="$highlight"/>
+                        <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency" :highlight="$highlight" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0" />
                     </div>
                 </div>
             </div>
