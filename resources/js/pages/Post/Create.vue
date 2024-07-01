@@ -20,6 +20,7 @@ import { deletePostImage, getParent, getPost, modifyPost, savePost, savePostCate
 import NewPostEditor from "@/components/NewPostEditor.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types.ts";
+import { useAccountStore } from "@/store/account.store.ts";
 
 const router = useRouter();
 const editTitle = ref(false);
@@ -31,6 +32,7 @@ const createMode = ref(true);
 const loaded = ref(false);
 const toast = createToaster();
 const seoData = ref<Array<any>>([]);
+const accountStore = useAccountStore();
 const authStore = useAuthStore();
 const postSeo = ref(false);
 let seoSocialType = ref(null);
@@ -559,6 +561,7 @@ function closeModal2() {
                 <PageSeoSetting
                     v-if="postSeo"
                     :page-id="formData.id"
+                    :agency-id="accountStore.companyProfile.id"
                     :seoSelectedImage="seoSelectedImage"
                     :slug="formData.slug"
                     :title="formData.title"

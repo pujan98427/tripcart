@@ -3,6 +3,7 @@
 namespace Database\Seeders;
 
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\Config;
 use Illuminate\Support\Facades\DB;
 
 class PopulateAgencyIdSeeder extends Seeder
@@ -42,11 +43,12 @@ class PopulateAgencyIdSeeder extends Seeder
             'user_payment_gateway_credentials',
         ];
 
+        $prefix = Config::get('database.connections.' . env('DB_CONNECTION') . '.prefix');
         foreach ($tables as $table) {
             DB::table($table)
                 ->join('users', "$table.user_id", '=', 'users.id')
                 ->whereNull("$table.agency_id")
-                ->update(["$table.agency_id" => DB::raw('users.agency_id')]);
+                ->update(["$table.agency_id" => DB::raw("{$prefix}users.agency_id")]);
         }
     }
 }
