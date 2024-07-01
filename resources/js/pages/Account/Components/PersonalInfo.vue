@@ -138,7 +138,7 @@ onMounted(() => {
                         <p class="mt-6 ">
                             This will permanently delete your website. Please type <strong class="font-medium uppercase">{{ store.companyProfile.title }}</strong> in the box to confirm.
                         </p>
-                        <Input type="text" class="mt-6 min-h-[56px]" placeholder="Type here..." v-model="securityKey"/>
+                        <Input type="text" class="mt-6 min-h-[56px]" :placeholder="store.companyProfile.title ?? 'Type here...'" v-model="securityKey"/>
 
                         <div class="flex items-center justify-end mt-6 space-x-4">
                             <Button class="w-full flex justify-center" :danger="true" @click="confirmDelete">

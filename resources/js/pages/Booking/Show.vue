@@ -320,7 +320,7 @@ function goBack(): void {
             </h2>
             <div class="inline-flex gap-4">
               <Button :outline="true" @click="editable = true">Edit</Button>
-              <Button @click="updateBooking" v-show="editable" class="inline-flex"><spinner-svg1 v-if="loading" class="mr-1 mt-1"/>Save</Button>
+              <Button @click="updateBooking" v-show="editable" class="inline-flex"><spinner-svg1 v-if="loading" class="mr-1 mt-0.5"/>Save</Button>
             </div>
           </div>
 
