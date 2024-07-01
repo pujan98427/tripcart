@@ -18,7 +18,7 @@ interface SmtpInterface{
 
 const smtp = ref<SmtpInterface>({
     host: '',
-    port: '',
+    port: null,
     username: '',
     password: '',
 })

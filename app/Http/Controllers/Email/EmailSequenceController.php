@@ -13,13 +13,14 @@ class EmailSequenceController extends Controller
 {
     public function index()
     {
-        return EmailSequenceResource::collection(EmailSequenceEmail::where('user_id', auth()->id())->get());
+        return EmailSequenceResource::collection(EmailSequenceEmail::where('agency_id', userAgency('id'))->get());
     }
 
     public function store(StoreSequenceRequest $request)
     {
         $sequence = EmailSequenceEmail::create([
             'user_id' => auth()->user()->id,
+            'agency_id' => userAgency('id'),
             'subject' => $request->subject,
             'body' => $request->body,
             'trigger_timing' => $request->trigger_timing,
@@ -32,7 +33,7 @@ class EmailSequenceController extends Controller
 
     public function activate(string $slug)
     {
-        $sequence = EmailSequenceEmail::where('user_id', auth()->id())->where('slug', $slug)->first();
+        $sequence = EmailSequenceEmail::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
 
         if (!$sequence) {
             return response()->json([
@@ -52,7 +53,7 @@ class EmailSequenceController extends Controller
 
     public function destroy(string $slug)
     {
-        $sequence = EmailSequenceEmail::where('user_id', auth()->id())->where('slug', $slug)->first();
+        $sequence = EmailSequenceEmail::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
 
         if (!$sequence) {
             return response()->json([

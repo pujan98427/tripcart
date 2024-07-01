@@ -13,6 +13,7 @@ class Faq extends Model
 
     protected $fillable = [
         'user_id',
+        'agency_id',
         'faq_group_id',
         'title',
         'description',

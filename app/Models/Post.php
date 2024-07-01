@@ -51,7 +51,7 @@ class Post extends Model
         $posts = Post::query()
             ->with('galleries')
             ->select(['id', 'title', 'published_on', 'published', 'slug', 'status', 'description', 'created_at'])
-            ->whereUserId(auth()->id())
+            ->where('agency_id', userAgency('id'))
             ->latest();
 
         return app(Pipeline::class)
@@ -69,6 +69,7 @@ class Post extends Model
             ->with('galleries')
             ->select(['id', 'title', 'slug', 'status', 'description', 'created_at'])
             ->whereUserId($userId)
+            ->where('agency_id', userAgency('id'))
             ->latest();
 
         return app(Pipeline::class)

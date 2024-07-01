@@ -25,7 +25,10 @@ body {
 .codex-editor::selection{
     @apply bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))];
 }
-
+//remove editor spacing
+.codex-editor .ce-block:first-child {
+    display: none;
+}
 
 
 .openInput {

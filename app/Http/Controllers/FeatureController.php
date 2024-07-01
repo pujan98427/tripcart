@@ -11,18 +11,19 @@ use Illuminate\Http\Request;
 
 class FeatureController extends Controller
 {
-    public function index()
+    public function index(): \Illuminate\Http\JsonResponse
     {
-        $feature = Feature::where('user_id', auth()->id())->where('agency_id', auth()->user()->agency_id)->with('redirections')->first();
+        $feature = Feature::where('agency_id', userAgency('id'))->with('redirections')->first();
         if(!$feature){
             return ApiResponse::error([], 'Feature not found');
         }
         return response()->json(new FeatureResource($feature));
     }
 
-    public function store(FeatureRequest $request)
+    public function store(FeatureRequest $request): \Illuminate\Http\JsonResponse
     {
         $agency = userAgency();
+
         if(!$agency->id){
             return response()->json([
                 'message' => "Agency not found"
@@ -30,17 +31,17 @@ class FeatureController extends Controller
         }
 
         if($request->has('redirection') || $request->has('custom_script') || $request->has('custom_css') || $request->has('reCaptcha')){
-            auth()->user()->feature()->updateOrCreate([
-                    'user_id' => auth()->id(),
-                    'agency_id' => $agency->id,
-                ], 
-                [
-                    'user_id' => auth()->id(),
-                    'agency_id' => $agency->id,
-                ]);
+
+            $agency?->feature()->updateOrCreate([
+                'agency_id' => $agency->id,
+                        ], [
+                'user_id' => auth()->id(),
+            ]);
+
+
         }
 
-        // For redirection 
+        // For redirection
         if($request->has('redirection')){
             // Validating the redirection from url to be the url from the user's subdomain or the custom domain
             $featureRedirectionId = $request->redirection['identifier'] ? decrypt($request->redirection['identifier']) : null;
@@ -66,8 +67,6 @@ class FeatureController extends Controller
                 ], 422);
             }
             auth()->user()->feature->redirections()->updateOrCreate([
-                'agency_id' => $agency->id,
-                'feature_id' => auth()->user()->feature->id,
                 'id' => $featureRedirectionId,
                                 ],[
                 'agency_id' => $agency->id,
@@ -83,12 +82,10 @@ class FeatureController extends Controller
 
         // For Custom Scripts
         if($request->has('custom_script')){
-            auth()->user()->feature()->updateOrCreate([
-                'user_id' => auth()->id(),
+            $agency?->feature()->updateOrCreate([
                 'agency_id' => $agency->id,
                             ], [
                 'user_id' => auth()->id(),
-                'agency_id' => $agency->id,
                 'custom_scripts_header' => json_encode($request->custom_script['header']),
                 'custom_scripts_body' => json_encode($request->custom_script['body']),
                 'custom_scripts_footer' => json_encode($request->custom_script['footer']),
@@ -97,23 +94,19 @@ class FeatureController extends Controller
 
         // For Custom CSS
         if($request->has('custom_css')){
-            auth()->user()->feature()->updateOrCreate([
-                'user_id' => auth()->id(),
+            $agency?->feature()->updateOrCreate([
                 'agency_id' => $agency->id,
                             ], [
                 'user_id' => auth()->id(),
-                'agency_id' => $agency->id,
                 'custom_css' => json_encode($request->custom_css['css']),
             ]);
         }
 
         if($request->has('reCaptcha')){
-            auth()->user()->feature()->updateOrCreate([
-                'user_id' => auth()->id(),
+            $agency?->feature()->updateOrCreate([
                 'agency_id' => $agency->id,
                             ], [
                 'user_id' => auth()->id(),
-                'agency_id' => $agency->id,
                 'reCaptcha_version' => $request->reCaptcha['version'] ? json_encode([
                     'name' => $request->reCaptcha['version']['name'],
                     'value' => $request->reCaptcha['version']['value'],
@@ -126,11 +119,11 @@ class FeatureController extends Controller
         return ApiResponse::success([], "Saved Successfully");
     }
 
-    public function updateStatus(Request $request)
+    public function updateStatus(Request $request): \Illuminate\Http\JsonResponse
     {
-        $agencyId = auth()->user()->agency_id;
+        $agency = userAgency();
 
-        if(!$agencyId){
+        if(!$agency){
             return response()->json([
                 'message' => "Agency not found"
             ], 404);
@@ -142,16 +135,14 @@ class FeatureController extends Controller
             'custom_css' => 'is_custom_css_enabled',
             'reCaptcha' => 'is_reCaptcha_enabled',
         ];
-        
+
         $dbField = $sections[$request->section] ?? null;
 
         if($dbField){
-            auth()->user()->feature()->updateOrCreate([
-                'user_id' => auth()->id(),
-                'agency_id' => $agencyId,
+            $agency?->feature()->updateOrCreate([
+                'agency_id' => $agency->id,
                         ], [
                 'user_id' => auth()->id(),
-                'agency_id' => $agencyId,
                 $dbField => $request->value,
             ]);
         } else{

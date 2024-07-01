@@ -45,7 +45,7 @@ class ProcessSequenceEntriesJob implements ShouldQueue
     {
         $user = User::where('id', $this->userId)->first();
         $booking = Booking::where('id', $this->resourceId)->first();
-        $sequences = EmailSequenceEmail::where('user_id', $this->userId)->where('is_active',1)->get();
+        $sequences = EmailSequenceEmail::where('user_id', $this->userId)->where('agency_id', userAgency('id'))->where('is_active',1)->get();
         foreach ($sequences as $key=>$sequence) {
             if ($sequence->is_active === 0) {
                 return;

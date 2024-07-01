@@ -11,6 +11,7 @@ class Brevo extends Model
 
     protected $fillable = [
         'user_id',
+        'agency_id',
         'api_key',
         'list_id',
     ];

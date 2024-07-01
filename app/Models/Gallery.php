@@ -18,6 +18,7 @@ class Gallery extends Model
         'title',
         'caption',
         'user_id',
+        'agency_id',
         'alt_text',
         'width',
         'height',
