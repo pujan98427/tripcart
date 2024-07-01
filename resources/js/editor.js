@@ -6,16 +6,14 @@ import RawTool from "@editorjs/raw";
 import Quote from "@editorjs/quote";
 import Table from "@editorjs/table";
 import Checklist from "@editorjs/checklist";
-import ImageTool from "@editorjs/image";
 import NestedList from "@editorjs/nested-list";
 import Embed from "@editorjs/embed";
-import List from "@editorjs/list";
 import GalleryImage from "./editorjs/GalleryImage";
 
 window.addEventListener("DOMContentLoaded", (event) => {
     const data = JSON.parse(document.getElementById("blocks").value.replace("&quot;", "") || "{}");
 
-    const editor = new EditorJS({
+    window.editor = new EditorJS({
         holder: "editorjs",
 
         // onChange: async function () {
@@ -25,7 +23,7 @@ window.addEventListener("DOMContentLoaded", (event) => {
         // },
         readOnly: true,
         data: data,
-        tools : {
+        tools: {
             header: Header,
             delimiter: Delimiter,
             link: LinkTool,
@@ -36,7 +34,7 @@ window.addEventListener("DOMContentLoaded", (event) => {
                 inlineToolbar: true,
             },
             checklist: Checklist,
-            image: { class:GalleryImage, config:{readOnly: true} },
+            image: { class: GalleryImage, config: { readOnly: true } },
             nestedList: NestedList,
             list: {
                 class: NestedList,
@@ -48,6 +46,4 @@ window.addEventListener("DOMContentLoaded", (event) => {
             embed: Embed
         }
     });
-
-    window.editor = editor;
 });

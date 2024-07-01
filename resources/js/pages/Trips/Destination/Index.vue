@@ -32,6 +32,7 @@ import { getSeoData } from "@/services/seo";
 import Modal from "@/components/Modal.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import Input from "@/components/Input.vue";
+import EyeSvg from "@/svgs/EyeSvg.vue";
 
 const toast = createToaster();
 const destinations = ref<Array<any>>([]);
@@ -582,6 +583,21 @@ const saveNote = (note) => {
                       class="px-6 py-4 whitespace-nowrap"
                     >
                                                 <span class="space-x-6">
+                                                  <a
+                                                    :href="`${authStore.user.agency_domain}/${seoData.destination ?? ''}/${destination.slug}`"
+                                                    target="_blank"
+                                                    class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
+                                                  >
+                                                        <EyeSvg />
+                                                        <span
+                                                          class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        >
+                                                            <span
+                                                              class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            ></span>
+                                                            Preview
+                                                        </span>
+                                                    </a>
                                                     <router-link
                                                       class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                       :to="{
