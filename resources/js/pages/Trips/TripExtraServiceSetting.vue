@@ -396,9 +396,7 @@ const createTripExtraService = (payload:any) => {
             })
             .then((response: AxiosResponse) => {
                 apiResource.keepHit('tour-addons-update',{timeout:1000,state:false})
-                if(is_updated){
-                    emits('saved', 'TripInfoSetting');
-                }else{
+                if(!is_updated){
                     checkIfTripExists(generalTrip.value.slug);
                 }
                 if(showToast){                    
