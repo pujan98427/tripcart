@@ -10,6 +10,7 @@
         body {
             background-color: #edf2f7;
         }
+        .font-semibold{ font-weight: 600; }
         .mt-8 {
             margin-top: 2rem;
         }

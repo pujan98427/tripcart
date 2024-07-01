@@ -11,7 +11,7 @@ import Button from "@/components/Button.vue";
 import { ref, onMounted } from "vue";
 import {
     getFeature,
-    storeFeature,
+    storeFeature, 
 } from "@/services/features/index.ts";
 import { createToaster } from "@/toast";
 
@@ -78,7 +78,7 @@ async function addCustomScripts() {
                                     placeholder="Custom Scripts/Tags in head tag">
                                 
                                 </textarea>
-                                <span class="text-sm text-base-60" >These scripts will be printed in the &lt;head&gt; section.</span>
+                                <span class="text-sm text-base-60" >These scripts will be printed in the <span class="bg-base-20 px-2 py-1">&lt;head&gt;</span> section.</span>
                             </div>
                             <div class="">
                                 <label
@@ -91,7 +91,7 @@ async function addCustomScripts() {
                                     placeholder="Custom Scripts/Tags in body tag">
                                 
                                 </textarea>
-                                <span class="text-sm text-base-60" >These scripts will be printed just below the opening &lt;body&gt; tag. </span>
+                                <span class="text-sm text-base-60" >These scripts will be printed just below the opening <span class="bg-base-20 px-2 py-1">&lt;body&gt;</span> tag. </span>
                             </div>
                             <div class="">
                                 <label
@@ -104,7 +104,7 @@ async function addCustomScripts() {
                                     placeholder="Custom Scripts/Tags in body tag">
                                 
                                 </textarea>
-                                <span class="text-sm text-base-60" >These scripts will be printed above the closing &lt;body&gt; tag. </span>
+                                <span class="text-sm text-base-60" >These scripts will be printed above the closing <span class="bg-base-20 px-2 py-1">&lt;/body&gt;</span> tag. </span>
                             </div>
                            <Button type="submit">Save</Button>
                         </form>

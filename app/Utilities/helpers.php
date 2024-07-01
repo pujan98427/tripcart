@@ -5,22 +5,37 @@ use App\Models\Agency;
 use App\Models\AgencySubscription;
 use App\Models\GatewayMethod;
 use App\Models\User;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Schema;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Facades\Redirect;
 
 if (!function_exists('storageOrigin')) {
     function storageOrigin($origin = 'default', $userID = '')
     {
-        $userID = $userID ? $userID : auth()->id();
-        if($user = User::find($userID)){
-            $agencyID = $user->agency_id;
+        $userID = $userID ?: auth()->id();
+        $cacheName = "storageOrigin-$userID-$origin";
+        if (Cache::has($cacheName)) {
+            return Cache::get($cacheName);
         }else{
-            $agencyID = agency('id');
-        } 
-        return "agency-$agencyID/user-$userID-$origin";     
+            return Cache::remember($cacheName, 60 * 60 * 24, function () use ($userID, $origin) {
+                if ($userID) {
+                    $agencyID = User::find($userID)->agency_id;
+                } else {
+                    $agencyID = agency('id');
+                }
+                return "agency-$agencyID/user-$userID-$origin";
+            });
+        }
+//        if($user = User::find($userID)){
+//            $agencyID = $user->agency_id;
+//        }else{
+//            $agencyID = agency('id');
+//        }
+//        return "agency-$agencyID/user-$userID-$origin";
     }
 }
 
@@ -32,20 +47,20 @@ if (!function_exists('userAgencyUsages')) {
             $agencyID = $user->agency_id;
         }else{
             $agencyID = agency('id');
-        } 
+        }
         $rootDirectory = "public/agency-{$agencyID}";
         if (Storage::exists($rootDirectory)) {
             $sizeInBytes = directorySize($rootDirectory);
             $sizeInKb = $sizeInBytes / 1024; // Size in KB
-            $sizeInMb = $sizeInBytes / 1024 / 1024; // Size in MB   
+            $sizeInMb = $sizeInBytes / 1024 / 1024; // Size in MB
             $sizeInGb = $sizeInBytes / 1024 / 1024 / 1024; // Size in GB
             return [
                 'Bytes' => round($sizeInBytes,2),
                 'Kb' => round($sizeInKb,2),
                 'Mb' => round($sizeInMb,2),
                 'Gb' => round($sizeInGb,2)
-            ]; 
-        }     
+            ];
+        }
     }
 }
 if (!function_exists('directorySize')) {
@@ -143,13 +158,18 @@ if (!function_exists('isDomain')) {
 if (!function_exists('agency')) {
     function agency($field = '')
     {
-        if (Schema::hasTable('agencies')) {
+        if(isDevEnv()){
+            $agency = Agency::first();
+        }else{
             $agency = Agency::filterByDomain()->first();
-            if ($field) {
-                return $agency->$field;
-            }
-            return $agency;
         }
+        if(!$agency){
+            return [];        
+        }
+        if ($field) {
+            return $agency->$field;
+        }
+        return $agency;
     }
 }
 
@@ -166,7 +186,7 @@ if (!function_exists('agencyPaymentMethods')) {
 if (!function_exists('userAgency')) {
     function userAgency($field = '')
     {
-        if (auth()->check() && Schema::hasTable('agencies')) {
+        if (auth()->check()) {
             if ($field == 'id') {
                 return auth()->user()->agency_id;
             }
@@ -182,7 +202,7 @@ if (!function_exists('userAgency')) {
 if (!function_exists('userIdToAgency')) {
     function userIdToAgency($userId, $field = '')
     {
-        if (Schema::hasTable('agencies') && $user = User::find($userId)) {
+        if ($user = User::find($userId)) {
             if ($field == 'id') {
                 return $user->agency_id;
             }
@@ -224,8 +244,7 @@ if (!function_exists('agencyDomainURL')) {
 if (!function_exists('isDevEnv')) {
     function isDevEnv()
     {
-        $domain = domainName();
-        return str_contains($domain, '127.') || str_contains($domain, 'localhost') || str_contains($domain, '.local') || str_contains($domain, '.test');
+        return str_contains(hostOrigin(), '127.');
     }
 }
 if (!function_exists('booleanValToNum')) {

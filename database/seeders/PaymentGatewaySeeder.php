@@ -29,7 +29,11 @@ class PaymentGatewaySeeder extends Seeder
                 'description' => 'Book now and pay later.'
             ]
         ];
-
         array_walk($paymentGateways, fn ($paymentGateway) => PaymentGateway::query()->firstOrCreate($paymentGateway));
+        $this->call([
+            BankTransferSeeder::class,
+            PaymentGatewaysIconSeeder::class,
+            GatewayMethodSeeder::class,
+        ]);
     }
 }

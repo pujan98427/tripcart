@@ -9,7 +9,7 @@
                 <span class="inline-block align-middle  group-hover:text-[rgb(var(--primary-color-100))] {{$mobile_button?'text-[rgb(var(--primary-color-100))]':'text-[rgb(var(--headerIconTextColor))]'}}">
                     <x-svgs.EmailSvg />
                 </span>
-                <p><a class="group-hover:text-[rgb(var(--primary-color-100))]" href="mailto:{{ $this->contact_email }}">{{ $this->contact_email }}</a></p>
+                <p><a class="group-hover:text-[rgb(var(--primary-color-100))]" href="mailto:{{ $this->contact_email }}" aria-label="Email">{{ $this->contact_email }}</a></p>
             </div>
         @endif
         @if ($this->contact_phone)
@@ -19,7 +19,7 @@
                 <span class="inline-block align-middle  group-hover:text-[rgb(var(--primary-color-100))] {{$mobile_button?'text-[rgb(var(--primary-color-100))]':'text-[rgb(var(--headerIconTextColor))]'}}">
                     <x-svgs.PhoneSvg />
                 </span>
-                <p><a class="group-hover:text-[rgb(var(--primary-color-100))]" href="tel:{{ $this->contact_phone }}">{{ $this->contact_phone }}</a></p>
+                <p><a class="group-hover:text-[rgb(var(--primary-color-100))]" href="tel:{{ $this->contact_phone }}" aria-label="Contact Number">{{ $this->contact_phone }}</a></p>
             </div>
         @endif
     </div>

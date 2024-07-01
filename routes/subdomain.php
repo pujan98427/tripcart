@@ -39,7 +39,7 @@ Route::group(['middleware' => ['sub-domain', 'redirection']], function () {
     if ($agency = agency()) {
 //        Route::get('/archive/{slug}', [PostCategoryController::class, 'customDomainShow'])->name('archive.show');
         if (!app()->runningInConsole()) {
-            $seo = Seo::whereUserId($agency->user_id)->first();
+            $seo = Seo::filterByAgency()->first();
             $seoTrip = $seo->trip;
             $seoDestination = $seo->destination;
             $seoActivity = $seo->activity;

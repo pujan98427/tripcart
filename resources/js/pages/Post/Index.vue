@@ -1,6 +1,6 @@
 <script lang="ts" setup>
 import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
-import layout from "@/layouts/Layout.vue";
+
 import { useAuthStore } from "@/store/useAuthStore";
 import Heading from "@/components/Header.vue";
 import asideMenu from "@/layouts/aside/AsideMenu.vue";
@@ -189,12 +189,12 @@ const fetchSeo = async (): void => {
 };
 </script>
 <template>
-    <layout>
+
         <Heading />
-        <main>
             <aside-menu />
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <main class="pl-[298px] bg-white min-h-full overflow-hidden">
+            <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+                
                     <div class="flex items-center justify-between">
                         <h2 class="text-3xl text-base-90">Posts</h2>
 
@@ -215,7 +215,7 @@ const fetchSeo = async (): void => {
                             </router-link>
                         </div>
                     </div>
-                    <div class="border-b border-base-30 my-6"></div>
+                    <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>
                     <div class="mt-8" v-if="loading">
                         <TableLoader />
                     </div>
@@ -253,13 +253,9 @@ const fetchSeo = async (): void => {
                                             </span>
 
                                             <span
-                                                class="inline-flex items-center gap-1"
+                                                class=""
                                                 >Title
-                                                <span
-                                                    class="inline-block transition-all"
-                                                >
-                                                    <ArrowDownSvg />
-                                                </span>
+                                              
                                             </span>
                                         </th>
                                         <th
@@ -451,9 +447,9 @@ const fetchSeo = async (): void => {
                             @buttonClicked="paginationData"
                         ></Pagination>
                     </div>
-                </div>
+              
             </section>
         </main>
-    </layout>
+
 </template>
 <style lang="scss" scoped></style>

@@ -29,6 +29,10 @@
             --scroll-to-top-right-offset: {{$scrollToTopRightOffset}};
             --scroll-to-top-bottom-offset: {{$scrollToTopBottomOffset}};
         }
+        ::selection{
+            background:rgb(var(--primary-color-100)) !important;
+            color:rgb(var(--white-color)) !important;
+        }
     </style> 
 @endpush
 @push("scripts")

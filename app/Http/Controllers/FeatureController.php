@@ -22,7 +22,7 @@ class FeatureController extends Controller
 
     public function store(FeatureRequest $request)
     {
-        $agency = Agency::where('id', auth()->user()->agency_id)->first();
+        $agency = userAgency();
         if(!$agency->id){
             return response()->json([
                 'message' => "Agency not found"
@@ -31,12 +31,13 @@ class FeatureController extends Controller
 
         if($request->has('redirection') || $request->has('custom_script') || $request->has('custom_css') || $request->has('reCaptcha')){
             auth()->user()->feature()->updateOrCreate([
-                'user_id' => auth()->id(),
-                'agency_id' => $agency->id,
-                        ], [
-                'user_id' => auth()->id(),
-                'agency_id' => $agency->id,
-            ]);
+                    'user_id' => auth()->id(),
+                    'agency_id' => $agency->id,
+                ], 
+                [
+                    'user_id' => auth()->id(),
+                    'agency_id' => $agency->id,
+                ]);
         }
 
         // For redirection 
@@ -61,7 +62,7 @@ class FeatureController extends Controller
             }
             if(!$isFromUrlValid){
                 return response()->json([
-                    'message' => "Invalid redirection from url"
+                    'errors' => ['redirection.from' => ["Invalid redirection from url"]]
                 ], 422);
             }
             auth()->user()->feature->redirections()->updateOrCreate([
