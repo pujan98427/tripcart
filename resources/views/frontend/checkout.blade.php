@@ -1,173 +1,300 @@
-@extends('layouts.checkout-master')
-@section('title')
+@extends("layouts.checkout-master")
+@section("title")
     Checkout
 @endsection
 
-@section('content')
-
+@section("content")
     @php
-        $path = public_path('js/nationalities.json');
+        $path = public_path("js/nationalities.json");
         $nationalities = \File::get($path);
         $_nationalities = json_decode($nationalities, true);
     @endphp
 
-    <div class="bg-base-20 min-h-full ">
-        @livewire('header', ['navigations' => $navigations])
+    <div class="bg-base-20 min-h-full">
+        @livewire("header", ["navigations" => $navigations])
 
         <div class="container-1200 pb-16 mx-auto mt-8">
-            <h2 class="text-5xl ">Confirm & Pay</h2>
+            <h2 class="text-5xl">Confirm & Pay</h2>
             <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
                 <div class="flex-1 space-y-8">
-                    <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
-                        <h3 class="text-2xl inline-flex items-center gap-4"><span
-                                    class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))]  flex items-center justify-center w-10 h-10 rounded-full">1</span>Travellers
+                    <div
+                        class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
+                    >
+                        <h3 class="text-2xl inline-flex items-center gap-4">
+                            <span
+                                class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                            >
+                                1
+                            </span>
+                            Travellers
                         </h3>
-                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <div
-                                class="[&>*:not(:first-child)]:border-t md:[&>*:not(:first-child)]:border-0 border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pt-4 [&>*:not(:first-child)]:mt-4 lg:[&>*:not(:first-child)]:pt-0 lg:[&>*:not(:first-child)]:mt-6">
+                            class="border-b border-[rgb(var(--base-color-30))] my-4"
+                        ></div>
+                        <div
+                            class="[&>*:not(:first-child)]:border-t md:[&>*:not(:first-child)]:border-0 border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pt-4 [&>*:not(:first-child)]:mt-4 lg:[&>*:not(:first-child)]:pt-0 lg:[&>*:not(:first-child)]:mt-6"
+                        >
                             @foreach ($priceCategories as $category)
-                                <livewire:traveller-count :prices="$date->prices" :category="$category"
-                                                          :trip-prices="$trip->prices" :currency="$currency" :show-category="count($priceCategories) > 1" :is-first-category="$loop->first"/>
+                                <livewire:traveller-count
+                                    :prices="$date->prices"
+                                    :category="$category"
+                                    :trip-prices="$trip->prices"
+                                    :currency="$currency"
+                                    :show-category="count($priceCategories) > 1"
+                                    :is-first-category="$loop->first"
+                                />
                             @endforeach
                         </div>
                     </div>
 
                     @if (count($extraServices) > 0)
-                        <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
-                            <h3 class="text-2xl inline-flex items-center gap-4"><span
-                                        class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))]  flex items-center justify-center w-10 h-10 rounded-full">2</span>
+                        <div
+                            class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
+                        >
+                            <h3 class="text-2xl inline-flex items-center gap-4">
+                                <span
+                                    class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                                >
+                                    2
+                                </span>
                                 Add-ons
                             </h3>
 
-                            <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
-                            <livewire:extra-service :extra-services="$extraServices" :currency="$currency" />
+                            <div
+                                class="border-b border-[rgb(var(--base-color-30))] my-4"
+                            ></div>
+                            <livewire:extra-service
+                                :extra-services="$extraServices"
+                                :currency="$currency"
+                            />
                         </div>
                     @endif
-                    <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
-                        <h3 class="text-2xl inline-flex items-center gap-4"><span
-                                    class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))]  flex items-center justify-center w-10 h-10 rounded-full">{{count($extraServices) > 0 ? '3' : '2'}}</span>Add
-                            Traveller Details
+
+                    <div
+                        class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
+                    >
+                        <h3 class="text-2xl inline-flex items-center gap-4">
+                            <span
+                                class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                            >
+                                {{ count($extraServices) > 0 ? "3" : "2" }}
+                            </span>
+                            Add Traveller Details
                         </h3>
-                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
-
-                        <livewire:traveller-detail :primary_category="$priceCategories->first()->label" :_nationalities="$_nationalities" :show_category="count($priceCategories) > 1" />
-
-                    </div>
-                    <div class="block md:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
-                        <livewire:trip-summary :trip="$trip" :trip-dates="$tripDates" :categories="$priceCategories"
-                                           :date="$date"
-                                           :extra-services="$extraServices" type='mobile' :currency="$currency" />
-                    </div>
-
-
-                    <div class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
-                        <h3 class="text-2xl inline-flex items-center gap-4"><span
-                                    class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))]  flex items-center justify-center w-10 h-10 rounded-full">{{count($extraServices) > 0 ? '4' : '3'}}</span>Add
-                            Payment Details
-                        </h3>
-                        <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <div
-                                class="text-alert-green bg-alert-green/5 max-w-[656px]  flex py-4 px-6 gap-4 border border-alert-green rounded-xl">
-                            <span class=""><svg width="24" height="25" viewBox="0 0 24 25" fill="none"
-                                                xmlns="http://www.w3.org/2000/svg">
-                                    <path fill-rule="evenodd" clip-rule="evenodd"
-                                          d="M6 8.91577C6 7.32447 6.63214 5.79835 7.75736 4.67313C8.88258 3.54791 10.4087 2.91577 12 2.91577C13.5913 2.91577 15.1174 3.54791 16.2426 4.67313C17.3679 5.79835 18 7.32447 18 8.91577H19C19.5304 8.91577 20.0391 9.12648 20.4142 9.50156C20.7893 9.87663 21 10.3853 21 10.9158V20.9158C21 21.4462 20.7893 21.9549 20.4142 22.33C20.0391 22.7051 19.5304 22.9158 19 22.9158H5C4.46957 22.9158 3.96086 22.7051 3.58579 22.33C3.21071 21.9549 3 21.4462 3 20.9158V10.9158C3 10.3853 3.21071 9.87663 3.58579 9.50156C3.96086 9.12648 4.46957 8.91577 5 8.91577H6ZM12 4.91577C13.0609 4.91577 14.0783 5.3372 14.8284 6.08734C15.5786 6.83749 16 7.8549 16 8.91577H8C8 7.8549 8.42143 6.83749 9.17157 6.08734C9.92172 5.3372 10.9391 4.91577 12 4.91577ZM14 14.9158C14 15.2668 13.9076 15.6117 13.732 15.9157C13.5565 16.2198 13.304 16.4722 13 16.6478V17.9158C13 18.181 12.8946 18.4353 12.7071 18.6229C12.5196 18.8104 12.2652 18.9158 12 18.9158C11.7348 18.9158 11.4804 18.8104 11.2929 18.6229C11.1054 18.4353 11 18.181 11 17.9158V16.6478C10.6187 16.4276 10.3208 16.0878 10.1523 15.6811C9.98384 15.2743 9.95429 14.8234 10.0682 14.3981C10.1822 13.9729 10.4333 13.5971 10.7825 13.3291C11.1318 13.0611 11.5597 12.9158 12 12.9158C12.5304 12.9158 13.0391 13.1265 13.4142 13.5016C13.7893 13.8766 14 14.3853 14 14.9158Z"
-                                          fill="currentcolor" />
+                            class="border-b border-[rgb(var(--base-color-30))] my-4"
+                        ></div>
+
+                        <livewire:traveller-detail
+                            :primary_category="$priceCategories->first()->label"
+                            :_nationalities="$_nationalities"
+                            :show_category="count($priceCategories) > 1"
+                        />
+                    </div>
+                    <div
+                        class="block md:hidden bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl"
+                    >
+                        <livewire:trip-summary
+                            :trip="$trip"
+                            :trip-dates="$tripDates"
+                            :categories="$priceCategories"
+                            :date="$date"
+                            :extra-services="$extraServices"
+                            type="mobile"
+                            :currency="$currency"
+                        />
+                    </div>
+
+                    <div
+                        class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
+                    >
+                        <h3 class="text-2xl inline-flex items-center gap-4">
+                            <span
+                                class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                            >
+                                {{ count($extraServices) > 0 ? "4" : "3" }}
+                            </span>
+                            Add Payment Details
+                        </h3>
+                        <div
+                            class="border-b border-[rgb(var(--base-color-30))] my-4"
+                        ></div>
+                        <div
+                            class="text-alert-green bg-alert-green/5 max-w-[656px] flex py-4 px-6 gap-4 border border-alert-green rounded-xl"
+                        >
+                            <span class="">
+                                <svg
+                                    width="24"
+                                    height="25"
+                                    viewBox="0 0 24 25"
+                                    fill="none"
+                                    xmlns="http://www.w3.org/2000/svg"
+                                >
+                                    <path
+                                        fill-rule="evenodd"
+                                        clip-rule="evenodd"
+                                        d="M6 8.91577C6 7.32447 6.63214 5.79835 7.75736 4.67313C8.88258 3.54791 10.4087 2.91577 12 2.91577C13.5913 2.91577 15.1174 3.54791 16.2426 4.67313C17.3679 5.79835 18 7.32447 18 8.91577H19C19.5304 8.91577 20.0391 9.12648 20.4142 9.50156C20.7893 9.87663 21 10.3853 21 10.9158V20.9158C21 21.4462 20.7893 21.9549 20.4142 22.33C20.0391 22.7051 19.5304 22.9158 19 22.9158H5C4.46957 22.9158 3.96086 22.7051 3.58579 22.33C3.21071 21.9549 3 21.4462 3 20.9158V10.9158C3 10.3853 3.21071 9.87663 3.58579 9.50156C3.96086 9.12648 4.46957 8.91577 5 8.91577H6ZM12 4.91577C13.0609 4.91577 14.0783 5.3372 14.8284 6.08734C15.5786 6.83749 16 7.8549 16 8.91577H8C8 7.8549 8.42143 6.83749 9.17157 6.08734C9.92172 5.3372 10.9391 4.91577 12 4.91577ZM14 14.9158C14 15.2668 13.9076 15.6117 13.732 15.9157C13.5565 16.2198 13.304 16.4722 13 16.6478V17.9158C13 18.181 12.8946 18.4353 12.7071 18.6229C12.5196 18.8104 12.2652 18.9158 12 18.9158C11.7348 18.9158 11.4804 18.8104 11.2929 18.6229C11.1054 18.4353 11 18.181 11 17.9158V16.6478C10.6187 16.4276 10.3208 16.0878 10.1523 15.6811C9.98384 15.2743 9.95429 14.8234 10.0682 14.3981C10.1822 13.9729 10.4333 13.5971 10.7825 13.3291C11.1318 13.0611 11.5597 12.9158 12 12.9158C12.5304 12.9158 13.0391 13.1265 13.4142 13.5016C13.7893 13.8766 14 14.3853 14 14.9158Z"
+                                        fill="currentcolor"
+                                    />
                                 </svg>
                             </span>
-                            <span>This is a secure and SSL-encrypted payment. Your credit card details are safe.</span>
+                            <span>
+                                This is a secure and SSL-encrypted payment. Your
+                                credit card details are safe.
+                            </span>
                         </div>
                         <div>
-                            <form role="form" method="POST" wire:submit.prevent="store" id="checkout-form">
+                            <form
+                                role="form"
+                                method="POST"
+                                wire:submit.prevent="store"
+                                id="checkout-form"
+                            >
                                 @csrf
                                 <div class="mt-8">
-{{--                                    <label class="font-semibold ">Choose Payment Option </label>--}}
-                                    <div class=" mt-3">
-{{--                                        <div class=" gap-4  relative">--}}
-{{--                                            <input type="radio" name="payment_option" id="pay-full"--}}
-{{--                                                   class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack openInput focus:outline-none absolute peer right-4 top-[18px]" />--}}
+                                    {{-- <label class="font-semibold ">Choose Payment Option </label> --}}
+                                    <div class="mt-3">
+                                        {{-- <div class=" gap-4  relative"> --}}
+                                        {{-- <input type="radio" name="payment_option" id="pay-full" --}}
+                                        {{-- class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack openInput focus:outline-none absolute peer right-4 top-[18px]" /> --}}
 
-{{--                                            <label for="pay-full"--}}
-{{--                                                   class="inline-block peer-checked:bg-primary-10 border shadow-10 peer-checked:border-base-100 border-[rgb(var(--base-color-20))] peer-checked:text-[rgb(var(--base-color-100))]  rounded-xl  p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-[rgb(var(--base-color-100))]">--}}
-{{--                                                Pay in full--}}
-{{--                                                <span class="block font-normal mt-2">Pay the total ($6000).</span>--}}
-{{--                                            </label>--}}
-{{--                                        </div>--}}
-                                        {{-- <div class=" gap-4  relative">
+                                        {{-- <label for="pay-full" --}}
+                                        {{-- class="inline-block peer-checked:bg-primary-10 border shadow-10 peer-checked:border-base-100 border-[rgb(var(--base-color-20))] peer-checked:text-[rgb(var(--base-color-100))]  rounded-xl  p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-[rgb(var(--base-color-100))]"> --}}
+                                        {{-- Pay in full --}}
+                                        {{-- <span class="block font-normal mt-2">Pay the total ($6000).</span> --}}
+                                        {{-- </label> --}}
+                                        {{-- </div> --}}
+                                        {{--
+                                            <div class=" gap-4  relative">
                                             <input type="radio" id="pay-later" name="payment_option"
-                                                   class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack openInput focus:outline-none    absolute peer right-4 top-[18px]" />
-
+                                            class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack openInput focus:outline-none    absolute peer right-4 top-[18px]" />
+                                            
                                             <label for="pay-deposit"
-                                                   class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-[rgb(var(--base-color-20))] peer-checked:text-[rgb(var(--base-color-100))]  rounded-bl-xl rounded-br-xl p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-[rgb(var(--base-color-100))]">
-                                                Pay part now, part later
-                                                <span class="block font-normal mt-2">$4,800 due today, pay it on Feb 23,
-                                                    2024. No
-                                                    extra fees.</span>
-                                                <button
-                                                        class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-[rgb(var(--primary-color-100))] mt-2">
-                                                    More
-                                                    info
-                                                </button>
+                                            class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-[rgb(var(--base-color-20))] peer-checked:text-[rgb(var(--base-color-100))]  rounded-bl-xl rounded-br-xl p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-[rgb(var(--base-color-100))]">
+                                            Pay part now, part later
+                                            <span class="block font-normal mt-2">$4,800 due today, pay it on Feb 23,
+                                            2024. No
+                                            extra fees.</span>
+                                            <button
+                                            class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-[rgb(var(--primary-color-100))] mt-2">
+                                            More
+                                            info
+                                            </button>
                                             </label>
-                                        </div> --}}
-
+                                            </div>
+                                        --}}
                                     </div>
                                 </div>
 
-                                @if($paymentGateways && count($paymentGateways)>0)
-                                <div class="mt-8">
-                                    <label class="font-semibold ">Select Your Payment Method<span class="text-alert-red">*</span></label>
-                                    @foreach ($paymentGateways as $paymentGateway)
-                                        <div class=" gap-4 space-y-4  mt-3">
-                                            <span key="index"
-                                                  class="border flex items-center justify-between border-[rgb(var(--base-color-30))] shadow-10 rounded-xl py-5 px-4">
-                                                <span class="inline-flex gap-4 items-center">
-                                                @php
-                                                    $payment_gateway_id = $defaultConsent?$defaultConsent['payment_gateway_id']:'';
-                                                @endphp
-                                                    <input type="radio" name="payment_type" id="{{ $paymentGateway['type'] }}" value="{{ $paymentGateway->type }}" class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput" @if($paymentGateway['id']==$payment_gateway_id) checked @endif/>
-                                                    <label class="inline-block cursor-pointer text-sm font-medium text-[rgb(var(--base-color-100))]">
-                                                        <slot></slot>
-                                                    </label>
-                                                    <label class="text-sm font-semibold text-[rgb(var(--base-color-100))] cursor-pointer" for="{{ $paymentGateway['type'] }}"> {{ $paymentGateway->name }}</label>
-                                                </span>
-                                                <img class="max-h-32" src="{{ asset($paymentGateway['icon']) }}" alt="">
+                                @if ($paymentGateways && count($paymentGateways) > 0)
+                                    <div class="mt-8">
+                                        <label class="font-semibold">
+                                            Select Your Payment Method
+                                            <span class="text-alert-red">
+                                                *
                                             </span>
-                                        </div>
-                                    @endforeach
-                                </div>
-                                @endif
-                                @if($defaultConsent)
-                                <div class="mt-6">
-                                    <div class="inline-flex items-center">
-                                        <span class="inline-flex items-center">
-                                            <input class="hidden simple-checkbox" type="checkbox" id="1-0-0"
-                                                   value="1"><label for="1-0-0"
-                                                                    class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label></span><label
-                                                for="1-0-0"
-                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm cursor-pointer">{{$defaultConsent->privacy_consent}} 
-                                                <a href="/{{optional($defaultConsent->termsConditionPage)->slug}}" target="_blank">{{optional($defaultConsent->termsConditionPage)->title}}</a>
-                                                .</label>
+                                        </label>
+                                        @foreach ($paymentGateways as $paymentGateway)
+                                            <div class="gap-4 space-y-4 mt-3">
+                                                <span
+                                                    key="index"
+                                                    class="border flex items-center justify-between border-[rgb(var(--base-color-30))] shadow-10 rounded-xl py-5 px-4"
+                                                >
+                                                    <span
+                                                        class="inline-flex gap-4 items-center"
+                                                    >
+                                                        @php
+                                                            $payment_gateway_id = $defaultConsent
+                                                                ? $defaultConsent["payment_gateway_id"]
+                                                                : "";
+                                                        @endphp
+
+                                                        <input
+                                                            type="radio"
+                                                            name="payment_type"
+                                                            id="{{ $paymentGateway["type"] }}"
+                                                            value="{{ $paymentGateway->type }}"
+                                                            class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput"
+                                                            @if($paymentGateway['id']==$payment_gateway_id) checked @endif
+                                                        />
+                                                        <label
+                                                            class="inline-block cursor-pointer text-sm font-medium text-[rgb(var(--base-color-100))]"
+                                                        >
+                                                            <slot></slot>
+                                                        </label>
+                                                        <label
+                                                            class="text-sm font-semibold text-[rgb(var(--base-color-100))] cursor-pointer"
+                                                            for="{{ $paymentGateway["type"] }}"
+                                                        >
+                                                            {{ $paymentGateway->name }}
+                                                        </label>
+                                                    </span>
+                                                    <img
+                                                        class="max-h-32"
+                                                        src="{{ asset($paymentGateway["icon"]) }}"
+                                                        alt=""
+                                                    />
+                                                </span>
+                                            </div>
+                                        @endforeach
                                     </div>
-                                </div>
                                 @endif
+
+                                @if ($defaultConsent)
+                                    <div class="mt-6">
+                                        <div class="inline-flex items-center">
+                                            <span
+                                                class="inline-flex items-center"
+                                            >
+                                                <input
+                                                    class="hidden simple-checkbox"
+                                                    type="checkbox"
+                                                    value="1"
+                                                    id="1-0-0"
+                                                />
+                                                <label
+                                                for="1-0-0"
+                                                    class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"
+                                                ></label>
+                                            </span>
+                                            <label
+                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm "
+                                            >
+                                                {{ $defaultConsent->privacy_consent }}
+                                                <a
+                                                    href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
+                                                    class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
+                                                    target="_blank"
+                                                >
+                                                    {{ optional($defaultConsent->termsConditionPage)->title }}
+                                                </a>
+                                                .
+                                            </label>
+                                        </div>
+                                    </div>
+                                @endif
+
                                 <div class="mt-6">
                                     <x-button class="py-3 w-full px-4">
                                         Confirm Booking
                                     </x-button>
-
                                 </div>
                             </form>
                         </div>
                     </div>
                 </div>
                 <div class="flex-[0_0_380px] hidden lg:block">
-                    <livewire:trip-summary :trip="$trip" :trip-dates="$tripDates" :categories="$priceCategories"
-                                           :date="$date"
-                                           :extra-services="$extraServices" type="desktop" :currency="$currency" />
+                    <livewire:trip-summary
+                        :trip="$trip"
+                        :trip-dates="$tripDates"
+                        :categories="$priceCategories"
+                        :date="$date"
+                        :extra-services="$extraServices"
+                        type="desktop"
+                        :currency="$currency"
+                    />
                 </div>
             </div>
-
         </div>
     </div>
 @endsection
