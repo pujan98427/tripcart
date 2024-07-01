@@ -149,18 +149,19 @@ function orderCategories(): void {
 </script>
 
 <template>
-    <layout>
+
         <heading />
-        <main>
+     
             <aside-menu />
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <main class="pl-[298px] bg-white min-h-full overflow-hidden">
+            <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+                
                     <h2 class="text-3xl text-base-90">Price Category</h2>
                     <subdued>
                         Organize and categorize your listings based on pricing
                         tiers.
                     </subdued>
-                    <div class="border-t border-base-30 my-6"></div>
+                    <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>
 
                     <div class="mt-8" v-if="isLoading">
                         <TableLoader />
@@ -336,10 +337,10 @@ function orderCategories(): void {
                         </span>
                         Add Price Category
                     </button-outline>
-                </div>
+            
             </section>
         </main>
-    </layout>
+    
 </template>
 <style scoped>
 .slide-up-enter {
