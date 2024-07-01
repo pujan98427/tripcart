@@ -43,7 +43,7 @@ class InvoiceController extends Controller
         }
 
         $invoice = StripeInvoiceService::particular($stripeInvoice);
-        $agency = agency();
+        $agency = userAgency();
         $country = Country::whereId($agency->country_id)->first();
         $html = view('stripe.invoice', compact('invoice','agency','country'))->render();
 

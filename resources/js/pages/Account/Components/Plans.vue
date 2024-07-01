@@ -88,7 +88,7 @@ const CheckoutTo = (url) =>{
             </div>
         </div>
         <h2 class="text-3xl text-center mt-12">
-            Choose Your Excurlo Plan 
+            Choose Your Tripcart Plan 
         </h2>
         <p class="text-sm mt-2 text-center text-base-80">
             Simple Pricing. No Hidden Fees. Advanced Features for your Agency.
@@ -137,8 +137,8 @@ const CheckoutTo = (url) =>{
                             <p class="text-sm">Featured Include:</p>
                             <ul class="text-sm space-y-4 mt-4">
                                 <li v-for="(feature,fIndex) in plan.features" :key="fIndex">
-                                    <CheckedCircleSvg class="inline-flex w-5 h-5 mr-4 text-alert-green" v-if="feature.is_available"/>
-                                    <CheckedCircleSvg class="inline-flex w-5 h-5 mr-4 text-alert-green/40" v-else/>
+                                    <CheckedCircleSvg class="inline-flex w-5 h-5 mr-4 " :class="plans.length-1===index ? 'text-white' : 'text-alert-green'" v-if="feature.is_available"/>
+                                    <CheckedCircleSvg class="inline-flex w-5 h-5 mr-4 " :class="plans.length-1===index ? 'text-white' : 'text-alert-green'" v-else/>
                                     <span v-if="feature.is_available">{{feature.title}}</span>
                                     <del class="text-base-50" v-else>{{feature.title}}</del>
                                 </li>
@@ -189,10 +189,10 @@ const CheckoutTo = (url) =>{
                     </svg>
                 </span>
                 <span class="text-lg font-semibold ">Secure payments provided by</span>
-                <img class="ml-2" src="/images/dimstripe.png" alt="">
+                <img class="ml-2" src="/images/payment/dimstripe.png" alt="">
             </div>
             <figure>
-                <img src="/images/payment-support.png" alt="">
+                <img src="/images/payment/payment-support.png" alt="">
             </figure>
         </div>
 

@@ -1,5 +1,5 @@
 import { defineStore } from "pinia";
-import { updateProfile, checkUsername, getAgencyProfile, updateAgencyProfile, updatePassword, deleteAgencyProfile, getAgencyUsers, addAgencyUsers, getUserById, deleteAgencyUser, fetchAgencyUsages} from "../services/account";
+import { updateProfile, checkUsername, getAgencyProfile, updateAgencyProfile, updatePassword, deleteAgencyProfile, getAgencyUsers, addAgencyUsers, getUserById, deleteAgencyUser, fetchAgencyUsages, purgeCloudflareCache} from "../services/account";
 import { getCountries, getTimezones } from "../services/other";
 import { Country, Timezone } from "../services/other/types";
 import { Agency, ListRequestPayload, PasswordUpdate, Profile, UserAccess } from "../services/account/types";
@@ -71,6 +71,9 @@ export const useAccountStore = defineStore("account", {
         },
         async dispatchAgencyUsages() {
             return await fetchAgencyUsages();
+        },
+        async purgeCloudflareCache() {
+            return await purgeCloudflareCache();
         },
     },
 });

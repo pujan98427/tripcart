@@ -16,25 +16,39 @@ class Redirection
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $requestUrl = $request->url();
+        $requestUrl = request()->url();
 
-        if(!str_ends_with($requestUrl, '/')){
+        if (!str_ends_with($requestUrl, '/')) {
             $requestUrl .= '/';
         }
+        $requestUrl = str_replace(array("http://", "https://"), "", $requestUrl);
+        $feature = Feature::filterByAgency()
+            ->whereHas('redirections', function ($query) use ($requestUrl) {
+                $query->whereRaw("REPLACE(`from`, 'http://', '') = ?", [$requestUrl])
+                    ->orWhereRaw("REPLACE(`from`, 'https://', '') = ?", [$requestUrl]);
+            })
+            ->with(['redirections' => function ($query) use ($requestUrl) {
+                $query->whereRaw("REPLACE(`from`, 'http://', '') = ?", [$requestUrl])
+                    ->orWhereRaw("REPLACE(`from`, 'https://', '') = ?", [$requestUrl]);
+            }])
+            ->first();
 
-        $agency = agency();
+        if ($feature && $feature->is_redirection_enabled) {
+            $redirectUrl = $feature->redirections[0]->to;
+            $redirectType = $feature->redirections[0]->type;
+            $redirectStatusCode = $redirectType ? json_decode($feature->redirections[0]->type)->value : 301;
+            if ($redirectUrl && $redirectStatusCode) {
+                // Add a cache-control header to ensure no caching of this redirect response
+                $headers = [
+                    'Cache-Control' => 'no-store, no-cache, must-revalidate, max-age=0',
+                    'Pragma' => 'no-cache',
+                    'Expires' => 'Sat, 01 Jan 2000 00:00:00 GMT',
+                ];
 
-        if($agency){
-            $feature = Feature::where('agency_id', $agency->id)->with('redirections')->first();
-            if($feature && $feature->is_redirection_enabled){
-                $redirectToUrl = $feature->redirections->where('from', $requestUrl)->first();
-                $redirectStatus = $redirectToUrl && $redirectToUrl->type ? json_decode($redirectToUrl->type) : 301;
-                if($redirectToUrl){
-                    return redirect($redirectToUrl->to, $redirectStatus->value);
-                }
+                return redirect($redirectUrl, $redirectStatusCode)->withHeaders($headers);
             }
         }
-        
+
         return $next($request);
     }
 }

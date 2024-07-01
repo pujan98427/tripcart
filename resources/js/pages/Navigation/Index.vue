@@ -9,6 +9,7 @@ import { createToaster } from "@/toast";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import {getMenu, deleteMenu} from "@/services/navigation";
 import { Navigation } from "@/services/navigation/types.ts";
+import EditSvg from "@/svgs/EditSvg.vue";
 
 const navigations = ref<Array<Navigation>>([]);
 const toast = createToaster();
@@ -39,20 +40,19 @@ async function deleteNavigation(slug){
 </script>
 
 <template>
-    <Layout>
         <Header />
-        <main class="">
             <AsideMenu />
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <main class="pl-[298px] bg-white min-h-full overflow-hidden">
+            <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+              
                     <h2 class="text-3xl">Navigation</h2>
-                    <div class="border-b border-base-20 my-6"></div>
+                    <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>
                     <div class="flex gap-8">
                         <div class="basis-[325px]">
                             <h3 class="text-lg">Menus</h3>
-                            <p class="mt-2 text-lg">
+                            <p class="mt-2 text-sm">
                                 Menus, or link lists, help your customers
-                                navigate around your travel website.
+                                navigate around your travel website.The navigation menu supports up to 3 menu items.
                             </p>
                         </div>
                         <div class="flex-1">
@@ -64,20 +64,14 @@ async function deleteNavigation(slug){
                                                 class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
                                             >
                                                 <span
-                                                    class="align-middle inline-flex items-center gap-1"
+                                                    class="align-middle "
                                                     >Title
-                                                    <span class="inline-block">
-                                                        <ArrowDownSvg />
-                                                    </span>
+                                                  
                                                 </span>
                                             </th>
+                                         
                                             <th
-                                                class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
-                                            >
-                                                Menu items
-                                            </th>
-                                            <th
-                                                class="px-6 py-3 border-b max-w-[461px] text-right border-base-20 text-base-70 font-medium text-sm"
+                                                class="px-6 py-3 border-b max-w-[461px] text-center border-base-20 text-base-70 font-medium text-sm"
                                             >
                                                 Action
                                             </th>
@@ -97,7 +91,7 @@ async function deleteNavigation(slug){
                                                 :key="index"
                                             >
                                                 <td
-                                                    class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                                    class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative   text-base-100 text-left align-middle"
                                                 >
                                                     <router-link
                                                         :to="{
@@ -106,20 +100,36 @@ async function deleteNavigation(slug){
                                                                 slug: navigation.slug,
                                                             },
                                                         }"
-                                                        class="underline-offset-4 text-sm font-normal hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90"
+                                                        class="underline-offset-4  font-medium hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90"
                                                     >
                                                         {{ navigation.name }}
                                                     </router-link>
                                                 </td>
 
-                                                <td class="px-6 py-4 text-sm">
-                                                    <span>{{
-                                                        navigation.links
-                                                    }}</span>
-                                                </td>
+                                            
                                                 <td
-                                                    class="px-6 py-4 text-sm text-right"
+                                                    class="px-6 py-4 text-sm  space-x-4 w-[120px] text-center"
                                                 >
+                                                <router-link
+                                                        :to="{
+                                                            name: 'navigation-update',
+                                                            params: {
+                                                                slug: navigation.slug,
+                                                            },
+                                                        }"
+                                                        class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                                                     
+                                                    >
+                                                        <EditSvg />
+                                                        <span
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        >
+                                                            <span
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            ></span>
+                                                            Edit
+                                                        </span>
+                                                    </router-link>
                                                     <span
                                                         class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                         @click="
@@ -138,6 +148,7 @@ async function deleteNavigation(slug){
                                                             Delete
                                                         </span>
                                                     </span>
+                                                  
                                                 </td>
                                             </tr>
 
@@ -147,7 +158,7 @@ async function deleteNavigation(slug){
                                             >
                                                 <td
                                                     class="px-6 py-4 text-sm text-center"
-                                                    colspan="2"
+                                                    colspan="3"
                                                 >
                                                     Add menus to view them.
                                                 </td>
@@ -165,8 +176,7 @@ async function deleteNavigation(slug){
                             </router-link>
                         </div>
                     </div>
-                </div>
+               
             </section>
         </main>
-    </Layout>
 </template>

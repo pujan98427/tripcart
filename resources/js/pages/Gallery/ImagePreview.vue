@@ -77,7 +77,7 @@ const confirmDelete = async () => {
                     <fieldset class="mt-6 flex items-center gap-4">
                         <label class="basis-[59px] font-medium text-sm whitespace-nowrap">File URL:</label>
                         <Input type="url" id="galleryUrl" readonly v-model="image.path" class="text-sm text-base-50 bg-base-20 flex-1" />
-                        <ButtonOutlinePrimary class="py-[7px] px-6 whitespace-nowrap" @click="copyUrl(image.path)">
+                        <ButtonOutlinePrimary class="py-[11px] px-6 whitespace-nowrap" @click="copyUrl(image.path)">
                             Copy URL
                         </ButtonOutlinePrimary>
                     </fieldset>

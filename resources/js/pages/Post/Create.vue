@@ -183,10 +183,7 @@ onMounted(() => {
 });
 
 const generateSlug = (title: string): string => {
-    return title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "");
+    return title.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-');
 };
 watch(
     () => formData.value.title,
@@ -374,7 +371,10 @@ function closeModal2() {
 }
 </script>
 <template>
-    <TableLoader v-if="!loaded" />
+    <div class="max-w-[1127px] mt-16  mx-auto px-8" v-if="!loaded"   >
+        
+        <TableLoader/>
+    </div>
     <div v-else class="bg-white min-h-full">
         <select-file ref="blogFeature" @file-selected="selectThisImage"/>
         <Header

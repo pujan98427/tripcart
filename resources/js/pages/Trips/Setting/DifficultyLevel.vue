@@ -144,14 +144,13 @@ const computeIcon = (label): void => {
 };
 </script>
 <template>
-    <Layout>
         <Header />
-        <main class="">
-            <AsideMenu />
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+        <AsideMenu />
+        <main class="pl-[298px] bg-white min-h-full overflow-hidden">
+            <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+                <div class="">
                     <h2 class="text-3xl">Difficulty Level</h2>
-                    <div class="border-t border-base-20 my-6"></div>
+                    <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>
                     <div class="mt-8" v-if="loading">
                         <TableLoader />
                     </div>
@@ -168,11 +167,9 @@ const computeIcon = (label): void => {
                                         class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
                                     >
                                         <span
-                                            class="align-middle inline-flex items-center gap-1"
+                                            class="align-middle "
                                             >Level
-                                            <span class="inline-block">
-                                                <ArrowDownSvg />
-                                            </span>
+
                                         </span>
                                     </th>
                                     <th
@@ -333,7 +330,6 @@ const computeIcon = (label): void => {
                 </div>
             </section>
         </main>
-    </Layout>
 </template>
 <style scoped>
 .slide-up-enter {

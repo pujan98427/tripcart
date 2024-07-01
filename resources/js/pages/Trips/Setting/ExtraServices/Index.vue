@@ -80,12 +80,12 @@ const cancelModal = () => {
 </script>
 
 <template>
-    <layout>
+
         <heading />
-        <main>
             <aside-menu />
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <main class="pl-[298px] bg-white min-h-full overflow-hidden">
+            <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+               
                     <div class="flex items-center justify-between">
                         <h2 class="text-3xl text-base-90">Add-ons</h2>
                         <Button
@@ -98,7 +98,7 @@ const cancelModal = () => {
                             Add New Add-ons
                         </Button>
                     </div>
-                    <div class="border-b mt-8 mb-9 border-base-30" ></div>
+                    <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>
                     <div class="" v-if="loading">
                         <TableLoader />
                     </div>
@@ -239,7 +239,7 @@ const cancelModal = () => {
                             </table>
                         </div>
                     </template>
-                </div>
+            
             </section>
             <transition
                 enter-active-class="transition ease-out duration-100"
@@ -256,5 +256,5 @@ const cancelModal = () => {
                 />
             </transition>
         </main>
-    </layout>
+
 </template>

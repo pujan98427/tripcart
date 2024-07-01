@@ -145,7 +145,7 @@ function checkSelected(id: number) {
                        type="radio" value="library"
                        @change="handleTabChange" />
                 <label class="block pb-3.5 cursor-pointer text-sm font-semibold border-b-2 text-base-50 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-100 transition-all duration-300 w-full text-center ease-in-out px-1" for="galleryLibrary">
-                    Media Library
+                    Media Library 
                 </label>
             </span>
                 <span class="">
@@ -154,7 +154,7 @@ function checkSelected(id: number) {
                        class="hidden peer" type="radio" value="upload"
                        @change="handleTabChange" />
                 <label class="block pb-3.5 cursor-pointer text-sm font-semibold text-base-50 border-b-2 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-100 transition-all duration-300 w-full text-center ease-in-out px-6" for="galleryUpload">
-                    Upload Files
+                    Upload Files 
                 </label>
             </span>
             </div>
@@ -180,12 +180,11 @@ function checkSelected(id: number) {
                                                    type="radio" />
                                             <label :for="image.id.toString()"
                                                    class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0 z-[1]"
-                                                   :class="clickedImage == image.id ? 'border-primary-80 border-[5px] ' : 'dfgdfg'"></label>
+                                                   :class="clickedImage == image.id ? 'border-primary-80 border-[5px] ' : ''"></label>
                                         </div>
 
                                         <div v-else>
                                             <input
-
                                                 :id="image.id.toString()"
                                                 :checked="checkSelected(image.id)"
                                                 :value="image"
@@ -218,7 +217,7 @@ function checkSelected(id: number) {
             <div v-if="galleryDirective.selectedOption === 'upload'" class="">
                 <upload-form :select-multiple="props.selectMultiple" @file-uploaded="imageUploadCallback"/>
             </div>
-            <div class="fixed w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16">
+            <div class="fixed w-full left-[25px] bottom-4 max-w-[calc(100%_-_43px)] mx-auto bg-white rounded-b-2xl py-6 text-right  border-t border-base-30 pr-16 z-10">
                 <span class="mr-2" v-if="selectMultiple && selectedImages.length > 0">{{ selectedImages.length }} image/s selected</span>
                 <span class="mr-2" v-else-if="!selectMultiple && selectedImage">1 image selected</span>
                 <Button v-if="!selectMultiple" :disabled="!selectedImage" classes="py-[7px] px-6 inline-flex" @click.prevent="selectThisImage()">

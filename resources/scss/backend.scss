@@ -262,7 +262,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     display: inline-flex;
     font-size: inherit !important;
 
-    @apply gap-1 font-medium hover:bg-primary-100;
+    @apply gap-1  hover:bg-primary-100;
 
     &:hover {
         .vs__deselect {
@@ -301,7 +301,8 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 
     li {
         @apply font-medium  p-4;
-        font-size: inherit !important;
+        font-size: 14px !important;
+        white-space: wrap;
 
         &:not(:last-child) {
             @apply border-b border-base-20;

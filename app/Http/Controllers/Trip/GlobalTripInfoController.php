@@ -64,10 +64,23 @@ class GlobalTripInfoController extends Controller
             'activities',
             'difficulty',
         ];
-        if ($info = CustomTripInfo::whereSlug($slug)->whereUserId(auth()->user()->id)->where('agency_id', userAgency('id'))->whereNotIn('slug', $const_infos)->first()) {
-            $info->delete();
-            return ApiResponse::created('Deleted successfully', Response::HTTP_OK);
+
+        $customTripInfo = CustomTripInfo::with('tripinfo')
+            ->whereSlug($slug)
+            ->where('agency_id', userAgency('id'))
+            ->whereNotIn('slug', $const_infos)
+            ->first();
+
+        if ($customTripInfo) {
+            if ($customTripInfo->tripinfo) {
+                return ApiResponse::error([], 'Cannot delete because TripInfo exists.', Response::HTTP_UNPROCESSABLE_ENTITY);
+            } else {
+                $customTripInfo->delete();
+                return ApiResponse::created('Deleted successfully', Response::HTTP_OK);
+            }
         }
+
         return ApiResponse::error([], 'Info Not Found', Response::HTTP_NOT_FOUND);
     }
+
 }

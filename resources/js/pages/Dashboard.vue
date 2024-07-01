@@ -262,7 +262,7 @@ async function handleDateFilter(date, type) {
                                         v-model="bookingDate"
                                         placeholder="Select dates"
                                         :enable-time-picker="false"
-                                        class="w-full max-w-[300px]"
+                                        class="w-full max-w-[300px] [--dp-font-size:14px;]"
                                         format="yyyy-MM-dd"
                                         range
                                         utc
@@ -514,7 +514,8 @@ async function handleDateFilter(date, type) {
                                         </tbody>
                                     </table>
                                     <p
-                                        class="text-center p-5 border-t border-base-30"
+                                      v-if="records && records.upcoming_departures && records.upcoming_departures.length > 0"
+                                      class="text-center p-5 border-t border-base-30"
                                     >
                                         <router-link
                                             :to="{ name: 'booking-report' }"
@@ -523,6 +524,9 @@ async function handleDateFilter(date, type) {
                                             View All
                                         </router-link>
                                     </p>
+                                  <p v-else class="text-center p-5 border-t border-base-30">
+                                    No booking data available.
+                                  </p>
                                 </div>
                             </div>
 
@@ -666,16 +670,20 @@ async function handleDateFilter(date, type) {
                                         </template>
                                         </tbody>
                                     </table>
-                                    <p
-                                        class="text-center p-5 border-t border-base-30"
+                                  <p
+                                    v-if="records.recent_bookings.length > 0"
+                                    class="text-center p-5 border-t border-base-30"
+                                  >
+                                    <router-link
+                                      :to="{ name: 'booking-report' }"
+                                      class="text-primary-100 text-sm font-medium"
                                     >
-                                        <router-link
-                                            :to="{ name: 'booking-report' }"
-                                            class="text-primary-100 text-sm font-medium"
-                                        >
-                                            View All
-                                        </router-link>
-                                    </p>
+                                      View All
+                                    </router-link>
+                                  </p>
+                                  <p v-else class="text-center p-5 border-t border-base-30">
+                                    No booking data available.
+                                  </p>
                                 </div>
                             </div>
                         </div>

@@ -31,11 +31,14 @@ class FeatureController extends Controller
         }
 
         if($request->has('redirection') || $request->has('custom_script') || $request->has('custom_css') || $request->has('reCaptcha')){
+
             $agency?->feature()->updateOrCreate([
                 'agency_id' => $agency->id,
                         ], [
                 'user_id' => auth()->id(),
             ]);
+
+
         }
 
         // For redirection
@@ -60,7 +63,7 @@ class FeatureController extends Controller
             }
             if(!$isFromUrlValid){
                 return response()->json([
-                    'message' => "Invalid redirection from url"
+                    'errors' => ['redirection.from' => ["Invalid redirection from url"]]
                 ], 422);
             }
             auth()->user()->feature->redirections()->updateOrCreate([

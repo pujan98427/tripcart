@@ -32,11 +32,13 @@ import { getSeoData } from "@/services/seo";
 import Modal from "@/components/Modal.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import Input from "@/components/Input.vue";
+import EyeSvg from "@/svgs/EyeSvg.vue";
 
 const toast = createToaster();
 const destinations = ref<Array<any>>([]);
 const totalDestinations = ref<Number>(0);
 const loading = ref(true);
+const fetchedSeoData = ref(false);
 const show_delete_modal = ref(false);
 const deleteSlug = ref("");
 const selectedAll = ref(false);
@@ -46,9 +48,9 @@ const router = useRouter();
 
 
 onMounted(() => {
+  fetchSeo();
   fetchDestinations();
   // accountStore.dispatchGetAgencyProfile();
-  fetchSeo();
 });
 const debounceFn = useDebounceFn(() => {
   fetchDestinations();
@@ -223,8 +225,10 @@ const fetchSeo = async (): void => {
         seoData.value[key] = value;
       }
     }
+    fetchedSeoData.value = true;
     // seoData.value = response.data.data;
   } catch (error) {
+    fetchedSeoData.value = false;
     console.log(error);
   }
 };
@@ -335,7 +339,7 @@ const saveNote = (note) => {
         <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
           <div
             class="flex items-center justify-between"
-            v-if="destinations"
+            v-if="destinations && fetchedSeoData"
           >
             <div class="flex items-center gap-4 flex-1">
               <div class="flex items-center4">
@@ -388,7 +392,7 @@ const saveNote = (note) => {
                 <thead class="w-full">
                 <tr class="rounded-t-2xl bg-base-10">
                   <th
-                    class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-xs"
+                    class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
                   >
                                             <span
                                               class="inline-flex items-center"
@@ -415,24 +419,24 @@ const saveNote = (note) => {
                                             </span>
                   </th>
                   <th
-                    class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                    class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
                   >
                     Description
                   </th>
 
                   <th
-                    class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-xs"
+                    class="px-6 py-3 border-b max-w-[461px] text-center border-base-20 text-base-70 font-medium text-sm"
                   >
                     Status
                   </th>
 
                   <th
-                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs text-center"
+                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
                   >
                     Trip
                   </th>
                   <th
-                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-xs"
+                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
                   >
                     Actions
                   </th>
@@ -449,7 +453,7 @@ const saveNote = (note) => {
                                         class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                   >
                     <td
-                      class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                      class="px-6 py-4 w-[200px] md:w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
                     >
                                                 <span
                                                   class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
@@ -478,27 +482,35 @@ const saveNote = (note) => {
                                                         ></label>
                                                     </span>
                                                 </span>
+                                                <div
+                                                    class="flex items-center pl-8"
+                                                >
                       <span
-                        class="align-middle pl-8 inline-block mr-3"
+                        class="align-middle basis-10 inline-block mr-3"
+                          v-if="destination.image"
                       >
                                                     <img
-                                                      v-if="destination.image"
+                                                    
                                                       :src="destination.image"
                                                       alt="Destination image"
                                                       class="w-10 h-10 object-cover rounded-lg"
                                                     />
-
+                                                    </span>
+                                                    <span
+                                                        class="align-middle basis-10 inline-block mr-3"
+                                                        v-else
+                                                    >
                                                     <PlaceholderSvg
-                                                      v-else
+                                                     
                                                       class="w-10 h-10 rounded-lg"
                                                     />
                                                 </span>
 
                       <span
-                        class="align-middle inline-block overflow-hidden"
+                        class="align-middle inline-block overflow-hidden flex-1"
                       >
                                                     <router-link
-                                                      class="line-clamp-1 hover:text-primary-100"
+                                                      class="line-clamp-2 hover:text-primary-100"
                                                       :to="{
                                                             name: 'update-destination',
                                                             params: {
@@ -513,9 +525,10 @@ const saveNote = (note) => {
                                                       }}{{ destination.name }}
                                                     </router-link>
                                                 </span>
+                                                </div>
                     </td>
 
-                    <td class="px-6 py-4 text-sm">
+                    <td class="px-6 py-4 text-sm w-[200px] md:w-[400px]">
                                                 <span class="line-clamp-2">
                                                     <editorjs-render
                                                       v-if="
@@ -538,7 +551,7 @@ const saveNote = (note) => {
                                                 </span>
                     </td>
 
-                    <td class="px-6 py-4 text-sm">
+                    <td class="px-6 py-4 ">
                                                 <span
                                                   class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
                                                   :class="
@@ -558,7 +571,7 @@ const saveNote = (note) => {
                     </td>
 
                     <td
-                      class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]"
+                      class="px-6 py-4 text-sm text-center w-[100px]"
                     >
                       {{
                         destination.trips_count > 0
@@ -570,6 +583,21 @@ const saveNote = (note) => {
                       class="px-6 py-4 whitespace-nowrap"
                     >
                                                 <span class="space-x-6">
+                                                  <a
+                                                    :href="`${authStore.user.agency_domain}/${seoData.destination ?? ''}/${destination.slug}`"
+                                                    target="_blank"
+                                                    class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
+                                                  >
+                                                        <EyeSvg />
+                                                        <span
+                                                          class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        >
+                                                            <span
+                                                              class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            ></span>
+                                                            Preview
+                                                        </span>
+                                                    </a>
                                                     <router-link
                                                       class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                       :to="{
@@ -658,7 +686,7 @@ const saveNote = (note) => {
           </template>
         </div>
         <PageSeoSetting
-          v-if="destinationSeo"
+          v-if="destinationSeo && accountStore.companyProfile.id"
           :description="seoData.description"
           :agency-id="accountStore.companyProfile.id"
           :seoSelectedImage="seoSelectedImage"

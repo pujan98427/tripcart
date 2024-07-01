@@ -14,8 +14,8 @@ class Footer extends Component
     public $paymentGateways = [];
     public $showPaymentGateways = true;
     public $style_settings = null;
-    public $backgroundColor = 'rgb(16, 31, 55)';
-    public $textColor = 'rgb(255, 255, 255)';
+    public $backgroundColor = '16, 16, 17';
+    public $textColor = '255, 255, 255';
 
     public function mount(): void
     {
@@ -37,8 +37,8 @@ class Footer extends Component
         $this->paymentGateways = agencyPaymentMethods();
         $this->showPaymentGateways = $this->paymentGateways?true:false;
         //convert background color from hex to rgb
-        $this->backgroundColor = $this->style_settings?$this->hexToRgb($this->style_settings[0]->value):'rgb(48, 55, 79)';
-        $this->textColor = $this->style_settings?$this->hexToRgb($this->style_settings[1]->value):'rgb(255, 255, 255)';
+        $this->backgroundColor = $this->style_settings?$this->hexToRgb($this->style_settings[0]->value):'16, 16, 17';
+        $this->textColor = $this->style_settings?$this->hexToRgb($this->style_settings[1]->value):'255, 255, 255';
     }
 
     public function render()

@@ -18,7 +18,7 @@
                     </div>
                     <div class="mt-4">
                         Next Steps: <br>
-                        <ul>
+                        <ul class="font-semibold">
                             <li>Log In to Your Account: <a href="{{ $dashboardUrl ?? '#' }}">Click here to login</a></li>
                             <li>Explore Your Dashboard: Get familiar with the tools and features available.</li>
                             <li>Start Building: Start adding your tours and begin customising your website.</li>

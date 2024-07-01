@@ -14,8 +14,8 @@ class MidFooter extends Component
     public $style_settings;
     public $pageToRender;
     public $componentIndex;
-    public $footerTextColor;
-    public $footerBgColor;
+    public $footerTextColor = '255, 255, 255';
+    public $footerBgColor = '16, 16, 17';
     public $logoMaxWidth;
     public $showLogo;
     public $siteLogo;
@@ -62,8 +62,8 @@ class MidFooter extends Component
         $this->style_settings = $settings?$settings[1]->style_settings:null;
         $this->componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock? $userPageBlock->id:'108812')));
         if ($this->style_settings) {
-            $this->footerTextColor= $this->style_settings[1] && $this->style_settings[1]->value ?$this->hexToRgb($this->style_settings[1]->value):'rgb(255,255,255)';
-            $this->footerBgColor= $this->style_settings[0] && $this->style_settings[0]->value ?$this->hexToRgb($this->style_settings[0]->value):'rgb(16,31,55)';
+            $this->footerTextColor= $this->style_settings[1] && $this->style_settings[1]->value ?$this->hexToRgb($this->style_settings[1]->value):'255,255,255';
+            $this->footerBgColor= $this->style_settings[0] && $this->style_settings[0]->value ?$this->hexToRgb($this->style_settings[0]->value):'16, 16, 17';
         }
         if ($this->layout_settings) {
             $this->logoMaxWidth = $this->layout_settings && $this->layout_settings[2] && $this->layout_settings[2]->value?$this->layout_settings[2]->value.'px':'120px';

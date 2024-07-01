@@ -136,10 +136,7 @@ onMounted(() => {
 
 // generate slug from title and skip other characters than alphabets, numbers and hyphen
 const generateSlug = (title: string): string => {
-    return title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "");
+    return title.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-');
 };
 
 watch(
@@ -390,7 +387,10 @@ function fileSelected(file) {
 
 </script>
 <template>
-    <TableLoader v-if="!loaded"/>
+     <div class="max-w-[1127px] mt-16  mx-auto px-8" v-if="!loaded"   >
+        
+        <TableLoader/>
+    </div>
 
     <div v-else class="bg-white min-h-full">
         <select-file ref="pageCover" title="Featured Image" @file-selected="selectThisImage"/>

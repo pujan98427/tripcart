@@ -16,8 +16,8 @@ class TripResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $title = $this->name . ' - ' . $this->duration_value_day . ' ' . $this->duration_type . ($this->duration_value_day > 1 ? 's' : '');
-        $pricing = $this->prices()->where('is_default', 1)->first();
+        $title     = $this->name . ' - ' . $this->duration_value_day . ' ' . $this->duration_type . ($this->duration_value_day > 1 ? 's' : '');
+        $pricing   = $this->prices->where('is_default', 1)->first();
         $galleries = $this->getGalleryImages($this, $this->user_id);
 
         $groupDiscounts = [];
@@ -27,57 +27,57 @@ class TripResource extends JsonResource
                     return [
                         'min_person' => $groupDiscount->min_person,
                         'max_person' => $groupDiscount->max_person,
-                        'price' => $groupDiscount->price,
+                        'price'      => $groupDiscount->price,
                     ];
                 });
             });
         }
         return [
-            'title' => $title,
-            'description' => $this->description,
-            'itinerary_title' => $this->itinerary_title,
-            'itineraries' => $this->itineraries->map(function ($item) {
+            'title'             => $title,
+            'description'       => $this->description,
+            'itinerary_title'   => $this->itinerary_title,
+            'itineraries'       => $this->itineraries->load("meals")->map(function ($item) {
                 return [
-                    'id' => $item->id,
-                    'title' => $item->title,
-                    'day' => $item->day,
-                    'description' => $item->description ? $item->description : null,
-                    'images' => $item->galleries ? $item->galleries->take(3)->map(function ($gallery) {
+                    'id'            => $item->id,
+                    'title'         => $item->title,
+                    'day'           => $item->day,
+                    'description'   => $item->description ?: null,
+                    'images'        => $item->galleries ? $item->galleries->take(3)->map(function ($gallery) {
                         return [
-                            'id' => $gallery->id,
-                            'image' => $gallery->image ? GalleryService::getFullImagePathWithUser($gallery->image, $this->user_id) : null,
-                            'image_title' => $gallery->title,
+                            'id'            => $gallery->id,
+                            'image'         => $gallery->image ? GalleryService::getFullImagePathWithUser($gallery->image, $this->user_id) : null,
+                            'image_title'   => $gallery->title,
                             'image_caption' => $gallery->caption
                         ];
                     }) : null,
-                    'images_count' => $item->galleries->count(),
+                    'images_count'  => $item->galleries->count(),
                     'accommodation' => $item->accommodation,
-                    'meals' => $item->meals ? $item->meals->pluck('name') : null
+                    'meals'         => $item->meals ? $item->meals->pluck('name') : null
                 ];
             }),
-            'pricing' => [
-                'starting_price' => $pricing ? $pricing->crossed_price : null,
-                'discount_price' => $pricing ? $pricing->selling_price : null,
+            'pricing'           => [
+                'starting_price'      => $pricing ? $pricing->crossed_price : null,
+                'discount_price'      => $pricing ? $pricing->selling_price : null,
                 'discount_percentage' => $pricing && $pricing->crossed_price && $pricing->selling_price ? ceil(($pricing->crossed_price - $pricing->selling_price) / $pricing->crossed_price * 100) : 0
             ],
-            'includeExcludes' => $this->include_excludes ?
+            'includeExcludes'   => $this->include_excludes ?
                 ['includes_title' => $this->include_excludes->includes_title, 'includes_list' => $this->include_excludes->includes_list, 'excludes_list' => $this->include_excludes->excludes_list, 'excludes_title' => $this->include_excludes->excludes_title]
                 : null,
             'faq_section_title' => $this->faq_section_title,
-            'faqs' => $this->faqFormat($this->faqs),
-            'map' => $this->map ? [
-                'title' => $this->map->title,
-                'map_type' => $this->map->map_type,
-                'iframe' => $this->map->iframe,
-                'map_image' => $this->map->galleries()->first() ? GalleryService::getFullImagePathWithUser($this->map->galleries()->first()->image, $this->user_id) : null
+            'faqs'              => $this->faqFormat($this->faqs),
+            'map'               => $this->map ? [
+                'title'     => $this->map->title,
+                'map_type'  => $this->map->map_type,
+                'iframe'    => $this->map->iframe,
+                'map_image' => optional($this->map->galleries())->first() ? GalleryService::getFullImagePathWithUser($this->map->galleries()->first()->image, $this->user_id) : null
             ] : null,
-            'other_info' => $this->other_info,
-            'galleries' => $galleries,
-            'slide_galleries' => $galleries->slice(0, 5),
-            'duration_type'=>$this->duration_type,
-            'groupDiscounts'=>$groupDiscounts,
-            'cutOfDetail'=>$this->cutOfDetail,
-            'dates' => $pricing ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
+            'other_info'        => $this->other_info,
+            'galleries'         => $galleries,
+            'slide_galleries'   => $galleries->slice(0, 5),
+            'duration_type'     => $this->duration_type,
+            'groupDiscounts'    => $groupDiscounts,
+            'cutOfDetail'       => $this->cutOfDetail,
+            'dates'             => $pricing ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
                 ->setBufferTime($this->buffer_time)
                 ->setTripSlug($this->slug)
                 ->queryDomain($this->user_id)
@@ -86,60 +86,16 @@ class TripResource extends JsonResource
         ];
     }
 
-    public function faqFormat($faqs)
-    {
-        $formatted_faqs = [];
-        $is_last_item_child = false;
-        for ($i = 0; $i < count($faqs); $i++) {
-            if ($faqs[$i]->faq->type == 'faq') {
-                if ($i === 0) {
-                    array_push($formatted_faqs, [
-                        'title' => $faqs[$i]->faq->title,
-                        'description' => $faqs[$i]->faq->description ? $faqs[$i]->faq->description : null,
-                        'type' => $faqs[$i]->faq->type,
-                        'child' => []
-                    ]);
-                } else {
-                    if ($faqs[$i - 1]->faq->type == 'subtitle') {
-                        $is_last_item_child = true;
-                        array_push($formatted_faqs[array_key_last($formatted_faqs)]['child'], [
-                            'title' => $faqs[$i]->faq->title,
-                            'description' => $faqs[$i]->faq->description ? $faqs[$i]->faq->description : null,
-                            'type' => $faqs[$i]->faq->type,
-                        ]);
-                    } elseif ($is_last_item_child) {
-                        array_push($formatted_faqs[array_key_last($formatted_faqs)]['child'], [
-                            'title' => $faqs[$i]->faq->title,
-                            'description' => $faqs[$i]->faq->description ? $faqs[$i]->faq->description : null,
-                            'type' => $faqs[$i]->faq->type,
-                        ]);
-                    } else {
-                        array_push($formatted_faqs, [
-                            'title' => $faqs[$i]->faq->title,
-                            'description' => $faqs[$i]->faq->description ? $faqs[$i]->faq->description : null,
-                            'type' => $faqs[$i]->faq->type,
-                            'child' => []
-                        ]);
-                    }
-                }
-            } else {
-                array_push($formatted_faqs, [
-                    'title' => $faqs[$i]->faq->title,
-                    'description' => $faqs[$i]->faq->description ? $faqs[$i]->faq->description : null,
-                    'type' => $faqs[$i]->faq->type,
-                    'child' => []
-                ]);
-            }
-        }
-        return $formatted_faqs;
-    }
     public function getGalleryImages($trip, $user_id)
     {
-        $trip_gallery = $trip->galleries->map(function ($item) use ($user_id) {
+//        lazy load galleries and itineraries galleries
+        $trip->load('galleries', 'itineraries.galleries');
+
+        $trip_gallery      = $trip->galleries->map(function ($item) use ($user_id) {
             return [
-                'id' => $item->id,
-                'image' => $item->image ? GalleryService::getFullImagePathWithUser($item->image, $user_id) : null,
-                'image_title' => $item->title,
+                'id'            => $item->id,
+                'image'         => $item->image ? GalleryService::getFullImagePathWithUser($item->image, $user_id) : null,
+                'image_title'   => $item->title,
                 'image_caption' => $item->caption
             ];
         });
@@ -147,18 +103,66 @@ class TripResource extends JsonResource
         foreach ($trip->itineraries as $itinerary) {
             foreach ($itinerary->galleries as $gallery) {
                 $itinerary_gallery->push([
-                    'id' => $gallery->id,
-                    'image' => $gallery->image ? GalleryService::getFullImagePathWithUser($gallery->image, $user_id) : null,
-                    'image_title' => $gallery->title,
+                    'id'            => $gallery->id,
+                    'image'         => $gallery->image ? GalleryService::getFullImagePathWithUser($gallery->image, $user_id) : null,
+                    'image_title'   => $gallery->title,
                     'image_caption' => $gallery->caption
                 ]);
             }
         }
         if (count($trip_gallery)) {
             $galleries = $trip_gallery->merge($itinerary_gallery);
-        }else{
+        } else {
             $galleries = $itinerary_gallery;
         }
         return $galleries->unique();
+    }
+
+    public function faqFormat($faqs)
+    {
+        $formatted_faqs     = [];
+        $is_last_item_child = false;
+        for ($i = 0; $i < count($faqs); $i++) {
+            if ($faqs[$i]->faq->type == 'faq') {
+                if ($i === 0) {
+                    $formatted_faqs[] = [
+                        'title'       => $faqs[$i]->faq->title,
+                        'description' => $faqs[$i]->faq->description ?: null,
+                        'type'        => $faqs[$i]->faq->type,
+                        'child'       => []
+                    ];
+                } else {
+                    if ($faqs[$i - 1]->faq->type == 'subtitle') {
+                        $is_last_item_child                                         = true;
+                        $formatted_faqs[array_key_last($formatted_faqs)]['child'][] = [
+                            'title'       => $faqs[$i]->faq->title,
+                            'description' => $faqs[$i]->faq->description ?: null,
+                            'type'        => $faqs[$i]->faq->type,
+                        ];
+                    } elseif ($is_last_item_child) {
+                        $formatted_faqs[array_key_last($formatted_faqs)]['child'][] = [
+                            'title'       => $faqs[$i]->faq->title,
+                            'description' => $faqs[$i]->faq->description ?: null,
+                            'type'        => $faqs[$i]->faq->type,
+                        ];
+                    } else {
+                        $formatted_faqs[] = [
+                            'title'       => $faqs[$i]->faq->title,
+                            'description' => $faqs[$i]->faq->description ?: null,
+                            'type'        => $faqs[$i]->faq->type,
+                            'child'       => []
+                        ];
+                    }
+                }
+            } else {
+                $formatted_faqs[] = [
+                    'title'       => $faqs[$i]->faq->title,
+                    'description' => $faqs[$i]->faq->description ?: null,
+                    'type'        => $faqs[$i]->faq->type,
+                    'child'       => []
+                ];
+            }
+        }
+        return $formatted_faqs;
     }
 }

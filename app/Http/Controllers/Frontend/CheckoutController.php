@@ -44,7 +44,9 @@ class CheckoutController extends Controller
             return abort(404, 'please provide query string to get');
         }
 
-        $paymentGateways = $this->credentialService->getPaymentGateways($agency->domain);
+        $defaultConsent = $this->credentialService->defaultConsent();
+        $payment_gateway_id = $defaultConsent?$defaultConsent->payment_gateway_id:0;
+        $paymentGateways = $this->credentialService->paymentGatewaysWithDefaultTop($payment_gateway_id);
 
         $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
             ->where('slug', $request->query('trip'))
@@ -98,7 +100,7 @@ class CheckoutController extends Controller
         $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
         $navigations = agency()->navigationMenuProvider();
 
-        return view('frontend.checkout', compact('paymentGateways', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations'));
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations'));
     }
 
     public function store(StoreBookingRequest $request)

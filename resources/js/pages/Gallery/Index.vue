@@ -169,16 +169,17 @@ watch(
 
 </script>
 <template>
-    <layout>
+
         <heading />
-        <main>
+        
             <aside-menu />
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <main class="pl-[298px] bg-white min-h-full overflow-hidden">
+            <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+               
                     <div class="flex items-center justify-between">
-                        <h2 class="text-3xl text-base-90 pr-2">
+                        <h2 class="text-3xl text-base-90 ">
                             Files
-                            <span class="inline-block text-xs font-medium px-3 py-0.5 text-primary-100 rounded-2xl capitalize bg-primary-10">{{ store.galleryImages.length }} files</span>
+                            
                         </h2>
                         <div class="">
                             <Button class="inline-flex items-center text-sm font-semibold gap-2 py-[11px] px-6" @click="toggleMediaUpload">
@@ -187,29 +188,32 @@ watch(
                             </Button>
                         </div>
                     </div>
-
-                    <div class="border-b border-base-30 mt-6 mb-4"></div>
-                    <div class="flex items-center justify-between">
-                        <div class="flex items-center gap-3">
+                    <div class="border-t border-base-30 mt-6 mb-4 mx-[calc(50%_-_50vw)] w-screen "></div>
+                    <div class=" transition-all duration-300 ease-in-out" :class="mediaLayout.grid ? 'flex items-center justify-between':''">
+                        <div class="flex items-center gap-3" :class="mediaLayout.grid ? '':'justify-between'">
                             <SearchField class="lg:!w-[320px]" v-model="gallery_search" />
-                            <Button :outline="true"
-                                    class="w-11 h-11 !p-0 flex items-center justify-center !bg-white hover:!text-primary-100"
-                                    :class="mediaLayout.list? 'text-primary-100 border-primary-100' : ''"
-                                    @click="handleListLayout">
-                                <ListSvg />
-                            </Button>
-                            <Button
-                                :outline="true"
-                                class="w-11 h-11 !p-0 flex items-center justify-center !bg-white hover:!text-primary-100"
-                                :class="mediaLayout.grid ? 'text-primary-100 border-primary-100' : ''"
-                                @click="handleGridLayout">
-                                <GridSvg />
-                            </Button>
+                            <div class="flex items-center gap-3">
+                                    <Button :outline="true"
+                                            class="w-11 h-11 !p-0 flex items-center justify-center !bg-white hover:!text-primary-100"
+                                            :class="mediaLayout.list? 'text-primary-100 border-primary-100' : ''"
+                                            @click="handleListLayout">
+                                        <ListSvg />
+                                    </Button>
+                                    <Button
+                                        :outline="true"
+                                        class="w-11 h-11 !p-0 flex items-center justify-center !bg-white hover:!text-primary-100"
+                                        :class="mediaLayout.grid ? 'text-primary-100 border-primary-100' : ''"
+                                        @click="handleGridLayout">
+                                        <GridSvg />
+                                    </Button>
+    
+                                </div>
+                            
                         </div>
-                        <div class="flex items-center gap-3">
+                        <div class="flex items-center gap-3"  v-if="mediaLayout.grid">
                             <Button
                                 :outline="true"
-                                v-if="mediaLayout.grid"
+                              
                                 class="py-[11px] px-5 text-sm min-w-[124px] !inline-block"
                                 :class="mediaLayout.bulkSelect ? 'bg-primary-100 border-primary-100 text-white' : ''"
                                 @click="handleMediaBulk">
@@ -260,7 +264,7 @@ watch(
                                 <tbody class="w-full">
                                 <template v-for="(image, key) in galleryImages">
                                     <tr class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0">
-                                        <td class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle">
+                                        <td class="px-6 py-4 md:w-[500px] relative font-medium text-sm text-base-100 text-left align-middle">
                                             <span class="mr-3 inline-block absolute top-2/4 -translate-y-2/4">
                                                 <span class="inline-flex items-center">
                                                     <input class="hidden simple-checkbox"
@@ -271,15 +275,19 @@ watch(
                                                     <label class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer" :for="image.id + '-' +key"></label>
                                                     </span>
                                                 </span>
-                                            <span class="align-middle pl-8 inline-block mr-3">
-                                                <img :alt="image.alt_text" v-lazy="{ src: image.path}" class="w-10 h-10 rounded-full"  />
-                                            </span>
+                                                <div class="flex  gap-3 items-center pl-8">
+                                                        <figure class="w-10 h-10  rounded-full  align-middle">
+                                                            <img :alt="image.alt_text" v-lazy="{ src: image.path}" class=" object-cover aspect-[1] object-center rounded-full"  />
+                                                        </figure>
+                                                    <span class="align-middle inline-block overflow-hidden flex-1">
+                                                        <span @click="toggleModalGallery(image)" class="line-clamp-2 hover:text-primary-100 cursor-pointer">
+                                                            {{ image.title }}
+                                                        </span>
+                                                    </span>
 
-                                            <span class="align-middle inline-block overflow-hidden">
-                                                <span @click="toggleModalGallery(image)" class="line-clamp-1 hover:text-primary-100 cursor-pointer">
-                                                    {{ image.title }}
-                                                </span>
-                                            </span>
+                                                </div>
+
+                                            
                                         </td>
 
                                         <td class="px-6 py-4 text-sm">
@@ -372,7 +380,7 @@ watch(
                         </div>
                     </template>
 
-                </div>
+               
 
                 <template v-for="(errors, index, position) in ImageValidationErrors">
                     <transition enter-active-class="transition ease-out duration-100"
@@ -423,7 +431,7 @@ watch(
                 </transition>
             </section>
         </main>
-    </layout>
+
 </template>
 <style scoped>
 .pulse-primary {

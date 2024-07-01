@@ -207,7 +207,7 @@ class TripController extends Controller
             'durations' => collect(DurationType::cases())->map(function ($duration) {
                 return [
 //                   added suffix 's' in the duration dropdown of TripGeneralSettings
-                    'title' => $duration->name . 's',
+                    'title' => $duration->name . '(s)',
                     'slug' => $duration->value,
                 ];
             })

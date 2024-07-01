@@ -12,7 +12,10 @@
 
     @foreach ($finalMenu as $menuName)
     <li>
-        <a href="#{{ $menuName['id'] }}" class="tripNav-item border-b-2 px-1 max-[767px]:pt-2 pb-2 inline-block font-semibold text-[rgb(var(--base-color-50))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] border-white  {{ $menuName['id'] === $currentSection ? 'active' : '' }}">
+        <a href="#{{ $menuName['id'] }}" class="tripNav-item border-b-2 px-1 max-[767px]:pt-2 pb-2 inline-block font-semibold text-[rgb(var(--base-color-50))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] border-white  {{ $menuName['id'] === $currentSection ? 'active' : '' }}"
+         aria-label="{{ $menuName['name'] }}"
+        
+        >
             {{ $menuName['name'] }}
         </a>
     </li>
