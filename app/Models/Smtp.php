@@ -11,6 +11,7 @@ class Smtp extends Model
 
     protected $fillable = [
         'user_id',
+        'agency_id',
         'host',
         'port',
         'username',

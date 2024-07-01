@@ -11,6 +11,7 @@ class Sendgrid extends Model
 
     protected $fillable = [
         'user_id',
+        'agency_id',
         'api_key',
     ];
 

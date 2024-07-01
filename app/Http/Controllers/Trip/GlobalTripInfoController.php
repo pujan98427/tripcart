@@ -19,7 +19,7 @@ class GlobalTripInfoController extends Controller
      */
     public function index()
     {
-        $tripinfos = CustomTripInfo::where('user_id', auth()->user()->id)->get();
+        $tripinfos = CustomTripInfo::where('agency_id', userAgency('id'))->get();
         return ApiResponse::successObject(GlobalTripInfoResource::collection($tripinfos), 'Trip Info loaded');
     }
 
@@ -32,14 +32,15 @@ class GlobalTripInfoController extends Controller
         foreach ($infos['infos'] as $key => $info) {
             $info = CustomTripInfo::updateOrCreate([
                 'slug' => $info['slug'],
-                'user_id' => auth()->user()->id,
+                'agency_id' => userAgency('id')
             ], [
                 'name' => $info['name'],
                 'slug' => $info['slug'] ?: Str::slug($info['name']),
                 'order' => $key,
                 'icon' => $info['icon'],
                 'status' => $info['status'],
-                'user_id' => auth()->user()->id
+                'user_id' => auth()->id(),
+                'agency_id' => userAgency('id')
             ]);
         }
     }
@@ -66,7 +67,7 @@ class GlobalTripInfoController extends Controller
 
         $customTripInfo = CustomTripInfo::with('tripinfo')
             ->whereSlug($slug)
-            ->whereUserId(auth()->user()->id)
+            ->where('agency_id', userAgency('id'))
             ->whereNotIn('slug', $const_infos)
             ->first();
 
