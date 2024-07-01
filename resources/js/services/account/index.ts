@@ -59,3 +59,7 @@ export async function fetchAgencyUsages()
 {
     return await Api().post("/auth/agency-usages");
 }
+export async function purgeCloudflareCache()
+{
+    return await Api().post("/purge-cache");
+}

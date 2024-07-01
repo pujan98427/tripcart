@@ -56,4 +56,15 @@ return [
     */
     'support_email' => env('SUPPORT_EMAIL', 'support@tripcart.com'),
     'feedback_url' => env('FEEDBACK_URL', 'https://feedback.tripcart.com'),
+    /**
+     * Cloudflare Credentials
+     */
+    'cloudflare' => [
+        'purge'=>[
+            'url' => env('CLOUDFLARE_PURGE_URL',''),
+            'email' => env('CLOUDFLARE_PURGE_EMAIL',''),
+            'key' => env('CLOUDFLARE_PURGE_KEY',''),
+            'token' => env('CLOUDFLARE_PURGE_TOKEN','')
+        ]
+    ]
 ];

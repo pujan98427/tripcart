@@ -189,12 +189,13 @@ async function fetchPages() {
 }
 </script>
 <template>
-    <layout>
+
         <Heading />
-        <main>
+
             <aside-menu />
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <main class="pl-[298px] bg-white min-h-full overflow-hidden">
+            <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+                <div class="">
                     <div class="flex items-center justify-between">
                         <h2
                             class="inline-flex text-3xl text-base-90 items-center gap-2"
@@ -219,7 +220,7 @@ async function fetchPages() {
                             </router-link>
                         </div>
                     </div>
-                    <div class="border-b border-base-30 my-6"></div>
+                    <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>
                     <div
                         class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden"
                     >
@@ -446,6 +447,6 @@ async function fetchPages() {
                 </div>
             </section>
         </main>
-    </layout>
+   
 </template>
 <style lang="scss" scoped></style>

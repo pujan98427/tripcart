@@ -106,6 +106,14 @@ export default [
                     title: "Usage",
                 },
             },
+            {
+                path: "/account/cache-settings",
+                name: "cache-settings",
+                component: importFromComponentDir("Components", "Cache"),
+                meta: {
+                    title: "Cache",
+                },
+            },
         ],
     },
 ];
