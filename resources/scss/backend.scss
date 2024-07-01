@@ -104,9 +104,10 @@ code {
             0px 60px 50px -30px rgba(0, 0, 0, 0.2));
 }
 
-#app {
-    @apply min-h-full h-full;
-}
+// #app {
+//     min-height: 100%;
+//     height: 100%;
+// }
 
 // input type color reset value
 input[type="color"]::-webkit-color-swatch-wrapper {
