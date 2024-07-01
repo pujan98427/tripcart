@@ -18,7 +18,7 @@ class FaqController extends Controller
     {
         $trip = Trip::with('faqs')
             ->where('slug', $slug)
-            ->where('user_id', auth()->id())
+            ->where('agency_id', userAgency('id'))
             ->where('initial_factory', 0)
             ->first(['id', 'faq_section_title']);
 
@@ -43,7 +43,7 @@ class FaqController extends Controller
     public function store(string $slug, FaqRequest $request): JsonResponse
     {
         $trip = Trip::where('slug', $slug)
-            ->where('user_id', auth()->id())
+            ->where('agency_id', userAgency('id'))
             ->first();
 
         if (!$trip) {
@@ -65,8 +65,9 @@ class FaqController extends Controller
                 $persistedFaq = Faq::create([
                     'title' => $faq['title'],
                     'description' => in_array($faq['description'], [null, '']) ? null : json_encode($faq['description']),
+                    'agency_id' => userAgency('id'),
                     'type' => $faq['type'],
-                    'user_id' => auth()->id()
+                    'user_id' => auth()->id(),
                 ]);
 
                 TripFaq::create([

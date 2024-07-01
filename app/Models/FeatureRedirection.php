@@ -24,7 +24,7 @@ class FeatureRedirection extends Model
     {
         $redirection = FeatureRedirection::query()
                         ->where('feature_id', auth()->user()->feature->id)
-                        ->where('agency_id', auth()->user()->agency_id);
+                        ->where('agency_id', userAgency('id'));
 
         return app(Pipeline::class)
             ->send($redirection)

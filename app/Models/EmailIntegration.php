@@ -11,6 +11,7 @@ class EmailIntegration extends Model
 
     protected $fillable = [
         'user_id',
+        'agency_id',
         'integration_type',
         'sender_name',
         'sender_email',

@@ -19,7 +19,7 @@ class DashboardController extends Controller
 //            bookings
             $bookings = Booking::query()
                 ->whereHas("user", function ($query) {
-                    $query->where("agency_id", auth()->user()->agency_id);
+                    $query->where("agency_id", userAgency('id'));
                 })->get();
             $last_month_bookings = $this->filterBookings($bookings, now()->subMonth()->startOfMonth(), now()->subMonth()->endOfMonth());
             $current_month_bookings = $this->filterBookings($bookings, now()->startOfMonth(), now()->endOfMonth());
@@ -132,7 +132,7 @@ class DashboardController extends Controller
     public function getDashboardBookingsRevenues($period, Collection $bookings = null): array
     {
         $bookings = $bookings ?? Booking::whereHas("user", function ($query) {
-            $query->where("agency_id", auth()->user()->agency_id);
+            $query->where("agency_id", userAgency('id'));
         })->get();
 
         $timeFrame = "month";

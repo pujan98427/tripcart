@@ -19,7 +19,7 @@ class GlobalTripInfoController extends Controller
      */
     public function index()
     {
-        $tripinfos = CustomTripInfo::where('user_id', auth()->user()->id)->get();
+        $tripinfos = CustomTripInfo::where('agency_id', userAgency('id'))->get();
         return ApiResponse::successObject(GlobalTripInfoResource::collection($tripinfos), 'Trip Info loaded');
     }
 
@@ -28,23 +28,19 @@ class GlobalTripInfoController extends Controller
      */
     public function store(GlobalInfoRequest $request)
     {
-        try {
-            $infos = $request->validated();
-            foreach ($infos['infos'] as $key => $info) {
-                $slug = $info['slug'] ?: Str::slug($info['name']);
-                $info = CustomTripInfo::updateOrCreate([
-                    'slug' => $slug,
-                    'user_id' => auth()->user()->id,
-                ], [
-                    'name' => $info['name'],
-                    'order' => $key,
-                    'icon' => $info['icon'],
-                    'status' => $info['status'],
-                ]);
-            }
-            return ApiResponse::created('Saved successfully !', Response::HTTP_OK);
-        } catch (\Exception $e) {
-            return ApiResponse::error([], $e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY);
+        $infos = $request->validated();
+        foreach ($infos['infos'] as $key => $info) {
+            $slug = $info['slug'] ?: Str::slug($info['name']);
+            $info = CustomTripInfo::updateOrCreate([
+                'slug' => $slug,
+                'agency_id' => userAgency('id')
+            ], [
+                'name' => $info['name'],
+                'order' => $key,
+                'icon' => $info['icon'],
+                'status' => $info['status'],
+                'user_id' => auth()->id()
+            ]);
         }
     }
     /**
@@ -70,7 +66,7 @@ class GlobalTripInfoController extends Controller
 
         $customTripInfo = CustomTripInfo::with('tripinfo')
             ->whereSlug($slug)
-            ->whereUserId(auth()->user()->id)
+            ->where('agency_id', userAgency('id'))
             ->whereNotIn('slug', $const_infos)
             ->first();
 

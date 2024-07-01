@@ -74,7 +74,6 @@ class PaymentController extends Controller
         $agency = agency();
 
         $booking = Booking::with(['travellers', 'bookkeepings' => fn($query) => $query->with('accountable')])
-            ->where('user_id', $agency->user_id)
             ->where('id', $paymentDetail->booking_id)
             ->first();
 
@@ -91,7 +90,6 @@ class PaymentController extends Controller
         });
 
         $trip = Trip::where('id', $booking->trip_id)
-            ->where('user_id', $booking->user_id)
             ->first(['duration_type', 'duration_value_day', 'name']);
 
         $endsOn = Carbon::parse($booking->starts_at);

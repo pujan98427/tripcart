@@ -36,6 +36,7 @@ class Trip extends Model
         'itinerary_title',
         'buffer_time',
         'user_id',
+        'agency_id',
         'faq_section_title',
         'difficulty_level_id',
         'other_info',
@@ -54,7 +55,7 @@ class Trip extends Model
 
     public static function filteredTripList()
     {
-        $trips = (new Trip())->getAllTrips()->where('user_id', auth()->id())->whereInitialFactory(false)->select(['id', 'name', 'slug', 'duration_type', 'duration_value_day', 'starting_date_time', 'age_range', 'is_active','is_published', 'description', 'created_at'])->latest();
+        $trips = (new Trip())->getAllTrips()->where('agency_id', userAgency('id'))->whereInitialFactory(false)->select(['id', 'name', 'slug', 'duration_type', 'duration_value_day', 'starting_date_time', 'age_range', 'is_active','is_published', 'description', 'created_at'])->latest();
         return app(Pipeline::class)
             ->send($trips)
             ->through([

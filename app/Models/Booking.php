@@ -36,7 +36,7 @@ class Booking extends Model
 
     public static function filteredBookingList()
     {
-        $bookings = (new Booking())->getAllBookings()->where('user_id', auth()->id())->withCount('travellers');
+        $bookings = (new Booking())->getAllBookings()->where("agency_id", userAgency('id'))->withCount('travellers');
         return app(Pipeline::class)
             ->send($bookings)
             ->through([
