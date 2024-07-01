@@ -341,20 +341,47 @@ onBeforeMount(() => {
 }
 
 .layout-submenu {
-   
-    
     max-height: 0 !important;
-    transition: all 300ms ease-in-out,padding 400ms ease-in-out;
-    padding-top: 0px ;
-    padding-bottom: 0px ;
+    padding-top: 0px;
+    padding-bottom: 0px;
+    opacity: 0;
+    visibility: hidden;
+    animation: heightFullToZero 300ms ease-in-out forwards;
+    transition:  max-height 300ms ease-in-out, opacity 300ms, visibility 0s linear 300ms;
 }
+
 .layout-submenu.open {
-  
-
     max-height: 1500px !important;
-    transition:all 300ms ease-in-out ,padding 400ms ease-in-out;
-    padding-top: 8px ;
-    padding-bottom: 8px ;
+    padding-top: 8px;
+    padding-bottom: 8px;
+    opacity: 1;
+    visibility: visible;
+    animation: heightZeroToFull 300ms ease-in-out forwards;
+    transition: max-height 300ms ease-in-out, opacity 300ms, visibility 0s;
+}
+@keyframes heightFullToZero {
+  from {
+    max-height: 1500px; /* Adjust this value as needed */
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
+  to {
+    max-height: 0;
+    padding-top: 0px;
+    padding-bottom: 0px;
+  }
+}
 
+@keyframes heightZeroToFull {
+  from {
+    max-height: 0;
+    padding-top: 0px;
+    padding-bottom: 0px;
+  }
+  to {
+    max-height: 1500px; /* Adjust this value as needed */
+    padding-top: 8px;
+    padding-bottom: 8px;
+  }
 }
 </style>
