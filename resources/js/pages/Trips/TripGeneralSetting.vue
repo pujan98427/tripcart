@@ -354,11 +354,7 @@ const updateTrip = async (payload:any): void => {
  */
 
 function generateSlug(name: string): string {
-    return name
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/[^a-z0-9-]/g, "");
+    return name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-');
 }
 
 const debouncedSlugGenerator = useDebounceFn(

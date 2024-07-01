@@ -136,10 +136,7 @@ onMounted(() => {
 
 // generate slug from title and skip other characters than alphabets, numbers and hyphen
 const generateSlug = (title: string): string => {
-    return title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "");
+    return title.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-');
 };
 
 watch(
