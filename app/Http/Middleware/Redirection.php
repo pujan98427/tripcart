@@ -51,11 +51,4 @@ class Redirection
 
         return $next($request);
     }
-
-    // Helper function to add query parameters to a URL
-    function add_url_query_params($url, $params)
-    {
-        $query = http_build_query($params);
-        return rtrim($url, '/') . (strpos($url, '?') === false ? '?' : '&') . $query;
-    }
 }
