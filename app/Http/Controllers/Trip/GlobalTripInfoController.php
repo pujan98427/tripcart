@@ -28,19 +28,23 @@ class GlobalTripInfoController extends Controller
      */
     public function store(GlobalInfoRequest $request)
     {
-        $infos = $request->validated();
-        foreach ($infos['infos'] as $key => $info) {
-            $info = CustomTripInfo::updateOrCreate([
-                'slug' => $info['slug'],
-                'user_id' => auth()->user()->id,
-            ], [
-                'name' => $info['name'],
-                'slug' => $info['slug'] ?: Str::slug($info['name']),
-                'order' => $key,
-                'icon' => $info['icon'],
-                'status' => $info['status'],
-                'user_id' => auth()->user()->id
-            ]);
+        try {
+            $infos = $request->validated();
+            foreach ($infos['infos'] as $key => $info) {
+                $slug = $info['slug'] ?: Str::slug($info['name']);
+                $info = CustomTripInfo::updateOrCreate([
+                    'slug' => $slug,
+                    'user_id' => auth()->user()->id,
+                ], [
+                    'name' => $info['name'],
+                    'order' => $key,
+                    'icon' => $info['icon'],
+                    'status' => $info['status'],
+                ]);
+            }
+            return ApiResponse::created('Saved successfully !', Response::HTTP_OK);
+        } catch (\Exception $e) {
+            return ApiResponse::error([], $e->getMessage(), Response::HTTP_UNPROCESSABLE_ENTITY);
         }
     }
     /**

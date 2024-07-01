@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Trip\CustomTripInfoRequest;
 use App\Http\Requests\Trip\TripInfoRequest;
 use App\Models\CustomTripInfo;
 use App\Models\Trip;
@@ -81,9 +82,10 @@ class TripInfoController extends Controller
             'icon' => 'nullable'
         ]);
         $order = auth()->user()->custom_trip_infos()->count();
-        $info = CustomTripInfo::create([
+        $info = CustomTripInfo::updateOrCreate([
             'slug' => Str::slug($request->name),
-            'user_id' => auth()->user()->id,
+            'user_id' => auth()->id()
+        ], [
             'name' => $request->name,
             'order' => $order,
             'icon' => $request->icon,
@@ -96,9 +98,6 @@ class TripInfoController extends Controller
                 'infoable_id' => $info->id,
                 'infoable_type' => CustomTripInfo::class,
             ], [
-                'trip_id' => $trip->id,
-                'infoable_id' => $info->id,
-                'infoable_type' => CustomTripInfo::class,
                 'order' => $order,
                 'value' => null,
             ]);
