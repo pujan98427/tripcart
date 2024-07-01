@@ -76,7 +76,7 @@ const updateImageInformation = (async () => {
                         <ValidationError v-if="ValidationErrors.caption" :errors="ValidationErrors.caption" />
                     </div>
                     <div class="text-right">
-                        <Button classes="py-[7px] px-6 inline-flex" type="submit"><spinner-svg1 class="mr-1 mt-0.5" v-if="submitting"/>Update</Button>
+                        <Button classes="py-[11px] px-6 inline-flex" type="submit"><spinner-svg1 class="mr-1 mt-0.5" v-if="submitting"/>Update</Button>
                     </div>
                 </div>
             </div>
