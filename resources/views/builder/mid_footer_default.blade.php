@@ -11,7 +11,7 @@
         {{ $style_settings[2]->value }}
     </style>
 @endif
-<div id="userBlockLayout-{{ $componentIndex }}" class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer relative">
+<div id="userBlockLayout-{{ $componentIndex }}" class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer ">
     @if ($layout_settings || $style_settings)
         <div class="container-1320 mx-auto">
             <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16">
@@ -87,7 +87,7 @@
                     <!-- //recommended -->
                     @if ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1] && $layout_settings[11]->fields[1]->features && count($layout_settings[11]->fields[1]->features) >0)
                         <div class="space-y-6 md:max-w-[429px]">
-                            <label for="" class="text-2xl font-semibold">{{ $layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0]?$layout_settings[11]->fields[0]->value:null }}:</label>
+                            <div for="" class="text-2xl font-semibold">{{ $layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0]?$layout_settings[11]->fields[0]->value:null }}:</div>
                             <livewire:footer.recommendations
                                 :recommendations="$layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1]?$layout_settings[11]->fields[1]->features:null"
                                 :imageSize="'basis-[110px]'"
@@ -97,7 +97,7 @@
                     <!-- Affiliated With: -->
                     @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features && count($layout_settings[10]->fields[1]->features) >0)
                         <div class="space-y-6 md:max-w-[223px]">
-                            <label for="" class="text-2xl font-semibold">{{ $layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0]?$layout_settings[10]->fields[0]->value:null }}:</label>
+                            <div for="" class="text-2xl font-semibold">{{ $layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0]?$layout_settings[10]->fields[0]->value:null }}:</div>
                             <livewire:footer.affiliations
                                 :affiliations="$layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1]?$layout_settings[10]->fields[1]->features:null"
                                 :imageSize="'basis-7'"
@@ -107,7 +107,7 @@
                     <!-- Follow Us: -->
                     @if ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[0] && $layout_settings[9]->fields[0]->value==true)
                         <div class="space-y-6">
-                            <label for="" class="text-2xl font-semibold">{{ $layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[1]? $layout_settings[9]->fields[1]->value :null }}:</label>
+                            <div for="" class="text-2xl font-semibold">{{ $layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[1]? $layout_settings[9]->fields[1]->value :null }}:</div>
                             <livewire:footer.followus
                                 :social_icons="$social_icons"
                                 :social_icon_urls="$social_icon_urls"

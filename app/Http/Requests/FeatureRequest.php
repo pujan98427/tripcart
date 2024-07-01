@@ -27,7 +27,8 @@ class FeatureRequest extends FormRequest
                 Rule::unique("feature_redirections", "from")
                     ->where(function ($query) use ($agency) {
                         $query->where("agency_id", $agency->id);
-                    }),
+                    })
+                    ->ignore($this->input('redirection.from'), 'from'),
                 function ($attribute, $value, $fail) use ($agency) {
                     // Custom validation for checking if the URL may cause a redirect loop
                     $urlExists = FeatureRedirection::where('agency_id', $agency->id)

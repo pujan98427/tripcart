@@ -27,7 +27,7 @@
                         <div class=" inline-flex items-center gap-6">
                             <span class="inline-flex items-center gap-2">
                                 @foreach ($post->postCategories as $category)
-                                    <a href="{{ route("category.index", ["slug" => $category->slug]) }}/" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">
+                                    <a href="{{ route("category.index", ["slug" => $category->slug]) }}/" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" aria-label="link">
                                         {{ $category->title }}
                                     </a>
                                 @endforeach
@@ -39,7 +39,7 @@
                         <p class="mt-2 text-lg">
                             {{ $post->short_description }}
                         </p>
-                        <a href="{{ route("page.show", ["slug" => $post->slug]) }}/" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group">
+                        <a href="{{ route("page.show", ["slug" => $post->slug]) }}/" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group" aria-label="link">
                             {{
                             $layout_settings &&
                             $layout_settings[3] &&

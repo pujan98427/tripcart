@@ -60,7 +60,7 @@
 
         </div>
         <div class="w-[min(calc(100%_-_32px),_873px)] mx-auto pt-8 pb-16 md:pt-14 md:pb-24">
-            <h1 class="text-6xl text-center">{{ $page_title ?? "Destination" }}</h1>
+            <h1 class="text-6xl text-center">{{ $page_title ?? "Destination" }}</h1> 
             @if($page_description)
                 <p class="text-center max-w-[864px] mx-auto mt-4">{{ $page_description }}</p>
             @endif
@@ -86,13 +86,13 @@
                     </figure>
                     <div class="absolute bottom-0 text-center left-0 right-0  ">
                         <div
-                                class="pb-8 rounded-b-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
+                                class="pb-8 px-4 rounded-b-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
                             <div
                                     class=" group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out">
-                                <h3 class="text-2xl text-[rgb(var(--white-color))]"><a
-                                            href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}"
+                                <h2 class="text-2xl text-[rgb(var(--white-color))]"><a
+                                            href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}"  aria-label="link"
                                             class="hover:text-[rgb(var(--primary-color-100))]">{{ $destination['name'] }}</a>
-                                </h3>
+                                </h2>
                                 @if ($destination['trips_count'] > 0)
                                     <p class=" text-[rgb(var(--white-color))] mt-2 text-lg">
                                         {{ $destination['trips_count'] }} tours
@@ -131,9 +131,9 @@
                         @endif
                     </figure>
                     <div class="group-hover:opacity-0  absolute top-6 z-10 left-6 duration-200 transition-all ease-in-out">
-                        <h3 class="text-xl text-[rgb(var(--white-color))]"><a href=""
+                        <h2 class="text-xl text-[rgb(var(--white-color))]"><a  href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}" 
                                                                               class="hover:text-[rgb(var(--primary-color-100))]">{{ $destination['name'] }}</a>
-                        </h3>
+                        </h2>
                         @if ($destination['trips_count'] > 0)
                             <p class=" text-[rgb(var(--white-color))] mt-2 text-lg">
                                 {{ $destination['trips_count'] }} tours
@@ -142,12 +142,12 @@
                     </div>
                     <div class="absolute bottom-0 text-center left-0 right-0  ">
                         <div
-                                class="pb-8 rounded-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
+                                class="pb-8 px-4 rounded-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
                             <div
                                     class=" group-hover:translate-y-0 opacity-0 group-hover:opacity-100 translate-y-full duration-300 transition-all ease-in-out">
-                                <h3 class="text-xl  text-[rgb(var(--white-color))]"><a href=""
+                                <h2 class="text-xl  text-[rgb(var(--white-color))]"><a href=""
                                                                                        class="hover:text-[rgb(var(--primary-color-100))]">{{ $destination['name'] }}</a>
-                                </h3>
+                                </h2>
                                 @if ($destination['trips_count'] > 0)
                                     <p class=" text-[rgb(var(--white-color))] mt-2 text-lg">
                                         {{ $destination['trips_count'] }} tours

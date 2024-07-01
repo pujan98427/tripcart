@@ -23,7 +23,7 @@
                             <h3 class="text-2xl mt-8">
                                 {{ $agency->title }}
                             </h3>
-                            <p class="text-base-70 mt-1">{{ $agency->address1}}</p>
+                            <p class="text-base-70 mt-1">{{ $agency->address1}}{{ $agency->address2?','.$agency->address2:'' }}</p>
                             <p class="text-base-70">
                                 {{ $agency->city?$agency->city.',' : ''}}
                                 {{ $agency->state }}
@@ -37,7 +37,7 @@
                         <figure class="">
                             <img
                                 class="ml-auto"
-                                src="images/travelLogo.svg"
+                                src="{{ asset('images/travelLogo.svg') }}"
                                 alt=""
                             />
                         </figure>
@@ -73,7 +73,7 @@
                                     <span class="line-clamp-1">{{ $invoice['plan']['title'] }}</span>
                                 </td>
                                 <td class="px-6 py-3 font-medium">
-                                    {{ $invoice['plan']['unit_price'] }}
+                                    {{ $invoice['plan']['subtotal'] }}
                                 </td>
                             </tr>
                         </tbody>

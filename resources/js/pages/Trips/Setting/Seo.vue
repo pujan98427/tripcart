@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import { computed, onMounted, ref, watch } from "vue";
 import { createToaster } from "@/toast";
-import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Input from "@/components/Input.vue";
@@ -181,18 +180,18 @@ const finalUrl = computed<string>(() => {
 </script>
 
 <template>
-    <Layout>
+  
         <Header />
-        <main class="">
-            <AsideMenu />
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+        <AsideMenu />
+        <main class="pl-[298px] bg-white min-h-full overflow-hidden">
+            <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+               
                     <div class="mt-8" v-if="loading">
                         <TableLoader />
                     </div>
                     <div class="text-left" v-if="isSeoDataFetched">
                         <h2 class="text-3xl text-base-90">SEO</h2>
-                        <div class="border-t border-base-20 my-6"></div>
+                        <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>
                         <h3 class="text-base-90">Permalink</h3>
                         <p class="text-base-70 text-sm mt-2">
                             Customize the unique URL structure for your
@@ -711,8 +710,7 @@ const finalUrl = computed<string>(() => {
                             </Button>
                         </form>
                     </div>
-                </div>
             </section>
         </main>
-    </Layout>
+    
 </template>

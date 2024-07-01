@@ -1,0 +1,128 @@
+<?php
+
+namespace Tests\Feature;
+
+use App\Models\User;
+use Illuminate\Foundation\Testing\RefreshDatabase;
+use Illuminate\Foundation\Testing\WithFaker;
+use Tests\TestCase;
+
+class AuthenticationTest extends TestCase
+{
+    public function createUser()
+    {
+        return User::factory()->create();
+    }
+
+    public function test_user_can_register()
+    {
+        $payload = [
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'email' => 'jonn'.time().'@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password',
+        ];
+
+        $response = $this->json('POST', '/register', $payload);
+
+        $response->assertStatus(200);
+    }
+
+    public function test_password_check_on_register()
+    {
+        $payload = [
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'email' => 'jonn'.time().'@example.com',
+            'password' => 'password',
+            'password_confirmation' => 'password1',
+        ];
+
+        $response = $this->json('POST', '/register', $payload);
+
+        $response->assertStatus(422);
+    }
+
+    public function test_admin_can_login()
+    {
+        $user = User::factory()->create();
+
+        $response = $this->json('POST','/login', [
+            'email' => $user->email,
+            'password' => 'password',
+        ]);
+
+        $response->assertStatus(200);
+    }
+
+    public function test_admin_cannot_login_with_wrong_credentials()
+    {
+        $user = User::factory()->create();
+
+        $response = $this->json('POST','/login', [
+            'email' => $user->email,
+            'password' => 'wrong-password',
+        ]);
+
+        $response->assertStatus(422);
+    }
+
+    public function test_unauthenticated_user_cannot_get_user_data(): void
+    {
+        $response = $this->json('GET', '/api/v1/user');
+
+        $response->assertStatus(401);
+    }
+
+    public function test_authenticated_user_can_get_user_data(): void
+    {
+        $user = $this->createUser();
+        $response = $this->actingAs($user)->json('GET','/api/v1/user');
+
+        $response->assertStatus(200);
+    }
+
+    public function test_authenticated_user_can_change_password(): void
+    {
+        $user = $this->createUser();
+        $response = $this->actingAs($user)->json('POST', '/api/v1/auth/password-change', [
+            'old_password' => 'password',
+            'new_password' => 'new_password',
+            'new_password_confirmation' => 'new_password',
+        ]);
+
+        $response->assertStatus(200);
+    }
+
+    public function test_unauthenticated_user_cannot_change_password(): void
+    {
+        $response = $this->json('POST','/api/v1/auth/password-change', [
+            'old_password' => 'password',
+            'new_password' => 'new_password',
+            'new_password_confirmation' => 'new_password',
+        ]);
+
+        $response->assertStatus(401);
+    }
+
+    public function test_authenticated_user_cannot_change_password_if_old_password_mismatch(): void
+    {
+        $user = $this->createUser();
+        $response = $this->actingAs($user)->json('POST','/api/v1/auth/password-change', [
+            'old_password' => 'mistake_password',
+            'new_password' => 'new_password',
+            'new_password_confirmation' => 'new_password',
+        ]);
+
+        $response->assertStatus(422);
+    }
+
+    public function test_authenticated_user_can_logout(): void
+    {
+        $user = $this->createUser();
+        $response = $this->actingAs($user)->json('POST', '/logout');
+
+        $response->assertStatus(204);
+    }
+}

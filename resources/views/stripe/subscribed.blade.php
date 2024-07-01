@@ -28,7 +28,7 @@
     </div>
     <div class="max-w-[603px] w-full text-center mt-8 mx-auto">
         <a href="{{ url('trip/cart/dashboard') }}"
-            class="rounded-lg border  shadow-1 inline-block max-w-[400px] align-middle border-primary-500 bg-primary-500 cursor-pointer text-white hover:bg-transparent hover:text-primary-500 w-full py-[15px] px-4 font-semibold">
+            class="rounded-lg border  shadow-1 inline-block max-w-[400px] align-middle border-primary-100 bg-primary-100 cursor-pointer text-white hover:bg-transparent hover:text-primary-100 w-full py-[15px] px-4 font-semibold">
             Return to Home
         </a>
     </div>

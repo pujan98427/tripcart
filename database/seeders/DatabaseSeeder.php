@@ -39,7 +39,8 @@ class DatabaseSeeder extends Seeder
             PaymentGatewayCredentialFieldSeeder::class,
             SeoSeeder::class,
             CountriesTableSeeder::class,
-            TimezonesTableSeeder::class
+            TimezonesTableSeeder::class,
+            PaymentPlanSeeder::class,
         ]);
     }
 }

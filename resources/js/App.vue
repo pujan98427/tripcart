@@ -2,8 +2,8 @@
 import { useGalleryStore } from "@/store/gallery.store.ts";
 import { onMounted, ref, watch } from "vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
-import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { useAccountStore } from "@/store/account.store.ts";
+import Preloader from "@/components/Preloader.vue";
 
 const authStore = useAuthStore();
 const galleryStore = useGalleryStore();
@@ -16,8 +16,8 @@ async function init() {
     loading.value = false;
     if (authStore.isAuthenticated) {
         await galleryStore.dispatchGetGalleryImages();
-        accountStore.dispatchGetAgencyProfile();
-    } 
+        await accountStore.dispatchGetAgencyProfile();
+    }
 }
 
 onMounted(() => {
@@ -28,7 +28,7 @@ onMounted(() => {
 
 <template>
     <router-view v-slot="{ Component }">
-        <transition>
+        <transition name="fade">
             <component v-if="!loading" :is="Component" />
             <Preloader v-else/>
         </transition>

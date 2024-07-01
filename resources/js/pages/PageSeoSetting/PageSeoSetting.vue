@@ -187,7 +187,7 @@ const fetchSeoSetting = async (): void => {
     } else {
       formData.value = response.data.data;
     }
-    formData.value.canonical_url = formData.value.canonical_url?formData.value.canonical_url:props.url;
+    // formData.value.canonical_url = formData.value.canonical_url?formData.value.canonical_url:props.url;
   } catch (error) {
     toast.error(error.response.data.message);
   }
@@ -397,7 +397,7 @@ const generalDescriptionPercentage = computed(() =>
 <template>
   <Modal
     :max-height="'max-height-auto'"
-    title="SEO Setting"
+    title="SEO Settings"
     class="z-[999999]"
     @close-modal="closeModal"
   >

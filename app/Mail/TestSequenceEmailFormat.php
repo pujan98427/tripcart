@@ -38,7 +38,7 @@ class TestSequenceEmailFormat extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            from: new Address('notifications@excurlo.com', $this->sender_information['user_name']),
+            from: new Address('notifications@tripcart.com', $this->sender_information['user_name']),
             replyTo: [
                 new Address($this->sender_information['from_email'], $this->sender_information['user_name']),
             ],
