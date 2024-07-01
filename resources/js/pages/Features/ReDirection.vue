@@ -424,6 +424,7 @@ function paginationData(pagination_param, page_no) {
                                                     >
                                                         <a
                                                             :href="redirect.from"
+                                                            target="_blank"
                                                             class=" hover:text-primary-100 cursor-pointer"
                                                         >
                                                         {{ redirect.from }}
@@ -434,6 +435,7 @@ function paginationData(pagination_param, page_no) {
                                                 <td class="px-6 py-4 text-sm">
                                                     <a
                                                         :href="redirect.to"
+                                                        target="_blank"
                                                         class=" hover:text-primary-100 cursor-pointer"
                                                     >
                                                     {{ redirect.to }}
