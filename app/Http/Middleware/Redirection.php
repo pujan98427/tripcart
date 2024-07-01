@@ -15,7 +15,7 @@ class Redirection
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
     public function handle(Request $request, Closure $next): Response
-    {       
+    {
         $requestUrl = request()->url();
 
         if (!str_ends_with($requestUrl, '/')) {
@@ -45,22 +45,17 @@ class Redirection
                     'Expires' => 'Sat, 01 Jan 2000 00:00:00 GMT',
                 ];
 
-                // Append a cache buster parameter to the redirect URL
-                $cacheBuster = time(); // or use any unique identifier
-                $redirectUrlWithCacheBuster = $this->add_url_query_params($redirectUrl, ['cb' => $cacheBuster]);
-
-                return redirect($redirectUrlWithCacheBuster, $redirectStatusCode)->withHeaders($headers);
+                return redirect($redirectUrl, $redirectStatusCode)->withHeaders($headers);
             }
         }
 
         return $next($request);
-
     }
 
     // Helper function to add query parameters to a URL
-    function add_url_query_params($url, $params) {
+    function add_url_query_params($url, $params)
+    {
         $query = http_build_query($params);
         return rtrim($url, '/') . (strpos($url, '?') === false ? '?' : '&') . $query;
     }
-
 }
