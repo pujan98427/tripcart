@@ -158,18 +158,20 @@ if (!function_exists('isDomain')) {
 if (!function_exists('agency')) {
     function agency($field = '')
     {
-        if(isDevEnv()){
-            $agency = Agency::first();
-        }else{
-            $agency = Agency::filterByDomain()->first();
+        if(!app()->runningInConsole()){
+            if(isDevEnv()){
+                $agency = Agency::first();
+            }else{
+                $agency = Agency::filterByDomain()->first();
+            }
+            if(!$agency){
+                return [];        
+            }
+            if ($field) {
+                return $agency->$field;
+            }
+            return $agency;
         }
-        if(!$agency){
-            return [];        
-        }
-        if ($field) {
-            return $agency->$field;
-        }
-        return $agency;
     }
 }
 
