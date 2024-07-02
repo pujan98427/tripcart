@@ -553,7 +553,7 @@ const saveNote = (note) => {
 
                     <td class="px-6 py-4 ">
                                                 <span
-                                                  class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
+                                                  class="inline-block whitespace-nowrap text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
                                                   :class="
                                                         destination.is_active ==
                                                         true

@@ -532,7 +532,7 @@ const saveNote = (note) => {
 
                                             <td class="px-6 py-4 text-center">
                                                 <span
-                                                    class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
+                                                    class="inline-block whitespace-nowrap text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
                                                     :class="
                                                         activity.is_active ==
                                                         true
