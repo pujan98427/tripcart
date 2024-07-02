@@ -17,6 +17,7 @@ import Api from "@/services/Api.ts";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import ValidationError from "@/components/ValidationError.vue";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 const location = useRoute();
 const router = useRouter();
@@ -30,6 +31,67 @@ const honorifics = ref([
   { title: "Mrs." },
   { title: "Ms." }
 ]);
+const price_details = ref<PriceDetails[]>([]);
+const price_categories = ref<PriceCategories[]>([]);
+const booking = ref<Booking>({
+    booking_id: 0,
+    trip: {
+        name: "",
+        duration: "",
+        group_discounts: {}
+    },
+    note: "",
+    date: {
+        start: "",
+        end: "",
+        booked: ""
+    },
+    travelers: {
+        leader: {
+            name: "",
+            email: "",
+            phone: "",
+            nationality: "",
+            updated: ""
+        },
+        total: 0,
+        list: [{
+            leader: false,
+            honorific: "",
+            name: "",
+            first_name: "",
+            last_name: "",
+            email: "",
+            phone: "",
+            child: false,
+            adult: false,
+            dob: {
+                day: 0,
+                month: 0,
+                year: 0
+            },
+            country: "",
+            is_newly_added: false
+        }]
+    },
+    payment: {
+        id: "",
+        status: "",
+        vendor: "",
+        total: 0,
+        paid: 0,
+        due_amount: 0,
+        updated: ""
+    }
+});
+const loading = ref(false);
+const validationErrors = ref<ValidationErrorsInterface>({
+    "booking.note": [],
+    "booking.date.start": [],
+    "booking.date.end": [],
+    "booking.date.booked": [],
+    "booking.travelers.total": []
+});
 
 interface PriceDetails {
   slug: string;
@@ -43,9 +105,6 @@ interface PriceCategories {
   slug: string;
   label: string;
 }
-
-const price_details = ref<PriceDetails[]>([]);
-const price_categories = ref<PriceCategories[]>([]);
 
 interface Booking {
   booking_id: number;
@@ -98,58 +157,6 @@ interface Booking {
     updated: string;
   };
 }
-
-const booking = ref<Booking>({
-  booking_id: 0,
-  trip: {
-    name: "",
-    duration: "",
-    group_discounts: {}
-  },
-  note: "",
-  date: {
-    start: "",
-    end: "",
-    booked: ""
-  },
-  travelers: {
-    leader: {
-      name: "",
-      email: "",
-      phone: "",
-      nationality: "",
-      updated: ""
-    },
-    total: 0,
-    list: [{
-      leader: false,
-      honorific: "",
-      name: "",
-      first_name: "",
-      last_name: "",
-      email: "",
-      phone: "",
-      child: false,
-      adult: false,
-      dob: {
-        day: 0,
-        month: 0,
-        year: 0
-      },
-      country: "",
-      is_newly_added: false
-    }]
-  },
-  payment: {
-    id: "",
-    status: "",
-    vendor: "",
-    total: 0,
-    paid: 0,
-    due_amount: 0,
-    updated: ""
-  }
-});
 
 // watch booking.value.travelers.list.length and update total travellers
 watch(() => booking.value.travelers.list.length, (newVal) => {
@@ -239,6 +246,7 @@ const addTraveller = (): void => {
 onMounted(fetchBooking);
 
 const updateBooking = (): void => {
+    loading.value = true;
   let payload = { booking: booking.value, price_details: price_details.value };
   Api()
     .put(`/bookings/${location.params.slug}`, payload)
@@ -256,7 +264,10 @@ const updateBooking = (): void => {
     .catch((error: AxiosError) => {
       validationErrors.value = error.response.data.errors;
       // toast.success("Error Occurred!");
-    });
+    }).finally(() => {
+      loading.value = false;
+      editable.value = false;
+    })
 };
 
 interface ValidationErrorsInterface {
@@ -266,14 +277,6 @@ interface ValidationErrorsInterface {
   "booking.date.booked": Array<string>;
   "booking.travelers.total": Array<string>;
 }
-
-const validationErrors = ref<ValidationErrorsInterface>({
-  "booking.note": [],
-  "booking.date.start": [],
-  "booking.date.end": [],
-  "booking.date.booked": [],
-  "booking.travelers.total": []
-});
 
 function __formatLocalDate(selectedDate: string): string {
   const date = new Date(selectedDate);
@@ -317,7 +320,7 @@ function goBack(): void {
             </h2>
             <div class="inline-flex gap-4">
               <Button :outline="true" @click="editable = true">Edit</Button>
-              <Button @click="updateBooking" v-show="editable">Save</Button>
+              <Button @click="updateBooking" v-show="editable" class="inline-flex"><spinner-svg1 v-if="loading" class="mr-1 mt-0.5"/>Save</Button>
             </div>
           </div>
 
@@ -523,7 +526,7 @@ function goBack(): void {
                             v-model="traveller.dob.day"
                             :readonly="!editable"
                           />
-                         
+
 
                           <Input
                             placeholder="MM"
@@ -532,7 +535,7 @@ function goBack(): void {
                             v-model="traveller.dob.month"
                             :readonly="!editable"
                           />
-                         
+
 
                           <Input
                             placeholder="YYYY"
@@ -541,7 +544,7 @@ function goBack(): void {
                             v-model="traveller.dob.year"
                             :readonly="!editable"
                           />
-                         
+
                         </div>
                         <ValidationError
                             :errors="validationErrors[`booking.travelers.list.${index}.dob.year`]"
