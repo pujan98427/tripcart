@@ -20,10 +20,6 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-function saveOthers(): void {
-    emits("saved", "CycleComplete");
-}
-
 const saveNote = (note) => {
     generalTrip.value.other_info = note;
 };
@@ -77,9 +73,7 @@ const updateOtherInfo = async (payload:any) => {
         tripStore.setOldSlug(generalTrip.value.slug);
         tripStore.setInitialTripSaved();
         tripStore.markTripAsSaved();
-        if(is_updated){
-            saveOthers();
-        }else{
+        if(!is_updated){
             checkIfTripExists(generalTrip.value.slug);
         }
         if (showToast) {            

@@ -3,6 +3,7 @@
 namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Trip\CustomTripInfoRequest;
 use App\Http\Requests\Trip\TripInfoRequest;
 use App\Models\CustomTripInfo;
 use App\Models\Trip;
@@ -21,7 +22,7 @@ class TripInfoController extends Controller
     {
         $tripInfos = [];
         if ($slug) {
-            if ($trip = Trip::whereSlug($slug)->whereUserId(auth()->user()->id)->first()) {
+            if ($trip = Trip::whereSlug($slug)->where('agency_id', userAgency('id'))->first()) {
                 $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get();
                 if ($savedInfos->count() > 0) {
                     $tripInfos = SavedTripInfoResource::collection($savedInfos);
@@ -34,7 +35,7 @@ class TripInfoController extends Controller
     }
     public function store(string $slug, TripInfoRequest $request)
     {
-        $trip = Trip::where('slug', $slug)->where('user_id', auth()->user()->id)->first();
+        $trip = Trip::where('slug', $slug)->where('agency_id', userAgency('id'))->first();
 
         if (!$trip) {
             ApiResponse::error([], 'Tour not found', Response::HTTP_NOT_FOUND);
@@ -74,19 +75,21 @@ class TripInfoController extends Controller
 
     public function createTripInfo(Request $request, string $slug)
     {
-        $trip = Trip::where('slug', $slug)->where('user_id', auth()->user()->id)->first();
+        $trip = Trip::where('slug', $slug)->where('agency_id', userAgency('id'))->first();
 
         $request->validate([
             'name' => 'required|min:2',
             'icon' => 'nullable'
         ]);
-        $order = auth()->user()->custom_trip_infos()->count();
-        $info = CustomTripInfo::create([
+        $order = userAgency()?->custom_trip_infos()->count();
+        $info = CustomTripInfo::updateOrCreate([
             'slug' => Str::slug($request->name),
-            'user_id' => auth()->user()->id,
+            'agency_id' => userAgency('id')
+        ], [
             'name' => $request->name,
             'order' => $order,
             'icon' => $request->icon,
+            'user_id' => auth()->id()
         ]);
         $savedInfos = UserTripInfo::where('trip_id', $trip->id)->orderBy('order')->get();
 
@@ -96,9 +99,6 @@ class TripInfoController extends Controller
                 'infoable_id' => $info->id,
                 'infoable_type' => CustomTripInfo::class,
             ], [
-                'trip_id' => $trip->id,
-                'infoable_id' => $info->id,
-                'infoable_type' => CustomTripInfo::class,
                 'order' => $order,
                 'value' => null,
             ]);

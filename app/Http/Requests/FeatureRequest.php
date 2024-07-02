@@ -16,7 +16,7 @@ class FeatureRequest extends FormRequest
 
     public function rules(): array
     {
-        $agency = Agency::where('id', auth()->user()->agency_id)->first();
+        $agency = Agency::where('id', userAgency('id'))->first();
         
         return [
             'redirection' => ['nullable', 'array'],

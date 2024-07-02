@@ -99,9 +99,7 @@ const createMapSetting = async (payload:any): void => {
         }
         const response = await updateTripMap(tripSlug, form, {headers: { "Content-Type": "multipart/form-data" }});
         apiResource.keepHit('tour-map-update',{timeout:1000,state:false})
-        if(is_updated){
-            emits("saved", "TripFaqSetting");
-        }else{
+        if(!is_updated){
             checkIfTripExists(generalTrip.value.slug);
         }
         if(showToast){

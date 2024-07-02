@@ -47,6 +47,7 @@ class AuthorController extends Controller
         ];
         $paginated_posts = Post::with(["galleries"])
             ->where("author_id", $author->id)
+            ->where('agency_id', $agency->id)
             ->paginate(config('travel-sass.search_per_page'));
         $posts = collect($paginated_posts->items())->map(function ($post) use ($agency) {
             $description = json_decode($post->description, true);

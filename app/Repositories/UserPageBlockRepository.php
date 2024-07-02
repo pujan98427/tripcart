@@ -15,8 +15,8 @@ class UserPageBlockRepository
             ->with(['blockLayout', 'blockLayout.block', 'user'])
             ->where(
                 [
-                    'user_id' => $userId,
-                    'page_id' => $pageId
+                    'page_id' => $pageId,
+                    'agency_id' => userAgency('id') ?? agency('id'),
                 ]
             )
             ->orderBy('order')
@@ -32,8 +32,8 @@ class UserPageBlockRepository
     {
         return UserPageBlock::query()
             ->where([
-                'user_id' => $userId,
-                'page_id' => $pageId
+                'page_id' => $pageId,
+                'agency_id' => userAgency('id'),
             ])
             ->delete();
     }

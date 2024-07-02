@@ -17,6 +17,7 @@ import { useSeoStore } from "@/store/seo.store.ts";
 import Api from "@/services/Api.ts";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import NewPostEditor from "@/components/NewPostEditor.vue";
+import { useAccountStore } from "@/store/account.store.ts";
 
 const editTitle = ref(false);
 const slug = ref(null);
@@ -31,6 +32,7 @@ const toast = createToaster();
 const seoData = ref<Array<any>>([]);
 const authStore = useAuthStore();
 const seoStore = useSeoStore();
+const accountStore = useAccountStore();
 const pageSeo = ref(false);
 let seoSocialType = ref(null);
 const originalImageId = ref(null);
@@ -136,10 +138,7 @@ onMounted(() => {
 
 // generate slug from title and skip other characters than alphabets, numbers and hyphen
 const generateSlug = (title: string): string => {
-    return title
-        .toLowerCase()
-        .replace(/[^a-z0-9]+/g, "-")
-        .replace(/^-+|-+$/g, "");
+    return title.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-');
 };
 
 watch(
@@ -982,6 +981,7 @@ function fileSelected(file) {
                 <PageSeoSetting
                     v-if="pageSeo"
                     :page-id="formData.id"
+                    :agency-id="accountStore.companyProfile.id"
                     :seoSelectedImage="seoSelectedImage"
                     :slug="formData.slug"
                     :title="formData.title"

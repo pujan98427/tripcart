@@ -29,7 +29,7 @@
                         <livewire:trip-info :tripInfos="$tripInfos" />
 
                         <div class="lg:hidden mt-6 ">
-                            <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency" :highlight="$highlight"/>
+                            <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency" :highlight="$highlight" index="1"/>
                         </div>
                     </div>
 
@@ -51,7 +51,7 @@
 
                     @if ($hasTripDescription)
                         <section id="overview" class="lg:mb-16 mb-8  scroll-mt-10">
-                            <x-overview :content="$tripDescription" />
+                            <x-overview :content="$tripDescription" page="trip_description"/>
                         </section>
                     @endif
 
@@ -85,14 +85,14 @@
                     @endif
                     @if ($other_info)
                         <section id="other_infos" class="lg:mb-16 mb-8 scroll-mt-10">
-                            <x-overview :content="$other_info" title=""/>
+                            <x-overview :content="$other_info" title="" page="other_info"/>
                         </section>
                     @endif
                 </div>
 
                 <div class="flex-[0_0_380px] hidden lg:block ">
                     <div class="sticky top-0">
-                        <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency" :highlight="$highlight"/>
+                        <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency" :highlight="$highlight" index="2"/>
                     </div>
                 </div>
             </div>

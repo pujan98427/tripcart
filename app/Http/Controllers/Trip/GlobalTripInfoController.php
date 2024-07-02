@@ -19,7 +19,7 @@ class GlobalTripInfoController extends Controller
      */
     public function index()
     {
-        $tripinfos = CustomTripInfo::where('user_id', auth()->user()->id)->get();
+        $tripinfos = CustomTripInfo::where('agency_id', userAgency('id'))->get();
         return ApiResponse::successObject(GlobalTripInfoResource::collection($tripinfos), 'Trip Info loaded');
     }
 
@@ -30,16 +30,16 @@ class GlobalTripInfoController extends Controller
     {
         $infos = $request->validated();
         foreach ($infos['infos'] as $key => $info) {
+            $slug = $info['slug'] ?: Str::slug($info['name']);
             $info = CustomTripInfo::updateOrCreate([
-                'slug' => $info['slug'],
-                'user_id' => auth()->user()->id,
+                'slug' => $slug,
+                'agency_id' => userAgency('id')
             ], [
                 'name' => $info['name'],
-                'slug' => $info['slug'] ?: Str::slug($info['name']),
                 'order' => $key,
                 'icon' => $info['icon'],
                 'status' => $info['status'],
-                'user_id' => auth()->user()->id
+                'user_id' => auth()->id()
             ]);
         }
     }
@@ -63,10 +63,23 @@ class GlobalTripInfoController extends Controller
             'activities',
             'difficulty',
         ];
-        if ($info = CustomTripInfo::whereSlug($slug)->whereUserId(auth()->user()->id)->whereNotIn('slug', $const_infos)->first()) {
-            $info->delete();
-            return ApiResponse::created('Deleted successfully', Response::HTTP_OK);
+
+        $customTripInfo = CustomTripInfo::with('tripinfo')
+            ->whereSlug($slug)
+            ->where('agency_id', userAgency('id'))
+            ->whereNotIn('slug', $const_infos)
+            ->first();
+
+        if ($customTripInfo) {
+            if ($customTripInfo->tripinfo) {
+                return ApiResponse::error([], 'Cannot delete because TripInfo exists.', Response::HTTP_UNPROCESSABLE_ENTITY);
+            } else {
+                $customTripInfo->delete();
+                return ApiResponse::created('Deleted successfully', Response::HTTP_OK);
+            }
         }
+
         return ApiResponse::error([], 'Info Not Found', Response::HTTP_NOT_FOUND);
     }
+
 }
