@@ -28,26 +28,8 @@ trait AgencyHomePage
         if ($agency->has_custom_domain) {
             return $agency->custom_domain;
         }
-
-        if (App::environment('production')) {
-            $parseURL = parse_url(config('travel-sass.subdomain_hosting_url'));
-
-            return $parseURL['scheme'] . '://' . $agency->domain . '.' . $parseURL['host'];
-        }
-
-        if (config('travel-sass.use_local_subdomain')) {
-            $parseURL = parse_url(config('travel-sass.subdomain_hosting_url'));
-
-            $uri = $parseURL['scheme'] . '://' . $agency->domain . '.' . $parseURL['host'];
-
-            if (array_key_exists('port', $parseURL)) {
-                $uri .= ':' . $parseURL['port'];
-            }
-
-            return $uri;
-        }
-
-        return route('agency.home');
+        $parseURL = parse_url(config('travel-sass.subdomain_hosting_url'));
+        return $parseURL['scheme'] . '://' . $agency->domain . '.' . $parseURL['host'];
     }
 
     /**
