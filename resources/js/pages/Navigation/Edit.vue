@@ -157,7 +157,6 @@ function errorMessage(index: number | string, field: string,): Array<string | nu
 
 function updateImplementation(arrayIndexes: Array<number | string>): void {
     updateItemIndex.value = arrayIndexes;
-console.log(menuItems.value[arrayIndexes[0]])
     if (arrayIndexes.length === 1) {
         newMenu.value = {
             name: menuItems.value[arrayIndexes[0]].name,
