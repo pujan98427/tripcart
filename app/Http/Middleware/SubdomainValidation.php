@@ -21,8 +21,8 @@ class SubdomainValidation
     {
         $domain = domainName();
         $routeParameters = Route::current()->parameters();
-        if (isset($routeParameters['slug']) && $routeParameters['slug'] === 'login') {
-            return Redirect::to('/trip/cart/login');
+        if (isset($routeParameters['slug']) && in_array($routeParameters['slug'], ['login', 'dashboard'])) {
+            return Redirect::to('/trip/cart/'.$routeParameters['slug']);
         }
         if (isDevEnv()) {
             return agency()?$next($request):Redirect::to(env('APP_URL'));
