@@ -20,7 +20,7 @@ const elementId = Math.random().toString(36).slice(2);
 </script>
 
 <template>
-    <span class="inline-flex items-center">
+    <span class="inline-flex items-center gap-1.5">
         <input
             type="radio"
             :name="props.name"

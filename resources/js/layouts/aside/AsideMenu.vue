@@ -144,6 +144,12 @@ const allMenuItems = [
         icon: PuzzlePieceSvg,
         to: "/features",
     },
+    {
+        type: "LEVEL_1",
+        label: "Forms",
+        icon: FileCheckSvg,
+        to: "/form/index",
+    },
 ];
 
 const toggleMenu = (item) => {

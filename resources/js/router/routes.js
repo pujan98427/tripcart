@@ -288,11 +288,19 @@ let routes = [
         },
     },
     {
-        path: "/form-builder",
-        name: "form-builder",
-        component: importPageFromDir("FormBuilder", "Index"),
+        path: "/form/index",
+        name: "form",
+        component: importPageFromDir("Form", "Index"),
         meta: {
-            title: "FormBuilder",
+            title: "Form",
+        },
+    },
+    {
+        path: "/form/create",
+        name: "form-create",
+        component: importPageFromDir("Form", "Create"),
+        meta: {
+            title: "Form Create",
         },
     },
     {
