@@ -49,6 +49,12 @@ class AuthController extends Controller
                 return ApiResponse::error([], 'The user with the email address not found');
             }
 
+            if (blank($request->old_password)) {
+                if (!Hash::check(config('travel-sass.default_password'), $user->password)) {
+                    return ApiResponse::error([], 'The old password does not match', 422);
+                }
+            }
+
             $user->password = Hash::make($request->new_password);
             $user->save();
 

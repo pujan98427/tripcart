@@ -14,6 +14,7 @@ import { createToaster } from "@/toast";
 import { useRoute } from "vue-router";
 import {getMenuBySlug, updateMenuItem, getNavigationList} from '@/services/navigation'
 import { MenuItem } from "@/services/navigation/types.ts";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 const asyncOffcanvas = defineAsyncComponent(
     () => import("@/pages/Navigation/component/TheOffcanvas.vue"),
@@ -29,6 +30,7 @@ const menuItems = ref<Array<MenuItem>>([]);
 
 const updateItemIndex = ref<Array<number | string> | false>(false);
 const menuError = ref({});
+const submitting = ref(false);
 
 const toggleMenuEntry = ref(false);
 
@@ -129,6 +131,7 @@ function saveNewMenu(): void {
 
 async function updateMenu(verbose: boolean = true): void {
     try{
+        submitting.value = true;
         const formData = {
             name: menuTitle.value,
             items: menuItems.value
@@ -140,6 +143,8 @@ async function updateMenu(verbose: boolean = true): void {
             menuError.value = error.response.data.errors;
         }
         toast.error("Unable to store menu.");
+    }finally {
+        submitting.value = false;
     }
 }
 
@@ -152,7 +157,7 @@ function errorMessage(index: number | string, field: string,): Array<string | nu
 
 function updateImplementation(arrayIndexes: Array<number | string>): void {
     updateItemIndex.value = arrayIndexes;
-
+console.log(menuItems.value[arrayIndexes[0]])
     if (arrayIndexes.length === 1) {
         newMenu.value = {
             name: menuItems.value[arrayIndexes[0]].name,
@@ -214,7 +219,7 @@ onMounted(() => {
                             {{ computedMenuTitle }}
                         </router-link>
                     </h2>
-               
+
                     <div class="border-b border-base-20 my-6"></div>
                     <div>
                         <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -259,7 +264,7 @@ onMounted(() => {
                         </Button>
                     </div>
                     <div class="border-b border-base-20 mt-6 mb-8"></div>
-                    <Button class="px-6 py-2" @button-clicked="updateMenu">Update</Button>
+                    <Button class="px-6 py-2 inline-flex" @button-clicked="updateMenu"><spinner-svg1 v-if="submitting" class="mt-0.5 mr-1"/>Update</Button>
                 </div>
                 <!-- translate-x-full -->
                 <transition name="slide">

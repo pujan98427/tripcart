@@ -66,5 +66,6 @@ return [
             'key' => env('CLOUDFLARE_PURGE_KEY',''),
             'token' => env('CLOUDFLARE_PURGE_TOKEN','')
         ]
-    ]
+    ],
+    'default_password' => 'J3V1@gB&!Sf4h2hjMwzYK',
 ];

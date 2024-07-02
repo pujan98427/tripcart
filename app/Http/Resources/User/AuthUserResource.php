@@ -9,6 +9,7 @@ use App\Traits\AgencyHomePage;
 use App\Traits\Avatarable;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Hash;
 
 class AuthUserResource extends JsonResource
 {
@@ -27,6 +28,7 @@ class AuthUserResource extends JsonResource
         $permissionsArray = json_decode($permissionsJson);
         $permissionsArray->permissions[] = auth()->user()->getUserType();
 
+        $isDefaultPassword = Hash::check(config('travel-sass.default_password'), $this->password);
 
         return [
             'id' => $this->id,
@@ -59,7 +61,8 @@ class AuthUserResource extends JsonResource
             'is_active' => $this->is_active,
             'agency' => new AgencyResource($agency),
             'timezone' => new TimezoneResource($this->timezone),
-            'permissions' => $permissionsArray
+            'permissions' => $permissionsArray,
+            'is_default_password' => $isDefaultPassword,
         ];
     }
 }

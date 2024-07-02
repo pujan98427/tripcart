@@ -78,6 +78,7 @@ const processedMenus = computed(() => {
 const disableSave = computed<boolean>(() => {
     return !(props.name.trim() !== "" && (props.link !== "" || props.custom_link !== ""));
 });
+
 </script>
 
 <template>
@@ -146,7 +147,8 @@ const disableSave = computed<boolean>(() => {
                 type="text"
                 placeholder="https://example.com/link"
                 :value="props.custom_link"
-                @input="emits('update:custom_link', $event.target.value)"
+                @keydown="disableSave = false;"
+                @input="emits('update:custom_link', $event.target.value);"
             />
         </div>
 
