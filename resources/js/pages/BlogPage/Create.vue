@@ -17,6 +17,7 @@ import { useSeoStore } from "@/store/seo.store.ts";
 import Api from "@/services/Api.ts";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import NewPostEditor from "@/components/NewPostEditor.vue";
+import { useAccountStore } from "@/store/account.store.ts";
 
 const editTitle = ref(false);
 const slug = ref(null);
@@ -31,6 +32,7 @@ const toast = createToaster();
 const seoData = ref<Array<any>>([]);
 const authStore = useAuthStore();
 const seoStore = useSeoStore();
+const accountStore = useAccountStore();
 const pageSeo = ref(false);
 let seoSocialType = ref(null);
 const originalImageId = ref(null);
@@ -979,6 +981,7 @@ function fileSelected(file) {
                 <PageSeoSetting
                     v-if="pageSeo"
                     :page-id="formData.id"
+                    :agency-id="accountStore.companyProfile.id"
                     :seoSelectedImage="seoSelectedImage"
                     :slug="formData.slug"
                     :title="formData.title"
