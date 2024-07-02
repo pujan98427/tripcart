@@ -331,9 +331,7 @@ const updateTrip = async (payload:any): void => {
                 },
             });
         }else{
-            if(is_updated){
-                emits("saved", "ItinerarySetting");
-            }else{
+            if(!is_updated){
                 checkIfTripExists(generalTrip.value.slug);
             }
         }

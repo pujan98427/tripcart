@@ -3,25 +3,21 @@ import Button from "@/components/Button.vue";
 import Editor from "@/components/Editor.vue";
 import Header from "@/components/Header.vue";
 import Input from "@/components/Input.vue";
-import Modal from "@/components/Modal.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import { useAuthStore } from "@/store/useAuthStore";
-import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import RankSvg from "@/svgs/RankSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import { createToaster } from "@/toast";
 import { debounce } from "lodash";
-import { onMounted, reactive, ref, watch } from "vue";
-import { useRoute, useRouter } from "vue-router";
+import { onMounted, ref, watch } from "vue";
+import { useRoute } from "vue-router";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 
-import CrossSvg from "@/svgs/CrossSvg.vue";
-import Api from "@/services/Api.ts";
 import {
     deletePostCategoryImage,
     getParentPostCategory,
@@ -32,13 +28,16 @@ import { getSeoData } from "@/services/seo";
 import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { Image } from "@/services/gallery/types.ts";
+import { useAccountStore } from "@/store/account.store.ts";
 
 const ErrorModal = ref(false);
 const authStore = useAuthStore();
 const toast = createToaster();
 const route = useRoute();
 const router = useRouter();
+const accountStore = useAccountStore();
 const routeSlug = ref(null);
 const parentCategories = ref<Array<any>>([]);
 const seoData = ref<Array<any>>([]);
@@ -47,6 +46,7 @@ const isPostCategoryDraft = ref(false);
 const isParentPostCategory = ref(false);
 const originalImageId = ref(null);
 const selectedImage = ref(null);
+const submitting = ref(false);
 
 let seoSelectedImage = ref({
     facebook: null,
@@ -76,8 +76,8 @@ const formData = ref<FormDataInterface>({
     title: "",
     slug: "",
     status: true,
-    parent_id: null,
-    description: null,
+    parent_id: "",
+    description: "",
 });
 
 const validationErrors = ref<ValidationErrorsInterface>({
@@ -143,6 +143,7 @@ const fetchSinglePostCategory = async (): void => {
 };
 const updatePostCategory = async (): void => {
     try {
+        submitting.value = true;
         const form = new FormData();
         form.append("_method", "PUT");
         form.append("title", formData.value.title);
@@ -165,6 +166,8 @@ const updatePostCategory = async (): void => {
         routeSlug.value = formData.value.slug;
     }catch (error) {
         validationErrors.value = error.response.data.errors;
+    }finally {
+        submitting.value = false;
     }
 };
 
@@ -178,7 +181,6 @@ const fetchSeo = async (): void => {
 };
 
 const removeImageFromGallery = async (id): void => {
-    console.log(originalImageId.value, id);
     if (originalImageId.value && originalImageId.value == id) {
         try {
             const response = await deletePostCategoryImage({
@@ -195,11 +197,6 @@ const removeImageFromGallery = async (id): void => {
     validationErrors.value.images = [];
 };
 
-const toggleImageModalDestination = (socialType): void => {
-    seoSocialType = socialType;
-    validationErrors.value.images = [];
-};
-
 const saveNote = (note) => {
     formData.value.description = note;
 };
@@ -209,36 +206,13 @@ function closeModal2() {
     ErrorModal.value = false;
 }
 
-const galleryFormData = ref<Image>({
-    id: null,
-    title: "",
-    caption: "",
-    alt_text: "",
-    height: "",
-    width: "",
-    size: "",
-    path: "",
-    created_at: "",
-});
-
-function selectThisImage(image, socialType = null) {
-    seoSocialType = socialType;
+function selectThisImage(image, socialType:string = null) {
+    seoSocialType.value = socialType;
 
     if (seoSocialType) {
-        seoSelectedImage.value[seoSocialType] = image;
+        seoSelectedImage.value[seoSocialType.value] = image;
     } else {
         selectedImage.value = image;
-        galleryFormData.value = {
-            id: null,
-            title: "",
-            caption: "",
-            alt_text: "",
-            height: "",
-            width: "",
-            size: "",
-            path: "",
-            created_at: "",
-        };
     }
 }
 
@@ -420,12 +394,8 @@ const updateSlug = (slug) => {
                                     ></div>
 
                                     <div class="flex gap-4">
-                                        <Button
-                                            class="py-2.5 px-6"
-                                            type="submit"
-                                            @click="isPostCategoryDraft = false"
-                                        >
-                                            Update
+                                        <Button class="py-2.5 px-6 inline-flex" type="submit" @click="isPostCategoryDraft = false">
+                                            <spinner-svg1 v-if="submitting" class="mt-0.5 mr-1"/>Update
                                         </Button>
                                     </div>
                                 </div>
@@ -501,59 +471,16 @@ const updateSlug = (slug) => {
                             </div>
                         </form>
                     </div>
-                    <template
-                        v-for="(
-                            errors, index, position
-                        ) in validationErrors.images"
-                    >
-                        <transition
-                            enter-active-class="transition ease-out duration-100"
-                            enter-from-class="transform opacity-0 scale-95"
-                            enter-to-class="transform opacity-100 scale-100"
-                            leave-active-class="transition ease-in duration-75"
-                            leave-from-class="transform opacity-100 scale-100"
-                            leave-to-class="transform opacity-0 scale-95"
-                        >
-                            <Modal
-                                v-if="ErrorModal"
-                                :max-width="'max-w-[444px]'"
-                                :maxHeight="'max-h-auto'"
-                                title=""
-                                @closeModal="closeModal2"
-                            >
-                                <div class="text-center">
-                                    <span
-                                        class="inline-block p-2.5 rounded-full text-red-500 bg-red-200 pulse-alert shadow-[0_0_8px_8px_#fee2e2]"
-                                    >
-                                        <DeleteAlertSvg />
-                                    </span>
-                                    <ul class="mt-6 space-y-3 inline-block">
-                                        <li
-                                            v-for="error in errors"
-                                            :key="error"
-                                            class=""
-                                        >
-                                            <span
-                                                class="border-b font-medium border-alert-red"
-                                            >
-                                                -{{ error }}</span
-                                            >
-                                        </li>
-                                    </ul>
-                                </div>
-                            </Modal>
-                        </transition>
-                    </template>
-
                     <PageSeoSetting
                         v-if="destinationSeo"
                         :description="formData.description"
                         :page-id="formData.id"
+                        :agency-id="accountStore.companyProfile.id"
                         :seoSelectedImage="seoSelectedImage"
                         :slug="formData.slug"
                         :title="formData.title"
                         :url="`${authStore.user.agency_domain}/${formData.slug}/`"
-                        page-type="destination"
+                        page-type="post_category"
                         style="z-index: 9999"
                         @closeModal="closeSeoModal"
                         @openSeoGallery="(socialType) => $refs.categoryImage.openDialog(socialType)"

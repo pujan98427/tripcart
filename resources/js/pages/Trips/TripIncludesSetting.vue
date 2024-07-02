@@ -66,9 +66,7 @@ const createIncludeExcludes = async (payload:any): void => {
             is_published:is_published
         });
         apiResource.keepHit('tour-includes-update',{timeout:1000,state:false})
-        if(is_updated){
-            emits("saved", "PriceSetting");
-        }else{
+        if(!is_updated){
             checkIfTripExists(generalTrip.value.slug);
         }
         if (showToast) {

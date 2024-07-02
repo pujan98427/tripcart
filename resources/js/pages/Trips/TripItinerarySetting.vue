@@ -207,9 +207,7 @@ const saveItineraries = async (payload:any): void => {
             is_published:is_published
         });
         apiResource.keepHit('tour-itinerary-update',{timeout:1000,state:false})
-        if(is_updated){
-            emits("saved", "IncludesSetting");
-        }else{
+        if(!is_updated){
             checkIfTripExists(generalTrip.value?.slug??'');
         }
         if (showToast) {
@@ -349,7 +347,7 @@ const galleryDirective = reactive({
                                             type="text"
                                             class="max-w-[100px]"
                                             v-model="itinerary.day"
-                                            :placeholder="`${generalTrip.duration_type} ${index + 1}`"
+                                            :placeholder="`${index + 1}`"
                                         />
                                         <ValidationError
                                             :errors="getError(index, 'day')"

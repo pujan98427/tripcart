@@ -30,17 +30,16 @@ class GlobalTripInfoController extends Controller
     {
         $infos = $request->validated();
         foreach ($infos['infos'] as $key => $info) {
+            $slug = $info['slug'] ?: Str::slug($info['name']);
             $info = CustomTripInfo::updateOrCreate([
-                'slug' => $info['slug'],
+                'slug' => $slug,
                 'agency_id' => userAgency('id')
             ], [
                 'name' => $info['name'],
-                'slug' => $info['slug'] ?: Str::slug($info['name']),
                 'order' => $key,
                 'icon' => $info['icon'],
                 'status' => $info['status'],
-                'user_id' => auth()->id(),
-                'agency_id' => userAgency('id')
+                'user_id' => auth()->id()
             ]);
         }
     }

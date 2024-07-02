@@ -15,8 +15,6 @@ import { onMounted, ref, watch, reactive } from "vue";
 import { useRouter } from "vue-router";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
-import Modal from "@/components/Modal.vue";
-import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { deletePostCategoryImage, getParentPostCategory, savePostCategory } from "@/services/post";
 import { getSeoData } from "@/services/seo";
@@ -24,7 +22,7 @@ import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types.ts";
-const ErrorModal = ref(false);
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 const authStore = useAuthStore();
 
 const toast = createToaster();
@@ -33,6 +31,7 @@ const parentPostCategories = ref<Array<any>>([]);
 const seoData = ref<Array<any>>([]);
 const isDraft = ref(false);
 const selectedImage = ref(null);
+const submitting = ref(false);
 
 interface FormDataInterface {
     title: string;
@@ -102,6 +101,7 @@ const fetchParentPostCategories = async () => {
 };
 const createPostCategory = async () => {
     try {
+        submitting.value = true;
         const form = new FormData();
         form.append("title", formData.value.title);
         form.append("slug", formData.value.slug);
@@ -118,6 +118,8 @@ const createPostCategory = async () => {
         toast.success("Created successfully");
     }catch (error) {
         validationErrors.value = error.response.data.errors;
+    }finally {
+        submitting.value = false;
     }
 };
 
@@ -150,38 +152,9 @@ const removeImageFromGallery = async (id): void => {
 const saveNote = (note) => {
     formData.value.description = note;
 };
-function closeModal2() {
-    document.body.classList.remove("overflow-hidden");
-    ErrorModal.value = false;
-}
-
-const galleryFormData = ref<Image>({
-    id: null,
-    title: "",
-    caption: "",
-    alt_text: "",
-    height: "",
-    width: "",
-    size: "",
-    path: "",
-    blur_hash: "",
-    created_at: ""
-});
 
 function selectThisImage(image) {
     selectedImage.value = image;
-    galleryFormData.value = {
-        id: null,
-        title: "",
-        caption: "",
-        alt_text: "",
-        height: "",
-        width: "",
-        size: "",
-        path: "",
-        blur_hash: "",
-        created_at: ""
-    };
 }
 
 const updateSlug = (slug) => {
@@ -336,12 +309,8 @@ const requireSeo = ref(false);
                                     <div class="border-b border-base-20"></div>
 
                                     <div class="flex gap-4 pt-2">
-                                        <Button
-                                            type="submit"
-                                            @click="isDraft = false"
-                                            class="py-2.5 px-6"
-                                        >
-                                            Add
+                                        <Button type="submit" @click="isDraft = false" class="py-2.5 px-6 inline-flex">
+                                            <spinner-svg1 v-if="submitting" class="mr-1 mt-0.5"/> Add
                                         </Button>
                                     </div>
                                 </div>
@@ -417,40 +386,6 @@ const requireSeo = ref(false);
                                 </div>
                             </div>
                         </form>
-                        <template
-                            v-for="(
-                                errors, index, position
-                            ) in validationErrors.images"
-                        >
-                            <Modal
-                                v-if="ErrorModal"
-                                title=""
-                                @closeModal="closeModal2"
-                                :maxHeight="'max-h-auto'"
-                                :max-width="'max-w-[444px]'"
-                            >
-                                <div class="text-center">
-                                    <span
-                                        class="inline-block p-2.5 rounded-full text-red-500 bg-red-200 pulse-alert shadow-[0_0_8px_8px_#fee2e2]"
-                                    >
-                                        <DeleteAlertSvg />
-                                    </span>
-                                    <ul class="mt-6 space-y-3 inline-block">
-                                        <li
-                                            class=""
-                                            v-for="error in errors"
-                                            :key="error"
-                                        >
-                                            <span
-                                                class="border-b font-medium border-alert-red"
-                                            >
-                                                -{{ error }}</span
-                                            >
-                                        </li>
-                                    </ul>
-                                </div>
-                            </Modal>
-                        </template>
                     </div>
                 </div>
             </section>
