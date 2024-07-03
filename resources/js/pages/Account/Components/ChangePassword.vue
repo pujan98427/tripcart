@@ -54,13 +54,13 @@ async function changePassword() {
             Please enter your current password to change your password.
         </p>
         <div
-            class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
+            class="border-t border-base-30 mt-6 mb-8 mx-[calc(50%_-_50vw)] w-screen"
         ></div>
         <form class="space-y-6" @submit.prevent="changePassword">
             <div class="flex flex-col md:items-center md:flex-row gap-4">
                 <div class="basis-[248px]">
                     <label for="trip" class="text-sm font-semibold text-base-100">
-                        Current Password<span class="text-alert-red">*</span></label>
+                        Current Password<span class="text-alert-red"> * </span></label>
                 </div>
                 <div class="flex-1">
                     <div class="relative">
@@ -79,7 +79,7 @@ async function changePassword() {
             <div class="flex flex-col md:items-center md:flex-row gap-4">
                 <div class="basis-[248px]">
                     <label for="trip" class="text-sm font-semibold text-base-100">
-                        New Password<span class="text-alert-red">*</span>
+                        New Password<span class="text-alert-red"> * </span>
                     </label>
                 </div>
                 <div class="flex-1 ">
@@ -98,7 +98,7 @@ async function changePassword() {
             <div class="flex flex-col md:items-center md:flex-row gap-4">
                 <div class="basis-[248px]">
                     <label for="trip" class="text-sm font-semibold text-base-100">
-                        Confirm New Password<span class="text-alert-red">*</span></label>
+                        Confirm New Password<span class="text-alert-red"> * </span></label>
                 </div>
                 <div class="flex-1">
                     <div class="relative">
