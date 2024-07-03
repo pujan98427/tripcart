@@ -39,6 +39,7 @@ onMounted(() => {
     }
 });
 function updateFromDropDown(option: MenuItemType): void {
+    console.log({option})
     if (props.name.trim() === "") {
         emits("update:name", option.label);
     }
@@ -53,8 +54,7 @@ const processedMenus = computed(() => {
     props.menuItems.forEach((i) => {
         items.push({
             label: i.label,
-            link: i.link,
-            custom_link: i.custom_link,
+            link: i.link ?? null,
             selectable: !i.hasOwnProperty("links"),
             gid: !i.hasOwnProperty("links") ? i.gid : "",
         });
@@ -63,15 +63,14 @@ const processedMenus = computed(() => {
             i.links.forEach((l) => {
                 items.push({
                     label: l.hasOwnProperty('hasParent') ? l.hasParent ? '-  ' + l.label : l.label : l.label,
-                    link: l.link,
-                    custom_link: l.custom_link,
+                    link: l.link ?? null,
                     selectable: true,
                     gid: l.gid,
                 });
             });
         }
     });
-
+console.log(items)
     return items;
 });
 

@@ -126,6 +126,18 @@ class AgencyNavigationController extends Controller
             [
                 'label' => 'Destination',
                 'links' => $linkService->destinations($seo->destination, auth()->id())
+            ],
+            [
+                'label' => 'Post Category',
+                'links' => $linkService->postCategories($seo->post_category, auth()->id())
+            ],
+            [
+                'label' => 'Post',
+                'links' => $linkService->posts($seo->post, auth()->id())
+            ],
+            [
+                'label' => 'Page',
+                'links' => $linkService->pages($seo->blog_page, auth()->id())
             ]
         ], 200);
     }
