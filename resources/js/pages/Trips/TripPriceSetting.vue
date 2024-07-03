@@ -29,7 +29,7 @@ const location = useRoute();
 const router = useRouter();
 const useAuth = useAuthStore();
 const currency = ref([]);
-const { onEvent } = useEventBus();
+const { onEvent, offEvent } = useEventBus();
 /**
  * Pricing
  */
@@ -184,6 +184,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         savePricing({is_toster:false});
     }

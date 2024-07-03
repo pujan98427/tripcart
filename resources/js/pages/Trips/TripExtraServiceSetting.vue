@@ -18,7 +18,6 @@ import vSelect from "vue-select";
 import 'vue-select/dist/vue-select.css';
 import { storeToRefs } from 'pinia';
 import ValidationError from '@/components/ValidationError.vue';
-import Input from "@/components/Input.vue";
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
@@ -34,7 +33,7 @@ import {
     getTripExtraService,
     saveExtraService, updateExtraService
 } from "@/services/trip";
-const { onEvent } = useEventBus();
+const { onEvent, offEvent } = useEventBus();
 const router = useRouter();
 const route = useRoute();
 const useAuth = useAuthStore();
@@ -121,6 +120,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         createTripExtraService({is_toster:false});
     }
