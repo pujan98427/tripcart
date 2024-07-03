@@ -18,7 +18,6 @@ import vSelect from "vue-select";
 import 'vue-select/dist/vue-select.css';
 import { storeToRefs } from 'pinia';
 import ValidationError from '@/components/ValidationError.vue';
-import Input from "@/components/Input.vue";
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";

@@ -4,12 +4,10 @@ import Input from "@/components/Input.vue";
 import RadioToggle from "@/components/RadioToggle.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import { useTripStore } from "@/store/useTripStore";
-import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
 import { onMounted,onUnmounted, ref, reactive } from "vue";
-import Modal from "@/components/Modal.vue";
 import {useRouter} from "vue-router";
 import { checkTripExists, deleteTripMap, getTripMap, updateTripMap } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
@@ -19,7 +17,6 @@ const apiResource = apiResourceStatus();
 
 const toast = createToaster();
 const router = useRouter();
-const ErrorModal = ref(false);
 const tripStore = useTripStore();
 const { generalTrip, tripCheckerStack, map } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
@@ -158,51 +155,7 @@ const removeImageFromGallery = async (id) => {
 
 function selectThisImage(image) {
     map.value.selectedImage = image;
-    galleryFormData.value = {
-        id: null,
-        title: "",
-        caption: "",
-        alt_text: "",
-        height: "",
-        width: "",
-        size: "",
-        path: "",
-        created_at: "",
-    };
 }
-
-function closeModal2() {
-    document.body.classList.remove("overflow-hidden");
-    ErrorModal.value = false;
-}
-
-interface galleryFormDataInterface {
-    id: number | null;
-    title: string;
-    caption: string;
-    alt_text: string;
-    size: string;
-    height: string;
-    width: string;
-    path: string;
-    created_at: string;
-}
-const galleryFormData = ref<galleryFormDataInterface>({
-    id: null,
-    title: "",
-    caption: "",
-    alt_text: "",
-    height: "",
-    width: "",
-    size: "",
-    path: "",
-    created_at: "",
-});
-
-const galleryDirective = reactive({
-    attachmentDetail: false,
-    selectedOption: "library",
-});
 </script>
 <template>
     <div class="">
@@ -324,42 +277,6 @@ const galleryDirective = reactive({
                 </div>
             </div>
         </form>
-
-        <template v-for="(errors, index, position) in validationError.image">
-            <transition
-                enter-active-class="transition ease-out duration-100"
-                enter-from-class="transform opacity-0 scale-95"
-                enter-to-class="transform opacity-100 scale-100"
-                leave-active-class="transition ease-in duration-75"
-                leave-from-class="transform opacity-100 scale-100"
-                leave-to-class="transform opacity-0 scale-95"
-            >
-                <Modal
-                    v-if="ErrorModal"
-                    title=""
-                    @closeModal="closeModal2"
-                    :maxHeight="'max-h-auto'"
-                    :max-width="'max-w-[444px]'"
-                >
-                    <div class="text-center">
-                        <span
-                            class="inline-block p-2.5 rounded-full text-red-500 bg-red-200 pulse-alert shadow-[0_0_8px_8px_#fee2e2]"
-                        >
-                            <DeleteAlertSvg />
-                        </span>
-                        <ul class="mt-6 space-y-3 inline-block">
-                            <li class="" v-for="error in errors" :key="error">
-                                <span
-                                    class="border-b font-medium border-alert-red"
-                                >
-                                    -{{ error }}</span
-                                >
-                            </li>
-                        </ul>
-                    </div>
-                </Modal>
-            </transition>
-        </template>
         <select-file ref="mapImage" title="Map Image" @file-selected="selectThisImage"/>
     </div>
 </template>
