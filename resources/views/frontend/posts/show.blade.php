@@ -89,8 +89,7 @@
                         hidden>{{ old('blocks', $post->description ?? '') }}</textarea>
             </div>
         @endif
-        {{-- @include('frontend.partials.editor_content', ['editorData' => $post->blocks])--}}
-        {{-- <editor-js-read-only :editor-data="{{ json_encode($post->blocks) }}"></editor-js-read-only>--}}
+
         {{-- pagination --}}
         <div class="mt-8">
             <div class="border-t border-[rgb(var(--base-color-30))] mb-6"></div>

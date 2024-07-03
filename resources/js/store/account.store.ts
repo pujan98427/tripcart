@@ -41,7 +41,7 @@ export const useAccountStore = defineStore("account", {
                 const response =  await getAgencyProfile();
                 this.companyProfile = response.data.data;
             }catch (error){
-                toast.error(error.response.data.message);
+                // toast.error(error.response.data.message);
             }
         },
         async dispatchChangePassword(formData: PasswordUpdate) {
