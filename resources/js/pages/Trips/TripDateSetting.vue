@@ -26,7 +26,7 @@ import { apiResourceStatus } from "@/store/apiResourceStatus";
 const apiResource = apiResourceStatus();
 
 const useAuth = useAuthStore();
-const { onEvent } = useEventBus();
+const { onEvent, offEvent } = useEventBus();
 const router = useRouter();
 const currency = ref([]);
 
@@ -321,6 +321,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         saveDate({is_toster:false});
     }

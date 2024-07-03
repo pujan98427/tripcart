@@ -19,7 +19,7 @@ import List from "@editorjs/list";
 
 const toast = createToaster();
 const router = useRouter();
-const { onEvent } = useEventBus();
+const { onEvent, offEvent } = useEventBus();
 const tripStore = useTripStore();
 const apiResource = apiResourceStatus();
 const { generalTrip,tripCheckerStack, includesExcludes } = storeToRefs(tripStore);
@@ -112,6 +112,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         createIncludeExcludes({is_toster:false});
     }
