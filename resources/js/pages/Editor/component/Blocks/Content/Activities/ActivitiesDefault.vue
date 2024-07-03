@@ -114,7 +114,7 @@ const getActivitiesData = async () => {
         const response = await getActivity({layout_settings:props.layout_settings,count:6});
         activitiesData.value = response.data.data;
     }catch (error) {
-        console.log(error);
+        console.warn(error.message);
     }
 }
 </script>

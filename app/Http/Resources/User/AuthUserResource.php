@@ -7,8 +7,10 @@ use App\Models\Agency;
 use App\Services\EncipherService;
 use App\Traits\AgencyHomePage;
 use App\Traits\Avatarable;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Hash;
 
 class AuthUserResource extends JsonResource
 {
@@ -27,6 +29,16 @@ class AuthUserResource extends JsonResource
         $permissionsArray = json_decode($permissionsJson);
         $permissionsArray->permissions[] = auth()->user()->getUserType();
 
+        $isDefaultPassword = Hash::check(config('travel-sass.default_password'), $this->password);
+      
+        if ($this->trial_ends_at) {
+            $trial_remaining_days = Carbon::parse($this->trial_ends_at)->isPast() ? 0 : (Carbon::now()->diffInDays(Carbon::parse($this->trial_ends_at)) + 1);
+        } else {
+            $trial_remaining_days = config('travel-sass.trip_cart_user_expired_days');
+            $this->update([
+                'trial_ends_at' => now()->addDays($trial_remaining_days)
+            ]);
+        }
 
         return [
             'id' => $this->id,
@@ -59,7 +71,9 @@ class AuthUserResource extends JsonResource
             'is_active' => $this->is_active,
             'agency' => new AgencyResource($agency),
             'timezone' => new TimezoneResource($this->timezone),
-            'permissions' => $permissionsArray
+            'permissions' => $permissionsArray,
+            'is_default_password' => $isDefaultPassword,
+            'trial_remaining_days' => $trial_remaining_days,
         ];
     }
 }

@@ -100,7 +100,7 @@ class AgencyNavigationController extends Controller
             return response()->json([], 204);
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json([], 400);
+            return ApiResponse::error(message: $e->getMessage(), statusCode: 500);
         }
     }
 
@@ -118,14 +118,26 @@ class AgencyNavigationController extends Controller
             ],
             [
                 'label' => 'Tour',
-                'links' => $linkService->trips($seo->trip, auth()->id())
+                'links' => $linkService->trips($seo->trip)
             ], [
                 'label' => 'Activity',
-                'links' => $linkService->activities($seo->activity, auth()->id())
+                'links' => $linkService->activities($seo->activity)
             ],
             [
                 'label' => 'Destination',
-                'links' => $linkService->destinations($seo->destination, auth()->id())
+                'links' => $linkService->destinations($seo->destination)
+            ],
+            [
+                'label' => 'Post Category',
+                'links' => $linkService->postCategories($seo->post_category)
+            ],
+            [
+                'label' => 'Post',
+                'links' => $linkService->posts($seo->post)
+            ],
+            [
+                'label' => 'Page',
+                'links' => $linkService->pages($seo->blog_page)
             ]
         ], 200);
     }

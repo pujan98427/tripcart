@@ -143,8 +143,8 @@ function errorMessage(index: number, field: string): Array<string | null> {
         <heading />
         <main>
             <aside-menu />
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <section class="pl-[282px]">
+                <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <form @submit.prevent="updateExtraServiceItem">
                         <h2 class="text-xl text-base-90">Edit New Add-ons</h2>
                         <subdued>

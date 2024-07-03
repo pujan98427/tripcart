@@ -39,27 +39,31 @@
         }
     }
 </style>
-<div class="space-y-8">
-    <div class="">
-        <h2 class="text-5xl ">{{$includeExcludes['includes_title']}}</h2>
+<div class="{{$showInclude || $showExclude ? 'lg:mb-16 mb-8 scroll-mt-10' : 'hidden'}}">
+    <div class="space-y-8">
+        @if($showInclude)
+            <div class="">
+                <h2 class="text-5xl ">{{$includeExcludes['includes_title']}}</h2>
 
-        <div class="mt-8 trip-includes ">
-{{--        <x-editor-description :content="$includeExcludes['includes_list']" />--}}
-            <div id="editorJsIncludes"></div>
-            <textarea type="hidden" id="blocksIncludes" class="hidden" name="blocks"
-                      hidden>{{ $includeExcludes['includes_list'] }}</textarea>
-        </div>
-
-    </div>
-    <div class="">
-        <h2 class="text-4xl ">{{$includeExcludes['excludes_title']}}</h2>
-        <div class="mt-8 trip-exclude">
-{{--            <x-editor-description :content="$includeExcludes['excludes_list']" />--}}
-            <div id="editorJsExcludes"></div>
-            <textarea type="hidden" id="blocksExcludes" class="hidden" name="blocks"
-                      hidden>{{ $includeExcludes['excludes_list'] }}</textarea>
-        </div>
-
+                <div class="mt-8 trip-includes ">
+        {{--        <x-editor-description :content="$includeExcludes['includes_list']" />--}}
+                    <div id="editorJsIncludes"></div>
+                    <textarea type="hidden" id="blocksIncludes" class="hidden" name="blocks"
+                            hidden>{{ $includeExcludes['includes_list'] }}</textarea>
+                </div>
+            </div>
+        @endif
+        @if($showExclude)
+            <div class="">
+                <h2 class="text-4xl ">{{$includeExcludes['excludes_title']}}</h2>
+                <div class="mt-8 trip-exclude">
+        {{--            <x-editor-description :content="$includeExcludes['excludes_list']" />--}}
+                    <div id="editorJsExcludes"></div>
+                    <textarea type="hidden" id="blocksExcludes" class="hidden" name="blocks"
+                            hidden>{{ $includeExcludes['excludes_list'] }}</textarea>
+                </div>
+            </div>
+        @endif
     </div>
 </div>
 

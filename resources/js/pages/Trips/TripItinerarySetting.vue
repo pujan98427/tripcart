@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import Button from "@/components/Button.vue";
 import Editor from "@/components/Editor.vue";
 import Input from "@/components/Input.vue";
 import ValidationError from "@/components/ValidationError.vue";
@@ -7,13 +6,11 @@ import { useTripStore } from "@/store/useTripStore";
 import { apiResourceStatus } from "@/store/apiResourceStatus";
 import AddSvg from "@/svgs/AddSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
-import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import { createToaster } from "@/toast";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import { storeToRefs } from "pinia";
 import { onMounted,onUnmounted, ref, watch, reactive } from "vue";
 import { useRouter } from "vue-router";
-import Modal from "@/components/Modal.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import { useEventBus } from '@/eventBus';
 import {
@@ -33,10 +30,8 @@ const { itinerariesList, generalTrip, tripCheckerStack } = storeToRefs(tripStore
 const tripSlug = tripStore.getOldSlug;
 const router = useRouter();
 const selectedItineraryIndex = ref(null);
-const ErrorModal = ref(false);
-const { onEvent } = useEventBus();
+const { onEvent, offEvent } = useEventBus();
 const apiResource = apiResourceStatus();
-const selectedImage = ref(null);
 
 interface validationErrorInterface {
     title: Array<string>;
@@ -133,6 +128,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         saveItineraries({is_toster:false});
     }
@@ -255,43 +251,10 @@ const toggleImageModalItinerary = (index): void => {
     itineraryImage.value.openDialog(index);
     selectedItineraryIndex.value = index;
 };
-
-function closeModal2() {
-    document.body.classList.remove("overflow-hidden");
-    ErrorModal.value = false;
-}
 watch(() => itinerariesList.value, debouncedTextEditor);
 function debouncedTextEditor() {
     showdescription.value = true;
 }
-interface galleryFormDataInterface {
-    id: number | null;
-    title: string;
-    caption: string;
-    alt_text: string;
-    size: string;
-    height: string;
-    width: string;
-    path: string;
-    created_at: string;
-}
-const galleryFormData = ref<galleryFormDataInterface>({
-    id: null,
-    title: "",
-    caption: "",
-    alt_text: "",
-    height: "",
-    width: "",
-    size: "",
-    path: "",
-    created_at: "",
-});
-const imageId = ref(null);
-
-const galleryDirective = reactive({
-    attachmentDetail: false,
-    selectedOption: "library",
-});
 </script>
 
 <template>
@@ -502,23 +465,6 @@ const galleryDirective = reactive({
                                                             </label>
                                                         </span>
                                                     </template>
-
-                                                    <!-- <CustomCheckbox
-                              v-for="meal in mealList"
-                              :key="meal.id"
-                              :label="meal.name"
-                              :value="meal.id"
-                              v-model="
-                                  itinerary.meals
-                              "
-                              @input="
-                                  () =>
-                                      toggleMealSelection(
-                                          itinerary,
-                                          meal.id,
-                                      )
-                              "
-                          />  -->
                                                     <ValidationError
                                                         :errors="
                                                             getError(
@@ -640,42 +586,6 @@ const galleryDirective = reactive({
                 <div class="border-b border-base-20 mt-6 mb-8"></div>
             </div>
         </form>
-
-        <template v-for="(errors, index, position) in validationErrors.images">
-            <transition
-                enter-active-class="transition ease-out duration-100"
-                enter-from-class="transform opacity-0 scale-95"
-                enter-to-class="transform opacity-100 scale-100"
-                leave-active-class="transition ease-in duration-75"
-                leave-from-class="transform opacity-100 scale-100"
-                leave-to-class="transform opacity-0 scale-95"
-            >
-                <Modal
-                    v-if="ErrorModal"
-                    title=""
-                    @closeModal="closeModal2"
-                    :maxHeight="'max-h-auto'"
-                    :max-width="'max-w-[444px]'"
-                >
-                    <div class="text-center">
-                        <span
-                            class="inline-block p-2.5 rounded-full text-red-500 bg-red-200 pulse-alert shadow-[0_0_8px_8px_#fee2e2]"
-                        >
-                            <DeleteAlertSvg />
-                        </span>
-                        <ul class="mt-6 space-y-3 inline-block">
-                            <li class="" v-for="error in errors" :key="error">
-                                <span
-                                    class="border-b font-medium border-alert-red"
-                                >
-                                    -{{ error }}</span
-                                >
-                            </li>
-                        </ul>
-                    </div>
-                </Modal>
-            </transition>
-        </template>
     </div>
 </template>
 

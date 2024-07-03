@@ -82,6 +82,9 @@ class StoreService
                             $paths = $this->explodeGid($lastMenu['gid']);
                             $isCollection = count($paths) < 3;
 
+                            if ($hasChildren) {
+                                throw new \Exception('Menu cannot have more than 3 levels');
+                            }
                             if(isset($lastMenu['custom_link']) AND !blank($lastMenu['custom_link'])) {
                                 $lastMenu['link'] = null;
                             }

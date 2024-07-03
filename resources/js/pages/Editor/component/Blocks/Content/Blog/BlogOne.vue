@@ -137,7 +137,7 @@ const getPostsData = async () => {
         });
         postsData.value = response.data.posts;
     }catch (error) {
-        console.log(error);
+        console.warn(error.message);
     }
 };
 </script>

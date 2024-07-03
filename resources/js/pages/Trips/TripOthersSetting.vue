@@ -15,7 +15,7 @@ const toast = createToaster();
 const router = useRouter();
 const tripStore = useTripStore();
 const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
-const { onEvent } = useEventBus();
+const { onEvent,offEvent } = useEventBus();
 const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
@@ -31,6 +31,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         updateOtherInfo({is_toster:false});
     }

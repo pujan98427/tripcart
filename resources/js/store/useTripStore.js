@@ -30,7 +30,7 @@ export const useTripStore = defineStore("useTripStore", () => {
     const isTripSaved = computed(() => {
         return tripSaved.value;
     });
-    
+
     function markTripAsSaved() {
         tripSaved.value = true;
     }
@@ -150,11 +150,11 @@ export const useTripStore = defineStore("useTripStore", () => {
     const pricing = ref([]);
 
     function savePricing() {
-        return new Promise((resolve, reject) => {            
+        return new Promise((resolve, reject) => {
             axios
                 .post(`/trip/${oldSlug.value}/prices`, {
                     pricing: pricing.value.filter((p) => p.sellingPrice),
-                    is_published:tripCheckerStack.value.is_published      
+                    is_published:tripCheckerStack.value.is_published
                 })
                 .then((response) => resolve(response))
                 .catch((error) => reject(error));
@@ -301,7 +301,7 @@ export const useTripStore = defineStore("useTripStore", () => {
             tripCheckerStack.value.is_published = trip.is_published;
         }
     });
-    
+
     return {
         isInitialTrip,
         setInitialTripSaved,

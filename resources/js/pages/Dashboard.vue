@@ -11,10 +11,12 @@ import { fetchRecords, getBookingsAndRevenues } from "@/services/dashboard";
 import LineChart from "@/chart/LineChart.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
+import { useAuthStore } from "@/store/useAuthStore";
 
 import useAuthHelper from "@/composables/useAuthHelper";
 
 const { redirectIfAuthenticated } = useAuthHelper();
+const authStore = useAuthStore();
 const chartBookings = ref([]);
 const chartRevenues = ref([]);
 const chartBookingLabels = ref([]);
@@ -123,6 +125,37 @@ async function handleDateFilter(date, type) {
             <AsideMenu />
             <section class="pl-[298px] flex-1 h-full relative overflow-hidden">
                 <div class="max-w-[1139px] p-8 2xl:mx-auto">
+                    <div
+                        class="bg-[#FFF5EB] border border-[#E3B98E] p-6 rounded-2xl mb-6"
+                        v-if="authStore.user?.trial_remaining_days && authStore.user?.is_subscribed === false"
+                    >
+                        <div class="space-y-1">
+                            <h2 class="text-lg pl-9 relative">
+                                <span
+                                    class="inline-block mr-4 align-text-bottom absolute left-0 top-2/4 -translate-y-2/4"
+                                >
+                                    <svg
+                                        width="22"
+                                        height="19"
+                                        viewBox="0 0 22 19"
+                                        fill="none"
+                                        xmlns="http://www.w3.org/2000/svg"
+                                    >
+                                        <path
+                                            d="M0 19L11 0L22 19H0ZM11 16C11.2833 16 11.5208 15.9042 11.7125 15.7125C11.9042 15.5208 12 15.2833 12 15C12 14.7167 11.9042 14.4792 11.7125 14.2875C11.5208 14.0958 11.2833 14 11 14C10.7167 14 10.4792 14.0958 10.2875 14.2875C10.0958 14.4792 10 14.7167 10 15C10 15.2833 10.0958 15.5208 10.2875 15.7125C10.4792 15.9042 10.7167 16 11 16ZM10 13H12V8H10V13Z"
+                                            fill="#F2983E"
+                                        />
+                                    </svg> </span
+                                > Your Free Trial Ends in {{ authStore.user?.trial_remaining_days }} Days                                
+                            </h2>
+                            <p class="ml-10">
+                                When your trial expires, you'll revert to our Free plan. To keep using our paid features, upgrade to our paid plan.
+                                <router-link :to="{ name: 'plans' }" class="text-primary-100 font-semibold underline-offset-4 mt-1  underline hover:underline-offset-[6px]">
+                                    Upgrade your plan
+                                </router-link>
+                            </p>
+                        </div>
+                    </div>
                     <div class="grid gap-5 grid-cols-3">
                         <div
                             class="border border-base-30 rounded-xl p-4 gap-2 flex items-end justify-between"

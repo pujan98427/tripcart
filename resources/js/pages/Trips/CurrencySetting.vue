@@ -70,8 +70,8 @@ const saveCurrency = async () => {
     <Header />
 
     <AsideMenu />
-    <main class="pl-[298px] bg-white min-h-full overflow-hidden">
-        <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto ">
+    <main class="pl-[282px] bg-white min-h-full overflow-hidden">
+        <section class="max-w-[1139px] p-8 bg-white mx-auto ">
 
             <h2 class="text-3xl text-base-90" > Currency Setting Page </h2>
 
@@ -104,9 +104,9 @@ const saveCurrency = async () => {
                     </div>
                 </div>
 
-                <div class="border-t border-base-20 my-6"></div>
+                <div class="border-t border-base-20 mt-6 mb-8"></div>
 
-                <Button type="submit" classes="py-[7px] px-6 block mt-6 inline-flex">
+                <Button type="submit" classes="py-[7px] px-6 block  inline-flex">
                     <spinner-svg1 v-if="loading" class="mr-1 mt-0.5"/>Save
                 </Button>
             </form>

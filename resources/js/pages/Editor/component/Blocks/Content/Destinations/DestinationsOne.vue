@@ -120,7 +120,7 @@ const getDestinationsData = async () => {
         const response = await getDestination({layout_settings:props.layout_settings});
         destinationsData.value = response.data.data;
     }catch (error) {
-        console.log(error);
+        console.warn(error.message);
     }
 }
 </script>
