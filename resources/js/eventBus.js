@@ -10,6 +10,9 @@ export function useEventBus() {
 
   const onEvent = (eventName, callback) => {
     emitter.on(eventName, callback);
+    return () => {
+      emitter.off(eventName, callback);
+    };
   };
 
   const offEvent = (eventName, callback) => {
