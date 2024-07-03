@@ -146,8 +146,8 @@ const computeIcon = (label): void => {
 <template>
         <Header />
         <AsideMenu />
-        <main class="pl-[298px] bg-white min-h-full overflow-hidden">
-            <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+        <main class="pl-[282px] bg-white min-h-full overflow-hidden">
+            <section class="max-w-[1139px] p-8 bg-white mx-auto">
                 <div class="">
                     <h2 class="text-3xl">Difficulty Level</h2>
                     <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>

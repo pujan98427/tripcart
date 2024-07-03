@@ -180,12 +180,12 @@ const passwordType = computed(() => {
                     /></span>
                     {{ btnLabel }}
                 </Button>
-                <ButtonOutlinePrimary
+                <Button :primaryOutline="true"
                     @click="gotoCreateAccount"
                     classes="py-[11px] w-full px-4 font-semibold"
                 >
                     Sign up with Email
-                </ButtonOutlinePrimary>
+                </Button>
                 <p
                     class="text-base-50 text-sm max-w-[360px] mx-auto font-medium text-center"
                 >

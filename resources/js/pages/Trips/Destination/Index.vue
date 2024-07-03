@@ -335,8 +335,8 @@ const saveNote = (note) => {
     <Header />
     <main class="">
       <AsideMenu />
-      <section class="pl-[298px]">
-        <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+      <section class="pl-[282px]">
+        <div class="max-w-[1139px] p-8 bg-white mx-auto ">
           <div
             class="flex items-center justify-between"
             v-if="destinations && fetchedSeoData"
@@ -363,7 +363,7 @@ const saveNote = (note) => {
             <div class="flex items-center gap-4">
               <SearchField class="max-w-[280px]"
                            v-model="filters.search_destination"
-                           placeholder="Search Destination"/>
+                           placeholder="Search "/>
               <Button
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                 @click="addDestination"
@@ -424,11 +424,7 @@ const saveNote = (note) => {
                     Description
                   </th>
 
-                  <th
-                    class="px-6 py-3 border-b max-w-[461px] text-center border-base-20 text-base-70 font-medium text-sm"
-                  >
-                    Status
-                  </th>
+                
 
                   <th
                     class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
@@ -528,7 +524,7 @@ const saveNote = (note) => {
                                                 </div>
                     </td>
 
-                    <td class="px-6 py-4 text-sm w-[200px] md:w-[400px]">
+                    <td class="px-6 py-4 text-sm text-base-70 w-[200px] md:w-[400px]">
                                                 <span class="line-clamp-2">
                                                     <editorjs-render
                                                       v-if="
@@ -551,24 +547,7 @@ const saveNote = (note) => {
                                                 </span>
                     </td>
 
-                    <td class="px-6 py-4 ">
-                                                <span
-                                                  class="inline-block whitespace-nowrap text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
-                                                  :class="
-                                                        destination.is_active ==
-                                                        true
-                                                            ? 'text-primary-100 bg-primary-10'
-                                                            : 'bg-red-100 text-red-800'
-                                                    "
-                                                >
-                                                    {{
-                                                    destination.is_active ==
-                                                    true
-                                                      ? "Active "
-                                                      : "Inactive "
-                                                  }}
-                                                </span>
-                    </td>
+                 
 
                     <td
                       class="px-6 py-4 text-sm text-center w-[100px]"
@@ -582,8 +561,8 @@ const saveNote = (note) => {
                     <td
                       class="px-6 py-4 whitespace-nowrap"
                     >
-                                                <span class="space-x-6">
-                                                  <a
+                                                <span class="space-x-4">
+                                                    <a
                                                     :href="`${authStore.user.agency_domain}/${seoData.destination ?? ''}/${destination.slug}`"
                                                     target="_blank"
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
