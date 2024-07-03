@@ -16,6 +16,7 @@ const props = withDefaults(defineProps<ButtonProps>(), {
     classes: "",
     danger: false,
     outline: false,
+    primaryOutline: false,
     disabled: false,
 });
 
@@ -30,6 +31,9 @@ const classes = computed<string>(() => {
         }
         if (props.outline) {
             className = `${className} text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100`;
+        }
+        if (props.primaryOutline) {
+            className = `${className} text-primary-100 border-primary-100 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100`;
         }
     } else {
         className = `${className} text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100`;
