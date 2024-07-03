@@ -89,13 +89,13 @@ function onImgLoad(index) {
                                             @change="handleTabChange"
                                         />
                                         <label
-                                            class="block gap-2 py-6 cursor-pointer text-sm font-semibold peer-checked:bg-primary-10 border-b-2 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-500 hover:bg-primary-10 transition-all duration-300 w-full text-center ease-in-out px-6"
+                                            class="block gap-2 py-6 cursor-pointer whitespace-nowrap text-sm font-semibold peer-checked:bg-primary-10 border-b-2 border-white peer-checked:border-primary-100 hover:border-primary-100 peer-checked:text-primary-100 hover:text-primary-500 hover:bg-primary-10 transition-all duration-300 w-full text-center ease-in-out px-6"
                                             for="library-block"
                                         >
                                             Blocks
                                         </label>
                                     </span>
-                                    <span class="flex-1">
+                                    <!-- please don't remove this <span class="flex-1">
                                         <input
                                             id="library-pages"
                                             v-model="selectedOption"
@@ -111,7 +111,7 @@ function onImgLoad(index) {
                                         >
                                             Pages
                                         </label>
-                                    </span>
+                                    </span> -->
                                 </div>
                                 <button
                                     class="admin text-base-90 hover:text-alert-red"
