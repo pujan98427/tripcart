@@ -1,9 +1,7 @@
 <script setup lang="ts">
 import {  computed } from "vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
-
 import MarkerPinSvg from "@/svgs/MarkerPinSvg.vue";
-
 
 interface PropsInterface {
     active: string;

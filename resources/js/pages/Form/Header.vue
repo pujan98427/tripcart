@@ -1,31 +1,14 @@
 <script lang="ts" setup>
-import {  ref } from "vue";
+import { ref } from "vue";
 import Button from "@/components/Button.vue";
-import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
-import FacebookSvg from "@/svgs/FacebookSvg.vue";
-import TwitterSvg from "@/svgs/TwitterSvg.vue";
-import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import { useTripStore } from "@/store/useTripStore";
 import { createToaster } from "@/toast";
 import { useRouter } from "vue-router";
-import RankSvg from "@/svgs/RankSvg.vue";
-import DropdownCard from "@/components/DropdownCard.vue";
-import Modal from "@/components/Modal.vue";
-import Input from "@/components/Input.vue";
-import Warning from "@/components/Warning.vue";
-import UploadSvg from "@/svgs/UploadSvg.vue";
-import CheckBox from "@/components/CheckBox.vue";
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import ToolTip from "@/components/ToolTip.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
-import PreviewSvg from "@/svgs/PreviewSvg.vue";
-import SettingSvg from "@/svgs/SettingSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
-
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
-
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -33,24 +16,15 @@ const router = useRouter();
 const tripSeo = ref(false);
 const toggleTitleContenteditable = ref(false);
 
-
 const show_delete_modal = ref(false);
-
-
 
 const confirmDelete = (): void => {
     show_delete_modal.value = false;
-   
 };
-
 
 const cancelDelete = (): void => {
     show_delete_modal.value = false;
 };
-
-
-
-
 
 function formModal() {
     tripSeo.value = !tripSeo.value;
@@ -73,8 +47,8 @@ function toggleContentEditable() {
         }, 0);
     }
 }
-const back =  () => {
-        router.push({ name: "form" });
+const back = () => {
+    router.push({ name: "form" });
 };
 </script>
 
@@ -112,12 +86,8 @@ const back =  () => {
 
         <div class="flex items-center justify-end gap-4">
             <Button classes="py-[11px] inline-flex px-6 text-sm"> Save </Button>
-            <button
-                class="text-alert-red hover:text-alert-red/90"
-
-            >
+            <button class="text-alert-red hover:text-alert-red/90">
                 <DeleteSvg />
-               
             </button>
         </div>
     </div>

@@ -2,23 +2,13 @@
 import { ref } from "vue";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
-import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
-import TableLoader from "@/components/TableLoader.vue";
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import ValidationError from "@/components/ValidationError.vue";
-import SwitchToggle from "@/components/SwitchToggle.vue";
-import ToolTip from "@/components/ToolTip.vue";
-import ChevronRightSvg from "@/svgs/ChevronRightSvg.vue";
-import SlashDividerSvg from "@/svgs/SlashDividerSvg.vue";
-import PreviewSvg from "@/svgs/PreviewSvg.vue";
-import RadioHiddenToggle from "@/components/RadioHiddenToggle.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import SearchField from "@/components/SearchField.vue";
-import EyeSvg from "@/svgs/EyeSvg.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { useRouter } from "vue-router";
+import EditSvg from "@/svgs/EditSvg.vue";
 const router = useRouter();
 const show_delete_modal = ref(false);
 
@@ -27,9 +17,9 @@ function addNewForm() {
         name: "form-create",
     });
 }
-// const confirmDelete = (): void => {
-//     show_delete_modal.value = false;
-// };
+const confirmDelete = (): void => {
+    show_delete_modal.value = false;
+};
 </script>
 
 <template>
@@ -134,6 +124,7 @@ function addNewForm() {
                                         class="align-middle inline-block overflow-hidden flex-1"
                                     >
                                         <router-link
+                                        :to="{ name: 'form-create' }"
                                             class="line-clamp-2 hover:text-primary-100"
                                         >
                                             Customer Feedback Form
@@ -163,20 +154,20 @@ function addNewForm() {
                             <td class="px-6 py-4 text-sm ">
                                 16 Feb, 2024
                             </td>
-                            <td class="px-6 py-4 ">
+                            <td class="px-6 py-4 text-center w-[200px]">
                                 <span class="space-x-6">
                                     <a
                                         target="_blank"
                                         class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                     >
-                                        <EyeSvg />
+                                        <EditSvg />
                                         <span
                                             class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                         >
                                             <span
                                                 class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
                                             ></span>
-                                            Preview
+                                            Edit
                                         </span>
                                     </a>
                                     <span
@@ -193,7 +184,7 @@ function addNewForm() {
                                         </span>
                                     </span>
                                     <span
-                                        class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
+                                        class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                     >
                                         <DeleteSvg />
                                         <span
@@ -209,7 +200,7 @@ function addNewForm() {
                             </td>
                         </tr>
                     </tbody>
-                    <!-- <transition
+                    <transition
                             enter-active-class="transition ease-out duration-100"
                             enter-from-class="transform opacity-0 scale-95"
                             enter-to-class="transform opacity-100 scale-100"
@@ -221,7 +212,7 @@ function addNewForm() {
                                 v-if="show_delete_modal"
                                 @cancelDelete="cancelDelete"
                             />
-                        </transition> -->
+                        </transition>
                 </table>
             </div>
             <!-- </template> -->
