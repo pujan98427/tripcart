@@ -17,15 +17,10 @@ const { fieldModal,formField, customForm } = storeToRefs(formStore);
     <div>
         <div class="flex flex-col tablet-md:flex-row gap-4">
             <div class="basis-[200px] inline-flex items-center gap-1.5">
-                <label
-                    class="text-sm font-semibold text-base-100"
-                    for="email_address"
-                >
-                    Form Name</label
-                >
+                <label class="text-sm font-semibold text-base-100" for="email_address"> Form Name </label>
             </div>
             <div class="flex-1">
-                <Input class="w-full" placeholder="Tour name" type="string" />
+                <Input class="w-full" placeholder="Tour name" type="string" v-model="customForm.title"/>
             </div>
         </div>
 

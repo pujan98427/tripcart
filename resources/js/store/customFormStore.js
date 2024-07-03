@@ -66,6 +66,9 @@ export const customFormStore = defineStore("customFormStore", () => {
         formSettingCurrentTab.value = index;
     }
 
+    function $saveFormSetting() {
+        console.log(customForm.value);
+    }
     return {
         fieldModal,
         formField,
@@ -76,6 +79,7 @@ export const customFormStore = defineStore("customFormStore", () => {
         $reset,
         formSettingTabs,
         formSettingCurrentTab,
-        toggleFormSettingTabHandler
+        toggleFormSettingTabHandler,
+        $saveFormSetting
     };
 });

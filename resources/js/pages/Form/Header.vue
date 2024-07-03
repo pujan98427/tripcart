@@ -10,6 +10,9 @@ import EditSvg from "@/svgs/EditSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 
+import { customFormStore } from "@/store/customFormStore";
+const formStore = customFormStore();
+
 const toast = createToaster();
 const useTrip = useTripStore();
 const router = useRouter();
@@ -85,7 +88,7 @@ const back = () => {
         </div>
 
         <div class="flex items-center justify-end gap-4">
-            <Button classes="py-[11px] inline-flex px-6 text-sm"> Save </Button>
+            <Button classes="py-[11px] inline-flex px-6 text-sm" @click.prevent="formStore.$saveFormSetting"> Save </Button>
             <button class="text-alert-red hover:text-alert-red/90">
                 <DeleteSvg />
             </button>
