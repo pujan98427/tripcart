@@ -397,7 +397,7 @@ async function fetchPages() {
                                                 </span>
 
                                                 <span
-                                                    class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
+                                                    class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                     @click="
                                                         toggleDeleteModal(
                                                             page.slug,

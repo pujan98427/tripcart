@@ -158,8 +158,8 @@ const saveGateway = async () => {
         <Header />
         <main class="">
             <AsideMenu />
-            <section class="pl-[298px]  ">
-                <div class="max-w-[1139px] p-8  pb-[220px] relative bg-white ml-auto 2xl:mx-auto">
+            <section class="pl-[282px]  ">
+                <div class="max-w-[1139px] p-8  pb-[220px] relative bg-white mx-auto">
                     <div class="flex justify-between items-center mb-6 ">
                         <!-- <h1 class="text-3xl">{{ currentIntegration.label }}</h1> -->
                         <h1 class="text-3xl">Payment Gateways</h1>
@@ -175,7 +175,7 @@ const saveGateway = async () => {
                                     currentIntegration.key == item.key
                                         ? 'border-primary-100 text-primary-100'
                                         : ' border-transparent hover:border-primary-100 hover:text-primary-100 text-base-50',
-                                    'inline-flex items-center border-b  px-1 py-3 text-sm font-medium',
+                                    'inline-flex items-center border-b  px-1 py-3 text-sm font-semibold',
                                 ]"
                             >
                                 {{ item.label }}

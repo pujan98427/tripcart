@@ -20,10 +20,9 @@ class AgencyNavigationLinksService
      * Generate navigation links for tours.
      *
      * @param string $trip
-     * @param integer $userId
      * @return array
      */
-    public function trips(string $trip, int $userId): array
+    public function trips(string $trip): array
     {
         $links = [
             [
@@ -33,7 +32,7 @@ class AgencyNavigationLinksService
             ]
         ];
 
-        $trips = Trip::where('user_id', $userId)
+        $trips = Trip::query()
             ->where('initial_factory', 0)
             ->where('is_published', 1)
             ->where('agency_id', userAgency('id'))
@@ -56,10 +55,9 @@ class AgencyNavigationLinksService
      * Generate navigation links for activities.
      *
      * @param string $activity
-     * @param integer $userId
      * @return array
      */
-    public function activities(string $activity, int $userId): array
+    public function activities(string $activity): array
     {
         $links = [
             [
@@ -69,7 +67,7 @@ class AgencyNavigationLinksService
             ]
         ];
 
-        $activities = TripActivity::where('user_id', $userId)
+        $activities = TripActivity::query()
             ->where('agency_id', userAgency('id'))
             ->where('is_active', 1)
             ->get(['name', 'slug', 'id']);
@@ -89,10 +87,9 @@ class AgencyNavigationLinksService
      * Generate navigation links for destinations.
      *
      * @param string $destination
-     * @param integer $userId
      * @return array
      */
-    public function destinations(string $destination, int $userId): array
+    public function destinations(string $destination): array
     {
         $links = [
             [
@@ -102,7 +99,7 @@ class AgencyNavigationLinksService
             ]
         ];
 
-        $destinations = TripDestination::where('user_id', $userId)
+        $destinations = TripDestination::query()
             ->where('agency_id', userAgency('id'))
             ->where('is_active', 1)
             ->get(['name', 'slug', 'id', 'parent_id']);
@@ -119,7 +116,7 @@ class AgencyNavigationLinksService
         return $links;
     }
 
-    public function postCategories(string $category, int $userId): array
+    public function postCategories(string $category): array
     {
         $links = [
             [
@@ -128,7 +125,8 @@ class AgencyNavigationLinksService
                 'gid' => ':id/category'
             ]
         ];
-        $postCategories = PostCategory::where('user_id', $userId)
+        $postCategories = PostCategory::query()
+            ->where('agency_id', userAgency('id'))
             ->where('status', 1)
             ->get(['title', 'slug', 'id', 'parent_id']);
 
@@ -144,7 +142,7 @@ class AgencyNavigationLinksService
         return $links;
     }
 
-    public function posts(string $post, int $userId): array
+    public function posts(string $post): array
     {
         $links = [
             [
@@ -154,7 +152,8 @@ class AgencyNavigationLinksService
             ]
         ];
 
-        $posts = Post::where('user_id', $userId)
+        $posts = Post::query()
+            ->where('agency_id', userAgency('id'))
             ->where('published', 1)
             ->get(['title', 'slug', 'id']);
 
@@ -170,9 +169,10 @@ class AgencyNavigationLinksService
         return $links;
     }
 
-    public function pages(int $userId): array
+    public function pages(): array
     {
-        $pages = BlogPage::where('user_id', $userId)
+        $pages = BlogPage::query()
+            ->where('agency_id', userAgency('id'))
             ->where('published', 1)
             ->get(['title', 'slug', 'id']);
 

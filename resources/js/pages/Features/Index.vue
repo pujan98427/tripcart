@@ -7,6 +7,7 @@ import Button from "@/components/Button.vue";
 import ReverseRightSvg from "@/svgs/ReverseRightSvg.vue";
 import CodeBrowserSvg from "@/svgs/CodeBrowserSvg.vue";
 import CssSvg from "@/svgs/CssSvg.vue";
+import reCaptchaSvg from "@/svgs/reCaptchaSvg.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import EmptyCase from "@/components/EmptyCase.vue";
@@ -125,7 +126,7 @@ const updateFeatureStatus = (section, value) => {
                             <!-- //ReCaptcha -->
                             <div class="border border-base-30  rounded-lg">
                                 <div class="p-4">
-                                    <CssSvg class="text-primary-100"/>
+                                    <reCaptchaSvg class="text-primary-100"/>
                                     <h3 class="  mt-2">reCaptcha Integration</h3>
                                     <p class="mt-2 text-sm text-base-70">Add reCaptcha.</p>
                                 </div>
