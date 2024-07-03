@@ -34,7 +34,7 @@ const tripSlug = tripStore.getOldSlug;
 const router = useRouter();
 const selectedItineraryIndex = ref(null);
 const ErrorModal = ref(false);
-const { onEvent } = useEventBus();
+const { onEvent, offEvent } = useEventBus();
 const apiResource = apiResourceStatus();
 const selectedImage = ref(null);
 
@@ -133,6 +133,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         saveItineraries({is_toster:false});
     }

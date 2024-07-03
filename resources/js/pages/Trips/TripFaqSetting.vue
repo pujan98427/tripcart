@@ -25,7 +25,7 @@ const useTrip = useTripStore();
 const { t } = useLocalization("en", messages);
 const location = useRoute();
 const router = useRouter();
-const { onEvent } = useEventBus();
+const { onEvent, offEvent } = useEventBus();
 const { generalTrip,tripCheckerStack } = storeToRefs(useTrip);
 const apiResource = apiResourceStatus();
 
@@ -200,6 +200,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         save({is_toster:false,is_emitable:false});
     }

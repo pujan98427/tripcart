@@ -46,7 +46,7 @@ const apiResource = apiResourceStatus();
 const router = useRouter();
 const route = useRoute();
 const toast = createToaster();
-const { onEvent } = useEventBus();
+const { onEvent, offEvent } = useEventBus();
 
 const activitiesData = ref([]);
 const difficultyLevelsData = ref([]);
@@ -504,6 +504,7 @@ const emitAfterClickOutside = (event) => {
 };
 
 onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         updateTrip({ is_toster: false });
     }

@@ -34,7 +34,7 @@ import {
     getTripExtraService,
     saveExtraService, updateExtraService
 } from "@/services/trip";
-const { onEvent } = useEventBus();
+const { onEvent, offEvent } = useEventBus();
 const router = useRouter();
 const route = useRoute();
 const useAuth = useAuthStore();
@@ -121,6 +121,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         createTripExtraService({is_toster:false});
     }

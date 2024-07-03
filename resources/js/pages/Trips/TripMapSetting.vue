@@ -23,7 +23,7 @@ const ErrorModal = ref(false);
 const tripStore = useTripStore();
 const { generalTrip, tripCheckerStack, map } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
-const { onEvent } = useEventBus();
+const { onEvent, offEvent } = useEventBus();
 
 interface validationErrorInterface {
     title: Array<string>;
@@ -51,6 +51,7 @@ onMounted(() => {
 });
 
 onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         createMapSetting({is_toster:false});
     }

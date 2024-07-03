@@ -20,7 +20,7 @@ const apiResource = apiResourceStatus();
 const toast = createToaster();
 const router = useRouter();
 const useTrip = useTripStore();
-const { onEvent } = useEventBus();
+const { onEvent, offEvent } = useEventBus();
 interface Info {
     id?: number;
     name: string;
@@ -42,6 +42,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         save({is_toster:false});
     }
