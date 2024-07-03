@@ -13,7 +13,10 @@ export const customFormStore = defineStore("customFormStore", () => {
         form_settings: { admin_notification_to_address: '', from_name: '', from_address: '', reply_to: '', email_subject: '', email_message: '', confirmation_message: '' },
     });
 
+    const formField = ref({ label: "", slug: '', type: "", placeholder: "", hint: '', description: "", is_required: true, is_active: true });
+
     function $reset() {
+        formField.value = { label: "", slug: '', type: "", placeholder: "", hint: '', description: "", is_required: true, is_active: true };
         customForm.value = {
             title: "",
             slug: "",
@@ -27,6 +30,7 @@ export const customFormStore = defineStore("customFormStore", () => {
     }
 
     return {
+        formField,
         customForm,
         $reset,
     };

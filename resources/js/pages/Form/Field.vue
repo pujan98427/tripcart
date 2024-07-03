@@ -11,7 +11,7 @@ import DragSvg from "@/svgs/DragSvg.vue";
 import { storeToRefs } from "pinia";
 import { customFormStore } from "@/store/customFormStore";
 const formStore = customFormStore();
-const { customForm } = storeToRefs(formStore);
+const { formField, customForm } = storeToRefs(formStore);
 
 const fieldModal = ref(false);
 
@@ -83,25 +83,25 @@ function closeFieldModal() {
         <div class="space-y-6">
             <fieldset class="">
                 <label for="field_name" class="text-sm font-semibold text-base-100">Field Type</label>
-                <Input class="w-full mt-1.5" placeholder="Text" type="text" />
+                <Input class="w-full mt-1.5" placeholder="Text" type="text" v-model="formField.type"/>
             </fieldset>
             <fieldset class="">
                 <label for="field_name" class="text-sm font-semibold text-base-100">Label <span class="text-alert-red">*</span></label>
-                <Input class="w-full mt-1.5" placeholder="Label" type="text" />
+                <Input class="w-full mt-1.5" placeholder="Label" type="text" v-model="formField.label"/>
             </fieldset>
             <fieldset class="">
                 <label for="field_name" class="text-sm font-semibold text-base-100">Placeholder</label>
-                <Input class="w-full mt-1.5" placeholder="Placeholder" type="text" />
+                <Input class="w-full mt-1.5" placeholder="Placeholder" type="text" v-model="formField.placeholder"/>
             </fieldset>
             <fieldset class="">
                 <label for="field_name" class="text-sm font-semibold text-base-100">Description</label>
-                <Input class="w-full mt-1.5" placeholder="Content here..." type="text" />
+                <Input class="w-full mt-1.5" placeholder="Content here..." type="text" v-model="formField.description"/>
             </fieldset>
             <fieldset class="">
                 <label for="field_name" class="text-sm font-semibold text-base-100">Required</label>
                 <div class="flex gap-4 mt-4">
-                    <RadioToggle> Yes </RadioToggle>
-                    <RadioToggle> No </RadioToggle>
+                    <RadioToggle v-model="formField.is_required"> Yes </RadioToggle>
+                    <RadioToggle v-model="formField.is_required"> No </RadioToggle>
                 </div>
             </fieldset>
         </div>
