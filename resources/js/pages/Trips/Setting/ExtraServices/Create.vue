@@ -152,8 +152,8 @@ function errorMessage(index: number, field: string): Array<string | null> {
         <heading />
         <main>
             <aside-menu />
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <section class="pl-[282px]">
+                <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <form @submit.prevent="createExtraService">
                         <h2 class="text-xl text-base-90">Add New Add-ons</h2>
                         <subdued>
@@ -250,7 +250,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         >
                                                 <textarea
                                                     placeholder="Title here"
-                                                    class="XtraTitle openInput w-full resize-none text-sm font-medium pt-5 "
+                                                    class="XtraTitle openInput w-full resize-none  font-medium pt-5 "
                                                     v-model="service.title"
                                                     v-autoResize
                                                 ></textarea>
@@ -267,7 +267,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                         <td class="px-6 py-4 text-sm">
                                             <input
                                                 type="text"
-                                                class="openInput text-sm font-medium text-center "
+                                                class="openInput   text-center "
                                                 placeholder="250"
                                                 v-model="service.price"
                                                 v-numericOnly
@@ -333,9 +333,9 @@ function errorMessage(index: number, field: string): Array<string | null> {
                             Add More Options
                         </ButtonOutline>
 
-                        <div class="border-t border-base-20 mb-6 mt-6"></div>
+                        <div class="border-t border-base-20 mb-8 mt-6"></div>
 
-                        <div class="flex gap-4 mt-6">
+                        <div class="flex gap-4 ">
                             <Button type="submit" class="py-2.5 px-6">
                                 Save
                             </Button>

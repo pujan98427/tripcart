@@ -19,6 +19,12 @@ export const useAuthStore = defineStore("useAuthStore", {
         isAgencyConfigured() {
             return JSON.parse(localStorage.getItem('isAgencyConfigured'));
         },
+        trialRemainingDays() {
+            return JSON.parse(localStorage.getItem('trialRemainingDays'));
+        },
+        isSubscribed() {
+            return JSON.parse(localStorage.getItem('isSubscribed'));
+        },
         getAvatar() {
             return this.user.avatar;
         },
@@ -46,7 +52,9 @@ export const useAuthStore = defineStore("useAuthStore", {
                     this.user = response.data.data;
                     let isVerified = response?.data?.data?.email_verified ?? false;
                     let isAgencyConfigured = response?.data?.data?.agency_configured ?? false;
-                    await this.setAuthSession(isVerified, isAgencyConfigured);
+                    let trialRemainingDays = response?.data?.data?.trial_remaining_days ?? 0;
+                    let isSubscribed = response?.data?.data?.is_subscribed ?? false;
+                    await this.setAuthSession(isVerified, isAgencyConfigured, trialRemainingDays, isSubscribed);
                     //@ts-ignore
                     window.Laravel.jsPermissions = response.data.data.permissions;
                 }
@@ -55,16 +63,20 @@ export const useAuthStore = defineStore("useAuthStore", {
             }
         },
 
-        async setAuthSession(isVerified, isAgencyConfigured) {
+        async setAuthSession(isVerified, isAgencyConfigured, trialRemainingDays, isSubscribed) {
             localStorage.setItem('isAuthenticated', JSON.stringify(true));
             localStorage.setItem('isVerified', JSON.stringify(isVerified));
             localStorage.setItem('isAgencyConfigured', JSON.stringify(isAgencyConfigured));
+            localStorage.setItem('trialRemainingDays', trialRemainingDays);
+            localStorage.setItem('isSubscribed', JSON.stringify(isSubscribed));
         },
 
         clearAuthSession() {
             localStorage.removeItem('isAuthenticated');
             localStorage.removeItem('isVerified');
             localStorage.removeItem('isAgencyConfigured');
+            localStorage.removeItem('trialRemainingDays');
+            localStorage.removeItem('isSubscribed');
             this.user = <Profile>{};
         }
     }

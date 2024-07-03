@@ -23,6 +23,7 @@ import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import { useAccountStore } from "@/store/account.store.ts";
 
 const authStore = useAuthStore();
 
@@ -31,6 +32,7 @@ const ErrorModal = ref(false);
 const toast = createToaster();
 const route = useRoute();
 const router = useRouter();
+const accountStore = useAccountStore();
 const slug = ref(null);
 const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
@@ -87,11 +89,7 @@ onMounted(() => {
 });
 
 const generateSlug = (name) => {
-    return name
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/[^a-z0-9-]/g, "");
+    return name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-');
 };
 
 watch(
@@ -287,8 +285,8 @@ const galleryFormData = ref<galleryFormDataInterface>({
         <Header />
         <main class="">
             <AsideMenu />
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <section class="pl-[282px]">
+                <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <div class="text-right mb-4"></div>
                     <form v-if="loaded" @submit.prevent="getFormName">
                         <div>
@@ -329,7 +327,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
                             <ValidationError :errors="validationErrors.name" />
                         </div>
                         <div class="border-b border-base-20 my-6"></div>
-                        <div class="flex gap-6">
+                        <div class="flex gap-10">
                             <div class="flex-1 space-y-6">
                                 <div
                                     class="flex flex-col tablet-md:flex-row gap-4 w-full"
@@ -484,6 +482,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
                     v-if="activitySeo"
                     :description="formData.description"
                     :page-id="formData.id"
+                    :agency-id="accountStore.companyProfile.id"
                     :seoSelectedImage="seoSelectedImage"
                     :slug="formData.slug"
                     :title="formData.name"

@@ -27,11 +27,11 @@ class PageController extends Controller
 
     public function store(PageRequest $request): JsonResponse
     {
-        $validatedData = $request->validated();
-        $validatedData["user_id"] = auth()->id();
-        $validatedData["author_id"] = auth()->id();
+        $validatedData                 = $request->validated();
+        $validatedData["user_id"]      = auth()->id();
+        $validatedData["author_id"]    = auth()->id();
         $validatedData["published_on"] = now();
-        $validatedData["agency_id"] = userAgency('id');
+        $validatedData["agency_id"]    = userAgency('id');
         try {
             DB::beginTransaction();
             $page = BlogPage::create($validatedData);
@@ -61,7 +61,7 @@ class PageController extends Controller
         $page = BlogPage::query()
             ->with('galleries')
             ->whereSlug($slug)
-            ->whereUserId(auth()->id())
+            ->where('agency_id', userAgency('id'))
             ->first();
 
         return ApiResponse::success([
@@ -72,8 +72,8 @@ class PageController extends Controller
 
     public function update(PageRequest $request, string $slug): JsonResponse
     {
-        $blogPage = BlogPage::whereSlug($slug)->whereUserId(auth()->id())->first();
-        $validatedData = $request->validated();
+        $blogPage                   = BlogPage::whereSlug($slug)->where('agency_id', userAgency('id'))->first();
+        $validatedData              = $request->validated();
         $validatedData["agency_id"] = userAgency('id');
         $blogPage->update($validatedData);
 
@@ -89,7 +89,7 @@ class PageController extends Controller
 
     public function destroy(string $slug): JsonResponse
     {
-        if ($post = BlogPage::whereSlug($slug)->whereUserId(auth()->user()->id)->first()) {
+        if ($post = BlogPage::whereSlug($slug)->where('agency_id', userAgency('id'))->first()) {
             Galleryable::where([
                 ['galleryable_id', $post->id],
                 ['galleryable_type', BlogPage::class],
@@ -103,7 +103,7 @@ class PageController extends Controller
 
     public function deleteBlogPageImage(Request $request): void
     {
-        if ($galleryableId = BlogPage::whereSlug($request->slug)->whereUserId(auth()->id())->first()->id) {
+        if ($galleryableId = BlogPage::whereSlug($request->slug)->where('agency_id', userAgency('id'))->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, BlogPage::class);
         }
         Cache::forget("pages_list_" . auth()->user()->slug);
@@ -113,7 +113,7 @@ class PageController extends Controller
 
     public function deleteSelectedPages(Request $request): void
     {
-        BlogPage::whereUserId(auth()->id())->whereIn('slug', $request->blog_page_slugs)->delete();
+        BlogPage::whereIn('slug', $request->blog_page_slugs)->where('agency_id', userAgency('id'))->delete();
         Cache::forget("blog_pages_list_" . auth()->user()->slug);
         foreach ($request->blog_page_slugs as $page_slug) {
             Cache::forget($page_slug);
@@ -124,7 +124,7 @@ class PageController extends Controller
     public function clone(Request $request)
     {
         $oldBlogPage = BlogPage::query()
-            ->whereUserId(auth()->id())
+            ->where('agency_id', userAgency('id'))
             ->whereSlug($request["slug"])
             ->first();
         if ($oldBlogPage) {
@@ -157,7 +157,7 @@ class PageController extends Controller
     {
         $pagesQuery = BlogPage::query()
             ->select(['id', 'title as label', 'slug'])
-            ->whereUserId(auth()->id())
+            ->where('agency_id', userAgency('id'))
             ->whereStatus(true)
             ->latest();
         if (!is_null($request["slug"])) {

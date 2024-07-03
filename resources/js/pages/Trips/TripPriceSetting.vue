@@ -29,7 +29,7 @@ const location = useRoute();
 const router = useRouter();
 const useAuth = useAuthStore();
 const currency = ref([]);
-const { onEvent } = useEventBus();
+const { onEvent, offEvent } = useEventBus();
 /**
  * Pricing
  */
@@ -184,6 +184,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         savePricing({is_toster:false});
     }
@@ -214,9 +215,7 @@ function savePricing(payload:any): void {
         .savePricing()
         .then((response: AxiosResponse) => {
             apiResource.keepHit('tour-price-update',{timeout:1000,state:false})
-            if(is_updated){
-                emits("saved", "DateSetting");
-            }else{
+            if(!is_updated){
                 checkIfTripExists(generalTrip.value.slug);
             }
             if (showToast) {                

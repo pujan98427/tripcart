@@ -28,10 +28,12 @@ import EditSvg from "@/svgs/EditSvg.vue";
 import { useEventBus } from '@/eventBus';
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
+import { useAccountStore } from "@/store/account.store.ts";
 const expandDropdown = ref<boolean>(false);
 let description = ref([]);
 const toast = createToaster();
 const useTrip = useTripStore();
+const accountStore = useAccountStore();
 const { generalTrip,tripCheckerStack } = storeToRefs(useTrip);
 const router = useRouter();
 const tripSeo = ref(false);
@@ -229,13 +231,13 @@ function toggleContentEditable() {
                 </span>
                 SEO
             </button>
-            <ButtonOutlinePrimary
+            <Button :primaryOutline="true"
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                 :disabled="tripCheckerStack.is_published == 0"
                 @button-clicked="savedAsDraft"
             >
                 Draft
-            </ButtonOutlinePrimary>
+            </Button>
             <Button
                 classes="py-[11px] inline-flex px-6 text-sm"
                 @button-clicked="savedAsPublished"
@@ -300,6 +302,7 @@ function toggleContentEditable() {
         v-if="tripSeo && props.pageId"
         :description="useTrip.generalTrip.description"
         :page-id="props.pageId"
+        :agency-id="accountStore.companyProfile.id"
         :seoSelectedImage="props.seoSelectedImage"
         :slug="useTrip.generalTrip.slug"
         :title="useTrip.generalTrip.name"

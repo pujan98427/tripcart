@@ -162,7 +162,7 @@ const checkActiveRoute = (item) => {
                         ]"
                     />
                 </template>
-                <span class="layout-menuitem-text">{{ item.label }}</span>
+                <span class="layout-menuitem-text">{{ item.label }} </span>
             </span>
             <span
                 class="d-menu-toggle layout-submenu-toggler absolute right-0 top-1.5 text-base-100 hover:text-inherit"

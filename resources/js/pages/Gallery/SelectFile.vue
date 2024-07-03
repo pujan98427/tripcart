@@ -180,12 +180,11 @@ function checkSelected(id: number) {
                                                    type="radio" />
                                             <label :for="image.id.toString()"
                                                    class="rounded-lg peer-checked:border-primary-100 peer-checked:border-[5px] cursor-pointer absolute top-0 left-0 right-0 bottom-0 z-[1]"
-                                                   :class="clickedImage == image.id ? 'border-primary-80 border-[5px] ' : 'dfgdfg'"></label>
+                                                   :class="clickedImage == image.id ? 'border-primary-80 border-[5px] ' : ''"></label>
                                         </div>
 
                                         <div v-else>
                                             <input
-
                                                 :id="image.id.toString()"
                                                 :checked="checkSelected(image.id)"
                                                 :value="image"

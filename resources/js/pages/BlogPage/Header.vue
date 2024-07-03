@@ -162,13 +162,13 @@ function fileSelected(file: Image) {
                 </span>
                 SEO
             </button>
-            <ButtonOutlinePrimary
+            <Button :primaryOutline="true"
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                 :disabled="!formData.published && !createMode"
                 @click="submit(false)"
             >
                 Draft
-            </ButtonOutlinePrimary>
+            </Button>
             <Button
                 classes="py-[11px]  inline-flex   px-6  text-sm"
                 @click="submit(true)"

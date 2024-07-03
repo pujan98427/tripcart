@@ -15,14 +15,10 @@ const toast = createToaster();
 const router = useRouter();
 const tripStore = useTripStore();
 const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
-const { onEvent } = useEventBus();
+const { onEvent,offEvent } = useEventBus();
 const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
-
-function saveOthers(): void {
-    emits("saved", "CycleComplete");
-}
 
 const saveNote = (note) => {
     generalTrip.value.other_info = note;
@@ -35,6 +31,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         updateOtherInfo({is_toster:false});
     }
@@ -77,9 +74,7 @@ const updateOtherInfo = async (payload:any) => {
         tripStore.setOldSlug(generalTrip.value.slug);
         tripStore.setInitialTripSaved();
         tripStore.markTripAsSaved();
-        if(is_updated){
-            saveOthers();
-        }else{
+        if(!is_updated){
             checkIfTripExists(generalTrip.value.slug);
         }
         if (showToast) {            

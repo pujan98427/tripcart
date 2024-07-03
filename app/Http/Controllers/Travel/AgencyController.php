@@ -2,10 +2,13 @@
 
 namespace App\Http\Controllers\Travel;
 
+use App\Enums\UserType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Travel\AgencyStoreRequest;
+use App\Jobs\ProcessTripPriceCategoryJob;
 use App\Models\Agency;
 use App\Models\BlogPage;
+use App\Models\Seo;
 use App\Models\TravelCategory;
 use App\Notifications\CustomDomainRequestMail;
 use Illuminate\Http\JsonResponse;
@@ -17,6 +20,8 @@ use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Cache;
 use App\Models\TripHighlight;
 use App\Services\InitialResourceCreatorService;
+use Exception;
+use Illuminate\Support\Facades\DB;
 
 class AgencyController extends Controller
 {
@@ -43,19 +48,31 @@ class AgencyController extends Controller
         }
 
         $authUser = auth()->user();
-        $agency = Agency::create([
-            'user_id' => $authUser->id,
-            'title' => $request->title,
-            'travel_category_id' => $category->id,
-            'domain' => $domain,
-            'currency' => '$' // saving currency as USD in default
-        ]);
-
-        // add agencyId to user
-        $authUser->agency_id = $agency->id;
-        $authUser->save();
-        InitialResourceCreatorService::initialResourceCreate($authUser,$agency);
-        $this->createTermsConditionPage($agency);
+        try{
+            DB::beginTransaction();
+            $agency = Agency::create([
+                'user_id' => $authUser->id,
+                'title' => $request->title,
+                'travel_category_id' => $category->id,
+                'domain' => $domain,
+                'currency' => '$' // saving currency as USD in default
+            ]);
+            
+            // add agencyId to user
+            $authUser->agency_id = $agency->id;
+            $authUser->save();
+            InitialResourceCreatorService::initialResourceCreate($authUser,$agency);
+            
+            // Adding default price categories
+            if ($authUser->user_type === UserType::TRAVELADMIN->value) {
+                ProcessTripPriceCategoryJob::dispatch($authUser->id, $agency->id);
+            }
+            $this->createTermsConditionPage($agency);
+            DB::commit();
+        } catch(Exception $e){
+            DB::rollBack();
+            return ApiResponse::error([], $e->getMessage());
+        }
         return ApiResponse::noContent();
     }
 
@@ -91,7 +108,7 @@ class AgencyController extends Controller
             return ApiResponse::error([], "Currency Not Detected");
         }
 
-        $agency = Agency::where('user_id', auth()->id())->first();
+        $agency = userAgency();
 
         if (!$agency) {
             return ApiResponse::error([], "User Not Found");
@@ -106,7 +123,7 @@ class AgencyController extends Controller
 
     public function getSavedCurrency()
     {
-        $agency = Agency::where('user_id', auth()->id())->first();
+        $agency = userAgency();
 
         if (!$agency) {
             return ApiResponse::error([], "User Not Found");
@@ -117,7 +134,7 @@ class AgencyController extends Controller
 
     public function getDomain()
     {
-        $agency = auth()->user()->agency;
+        $agency = userAgency();
         return ApiResponse::success([
             'subdomain' => $agency->domain,
             'has_custom_domain' => boolval($agency->has_custom_domain),
@@ -127,7 +144,7 @@ class AgencyController extends Controller
 
     public function updateDomain(Request $request)
     {
-        $agency = auth()->user()->agency;
+        $agency = userAgency();
 
         $this->validate($request, [
             'subdomain' => "required|unique:agencies,domain,{$agency->id}",
@@ -191,7 +208,7 @@ class AgencyController extends Controller
          * Auth user & Agency
          */
         $authUser = auth()->user();
-        $agency = $authUser->agency;
+        $agency = userAgency();
 
         /*
          * Trip highlight
@@ -210,7 +227,7 @@ class AgencyController extends Controller
              * Auth user Agency
              */
             $authUser = auth()->user();
-            $agency = $authUser->agency;
+            $agency = userAgency();
 
             $highlight = TripHighlight::where('agency_id', $agency->id)->first();
             if (!$highlight) {

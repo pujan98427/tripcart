@@ -50,6 +50,11 @@ return [
      * Trip cart user list id
      */
     'trip_cart_user_list_id' => env('TRIP_CART_USER_LIST_ID'),
+    
+    /**
+     * Trip cart user expired days
+     */
+    'trip_cart_user_expired_days' => env('TRIP_CART_USER_EXPIRED_DAYS',30),
 
     /*
     * URLs

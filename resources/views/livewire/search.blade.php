@@ -804,7 +804,7 @@
                                                                         {{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }}
                                                                     @endif
                                                                 </strong>
-                                                                <p class="mt-2 text-sm">Days</p>
+                                                                <p class="mt-2 text-sm">{{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? 's' : '' }}</p>
                                                                 <strong class="font-semibold">
                                                                     {{ $trip->duration_value_day }}
                                                                 </strong>

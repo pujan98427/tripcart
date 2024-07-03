@@ -20,7 +20,7 @@ class ExtraServiceItemController extends Controller
 
     public function destroy($slug)
     {
-        if ($extra_service_item = ExtraServiceItem::whereUserId(auth()->user()->id)->whereSlug($slug)->first()) {
+        if ($extra_service_item = ExtraServiceItem::where("agency_id", userAgency('id'))->whereSlug($slug)->first()) {
             $extra_service_item->delete();
             return ApiResponse::created('Deleted successfully');
         } else {

@@ -29,11 +29,15 @@ import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import { Image } from "@/services/gallery/types.ts";
+import { useAccountStore } from "@/store/account.store.ts";
 
 const ErrorModal = ref(false);
 const authStore = useAuthStore();
 const toast = createToaster();
 const route = useRoute();
+const router = useRouter();
+const accountStore = useAccountStore();
 const routeSlug = ref(null);
 const parentCategories = ref<Array<any>>([]);
 const seoData = ref<Array<any>>([]);
@@ -96,11 +100,7 @@ const removeSelectedImage = () => {
 };
 
 const generateSlug = (name): string => {
-    return name
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/[^a-z0-9-]/g, "");
+    return name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-');
 };
 
 watch(
@@ -475,11 +475,12 @@ const updateSlug = (slug) => {
                         v-if="destinationSeo"
                         :description="formData.description"
                         :page-id="formData.id"
+                        :agency-id="accountStore.companyProfile.id"
                         :seoSelectedImage="seoSelectedImage"
                         :slug="formData.slug"
                         :title="formData.title"
                         :url="`${authStore.user.agency_domain}/${formData.slug}/`"
-                        page-type="destination"
+                        page-type="post_category"
                         style="z-index: 9999"
                         @closeModal="closeSeoModal"
                         @openSeoGallery="(socialType) => $refs.categoryImage.openDialog(socialType)"
