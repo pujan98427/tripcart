@@ -11,20 +11,11 @@ import DragSvg from "@/svgs/DragSvg.vue";
 import { storeToRefs } from "pinia";
 import { customFormStore } from "@/store/customFormStore";
 const formStore = customFormStore();
-const { formField, customForm } = storeToRefs(formStore);
-
-const fieldModal = ref(false);
-
-function toggleFieldModal() {
-    fieldModal.value = !fieldModal.value;
-}
-function closeFieldModal() {
-    fieldModal.value = false;
-}
+const { fieldModal,formField, customForm } = storeToRefs(formStore);
 </script>
 
 <template>
-    <form>
+    <div>
         <div class="flex flex-col tablet-md:flex-row gap-4">
             <div class="basis-[200px] inline-flex items-center gap-1.5">
                 <label
@@ -58,7 +49,7 @@ function closeFieldModal() {
                         class="basis-[194px] inline-flex gap-2 items-center justify-center bg-base-10 border-l border-base-30"
                     >
                         <SwitchToggle v-model="customForm.form_fields[formIndex].is_active" v-if="!['name','email'].includes(fields.slug)"/>
-                        <Button :outline="true" @click="toggleFieldModal"> Edit </Button>
+                        <Button :outline="true" @click="formStore.$editField(formIndex)"> Edit </Button>
                         <button class="text-alert-red hover:text-alert-red/90" v-if="!['name','email'].includes(fields.slug)">
                             <DeleteSvg />
                         </button>
@@ -67,19 +58,12 @@ function closeFieldModal() {
             </div>
         </div>
 
-        <button class="mt-6 underline-offset-4 font-medium hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">
+        <button @click="formStore.toggleFieldModal" class="mt-6 underline-offset-4 font-medium hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">
             Add more fields
         </button>
-    </form>
-    <Modal
-    v-if="fieldModal"
-        title="Add Field"
-        :maxHeight="'max-h-auto'"
-        @closeModal="closeFieldModal"
-    >
+    </div>
+    <Modal v-if="fieldModal" title="Add Field" :maxHeight="'max-h-auto'" @closeModal="formStore.toggleFieldModal">
        <div class="border border-base-30 my-6"></div>
-
-       <form action="">
         <div class="space-y-6">
             <fieldset class="">
                 <label for="field_name" class="text-sm font-semibold text-base-100">Field Type</label>
@@ -107,9 +91,8 @@ function closeFieldModal() {
         </div>
         <div class="border-b border-base-30 mt-6 mb-8"></div>
         <div class="flex gap-4">
-            <ButtonOutlinePrimary classes="py-[11px] inline-flex px-6 text-sm"> Cancel </ButtonOutlinePrimary>
-            <Button classes="py-[11px] inline-flex px-6 text-sm"> Save </Button>
+            <ButtonOutlinePrimary classes="py-[11px] inline-flex px-6 text-sm" @click="formStore.toggleFieldModal"> Cancel </ButtonOutlinePrimary>
+            <Button type="button" classes="py-[11px] inline-flex px-6 text-sm" @click="formStore.$addEditField"> Save </Button>
         </div>
-       </form>
     </Modal>
 </template>

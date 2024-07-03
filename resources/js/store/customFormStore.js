@@ -2,6 +2,8 @@ import { ref } from "vue";
 import { defineStore } from "pinia";
 
 export const customFormStore = defineStore("customFormStore", () => {
+    const fieldModal = ref(false);
+    const fieldIndex = ref('');
     const customForm = ref({
         title: "",
         slug: "",
@@ -15,6 +17,22 @@ export const customFormStore = defineStore("customFormStore", () => {
 
     const formField = ref({ label: "", slug: '', type: "", placeholder: "", hint: '', description: "", is_required: true, is_active: true });
 
+    function $addEditField() {
+        if(fieldIndex.value !== ''){
+            customForm.value.form_fields[fieldIndex.value] = formField.value;
+            fieldModal.value = false;
+            return;
+        }
+        customForm.value.form_fields.push(formField.value);
+        fieldModal.value = false;
+    }
+
+    function $editField(index) {
+        fieldIndex.value=index;
+        formField.value = {...customForm.value.form_fields[index]};
+        fieldModal.value = true;
+    }
+    
     function $reset() {
         formField.value = { label: "", slug: '', type: "", placeholder: "", hint: '', description: "", is_required: true, is_active: true };
         customForm.value = {
@@ -27,11 +45,23 @@ export const customFormStore = defineStore("customFormStore", () => {
             ],
             form_settings: { admin_notification_to_address: '', from_name: '', from_address: '', reply_to: '', email_subject: '', email_message: '', confirmation_message: '' },
         };
+        fieldIndex.value='';
+        fieldModal.value = false;
+    }
+
+    function toggleFieldModal() {
+        fieldIndex.value='';
+        formField.value = { label: "", slug: '', type: "", placeholder: "", hint: '', description: "", is_required: true, is_active: true };
+        fieldModal.value = !fieldModal.value;
     }
 
     return {
+        fieldModal,
         formField,
         customForm,
+        toggleFieldModal,
+        $addEditField,
+        $editField,
         $reset,
     };
 });
