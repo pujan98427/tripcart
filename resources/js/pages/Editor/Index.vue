@@ -791,7 +791,7 @@ watch(globalSettings, (newData) => {
                 ?.value ?? "Inter, sans-serif";
         styles.typographySetting.base_font.font_size.value =
             globalSettings?.typography_setting?.base_font?.font_size
-                ?.value ?? 18;
+                ?.value ?? 16;
         styles.typographySetting.base_font.font_size.unit =
             globalSettings?.typography_setting?.base_font?.font_size
                 ?.unit ?? "px";
