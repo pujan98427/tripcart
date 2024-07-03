@@ -6,9 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreAgencyNavigationRequest;
 use App\Http\Resources\Navigation\IndexResource;
 use App\Http\Resources\Navigation\ListResource;
-use App\Http\Resources\Navigation\ShowResource;
 use App\Models\AgencyNavigation;
-use App\Models\TripDestination;
 use App\Response\ApiResponse;
 use App\Services\AgencyNavigationLinksService;
 use Illuminate\Http\Request;
@@ -89,7 +87,6 @@ class AgencyNavigationController extends Controller
             $navigation->save();
 
             $navigation->menus()->delete();
-
             $navService = new NavigationStoreService($navigation->id, $request->items);
             $navService->store();
 
@@ -137,7 +134,7 @@ class AgencyNavigationController extends Controller
             ],
             [
                 'label' => 'Page',
-                'links' => $linkService->pages($seo->blog_page, auth()->id())
+                'links' => $linkService->pages(auth()->id())
             ]
         ], 200);
     }

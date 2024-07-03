@@ -3,14 +3,15 @@
 namespace App\Services\Navigations;
 
 use App\Models\Agency;
-use App\Models\AgencyNavigation;
 use App\Models\AgencyNavigationMenu;
+use App\Models\BlogPage;
+use App\Models\Post;
+use App\Models\PostCategory;
 use App\Models\Seo;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Services\AgencyNavigationLinksService;
-use Closure;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Collection as SupportCollection;
 
@@ -144,6 +145,58 @@ class ShowService
                 }
             }
 
+            if ($type === PostCategory::class) {
+                $ids = $group->pluck('resource_id');
+
+                $postCategories = PostCategory::whereIn('id', $ids)
+                    ->get(['id', 'slug'])
+                    ->mapWithKeys(function ($d) {
+                        return [
+                            $d->id => $d->slug
+                        ];
+                    });
+
+                $seoPostCategorySlug = 'category';
+
+                foreach ($ids as $id) {
+                    if ($id) {
+                        $this->slugged[md5(PostCategory::class . '-' . $id)] = '/' . $seoPostCategorySlug . '/' . $this->linkResolver($postCategories, $id);
+                    } else {
+                        $this->slugged[md5(PostCategory::class . '-' . $id)] = '/' . $seoPostCategorySlug;
+                    }
+                }
+            }
+
+            if ($type === Post::class) {
+                $ids = $group->pluck('resource_id');
+                $posts = Post::whereIn('id', $ids)
+                    ->get(['id', 'slug'])
+                    ->mapWithKeys(function ($d) {
+                        return [
+                            $d->id => $d->slug
+                        ];
+                    });
+
+                foreach ($ids as $id) {
+                    $this->slugged[md5(Post::class . '-' . $id)] = '/' . $posts[$id];
+                }
+            }
+
+            if ($type === BlogPage::class) {
+                $ids = $group->pluck('resource_id');
+                $page = BlogPage::whereIn('id', $ids)
+                    ->get(['id', 'slug'])
+                    ->mapWithKeys(function ($d) {
+                        return [
+                            $d->id => $d->slug
+                        ];
+                    });
+
+                foreach ($ids as $id) {
+                    $this->slugged[md5(BlogPage::class . '-' . $id)] = '/' . $page[$id];
+                }
+            }
+
             if ($type === 'App\Models\AwayLink') {
                 foreach ($group as $g) {
                     $this->slugged[md5('App\Models\AwayLink' . '-' . $g['resource_id'])] = $g['resource_id'];
@@ -162,8 +215,8 @@ class ShowService
     public function generate(): array
     {
         $navigations = [];
-
         $this->menus->each(function ($menu) use (&$navigations) {
+
             $navigations[] = [
                 'name' => $menu->name,
                 'gid' => $menu->general_id,

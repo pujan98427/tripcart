@@ -125,7 +125,7 @@ class AgencyNavigationLinksService
             [
                 'label' => 'Post Category List',
                 'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $category),
-                'gid' => ':id/categories'
+                'gid' => ':id/category'
             ]
         ];
         $postCategories = PostCategory::where('user_id', $userId)
@@ -136,7 +136,7 @@ class AgencyNavigationLinksService
             $links[] = [
                 'label' => $d->title,
                 'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $category . URL_SEPARATOR . $d->slug),
-                'gid' => ':id/categories/' . $d->id,
+                'gid' => ':id/category/' . $d->id,
                 'hasParent' => (bool)$d->parent_id,
             ];
         });
@@ -170,17 +170,17 @@ class AgencyNavigationLinksService
         return $links;
     }
 
-    public function pages(string $page, int $userId): array
+    public function pages(int $userId): array
     {
         $pages = BlogPage::where('user_id', $userId)
             ->where('published', 1)
             ->get(['title', 'slug', 'id']);
 
-        $pages->each(function ($d) use (&$links, $page) {
+        $pages->each(function ($d) use (&$links) {
             $links[] = [
                 'label' => $d->title,
-                'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $page . URL_SEPARATOR . $d->slug),
-                'gid' => ':id/destination/' . $d->id,
+                'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $d->slug),
+                'gid' => ':id/page/' . $d->id,
                 'hasParent' => (bool)$d->parent_id,
             ];
         });
