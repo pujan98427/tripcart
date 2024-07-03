@@ -79,7 +79,7 @@ class PageController extends Controller
         $page = BlogPage::query()
             ->with(["parent:id,slug,title"])
             ->whereSlug($slug)
-            ->whereUserId($agency->user_id)
+            ->where('agency_id', $agency->id)
             ->wherePublished(true)
             ->first();
 
@@ -123,7 +123,7 @@ class PageController extends Controller
             $post = Post::query()
                 ->with(["author", "postCategories:id,title,slug"])
                 ->whereSlug($slug)
-                ->whereUserId($agency->user_id)
+                ->where('agency_id', $agency->id)
                 ->wherePublished(true)
                 ->first();
 
@@ -133,21 +133,21 @@ class PageController extends Controller
 
             $previousPost = Post::query()
                 ->wherePublished(true)
-                ->whereUserId($agency->user_id)
+                ->where('agency_id', $agency->id)
                 ->where("created_at", "<", $post->created_at)
                 ->latest("created_at")
                 ->first();
 
             $nextPost = Post::query()
                 ->wherePublished(true)
-                ->whereUserId($agency->user_id)
+                ->where('agency_id', $agency->id)
                 ->where("created_at", ">", $post->created_at)
                 ->oldest("created_at")
                 ->first();
-
-            $relatedPosts = Post::query()
+                
+                $relatedPosts = Post::query()
                 ->wherePublished(true)
-                ->whereUserId($agency->user_id)
+                ->where('agency_id', $agency->id)
                 ->whereHas('postCategories', function ($q) use ($post) {
                     $q->whereIn('post_categories.id', $post->postCategories->pluck('id'));
                 })

@@ -125,42 +125,42 @@ class TripResource extends JsonResource
         for ($i = 0; $i < count($faqs); $i++) {
             if ($faqs[$i]->faq->type == 'faq') {
                 if ($i === 0) {
-                    array_push($formatted_faqs, [
+                    $formatted_faqs[] = [
                         'title'       => $faqs[$i]->faq->title,
-                        'description' => $faqs[$i]->faq->description ? $faqs[$i]->faq->description : null,
+                        'description' => $faqs[$i]->faq->description ?: null,
                         'type'        => $faqs[$i]->faq->type,
                         'child'       => []
-                    ]);
+                    ];
                 } else {
                     if ($faqs[$i - 1]->faq->type == 'subtitle') {
-                        $is_last_item_child = true;
-                        array_push($formatted_faqs[array_key_last($formatted_faqs)]['child'], [
+                        $is_last_item_child                                         = true;
+                        $formatted_faqs[array_key_last($formatted_faqs)]['child'][] = [
                             'title'       => $faqs[$i]->faq->title,
-                            'description' => $faqs[$i]->faq->description ? $faqs[$i]->faq->description : null,
+                            'description' => $faqs[$i]->faq->description ?: null,
                             'type'        => $faqs[$i]->faq->type,
-                        ]);
+                        ];
                     } elseif ($is_last_item_child) {
-                        array_push($formatted_faqs[array_key_last($formatted_faqs)]['child'], [
+                        $formatted_faqs[array_key_last($formatted_faqs)]['child'][] = [
                             'title'       => $faqs[$i]->faq->title,
-                            'description' => $faqs[$i]->faq->description ? $faqs[$i]->faq->description : null,
+                            'description' => $faqs[$i]->faq->description ?: null,
                             'type'        => $faqs[$i]->faq->type,
-                        ]);
+                        ];
                     } else {
-                        array_push($formatted_faqs, [
+                        $formatted_faqs[] = [
                             'title'       => $faqs[$i]->faq->title,
-                            'description' => $faqs[$i]->faq->description ? $faqs[$i]->faq->description : null,
+                            'description' => $faqs[$i]->faq->description ?: null,
                             'type'        => $faqs[$i]->faq->type,
                             'child'       => []
-                        ]);
+                        ];
                     }
                 }
             } else {
-                array_push($formatted_faqs, [
+                $formatted_faqs[] = [
                     'title'       => $faqs[$i]->faq->title,
-                    'description' => $faqs[$i]->faq->description ? $faqs[$i]->faq->description : null,
+                    'description' => $faqs[$i]->faq->description ?: null,
                     'type'        => $faqs[$i]->faq->type,
                     'child'       => []
-                ]);
+                ];
             }
         }
         return $formatted_faqs;

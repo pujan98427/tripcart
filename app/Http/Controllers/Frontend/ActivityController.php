@@ -47,7 +47,8 @@ class ActivityController extends Controller
                 ]
             );
         } else {
-            $activities           = TripActivity::where('user_id', $agency->user->id)
+            $activities           = TripActivity::query()
+                ->where('agency_id', $agency->id)
                 ->with([
                     'galleries',
                     'trips' => function ($query) {

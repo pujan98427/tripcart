@@ -24,9 +24,9 @@ class TestEmailFormatService
      */
     public static function sendEmail(EmailSequenceEmail $email, string|null $testEmail): void
     {
-        $user = User::select(['id', 'first_name', 'last_name', 'email'])->where('id', $email->user_id)->first();
+        $user = User::select(['id', 'first_name', 'last_name', 'email', 'agency_id'])->where('id', $email->user_id)->first();
         //get email header and footer template
-        if ($emailSequenceGlobal = EmailSequenceGlobal::whereUserId($user->id)->first()) {
+        if ($emailSequenceGlobal = EmailSequenceGlobal::whereUserId($user->id)->where('agency_id', $user->agency_id)->first()) {
             $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
         }else{
             $globalEmailSequence = null;

@@ -21,7 +21,7 @@ class TripFrontController extends Controller
 
     public function tripDetail(Request $request, $trip_url, $slug)
     {
-        if (BlogPage::whereSlug($slug)->first()) {
+        if (BlogPage::whereSlug($slug)->where('agency_id', agency('id'))->first()){
             return app(PageController::class)->show($slug);
 //            return redirect()->action([PageController::class, "show"], ["slug" => $slug, "account" => $domain]);
         }
@@ -50,14 +50,7 @@ class TripFrontController extends Controller
         $seo      = $agency->seo;
         $currency = $agency->currency;
         if ($trip_url === $seo->trip) {
-            $trip = Trip::with([
-                "seoSetting",
-                "seoSocialSetting.galleries",
-                'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'
-            ])->whereSlug($slug)
-                ->where('is_published', 1)
-                ->first();
-
+            $trip = Trip::with(["seoSetting","seoSocialSetting.galleries",'prices' => fn ($query) => $query->with('groupDiscounts'),'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->where('is_published', 1)->first();
             if ($trip) {
                 $seoMataHeaders = [];
                 $seoMataHeader  = $trip->seoSetting;
@@ -100,7 +93,7 @@ class TripFrontController extends Controller
                     ];
                 });
                 if (count($savedInfos) < 1) {
-                    $savedInfos = CustomTripInfo::where('user_id', $trip->user_id)->whereStatus(true)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
+                    $savedInfos = CustomTripInfo::where('agency_id', $agency->id)->whereStatus(true)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
                         return [
                             'name'        => $item->name,
                             'placeholder' => $item->placeholder,
@@ -146,6 +139,7 @@ class TripFrontController extends Controller
             abort(404);
         }
     }
+
 
     private function getTripInfo($type, $trip)
     {
@@ -196,6 +190,7 @@ class TripFrontController extends Controller
     public function apiTest()
     {
         $trip = Trip::query()
+            ->where('agency_id', agency('id'))
             ->whereSlug('trip-to-ebc')
             ->whereIsActive(1)
             ->whereInitialFactory(0)

@@ -16,8 +16,7 @@ class SeoController extends Controller
     public function index()
     {
         $seo = Seo::select(['id', 'trip', 'destination', 'activity', 'post_category', 'post', 'blog_page', 'is_breadcrumb_enabled', 'breadcrumb_separator', 'homepage_label', 'is_trip_schema_enabled', 'is_post_schema_enabled', 'is_faq_schema_enabled'])
-            ->where('user_id', auth()->id())
-            ->where("agency_id", userAgency()->id)
+            ->where("agency_id", userAgency('id'))
             ->first();
         if ($seo) {
             return new SeoResource($seo);
@@ -33,9 +32,9 @@ class SeoController extends Controller
             return ApiResponse::error([], 'SEO not updated');
         }
         Seo::updateOrCreate([
-            'user_id'   => auth()->id(),
-            'agency_id' => userAgency()->id,
+            'agency_id' => userAgency('id'),
         ], [
+            'user_id'   => auth()->id(),
             'trip'                   => $request->trip,
             'destination'            => $request->destination,
             'activity'               => $request->activity,
@@ -59,8 +58,8 @@ class SeoController extends Controller
 
     public function updateDetail(SeoDetailRequest $request)
     {
-        $seo = Seo::where('user_id', auth()->id())
-            ->where("agency_id", userAgency()->id)
+        $seo = Seo::query()
+            ->where("agency_id", userAgency('id'))
             ->first();
         if (!$seo) {
             return ApiResponse::error([], 'SEO not found');

@@ -3,7 +3,7 @@
 namespace App\Http\Requests\Trip;
 
 use Illuminate\Foundation\Http\FormRequest;
-
+use Illuminate\Validation\Rule;
 class GlobalInfoRequest extends FormRequest
 {
     /**
@@ -22,9 +22,17 @@ class GlobalInfoRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'infos.*.name' => ['required', 'string', 'max:255', 'min:2'],
-            'infos.*.slug' => ['nullable', 'string', 'max:255', 'min:2'],
-            'infos.*.icon' => ['nullable', 'string', 'max:255', 'min:2'],
+            'infos.*.name' => [
+            'required',
+            'string',
+            'max:255',
+            'min:2',
+            Rule::unique('custom_trip_infos')->where(function ($query) {
+                    $query->whereNull('slug')->where('user_id', auth()->id());
+                }),
+            ],
+        'infos.*.slug' => ['nullable', 'string', 'max:255', 'min:2'],
+            'infos.*.icon' => ['nullable', 'string', 'max:255', 'min:1'],
             'infos.*.status' => ['nullable', 'boolean'],
         ];
     }

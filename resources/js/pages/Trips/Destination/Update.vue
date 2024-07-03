@@ -27,6 +27,7 @@ import { getSeoData } from "@/services/seo";
 import { Image } from "@/services/gallery/types.ts";
 import useImageModal from "@/composables/useImageModal";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import { useAccountStore } from "@/store/account.store.ts";
 
 const ErrorModal = ref(false);
 const clickedImage = ref(null);
@@ -38,6 +39,7 @@ const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
 const toast = createToaster();
 const route = useRoute();
 const router = useRouter();
+const accountStore = useAccountStore();
 
 const routeSlug = ref(null);
 const parentDestinations = ref<Array<any>>([]);
@@ -95,11 +97,7 @@ onMounted(() => {
 });
 
 const generateSlug = (name): string => {
-    return name
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/[^a-z0-9-]/g, "");
+    return name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-');
 };
 
 watch(
@@ -452,6 +450,7 @@ const updateSlug = (slug) => {
                         v-if="destinationSeo"
                         :description="formData.description"
                         :page-id="formData.id"
+                        :agency-id="accountStore.companyProfile.id"
                         :seoSelectedImage="seoSelectedImage"
                         :slug="formData.slug"
                         :title="formData.name"

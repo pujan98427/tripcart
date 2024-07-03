@@ -11,7 +11,7 @@ class UserPaymentGatewayCredentialRepository
     public function getValueByUserIdAndFieldId(int $userId, int $fieldId): string|null
     {
         return UserPaymentGatewayCredential::query()
-            ->where(['user_id' => $userId, 'payment_gateway_credential_field_id' => $fieldId])
+            ->where(['user_id' => $userId, 'payment_gateway_credential_field_id' => $fieldId, 'agency_id' => userAgency('id')])
             ->value('value');
     }
 
@@ -26,7 +26,7 @@ class UserPaymentGatewayCredentialRepository
     public function deleteCredentials(int $userId, $fieldId): void
     {
         UserPaymentGatewayCredential::query()
-            ->where(['user_id' => $userId, 'payment_gateway_credential_field_id' => $fieldId])
+            ->where(['agency_id'=>userAgency('id'), 'payment_gateway_credential_field_id' => $fieldId])
             ->forceDelete();
     }
 }

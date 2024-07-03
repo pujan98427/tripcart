@@ -1,6 +1,7 @@
 @props([
     "title" => "Overview",
     "content" => "",
+    "page" => "",
 ])
 <style>
     /* .overview ul{
@@ -46,8 +47,8 @@
 <div class="space-y-4 overview editor-content">
 {{--   <x-editor-description :content="$content" />--}}
 
-   <div id="editorJsOverview"></div>
-   <textarea type="hidden" id="blocksOverview" class="hidden" name="blocks"
+   <div id="editorJsOverview{{$page}}"></div>
+   <textarea type="hidden" id="blocksOverview{{$page}}" class="hidden" name="blocks"
              hidden>{{ $content }}</textarea>
 </div>
 
@@ -56,7 +57,7 @@
       window.editors = window.editors || [];
       //     push includes and excludes editor to window.editors
       window.editors.push(
-              { editorId: "editorJsOverview", blocksId: "blocksOverview" },
+              { editorId: "editorJsOverview{{$page}}", blocksId: "blocksOverview{{$page}}" },
       );
    </script>
 @endpush

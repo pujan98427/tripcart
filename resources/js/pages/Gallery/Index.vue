@@ -264,7 +264,7 @@ watch(
                                 <tbody class="w-full">
                                 <template v-for="(image, key) in galleryImages">
                                     <tr class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0">
-                                        <td class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle">
+                                        <td class="px-6 py-4 md:w-[500px] relative font-medium text-sm text-base-100 text-left align-middle">
                                             <span class="mr-3 inline-block absolute top-2/4 -translate-y-2/4">
                                                 <span class="inline-flex items-center">
                                                     <input class="hidden simple-checkbox"
@@ -275,17 +275,19 @@ watch(
                                                     <label class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer" :for="image.id + '-' +key"></label>
                                                     </span>
                                                 </span>
-                                            <span class="align-middle pl-8 inline-block mr-3">
-                                                <figure class="w-10 h-10 flex items-center rounded-full relative align-middle">
-                                                    <img :alt="image.alt_text" v-lazy="{ src: image.path}" class=" object-cover aspect-[1] aspect-h-[1] object-center rounded-full"  />
-                                                </figure>
-                                            </span>
+                                                <div class="flex  gap-3 items-center pl-8">
+                                                        <figure class="w-10 h-10  rounded-full  align-middle">
+                                                            <img :alt="image.alt_text" v-lazy="{ src: image.path}" class=" object-cover aspect-[1] object-center rounded-full"  />
+                                                        </figure>
+                                                    <span class="align-middle inline-block overflow-hidden flex-1">
+                                                        <span @click="toggleModalGallery(image)" class="line-clamp-2 hover:text-primary-100 cursor-pointer">
+                                                            {{ image.title }}
+                                                        </span>
+                                                    </span>
 
-                                            <span class="align-middle inline-block overflow-hidden">
-                                                <span @click="toggleModalGallery(image)" class="line-clamp-1 hover:text-primary-100 cursor-pointer">
-                                                    {{ image.title }}
-                                                </span>
-                                            </span>
+                                                </div>
+
+                                            
                                         </td>
 
                                         <td class="px-6 py-4 text-sm">

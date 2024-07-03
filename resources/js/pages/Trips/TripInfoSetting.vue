@@ -108,9 +108,7 @@ function save(payload:any): void {
         .saveInfo()
         .then((response) => {
             apiResource.keepHit('tour-info-update',{timeout:1000,state:false})
-            if(is_updated){
-                emits("saved", "TripMapSetting");
-            }else{
+            if(!is_updated){
                 checkIfTripExists(generalTrip.value.slug);
             }
             if (showToast) {                

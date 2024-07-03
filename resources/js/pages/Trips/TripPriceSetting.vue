@@ -214,9 +214,7 @@ function savePricing(payload:any): void {
         .savePricing()
         .then((response: AxiosResponse) => {
             apiResource.keepHit('tour-price-update',{timeout:1000,state:false})
-            if(is_updated){
-                emits("saved", "DateSetting");
-            }else{
+            if(!is_updated){
                 checkIfTripExists(generalTrip.value.slug);
             }
             if (showToast) {                
