@@ -334,8 +334,8 @@ const saveNote = (note) => {
     <Header />
     <main class="">
       <AsideMenu />
-      <section class="pl-[298px]">
-        <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+      <section class="pl-[282px]">
+        <div class="max-w-[1139px] p-8 bg-white mx-auto ">
           <div
             class="flex items-center justify-between"
             v-if="destinations && fetchedSeoData"
@@ -362,7 +362,7 @@ const saveNote = (note) => {
             <div class="flex items-center gap-4">
               <SearchField class="max-w-[280px]"
                            v-model="filters.search_destination"
-                           placeholder="Search Destination"/>
+                           placeholder="Search "/>
               <Button
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                 @click="addDestination"
@@ -527,7 +527,7 @@ const saveNote = (note) => {
                                                 </div>
                     </td>
 
-                    <td class="px-6 py-4 text-sm w-[200px] md:w-[400px]">
+                    <td class="px-6 py-4 text-sm text-base-70 w-[200px] md:w-[400px]">
                                                 <span class="line-clamp-2">
                                                     <editorjs-render
                                                       v-if="
@@ -581,7 +581,7 @@ const saveNote = (note) => {
                     <td
                       class="px-6 py-4 whitespace-nowrap"
                     >
-                                                <span class="space-x-6">
+                                                <span class="space-x-4">
                                                     <router-link
                                                       class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                       :to="{

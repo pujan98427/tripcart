@@ -275,8 +275,8 @@ const updateSlug = (slug) => {
         <Header />
         <main class="">
             <AsideMenu />
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <section class="pl-[282px]">
+                <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <div class="">
                         <form class="" v-if="loaded" @submit.prevent="updateDestination">
                             <div class="flex justify-between gap-4">
@@ -307,7 +307,7 @@ const updateSlug = (slug) => {
                             </div>
                             <ValidationError v-if="validationErrors" :errors="validationErrors.name" />
                             <div class="border-b border-base-20 my-6"></div>
-                            <div class="flex gap-6">
+                            <div class="flex gap-10">
                                 <div class="space-y-6 flex-1">
                                     <div class="flex flex-col tablet-md:flex-row gap-4 w-full">
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">

@@ -71,8 +71,8 @@ onMounted(() => {
                         <li v-else class=" mt-[2px]">
 
                             <router-link
-                                class="flex items-center gap-4 ml-5 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:bg-black/[0.06] group"
-                                :class="[{'active-route bg-black/[0.06] ': checkActiveRoute(item)}]"
+                                class="flex items-center gap-4 ml-5 transition-all font-medium duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:bg-primary-20 group"
+                                :class="[{'active-route bg-primary-20 ': checkActiveRoute(item)}]"
                                 tabindex="0"
                                 :to="item.to">
                             <span class="inline-flex items-center gap-3">
