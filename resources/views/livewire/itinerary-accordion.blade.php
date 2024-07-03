@@ -7,7 +7,7 @@
             <h3
                 class="relative {{ $index === 0 || $index === $total_itineraries - 1 ? "location-icon" : " before:h-[12px] before:w-[12px] before:rounded-full before:bg-base-30 before:-left-[46px] before:absolute before:top-[6px]" }}"
             >
-                {{ $durationType }} {{ $day ? $day . " : " : "" }}
+                {{ $day ? $durationType . " " . $day . " : " : "" }}
                 {{ $title }}
             </h3>
             <span
