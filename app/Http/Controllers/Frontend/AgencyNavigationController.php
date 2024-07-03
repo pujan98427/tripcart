@@ -118,26 +118,26 @@ class AgencyNavigationController extends Controller
             ],
             [
                 'label' => 'Tour',
-                'links' => $linkService->trips($seo->trip, auth()->id())
+                'links' => $linkService->trips($seo->trip)
             ], [
                 'label' => 'Activity',
-                'links' => $linkService->activities($seo->activity, auth()->id())
+                'links' => $linkService->activities($seo->activity)
             ],
             [
                 'label' => 'Destination',
-                'links' => $linkService->destinations($seo->destination, auth()->id())
+                'links' => $linkService->destinations($seo->destination)
             ],
             [
                 'label' => 'Post Category',
-                'links' => $linkService->postCategories($seo->post_category, auth()->id())
+                'links' => $linkService->postCategories($seo->post_category)
             ],
             [
                 'label' => 'Post',
-                'links' => $linkService->posts($seo->post, auth()->id())
+                'links' => $linkService->posts($seo->post)
             ],
             [
                 'label' => 'Page',
-                'links' => $linkService->pages($seo->blog_page, auth()->id())
+                'links' => $linkService->pages($seo->blog_page)
             ]
         ], 200);
     }
