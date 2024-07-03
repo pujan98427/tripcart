@@ -20,7 +20,7 @@ const getNavigations = async () => {
         const response = await getSpecificNavigation(props.navigation_id);
         navigations.value = response.data;
     }catch (error) {
-        console.log(error);
+        console.warn(error.message);
     }
 }
 
@@ -43,10 +43,10 @@ watch( props, () => {
                 <Bars3IconSvgVue />
             </button>
         </div>
-        
-        
+
+
         <div class="hidden lg:block">
-        
+
                 <ul class="lg:flex   desktop-menu "
                 :class="builderStore.userBlockLayouts[0].identifier,builderStore.userBlockLayouts[0].identifier =='header_four'?'':'lg:gap-x-8 '"
                 >
@@ -143,7 +143,7 @@ watch( props, () => {
                         </ul>
                     </li>
                 </ul>
-           
+
         </div>
     </nav>
 </template>

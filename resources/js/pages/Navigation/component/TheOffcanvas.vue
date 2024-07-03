@@ -39,6 +39,7 @@ onMounted(() => {
     }
 });
 function updateFromDropDown(option: MenuItemType): void {
+    console.log({option})
     if (props.name.trim() === "") {
         emits("update:name", option.label);
     }
@@ -53,8 +54,7 @@ const processedMenus = computed(() => {
     props.menuItems.forEach((i) => {
         items.push({
             label: i.label,
-            link: i.link,
-            custom_link: i.custom_link,
+            link: i.link ?? null,
             selectable: !i.hasOwnProperty("links"),
             gid: !i.hasOwnProperty("links") ? i.gid : "",
         });
@@ -63,21 +63,21 @@ const processedMenus = computed(() => {
             i.links.forEach((l) => {
                 items.push({
                     label: l.hasOwnProperty('hasParent') ? l.hasParent ? '-  ' + l.label : l.label : l.label,
-                    link: l.link,
-                    custom_link: l.custom_link,
+                    link: l.link ?? null,
                     selectable: true,
                     gid: l.gid,
                 });
             });
         }
     });
-
+console.log(items)
     return items;
 });
 
 const disableSave = computed<boolean>(() => {
     return !(props.name.trim() !== "" && (props.link !== "" || props.custom_link !== ""));
 });
+
 </script>
 
 <template>
@@ -146,7 +146,8 @@ const disableSave = computed<boolean>(() => {
                 type="text"
                 placeholder="https://example.com/link"
                 :value="props.custom_link"
-                @input="emits('update:custom_link', $event.target.value)"
+                @keydown="disableSave = false;"
+                @input="emits('update:custom_link', $event.target.value);"
             />
         </div>
 

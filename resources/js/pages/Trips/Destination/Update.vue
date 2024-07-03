@@ -27,6 +27,7 @@ import { getSeoData } from "@/services/seo";
 import { Image } from "@/services/gallery/types.ts";
 import useImageModal from "@/composables/useImageModal";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import { useAccountStore } from "@/store/account.store.ts";
 
 const ErrorModal = ref(false);
 const clickedImage = ref(null);
@@ -38,6 +39,7 @@ const { imageModal, images, toggleImageModal, closeModal, getGalleryImages } =
 const toast = createToaster();
 const route = useRoute();
 const router = useRouter();
+const accountStore = useAccountStore();
 
 const routeSlug = ref(null);
 const parentDestinations = ref<Array<any>>([]);
@@ -95,11 +97,7 @@ onMounted(() => {
 });
 
 const generateSlug = (name): string => {
-    return name
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/[^a-z0-9-]/g, "");
+    return name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-');
 };
 
 watch(
@@ -275,8 +273,8 @@ const updateSlug = (slug) => {
         <Header />
         <main class="">
             <AsideMenu />
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <section class="pl-[282px]">
+                <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <div class="">
                         <form class="" v-if="loaded" @submit.prevent="updateDestination">
                             <div class="flex justify-between gap-4">
@@ -307,7 +305,7 @@ const updateSlug = (slug) => {
                             </div>
                             <ValidationError v-if="validationErrors" :errors="validationErrors.name" />
                             <div class="border-b border-base-20 my-6"></div>
-                            <div class="flex gap-6">
+                            <div class="flex gap-10">
                                 <div class="space-y-6 flex-1">
                                     <div class="flex flex-col tablet-md:flex-row gap-4 w-full">
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">
@@ -452,6 +450,7 @@ const updateSlug = (slug) => {
                         v-if="destinationSeo"
                         :description="formData.description"
                         :page-id="formData.id"
+                        :agency-id="accountStore.companyProfile.id"
                         :seoSelectedImage="seoSelectedImage"
                         :slug="formData.slug"
                         :title="formData.name"

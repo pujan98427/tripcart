@@ -190,8 +190,8 @@ function errorMessage(
         <Header />
         <main class="">
             <AsideMenu />
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <section class="pl-[282px]">
+                <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <h2 class="text-3xl">
                         <router-link
                             :to="{ name: 'navigation' }"
@@ -201,7 +201,7 @@ function errorMessage(
                             {{ computedMenuTitle }}
                         </router-link>
                     </h2>
-                    
+
                     <div class="border-b border-base-20 my-6"></div>
                     <div>
                         <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -259,9 +259,7 @@ function errorMessage(
                         </Button>
                     </div>
                     <div class="border-b border-base-20 mt-6 mb-8"></div>
-                    <Button class="px-6 py-2" @button-clicked="storeMenu"
-                    >Save</Button
-                    >
+                    <Button class="px-6 py-2" @button-clicked="storeMenu">Save</Button>
                 </div>
                 <!-- translate-x-full -->
                 <transition name="slide">
@@ -270,6 +268,7 @@ function errorMessage(
                         @close="closeOffcanvas"
                         v-model:name="newMenu.name"
                         v-model:link="newMenu.link"
+                        v-model:custom_link="newMenu.custom_link"
                         v-model:gid="newMenu.gid"
                         :menu-items="availableMenuItem"
                         @save="saveNewMenu"

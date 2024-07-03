@@ -23,7 +23,7 @@ class AgencyNavigationController extends Controller
 {
     public function index()
     {
-        $navigations = AgencyNavigation::where('agency_id', auth()->user()->agency->id)
+        $navigations = AgencyNavigation::where('agency_id', userAgency('id'))
             ->get();
 
         return IndexResource::collection($navigations);
@@ -35,7 +35,7 @@ class AgencyNavigationController extends Controller
             DB::beginTransaction();
 
             $navigations = AgencyNavigation::create([
-                'agency_id' => auth()->user()->agency->id,
+                'agency_id' => userAgency('id'),
                 'title' => $request->name,
                 'slug' => Str::slug($request->name),
                 'preview_items' => implode(', ', array_column($request->items, 'name')),
@@ -60,7 +60,7 @@ class AgencyNavigationController extends Controller
             'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
         ])
             ->where('slug', $slug)
-            ->where('agency_id', auth()->user()->agency->id)
+            ->where('agency_id', userAgency('id'))
             ->first(['title', 'id']);
 
         $showService = new NavigationShowService($menu->menus);
@@ -78,7 +78,7 @@ class AgencyNavigationController extends Controller
         try {
             DB::beginTransaction();
 
-            $agency = auth()->user()->agency;
+            $agency = userAgency();
 
             $navigation = AgencyNavigation::where('slug', $slug)
                 ->where('agency_id', $agency->id)
@@ -100,7 +100,7 @@ class AgencyNavigationController extends Controller
             return response()->json([], 204);
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json([], 400);
+            return ApiResponse::error(message: $e->getMessage(), statusCode: 500);
         }
     }
 
@@ -118,21 +118,33 @@ class AgencyNavigationController extends Controller
             ],
             [
                 'label' => 'Tour',
-                'links' => $linkService->trips($seo->trip, auth()->id())
+                'links' => $linkService->trips($seo->trip)
             ], [
                 'label' => 'Activity',
-                'links' => $linkService->activities($seo->activity, auth()->id())
+                'links' => $linkService->activities($seo->activity)
             ],
             [
                 'label' => 'Destination',
-                'links' => $linkService->destinations($seo->destination, auth()->id())
+                'links' => $linkService->destinations($seo->destination)
+            ],
+            [
+                'label' => 'Post Category',
+                'links' => $linkService->postCategories($seo->post_category)
+            ],
+            [
+                'label' => 'Post',
+                'links' => $linkService->posts($seo->post)
+            ],
+            [
+                'label' => 'Page',
+                'links' => $linkService->pages($seo->blog_page)
             ]
         ], 200);
     }
 
     public function destroy(string $slug)
     {
-        $agency = auth()->user()->agency;
+        $agency = userAgency();
 
         $nav = AgencyNavigation::where('slug', $slug)
             ->where('agency_id', $agency->id)
@@ -152,7 +164,7 @@ class AgencyNavigationController extends Controller
 
     public function getNavigationLists()
     {
-        $navigations = AgencyNavigation::where('agency_id', auth()->user()->agency->id)
+        $navigations = AgencyNavigation::where('agency_id', userAgency('id'))
             ->get();
 
         return ListResource::collection($navigations);
@@ -167,7 +179,7 @@ class AgencyNavigationController extends Controller
             'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
         ])
             ->where('slug', $slug)
-            ->where('agency_id', $request->agency_id?:auth()->user()->agency->id)
+            ->where('agency_id', $request->agency_id?:userAgency('id'))
             ->first(['title', 'id']);
         $showService = new NavigationFormatService($menu->menus);
 

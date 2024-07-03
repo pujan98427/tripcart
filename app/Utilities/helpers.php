@@ -6,21 +6,19 @@ use App\Models\AgencySubscription;
 use App\Models\GatewayMethod;
 use App\Models\User;
 use Illuminate\Support\Facades\Cache;
-use Illuminate\Support\Facades\Schema;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
-use Illuminate\Support\Str;
-use Illuminate\Support\Facades\Storage;
-use Illuminate\Support\Facades\Redirect;
 
 if (!function_exists('storageOrigin')) {
     function storageOrigin($origin = 'default', $userID = '')
     {
-        $userID = $userID ?: auth()->id();
+        $userID    = $userID ?: auth()->id();
         $cacheName = "storageOrigin-$userID-$origin";
         if (Cache::has($cacheName)) {
             return Cache::get($cacheName);
-        }else{
+        } else {
             return Cache::remember($cacheName, 60 * 60 * 24, function () use ($userID, $origin) {
                 if ($userID) {
                     $agencyID = User::find($userID)->agency_id;
@@ -43,22 +41,22 @@ if (!function_exists('userAgencyUsages')) {
     function userAgencyUsages($userID = '')
     {
         $userID = $userID ? $userID : auth()->id();
-        if($user = User::find($userID)){
+        if ($user = User::find($userID)) {
             $agencyID = $user->agency_id;
-        }else{
+        } else {
             $agencyID = agency('id');
         }
         $rootDirectory = "public/agency-{$agencyID}";
         if (Storage::exists($rootDirectory)) {
             $sizeInBytes = directorySize($rootDirectory);
-            $sizeInKb = $sizeInBytes / 1024; // Size in KB
-            $sizeInMb = $sizeInBytes / 1024 / 1024; // Size in MB
-            $sizeInGb = $sizeInBytes / 1024 / 1024 / 1024; // Size in GB
+            $sizeInKb    = $sizeInBytes / 1024; // Size in KB
+            $sizeInMb    = $sizeInBytes / 1024 / 1024; // Size in MB
+            $sizeInGb    = $sizeInBytes / 1024 / 1024 / 1024; // Size in GB
             return [
-                'Bytes' => round($sizeInBytes,2),
-                'Kb' => round($sizeInKb,2),
-                'Mb' => round($sizeInMb,2),
-                'Gb' => round($sizeInGb,2)
+                'Bytes' => round($sizeInBytes, 2),
+                'Kb'    => round($sizeInKb, 2),
+                'Mb'    => round($sizeInMb, 2),
+                'Gb'    => round($sizeInGb, 2)
             ];
         }
     }
@@ -121,7 +119,7 @@ if (!function_exists('hostOrigin')) {
 if (!function_exists('domain')) {
     function domain()
     {
-        $host = hostOrigin();
+        $host      = hostOrigin();
         $protocols = array("http://", "https://");
         return $host = str_replace($protocols, "", $host);
     }
@@ -158,18 +156,24 @@ if (!function_exists('isDomain')) {
 if (!function_exists('agency')) {
     function agency($field = '')
     {
-        if(isDevEnv()){
-            $agency = Agency::first();
-        }else{
-            $agency = Agency::filterByDomain()->first();
+        if (!app()->runningInConsole()) {
+            $agency = Cache::remember("agency_" . domainName(), null, function () use ($field) {
+                if (isDevEnv()) {
+                    $agency = Agency::first();
+                } else {
+                    $agency = Agency::filterByDomain()->first();
+                }
+                return $agency;
+            });
+
+            if (!$agency) {
+                return [];
+            }
+            if ($field) {
+                return $agency->$field;
+            }
+            return $agency;
         }
-        if(!$agency){
-            return [];        
-        }
-        if ($field) {
-            return $agency->$field;
-        }
-        return $agency;
     }
 }
 
@@ -219,7 +223,7 @@ if (!function_exists('agencyDomain')) {
     function agencyDomain($agency = [])
     {
         if (!$agency) {
-            $agency =  Agency::filterByDomain()->first();
+            $agency = Agency::filterByDomain()->first();
         }
         if ($agency) {
             return $agency->domain ?? str_replace(array("http://", "https://"), "", $agency->custom_domain);
@@ -233,9 +237,9 @@ if (!function_exists('agencyDomainURL')) {
         $url = hostOrigin();
         if ($agency = agency()) {
             if ($agency->has_custom_domain == true && $agency->custom_domain) {
-                $url =  $agency->custom_domain;
+                $url = $agency->custom_domain;
             } else {
-                $url =  "https://" . $agency->domain . '.' . env('HOSTING_DOMAIN_URL');
+                $url = "https://" . $agency->domain . '.' . env('HOSTING_DOMAIN_URL');
             }
         }
         return $url;
@@ -273,27 +277,27 @@ if (!function_exists('nextBill')) {
         Stripe::setApiKey(env('STRIPE_SECRET'));
         $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
         if (str_ends_with($stripe_string, 'monthly')) {
-            $ends_at = $currentDate->copy()->endOfMonth();
+            $ends_at          = $currentDate->copy()->endOfMonth();
             $totalBillingDays = $ends_at->day;
-            $billingDays = $totalBillingDays - $currentDate->day;
+            $billingDays      = $totalBillingDays - $currentDate->day;
         } else if (str_ends_with($stripe_string, 'annual')) {
-            $ends_at = $currentDate->copy()->endOfYear();
+            $ends_at          = $currentDate->copy()->endOfYear();
             $totalBillingDays = $ends_at->dayOfYear;
-            $billingDays = $totalBillingDays - $currentDate->dayOfYear;
+            $billingDays      = $totalBillingDays - $currentDate->dayOfYear;
         }
         if ($nextTime) {
             $billingDays = ++$billingDays;
         }
-        $plan = $stripe->plans->retrieve($priceKey);
+        $plan      = $stripe->plans->retrieve($priceKey);
         $billPrice = $plan->amount;
 
-        $dailyRate = $billPrice / $totalBillingDays;
+        $dailyRate      = $billPrice / $totalBillingDays;
         $proratedAmount = round($dailyRate * $billingDays);
         return [
-            'next_bill_date' => $currentDate->format('j F, Y'),
+            'next_bill_date'            => $currentDate->format('j F, Y'),
             'next_bill_prorated_amount' => $proratedAmount,
-            'next_bill_amount' => Cashier::formatAmount($proratedAmount),
-            'ends_at' => $ends_at
+            'next_bill_amount'          => Cashier::formatAmount($proratedAmount),
+            'ends_at'                   => $ends_at
         ];
     }
 }

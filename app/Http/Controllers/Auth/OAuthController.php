@@ -107,11 +107,10 @@ class OAuthController extends Controller
             'last_name' => $userNames->last(),
             'slug' => Str::slugify(User::class, $exceptLastName->implode(' ') . ' ' . $userNames->last()),
             'avatar' => $user->getAvatar(),
-            // 'username' => Str::slugify(User::class, $user->getName()),
             'email' => $user->getEmail(),
             'user_type' => UserType::TRAVELADMIN->value,
             'email_verified_at' => now(),
-            'password' => Hash::make(Str::random(14)),
+            'password' => Hash::make(config('travel-sass.default_password'))
         ]);
 
         $currentUser->authProviders()->create([

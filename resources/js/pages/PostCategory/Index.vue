@@ -370,7 +370,7 @@ function paginationData(pagination_param, page_no) {
                                             </td>
 
                                             <td class="px-6 py-4 text-sm">
-                                                <span class="inline-block">
+                                                <span class="inline-block whitespace-nowrap">
                                                     {{ postCategory.slug }}
                                                 </span>
                                             </td>

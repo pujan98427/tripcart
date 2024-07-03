@@ -2,7 +2,9 @@ body {
     @apply  bg-white font-normal text-base-100;
     font-family: var(--tripCart-fontFamily, "Inter", "sans-serif");
 }
-
+.break-word{
+    word-break: break-word;
+}
 h1,
 h2,
 h3,
@@ -104,9 +106,10 @@ code {
             0px 60px 50px -30px rgba(0, 0, 0, 0.2));
 }
 
-#app {
-    @apply min-h-full h-full;
-}
+// #app {
+//     min-height: 100%;
+//     height: 100%;
+// }
 
 // input type color reset value
 input[type="color"]::-webkit-color-swatch-wrapper {
@@ -262,7 +265,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     display: inline-flex;
     font-size: inherit !important;
 
-    @apply gap-1 font-medium hover:bg-primary-100;
+    @apply gap-1  hover:bg-primary-100;
 
     &:hover {
         .vs__deselect {
@@ -301,7 +304,8 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 
     li {
         @apply font-medium  p-4;
-        font-size: inherit !important;
+        font-size: 14px !important;
+        white-space: wrap;
 
         &:not(:last-child) {
             @apply border-b border-base-20;

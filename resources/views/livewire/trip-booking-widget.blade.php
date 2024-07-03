@@ -39,6 +39,12 @@
    }
 
 </style>
+@props([
+    "pricing" => "",
+    "currency" => "",
+    "highlight" => "",
+    "index" => 0,
+])
 <div class=" rounded-[32px] px-6 py-8 border bg-[rgb(var(--white-color))]  border-[rgb(var(--base-color-20))] z-[1] shadow-6  relative top-3">
     @if ($pricing['discount_percentage']>0)
         <div class="absolute h-[150px] w-[150px] overflow-hidden -right-2.5 -top-2.5
@@ -63,7 +69,10 @@
 
         @if(!blank($highlight))
             <div class="price-highlights">
-                <x-editor-description :content="json_encode($highlight)" />
+{{--                <x-editor-description :content="json_encode($highlight)" />--}}
+                <div id="editorJsBookingWidget{{$index}}"></div>
+                <textarea type="hidden" id="blocksBookingWidget{{$index}}" class="hidden" name="blocks"
+                          hidden>{{ json_encode($highlight) }}</textarea>
             </div>
         @else
             <li class="flex items-start gap-3 text-sm font-medium">
@@ -88,10 +97,12 @@
             </li>
         @endif
         {{-- @endfor --}}
-    </ul>
-    <x-button link="true" href="#availability" class=" py-3 w-full px-4 mt-6 lg:uppercase inline-block text-center capitalize whitespace-nowrap max-[1024px]:mt-5">
-        Choose your date
-    </x-button>
+</ul>
+    @if ($isChooseDateButtonEnabled)
+        <x-button link="true" href="#availability" class=" py-3 w-full px-4 mt-6 lg:uppercase inline-block text-center capitalize whitespace-nowrap max-[1024px]:mt-5">
+            Choose your date
+        </x-button>
+    @endif
     <x-button type="button"  outline="true"   class="py-3 w-full px-4 mt-4 lg:uppercase capitalize">
         Inquire Now
     </x-button>
@@ -104,8 +115,8 @@
         {{--        push to window.editors if window.editors is defined and is array--}}
             window.editors = window.editors || [];
         window.editors.push({
-            editorId: "editorJsBookingWidget",
-            blocksId: "blocksBookingWidget"
+            editorId: "editorJsBookingWidget{{$index}}",
+            blocksId: "blocksBookingWidget{{$index}}"
         });
     </script>
 @endpush

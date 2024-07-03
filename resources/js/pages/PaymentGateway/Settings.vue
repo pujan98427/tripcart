@@ -130,7 +130,7 @@ watch(
                     v-model="gatewayMethodConsent.default_gateway"
                     :options="paymentGatewayOptions"
                     label="name"
-                    class="max-w-[355px]"
+                    class="max-w-[355px] text-sm font-medium"
                     track-by="type"
                     :clearable="false"
                     :searchable="false"
@@ -176,7 +176,7 @@ watch(
                 <label class="text-sm font-semibold text-base-100"> Terms & Conditions Label </label>
             </div>
             <div class="flex-1 ">
-                    <Input type="text" class="flex-1 " v-model="gatewayMethodConsent.privacy_consent" placeholder="I agree to" />
+                    <Input type="text" class="flex-1 !text-base" v-model="gatewayMethodConsent.privacy_consent" placeholder="I agree to" />
             </div>
         </div>
         <div class="flex flex-col md:items-center tablet-md:flex-row gap-4">
@@ -189,7 +189,7 @@ watch(
                         v-model="gatewayMethodConsent.terms_condition_page"
                         :options="pages"
                         label="title"
-                        class="max-w-[355px] w-full"
+                        class="max-w-[355px] w-full text-sm font-medium"
                         track-by="slug"
                         :clearable="false"
                         :searchable="false"

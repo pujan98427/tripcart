@@ -209,7 +209,7 @@ const getTripsData = async () => {
             trip.showMoreDestination = false;
         });
     }catch (error) {
-        console.log(error);
+        console.warn(error.message);
     }
 };
 function showMoreDestinations(index) {

@@ -153,8 +153,8 @@ function orderCategories(): void {
         <heading />
      
             <aside-menu />
-            <main class="pl-[298px] bg-white min-h-full overflow-hidden">
-            <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <main class="pl-[282px] bg-white min-h-full overflow-hidden">
+            <section class="max-w-[1139px] p-8 bg-white mx-auto">
                 
                     <h2 class="text-3xl text-base-90">Price Category</h2>
                     <subdued>

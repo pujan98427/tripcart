@@ -156,13 +156,13 @@ onUnmounted(() => {
                 </span>
                 SEO
             </button>
-            <ButtonOutlinePrimary
+            <Button :primaryOutline="true"
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                 @click="submit(false)"
                 :disabled="!formData.published && !createMode"
             >
                 Draft
-            </ButtonOutlinePrimary>
+            </Button>
             <Button
                 classes="py-[11px] inline-flex px-6 text-sm"
                 @click="submit(true)"

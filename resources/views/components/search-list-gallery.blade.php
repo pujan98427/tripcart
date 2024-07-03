@@ -133,7 +133,6 @@
     <script>
         window.addEventListener('contentChanged', event => {
             document.querySelectorAll('.slider').forEach(function(sliderContainer) {
-                console.log('sliderContainer', sliderContainer);
                 new Glider(sliderContainer, {
                     slidesToShow: 1,
                     loop: true,

@@ -4,6 +4,7 @@ import Button from '@/components/Button.vue';
 import { ref } from "vue";
 
 import { useAccountStore } from "@/store/account.store.ts";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 const store = useAccountStore();
 const toast = createToaster();
 const loading = ref(false);
@@ -33,7 +34,9 @@ async function purgeCloudflareCache(){
                     <label for="trip" class="text-sm font-semibold text-base-100">Cloudflare Cache</label>
                 </div>
                 <div class="flex-1">
-                   <Button @click.prevent="purgeCloudflareCache" :disabled="loading">{{loading?'Purge ...':'Purge'}}</Button>
+                    <Button :disabled="loading" class="inline-flex" @click.prevent="purgeCloudflareCache">
+                        <spinner-svg1 v-if="loading" class="mr-1 mt-0.5" />Purge
+                    </Button>
                 </div>
             </div>
         </form>

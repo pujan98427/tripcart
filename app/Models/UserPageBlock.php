@@ -12,6 +12,7 @@ class UserPageBlock extends Model
 
     protected $fillable = [
         'user_id',
+        'agency_id',
         'page_id',
         'block_layout_id',
         'order',
@@ -21,6 +22,11 @@ class UserPageBlock extends Model
     public function user(): BelongsTo
     {
         return $this->belongsTo(User::class);
+    }
+    
+    public function agency(): BelongsTo
+    {
+        return $this->belongsTo(Agency::class);
     }
 
     public function page(): BelongsTo

@@ -12,7 +12,6 @@ import { apiResourceStatus } from "@/store/apiResourceStatus";
 import ChevronFatDownSvg from "@/svgs/ChevronFatDownSvg.vue";
 import FatCrossSvg from "@/svgs/FatCrossSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
-import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import { createToaster } from "@/toast";
 import Slider from "@vueform/slider";
@@ -23,7 +22,6 @@ import { useDebounceFn } from "@vueuse/core";
 import { storeToRefs } from "pinia";
 import { onMounted, onUnmounted, ref, watch, watchEffect, reactive } from "vue";
 import { useRoute, useRouter } from "vue-router";
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import { useEventBus } from '@/eventBus';
 import {
     checkTripExists, createTripActivity,
@@ -46,13 +44,12 @@ const apiResource = apiResourceStatus();
 const router = useRouter();
 const route = useRoute();
 const toast = createToaster();
-const { onEvent } = useEventBus();
+const { onEvent, offEvent } = useEventBus();
 
 const activitiesData = ref([]);
 const difficultyLevelsData = ref([]);
 const duration = ref([]);
 const savedDestinations = ref<Array<any>>([]);
-const destinations = ref([]);
 const showDropdown = ref(false);
 const newDestinationModal = ref(false);
 const newActivityModal = ref(false);
@@ -60,8 +57,6 @@ const newDifficultyModal = ref(false);
 const seoData = ref<Array<any>>([]);
 const parentDestinations = ref([]);
 const showDescription = ref(false);
-const domain = authStore.user.domain;
-const ErrorModal = ref(false);
 const isVideoURL = ref(false);
 let seoSocialType: string = ref(null);
 const tripGeneral = ref(null);
@@ -331,9 +326,7 @@ const updateTrip = async (payload:any): void => {
                 },
             });
         }else{
-            if(is_updated){
-                emits("saved", "ItinerarySetting");
-            }else{
+            if(!is_updated){
                 checkIfTripExists(generalTrip.value.slug);
             }
         }
@@ -354,11 +347,7 @@ const updateTrip = async (payload:any): void => {
  */
 
 function generateSlug(name: string): string {
-    return name
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, "-")
-        .replace(/[^a-z0-9-]/g, "");
+    return name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-');
 }
 
 const debouncedSlugGenerator = useDebounceFn(
@@ -379,8 +368,6 @@ watch(() => activityFormData.value.name, debouncedSlugGenerator);
 /**
  * Trip image handling
  */
-
-const selectedImages = ref([]);
 
 const removeDestination = (index) => {
     generalTrip.value.destinations.splice(index, 1);
@@ -510,6 +497,7 @@ const emitAfterClickOutside = (event) => {
 };
 
 onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         updateTrip({ is_toster: false });
     }
@@ -522,41 +510,12 @@ const saveNote = (note) => {
 function updateSlugDirectly(slug: string): void {
     generalTrip.value.slug = generateSlug(slug);
 }
-
-function closeModal2() {
-    document.body.classList.remove("overflow-hidden");
-    ErrorModal.value = false;
-}
 function updateAgeRange(count: string, index: number): void {
     const newValue = parseInt(count);
     if (!isNaN(newValue)) {
         generalTrip.value.age_range[index] = newValue;
     }
 }
-
-interface galleryFormDataInterface {
-    id: number | null;
-    title: string;
-    caption: string;
-    alt_text: string;
-    size: string;
-    height: string;
-    width: string;
-    path: string;
-    created_at: string;
-}
-const galleryFormData = ref<galleryFormDataInterface>({
-    id: null,
-    title: "",
-    caption: "",
-    alt_text: "",
-    height: "",
-    width: "",
-    size: "",
-    path: "",
-    created_at: "",
-});
-
 </script>
 
 <template>
@@ -608,15 +567,6 @@ const galleryFormData = ref<galleryFormDataInterface>({
                             type="text"
                             @change="updateSlugDirectly($event.target.value)"
                         />
-                        <!-- <a
-                            :href="`${authStore.user.agency_domain}/${
-                                seoData.trip ?? ''
-                            }/${generalTrip.slug}/`"
-                            class="inline-block text-base-50 hover:text-primary-100 ml-1.5 cursor-pointer"
-                            target="_blank"
-                        >
-                            <PreviewSvg />
-                        </a> -->
                     </div>
                     <ValidationError :errors="validationErrors.slug" />
                 </div>
@@ -677,12 +627,6 @@ const galleryFormData = ref<galleryFormDataInterface>({
                             >
                         </div>
                         <div class="flex-1 flex gap-1 items-center">
-                            <!-- <Input
-                                v-model="generalTrip.age_range[0]"
-                                :inputPadding="true"
-                                class="basis-[30px] w-full grow font-semibold text-xs [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0 py-1.5 px-1.5"
-                                type="number"
-                            /> -->
                             <div
                                 contenteditable="true"
                                 @input="
@@ -708,16 +652,6 @@ const galleryFormData = ref<galleryFormDataInterface>({
                             >
                                 {{ generalTrip.age_range[1] }}
                             </div>
-
-                            <!-- <Input
-                                v-model="generalTrip.age_range[1]"
-                                :inputPadding="true"
-                                class="max-w-[30px] max-h-[30px] font-semibold text-xs py-1.5 px-1.5 [&::-webkit-outer-spin-button]:appearance-none [&::-webkit-outer-spin-button]:m-0 [&::-webkit-inner-spin-button]:appearance-none [&::-webkit-inner-spin-button]:m-0"
-                                type="number"
-                            /> -->
-                            <!-- <label class="sliderInput inline-grid align-top items-center border py-1.5 px-1  " >
-                                <input type="number" @input="updateParentValue"  v-model="generalTrip.age_range[1]"   />
-                            </label> -->
                         </div>
                     </div>
 
@@ -869,7 +803,6 @@ const galleryFormData = ref<galleryFormDataInterface>({
                                 </div>
                             </transition>
                         </div>
-                        <!--                        <ValidationError :errors="validationErrors.destination"/>-->
                     </div>
                     <!-- field  -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -886,7 +819,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
                             <v-select
                                 v-model="generalTrip.activities"
                                 :options="activitiesData"
-                                class="w-full text-[12px]"
+                                class="w-full text-[12px] font-medium"
                                 clearable
                                 multiple
                                 placeholder="Select Trip Activities"
@@ -900,7 +833,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
                                         class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full"
                                     >
                                         <button
-                                            class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
+                                            class="text-primary-100 font-normal text-[14px] hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
                                             type="button"
                                             @click="toggleActivityModal"
                                         >
@@ -934,7 +867,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
                                 <template #list-footer>
                                     <div class="text-right pt-2.5 pb-4 px-2 border-t font-normal border-base-20 bg-white w-full">
                                         <button
-                                            class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
+                                            class="text-primary-100 font-normal text-[14px] hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
                                             type="button"
                                             @click="toggleDifficultyModal">
                                             Add New Difficulty Level
@@ -985,9 +918,6 @@ const galleryFormData = ref<galleryFormDataInterface>({
                             >
                                 Add Gallery</label
                             >
-                            <!-- <span class="inline-block text-base-50">
-                                <HelpToolSvg />
-                            </span> -->
                         </div>
                         <div class="mt-4">
                             <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
@@ -1069,7 +999,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
             v-if="newDestinationModal"
             :max-height="'max-height-auto'"
             :overflow-true="'overflow-y-hidden'"
-            title="Add New Destinations"
+            title="Add New Destination"
             @closeModal="closeModal"
         >
             <form @submit.prevent="createDestination">
@@ -1090,7 +1020,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
                         <div class="flex-1">
                             <Input
                                 v-model="destinationFormData.name"
-                                class="w-full"
+                                class="w-full "
                                 placeholder="Enter Destination Name"
                                 type="text"
                             />
@@ -1113,7 +1043,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
                             <v-select
                                 v-model="destinationFormData.parent_id"
                                 :options="parentDestinations"
-                                class="w-full"
+                                class="w-full text-[14px] font-normal"
                                 clearable
                                 placeholder="Select Parent Destination"
                                 selectOnTab
@@ -1205,40 +1135,6 @@ const galleryFormData = ref<galleryFormDataInterface>({
             ></DifficultyCreateModal>
         </Modal>
     </transition>
-
-<!--    <template v-for="(errors, index, position) in validationErrors.images">-->
-<!--        <transition-->
-<!--            enter-active-class="transition ease-out duration-100"-->
-<!--            enter-from-class="transform opacity-0 scale-95"-->
-<!--            enter-to-class="transform opacity-100 scale-100"-->
-<!--            leave-active-class="transition ease-in duration-75"-->
-<!--            leave-from-class="transform opacity-100 scale-100"-->
-<!--            leave-to-class="transform opacity-0 scale-95"-->
-<!--        >-->
-<!--            <Modal-->
-<!--                v-if="ErrorModal"-->
-<!--                :max-width="'max-w-[444px]'"-->
-<!--                :maxHeight="'max-h-auto'"-->
-<!--                title=""-->
-<!--                @closeModal="closeModal2"-->
-<!--            >-->
-<!--                <div class="text-center">-->
-<!--                    <span-->
-<!--                        class="inline-block p-2.5 rounded-full text-red-500 bg-red-200 pulse-alert shadow-[0_0_8px_8px_#fee2e2]"-->
-<!--                    >-->
-<!--                        <DeleteAlertSvg />-->
-<!--                    </span>-->
-<!--                    <ul class="mt-6 space-y-3 inline-block">-->
-<!--                        <li v-for="error in errors" :key="error" class="">-->
-<!--                            <span class="border-b font-medium border-alert-red">-->
-<!--                                -{{ error }}</span-->
-<!--                            >-->
-<!--                        </li>-->
-<!--                    </ul>-->
-<!--                </div>-->
-<!--            </Modal>-->
-<!--        </transition>-->
-<!--    </template>-->
 </template>
 <style scoped>
 .pulse-primary {

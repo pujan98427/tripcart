@@ -26,7 +26,7 @@ import { apiResourceStatus } from "@/store/apiResourceStatus";
 const apiResource = apiResourceStatus();
 
 const useAuth = useAuthStore();
-const { onEvent } = useEventBus();
+const { onEvent, offEvent } = useEventBus();
 const router = useRouter();
 const currency = ref([]);
 
@@ -190,9 +190,7 @@ async function saveDate(payload:any): void {
         });
         apiResource.keepHit('tour-date-update',{timeout:1000,state:false})
         datesError.value = {};
-        if(is_updated){
-            emits("saved", "ExtraService");
-        }else{
+        if(!is_updated){
             checkIfTripExists(generalTrip.value.slug);
         }
         if (showToast) {            
@@ -323,6 +321,7 @@ onMounted(() => {
       });
 });
 onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         saveDate({is_toster:false});
     }

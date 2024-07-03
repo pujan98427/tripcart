@@ -27,7 +27,7 @@ class PostCategoryController extends Controller
         $slug = $request->route('slug');
         $category = PostCategory::query()
             ->whereSlug($slug)
-            ->whereUserId($agency->user_id)
+            ->where('agency_id', $agency->id)
             ->first();
         if (!$category) {
             abort(404);
@@ -55,7 +55,7 @@ class PostCategoryController extends Controller
                 $q->where("post_categories.id", $category->id);
             })
             ->wherePublished(true)
-            ->where("user_id", $agency->user_id)
+            ->where('agency_id', $agency->id)
             ->paginate(config('travel-sass.search_per_page'));
 
         $posts = collect($paginated_posts->items())->map(function ($post) use ($agency) {
