@@ -412,11 +412,7 @@ const saveNote = (note) => {
                                             Description
                                         </th>
 
-                                        <th
-                                            class="px-6 py-3 border-b text-center   border-base-20 text-base-70 font-medium text-sm"
-                                        >
-                                            Status
-                                        </th>
+                                      
 
                                         <th
                                             class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
@@ -530,24 +526,7 @@ const saveNote = (note) => {
                                                 </span>
                                             </td>
 
-                                            <td class="px-6 py-4 text-center">
-                                                <span
-                                                    class="inline-block whitespace-nowrap text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
-                                                    :class="
-                                                        activity.is_active ==
-                                                        true
-                                                            ? 'text-primary-100 bg-primary-10'
-                                                            : 'bg-red-100 text-red-800'
-                                                    "
-                                                >
-                                                    {{
-                                                        activity.is_active ==
-                                                        true
-                                                            ? "Active "
-                                                            : "Inactive "
-                                                    }}
-                                                </span>
-                                            </td>
+                                           
 
                                             <td
                                                 class="px-6 py-4 text-sm text-center w-[100px]"
