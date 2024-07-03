@@ -17,6 +17,13 @@ export const customFormStore = defineStore("customFormStore", () => {
 
     const formField = ref({ label: "", slug: '', type: "", placeholder: "", hint: '', description: "", is_required: true, is_active: true });
 
+    const formSettingTabs = ref([
+        { label: "Email Notifications", current: "email_notifications" },
+        { label: "Confirmations", current: "confirmations" },
+    ]);
+
+    const formSettingCurrentTab = ref(formSettingTabs.value[0].current);
+
     function $addEditField() {
         if(fieldIndex.value !== ''){
             customForm.value.form_fields[fieldIndex.value] = formField.value;
@@ -55,6 +62,10 @@ export const customFormStore = defineStore("customFormStore", () => {
         fieldModal.value = !fieldModal.value;
     }
 
+    function toggleFormSettingTabHandler(index) {
+        formSettingCurrentTab.value = index;
+    }
+
     return {
         fieldModal,
         formField,
@@ -63,5 +74,8 @@ export const customFormStore = defineStore("customFormStore", () => {
         $addEditField,
         $editField,
         $reset,
+        formSettingTabs,
+        formSettingCurrentTab,
+        toggleFormSettingTabHandler
     };
 });

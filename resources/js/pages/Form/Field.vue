@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { ref } from "vue";
 import Button from "@/components/Button.vue";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import Input from "@/components/Input.vue";
