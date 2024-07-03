@@ -142,7 +142,7 @@ async function updateMenu(verbose: boolean = true): void {
         if (error.response.status === 422) {
             menuError.value = error.response.data.errors;
         }
-        toast.error("Unable to store menu.");
+        toast.error(error.response.data.message ?? "Unable to update menu.");
     }finally {
         submitting.value = false;
     }

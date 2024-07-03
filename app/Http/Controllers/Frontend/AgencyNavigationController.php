@@ -100,7 +100,7 @@ class AgencyNavigationController extends Controller
             return response()->json([], 204);
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json([], 400);
+            return ApiResponse::error(message: $e->getMessage(), statusCode: 500);
         }
     }
 
