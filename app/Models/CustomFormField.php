@@ -11,9 +11,11 @@ class CustomFormField extends Model
     protected $fillable = [
         'custom_form_id',
         'label',
+        'slug',
         'type',
         'is_required',
         'Placeholder',
+        'hint',
         'description',
         'is_active',
     ];
