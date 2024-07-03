@@ -70,7 +70,6 @@ const processedMenus = computed(() => {
             });
         }
     });
-console.log(items)
     return items;
 });
 
