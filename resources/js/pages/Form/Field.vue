@@ -84,8 +84,8 @@ const { fieldModal,formField, customForm } = storeToRefs(formStore);
             <fieldset class="">
                 <label for="field_name" class="text-sm font-semibold text-base-100">Required</label>
                 <div class="flex gap-4 mt-4">
-                    <RadioToggle v-model="formField.is_required" name='required' :checked="formField.is_required"> Yes </RadioToggle>
-                    <RadioToggle v-model="formField.is_required" name='required' :checked="!formField.is_required"> No </RadioToggle>
+                    <RadioToggle @click="formField.is_required=true" name='required' :checked="formField.is_required"> Yes </RadioToggle>
+                    <RadioToggle @click="formField.is_required=false" name='required' :checked="!formField.is_required"> No </RadioToggle>
                 </div>
             </fieldset>
         </div>

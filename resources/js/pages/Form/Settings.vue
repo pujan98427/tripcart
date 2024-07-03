@@ -2,7 +2,10 @@
 import { ref } from "vue";
 import Input from "@/components/Input.vue";
 
-const fieldModal = ref(false);
+import { storeToRefs } from "pinia";
+import { customFormStore } from "@/store/customFormStore";
+const formStore = customFormStore();
+const { customForm } = storeToRefs(formStore);
 
 const formSetting = [
     { label: "Email Notifications", current: "email_notifications" },
@@ -52,19 +55,10 @@ function toggleHandler(index) {
             <div class="border-b border-base-30 mt-4 mb-6"></div>
             <div class="flex flex-col tablet-md:flex-row gap-4">
                 <div class="basis-[200px] inline-flex items-center gap-1.5">
-                    <label
-                        class="text-sm font-semibold text-base-100"
-                        for="email_address"
-                    >
-                        To Address</label
-                    >
+                    <label class="text-sm font-semibold text-base-100" for="email_address"> To Address </label>
                 </div>
                 <div class="flex-1">
-                    <Input
-                        class="w-full"
-                        placeholder="Email address"
-                        type="email"
-                    />
+                    <Input class="w-full" placeholder="Email address" type="email" v-model="customForm.form_settings.admin_notification_to_address"/>
                 </div>
             </div>
         </div>
@@ -74,89 +68,44 @@ function toggleHandler(index) {
             <div class="space-y-4">
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[200px] inline-flex items-center gap-1.5">
-                        <label
-                            class="text-sm font-semibold text-base-100"
-                            for="email_address"
-                        >
-                            From Name</label
-                        >
+                        <label class="text-sm font-semibold text-base-100" for="email_address"> From Name </label>
                     </div>
                     <div class="flex-1">
-                        <Input
-                            class="w-full"
-                            placeholder="company name"
-                            type="text"
-                        />
+                        <Input class="w-full" placeholder="company name" type="text" v-model="customForm.form_settings.from_name"/>
                     </div>
                 </div>
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[200px] inline-flex items-center gap-1.5">
-                        <label
-                            class="text-sm font-semibold text-base-100"
-                            for="email_address"
-                        >
-                            From Address</label
-                        >
+                        <label class="text-sm font-semibold text-base-100" for="email_address"> From Address </label>
                     </div>
                     <div class="flex-1">
-                        <Input
-                            class="w-full"
-                            placeholder="%admin_email% "
-                            type="email"
-                        />
+                        <Input class="w-full" placeholder="%admin_email% " type="email" v-model="customForm.form_settings.from_address"/>
                     </div>
                 </div>
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[200px] inline-flex items-center gap-1.5">
-                        <label
-                            class="text-sm font-semibold text-base-100"
-                            for="email_address"
-                        >
-                            Reply To</label
-                        >
+                        <label class="text-sm font-semibold text-base-100" for="email_address"> Reply To </label>
                     </div>
                     <div class="flex-1">
-                        <Input
-                            class="w-full"
-                            placeholder="%field_id='%'"
-                            type="email"
-                        />
+                        <Input class="w-full" placeholder="%field_id='%'" type="email" v-model="customForm.form_settings.reply_to"/>
                     </div>
                 </div>
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[200px] inline-flex items-center gap-1.5">
-                        <label
-                            class="text-sm font-semibold text-base-100"
-                            for="email_address"
-                        >
-                            Email Subject</label
-                        >
+                        <label class="text-sm font-semibold text-base-100" for="email_address"> Email Subject </label>
                     </div>
                     <div class="flex-1">
-                        <Input
-                            class="w-full"
-                            placeholder="General Inquiry Form"
-                            type="text"
-                        />
+                        <Input class="w-full" placeholder="General Inquiry Form" type="text" v-model="customForm.form_settings.email_subject"/>
                     </div>
                 </div>
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[200px]">
-                        <label
-                            class="text-sm font-semibold text-base-100"
-                            for="email_address"
-                        >
-                            Email Message</label
-                        >
+                        <label class="text-sm font-semibold text-base-100" for="email_address"> Email Message </label>
                     </div>
                     <div class="flex-1">
-                        <textarea
-                            class="w-full h-32 border border-base-30 rounded-lg p-4 min-h-[164px]"
-                            placeholder="%all_fields% "
-                        ></textarea>
+                        <textarea class="w-full h-32 border border-base-30 rounded-lg p-4 min-h-[164px]" placeholder="%all_fields% " v-model="customForm.form_settings.email_message"></textarea>
                         <p class="text-base-60 mt-1.5 text-xs">
-                            To display all form fields, use the
-                            <strong>%all_fields%</strong> Smart Tag.
+                            To display all form fields, use the <strong>%all_fields%</strong> Smart Tag.
                         </p>
                     </div>
                 </div>
@@ -174,20 +123,9 @@ function toggleHandler(index) {
         leave-to-class="transform opacity-0 scale-95"
     >
     <div class="space-y-6" v-if="currentformSetting == 'confirmations'">
-        <div class="">
-            
-                <label
-                    class="text-sm font-semibold text-base-100"
-                    for="email_address"
-                >
-                Successful form submission message</label
-                >
-                <textarea
-                    class="w-full mt-1.5 h-32 border border-base-30 rounded-lg p-4 min-h-[140px]"
-                    placeholder="Your text here..."
-                ></textarea>
-              
-          
+        <div class="">            
+            <label class="text-sm font-semibold text-base-100" for="email_address"> Successful form submission message </label>
+            <textarea class="w-full mt-1.5 h-32 border border-base-30 rounded-lg p-4 min-h-[140px]" placeholder="Your text here..." v-model="customForm.form_settings.confirmation_message"></textarea>          
         </div>
     </div>
     </transition>

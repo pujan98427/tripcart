@@ -29,8 +29,9 @@ const elementId = Math.random().toString(36).slice(2);
             :value="props.modelValue"
             class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
             @click="emitValue"
-            :checked="(checked || props.value === props.modelValue)"
+            :checked="props.checked || props.value === props.modelValue"
         />
+        <!-- {{ props.value === props.modelValue }} -->
         <label
             :for="elementId"
             class="inline-block cursor-pointer text-sm font-medium text-base-100"
