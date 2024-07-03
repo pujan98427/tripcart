@@ -111,7 +111,6 @@ onUnmounted(() => {
 });
 function fileSelected(file: Image) {
     emits('imageSelected', file)
-    // console.log(file)
 }
 
 </script>

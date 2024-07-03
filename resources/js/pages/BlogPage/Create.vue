@@ -347,7 +347,6 @@ const galleryFormData = ref<galleryFormDataInterface>({
 
 function selectThisImage(image, socialType = null) {
     seoSocialType = socialType;
-    console.log(seoSocialType);
 
   if (seoSocialType && socialType != "image") {
         seoSelectedImage.value[seoSocialType] = image;
@@ -391,7 +390,7 @@ function fileSelected(file) {
 </script>
 <template>
      <div class="max-w-[1127px] mt-16  mx-auto px-8" v-if="!loaded"   >
-        
+
         <TableLoader/>
     </div>
 

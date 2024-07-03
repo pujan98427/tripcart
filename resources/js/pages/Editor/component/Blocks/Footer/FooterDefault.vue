@@ -52,7 +52,7 @@ const getPaymentGateways = async () => {
         const response = await getAgencyPaymentGateways();
         paymentGateways.value = response.data;
     }catch (error) {
-        console.log(error);
+        console.warn(error.message);
     }
 }
 

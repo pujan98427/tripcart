@@ -150,7 +150,6 @@ function handleCustomizerForBlockLayout(blockLayout, index) {
     builderStore.changeSettingTab(blockLayout);
     previousBlockLayoutIndexForSettings.value = index;
 }
-console.log(builderStore.deleteBlockReference);
 
 const confirmDelete = (): void => {
     const index = builderStore.deleteBlockReference[0][0];
@@ -922,21 +921,21 @@ function seoSelectThisImage(image: Image, socialType = null) {
             styles.buttonSetting.font_size.unit
         }} -->
          --button-font-color:--white-color;
-        
+
         --button-bg-color:{{
-            styles.colorSettings.brand.color 
+            styles.colorSettings.brand.color
         }}; --button-border-color:{{
-            styles.colorSettings.brand.color 
-        }}; 
-        
+            styles.colorSettings.brand.color
+        }};
+
          --button-hover-font-color:
         {{  styles.colorSettings.brand.color  }};
         --button-hover-bg-color:--white-color;
          --button-hover-border-color:{{
             styles.buttonSetting.button_type_settings.hover.border_color.color
-        }}; 
+        }};
         --button-border-radius:8px ;
-        
+
         --text-base:{{
             styles.typographySetting.base_font.font_size.value +
             styles.typographySetting.base_font.font_size.unit

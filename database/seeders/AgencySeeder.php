@@ -64,7 +64,6 @@ class AgencySeeder extends Seeder
             DB::commit();
         } catch (\Exception $e) {
             DB::rollBack();
-            dd($e->getMessage());
         }
     }
 }

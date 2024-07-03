@@ -57,11 +57,6 @@ QUnit.test("Binding", function (assert) {
         assert.ok(true);
     });
 
-    /*
-        document.body.addEventListener('mousedown', function (e) {
-            console.log(e.clientX, e.clientY);
-        });
-    */
     function offset(el) {
         var rect = el.getBoundingClientRect();
         return {

@@ -143,7 +143,6 @@ class AuthController extends Controller
             return ApiResponse::error([], 'Security text mismatch.', 422);
         } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();
-            dd($exception->getMessage());
             return ApiResponse::error([], $exception->getMessage(), 200);
         }
     }
