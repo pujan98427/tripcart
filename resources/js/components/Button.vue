@@ -8,6 +8,7 @@ interface ButtonProps {
     danger?: boolean;
     outline?: boolean;
     disabled?: boolean;
+    primaryOutline?: boolean,
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), {
@@ -25,7 +26,7 @@ const classes = computed<string>(() => {
     if (props.grow) {
         className = `${className} w-full`;
     }
-    if (props.danger || props.outline) {
+    if (props.danger || props.outline || props.primaryOutline) {
         if (props.danger) {
             className = `${className} bg-alert-red text-white border-alert-red   hover:border-[#cf2323] hover:bg-[#cf2323] `;
         }
