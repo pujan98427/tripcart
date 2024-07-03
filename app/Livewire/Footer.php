@@ -24,7 +24,7 @@ class Footer extends Component
         $userPageBlock = $agency ? UserPageBlock::query()
             ->where('agency_id', $agency->id)
             ->whereHas('blockLayout', function ($query) {
-                $query->where('identifier','like', '%footer%');
+                $query->where('identifier','like', 'footer%');
             })
             ->first() : null;
         $this->pageToRender = $userPageBlock? $userPageBlock->blockLayout->identifier:'footer_default';

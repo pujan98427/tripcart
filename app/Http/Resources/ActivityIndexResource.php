@@ -15,7 +15,7 @@ class ActivityIndexResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $firstGallery = $this->galleries()->first();
+        $firstGallery = $this->galleries->first();
         return [
             "id" => $this->id,
             "name" => $this->name,

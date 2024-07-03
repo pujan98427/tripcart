@@ -36,7 +36,6 @@ const ErrorModal = ref(false);
 const authStore = useAuthStore();
 const toast = createToaster();
 const route = useRoute();
-const router = useRouter();
 const accountStore = useAccountStore();
 const routeSlug = ref(null);
 const parentCategories = ref<Array<any>>([]);

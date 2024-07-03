@@ -62,10 +62,9 @@ class Blog extends ComponentBuilder
                 }
             }
             $posts = collect($paginated_posts)->map(function ($post) {
-                $description = json_decode($post->description, true);
-                $post->blocks = is_array($description) ? $description["blocks"] : [];
+                $description = $post->description ? json_decode($post->description, true) : [];
                 //            remove html tags and get first 55 characters for short description
-                $post->short_description =  strip_tags(substr(collect($post->blocks)->where("type", "paragraph")->first()["data"]["text"] ?? "", 0, 55)) ;
+                $post->short_description =  strip_tags(substr(collect($description["blocks"] ?? [])->where("type", "paragraph")->first()["data"]["text"] ?? "", 0, 55)) ;
                 $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $this->userId) : null;
                 return $post;
             });
