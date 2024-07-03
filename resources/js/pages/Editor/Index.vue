@@ -1031,7 +1031,7 @@ function seoSelectThisImage(image: Image, socialType = null) {
             <section
                 :class="
                     toggleCustomizer
-                        ? 'pl-[353px]'
+                        ? 'pl-[320px]'
                         : 'pl-0 transition-all ease-in-out'
                 "
                 class="builder-frontend base-font-size [font-family:var(--tripCart-fontFamily)] "
@@ -1039,7 +1039,7 @@ function seoSelectThisImage(image: Image, socialType = null) {
                 <div
                     v-if="builderStore.userBlockLayouts"
                     :style="{ '--colorpicker-test': builderStore.color }"
-                    class="max-w-[1386px] p-8  ml-auto 2xl:mx-auto"
+                    class="max-w-[1386px] p-8 mx-auto"
                 >
                     <div
                         class="max-w-[860px] mx-auto"

@@ -153,7 +153,7 @@ const getActivitiesData = async () => {
                             >Adventure
                             </a>
                         </h3>
-                        <p class="text-base-70  mt-1">
+                        <p class="  mt-1">
                             74 tours
                         </p>
                     </div>
@@ -183,7 +183,7 @@ const getActivitiesData = async () => {
                             >{{ activity.name }}
                             </a>
                         </h3>
-                        <p class="text-base-70  mt-1">
+                        <p class="  mt-1">
                             {{ activity.trips_count }}{{ activity.trips_count>1?' tours':' tour'}}
                         </p>
                     </div>
