@@ -19,7 +19,7 @@ class MyImageTool extends ImageTool{
         axios.post(props.fileUploadUrl+"/api/v1/delete-file", {imageUrl : imageUrl}).then((response) => {
 
         })
-        console.log("Block data before delete", data);
+        console.warn("Block data before delete", data);
     };
     // render() {
     //     this.wrapper = document.createElement('div');
