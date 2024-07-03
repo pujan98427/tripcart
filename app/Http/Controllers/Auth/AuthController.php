@@ -10,6 +10,7 @@ use App\Http\Resources\User\AgencyResource;
 use App\Http\Resources\User\PermissionResource;
 use App\Http\Resources\User\UserPaginatedResource;
 use App\Http\Resources\User\PublicUserResource;
+use App\Models\OAuthProvider;
 use App\Models\PasswordReset;
 use App\Notifications\AgencyDeletedNotification;
 use App\Notifications\UserAddedNotification;
@@ -119,6 +120,8 @@ class AuthController extends Controller
         ]);
         $authUser = auth()->user();
         $agency = $authUser->agency;
+        // Check if the user is a socialite user
+        $oauthProvider = OAuthProvider::where('user_id', $authUser->id)->first();
 
         if ($authUser->getUserType() != UserType::TRAVELADMIN->value) {
             return ApiResponse::error([], 'Unauthorized Action.', 403);
@@ -128,6 +131,7 @@ class AuthController extends Controller
             if (strtolower($request->security_key) === strtolower($agency->title)) {
                 //delete account
                 $agency->delete();
+                $oauthProvider ? $oauthProvider->delete() : '';
                 $user = User::findOrFail($authUser->id);
                 $user->delete();
                 $request->session()->flush();
