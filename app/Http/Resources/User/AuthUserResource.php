@@ -21,7 +21,7 @@ class AuthUserResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $agency = $this->agency;
+        $agency = userAgency();
 
         $permissionsJson = auth()->check() ? auth()->user()->jsPermissions() : 0;
         $permissionsArray = json_decode($permissionsJson);

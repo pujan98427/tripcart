@@ -299,7 +299,6 @@ export const useTripStore = defineStore("useTripStore", () => {
         if (trip?.slug) {
             tripCheckerStack.value.slug = trip.slug;
             tripCheckerStack.value.is_published = trip.is_published;
-            console.log('tripCheckerStack : ', route.name, tripCheckerStack.value);
         }
     });
     

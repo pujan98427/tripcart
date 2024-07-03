@@ -147,7 +147,7 @@ async function handleDateFilter(date, type) {
                                     >
                                     <span
                                         v-else
-                                        class="inline-flex items-center gap-1 text-alert-red text-sm"
+                                        class="inline-flex items-center gap-1 text-alert-red"
                                     ><TrendUpSvg class="rotate-180"/> {{ records.booking_difference }}%</span
                                     >
                                     vs last month
@@ -474,7 +474,7 @@ async function handleDateFilter(date, type) {
                                                     class="px-6 py-4 text-center text-sm"
                                                 >
                                                         <span
-                                                            class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
+                                                            class="inline-block whitespace-nowrap text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
                                                             :class="
                                                                 departure.status ===
                                                                 'Booked'
@@ -632,7 +632,7 @@ async function handleDateFilter(date, type) {
                                                     class="px-6 py-4 text-center text-sm"
                                                 >
                                                         <span
-                                                            class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
+                                                            class="inline-block whitespace-nowrap text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
                                                             :class="
                                                                 booking.status ===
                                                                 'Booked'

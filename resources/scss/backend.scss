@@ -2,7 +2,9 @@ body {
     @apply  bg-white font-normal text-base-100;
     font-family: var(--tripCart-fontFamily, "Inter", "sans-serif");
 }
-
+.break-word{
+    word-break: break-word;
+}
 h1,
 h2,
 h3,

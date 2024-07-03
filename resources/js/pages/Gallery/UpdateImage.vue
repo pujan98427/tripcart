@@ -35,7 +35,7 @@ const updateImageInformation = (async () => {
         <div class="space-y-3">
             <div class="flex text-sm justify-between gap-3">
                 <label class="basis-[102px]">File name:</label>
-                <strong class="flex-1 text-right">{{ image.title }}</strong>
+                <strong class="flex-1 text-right break-word">{{ image.title }}</strong>
             </div>
             <div class="flex text-sm justify-between gap-3">
                 <label class="basis-[102px]">File size:</label>
