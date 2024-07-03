@@ -1,13 +1,12 @@
 <?php
 
-declare(strict_types = 1);
+declare(strict_types=1);
 
 namespace App\Services\UserPageBlock;
 
 use App\ComponentBuilder\ComponentBuilder;
 use App\ComponentBuilder\ComponentBuilderFactory;
 use App\Enums\PageType;
-use App\Models\Block;
 use App\Models\BlockLayout;
 use App\Models\Page;
 use App\Models\UserPageBlock;
@@ -22,9 +21,10 @@ class UserPageBlockService
 {
     public function __construct(
         private readonly UserPageBlockRepository $userPageBlockRepository,
-        private readonly PageLayoutRepository $pageLayoutRepository,
-        private readonly PageRepository $pageRepository
-    ) {
+        private readonly PageLayoutRepository    $pageLayoutRepository,
+        private readonly PageRepository          $pageRepository
+    )
+    {
     }
 
     public function destroy(UserPageBlock $userPageBlock): int
@@ -38,16 +38,16 @@ class UserPageBlockService
 
     public function savePageBlockLayouts(Page $page, array $blockLayouts)
     {
-        $userId = auth()->id();
+        $userId           = auth()->id();
         $userBlockLayouts = [];
         foreach ($blockLayouts['user_block_layouts'] as $blockLayout) {
             $userBlockLayouts[] = [
-                'user_id' => $userId,
-                'agency_id' => userAgency('id'),
-                'page_id' => $page->id,
+                'user_id'         => $userId,
+                'agency_id'       => userAgency('id'),
+                'page_id'         => $page->id,
                 'block_layout_id' => $blockLayout['block_layout_id'],
-                'order' => $blockLayout['order'],
-                'settings' => $blockLayout['layout_settings']?json_encode([['layout_settings'=>$blockLayout['layout_settings']],['style_settings'=>$blockLayout['style_settings']]]):null,
+                'order'           => $blockLayout['order'],
+                'settings'        => $blockLayout['layout_settings'] ? json_encode([['layout_settings' => $blockLayout['layout_settings']], ['style_settings' => $blockLayout['style_settings']]]) : null,
             ];
         }
         $this->userPageBlockRepository->deleteAllByUserIdAndPageId($userId, $page->id);
@@ -62,7 +62,7 @@ class UserPageBlockService
     {
         $page = $this->pageRepository->findPageByIdentifier($pageType);
 
-        $renderedHtml = '';
+        $renderedHtml   = '';
         $userPageBlocks = $this->userPageBlockRepository->getPageBlocks($userId, $page->id);
 
         foreach ($userPageBlocks as $userPageBlock) {
@@ -77,7 +77,7 @@ class UserPageBlockService
 
     public function getPageBlocks(Page $page): Collection
     {
-        $userId = auth()->id();
+        $userId         = auth()->id();
         $userPageBlocks = $this->userPageBlockRepository->getPageBlocks($userId, $page->id);
         if ($userPageBlocks->isEmpty()) {
             return $this->createInitialPageBlocks($userId, $page);
@@ -89,30 +89,31 @@ class UserPageBlockService
     private function createInitialPageBlocks(int $userId, Page $page): Collection
     {
         $pageLayout = $this->pageLayoutRepository->getFirstLayout($page->id);
-        $agency = userAgency();
+        $agency     = userAgency();
 
         $pageLayout->userPageLayouts()->updateOrCreate(
             [
-                'agency_id' => userAgency('id'),
+                'user_id'        => $userId,
+                'agency_id'      => userAgency('id'),
                 'page_layout_id' => $pageLayout->id
             ]
         );
 
         if ($pageLayout->blockLayouts->isNotEmpty()) {
-            $blockLayoutIds = $pageLayout->blockLayouts->pluck('id');
+            $blockLayoutIds     = $pageLayout->blockLayouts->pluck('id');
             $userPageBlocksData = [];
             foreach ($blockLayoutIds as $index => $blockLayoutId) {
-                $block_layout = BlockLayout::whereId($blockLayoutId)->first();
-                $block = $block_layout?$block_layout->block:null;
-                $layout_settings = $block->layout_settings? json_decode($block->layout_settings): null;
-                $style_settings = $block->style_settings?json_decode($block->style_settings):null;
+                $block_layout         = BlockLayout::whereId($blockLayoutId)->first();
+                $block                = $block_layout ? $block_layout->block : null;
+                $layout_settings      = $block->layout_settings ? json_decode($block->layout_settings) : null;
+                $style_settings       = $block->style_settings ? json_decode($block->style_settings) : null;
                 $userPageBlocksData[] = [
-                    'user_id' => $userId,
-                    'page_id' => $page->id,
+                    'user_id'         => $userId,
+                    'page_id'         => $page->id,
                     'block_layout_id' => $blockLayoutId,
-                    'order' => $index + 1,
-                    'agency_id' => $agency->id,
-                    'settings' => $block?json_encode([['layout_settings'=>$layout_settings],['style_settings'=>$style_settings]]):null,
+                    'order'           => $index + 1,
+                    'agency_id'       => $agency->id,
+                    'settings'        => $block ? json_encode([['layout_settings' => $layout_settings], ['style_settings' => $style_settings]]) : null,
                 ];
             }
 
