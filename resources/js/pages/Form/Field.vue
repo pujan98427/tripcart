@@ -78,14 +78,14 @@ function arrangeFields() {
                                     />
                                   
                                     <textarea v-else-if="fields.type?.id === 'textarea'" class="w-full mt-2 border text-sm placeholder:text-base-40 border-base-30 rounded-lg small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]" v-autoResize :placeholder="fields.placeholder"></textarea>
-                                    <div v-else-if="fields.type?.id === 'radio'" class="flex items-center gap-4">
+                                    <div v-else-if="fields.type?.id === 'radio'" class="flex items-center gap-4 mt-4">
                                         <RadioToggle v-for="(option,index) in fields.options" :key="index" :label="option.label" :name="fields.label"/>
                                     </div>                                 
-                                    <div v-else-if="fields.type?.id === 'checkbox'"  class="flex items-center gap-4">
+                                    <div v-else-if="fields.type?.id === 'checkbox'"  class="flex items-center gap-4 mt-4">
                                         <CheckBox  v-for="(option,index) in fields.options" :key="index" :label="option.label" :name="fields.label"/>
                                     </div>
                                    
-                                    <select v-else-if="fields.type?.id === 'select'" class="sass-ui text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg">
+                                    <select v-else-if="fields.type?.id === 'select'" class="sass-ui mt-2 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg">
                                         <option value="">Select {{ fields.label }}</option>
                                         <option v-for="(option,index) in fields.options" :key="index" :value="option.label">{{option.label}}</option>
                                     </select>
