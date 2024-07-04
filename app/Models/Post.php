@@ -9,6 +9,8 @@ use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 use Illuminate\Database\Eloquent\Relations\MorphToMany;
 use Illuminate\Routing\Pipeline;
 
@@ -79,6 +81,16 @@ class Post extends Model
             ])
             ->thenReturn()
             ->paginate(request()->input('perPage', 10));
+    }
+
+    public function seoSetting(): MorphOne
+    {
+        return $this->morphOne(PageSeoSetting::class, 'seoable');
+    }
+
+    public function seoSocialSetting(): MorphMany
+    {
+        return $this->morphMany(PageSocialSeoSetting::class, 'seoable');
     }
 }
 
