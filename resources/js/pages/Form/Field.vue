@@ -74,7 +74,7 @@ function arrangeFields() {
                                     <Input v-if="['text','email','number','phone'].includes(fields.type?.id)"
                                         class="w-full mt-2"
                                         :placeholder="fields.placeholder"
-                                        :type="fields.type"
+                                        :type="fields.type?.id"
                                     />
                                   
                                     <textarea v-else-if="fields.type?.id === 'textarea'" class="w-full mt-2 border text-sm placeholder:text-base-40 border-base-30 rounded-lg small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]" v-autoResize :placeholder="fields.placeholder"></textarea>
@@ -90,7 +90,7 @@ function arrangeFields() {
                                         <option v-for="(option,index) in fields.options" :key="index" :value="option.label">{{option.label}}</option>
                                     </select>
                                     <p class="text-base-60 mt-2 text-xs">
-                                        {{ fields.hint }}
+                                        {{ fields.description }}
                                     </p>
                                 </div>
                                 <div
