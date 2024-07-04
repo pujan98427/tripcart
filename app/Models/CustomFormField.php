@@ -16,7 +16,14 @@ class CustomFormField extends Model
         'is_required',
         'Placeholder',
         'hint',
+        'options',
         'description',
         'is_active',
+    ];
+
+    protected $casts = [
+        'is_required' => 'boolean',
+        'is_active' => 'boolean',
+        'options' => 'array',
     ];
 }

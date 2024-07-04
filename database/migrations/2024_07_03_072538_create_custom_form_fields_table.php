@@ -20,6 +20,7 @@ return new class extends Migration
             $table->string('placeholder')->nullable();
             $table->string('hint')->nullable();
             $table->text('description')->nullable();
+            $table->text('options')->nullable();
             $table->boolean('is_required')->default(false);
             $table->boolean('is_active')->default(true);
             $table->timestamps();

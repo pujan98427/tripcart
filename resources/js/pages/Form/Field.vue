@@ -14,6 +14,7 @@ import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import AddSvg from "@/svgs/AddSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
+import CheckBox from "@/components/CheckBox.vue";
 const formStore = customFormStore();
 const { fieldModal, formField, customForm, formFieldTypes } = storeToRefs(formStore);
 
@@ -67,23 +68,27 @@ function arrangeFields() {
                             <div class="flex gap-4">
                                 <div class="flex-1 px-6 py-4">
                                     <div class="">
-                                        <label
-                                            class="text-sm font-semibold text-base-100"
-                                            for="email_address"
-                                        >
-                                            {{ fields.label }}
-                                        </label>
-                                        <span
-                                            v-if="fields.is_required"
-                                            class="ml-1.5 text-[12px] text-base-80 font-medium bg-base-20 inline-block py-0.5 px-2 rounded-2xl"
-                                            >Required</span
-                                        >
+                                        <label class="text-sm font-semibold text-base-100"> {{ fields.label }} </label>
+                                        <span v-if="fields.is_required" class="ml-1.5 text-[12px] text-base-80 font-medium bg-base-20 inline-block py-0.5 px-2 rounded-2xl">Required</span>
                                     </div>
                                     <Input v-if="['text','email','number','phone'].includes(fields.type?.id)"
                                         class="w-full mt-2"
                                         :placeholder="fields.placeholder"
                                         :type="fields.type"
                                     />
+                                  
+                                    <textarea v-else-if="fields.type?.id === 'textarea'" class="w-full mt-2 border text-sm placeholder:text-base-40 border-base-30 rounded-lg small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]" v-autoResize :placeholder="fields.placeholder"></textarea>
+                                    <div v-else-if="fields.type?.id === 'radio'" class="flex items-center gap-4">
+                                        <RadioToggle v-for="(option,index) in fields.options" :key="index" :label="option.label" :name="fields.label"/>
+                                    </div>                                 
+                                    <div v-else-if="fields.type?.id === 'checkbox'"  class="flex items-center gap-4">
+                                        <CheckBox  v-for="(option,index) in fields.options" :key="index" :label="option.label" :name="fields.label"/>
+                                    </div>
+                                   
+                                    <select v-else-if="fields.type?.id === 'select'" class="sass-ui text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg">
+                                        <option value="">Select {{ fields.label }}</option>
+                                        <option v-for="(option,index) in fields.options" :key="index" :value="option.label">{{option.label}}</option>
+                                    </select>
                                     <p class="text-base-60 mt-2 text-xs">
                                         {{ fields.hint }}
                                     </p>
