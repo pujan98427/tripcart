@@ -54,71 +54,56 @@ function arrangeFields() {
                 @start="drag = true"
                 @update="arrangeFields"
             >
-                <template #item="{ element: fields, formIndex }">
-                    <div
-                        class="border border-base-30 border-b-0 last:border-b first:rounded-t-lg last:rounded-b-lg relative"
-                    >
-                        <span
-                            class="absolute top-2/4 bg-white text-base-50 -left-2.5 -translate-y-2/4 cursor-pointer hover:text-primary-100"
+            <template #item="{element: fields, index: formIndex}">
+                        <div 
+                            class="border border-base-30 border-b-0 last:border-b first:rounded-t-lg last:rounded-b-lg relative"
                         >
-                            <DragSvg />
-                        </span>
-
-                        <div class="flex gap-4">
-                            <div class="flex-1 px-6 py-4">
-                                <div class="">
-                                    <label
-                                        class="text-sm font-semibold text-base-100"
-                                        for="email_address"
-                                    >
-                                        {{ fields.label }}
-                                    </label>
-                                    <span
-                                        v-if="fields.is_required"
-                                        class="ml-1.5 text-[12px] text-base-80 font-medium bg-base-20 inline-block py-0.5 px-2 rounded-2xl"
-                                        >Required</span
-                                    >
-                                </div>
-                                <Input
-                                    class="w-full mt-2"
-                                    :placeholder="fields.placeholder"
-                                    :type="fields.type"
-                                />
-                                <p class="text-base-60 mt-2 text-xs">
-                                    {{ fields.hint }}
-                                </p>
-                            </div>
-                            <div
-                                class="basis-[194px] inline-flex gap-2 items-center justify-center bg-base-10 border-l border-base-30"
+                            <span
+                                class="absolute top-2/4 bg-white text-base-50 -left-2.5 -translate-y-2/4 cursor-pointer hover:text-primary-100"
                             >
-                                <SwitchToggle
-                                    v-model="
-                                        customForm.form_fields[formIndex]
-                                            .is_active
-                                    "
-                                    v-if="
-                                        !['name', 'email'].includes(fields.slug)
-                                    "
-                                />
-                                <Button
-                                    :outline="true"
-                                    @click="formStore.$editField(formIndex)"
+                                <DragSvg />
+                            </span>
+
+                            <div class="flex gap-4">
+                                <div class="flex-1 px-6 py-4">
+                                    <div class="">
+                                        <label
+                                            class="text-sm font-semibold text-base-100"
+                                            for="email_address"
+                                        >
+                                            {{ fields.label }}
+                                        </label>
+                                        <span
+                                            v-if="fields.is_required"
+                                            class="ml-1.5 text-[12px] text-base-80 font-medium bg-base-20 inline-block py-0.5 px-2 rounded-2xl"
+                                            >Required</span
+                                        >
+                                    </div>
+                                    <Input
+                                        class="w-full mt-2"
+                                        :placeholder="fields.placeholder"
+                                        :type="fields.type"
+                                    />
+                                    <p class="text-base-60 mt-2 text-xs">
+                                        {{ fields.hint }}
+                                    </p>
+                                </div>
+                                <div
+                                    class="basis-[194px] inline-flex gap-2 items-center justify-center bg-base-10 border-l border-base-30"
                                 >
-                                    Edit
-                                </Button>
-                                <button
-                                    class="text-alert-red hover:text-alert-red/90"
-                                    v-if="
-                                        !['name', 'email'].includes(fields.slug)
-                                    "
-                                >
-                                    <DeleteSvg />
-                                </button>
+                                    <SwitchToggle v-model="customForm.form_fields[formIndex].is_active" v-if="!['name', 'email'].includes(fields.slug)"/>
+                                    <Button :outline="true" @click="formStore.$editField(formIndex)">
+                                        Edit
+                                    </Button>
+                                    <button class="text-alert-red hover:text-alert-red/90" v-if="!['name', 'email'].includes(fields.slug)">
+                                        <DeleteSvg />
+                                    </button>
+                                </div>
                             </div>
                         </div>
-                    </div>
-                </template>
-            </draggable>
+                    </template>
+                    
+                </draggable>
         </div>
 
         <button

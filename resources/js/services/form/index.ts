@@ -12,4 +12,6 @@ export async function cloneForm(slug) {
 export async function saveCustomForm(formData) {
     return await Api().post("custom-forms", formData);
 }
-
+export async function updateForm(slug, formData) {
+    return await Api().patch(`custom-forms/${slug}`,{...formData});
+}

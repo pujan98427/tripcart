@@ -28,8 +28,12 @@ class CustomFormService
     public function show($slug): JsonResponse
     {
         try {
-            $forms = CustomForm::where('slug', $slug)->with('fields', 'settings')->filterByUserAgency()->first();
-            return ApiResponse::success(CustomFormResource::collection($forms)->resolve(), "Form data lists.", Response::HTTP_CREATED);
+            $form = CustomForm::where('slug', $slug)->with('fields', 'settings')->filterByUserAgency()->first();
+            if (!$form) {
+                return ApiResponse::error([], 'Trying to fetch a non-existing form.');
+            }
+            $mappedData = CustomFormResource::collection([$form])->resolve();
+            return ApiResponse::success($mappedData[0], "Form data lists.", Response::HTTP_CREATED);
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error($e->getMessage());
@@ -42,6 +46,27 @@ class CustomFormService
             DB::beginTransaction();
             $form = CustomForm::create($data + ['agency_id' => userAgency('id')]);
             $form->fields()->createMany($data['form_fields']);
+            $form->settings()->create($data['form_settings']);
+            DB::commit();
+            return ApiResponse::success($data, "Form data saved successfully", Response::HTTP_CREATED);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'An error occurred while saving form data');
+        }
+    }
+    public function update(array $data, $slug): JsonResponse
+    {
+        try {
+            DB::beginTransaction();
+            $form = CustomForm::where('slug', $slug)->filterByUserAgency()->first();
+            if (!$form) {
+                return ApiResponse::error([], 'Trying to update a non-existing form.');
+            }
+            $form->update($data);
+            $form->fields()->delete();
+            $form->fields()->createMany($data['form_fields']);
+            $form->settings()->delete();
             $form->settings()->create($data['form_settings']);
             DB::commit();
             return ApiResponse::success($data, "Form data saved successfully", Response::HTTP_CREATED);

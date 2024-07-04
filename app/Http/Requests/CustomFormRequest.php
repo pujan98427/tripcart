@@ -24,7 +24,7 @@ class CustomFormRequest extends FormRequest
     {
         return [
             'title' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'string', 'max:255', Rule::unique("custom_forms")->ignore($this->trip,'id')],
+            'slug' => ['required', 'string', 'max:255', Rule::unique("custom_forms")->ignore($this->slug,'slug')],
             'is_active' => ['required'],
             'form_fields' => ['required'],
             'form_fields.*.label' => ['required', 'string', 'max:255'],

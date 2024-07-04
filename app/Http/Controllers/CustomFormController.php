@@ -20,6 +20,14 @@ class CustomFormController extends Controller
     {
         return $this->formService->store($request->validated());
     }
+    public function update(CustomFormRequest $request, $slug)
+    {
+        return $this->formService->update($request->validated(), $slug);
+    }
+    public function show($slug)
+    {
+        return $this->formService->show($slug);
+    }
     public function clone($slug)
     {
         return $this->formService->clone($slug);

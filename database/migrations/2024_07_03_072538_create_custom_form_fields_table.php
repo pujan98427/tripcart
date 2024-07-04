@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('custom_form_id')->constrained('custom_forms')->cascadeOnUpdate()->cascadeOnDelete();
             $table->string('label');
-            $table->string('slug');
+            $table->string('slug')->nullable();
             $table->string('type')->nullable();
             $table->string('placeholder')->nullable();
             $table->string('hint')->nullable();

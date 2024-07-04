@@ -1,7 +1,7 @@
-import { ref, watch } from "vue";
+import { ref, onMounted, watch } from "vue";
 import { defineStore } from "pinia";
 import { createToaster } from "@/toast";
-import { fetchFormDetails, saveCustomForm } from "@/services/form";
+import { fetchFormDetails, saveCustomForm, updateForm } from "@/services/form";
 import { useRoute, useRouter } from "vue-router";
 
 export const customFormStore = defineStore("customFormStore", () => {
@@ -83,7 +83,6 @@ export const customFormStore = defineStore("customFormStore", () => {
         },
     });
 
-
     const formField = ref({
         label: "",
         slug: "",
@@ -102,12 +101,26 @@ export const customFormStore = defineStore("customFormStore", () => {
         formField.value.options.push({ label: "" });
     };
 
+    onMounted(async () => {
+        if (route.name === "form-edit") {
+            const response = await fetchFormDetails(route.params.slug);
+            if (response.data.status === "success") {
+                customForm.value = response.data.data;
+            } else {
+                toast.error(response.data.message);
+            }
+        }
+    });
     watch(() => formField.value.type?.id, (newValue) => {
-
         if (["select", "checkbox", "radio"].includes(newValue)) {
             formField.value.options = [{ label: "" }, { label: "" }];
         } else {
             formField.value.options = [];
+        }
+    });
+    watch(() => formField.value.label, (newValue) => {
+        if(!['name','email'].includes(formField.value.slug)){
+            formField.value.slug = slug(newValue);
         }
     });
 
@@ -206,28 +219,33 @@ export const customFormStore = defineStore("customFormStore", () => {
         formSettingCurrentTab.value = index;
     }
 
-    async function $fetchFormDetails() {
-        const response = await fetchFormDetails();
-    }
-
     async function $saveForm() {
         let formData = { ...customForm.value };
         if (customForm.value.slug === '') {
             formData.slug = slug(customForm.value.title);
         }
-        const response = await saveCustomForm(formData);
-        if(response.data.status === "success"){
-            toast.success(response.data.message);
-            if(route.name === "form-create"){
-                await router.push({
-                    name: "form-edit",
-                    params: {
-                        slug: formData.slug,
-                    },
-                });
-            }            
+        if (route.name === "form-edit") {
+            const response = await updateForm(formData.slug, formData);
+            if (response.data.status === "success") {
+                toast.success(response.data.message);
+            } else {
+                toast.error(response.data.message);
+            } 
         }else{
-            toast.error(response.data.message);
+            const response = await saveCustomForm(formData);    
+            if (response.data.status === "success") {
+                toast.success(response.data.message);
+                if (route.name === "form-create") {
+                    await router.push({
+                        name: "form-edit",
+                        params: {
+                            slug: formData.slug,
+                        },
+                    });
+                }
+            } else {
+                toast.error(response.data.message);
+            } 
         }
     }
 
