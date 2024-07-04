@@ -39,7 +39,6 @@ onMounted(() => {
     }
 });
 function updateFromDropDown(option: MenuItemType): void {
-    console.log({option})
     if (props.name.trim() === "") {
         emits("update:name", option.label);
     }
@@ -70,7 +69,6 @@ const processedMenus = computed(() => {
             });
         }
     });
-console.log(items)
     return items;
 });
 
