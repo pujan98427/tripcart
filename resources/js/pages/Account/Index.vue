@@ -38,6 +38,7 @@ const checkActiveRoute = (item) => {
 async function initData() {
     await accountStore.dispatchGetCountries();
     await accountStore.dispatchGetTimezones();
+    await accountStore.dispatchGetAgencyProfile();
 }
 
 onMounted(() => {
