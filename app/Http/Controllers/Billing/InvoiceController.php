@@ -12,6 +12,10 @@ use Str;
 
 class InvoiceController extends Controller
 {
+    /**
+     * Get the strip invoices.
+     *
+    */
     public function index()
     {
         $invoices = StripeInvoiceService::all(auth()->user()->invoices());
@@ -21,6 +25,10 @@ class InvoiceController extends Controller
         ], 200);
     }
 
+    /**
+     * Get the individual strip invoice detail.
+     *
+    */
     public function show(string $id)
     {
         $invoice = auth()->user()->findInvoice($id);
@@ -34,6 +42,13 @@ class InvoiceController extends Controller
         ], 200);
     }
 
+    /**
+     * Convert the invoice to pdf using url-to-pdf package running locally in server instance.
+     *
+     * @param  string|int  $id
+     * @return application/pdf $pdf
+     *
+    */
     public function pdf(string $id)
     {
         $stripeInvoice = auth()->user()->findInvoice($id);
@@ -74,6 +89,10 @@ class InvoiceController extends Controller
         return response($pdf)->header('Content-Type', 'application/pdf');
     }
 
+    /**
+     * Get the upcoming payment information to user about the agency's invoice detail.
+     *
+    */
     public function upcoming()
     {
         $upcomingInvoice = auth()->user()->upcomingInvoice();
