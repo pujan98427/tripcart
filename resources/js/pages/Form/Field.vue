@@ -79,7 +79,7 @@ function arrangeFields() {
                                             >Required</span
                                         >
                                     </div>
-                                    <Input
+                                    <Input v-if="['text','email','number','phone'].includes(fields.type?.id)"
                                         class="w-full mt-2"
                                         :placeholder="fields.placeholder"
                                         :type="fields.type"
