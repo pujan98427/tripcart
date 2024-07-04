@@ -54,7 +54,10 @@ export const customFormStore = defineStore("customFormStore", () => {
             {
                 label: "Your Name",
                 slug: "name",
-                type: "text",
+                type: {
+                    type: "Text",
+                    id: "text",
+                },
                 placeholder: "eg: John Doe",
                 hint: "Enter your name",
                 description: "",
@@ -64,7 +67,10 @@ export const customFormStore = defineStore("customFormStore", () => {
             {
                 label: "Your Email",
                 slug: "email",
-                type: "email",
+                type: {
+                    type: "Email",
+                    id: "email",
+                },
                 placeholder: "eg: johndoe@gmail.com",
                 hint: "Enter your email",
                 description: "",
@@ -86,7 +92,7 @@ export const customFormStore = defineStore("customFormStore", () => {
     const formField = ref({
         label: "",
         slug: "",
-        type: "",
+        type: {},
         options: [],
         placeholder: "",
         hint: "",
@@ -155,7 +161,7 @@ export const customFormStore = defineStore("customFormStore", () => {
         formField.value = {
             label: "",
             slug: "",
-            type: "",
+            type: {},
             placeholder: "",
             hint: "",
             description: "",
@@ -170,7 +176,10 @@ export const customFormStore = defineStore("customFormStore", () => {
                 {
                     label: "Your Name",
                     slug: "name",
-                    type: "text",
+                    type: {
+                        type: "Text",
+                        id: "text",
+                    },
                     placeholder: "eg: John Doe",
                     description: "",
                     is_required: true,
@@ -179,7 +188,10 @@ export const customFormStore = defineStore("customFormStore", () => {
                 {
                     label: "Your Email",
                     slug: "email",
-                    type: "email",
+                    type: {
+                        type: "Email",
+                        id: "email",
+                    },
                     placeholder: "eg: johndoe@gmail.com",
                     description: "",
                     is_required: true,
@@ -205,7 +217,7 @@ export const customFormStore = defineStore("customFormStore", () => {
         formField.value = {
             label: "",
             slug: "",
-            type: "",
+            type: {},
             placeholder: "",
             hint: "",
             description: "",
@@ -224,6 +236,12 @@ export const customFormStore = defineStore("customFormStore", () => {
         if (customForm.value.slug === '') {
             formData.slug = slug(customForm.value.title);
         }
+        formData.form_fields = customForm.value.form_fields.map((field) => {
+            return { ...field, type: field.type.id};
+        });
+
+
+
         if (route.name === "form-edit") {
             const response = await updateForm(formData.slug, formData);
             if (response.data.status === "success") {
