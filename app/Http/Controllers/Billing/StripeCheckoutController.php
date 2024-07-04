@@ -20,6 +20,10 @@ use Stripe\Invoice;
 class StripeCheckoutController extends Controller
 {
     protected $stripe;
+    /**
+     * Set the stripe key details.
+     *
+    */
     public function __construct(private readonly PaymentMailService $paymentMailService)
     {
         Stripe::setApiKey(env('STRIPE_SECRET'));
@@ -47,6 +51,13 @@ class StripeCheckoutController extends Controller
         ], 200);
     }
 
+    /**
+     * Create the strip payment entry for the agency.
+     *
+     * @param  string  $planString //the plan information string retrieved from stripe plan
+     * @return redirect to the stripe success page
+     *
+    */
     public function create(string $planString)
     {
         $user = Auth::user();
@@ -118,6 +129,10 @@ class StripeCheckoutController extends Controller
         return redirect($session->url);
     }
 
+    /**
+     * Return the success page after the payment is successful.
+     *
+    */
     public function success(Request $request)
     {
         $checkoutSession = Auth::user()->stripe()->checkout->sessions->retrieve($request->get('session_id'));
@@ -144,12 +159,9 @@ class StripeCheckoutController extends Controller
             'currency' => $checkoutSession->currency,
             'payment_status' => $checkoutSession->payment_status,
             'status' => $checkoutSession->status,
-            // 'created_at' => Carbon::createFromTimestamp($checkoutSession->created),
             'expires_at' => $expires_at
-            // 'expires_at' => Carbon::createFromTimestamp($checkoutSession->expires_at)
         ];
 
-        // return Carbon::createFromTimestamp($checkoutSession->expires_at);
         // Create the subscription for the authenticated user
         $subscription  = Auth::user()->agencySubscriptions()->updateOrCreate(
             [
