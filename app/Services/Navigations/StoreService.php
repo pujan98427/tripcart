@@ -4,6 +4,9 @@ namespace App\Services\Navigations;
 
 use App\Models\Agency;
 use App\Models\AgencyNavigationMenu;
+use App\Models\BlogPage;
+use App\Models\Post;
+use App\Models\PostCategory;
 use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
@@ -33,7 +36,6 @@ class StoreService
             if(isset($item['custom_link']) AND !blank($item['custom_link'])) {
                 $item['link'] = null;
             }
-
             $menu = AgencyNavigationMenu::create(
                 array_merge(
                     [
@@ -59,7 +61,6 @@ class StoreService
                     if(isset($secondMenu['custom_link']) AND !blank($secondMenu['custom_link'])) {
                         $secondMenu['link'] = null;
                     }
-
                     $secondMenuLink = AgencyNavigationMenu::create(
                         array_merge(
                             [
@@ -88,7 +89,6 @@ class StoreService
                             if(isset($lastMenu['custom_link']) AND !blank($lastMenu['custom_link'])) {
                                 $lastMenu['link'] = null;
                             }
-
                             AgencyNavigationMenu::create(
                                 array_merge(
                                     [
@@ -104,6 +104,7 @@ class StoreService
                                     $this->resourceProvider($paths[1], count($paths) > 2 ? $paths[2] : null, $item['link'])
                                 )
                             );
+
                         }
                     }
                 }
@@ -169,6 +170,27 @@ class StoreService
         if ('destination' === $type) {
             return [
                 'resource_type' => TripDestination::class,
+                'resource_id' => $id ? (int) $id : null
+            ];
+        }
+
+        if ('category' === $type) {
+            return [
+                'resource_type' => PostCategory::class,
+                'resource_id' => $id ? (int) $id : null
+            ];
+        }
+
+        if ('post' === $type) {
+            return [
+                'resource_type' => Post::class,
+                'resource_id' => $id ? (int) $id : null
+            ];
+        }
+
+        if ('page' === $type) {
+            return [
+                'resource_type' => BlogPage::class,
                 'resource_id' => $id ? (int) $id : null
             ];
         }

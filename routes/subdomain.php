@@ -65,6 +65,6 @@ Route::group(['middleware' => ['sub-domain', 'redirection']], function () {
             if (!$agency) {
                 return redirect(env('APP_URL'));
             }
-        }        
-    }    
+        }
+    }
 });
