@@ -78,13 +78,13 @@ class DateService extends RepeatDateService
     /**
      * Query agency domain
      *
-     * @param integer $userId
+     * @param integer $agencyId
      * @return static
      */
-    public static function queryDomain(int $userId): static
+    public static function queryDomain(int $agencyId): static
     {
-        $agency = Agency::where('user_id', $userId)
-            ->first();
+        $agency = Agency::where('id', $agencyId)
+            ->first(); 
 
         parent::$agency = $agency;
 

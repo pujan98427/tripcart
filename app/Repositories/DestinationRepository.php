@@ -21,7 +21,6 @@ class DestinationRepository
         return TripDestination::query()
             ->with(['defaultImage','trips'])
             ->where([
-                'user_id' => $userId,
                 'is_active' => true,
                 'agency_id' => userAgency('id'),
             ])

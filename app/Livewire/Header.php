@@ -54,7 +54,7 @@ class Header extends Component
     {
         $agency = agency();
         //query to get userpageblock where user id is of auth user and blocklayout is of footer
-        $userPageBlock = UserPageBlock::where('user_id', $agency->user_id)
+        $userPageBlock = UserPageBlock::query()
             ->where('agency_id', $agency->id)
             ->whereHas('blockLayout', function ($query) {
                 $query->where('identifier','like', '%header%');

@@ -108,7 +108,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('trips/{trip}/clone', [TripCloneController::class, 'clone'])->middleware('can:manage_tours');
     Route::get('get-durations', [TripController::class, 'getDurations']);
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
-    Route::apiResource('trips', TripController::class)->except('show')->middleware('can:manage_tours');
     Route::apiResource('extra-services', ExtraServiceController::class);
     Route::get('extra-services-parent', [ExtraServiceController::class, 'getExtraService']);
     Route::get('extra-services-with-items/{services}', [ExtraServiceController::class, 'getExtraServicesWithItems']);
@@ -121,7 +120,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('trip-extra-service/{trip}/{service}', [TripController::class, 'saveTripExtraService']);
     Route::post('clear-trip-extra-service/{trip}', [TripController::class, 'clearTripExtraService']);
     Route::post('trips/delete-selected-trips', [TripController::class, 'deleteSelectedTrips'])->middleware('can:manage_tours');
-    Route::apiResource('trips', TripController::class)->except('store')->middleware('can:manage_tours');
+    Route::apiResource('trips', TripController::class)->except('show')->middleware('can:manage_tours');
 
     Route::get('get-seo', [SeoController::class, 'index']);
     Route::put('seo', [SeoController::class, 'update']);
