@@ -100,12 +100,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('navigations/get-navigation-lists', [AgencyNavigationController::class, 'getNavigationLists']);
     Route::get('navigations-details/{id}', [AgencyNavigationController::class, 'getNavigationById']);
     Route::apiResource('navigations', AgencyNavigationController::class);
-    Route::get('trips/all-trips', [TripController::class, 'allTrips']);
+    Route::get('trips/all-trips', [TripController::class, 'allTrips'])->middleware('can:manage_tours');
     Route::post('trips/trips-page-builder', [TripController::class, 'getTripsForPageBuilder']);
-    Route::post('trips/{trip}/restore', [TripController::class, 'restore']);
-    Route::post('trips/{tripSlug}/force-delete', [TripController::class, 'forceDelete']);
-    Route::post('trips/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo']);
-    Route::post('trips/{trip}/clone', [TripCloneController::class, 'clone']);
+    Route::post('trips/{trip}/restore', [TripController::class, 'restore'])->middleware('can:manage_tours');
+    Route::post('trips/{tripSlug}/force-delete', [TripController::class, 'forceDelete'])->middleware('can:manage_tours');
+    Route::post('trips/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo'])->middleware('can:manage_tours');
+    Route::post('trips/{trip}/clone', [TripCloneController::class, 'clone'])->middleware('can:manage_tours');
     Route::get('get-durations', [TripController::class, 'getDurations']);
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
     Route::apiResource('extra-services', ExtraServiceController::class);
@@ -119,8 +119,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('trip-extra-service/{trip}', [TripController::class, 'getTripExtraService']);
     Route::post('trip-extra-service/{trip}/{service}', [TripController::class, 'saveTripExtraService']);
     Route::post('clear-trip-extra-service/{trip}', [TripController::class, 'clearTripExtraService']);
-    Route::post('trips/delete-selected-trips', [TripController::class, 'deleteSelectedTrips']);
-    Route::apiResource('trips', TripController::class)->except('show');
+    Route::post('trips/delete-selected-trips', [TripController::class, 'deleteSelectedTrips'])->middleware('can:manage_tours');
+    Route::apiResource('trips', TripController::class)->except('show')->middleware('can:manage_tours');
 
     Route::get('get-seo', [SeoController::class, 'index']);
     Route::put('seo', [SeoController::class, 'update']);
@@ -144,7 +144,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::put('update-image-info/{id}', [GalleryController::class, 'updateImageInfo']);
     });
 
-    Route::prefix('trip')->group(function () {
+    Route::prefix('trip')->middleware('can:manage_tours')->group(function () {
         Route::get('default', [TripController::class, 'default']);
         Route::get('check-if-trip-exists/{slug}', [TripController::class, 'checkIfTripExists']);
         Route::get('get-parent-destinations', [DestinationController::class, 'getParentDestinations']);
@@ -169,7 +169,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('get-trip-info', [TripInfoController::class, 'index']);
     });
 
-    Route::prefix('trip/{slug}')->group(function () {
+    Route::prefix('trip/{slug}')->middleware('can:manage_tours')->group(function () {
         Route::post('publish', [TripController::class, 'publish']);
         Route::post('draft', [TripController::class, 'draft']);
 
@@ -237,28 +237,28 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/', [PageSocialSeoSettingController::class, 'store']);
     });
 
-    Route::get('/pages', [PageController::class, 'index'])->middleware('can:manage pages');
+    Route::get('/pages', [PageController::class, 'index'])->middleware('can:manage_pages');
     Route::get('/blocks', [BlockController::class, 'index']);
 
-    Route::get('/post-category/get-parent-post-categories', [PostCategoryController::class, 'getParentPostCategories'])->middleware('can:manage posts');
-    Route::post('delete-selected-post-categories', [PostCategoryController::class, 'deleteSelectedPostCategories'])->middleware('can:manage posts');
-    Route::post('delete-post-category-image', [PostCategoryController::class, 'deleteImage'])->middleware('can:manage posts');
-    Route::apiResource('post-categories', PostCategoryController::class)->middleware('can:manage posts');
+    Route::get('/post-category/get-parent-post-categories', [PostCategoryController::class, 'getParentPostCategories'])->middleware('can:manage_posts');
+    Route::post('delete-selected-post-categories', [PostCategoryController::class, 'deleteSelectedPostCategories'])->middleware('can:manage_posts');
+    Route::post('delete-post-category-image', [PostCategoryController::class, 'deleteImage'])->middleware('can:manage_posts');
+    Route::apiResource('post-categories', PostCategoryController::class)->middleware('can:manage_posts');
 
-    Route::post('delete-selected-posts', [PostController::class, 'deleteSelectedPosts'])->middleware('can:manage posts');
-    Route::post('delete-post-image', [PostController::class, 'deletePostImage'])->middleware('can:manage posts');
-    Route::post('post/clone', [PostController::class, 'clone'])->middleware('can:manage posts');
-    Route::post('post/get-parent-data', [PostController::class, 'getParentData'])->middleware('can:manage posts');
+    Route::post('delete-selected-posts', [PostController::class, 'deleteSelectedPosts'])->middleware('can:manage_posts');
+    Route::post('delete-post-image', [PostController::class, 'deletePostImage'])->middleware('can:manage_posts');
+    Route::post('post/clone', [PostController::class, 'clone'])->middleware('can:manage_posts');
+    Route::post('post/get-parent-data', [PostController::class, 'getParentData'])->middleware('can:manage_posts');
     Route::get('posts/all-posts-list', [PostController::class, 'getPostsList']);
     Route::post('posts/post-page-builder', [PostController::class, 'getPostsForPageBuilder']);
-    Route::apiResource('/posts', PostController::class)->middleware('can:manage posts');
+    Route::apiResource('/posts', PostController::class)->middleware('can:manage_posts');
 
 
-    Route::post('delete-selected-blog-pages', [BlogPageController::class, 'deleteSelectedPages'])->middleware('can:manage posts');
-    Route::post('delete-blog-page-image', [BlogPageController::class, 'deleteBlogPageImage'])->middleware('can:manage posts');
-    Route::post('blog-page/clone', [BlogPageController::class, 'clone'])->middleware('can:manage posts');
-    Route::post('blog-page/get-parent-data', [BlogPageController::class, 'getParentData'])->middleware('can:manage posts');
-    Route::apiResource('/blog-pages', BlogPageController::class)->middleware('can:manage posts');
+    Route::post('delete-selected-blog-pages', [BlogPageController::class, 'deleteSelectedPages'])->middleware('can:manage_pages');
+    Route::post('delete-blog-page-image', [BlogPageController::class, 'deleteBlogPageImage'])->middleware('can:manage_pages');
+    Route::post('blog-page/clone', [BlogPageController::class, 'clone'])->middleware('can:manage_pages');
+    Route::post('blog-page/get-parent-data', [BlogPageController::class, 'getParentData'])->middleware('can:manage_pages');
+    Route::apiResource('/blog-pages', BlogPageController::class)->middleware('can:manage_pages');
 
 
     Route::post('/user-page-blocks/{page}', [UserPageBlockController::class, 'store']);
