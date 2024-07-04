@@ -33,7 +33,7 @@
                                 @endforeach
                             </span>
                         </div>
-                        <h2 class="text-3xl mt-4 ">
+                        <h2 class="text-xl mt-4 ">
                             <a href="{{ route("page.show", ["slug" => $post->slug]) }}/" class="hover:text-[rgb(var(--primary-color-100))]">{{ $post->title }}</a>
                         </h2>
                         <p class="mt-2 text-lg">
