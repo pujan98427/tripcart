@@ -67,9 +67,17 @@ export const customFormStore = defineStore("customFormStore", () => {
     }
 
     async function $saveFormSetting() {
-        console.log(customForm.value);
-        const response = await saveCustomForm({...customForm.value});
+        let formData = {...customForm.value};
+        if(customForm.value.slug === ''){
+            formData.slug = slug(customForm.value.title);
+        }
+        const response = await saveCustomForm(formData);
     }
+
+    function slug(name) {
+        return name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-');
+    }
+
     return {
         fieldModal,
         formField,
