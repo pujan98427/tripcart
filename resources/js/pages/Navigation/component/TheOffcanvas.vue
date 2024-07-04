@@ -135,6 +135,15 @@ const disableSave = computed<boolean>(() => {
                 <template v-slot:option="option">
                     <span>{{ option.label }}</span>
                 </template>
+                <template #search="{ attributes, events }">
+                    <input
+                        v-bind="attributes"
+                        v-on="events"
+                        placeholder="search"
+                        class="vs__search !bg-white"
+
+                    />
+                </template>
             </v-select>
         </div>
         <div class="px-4 mt-4" v-else>
