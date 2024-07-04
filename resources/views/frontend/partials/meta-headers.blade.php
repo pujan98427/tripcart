@@ -14,6 +14,7 @@
         $robots = "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large";
     }
     // SEO meta tags
+    $type = issetVal($seoMataHeaders["type"] ?? "");
     $title = issetVal($seoMataHeaders["title"] ?? "");
     $nitroVerify = issetVal($seoMataHeaders["nitro_verify"] ?? "");
     $description = issetVal($seoMataHeaders["description"] ?? "");
@@ -239,17 +240,3 @@
     <meta name="msapplication-TileImage" content="{{ $icon }}" />
     <meta property="msapplication-TileImage" content="{{ $icon }}" />
 @endif
-
-<script type="application/ld+json">
-    {
-        "@context": "http://schema.org",
-        "@type": "Trip",
-        "name": "{{ $title }}",
-        "url": "{{ $canonical_url }}",
-        "description": "{{ $description }}",
-        "provider": {
-            "@type": "Organization",
-            "name": "{{ $title }}"
-        }
-    }
-</script>

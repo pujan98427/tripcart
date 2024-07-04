@@ -274,4 +274,27 @@
     @endif
 
 @endsection
+@if($seo->is_post_schema_enabled)
+    @php
+         $type = issetVal($seoMataHeaders["type"] ?? "");
+         $title = issetVal($seoMataHeaders["title"] ?? "");
+         $description = issetVal($seoMataHeaders["description"] ?? "");
+         $canonical_url = issetVal($seoMataHeaders["canonical_url"] ?? url()->current());
+    @endphp
+    @push('scripts')
+        <script type="application/ld+json">
+            {
+                "@context": "http://schema.org",
+                "@type": "{{ $type }}",
+        "name": "{{ $title }}",
+        "url": "{{ $canonical_url }}",
+        "description": "{{ $description }}",
+        "provider": {
+            "@type": "Organization",
+            "name": "{{ $title }}"
+        }
+    }
+        </script>
+    @endpush
+@endif
 @vite('resources/js/editor.js')

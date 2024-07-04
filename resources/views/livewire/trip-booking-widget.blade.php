@@ -43,7 +43,7 @@
     "pricing" => "",
     "currency" => "",
     "highlight" => "",
-    "index" => 0,
+    "index" => "",
 ])
 <div class=" rounded-[32px] px-6 py-8 border bg-[rgb(var(--white-color))]  border-[rgb(var(--base-color-20))] z-[1] shadow-6  relative top-3">
     @if ($pricing['discount_percentage']>0)
@@ -114,10 +114,10 @@
     <script>
         {{--        push to window.editors if window.editors is defined and is array--}}
             window.editors = window.editors || [];
-        window.editors.push({
-            editorId: "editorJsBookingWidget{{$index}}",
-            blocksId: "blocksBookingWidget{{$index}}"
-        });
+            window.editors.push({
+                editorId: "editorJsBookingWidget{{$index}}",
+                blocksId: "blocksBookingWidget{{$index}}"
+            });
     </script>
 @endpush
 @endif
