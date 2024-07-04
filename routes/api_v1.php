@@ -313,7 +313,12 @@ Route::middleware('auth:sanctum')->group(function () {
         ->prefix('custom-forms')
         ->as('custom-forms.')
         ->group(function () {
+            Route::get('/', 'index')->name('index');
             Route::post('/', 'store')->name('store');
+            Route::get('/{slug}', 'show')->name('show');
+            Route::patch('/{slug}', 'update')->name('update');
+            Route::patch('/{slug}/clone', 'clone')->name('clone');
+            Route::delete('/{slug}', 'destroy')->name('destroy');
         });
 });
 

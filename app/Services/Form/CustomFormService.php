@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Services\Form;
 
+use App\Http\Resources\Form\CustomFormResource;
 use App\Models\CustomForm;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
@@ -13,6 +14,28 @@ use Symfony\Component\HttpFoundation\Response;
 
 class CustomFormService
 {
+    public function index(): JsonResponse
+    {
+        try {
+            $forms = CustomForm::filterByUserAgency()->get(['title', 'slug', 'is_active']);
+            return ApiResponse::success($forms, "Form data lists.", Response::HTTP_CREATED);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'An error occurred while fetching form data');
+        }
+    }
+    public function show($slug): JsonResponse
+    {
+        try {
+            $forms = CustomForm::where('slug', $slug)->with('fields', 'settings')->filterByUserAgency()->first();
+            return ApiResponse::success(CustomFormResource::collection($forms)->resolve(), "Form data lists.", Response::HTTP_CREATED);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'An error occurred while fetching form data');
+        }
+    }
     public function store(array $data): JsonResponse
     {
         try {
@@ -24,6 +47,32 @@ class CustomFormService
             return ApiResponse::success($data, "Form data saved successfully", Response::HTTP_CREATED);
         } catch (\Exception $e) {
             DB::rollBack();
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'An error occurred while saving form data');
+        }
+    }
+    public function clone($slug)
+    {
+        try {
+            $form = CustomForm::where('slug', $slug)->with('fields', 'settings')->filterByUserAgency()->first();
+            if ($form) {
+                $form = $form->toArray();
+                unset($form['id']);
+                $form['title'] = $form['title'] . ' (Copy)';
+                $form['slug'] = $form['slug'] .'-'. rand(1000, 9999);
+                $formCreated = CustomForm::create($form);
+                $form['fields'] = array_map(function ($field) {
+                    unset($field['id'], $field['custom_form_id'], $field['updated_at'], $field['created_at']);
+                    return $field;
+                }, $form['fields']);
+                $formCreated->fields()->createMany($form['fields']);
+                unset($form['settings']['id'], $form['settings']['custom_form_id'], $form['settings']['created_at'], $form['settings']['updated_at']);
+                $formCreated->settings()->create($form['settings']);
+                $forms = CustomForm::filterByUserAgency()->get(['title', 'slug', 'is_active']);
+                return ApiResponse::success($forms, "Form data copied successfully", Response::HTTP_CREATED);
+            }
+            return ApiResponse::error([], 'Trying to clone a non-existing form.');
+        } catch (\Exception $e) {
             Log::error($e->getMessage());
             return ApiResponse::error([], 'An error occurred while saving form data');
         }

@@ -1,6 +1,6 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
-import { saveCustomForm } from "@/services/form";
+import { fetchFormDetails, saveCustomForm } from "@/services/form";
 export const customFormStore = defineStore("customFormStore", () => {
     const fieldModal = ref(false);
     const fieldIndex = ref('');
@@ -66,7 +66,11 @@ export const customFormStore = defineStore("customFormStore", () => {
         formSettingCurrentTab.value = index;
     }
 
-    async function $saveFormSetting() {
+    async function $fetchFormDetails() {
+        const response = await fetchFormDetails();
+    }
+
+    async function $saveForm() {
         let formData = {...customForm.value};
         if(customForm.value.slug === ''){
             formData.slug = slug(customForm.value.title);
@@ -89,6 +93,6 @@ export const customFormStore = defineStore("customFormStore", () => {
         formSettingTabs,
         formSettingCurrentTab,
         toggleFormSettingTabHandler,
-        $saveFormSetting
+        $saveForm
     };
 });

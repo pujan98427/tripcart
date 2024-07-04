@@ -12,8 +12,16 @@ class CustomFormController extends Controller
     {
 
     }
+    public function index()
+    {
+        return $this->formService->index();
+    }
     public function store(CustomFormRequest $request)
     {
         return $this->formService->store($request->validated());
+    }
+    public function clone($slug)
+    {
+        return $this->formService->clone($slug);
     }
 }

@@ -1,7 +1,13 @@
 import Api from "../Api";
 
-export async function customFormDetail(slug) {
-    return await Api().post(`custom-form/${slug}`);
+export async function fetchForms() {
+    return await Api().get(`custom-forms`);
+}
+export async function fetchFormDetails(slug) {
+    return await Api().get(`custom-forms/${slug}`);
+}
+export async function cloneForm(slug) {
+    return await Api().patch(`custom-forms/${slug}/clone`);
 }
 export async function saveCustomForm(formData) {
     return await Api().post("custom-forms", formData);

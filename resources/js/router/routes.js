@@ -302,6 +302,13 @@ let routes = [
         meta: {
             title: "Form Create",
         },
+    },{
+        path: "/form/:slug/edit",
+        name: "form-edit",
+        component: importPageFromDir("Form", "Create"),
+        meta: {
+            title: "Form Create",
+        },
     },
     {
         path: "/:pathMatch(.*)*",

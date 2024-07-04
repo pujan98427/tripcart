@@ -26,4 +26,9 @@ class CustomForm extends Model
     {
         return $this->hasOne(CustomFormSetting::class);
     }
+
+    public function scopeFilterByUserAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));     
+    }
 }
