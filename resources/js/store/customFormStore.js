@@ -1,6 +1,6 @@
 import { ref } from "vue";
 import { defineStore } from "pinia";
-
+import { saveCustomForm } from "@/services/form";
 export const customFormStore = defineStore("customFormStore", () => {
     const fieldModal = ref(false);
     const fieldIndex = ref('');
@@ -66,8 +66,9 @@ export const customFormStore = defineStore("customFormStore", () => {
         formSettingCurrentTab.value = index;
     }
 
-    function $saveFormSetting() {
+    async function $saveFormSetting() {
         console.log(customForm.value);
+        const response = await saveCustomForm({...customForm.value});
     }
     return {
         fieldModal,
