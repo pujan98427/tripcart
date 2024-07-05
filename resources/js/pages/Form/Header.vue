@@ -3,7 +3,7 @@ import { ref } from "vue";
 import Button from "@/components/Button.vue";
 import { useTripStore } from "@/store/useTripStore";
 import { createToaster } from "@/toast";
-import { useRouter } from "vue-router";
+import { useRoute,useRouter } from "vue-router";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
@@ -15,6 +15,7 @@ const formStore = customFormStore();
 const { customForm } = storeToRefs(formStore);
 const toast = createToaster();
 const useTrip = useTripStore();
+const route = useRoute();
 const router = useRouter();
 const tripSeo = ref(false);
 const toggleTitleContenteditable = ref(false);
@@ -90,7 +91,7 @@ const back = () => {
 
         <div class="flex items-center justify-end gap-4">
             <Button classes="py-[11px] inline-flex px-6 text-sm" @click.prevent="formStore.$saveForm"> Save </Button>
-            <button class="text-alert-red hover:text-alert-red/90" @click.prevent="formStore.toggleDeleteModal(customForm.slug)">
+            <button class="text-alert-red hover:text-alert-red/90" v-if="route.name === 'form-edit'" @click.prevent="formStore.toggleDeleteModal(customForm.slug)">
                 <DeleteSvg />
             </button>
         </div>
