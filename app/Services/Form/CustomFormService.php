@@ -17,7 +17,10 @@ class CustomFormService
     public function index(): JsonResponse
     {
         try {
-            $forms = CustomForm::filterByUserAgency()->get(['title', 'slug', 'is_active']);
+            $searchKey = request()->has('searchKey') ? request('searchKey') : '';
+            $forms = CustomForm::filterByUserAgency()->when($searchKey, function ($query) use ($searchKey) {
+                return $query->where('title', 'like', '%' . $searchKey . '%');
+            })->get(['title', 'slug', 'is_active']);
             return ApiResponse::success($forms, "Form data lists.", Response::HTTP_CREATED);
         } catch (\Exception $e) {
             DB::rollBack();

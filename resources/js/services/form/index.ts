@@ -1,7 +1,7 @@
 import Api from "../Api";
 
-export async function fetchForms() {
-    return await Api().get(`custom-forms`);
+export async function fetchForms(searchKey='') {
+    return await Api().get(`custom-forms`, {params: {searchKey: searchKey}});
 }
 export async function fetchFormDetails(slug) {
     return await Api().get(`custom-forms/${slug}`);

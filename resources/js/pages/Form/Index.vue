@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { onMounted, computed, ref } from "vue";
+import { onMounted, computed, ref, watch } from "vue";
+import { useDebounceFn } from "@vueuse/shared";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Button from "@/components/Button.vue";
@@ -18,21 +19,26 @@ import { fetchForms, cloneForm, deleteForm, deleteSelectedForms } from "@/servic
     const loading = ref(false);
     const formLists = ref([]);
     const toast = createToaster();
+    const searchKey = ref("");
     const showDeleteModal = ref(false);
     const deleteSlug = ref("");
     const isAllSelected = ref(false);
     const selectedForms = ref([]);
     const deleteOption = ref('single');
     onMounted(async () => {
+        fetchFormData();
+    });
+
+    const fetchFormData = async () => {
         loading.value = true;
-        const response = await fetchForms();
+        const response = await fetchForms(searchKey.value);
         if(response.data.status === "success"){
             formLists.value = response.data.data;
         }else{
             toast.error(response.data.message);
         }
-        loading.value = false;        
-    });
+        loading.value = false;      
+    };
 
     const cloneCustomForm = async (slug: string) => {
         const response = await cloneForm(slug);
@@ -101,6 +107,10 @@ import { fetchForms, cloneForm, deleteForm, deleteSelectedForms } from "@/servic
         selectedForms.value = [];
         isAllSelected.value = false;
     };
+
+
+const searchForm = useDebounceFn((event) => { fetchFormData(); },500,{ maxWait: 1500 });    
+    
 </script>
 
 <template>
@@ -112,14 +122,8 @@ import { fetchForms, cloneForm, deleteForm, deleteSelectedForms } from "@/servic
                 <h2 class="text-3xl">All Forms</h2>
 
                 <div class="flex items-center gap-4">
-                    <SearchField
-                        class="max-w-[280px]"
-                        placeholder="Search"
-                    />
-                    <Button
-                    classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                    @click="addNewForm"
-                    >
+                    <SearchField class="max-w-[280px]" placeholder="Search" v-model="searchKey" @input="searchForm"/>
+                    <Button classes="py-[11px] gap-2 inline-flex  px-6  text-sm" @click="addNewForm">
                         <span class="inline-flex">
                             <AddSvg />
                         </span>
