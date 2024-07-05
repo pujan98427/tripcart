@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import { onMounted, ref, watch } from "vue";
 import Button from "@/components/Button.vue";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import Input from "@/components/Input.vue";
@@ -16,12 +17,8 @@ import AddSvg from "@/svgs/AddSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import CheckBox from "@/components/CheckBox.vue";
 const formStore = customFormStore();
-const { fieldModal, formField, customForm, formFieldTypes } = storeToRefs(formStore);
-
-function arrangeFields() {
-    console.log("arrangeFields");
-}
-
+import DeleteModal from "@/components/DeleteModal.vue";
+const { showDeleteModal, fieldModal, formField, customForm, formFieldTypes } = storeToRefs(formStore);
 </script>
 
 <template>
@@ -53,7 +50,6 @@ function arrangeFields() {
                 item-key="id"
                 @end="drag = false"
                 @start="drag = true"
-                @update="arrangeFields"
             >
             <template #item="{element: fields, index: formIndex}">
                         <div 
@@ -100,7 +96,7 @@ function arrangeFields() {
                                     <Button :outline="true" @click="formStore.$editField(formIndex)">
                                         Edit
                                     </Button>
-                                    <button class="text-alert-red hover:text-alert-red/90" v-if="!['name', 'email'].includes(fields.slug)">
+                                    <button @click="formStore.toggleDeleteModal(customForm.slug,fields.slug)" class="text-alert-red hover:text-alert-red/90" v-if="!['name', 'email'].includes(fields.slug)">
                                         <DeleteSvg />
                                     </button>
                                 </div>
@@ -268,4 +264,9 @@ function arrangeFields() {
             </Button>
         </div>
     </Modal>
+    <DeleteModal
+        v-if="showDeleteModal"
+        @confirmDelete="formStore.confirmDelete"
+        @cancelDelete="formStore.cancelDelete"
+    />
 </template>

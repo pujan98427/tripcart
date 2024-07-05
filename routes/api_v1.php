@@ -319,6 +319,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::patch('/{slug}', 'update')->name('update');
             Route::patch('/{slug}/clone', 'clone')->name('clone');
             Route::delete('/{slug}', 'destroy')->name('destroy');
+            Route::delete('/{form_slug}/fields/{field_slug}', 'destroyField')->name('destroy.field');
         });
 });
 

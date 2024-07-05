@@ -102,4 +102,17 @@ class CustomFormService
             return ApiResponse::error([], 'An error occurred while saving form data');
         }
     }
+    public function destroyField($form_slug,$field_slug){
+        try{
+            $form = CustomForm::where('slug', $form_slug)->filterByUserAgency()->first();
+            if (!$form) {
+                return ApiResponse::error([], 'Trying to delete a field from a non-existing form.');
+            }
+            $form->fields()->where('slug', $field_slug)->delete();
+            return ApiResponse::success([], "Form field deleted successfully", Response::HTTP_CREATED);
+        }catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'An error occurred while deleting form field');
+        }
+    }
 }

@@ -15,3 +15,6 @@ export async function saveCustomForm(formData) {
 export async function updateForm(slug, formData) {
     return await Api().patch(`custom-forms/${slug}`,{...formData});
 }
+export async function deleteFormField(form_slug, field_slug) {
+    return await Api().delete(`custom-forms/${form_slug}/fields/${field_slug}`);
+}
