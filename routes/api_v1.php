@@ -9,6 +9,7 @@ use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BrevoController;
 use App\Http\Controllers\CacheController;
+use App\Http\Controllers\CustomFormController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\Email\EmailSequenceGlobalController;
@@ -306,6 +307,20 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/status', [FeatureController::class, 'updateStatus']);
         Route::post('/redirection/multi-delete', [FeatureRedirectionController::class, 'multiDelete']);
     });
+
+    Route::controller(CustomFormController::class)
+        ->prefix('custom-forms')
+        ->as('custom-forms.')
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'store')->name('store');
+            Route::get('/{slug}', 'show')->name('show');
+            Route::patch('/{slug}', 'update')->name('update');
+            Route::patch('/{slug}/clone', 'clone')->name('clone');
+            Route::delete('/selected', 'selectedDestroy')->name('selected.destroy');
+            Route::delete('/{slug}', 'destroy')->name('destroy');
+            Route::delete('/{form_slug}/fields/{field_slug}', 'destroyField')->name('destroy.field');
+        });
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);
