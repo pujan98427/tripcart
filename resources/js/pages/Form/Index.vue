@@ -9,43 +9,59 @@ import CopySvg from "@/svgs/CopySvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { useRouter } from "vue-router";
 import EditSvg from "@/svgs/EditSvg.vue";
+import DeleteModal from "@/components/DeleteModal.vue";
 import { createToaster } from "@/toast";
-import { fetchForms, cloneForm } from "@/services/form";
-const router = useRouter();
-const show_delete_modal = ref(false);
-const loading = ref(false);
-const formLists = ref([]);
-const toast = createToaster();
-
-onMounted(async () => {
-    loading.value = true;
-    const response = await fetchForms();
-    if(response.data.status === "success"){
-        formLists.value = response.data.data;
-    }else{
-        toast.error(response.data.message);
-    }
-    loading.value = false;        
-});
-
-const cloneCustomForm = async (slug: string) => {
-    const response = await cloneForm(slug);
-    if(response.data.status === "success"){
-        formLists.value = response.data.data;
-        toast.success(response.data.message);
-    }else{
-        toast.error(response.data.message);
-    }
-};
-
-function addNewForm() {
-    router.push({
-        name: "form-create",
+import { fetchForms, cloneForm, deleteForm } from "@/services/form";
+    const router = useRouter();
+    const loading = ref(false);
+    const formLists = ref([]);
+    const toast = createToaster();
+    const showDeleteModal = ref(false);
+    const deleteSlug = ref("");
+    onMounted(async () => {
+        loading.value = true;
+        const response = await fetchForms();
+        if(response.data.status === "success"){
+            formLists.value = response.data.data;
+        }else{
+            toast.error(response.data.message);
+        }
+        loading.value = false;        
     });
-}
-const confirmDelete = (): void => {
-    show_delete_modal.value = false;
-};
+
+    const cloneCustomForm = async (slug: string) => {
+        const response = await cloneForm(slug);
+        if(response.data.status === "success"){
+            formLists.value = response.data.data;
+            toast.success(response.data.message);
+        }else{
+            toast.error(response.data.message);
+        }
+    };
+
+    function addNewForm() {
+        router.push({
+            name: "form-create",
+        });
+    }
+    const toggleDeleteModal = (slug) => {
+        showDeleteModal.value = !showDeleteModal.value;
+        deleteSlug.value = slug;
+    };
+    const confirmDelete = async() => {
+        showDeleteModal.value = false;
+        const response = await deleteForm(deleteSlug.value);
+        if (response.data.status === "success") {
+            toast.success(response.data.message);
+            formLists.value = formLists.value.filter((form) => form.slug !== deleteSlug.value);
+        } else {
+            toast.error(response.data.message);
+        } 
+    };
+
+    const cancelDelete = () => {
+        showDeleteModal.value = false;
+    };
 
 </script>
 
@@ -124,13 +140,13 @@ const confirmDelete = (): void => {
                                             Duplicate
                                         </span>
                                     </span>
-                                    <span class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer">
+                                    <button @click.prevent="toggleDeleteModal(form.slug)" class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer">
                                         <DeleteSvg />
                                         <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
                                             <span class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
                                             Delete
                                         </span>
-                                    </span>
+                                    </button>
                                 </span>
                             </td>
                         </tr>
@@ -143,8 +159,9 @@ const confirmDelete = (): void => {
                             leave-from-class="transform opacity-100 scale-100"
                             leave-to-class="transform opacity-0 scale-95"
                         >
-                            <DeleteModal
-                                v-if="show_delete_modal"
+                        <DeleteModal
+                                v-if="showDeleteModal"
+                                @confirmDelete="confirmDelete"
                                 @cancelDelete="cancelDelete"
                             />
                         </transition>

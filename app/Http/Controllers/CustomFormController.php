@@ -32,6 +32,10 @@ class CustomFormController extends Controller
     {
         return $this->formService->clone($slug);
     }
+    public function destroy($slug)
+    {
+        return $this->formService->destroy($slug);
+    }
     public function destroyField($form_slug,$field_slug)
     {
         return $this->formService->destroyField($form_slug,$field_slug);

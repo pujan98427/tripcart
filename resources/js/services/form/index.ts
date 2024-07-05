@@ -18,3 +18,6 @@ export async function updateForm(slug, formData) {
 export async function deleteFormField(form_slug, field_slug) {
     return await Api().delete(`custom-forms/${form_slug}/fields/${field_slug}`);
 }
+export async function deleteForm(slug) {
+    return await Api().delete(`custom-forms/${slug}`);
+}

@@ -84,7 +84,7 @@ class CustomFormService
                 $form = $form->toArray();
                 unset($form['id']);
                 $form['title'] = $form['title'] . ' (Copy)';
-                $form['slug'] = $form['slug'] .'-'. rand(1000, 9999);
+                $form['slug'] = $form['slug'] . '-' . rand(1000, 9999);
                 $formCreated = CustomForm::create($form);
                 $form['fields'] = array_map(function ($field) {
                     unset($field['id'], $field['custom_form_id'], $field['updated_at'], $field['created_at']);
@@ -102,15 +102,30 @@ class CustomFormService
             return ApiResponse::error([], 'An error occurred while saving form data');
         }
     }
-    public function destroyField($form_slug,$field_slug){
-        try{
+    public function destroy($slug)
+    {
+        try {
+            $form = CustomForm::where('slug', $slug)->filterByUserAgency()->first();
+            if (!$form) {
+                return ApiResponse::error([], 'Trying to delete a non-existing form.');
+            }
+            $form->delete();
+            return ApiResponse::success([], "Form deleted successfully", Response::HTTP_CREATED);
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'An error occurred while deleting form');
+        }
+    }
+    public function destroyField($form_slug, $field_slug)
+    {
+        try {
             $form = CustomForm::where('slug', $form_slug)->filterByUserAgency()->first();
             if (!$form) {
                 return ApiResponse::error([], 'Trying to delete a field from a non-existing form.');
             }
             $form->fields()->where('slug', $field_slug)->delete();
             return ApiResponse::success([], "Form field deleted successfully", Response::HTTP_CREATED);
-        }catch (\Exception $e) {
+        } catch (\Exception $e) {
             Log::error($e->getMessage());
             return ApiResponse::error([], 'An error occurred while deleting form field');
         }
