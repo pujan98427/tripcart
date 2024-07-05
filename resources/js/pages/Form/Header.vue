@@ -52,6 +52,7 @@ function toggleContentEditable() {
 }
 const back = () => {
     router.push({ name: "form" });
+    formStore.$reset();
 };
 </script>
 
