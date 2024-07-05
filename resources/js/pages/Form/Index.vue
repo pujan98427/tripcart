@@ -204,7 +204,7 @@ const searchForm = useDebounceFn((event) => { fetchFormData(); },500,{ maxWait: 
                     </transition>
                 </table>
             </div>
-            <EmptyCase v-else title="Currently, there is no form available."></EmptyCase>
+            <EmptyCase v-if="!loading && !formLists?.length" title="Currently, there is no form available."></EmptyCase>
         </section>
     </main>
 </template>
