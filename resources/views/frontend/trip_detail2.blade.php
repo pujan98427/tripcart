@@ -141,14 +141,21 @@
             {
                 "@context": "http://schema.org",
                 "@type": "{{ $type }}",
-        "name": "{{ $title }}",
-        "url": "{{ $canonical_url }}",
-        "description": "{{ $description }}",
-        "provider": {
-            "@type": "Organization",
-            "name": "{{ $title }}"
-        }
-    }
+                "name": "{{ $title }}",
+                "url": "{{ $canonical_url }}",
+                "description": "{{ $description }}",
+                "provider": {
+                    "@type": "Organization",
+                    "name": "{{ $title }}"
+                }
+            }
+            @if(count($faq_schemas))
+                {
+                    "@context":"https://schema.org",
+                    "@type":"FAQ",
+                    "mainEntity"@json($faq_schemas):
+                }
+            @endif
         </script>
     @endpush
 @endif

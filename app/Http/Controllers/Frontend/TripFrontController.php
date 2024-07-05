@@ -60,6 +60,18 @@ class TripFrontController extends Controller
                     $seoMataHeaders                = $mapper->toArray($seoMataHeader);
                 }
 
+                $faq_schemas = [];
+                if ($trip->faqs->count()) {
+                    foreach ($trip->faqs as $faq) {
+                        $answer        = data_get(json_decode($faq->faqable->description, true)["blocks"], "0.data.text");
+                        $faq_schemas[] = [
+                            '@type'    => "Question",
+                            'question' => $faq->faqable->title,
+                            'answer'   => $answer,
+                        ];
+                    }
+                }
+
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
                 $home_page_url       = $this->useAgencyHomePage($agency);
                 $decodedDescription  = null;
@@ -106,8 +118,10 @@ class TripFrontController extends Controller
                     });
                 }
                 $trip = (new TripResource($trip))->resolve();
+
                 return view('frontend.trip_detail2', [
                     'seo'                    => $seo,
+                    'faq_schemas'            => $faq_schemas,
                     'itineraries'            => $trip['itineraries'],
                     'decodedtripDescription' => $decodedDescription,
                     'breadcrumbs'            => $breadcrumbs,
