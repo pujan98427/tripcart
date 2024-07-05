@@ -9,10 +9,10 @@ import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
-
+import { storeToRefs } from "pinia";
 import { customFormStore } from "@/store/customFormStore";
 const formStore = customFormStore();
-
+const { customForm } = storeToRefs(formStore);
 const toast = createToaster();
 const useTrip = useTripStore();
 const router = useRouter();
@@ -39,7 +39,7 @@ function closeformModal() {
 }
 
 function FormTitle(text) {
-    useTrip.generalTrip.name = text;
+    customForm.value.title = text;
 }
 function toggleContentEditable() {
     toggleTitleContenteditable.value = !toggleTitleContenteditable.value;
@@ -73,7 +73,7 @@ const back = () => {
                     "
                     @input="FormTitle($event.target.innerText)"
                 >
-                    General Inquiry Form
+                    {{ customForm.title }}
                 </h1>
                 <button
                     class="hover:text-primary-100 absolute right-0 top-1.5"
