@@ -120,7 +120,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('trip-extra-service/{trip}/{service}', [TripController::class, 'saveTripExtraService']);
     Route::post('clear-trip-extra-service/{trip}', [TripController::class, 'clearTripExtraService']);
     Route::post('trips/delete-selected-trips', [TripController::class, 'deleteSelectedTrips'])->middleware('can:manage_tours');
-    Route::apiResource('trips', TripController::class)->except('show')->middleware('can:manage_tours');
+    Route::apiResource('trips', TripController::class)->middleware('can:manage_tours');
 
     Route::get('get-seo', [SeoController::class, 'index']);
     Route::put('seo', [SeoController::class, 'update']);
