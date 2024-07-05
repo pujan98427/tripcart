@@ -18,6 +18,7 @@ import Api from "@/services/Api.ts";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import NewPostEditor from "@/components/NewPostEditor.vue";
 import { useAccountStore } from "@/store/account.store.ts";
+import Modal from "@/components/Modal.vue";
 
 const editTitle = ref(false);
 const slug = ref(null);
@@ -37,6 +38,7 @@ const pageSeo = ref(false);
 let seoSocialType = ref(null);
 const originalImageId = ref(null);
 const selectedImage = ref(null);
+const customFormModal = ref(false);
 let seoSelectedImage = ref({
     facebook: null,
     twitter: null
@@ -314,6 +316,23 @@ const toggleImageModalPost = (args = null): void => {
     pageCover.value.openDialog(seoSocialType);
 };
 
+const addForm = (args = null)=>{
+  customFormModal.value = true;
+  let customForm = [
+    {
+      label: "Title",
+      type: "Text",
+      placeholder: "Title here"
+    },
+    {
+      label: "Email",
+      type: "email",
+      placeholder: "Email here"
+    }
+  ]
+  // args.addCustomForm(customForm);
+}
+
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
     pageSeo.value = false;
@@ -501,6 +520,7 @@ function fileSelected(file) {
                             @save-note="saveNote"
                             :selectedImage="selectedImage"
                             @toggleImageModalPost="toggleImageModalPost"
+                            @showCustomFormModal = "addForm"
                           />
                         </div>
 <!--                        <transition-->
@@ -994,6 +1014,13 @@ function fileSelected(file) {
                     @removeSeoSelectedImage="removeSeoSelectedImage"
                     @selectSeoImage="selectThisImage"
                 />
+              <Modal
+                @addForm="addForm"
+                v-if="customFormModal"
+                >
+                  <p>gsdfg</p>
+              </Modal>
+
             </section>
         </main>
 
