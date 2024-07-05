@@ -22,7 +22,7 @@ class AgencyNavigationLinksService
      * @param string $trip
      * @return array
      */
-    public function trips(string $trip): array
+    public function trips(string | null $trip): array
     {
         $links = [
             [
@@ -57,7 +57,7 @@ class AgencyNavigationLinksService
      * @param string $activity
      * @return array
      */
-    public function activities(string $activity): array
+    public function activities(string | null $activity): array
     {
         $links = [
             [
@@ -89,7 +89,7 @@ class AgencyNavigationLinksService
      * @param string $destination
      * @return array
      */
-    public function destinations(string $destination): array
+    public function destinations(string | null $destination): array
     {
         $links = [
             [
@@ -116,7 +116,7 @@ class AgencyNavigationLinksService
         return $links;
     }
 
-    public function postCategories(string $category): array
+    public function postCategories(string | null $category): array
     {
         $links = [
             [
@@ -142,7 +142,7 @@ class AgencyNavigationLinksService
         return $links;
     }
 
-    public function posts(string $post): array
+    public function posts(string | null $post): array
     {
         $links = [
             [
