@@ -36,6 +36,10 @@ class CustomFormController extends Controller
     {
         return $this->formService->destroy($slug);
     }
+    public function selectedDestroy()
+    {
+        return $this->formService->selectedDestroy(request()->has('slugs')?request('slugs'):[]);
+    }
     public function destroyField($form_slug,$field_slug)
     {
         return $this->formService->destroyField($form_slug,$field_slug);

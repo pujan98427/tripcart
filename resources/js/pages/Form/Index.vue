@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, onUnmounted, ref } from "vue";
+import { onMounted, computed, ref } from "vue";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Button from "@/components/Button.vue";
@@ -10,14 +10,19 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { useRouter } from "vue-router";
 import EditSvg from "@/svgs/EditSvg.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
+import MultiDelete from "@/components/MultiDelete.vue";
 import { createToaster } from "@/toast";
-import { fetchForms, cloneForm, deleteForm } from "@/services/form";
+import { fetchForms, cloneForm, deleteForm, deleteSelectedForms } from "@/services/form";
+
     const router = useRouter();
     const loading = ref(false);
     const formLists = ref([]);
     const toast = createToaster();
     const showDeleteModal = ref(false);
     const deleteSlug = ref("");
+    const isAllSelected = ref(false);
+    const selectedForms = ref([]);
+    const deleteOption = ref('single');
     onMounted(async () => {
         loading.value = true;
         const response = await fetchForms();
@@ -45,24 +50,57 @@ import { fetchForms, cloneForm, deleteForm } from "@/services/form";
         });
     }
     const toggleDeleteModal = (slug) => {
+        deleteOption.value = 'single';
         showDeleteModal.value = !showDeleteModal.value;
         deleteSlug.value = slug;
     };
     const confirmDelete = async() => {
         showDeleteModal.value = false;
-        const response = await deleteForm(deleteSlug.value);
-        if (response.data.status === "success") {
-            toast.success(response.data.message);
-            formLists.value = formLists.value.filter((form) => form.slug !== deleteSlug.value);
-        } else {
-            toast.error(response.data.message);
-        } 
+        if(deleteOption.value == 'multiple'){
+            const response = await deleteSelectedForms(selectedForms.value);
+            if (response.data.status === "success") {
+                toast.success(response.data.message);
+                formLists.value = [];
+                selectedForms.value = [];
+            } else {
+                toast.error(response.data.message);
+            }            
+        }else{
+            const response = await deleteForm(deleteSlug.value);
+            if (response.data.status === "success") {
+                toast.success(response.data.message);
+                formLists.value = formLists.value.filter((form) => form.slug !== deleteSlug.value);
+            } else {
+                toast.error(response.data.message);
+            } 
+        }        
     };
 
     const cancelDelete = () => {
         showDeleteModal.value = false;
+    };   
+
+    const isAllChecked = computed(() => {
+        return selectedForms.value?.length === formLists.value?.length;
+    });
+
+    const checkAllTrips = () => {
+        isAllSelected.value = !isAllSelected.value;
+        if (isAllSelected.value == true) {
+            selectedForms.value = formLists.value.map((form) => form.slug);
+        } else {
+            selectedForms.value = [];
+        }
     };
 
+    const toggleMultiDeleteModal = (): void => {
+        deleteOption.value = 'multiple';
+        showDeleteModal.value = !showDeleteModal.value;
+    };
+    const cancelDeleteSelected = () => {
+        selectedForms.value = [];
+        isAllSelected.value = false;
+    };
 </script>
 
 <template>
@@ -97,7 +135,7 @@ import { fetchForms, cloneForm, deleteForm } from "@/services/form";
                         <tr class="rounded-t-2xl bg-base-10">
                             <th class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">
                                 <span class="inline-flex items-center">
-                                    <input class="hidden select-all-checkbox" type="checkbox" id="checkAllForm"/>
+                                    <input class="hidden select-all-checkbox" type="checkbox" id="checkAllForm" :checked="isAllChecked" @click="checkAllTrips" v-model="isAllSelected"/>
                                     <label for="checkAllForm" class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
                                 </span>
                                 <span class="align-middle inline-flex items-center gap-1">Title</span>
@@ -112,8 +150,8 @@ import { fetchForms, cloneForm, deleteForm } from "@/services/form";
                             <td class="px-6 py-4 w-[200px] md:w-[400px] relative font-medium text-sm text-base-100 text-left align-middle">
                                 <span class="mr-3 inline-block absolute top-2/4 -translate-y-2/4">
                                     <span class="inline-flex items-center">
-                                        <input class="hidden simple-checkbox" type="checkbox"/>
-                                        <label class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                        <input class="hidden simple-checkbox" type="checkbox" :id="form.slug" :value="form.slug" v-model="selectedForms"/>
+                                        <label :for="form.slug" class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
                                     </span>
                                 </span>
                                 <div class="flex items-center pl-8">
@@ -151,20 +189,12 @@ import { fetchForms, cloneForm, deleteForm } from "@/services/form";
                             </td>
                         </tr>
                     </tbody>
-                    <transition
-                            enter-active-class="transition ease-out duration-100"
-                            enter-from-class="transform opacity-0 scale-95"
-                            enter-to-class="transform opacity-100 scale-100"
-                            leave-active-class="transition ease-in duration-75"
-                            leave-from-class="transform opacity-100 scale-100"
-                            leave-to-class="transform opacity-0 scale-95"
-                        >
-                        <DeleteModal
-                                v-if="showDeleteModal"
-                                @confirmDelete="confirmDelete"
-                                @cancelDelete="cancelDelete"
-                            />
-                        </transition>
+                    <transition enter-active-class="transition ease-out duration-100" enter-from-class="transform opacity-0 scale-95" enter-to-class="transform opacity-100 scale-100" leave-active-class="transition ease-in duration-75" leave-from-class="transform opacity-100 scale-100" leave-to-class="transform opacity-0 scale-95">
+                        <DeleteModal v-if="showDeleteModal" @confirmDelete="confirmDelete" @cancelDelete="cancelDelete"/>
+                    </transition>
+                    <transition enter-active-class="transition-all ease duration-200" enter-from-class="opacity-0" enter-to-class="translate-y-0" leave-active-class="transition-all ease duration-200" leave-from-class="translate-y-0" leave-to-class="opacity-0 translate-y-10">
+                        <MultiDelete v-if="selectedForms.length > 0" :imageIds="selectedForms" @deleteClicked="toggleMultiDeleteModal" @deleteCancelled="cancelDeleteSelected"></MultiDelete>
+                    </transition>
                 </table>
             </div>
             <!-- </template> -->

@@ -22,7 +22,7 @@ class CustomFormService
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error($e->getMessage());
-            return ApiResponse::error([], 'An error occurred while fetching form data');
+            return ApiResponse::error([], 'An error occurred while fetching form data.');
         }
     }
     public function show($slug): JsonResponse
@@ -37,7 +37,7 @@ class CustomFormService
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error($e->getMessage());
-            return ApiResponse::error([], 'An error occurred while fetching form data');
+            return ApiResponse::error([], 'An error occurred while fetching form data.');
         }
     }
     public function store(array $data): JsonResponse
@@ -48,11 +48,11 @@ class CustomFormService
             $form->fields()->createMany($data['form_fields']);
             $form->settings()->create($data['form_settings']);
             DB::commit();
-            return ApiResponse::success($data, "Form data saved successfully", Response::HTTP_CREATED);
+            return ApiResponse::success($data, "Form data saved successfully.", Response::HTTP_CREATED);
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error($e->getMessage());
-            return ApiResponse::error([], 'An error occurred while saving form data');
+            return ApiResponse::error([], 'An error occurred while saving form data.');
         }
     }
     public function update(array $data, $slug): JsonResponse
@@ -69,11 +69,11 @@ class CustomFormService
             $form->settings()->delete();
             $form->settings()->create($data['form_settings']);
             DB::commit();
-            return ApiResponse::success($data, "Form data saved successfully", Response::HTTP_CREATED);
+            return ApiResponse::success($data, "Form data saved successfully.", Response::HTTP_CREATED);
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error($e->getMessage());
-            return ApiResponse::error([], 'An error occurred while saving form data');
+            return ApiResponse::error([], 'An error occurred while saving form data.');
         }
     }
     public function clone($slug)
@@ -99,7 +99,7 @@ class CustomFormService
             return ApiResponse::error([], 'Trying to clone a non-existing form.');
         } catch (\Exception $e) {
             Log::error($e->getMessage());
-            return ApiResponse::error([], 'An error occurred while saving form data');
+            return ApiResponse::error([], 'An error occurred while saving form data.');
         }
     }
     public function destroy($slug)
@@ -110,12 +110,24 @@ class CustomFormService
                 return ApiResponse::error([], 'Trying to delete a non-existing form.');
             }
             $form->delete();
-            return ApiResponse::success([], "Form deleted successfully", Response::HTTP_CREATED);
+            return ApiResponse::success([], "Form deleted successfully.", Response::HTTP_CREATED);
         } catch (\Exception $e) {
             Log::error($e->getMessage());
-            return ApiResponse::error([], 'An error occurred while deleting form');
+            return ApiResponse::error([], 'An error occurred while deleting form.');
         }
     }
+
+    public function selectedDestroy($slugs)
+    {
+        try {
+            CustomForm::whereIn('slug', $slugs)->filterByUserAgency()->delete();
+            return ApiResponse::success([], "Forms deleted successfully.", Response::HTTP_CREATED);
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'An error occurred while deleting form.');
+        }
+    }
+
     public function destroyField($form_slug, $field_slug)
     {
         try {
@@ -124,10 +136,10 @@ class CustomFormService
                 return ApiResponse::error([], 'Trying to delete a field from a non-existing form.');
             }
             $form->fields()->where('slug', $field_slug)->delete();
-            return ApiResponse::success([], "Form field deleted successfully", Response::HTTP_CREATED);
+            return ApiResponse::success([], "Form field deleted successfully.", Response::HTTP_CREATED);
         } catch (\Exception $e) {
             Log::error($e->getMessage());
-            return ApiResponse::error([], 'An error occurred while deleting form field');
+            return ApiResponse::error([], 'An error occurred while deleting form field.');
         }
     }
 }
