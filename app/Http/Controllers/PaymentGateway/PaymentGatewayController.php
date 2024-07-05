@@ -50,6 +50,6 @@ class PaymentGatewayController extends Controller
         if ($agency && $methodSlugs = optional($agency->defaultGatewayMethodConset)->gateway_methods) {
             return GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->orderBy('sort_order')->get(['name', 'slug', 'icon']);
         }
-        return ApiResponse::error([], 'Something went wrong. Please try again.');
+        return ApiResponse::error([], 'Payment Gateway not found.', 200);
     }
 }
