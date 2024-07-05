@@ -12,6 +12,7 @@ import { useRouter } from "vue-router";
 import EditSvg from "@/svgs/EditSvg.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import MultiDelete from "@/components/MultiDelete.vue";
+import EmptyCase from "@/components/EmptyCase.vue";
 import { createToaster } from "@/toast";
 import { fetchForms, cloneForm, deleteForm, deleteSelectedForms } from "@/services/form";
 
@@ -131,9 +132,7 @@ const searchForm = useDebounceFn((event) => { fetchFormData(); },500,{ maxWait: 
                     </Button>
                 </div>
             </div>
-            <div
-                class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
-            >
+            <div v-if="formLists?.length"class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden">
                 <table class="w-full rounded-lg">
                     <thead class="w-full">
                         <tr class="rounded-t-2xl bg-base-10">
@@ -201,7 +200,7 @@ const searchForm = useDebounceFn((event) => { fetchFormData(); },500,{ maxWait: 
                     </transition>
                 </table>
             </div>
-            <!-- </template> -->
+            <EmptyCase v-else title="Currently, there is no form available."></EmptyCase>
         </section>
     </main>
 </template>
