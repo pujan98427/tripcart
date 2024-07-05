@@ -1,11 +1,21 @@
 <script setup lang="ts">
-import { ref,computed } from "vue";
+import { ref, onMounted, computed } from "vue";
 import Header from "./Header.vue";
 import AsideMenu from "./AsideMenu.vue";
 import Field from "./Field.vue";
 import Settings from "./Settings.vue";
+import { useRoute,useRouter } from "vue-router";
+import { customFormStore } from "@/store/customFormStore";
+const formStore = customFormStore();
+const route = useRoute();
 const currentSection = ref<string>("Field");
 const ProfileControl = ref<boolean>(true);
+
+onMounted(async () => {
+    if(route.name==='form-edit'){
+        formStore.fetFormDetail(route.params.slug);
+    }            
+});
 
 const customizeField = computed(() => {
     switch (currentSection.value) {

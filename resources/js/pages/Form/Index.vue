@@ -12,6 +12,7 @@ import { useRouter } from "vue-router";
 import EditSvg from "@/svgs/EditSvg.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import MultiDelete from "@/components/MultiDelete.vue";
+import EmptyCase from "@/components/EmptyCase.vue";
 import { createToaster } from "@/toast";
 import { fetchForms, cloneForm, deleteForm, deleteSelectedForms } from "@/services/form";
 
@@ -131,9 +132,7 @@ const searchForm = useDebounceFn((event) => { fetchFormData(); },500,{ maxWait: 
                     </Button>
                 </div>
             </div>
-            <div
-                class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
-            >
+            <div v-if="formLists?.length"class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden">
                 <table class="w-full rounded-lg">
                     <thead class="w-full">
                         <tr class="rounded-t-2xl bg-base-10">
@@ -168,7 +167,7 @@ const searchForm = useDebounceFn((event) => { fetchFormData(); },500,{ maxWait: 
                             </td>
                             <td class="px-6 py-4 text-center w-[200px]">
                                 <span class="space-x-6">
-                                    <router-link :to="{ name: 'form-edit', params:{slug:form.slug} }" target="_blank" class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer">
+                                    <router-link :to="{ name: 'form-edit', params:{slug:form.slug} }" class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer">
                                         <EditSvg />
                                         <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
                                             <span class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
@@ -201,7 +200,7 @@ const searchForm = useDebounceFn((event) => { fetchFormData(); },500,{ maxWait: 
                     </transition>
                 </table>
             </div>
-            <!-- </template> -->
+            <EmptyCase v-else title="Currently, there is no form available."></EmptyCase>
         </section>
     </main>
 </template>
