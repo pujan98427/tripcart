@@ -90,7 +90,7 @@ const back = () => {
 
         <div class="flex items-center justify-end gap-4">
             <Button classes="py-[11px] inline-flex px-6 text-sm" @click.prevent="formStore.$saveForm"> Save </Button>
-            <button class="text-alert-red hover:text-alert-red/90">
+            <button class="text-alert-red hover:text-alert-red/90" @click.prevent="formStore.toggleDeleteModal(customForm.slug)">
                 <DeleteSvg />
             </button>
         </div>

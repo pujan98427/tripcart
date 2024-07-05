@@ -1,7 +1,7 @@
 import { ref, onMounted, watch } from "vue";
 import { defineStore } from "pinia";
 import { createToaster } from "@/toast";
-import { fetchFormDetails, saveCustomForm, updateForm, deleteFormField } from "@/services/form";
+import { fetchFormDetails, saveCustomForm, updateForm, deleteForm, deleteFormField } from "@/services/form";
 import { useRoute, useRouter } from "vue-router";
 
 export const customFormStore = defineStore("customFormStore", () => {
@@ -273,20 +273,30 @@ export const customFormStore = defineStore("customFormStore", () => {
     function slug(name) {
         return name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-');
     }
-    const toggleDeleteModal = (form_slug,field_slug) => {
+    const toggleDeleteModal = (form_slug,field_slug='') => {
         showDeleteModal.value = !showDeleteModal.value;
         fieldDeleteSlug.value = field_slug;
         formDeleteSlug.value = form_slug;
     };
     const confirmDelete = async() => {
         showDeleteModal.value = false;
-        const response = await deleteFormField(formDeleteSlug.value, fieldDeleteSlug.value);
-        if (response.data.status === "success") {
-            toast.success(response.data.message);
-            customForm.value.form_fields = customForm.value.form_fields.filter((field) => field.slug !== fieldDeleteSlug.value);
-        } else {
-            toast.error(response.data.message);
-        } 
+        if(fieldDeleteSlug.value){
+            const response = await deleteFormField(formDeleteSlug.value, fieldDeleteSlug.value);
+            if (response.data.status === "success") {
+                toast.success(response.data.message);
+                customForm.value.form_fields = customForm.value.form_fields.filter((field) => field.slug !== fieldDeleteSlug.value);
+            } else {
+                toast.error(response.data.message);
+            } 
+        }else{
+            const response = await deleteForm(formDeleteSlug.value);
+            if (response.data.status === "success") {
+                toast.success(response.data.message);
+                await router.push({name: "form"});
+            } else {
+                toast.error(response.data.message);
+            } 
+        }        
     };
     
     const cancelDelete = () => {
