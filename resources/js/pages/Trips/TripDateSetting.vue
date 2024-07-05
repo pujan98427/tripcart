@@ -570,7 +570,7 @@ function priceChange(
                             :min-date="new Date()"
                             placeholder="Select starting date..."
                             :enable-time-picker="false"
-                            class="w-full max-w-[336px]"
+                            class="w-full max-w-[336px] text-sm"
                             v-model="localDate"
                             format="yyyy-MM-dd"
                             @update:model-value="createDate"
@@ -1224,7 +1224,7 @@ function priceChange(
                     </div>
                 </template>
             </div>
-            <div class="border-b border-base-20 mt-6"></div>
+          
             <!-- <Button
                 @button-clicked="saveDate"
                 classes=" mt-8"

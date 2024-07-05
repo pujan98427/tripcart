@@ -29,7 +29,10 @@
                         <livewire:trip-info :tripInfos="$tripInfos" />
 
                         <div class="lg:hidden mt-6 ">
-                            <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency" :highlight="$highlight" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0" index="1" />
+                            <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency"
+                                                          :highlight="$highlight"
+                                                          :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
+                                                          :index=1 />
                         </div>
                     </div>
 
@@ -37,7 +40,8 @@
                         $hasTripDescription = $tripDescription !== "" && $tripDescription !== '""' && $tripDescription !== null && $tripDescription !=='null';
                     @endphp
 
-                    <div id="tripNav" class=" mb-8 sticky top-0 bg-[rgb(var(--white-color))] overflow-hidden scroll-mt-14 z-[9998]">
+                    <div id="tripNav"
+                         class=" mb-8 sticky top-0 bg-[rgb(var(--white-color))] overflow-hidden scroll-mt-14 z-[9998]">
                         <livewire:trip-detail-nav :trip="[
                             'overview' => $hasTripDescription,
                             'itinerary' => $itineraries && count($itineraries) > 0 ? true : false,
@@ -51,13 +55,15 @@
 
                     @if ($hasTripDescription)
                         <section id="overview" class="lg:mb-16 mb-8  scroll-mt-10">
-                            <x-overview :content="$tripDescription" page="trip_description"/>
+                            <x-overview :content="$tripDescription" page="trip_description" />
                         </section>
                     @endif
 
                     @if ($itineraries && count($itineraries))
                         <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-10">
-                            <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title? :'Tour Itinerary'" :itineraries="$itineraries" :durationType="$durationType" :galleries="$galleries"/>
+                            <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title? :'Tour Itinerary'"
+                                                            :itineraries="$itineraries" :durationType="$durationType"
+                                                            :galleries="$galleries" />
                         </section>
                     @endif
 
@@ -69,7 +75,10 @@
 
                     @if ($dates && count($dates['dates']) > 0)
                         <section id="availability" class="lg:mb-16 mb-8 scroll-mt-10">
-                            <livewire:departure-availability :dates="$dates" :currency="$currency" :groupDiscounts="$groupDiscounts" :cutOfTime="$cutOfDetail['cutoff_time']" :cutOfUnit="$cutOfDetail['cutoff_type']" />
+                            <livewire:departure-availability :dates="$dates" :currency="$currency"
+                                                             :groupDiscounts="$groupDiscounts"
+                                                             :cutOfTime="$cutOfDetail['cutoff_time']"
+                                                             :cutOfUnit="$cutOfDetail['cutoff_type']" />
                         </section>
                     @endif
 
@@ -85,30 +94,32 @@
                     @endif
                     @if ($other_info)
                         <section id="other_infos" class="lg:mb-16 mb-8 scroll-mt-10">
-                            <x-overview :content="$other_info" title="" page="other_info"/>
+                            <x-overview :content="$other_info" title="" page="other_info" />
                         </section>
                     @endif
                 </div>
 
                 <div class="flex-[0_0_380px] hidden lg:block ">
                     <div class="sticky top-0">
-                        <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency" :highlight="$highlight" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0" index="2" />
+                        <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency" :highlight="$highlight"
+                                                      :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
+                                                      :index=2 />
                     </div>
                 </div>
             </div>
 
         </div>
         <div
-            class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px]  sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]">
+                class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px]  sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]">
             <div class="flex py-4 px-5 items-center justify-between ">
                 <div class="">
                     <span class="text-sm font-semibold mb-1"> From <del
-                            class="text-[rgb(var(--base-color-40))]">{{ $pricing['starting_price'] }}</del></span>
+                                class="text-[rgb(var(--base-color-40))]">{{ $pricing['starting_price'] }}</del></span>
                     <strong class="text-xl block">{{ $pricing['discount_price'] }}</strong>
                 </div>
                 <div class="">
                     <a href="#availability"
-                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg  text-[rgb(var(--white-color))]  bg-gradient-custom font-medium transition-all   z-[9999]">Choose
+                       class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg  text-[rgb(var(--white-color))]  bg-gradient-custom font-medium transition-all   z-[9999]">Choose
                         your date</a>
                 </div>
 
@@ -118,6 +129,34 @@
         </div>
     </div>
 @endsection
-@push('scripts')
-@endpush
+@if($seo->is_trip_schema_enabled)
+    @php
+        $type = issetVal($seoMataHeaders["type"] ?? "");
+        $title = issetVal($seoMataHeaders["title"] ?? "");
+         $description = issetVal($seoMataHeaders["description"] ?? "");
+         $canonical_url = issetVal($seoMataHeaders["canonical_url"] ?? url()->current());
+    @endphp
+    @push('scripts')
+        <script type="application/ld+json">
+            {
+                "@context": "http://schema.org",
+                "@type": "{{ $type }}",
+                "name": "{{ $title }}",
+                "url": "{{ $canonical_url }}",
+                "description": "{{ $description }}",
+                "provider": {
+                    "@type": "Organization",
+                    "name": "{{ $title }}"
+                }
+            }
+            @if(count($faq_schemas))
+                {
+                    "@context":"https://schema.org",
+                    "@type":"FAQ",
+                    "mainEntity"@json($faq_schemas):
+                }
+            @endif
+        </script>
+    @endpush
+@endif
 @vite('resources/js/multi_editor.js')

@@ -223,7 +223,7 @@ class TripController extends Controller
 
     public function deleteSelectedTrips(Request $request): JsonResponse
     {
-        Trip::where('user_id', auth()->id())->where('agency_id', userAgency('id'))->whereIn('slug', $request->trip_slugs)->forceDelete();
+        Trip::where('agency_id', userAgency('id'))->whereIn('slug', $request->trip_slugs)->forceDelete();
 
         return ApiResponse::noContent();
     }

@@ -387,7 +387,7 @@ function paginationData(pagination_param, page_no) {
                                             <td
                                                 class="px-6 py-4 whitespace-nowrap"
                                             >
-                                                <span class="space-x-6">
+                                                <span class="space-x-4">
                                                     <a
                                                         target="_blank"
                                                         class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"

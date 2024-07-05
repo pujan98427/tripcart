@@ -34,7 +34,7 @@ class MidFooter extends Component
     {
         $agency = agency();
         //header block
-        $headerPageBlock = UserPageBlock::where('user_id', $agency->user_id)
+        $headerPageBlock = UserPageBlock::query()
             ->whereHas('blockLayout', function ($query) {
                 $query->where('identifier','like', '%header%');
             })
@@ -51,7 +51,7 @@ class MidFooter extends Component
                 $this->social_icon_urls = $header_layout_settings && $header_layout_settings[10]->url?$header_layout_settings[10]->url:[];
             }
         }
-        $userPageBlock = $agency ? UserPageBlock::where('user_id', $agency->user_id)
+        $userPageBlock = $agency ? UserPageBlock::query()
         ->whereHas('blockLayout', function ($query) {
             $query->where('identifier','like', '%mid_footer%');
         })

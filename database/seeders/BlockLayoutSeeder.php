@@ -44,66 +44,61 @@ class BlockLayoutSeeder extends Seeder
                 'block_id' => 6,
                 'identifier' => 'destinations_default'
             ],
-            // [
-            //     'name' => 'Trip Gallery Default',
-            //     'block_id' => 7,
-            //     'identifier' => 'trip_gallery_default'
-            // ],
             [
                 'name' => 'Activities Default',
-                'block_id' => 8,
+                'block_id' => 7,
                 'identifier' => 'activities_default'
             ],
             [
                 'name' => 'Call to action Default',
-                'block_id' => 9,
+                'block_id' => 8,
                 'identifier' => 'call_to_action_default'
             ],
             [
                 'name' => 'Blog Default',
-                'block_id' => 10,
+                'block_id' => 9,
                 'identifier' => 'blog_default'
             ],
             [
                 'name' => 'About Default',
-                'block_id' => 11,
+                'block_id' => 10,
                 'identifier' => 'about_default'
             ],
             [
                 'name' => 'Clients & Partners Default',
-                'block_id' => 12,
+                'block_id' => 11,
                 'identifier' => 'clients_and_partners_default'
             ],
             [
                 'name' => 'Top Footer Default',
-                'block_id' => 13,
+                'block_id' => 12,
                 'identifier' => 'top_footer_default'
             ],
             [
                 'name' => 'Mid Footer Default',
-                'block_id' => 14,
+                'block_id' => 13,
                 'identifier' => 'mid_footer_default'
             ],
             //dummy: for testing purposes
             [
                 'name' => 'About One',
-                'block_id' => 11,
+                'block_id' => 10,
                 'identifier' => 'about_one'
             ],
             [
                 'name' => 'About Two',
-                'block_id' => 11,
+                'block_id' => 10,
                 'identifier' => 'about_two'
             ],
             [
                 'name' => 'Blog One',
-                'block_id' => 10,
+                'block_id' => 9,
                 'identifier' => 'blog_one'
             ],
 
             [
                 'name' => 'Activities One',
-                'block_id' => 8,
+                'block_id' => 7,
                 'identifier' => 'activities_one'
             ],
             [
@@ -153,22 +148,22 @@ class BlockLayoutSeeder extends Seeder
             ],
             [
                 'name' => 'Top Footer One',
-                'block_id' => 13,
+                'block_id' => 12,
                 'identifier' => 'top_footer_one'
             ],
             [
                 'name' => 'Top Footer Two',
-                'block_id' => 13,
+                'block_id' => 12,
                 'identifier' => 'top_footer_two'
             ],
             [
                 'name' => 'Mid Footer One',
-                'block_id' => 14,
+                'block_id' => 13,
                 'identifier' => 'mid_footer_one'
             ],
             [
                 'name' => 'Mid Footer Two',
-                'block_id' => 14,
+                'block_id' => 13,
                 'identifier' => 'mid_footer_two'
             ],
 

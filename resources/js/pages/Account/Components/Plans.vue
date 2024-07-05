@@ -59,13 +59,13 @@ const CheckoutTo = (url) =>{
                 <div class="p-6">
                     <span class="font-semibold">Your Plan</span>
                     <h3 class="mt-1 text-3xl">{{activePlan.title}}</h3>
-                    <p class="mt-1 text-base-60" v-if="activePlan.is_expired">{{activePlan.days>0?`Expired ${activePlan.days} days ago`:'Expired'}}</p>
+                    <p class="mt-1 text-base-60 text-sm" v-if="activePlan.is_expired">{{activePlan.days>0?`Expired ${activePlan.days} days ago`:'Expired'}}</p>
                     <p class="mt-1 text-base-60 text-sm" v-else>{{ activePlan.days }} days left</p>
                 </div>
                 <div class="border-b border-base-30"></div>
                 <div class="p-6">
                     <v-select
-                        class="w-full text-sm mt-1"
+                        class="w-full text-sm mt-1 font-semibold"
                         v-model="changePlan"
                         :options="upgradablePlans"
                         clearable
@@ -83,7 +83,7 @@ const CheckoutTo = (url) =>{
                 </div>
                 <div class="border-b border-base-30"></div>
                 <div class="p-6">
-                    <router-link class="group rounded block  text-center px-6 py-[13px] text-sm border font-medium transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100 w-full"  :to="{name:'payment-history'}">View Transaction History</router-link>
+                    <router-link class="group rounded block  text-center px-6 py-[13px] text-sm border font-semibold transition-all text-base-70 border-base-30 shadow-1 hover:bg-primary-100 hover:text-white hover:border-primary-100 w-full"  :to="{name:'payment-history'}">View Transaction History</router-link>
                 </div>
             </div>
         </div>
