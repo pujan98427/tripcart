@@ -312,7 +312,7 @@ let routes = [
     },
     {
         path: "/:pathMatch(.*)*",
-        redirect: "/404",
+        redirect: "/not-found",
     },
     {
         name: "not-found",
@@ -322,10 +322,6 @@ let routes = [
             title: "404 - Not Found",
             auth: false,
         },
-    },
-    {
-        path: "/:pathMatch(.*)*",
-        redirect: "/404",
     },
     {
         name: "forbidden",

@@ -245,6 +245,7 @@ input[type="color"]::-webkit-color-swatch-wrapper {
     font-size: inherit !important;
 }
 .dp__input{
+    --dp-font-size: 14px;
     --dp-border-radius:8px;
     --dp-border-color:#DCDFEA;
     --dp-font-family:var(--tripCart-fontFamily, "Inter", "sans-serif");

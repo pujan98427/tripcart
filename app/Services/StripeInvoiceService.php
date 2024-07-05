@@ -27,7 +27,6 @@ class StripeInvoiceService
 
     public static function particular(Invoice $invoice): array
     {
-        // dd($invoice->lines->data[0]->tax_amounts);
         return [
             'id' => $invoice->number,
             'email' => $invoice->customer_email,

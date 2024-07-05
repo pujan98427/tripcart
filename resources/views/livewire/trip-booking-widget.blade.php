@@ -43,7 +43,7 @@
     "pricing" => "",
     "currency" => "",
     "highlight" => "",
-    "index" => 0,
+    "index" => "",
 ])
 <div class=" rounded-[32px] px-6 py-8 border bg-[rgb(var(--white-color))]  border-[rgb(var(--base-color-20))] z-[1] shadow-6  relative top-3">
     @if ($pricing['discount_percentage']>0)
@@ -97,10 +97,12 @@
             </li>
         @endif
         {{-- @endfor --}}
-    </ul>
-    <x-button link="true" href="#availability" class=" py-3 w-full px-4 mt-6 lg:uppercase inline-block text-center capitalize whitespace-nowrap max-[1024px]:mt-5">
-        Choose your date
-    </x-button>
+</ul>
+    @if ($isChooseDateButtonEnabled)
+        <x-button link="true" href="#availability" class=" py-3 w-full px-4 mt-6 lg:uppercase inline-block text-center capitalize whitespace-nowrap max-[1024px]:mt-5">
+            Choose your date
+        </x-button>
+    @endif
     <x-button type="button"  outline="true"   class="py-3 w-full px-4 mt-4 lg:uppercase capitalize">
         Inquire Now
     </x-button>
@@ -112,10 +114,10 @@
     <script>
         {{--        push to window.editors if window.editors is defined and is array--}}
             window.editors = window.editors || [];
-        window.editors.push({
-            editorId: "editorJsBookingWidget{{$index}}",
-            blocksId: "blocksBookingWidget{{$index}}"
-        });
+            window.editors.push({
+                editorId: "editorJsBookingWidget{{$index}}",
+                blocksId: "blocksBookingWidget{{$index}}"
+            });
     </script>
 @endpush
 @endif

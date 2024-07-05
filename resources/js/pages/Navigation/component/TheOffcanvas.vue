@@ -53,8 +53,7 @@ const processedMenus = computed(() => {
     props.menuItems.forEach((i) => {
         items.push({
             label: i.label,
-            link: i.link,
-            custom_link: i.custom_link,
+            link: i.link ?? null,
             selectable: !i.hasOwnProperty("links"),
             gid: !i.hasOwnProperty("links") ? i.gid : "",
         });
@@ -63,21 +62,20 @@ const processedMenus = computed(() => {
             i.links.forEach((l) => {
                 items.push({
                     label: l.hasOwnProperty('hasParent') ? l.hasParent ? '-  ' + l.label : l.label : l.label,
-                    link: l.link,
-                    custom_link: l.custom_link,
+                    link: l.link ?? null,
                     selectable: true,
                     gid: l.gid,
                 });
             });
         }
     });
-
     return items;
 });
 
 const disableSave = computed<boolean>(() => {
     return !(props.name.trim() !== "" && (props.link !== "" || props.custom_link !== ""));
 });
+
 </script>
 
 <template>
@@ -137,6 +135,15 @@ const disableSave = computed<boolean>(() => {
                 <template v-slot:option="option">
                     <span>{{ option.label }}</span>
                 </template>
+                <template #search="{ attributes, events }">
+                    <input
+                        v-bind="attributes"
+                        v-on="events"
+                        placeholder="search"
+                        class="vs__search !bg-white"
+
+                    />
+                </template>
             </v-select>
         </div>
         <div class="px-4 mt-4" v-else>
@@ -146,7 +153,8 @@ const disableSave = computed<boolean>(() => {
                 type="text"
                 placeholder="https://example.com/link"
                 :value="props.custom_link"
-                @input="emits('update:custom_link', $event.target.value)"
+                @keydown="disableSave = false;"
+                @input="emits('update:custom_link', $event.target.value);"
             />
         </div>
 

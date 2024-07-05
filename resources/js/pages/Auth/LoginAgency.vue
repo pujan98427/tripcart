@@ -5,17 +5,13 @@ import SelectField from '@/components/SelectField.vue';
 import AuthContainer from '@/components/auth/AuthContainer.vue';
 import Card from '@/components/auth/Card.vue';
 import ValidationError from '@/components/ValidationError.vue';
-import axios, { AxiosError, AxiosResponse } from 'axios';
 import { onMounted } from 'vue';
-import { useRouter } from 'vue-router';
 import { TravelCategoryInterface } from '@/types/CategoryTypes.ts';
 import { ref } from 'vue';
-import { useAuthStore } from '@/store/useAuthStore';
 import { storeUserAgency, getCategories } from '@/services/auth';
+import useAuthHelper from "@/composables/useAuthHelper";
 
-const router = useRouter();
-const useAuth = useAuthStore();
-
+const { redirectIfAuthenticated } = useAuthHelper();
 /**
  * Agency
  */
@@ -69,7 +65,10 @@ async function fetchCategories() {
     }
 }
 
-onMounted(fetchCategories);
+onMounted(async () => {
+  await redirectIfAuthenticated();
+  await fetchCategories();
+});
 </script>
 
 <template>

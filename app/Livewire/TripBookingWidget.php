@@ -9,12 +9,17 @@ class TripBookingWidget extends Component
     public $pricing = [];
     public $currency = '';
     public $highlight = '';
+    public $index = 0;
 
-    public function mount($pricing, $currency, $highlight): void
+    public $isChooseDateButtonEnabled = false;
+
+    public function mount($pricing, $currency, $highlight, $isChooseDateButtonEnabled, $index): void
     {
-        $this->pricing = $pricing;
-        $this->currency = $currency;
-        $this->highlight = $highlight;
+        $this->isChooseDateButtonEnabled = $isChooseDateButtonEnabled;
+        $this->pricing                   = $pricing;
+        $this->currency                  = $currency;
+        $this->highlight                 = $highlight;
+        $this->index                     = $index;
     }
 
     public function render()

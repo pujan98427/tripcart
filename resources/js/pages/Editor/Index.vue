@@ -150,7 +150,6 @@ function handleCustomizerForBlockLayout(blockLayout, index) {
     builderStore.changeSettingTab(blockLayout);
     previousBlockLayoutIndexForSettings.value = index;
 }
-console.log(builderStore.deleteBlockReference);
 
 const confirmDelete = (): void => {
     const index = builderStore.deleteBlockReference[0][0];
@@ -791,7 +790,7 @@ watch(globalSettings, (newData) => {
                 ?.value ?? "Inter, sans-serif";
         styles.typographySetting.base_font.font_size.value =
             globalSettings?.typography_setting?.base_font?.font_size
-                ?.value ?? 18;
+                ?.value ?? 16;
         styles.typographySetting.base_font.font_size.unit =
             globalSettings?.typography_setting?.base_font?.font_size
                 ?.unit ?? "px";
@@ -922,21 +921,21 @@ function seoSelectThisImage(image: Image, socialType = null) {
             styles.buttonSetting.font_size.unit
         }} -->
          --button-font-color:--white-color;
-        
+
         --button-bg-color:{{
-            styles.colorSettings.brand.color 
+            styles.colorSettings.brand.color
         }}; --button-border-color:{{
-            styles.colorSettings.brand.color 
-        }}; 
-        
+            styles.colorSettings.brand.color
+        }};
+
          --button-hover-font-color:
         {{  styles.colorSettings.brand.color  }};
         --button-hover-bg-color:--white-color;
          --button-hover-border-color:{{
             styles.buttonSetting.button_type_settings.hover.border_color.color
-        }}; 
+        }};
         --button-border-radius:8px ;
-        
+
         --text-base:{{
             styles.typographySetting.base_font.font_size.value +
             styles.typographySetting.base_font.font_size.unit
@@ -1032,7 +1031,7 @@ function seoSelectThisImage(image: Image, socialType = null) {
             <section
                 :class="
                     toggleCustomizer
-                        ? 'pl-[353px]'
+                        ? 'pl-[320px]'
                         : 'pl-0 transition-all ease-in-out'
                 "
                 class="builder-frontend base-font-size [font-family:var(--tripCart-fontFamily)] "
@@ -1040,7 +1039,7 @@ function seoSelectThisImage(image: Image, socialType = null) {
                 <div
                     v-if="builderStore.userBlockLayouts"
                     :style="{ '--colorpicker-test': builderStore.color }"
-                    class="max-w-[1386px] p-8  ml-auto 2xl:mx-auto"
+                    class="max-w-[1386px] p-8 mx-auto"
                 >
                     <div
                         class="max-w-[860px] mx-auto"

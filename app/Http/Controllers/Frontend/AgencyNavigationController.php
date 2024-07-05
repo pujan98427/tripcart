@@ -6,9 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreAgencyNavigationRequest;
 use App\Http\Resources\Navigation\IndexResource;
 use App\Http\Resources\Navigation\ListResource;
-use App\Http\Resources\Navigation\ShowResource;
 use App\Models\AgencyNavigation;
-use App\Models\TripDestination;
 use App\Response\ApiResponse;
 use App\Services\AgencyNavigationLinksService;
 use Illuminate\Http\Request;
@@ -89,7 +87,6 @@ class AgencyNavigationController extends Controller
             $navigation->save();
 
             $navigation->menus()->delete();
-
             $navService = new NavigationStoreService($navigation->id, $request->items);
             $navService->store();
 
@@ -100,7 +97,7 @@ class AgencyNavigationController extends Controller
             return response()->json([], 204);
         } catch (\Exception $e) {
             DB::rollBack();
-            return response()->json([], 400);
+            return ApiResponse::error(message: $e->getMessage(), statusCode: 500);
         }
     }
 
@@ -118,14 +115,26 @@ class AgencyNavigationController extends Controller
             ],
             [
                 'label' => 'Tour',
-                'links' => $linkService->trips($seo->trip, auth()->id())
+                'links' => $linkService->trips($seo->trip)
             ], [
                 'label' => 'Activity',
-                'links' => $linkService->activities($seo->activity, auth()->id())
+                'links' => $linkService->activities($seo->activity)
             ],
             [
                 'label' => 'Destination',
-                'links' => $linkService->destinations($seo->destination, auth()->id())
+                'links' => $linkService->destinations($seo->destination)
+            ],
+            [
+                'label' => 'Post Category',
+                'links' => $linkService->postCategories($seo->post_category)
+            ],
+            [
+                'label' => 'Post',
+                'links' => $linkService->posts($seo->post)
+            ],
+            [
+                'label' => 'Page',
+                'links' => $linkService->pages()
             ]
         ], 200);
     }

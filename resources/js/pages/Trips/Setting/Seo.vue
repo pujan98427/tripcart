@@ -179,8 +179,8 @@ const finalUrl = computed<string>(() => {
   
         <Header />
         <AsideMenu />
-        <main class="pl-[298px] bg-white min-h-full overflow-hidden">
-            <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+        <main class="pl-[282px] bg-white min-h-full overflow-hidden">
+            <section class="max-w-[1139px] p-8 bg-white  mx-auto">
                
                     <div class="mt-8" v-if="loading">
                         <TableLoader />
@@ -329,7 +329,7 @@ const finalUrl = computed<string>(() => {
                                             for="activity"
                                             class="text-sm font-semibold text-base-100"
                                         >
-                                            Activity</label
+                                            Activities</label
                                         >
                                         <span class="inline-block text-base-50">
                                             <HelpToolSvg />
@@ -480,7 +480,7 @@ const finalUrl = computed<string>(() => {
                                 <h3 class="text-base-90">
                                     Breadcrumb Settings
                                 </h3>
-                                <p class="text-base-70 text-sm mt-2">
+                                <p class="text-base-70 text-sm mt-2 leading-[2] max-w-[889px]">
                                     Enable clear navigation paths for users by
                                     setting up and customizing breadcrumb
                                     trails, enhancing user experience and site
@@ -699,7 +699,7 @@ const finalUrl = computed<string>(() => {
                                 </div>
                             </div>
 
-                            <div class="border-t border-base-20"></div>
+                            <div class="border-t border-base-20 pb-2"></div>
 
                             <Button type="submit" classes="py-[11px] px-6 ">
                                 Save

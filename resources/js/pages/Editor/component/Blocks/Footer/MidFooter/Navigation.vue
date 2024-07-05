@@ -18,7 +18,7 @@ const getNavigations = async () => {
         const response = await getSpecificNavigation(props.navigation_id);
         navigations.value = response.data;
     }catch (error) {
-        console.log(error);
+        console.warn(error.message);
     }
 }
 

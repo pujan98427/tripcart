@@ -150,8 +150,8 @@ function toggleHandler(index) {
             </div>
         </div>
         <div class="text-center">
-            <ButtonOutlinePrimary class="mt-6 lg:mt-8 py-3 px-10"
-                >Show More Upcoming Dates</ButtonOutlinePrimary
+            <Button :primaryOutline="true" class="mt-6 lg:mt-8 py-3 px-10"
+                >Show More Upcoming Dates</Button
             >
         </div>
     </div>

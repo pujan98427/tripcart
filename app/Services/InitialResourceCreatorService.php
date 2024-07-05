@@ -7,30 +7,41 @@ use Illuminate\Support\Str;
 
 class InitialResourceCreatorService
 {
-    public static function initialResourceCreate($user,$agency): void
+    public static function initialResourceCreate($user, $agency): void
     {
-        static::createDestination($user,$agency);
-        static::createActivity($user,$agency);
-        static::createSeo($user,$agency);
-        static::createTripInfo($user);
-        static::createDifficultyLevel($user,$agency);
+        static::userTrialEnds($user);
+        static::createDestination($user, $agency);
+        static::createActivity($user, $agency);
+        static::createSeo($user, $agency);
+        static::createTripInfo($user, $agency);
+        static::createDifficultyLevel($user, $agency);
         static::createDefaultEmailTemplate($user, $agency);
     }
 
     /*
      * Helper functions
      */
-    public static function createDestination($user,$agency): void
+    public static function createDestination($user, $agency): void
     {
         $globalDestinations = [
             [
                 'agency_id' => $agency->id,
-                'name' => 'Nepal',
-                'slug' => 'nepal',
+                'name'      => 'Nepal',
+                'slug'      => 'nepal',
                 'is_active' => 1
             ],
         ];
-        array_walk($globalDestinations, fn ($destination) => $user->destinations()->create($destination));
+        array_walk($globalDestinations, fn($destination) => $user->destinations()->create($destination));
+        return;
+    }
+    /*
+     * Trials period setting for user
+     */
+    public static function userTrialEnds($user): void
+    {
+        $user->update([
+            'trial_ends_at' => now()->addDays(config('travel-sass.trip_cart_user_expired_days'))
+        ]);
         return;
     }
 
@@ -39,46 +50,47 @@ class InitialResourceCreatorService
         $globalActivities = [
             [
                 'agency_id' => $agency->id,
-                'name' => 'Mountaineering',
-                'slug' => 'mountaineering',
+                'name'      => 'Mountaineering',
+                'slug'      => 'mountaineering',
                 'is_active' => 1
             ],
         ];
-        array_walk($globalActivities, fn ($activity) => $user->activities()->create($activity));
+        array_walk($globalActivities, fn($activity) => $user->activities()->create($activity));
         return;
     }
 
-    public static function createTripInfo($user): void
+    public static function createSeo($user, $agency): void
+    {
+        $user->seo()->create([
+            'agency_id'              => $agency->id,
+            'trip'                   => 'tour',
+            'destination'            => 'destinations',
+            'activity'               => 'activities',
+            'post_category'          => 'categories',
+            'post'                   => 'post',
+            'blog_page'              => 'blogs',
+            'is_breadcrumb_enabled'  => 1,
+            'breadcrumb_separator'   => 'chevron_right',
+            'homepage_label'         => null,
+            'is_trip_schema_enabled' => 1,
+            'is_post_schema_enabled' => 1,
+            'is_faq_schema_enabled'  => 1,
+        ]);
+        return;
+    }
+
+    public static function createTripInfo($user, $agency): void
     {
         $globalInfos = TripInfo::get();
         foreach ($globalInfos as $info) {
             $user->custom_trip_infos()->create([
-                'name' => $info->name,
-                'slug' => Str::slug($info->name),
-                'order' => $info->order,
-                'icon' => $info->icon
+                'name'      => $info->name,
+                'slug'      => Str::slug($info->name),
+                'order'     => $info->order,
+                'icon'      => $info->icon,
+                'agency_id' => $agency->id
             ]);
         }
-        return;
-    }
-
-    public static function createSeo($user,$agency): void
-    {
-        $user->seo()->create([
-            'agency_id' => $agency->id,
-            'trip' => 'tour',
-            'destination' => 'destinations',
-            'activity' => 'activities',
-            'post_category' => 'categories',
-            'post' => 'post',
-            'blog_page' => 'blogs',
-            'is_breadcrumb_enabled' => 1,
-            'breadcrumb_separator' => 'chevron_right',
-            'homepage_label' => null,
-            'is_trip_schema_enabled' => 1,
-            'is_post_schema_enabled' => 1,
-            'is_faq_schema_enabled' => 1,
-        ]);
         return;
     }
 
@@ -86,28 +98,28 @@ class InitialResourceCreatorService
     {
         $globalDifficultyLevels = [
             [
-                'agency_id' => $agency->id,
-                'title' => 'Easy',
-                'slug' => 'easy',
-                'icon' => 'Easy',
+                'agency_id'   => $agency->id,
+                'title'       => 'Easy',
+                'slug'        => 'easy',
+                'icon'        => 'Easy',
                 'description' => "The tour is easy and suitable for everyone, including children and older people. It does not require any skills in mountain climbing or traversing difficult terrain."
             ],
             [
-                'agency_id' => $agency->id,
-                'title' => 'Medium',
-                'slug' => 'medium',
-                'icon' => 'Medium',
+                'agency_id'   => $agency->id,
+                'title'       => 'Medium',
+                'slug'        => 'medium',
+                'icon'        => 'Medium',
                 'description' => "You need to have good physical condition and be in top form. You’ll also require the right clothes for weather conditions and food items such as snacks or lunch breaks from your hiking adventure; water is essential too! This type of activity takes time, so ensure you’re physically able to get enough rest before starting any tours."
             ],
             [
-                'agency_id' => $agency->id,
-                'title' => 'Hard',
-                'slug' => 'hard',
-                'icon' => 'Hard',
+                'agency_id'   => $agency->id,
+                'title'       => 'Hard',
+                'slug'        => 'hard',
+                'icon'        => 'Hard',
                 'description' => "Physical training before the tour should begin no later than 2 months before, as you will have a height of 3,000 meters above sea level and more. Hiking is from 6 km daily with an average pace that can be maintained for hours. It is important to have physical fitness & endurance. You will also need the right gear and clothes according to the weather."
             ],
         ];
-        array_walk($globalDifficultyLevels, fn ($difficulty) => $user->difficulty_levels()->create($difficulty));
+        array_walk($globalDifficultyLevels, fn($difficulty) => $user->difficulty_levels()->create($difficulty));
         return;
     }
 
@@ -115,105 +127,105 @@ class InitialResourceCreatorService
     {
         $globalEmailTemplates = [
             [
-                'type' => 'admin',
-                'agency_id' => $agency->id,
-                'name' => 'Tour Booked',
-                'subject' => 'New Tour order has been received for {tour_name}',
-                'body' => "<p>Dear Admin,</p><p><br></p><p>A new tour booking has been made on your website. The booking details are listed below:</p><p><br></p>{booking_details}<p><br></p><p>Please click here to view the booking details on your dashboard.</p><p><br></p><p>Thank You,</p>",
-                'is_scheduled' => false,
-                'trigger' => 'booking',
-                'trigger_timing' => 'after',
+                'type'             => 'admin',
+                'agency_id'        => $agency->id,
+                'name'             => 'Tour Booked',
+                'subject'          => 'New Tour order has been received for {tour_name}',
+                'body'             => "<p>Dear Admin,</p><p><br></p><p>A new tour booking has been made on your website. The booking details are listed below:</p><p><br></p>{booking_details}<p><br></p><p>Please click here to view the booking details on your dashboard.</p><p><br></p><p>Thank You,</p>",
+                'is_scheduled'     => false,
+                'trigger'          => 'booking',
+                'trigger_timing'   => 'after',
                 'trigger_duration' => 1,
-                'trigger_unit' => 'minute',
-                'is_active' => true,
-                'is_default' => true,
+                'trigger_unit'     => 'minute',
+                'is_active'        => true,
+                'is_default'       => true,
             ],
             [
-                'type' => 'admin',
-                'agency_id' => $agency->id,
-                'name' => 'Payment Pending',
-                'subject' => 'Payment Pending for {tour_name}',
-                'body' => "<p>Dear Admin,</p><p><br></p><p>The tour payment is pending. The booking details are as follows:</p><p><br></p>{booking_details}<p><br></p><p>Please click here to view the booking details on your dashboard.</p><p><br></p><p>Thank You,</p>",
-                'is_scheduled' => false,
-                'trigger' => 'booking',
-                'trigger_timing' => 'after',
+                'type'             => 'admin',
+                'agency_id'        => $agency->id,
+                'name'             => 'Payment Pending',
+                'subject'          => 'Payment Pending for {tour_name}',
+                'body'             => "<p>Dear Admin,</p><p><br></p><p>The tour payment is pending. The booking details are as follows:</p><p><br></p>{booking_details}<p><br></p><p>Please click here to view the booking details on your dashboard.</p><p><br></p><p>Thank You,</p>",
+                'is_scheduled'     => false,
+                'trigger'          => 'booking',
+                'trigger_timing'   => 'after',
                 'trigger_duration' => 1,
-                'trigger_unit' => 'minute',
-                'is_active' => true,
-                'is_default' => true,
+                'trigger_unit'     => 'minute',
+                'is_active'        => true,
+                'is_default'       => true,
             ],
             [
-                'type' => 'customer',
-                'agency_id' => $agency->id,
-                'name' => 'Booking Confirmation',
-                'subject' => 'Your Tour Booking is Confirmed {tour_name}',
-                'body' => "<p>Dear {customer_first_name},</p><p><br></p><p>Congratulations! You have successfully booked the tour, {tour_name}. We're thrilled to have you join us for this exciting adventure. Your booking information is listed below::</p><p><br></p>{booking_details}<p><br></p><p>Please keep this information handy for your records. If you have any questions or need further assistance, feel free to reply to this email.</p><p><br></p><p>We look forward to providing you with an unforgettable experience.</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
-                'is_scheduled' => false,
-                'trigger' => 'booking',
-                'trigger_timing' => 'after',
+                'type'             => 'customer',
+                'agency_id'        => $agency->id,
+                'name'             => 'Booking Confirmation',
+                'subject'          => 'Your Tour Booking is Confirmed {tour_name}',
+                'body'             => "<p>Dear {customer_first_name},</p><p><br></p><p>Congratulations! You have successfully booked the tour, {tour_name}. We're thrilled to have you join us for this exciting adventure. Your booking information is listed below::</p><p><br></p>{booking_details}<p><br></p><p>Please keep this information handy for your records. If you have any questions or need further assistance, feel free to reply to this email.</p><p><br></p><p>We look forward to providing you with an unforgettable experience.</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
+                'is_scheduled'     => false,
+                'trigger'          => 'booking',
+                'trigger_timing'   => 'after',
                 'trigger_duration' => 1,
-                'trigger_unit' => 'minute',
-                'is_active' => true,
-                'is_default' => true,
+                'trigger_unit'     => 'minute',
+                'is_active'        => true,
+                'is_default'       => true,
             ],
             [
-                'type' => 'customer',
-                'agency_id' => $agency->id,
-                'name' => 'Payment Pending',
-                'subject' => 'Action Required: Complete Your Payment for {tour_name}',
-                'body' => "<p>Thank you for booking the tour, {tour_name}.We're excited to have you join us!</p><p><br></p><p>Your booking information is listed below::</p><p><br></p>{booking_details}<p><br></p><p>However, we noticed that your payment is still pending. Please complete the payment as soon as possible to confirm your booking.</p><p><br></p><p>Click here to complete the payment.</p><p><br></p><p>If you have any questions or need assistance with the payment process, feel free to reply to this email. We're here to help!</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
-                'is_scheduled' => false,
-                'trigger' => 'booking',
-                'trigger_timing' => 'after',
+                'type'             => 'customer',
+                'agency_id'        => $agency->id,
+                'name'             => 'Payment Pending',
+                'subject'          => 'Action Required: Complete Your Payment for {tour_name}',
+                'body'             => "<p>Thank you for booking the tour, {tour_name}.We're excited to have you join us!</p><p><br></p><p>Your booking information is listed below::</p><p><br></p>{booking_details}<p><br></p><p>However, we noticed that your payment is still pending. Please complete the payment as soon as possible to confirm your booking.</p><p><br></p><p>Click here to complete the payment.</p><p><br></p><p>If you have any questions or need assistance with the payment process, feel free to reply to this email. We're here to help!</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
+                'is_scheduled'     => false,
+                'trigger'          => 'booking',
+                'trigger_timing'   => 'after',
                 'trigger_duration' => 1,
-                'trigger_unit' => 'minute',
-                'is_active' => true,
-                'is_default' => true,
+                'trigger_unit'     => 'minute',
+                'is_active'        => true,
+                'is_default'       => true,
             ],
             [
-                'type' => 'customer',
-                'agency_id' => $agency->id,
-                'name' => 'Tour Reminder',
-                'subject' => 'Upcoming Tour Reminder: {tour_name}',
-                'body' => "<p>Dear {customer_first_name},</p><p><br></p><p>We hope you're as excited as we are for your upcoming tour, {tour_name}! This is a friendly reminder that your adventure is just around the corner.</p><p><br></p><p>Here are the details of your booking:</p></p><p><br></p>{booking_details}<p><br></p><p>Please ensure you arrive at the meeting point at least 15 minutes before the start time</p><p><br></p><p>If you have any questions or need assistance with the payment process, feel free to reply to this email. We're here to help!</p><p><br></p><p>Looking forward to seeing you soon and making this tour an unforgettable experience.</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
-                'is_scheduled' => true,
-                'trigger' => 'booking',
-                'trigger_timing' => 'Before Tour Starting Date',
+                'type'             => 'customer',
+                'agency_id'        => $agency->id,
+                'name'             => 'Tour Reminder',
+                'subject'          => 'Upcoming Tour Reminder: {tour_name}',
+                'body'             => "<p>Dear {customer_first_name},</p><p><br></p><p>We hope you're as excited as we are for your upcoming tour, {tour_name}! This is a friendly reminder that your adventure is just around the corner.</p><p><br></p><p>Here are the details of your booking:</p></p><p><br></p>{booking_details}<p><br></p><p>Please ensure you arrive at the meeting point at least 15 minutes before the start time</p><p><br></p><p>If you have any questions or need assistance with the payment process, feel free to reply to this email. We're here to help!</p><p><br></p><p>Looking forward to seeing you soon and making this tour an unforgettable experience.</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
+                'is_scheduled'     => true,
+                'trigger'          => 'booking',
+                'trigger_timing'   => 'Before Tour Starting Date',
                 'trigger_duration' => 1,
-                'trigger_unit' => 'minute',
-                'is_active' => true,
-                'is_default' => false,
+                'trigger_unit'     => 'minute',
+                'is_active'        => true,
+                'is_default'       => false,
             ],
             [
-                'type' => 'customer',
-                'agency_id' => $agency->id,
-                'name' => 'Review Reminder',
-                'subject' => 'How Was Your Tour? We’d Love Your Feedback!',
-                'body' => "<p>Dear {customer_first_name},</p><p><br></p><p>We hope you had a fantastic time on your recent tour, {tour_name}! Your feedback is very important to us and helps us improve our services.</p><p><br></p><p>Would you mind taking a few moments to share your experience? Your insights will be incredibly valuable to future travellers.</p></p><p><br></p><p>[Leave a Review]</p><p><br></p><p>Thank you for choosing us. We hope to see you again on another adventure soon!</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
-                'is_scheduled' => true,
-                'trigger' => 'booking',
-                'trigger_timing' => 'After Tour End Date',
+                'type'             => 'customer',
+                'agency_id'        => $agency->id,
+                'name'             => 'Review Reminder',
+                'subject'          => 'How Was Your Tour? We’d Love Your Feedback!',
+                'body'             => "<p>Dear {customer_first_name},</p><p><br></p><p>We hope you had a fantastic time on your recent tour, {tour_name}! Your feedback is very important to us and helps us improve our services.</p><p><br></p><p>Would you mind taking a few moments to share your experience? Your insights will be incredibly valuable to future travellers.</p></p><p><br></p><p>[Leave a Review]</p><p><br></p><p>Thank you for choosing us. We hope to see you again on another adventure soon!</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
+                'is_scheduled'     => true,
+                'trigger'          => 'booking',
+                'trigger_timing'   => 'After Tour End Date',
                 'trigger_duration' => 1,
-                'trigger_unit' => 'minute',
-                'is_active' => true,
-                'is_default' => false,
+                'trigger_unit'     => 'minute',
+                'is_active'        => true,
+                'is_default'       => false,
             ],
             [
-                'type' => 'customer',
-                'agency_id' => $agency->id,
-                'name' => 'Post Tour Email',
-                'subject' => 'Thank You for joining us on {tour_name}!',
-                'body' => "<p>Dear {customer_first_name},</p><p><br></p><p>We hope you thoroughly enjoyed your recent tour, {tour_name}. It was a pleasure having you with us, and we hope the experience was memorable.</p><p><br></p><p>We'd love to hear about your adventure. Sharing your experience helps us improve and allows other travelers to know what to expect.</p></p><p><br></p><p>[Share your Experience]</p><p><br></p><p>If you have any photos or stories from your tour, feel free to share them with us on social media using the hashtag #{site_name}.</p><p><br></p><p>Thank you for choosing us, and we look forward to welcoming you on another journey soon!</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
-                'is_scheduled' => true,
-                'trigger' => 'booking',
-                'trigger_timing' => 'After Tour End Date',
+                'type'             => 'customer',
+                'agency_id'        => $agency->id,
+                'name'             => 'Post Tour Email',
+                'subject'          => 'Thank You for joining us on {tour_name}!',
+                'body'             => "<p>Dear {customer_first_name},</p><p><br></p><p>We hope you thoroughly enjoyed your recent tour, {tour_name}. It was a pleasure having you with us, and we hope the experience was memorable.</p><p><br></p><p>We'd love to hear about your adventure. Sharing your experience helps us improve and allows other travelers to know what to expect.</p></p><p><br></p><p>[Share your Experience]</p><p><br></p><p>If you have any photos or stories from your tour, feel free to share them with us on social media using the hashtag #{site_name}.</p><p><br></p><p>Thank you for choosing us, and we look forward to welcoming you on another journey soon!</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
+                'is_scheduled'     => true,
+                'trigger'          => 'booking',
+                'trigger_timing'   => 'After Tour End Date',
                 'trigger_duration' => 1,
-                'trigger_unit' => 'minute',
-                'is_active' => true,
-                'is_default' => false,
+                'trigger_unit'     => 'minute',
+                'is_active'        => true,
+                'is_default'       => false,
             ],
         ];
-        array_walk($globalEmailTemplates, fn ($email_template) => $user->emailSequenceEmails()->create($email_template));
+        array_walk($globalEmailTemplates, fn($email_template) => $user->emailSequenceEmails()->create($email_template));
         return;
     }
 }

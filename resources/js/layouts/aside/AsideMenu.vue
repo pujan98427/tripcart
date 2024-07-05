@@ -114,7 +114,6 @@ const allMenuItems = [
         icon: IntegrationSvg,
         to: "/integration",
     },
-    { type: "LEVEL_1", label: "Appearance", icon: AppearanceSvg, to: "/" },
     { type: "LEVEL_1", label: "Builder", icon: BuilderSvg, to: "/editor" },
     { type: "LEVEL_1", label: "Media", icon: MediaSvg, to: "/media" },
     {

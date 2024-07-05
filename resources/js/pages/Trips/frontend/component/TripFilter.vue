@@ -117,7 +117,7 @@ v-model="durationRange[1]"
                     <span class="text-base-50">32</span>
                 </div>
             </div>
-            <ButtonOutlinePrimary class="py-[7px] px-6 w-full mt-6">Show All</ButtonOutlinePrimary>
+            <Button :primaryOutline="true" class="py-[7px] px-6 w-full mt-6">Show All</Button>
         </div>
         <div class="border-b border-base-30 my-6"></div>
         <div class="">

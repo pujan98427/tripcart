@@ -19,20 +19,20 @@ class PostResource extends JsonResource
         $firstGallery = $this->galleries()->first();
 
         return [
-            'id'              => $this->id,
-            'title'           => $this->title,
-            'slug'            => $this->slug,
-            'image'           => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
-            'image_id'        => $firstGallery ? $firstGallery->id : null,
-            'status'          => (bool)$this->status,
-            'published'       => (bool)$this->published,
-            'published_on'    => Carbon::parse($this->published_on)->format("jS, M Y"),
-            'description'     => json_decode($this->description),
-            'post_categories' => $this->postCategories,
+            'id'               => $this->id,
+            'title'            => $this->title,
+            'slug'             => $this->slug,
+            'image'            => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
+            'image_id'         => $firstGallery ? $firstGallery->id : null,
+            'status'           => (bool)$this->status,
+            'published'        => (bool)$this->published,
+            'published_on'     => Carbon::parse($this->published_on)->format("jS, M Y"),
+            'description'      => json_decode($this->description),
+            'post_categories'  => $this->postCategories,
             'post_category_id' => $this->postCategories->pluck("id"),
-            'author'          => $this->author,
-            'author_id'       => $this->author_id,
-            'created_at'      => $this->created_at->format("d M, Y"),
+            'author'           => $this->author,
+            'author_id'        => $this->author_id,
+            'created_at'       => $this->created_at->format("d M, Y"),
         ];
     }
 }

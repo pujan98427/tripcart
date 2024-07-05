@@ -159,8 +159,8 @@ const galleryDirective = reactive({
         <Header />
         <main class="">
             <AsideMenu />
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <section class="pl-[282px]">
+                <div class="max-w-[1139px] p-8 bg-white mx-auto ">
                     <div class="text-left">
                         <form @submit.prevent="createDestination">
                             <div>
@@ -175,7 +175,7 @@ const galleryDirective = reactive({
                             <ValidationError :errors="validationErrors.name" />
                             <div class="border-b border-base-20 my-6"></div>
 
-                            <div class="flex gap-8">
+                            <div class="flex gap-10">
                                 <div class="flex-1 space-y-6">
                                     <div class="flex flex-col tablet-md:flex-row gap-4 w-full">
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">

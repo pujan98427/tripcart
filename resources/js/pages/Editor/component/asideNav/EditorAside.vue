@@ -250,12 +250,13 @@ const showHideRepeater = (feature_block) => {
 
 const addField = (block_name,blockindex=null,fieldindex=null) => {
     if(fieldindex && blockindex){
+        console.log(builderStore.activeTab.layout_settings[blockindex].fields[fieldindex]);
         builderStore.activeTab.layout_settings[blockindex].fields[fieldindex].features.push(
         [
             {
                 type: "image_picker",
                 name: "brand_logo",
-                text: "Logo",
+                text: "Recommendation Logo",
                 value: null,
                 classes: "my-2",
             },

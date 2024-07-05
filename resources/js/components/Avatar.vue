@@ -47,7 +47,7 @@ const logoutUser = async () => {
     }).then(async (response: AxiosResponse) => {
         await authStore.clearAuthSession();
     }).catch((error: AxiosError) => {
-        console.log("Error logging out", error.message);
+        console.warn("Error logging out", error.message);
     }).finally(() => {
         submitting.value = false;
         window.location.href = '/login';

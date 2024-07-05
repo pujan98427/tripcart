@@ -10,7 +10,7 @@ const toast = createToaster();
 
 const agencyUsages = ref({});
 onMounted(() => {
-    fetchAgencyUsages();    
+    fetchAgencyUsages();
 });
 
 async function fetchAgencyUsages(){
@@ -31,7 +31,6 @@ async function fetchAgencyUsages(){
                 const usageValueNumber = parseFloat(usageValueText);
                 const rotation = 45 + usageValueNumber * 1.8;
                 const parElement = element.closest(".usage-grid");
-                console.log(parElement.querySelector(".usageValue"));
                 parElement.querySelector(".progressBar").style.transform =
                     `rotate(${rotation}deg)`;
             }, 100);

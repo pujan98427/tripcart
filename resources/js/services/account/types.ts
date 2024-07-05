@@ -29,6 +29,8 @@ export type Profile = {
     is_active: boolean | null;
     agency: Agency | null;
     timezone: Timezone | null;
+    permissions?: object | null;
+    is_default_password: boolean | null;
 }
 
 export type PublicProfile = {

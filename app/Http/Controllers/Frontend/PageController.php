@@ -33,14 +33,14 @@ class PageController extends Controller
 
     private function renderPage(Request $request, PageType $pageType): View|RedirectResponse
     {
-        if(request()->has('redirect') && request('redirect')=='/verify-email'){
+        if (request()->has('redirect') && request('redirect') == '/verify-email') {
             return Redirect::to('/dashboard');
         }
 
         // the code to check if the domain exist or not if exist redirect to site else redirect to our main site
         $agency = Agency::with([
-            'defaultOfManyMenu' => fn ($q) => $q->with([
-                'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id'),
+            'defaultOfManyMenu' => fn($q) => $q->with([
+                'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id'),
             ]),
         ])->filterByDomain()->first();
 
@@ -51,29 +51,29 @@ class PageController extends Controller
         $navigations = $agency->navigationMenuProvider();
 
         $renderedHtmlComponents = $this->userPageBlockService->renderPage($pageType, $agency->user_id);
-        $domain = $agency->domain;
-        $seoMataHeaders = $this->seoMetaHeaders();
-        return view('organization.home_builder', compact('domain', 'navigations', 'renderedHtmlComponents','seoMataHeaders'));
+        $domain                 = $agency->domain;
+        $seoMataHeaders         = $this->seoMetaHeaders();
+        return view('organization.home_builder', compact('domain', 'navigations', 'renderedHtmlComponents', 'seoMataHeaders'));
     }
 
     public function seoMetaHeaders()
     {
         $seoMataHeaders = [];
-        if ($seoMataHeader =  PageSeoSetting::filterByAgency()->filterByHome()->whereNull('seoable_id')->first()) {
+        if ($seoMataHeader = PageSeoSetting::filterByAgency()->filterByHome()->whereNull('seoable_id')->first()) {
             $seoMataHeader->socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByHome()->whereNull('seoable_id')->get();
-            $mapper = new SeoMapper();
-            $seoMataHeaders = $mapper->toArray($seoMataHeader);
+            $mapper                        = new SeoMapper();
+            $seoMataHeaders                = $mapper->toArray($seoMataHeader);
         }
         return $seoMataHeaders;
     }
 
     public function show($slug)
     {
-        $agency = agency();
-        $domain = $agency->domain;
-        $seo = $agency->user->seo;
-        $agencyDomainURL = agencyDomainURL();
-        $site_url = "$agencyDomainURL/$seo->activity";
+        $agency              = agency();
+        $domain              = $agency->domain;
+        $seo                 = $agency->user->seo;
+        $agencyDomainURL     = agencyDomainURL();
+        $site_url            = "$agencyDomainURL/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
 
         $page = BlogPage::query()
@@ -84,9 +84,9 @@ class PageController extends Controller
             ->first();
 
         if ($page) {
-            if ($page->parent){
+            if ($page->parent) {
                 //check if url has parent slug/child slug format
-                if (!\request()->route("trip")){
+                if (!\request()->route("trip")) {
                     abort(404);
                 }
                 $breadcrumbs = [
@@ -96,7 +96,7 @@ class PageController extends Controller
                 ];
             } else {
                 //check if url has is correct
-                if (\request()->route("trip")){
+                if (\request()->route("trip")) {
                     abort(404);
                 }
                 $breadcrumbs = [
@@ -105,8 +105,8 @@ class PageController extends Controller
                 ];
             }
 
-            $description = json_decode($page->description, true);
-            $page->blocks = (is_array($description) && count($description)) ? $description["blocks"] : [];
+            $description          = json_decode($page->description, true);
+            $page->blocks         = (is_array($description) && count($description)) ? $description["blocks"] : [];
             $page->featured_image = $page->galleries->count() ? GalleryService::getFullImagePathWithUser($page->galleries->first()->image, $agency->user_id) : null;
 
             return view(
@@ -144,8 +144,8 @@ class PageController extends Controller
                 ->where("created_at", ">", $post->created_at)
                 ->oldest("created_at")
                 ->first();
-                
-                $relatedPosts = Post::query()
+
+            $relatedPosts = Post::query()
                 ->wherePublished(true)
                 ->where('agency_id', $agency->id)
                 ->whereHas('postCategories', function ($q) use ($post) {
@@ -170,15 +170,20 @@ class PageController extends Controller
                 ['url' => route("agency.blog"), 'label' => $seo->post_label ?: 'Blog'],
                 ['url' => '#', 'label' => $post->title],
             ];
-//            $description = json_decode($post->description, true);
-            //            $post->description = $description;
-//            $post->blocks = is_array($description) ? $description["blocks"] : [];
 
+            $seoMataHeaders = [];
+            $seoMataHeader  = $post->seoSetting;
+            if ($seoMataHeader) {
+                $seoMataHeader->socialSettings = $post->seoSocialSetting;
+                $mapper                        = new SeoMapper();
+                $seoMataHeaders                = $mapper->toArray($seoMataHeader);
+            }
             $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $agency->user_id) : null;
 
             return view(
                 'frontend.posts.show',
                 [
+                    'seo'                 => $seo,
                     'post'                => $post,
                     'previous_post'       => $previousPost,
                     'next_post'           => $nextPost,
@@ -188,6 +193,7 @@ class PageController extends Controller
                     'site_url'            => $site_url,
                     'domain'              => $domain,
                     'navigations'         => $agency->navigationMenuProvider(),
+                    'seoMataHeaders'      => $seoMataHeaders,
                 ]
             );
         }

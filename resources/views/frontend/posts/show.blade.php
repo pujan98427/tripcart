@@ -89,8 +89,7 @@
                         hidden>{{ old('blocks', $post->description ?? '') }}</textarea>
             </div>
         @endif
-        {{-- @include('frontend.partials.editor_content', ['editorData' => $post->blocks])--}}
-        {{-- <editor-js-read-only :editor-data="{{ json_encode($post->blocks) }}"></editor-js-read-only>--}}
+
         {{-- pagination --}}
         <div class="mt-8">
             <div class="border-t border-[rgb(var(--base-color-30))] mb-6"></div>
@@ -275,4 +274,27 @@
     @endif
 
 @endsection
+@if($seo->is_post_schema_enabled)
+    @php
+         $type = issetVal($seoMataHeaders["type"] ?? "");
+         $title = issetVal($seoMataHeaders["title"] ?? "");
+         $description = issetVal($seoMataHeaders["description"] ?? "");
+         $canonical_url = issetVal($seoMataHeaders["canonical_url"] ?? url()->current());
+    @endphp
+    @push('scripts')
+        <script type="application/ld+json">
+            {
+                "@context": "http://schema.org",
+                "@type": "{{ $type }}",
+        "name": "{{ $title }}",
+        "url": "{{ $canonical_url }}",
+        "description": "{{ $description }}",
+        "provider": {
+            "@type": "Organization",
+            "name": "{{ $title }}"
+        }
+    }
+        </script>
+    @endpush
+@endif
 @vite('resources/js/editor.js')

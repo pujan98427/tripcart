@@ -31,7 +31,6 @@ class Blog extends ComponentBuilder
             $count = $pageToRender=='blog_default'?3:5;
             if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value == 'latest_posts') {
                 $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
-                    ->whereUserId($this->userId)
                     ->where('agency_id', $agencyId)
                     ->wherePublished(true)
                     ->latest()
@@ -41,7 +40,6 @@ class Blog extends ComponentBuilder
                 if ($layout_settings && $layout_settings[2] && $layout_settings[2]->posts_id) {
                     $post_ids = Arr::pluck($layout_settings[2]->posts_id, 'id');
                     $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
-                    ->whereUserId($this->userId)
                     ->where('agency_id', $agencyId)
                     ->wherePublished(true)
                     ->whereIn('id', $post_ids)
@@ -53,7 +51,6 @@ class Blog extends ComponentBuilder
                     ->get();
                 }else{
                     $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
-                    ->whereUserId($this->userId)
                     ->where('agency_id', $agencyId)
                     ->wherePublished(true)
                     ->latest()
@@ -62,10 +59,9 @@ class Blog extends ComponentBuilder
                 }
             }
             $posts = collect($paginated_posts)->map(function ($post) {
-                $description = json_decode($post->description, true);
-                $post->blocks = is_array($description) ? $description["blocks"] : [];
+                $description = $post->description ? json_decode($post->description, true) : [];
                 //            remove html tags and get first 55 characters for short description
-                $post->short_description =  strip_tags(substr(collect($post->blocks)->where("type", "paragraph")->first()["data"]["text"] ?? "", 0, 55)) ;
+                $post->short_description =  strip_tags(substr(collect($description["blocks"] ?? [])->where("type", "paragraph")->first()["data"]["text"] ?? "", 0, 55)) ;
                 $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $this->userId) : null;
                 return $post;
             });
