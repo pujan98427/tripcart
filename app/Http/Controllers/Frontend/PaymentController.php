@@ -24,13 +24,15 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Crypt;
 use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 
 class PaymentController extends Controller
 {
     use AgencyHomePage;
 
-    public function __construct(private readonly PaymentService $paymentService, private readonly UserPaymentGatewayCredentialService $credentialService,)
+    public function __construct(private readonly PaymentService $paymentService,
+        private readonly UserPaymentGatewayCredentialService $credentialService)
     {
     }
 
@@ -84,7 +86,7 @@ class PaymentController extends Controller
             $paymentGateway = $paymentGateways->where('type',PaymentGatewayType::BANK_TRANSFER->value)->first();
             if($paymentGateway){
                 $credential_data = $paymentGateway->userCredentials->first();
-                $bankDetails = $credential_data && $credential_data->value ? Crypt::decryptString($credential_data->value) : '';
+                $bankDetails = $credential_data && $credential_data->value ? $credential_data->value : '';
             }
         }
         $travellerSumAmount = 0;
@@ -130,7 +132,8 @@ class PaymentController extends Controller
                 'travellerSum' => $travellerSumAmount,
                 'extraServiceSum' => $extraServiceSumAmount,
                 'currency' => $currency,
-                'navigations' => $navigations
+                'navigations' => $navigations,
+                'bankDetails' => $bankDetails
             ]);
         }
         return redirect()->to(route('payments.fail'));

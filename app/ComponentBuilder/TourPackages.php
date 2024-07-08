@@ -22,10 +22,10 @@ class TourPackages extends ComponentBuilder
         $count = 3;
         $settings = $userPageBlock->settings;
 
-        $currency = $userPageBlock->user->agency->currency;
-        $seoDestinationSlug = $userPageBlock->user->seo->destination;
-        $seoTripSlug = $userPageBlock->user->seo->trip;
-        $settings = $userPageBlock->settings?json_decode($userPageBlock->settings):null;
+        $currency = data_get($userPageBlock, 'user.agency.currency');
+        $seoDestinationSlug = data_get($userPageBlock, 'user.seo.destination', '');
+        $seoTripSlug = data_get($userPageBlock,'user.seo.trip', '');
+        $settings = json_decode(data_get($userPageBlock, 'settings'));
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
         if ($layout_settings && $layout_settings[2]) {
@@ -42,7 +42,7 @@ class TourPackages extends ComponentBuilder
         else {
             $trips = $this->tripRepository->getTrips($this->userId,$count);
         }
-        $pageToRender = $userPageBlock->blockLayout->identifier;
+        $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
         //user page block id retrieve to make each builder component index unique
         $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
         return Blade::render(

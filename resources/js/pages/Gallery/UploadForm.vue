@@ -134,7 +134,7 @@ const previewImages = () => {
 <template>
     <form @submit.prevent="uploadFilesInGallery">
         <div class="">
-            <div class="mt-8">
+            <div class="py-8 bg-white sticky top-0 z-10">
                 <input :disabled="uploadSubmitting" id="gallery-upload" ref="fileInput" type="file" name="gallery-upload" accept="image/*" style="display: none" :multiple="props.selectMultiple" @change="previewImagesGallery" />
 
                 <label for="gallery-upload" @dragover.prevent="() => {}"
@@ -144,7 +144,7 @@ const previewImages = () => {
                         <span v-else class="inline-block text-center text-primary-100"><UploadSvg /></span>
                         <p class="text-sm mt-3">
                             <span class="font-semibold text-primary-100">Click to upload</span>
-                            or drag and drop
+                            or drag and drop 
                         </p>
                         <p class="text-xs mt-1">PNG, JPG, WEBP, Max upload size 2MB.</p>
                     </div>

@@ -266,7 +266,7 @@
                 <div class="flex items-center basis-[57px]">
                     <a
                         class="flex justify-center items-center p-[17px] w-full md:w-auto bg-gradient-custom rounded-lg"
-                        href="{{ "/" . $userSeo["trip"] }}" aria-label="link"
+                        href="{{ isset($userSeo["trip"]) ? "/" . $userSeo["trip"] : '/' }}" aria-label="link"
                     >
                         <svg
                             fill="none"

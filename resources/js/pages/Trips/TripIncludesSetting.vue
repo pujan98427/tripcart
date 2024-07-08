@@ -249,6 +249,7 @@ onUnmounted(() => {
 </template>
 
 <style>
+.include-exclude .ce-toolbar__settings-btn,
 .include-exclude .ce-toolbar__plus{
     display: none;
 }

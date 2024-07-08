@@ -1067,6 +1067,7 @@ function seoSelectThisImage(image: Image, socialType = null) {
                                         userBlockLayout.block_layout_count
                                     "
                                     :index="index"
+                                    :key="index"
                                     :user-block-id="userBlockLayout.id"
                                     :user-block-type="
                                         userBlockLayout.block_type

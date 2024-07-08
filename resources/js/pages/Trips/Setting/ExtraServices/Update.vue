@@ -64,7 +64,7 @@ const deleteImage= async (index, image_id): void => {
         extraService.value.extra_service_items[index].image=null;
         toast.success("Deleted Successfully");
     }catch (error) {
-        toast.error("Error while deleting extra service item");
+        toast.error("Error while deleting add-on item");
     }
 }
 const getCurrencies = async () => {
@@ -105,7 +105,7 @@ const updateExtraServiceItem = async () => {
         toast.success("Updated Successfully");
     }catch (error) {
         extraServiceItemValidationErrors.value = error.response.data.errors;
-        toast.error("Error while creating extra service");
+        toast.error("Error while creating add-on item");
     }
 };
 const deleteServiceItem = async (index, slug = null) => {
@@ -115,7 +115,7 @@ const deleteServiceItem = async (index, slug = null) => {
             extraService.value.extra_service_items.splice(index, 1);
             toast.success("Deleted Successfully");
         }catch (error) {
-            toast.error("Error while deleting extra service item");
+            toast.error("Error while deleting add-on item");
         }
     } else {
         extraServiceItemValidationErrors.value = [];
