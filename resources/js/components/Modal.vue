@@ -15,6 +15,11 @@ const props = defineProps({
         default:"",
         required: false,
     },
+    parentMaxHeight: {
+        type: String,
+        default:"",
+        required: false,
+    },
     fullHeight: {
         type: Boolean,
         default:false,
@@ -39,8 +44,8 @@ const closeDialog = () => {
         <div class="flex justify-center relative z-1 items-center h-full w-full p-4">
             <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-300 ease-in-out"
                 @click.prevent="closeDialog"></div>
-            <div class=" w-full small-scroll max-h-[calc(100vh_-_30px)]  "
-            :class="[props.maxWidth == '' ? 'max-w-[824px]' : props.maxWidth, props.overflowTrue=='' ? 'overflow-y-auto' : props.maxWidth, props.fullHeight==true ? 'h-full':'']">
+            <div class=" w-full small-scroll  "
+            :class="[props.maxWidth == '' ? 'max-w-[824px]' : props.maxWidth, props.overflowTrue=='' ? 'overflow-y-auto' : props.maxWidth, props.parentMaxHeight=='' ? 'max-h-[calc(100vh_-_30px)] ': props.parentMaxHeight, props.fullHeight==true ? 'h-full':'']">
                 <div class="bg-white relative rounded-2xl p-8 "
                     :class="props.maxHeight=='' ? 'min-h-[440px]' : props.maxHeight"
                     >
