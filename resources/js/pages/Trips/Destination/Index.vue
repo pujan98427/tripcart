@@ -429,7 +429,7 @@ const saveNote = (note) => {
                   <th
                     class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
                   >
-                    Trip
+                    Tours
                   </th>
                   <th
                     class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
