@@ -23,12 +23,15 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\View\View;
+use Illuminate\Support\Facades\Crypt;
+use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 
 class PaymentController extends Controller
 {
     use AgencyHomePage;
 
-    public function __construct(private readonly PaymentService $paymentService)
+    public function __construct(private readonly PaymentService $paymentService,
+        private readonly UserPaymentGatewayCredentialService $credentialService)
     {
     }
 
@@ -76,7 +79,15 @@ class PaymentController extends Controller
         $booking = Booking::with(['travellers', 'bookkeepings' => fn($query) => $query->with('accountable')])
             ->where('id', $paymentDetail->booking_id)
             ->first();
-
+        $bankDetails = null;
+        if ($paymentDetail->paymentGateway->name=='Bank Transfer') {
+            $paymentGateways = $this->credentialService->getPaymentGateways();
+            $paymentGateway = $paymentGateways->where('name','Bank Transfer')->first();
+            if($paymentGateway){
+                $credential_data = $paymentGateway->userCredentials->first();
+                $bankDetails = $credential_data && $credential_data->value ? Crypt::decryptString($credential_data->value) : '';
+            }
+        }
         $travellerSumAmount = 0;
         $extraServiceSumAmount = 0;
         $booking->bookkeepings->each(function (Bookkeeping $b) use (&$travellerSumAmount, &$extraServiceSumAmount) {
@@ -120,7 +131,8 @@ class PaymentController extends Controller
                 'travellerSum' => $travellerSumAmount,
                 'extraServiceSum' => $extraServiceSumAmount,
                 'currency' => $currency,
-                'navigations' => $navigations
+                'navigations' => $navigations,
+                'bankDetails' => $bankDetails
             ]);
         }
         return redirect()->to(route('payments.fail'));
