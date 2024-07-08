@@ -518,7 +518,7 @@ const saveNote = (note) => {
                                                         destination.parent_id
                                                           ? "-"
                                                           : ""
-                                                      }}{{ destination.name }}
+                                                      }} {{ destination.name }}
                                                     </router-link>
                                                 </span>
                                                 </div>
