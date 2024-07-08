@@ -4,16 +4,16 @@
         --descriptionFontSize: {{ $style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->description->value . "px" : "24px" }};
     }
     [id='userBlockLayout-{{ $componentIndex }}'][alignment='left']
-        .hero-alignment {
+    .hero-alignment {
         text-align: left;
     }
     [id='userBlockLayout-{{ $componentIndex }}'][alignment='center']
-        .hero-alignment {
+    .hero-alignment {
         text-align: center;
         margin: 0 auto;
     }
     [id='userBlockLayout-{{ $componentIndex }}'][alignment='right']
-        .hero-alignment {
+    .hero-alignment {
         text-align: right;
         margin-left: auto;
     }
@@ -139,6 +139,7 @@
             </div>
         </div>
     </div>
+
     @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
         <div class="-mt-[46px] px-4 relative">
             <div
@@ -164,7 +165,7 @@
                             />
                         </svg>
                     </span>
-                    <select id="" class="w-full sass-ui openInput pl-2" name="" aria-label="destinations">
+                    <select id="" class="w-full sass-ui openInput pl-2" name="" aria-label="destinations" onchange="setDestination(event)">
                         <option disabled selected>Destinations</option>
                         @foreach ($userDestinations as $destinations)
                             @foreach ($destinations as $destination)
@@ -196,7 +197,7 @@
                             />
                         </svg>
                     </span>
-                    <select id="" class="w-full sass-ui openInput pl-2" name="" aria-label="activities">
+                    <select id="" class="w-full sass-ui openInput pl-2" name="" aria-label="activities" onchange="setActivity(event)">
                         <option disabled selected>Activities</option>
                         @foreach ($userActivities as $activity)
                             <option value="{{ $activity["slug"] }}">
@@ -225,11 +226,10 @@
                             />
                         </svg>
                     </span>
-                    <select id="" class="w-full sass-ui openInput pl-2" name="" aria-label="pricing">
+                    <select id="" class="w-full sass-ui openInput pl-2" name="" aria-label="pricing" onchange="setPrice(event)">
                         <option>Budget</option>
-                        <option>Hiking</option>
-                        <option>Skiing</option>
-                        <option>Ride</option>
+                        <option value="[0,200]"> Below $200 </option>
+                        <option value="[200,0]"> Above $200 </option>
                     </select>
                 </div>
                 <div
@@ -255,18 +255,20 @@
                     <select
                         id=""
                         class="w-full sass-ui outline-none border-0 openInput pl-2"
-                         aria-label="duration"
+                        aria-label="duration"
+                        onchange="setDuration(event)"
                     >
-                        <option>Duration</option>
-                        <option>Hiking</option>
-                        <option>Skiing</option>
-                        <option>Ride</option>
+                        <option value="">Duration</option>
+                        <option value="[0,2]">2 Days</option>
+                        <option value="[0,6]">6 Days</option>
+                        <option value="[0,8]">8 Days</option>
+                        <option value="[0,10]">10 Days</option>
                     </select>
                 </div>
                 <div class="flex items-center basis-[57px]">
-                    <a
-                        class="flex justify-center items-center p-[17px] w-full md:w-auto bg-gradient-custom rounded-lg"
-                        href="{{ isset($userSeo["trip"]) ? "/" . $userSeo["trip"] : '/' }}" aria-label="link"
+                    <a id="searchButton"
+                       class="flex justify-center items-center p-[17px] w-full md:w-auto bg-gradient-custom rounded-lg"
+                       href="{{ isset($userSeo["trip"]) ? "/" . $userSeo["trip"] . '?destination=' : '/' }}" aria-label="link"
                     >
                         <svg
                             fill="none"
@@ -289,3 +291,56 @@
         </div>
     @endif
 </section>
+
+<script>
+    let filterDestination = null;
+    let filterActivity = null;
+    let minPrice = null;
+    let maxPrice = null;
+    let startDuration = null;
+    let endDuration = null;
+    function setDestination(e){
+        filterDestination = e.target.value;
+        generateUrl();
+    }
+    function setActivity(e){
+        filterActivity = e.target.value;
+        generateUrl();
+    }
+    function setPrice(e){
+        let selectedPrice = JSON.parse(e.target.value);
+        minPrice = selectedPrice[0];
+        maxPrice = selectedPrice[1];
+        generateUrl();
+    }
+    function setDuration(e){
+        let selectedDuration = JSON.parse(e.target.value);
+        startDuration = selectedDuration[0];
+        endDuration = selectedDuration[1];
+        generateUrl();
+    }
+    function generateUrl(){
+        let baseUrl = '<?php echo $userSeo["trip"]; ?>' + '?';
+        if(filterDestination !== null){
+            baseUrl += 'destination=' + filterDestination;
+        }
+        if(filterActivity !== null){
+            baseUrl += '&activity=' + filterActivity;
+        }
+        if(minPrice !== null){
+            baseUrl += '&minPrice=' + minPrice;
+        }
+        if(maxPrice !== null){
+            baseUrl += '&maxPrice=' + maxPrice;
+        }
+
+        if(startDuration !== null){
+            baseUrl += '&startDuration=' + startDuration;
+        }
+        if(endDuration !== null){
+            baseUrl += '&endDuration=' + endDuration;
+        }
+
+        document.getElementById("searchButton").href = baseUrl;
+    }
+</script>
