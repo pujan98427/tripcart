@@ -236,7 +236,9 @@
                     <h3 class="text-lg mb-6">Bank Details:</h3>
                     <div class="custom-account">
                             {{$bankDetails}}
-                        
+                         <div id="editorJsBankDetail"></div>
+                            <textarea type="hidden" id="blocksBankDetail" class="hidden" name="blocks"
+                            hidden>{{ $bankDetails }}</textarea>
                     </div>
 
                 </div>
@@ -245,3 +247,14 @@
         </div>
     </div>
 @endsection
+@push("scripts")
+    <script>
+        // push to window.editors if window.editors is defined and is array
+            window.editors = window.editors || [];
+        //     push includes and excludes editor to window.editors
+            window.editors.push(
+                { editorId: "editorJsBankDetail", blocksId: "blocksBankDetail" },
+            );
+    </script>
+@endpush
+@vite('resources/js/multi_editor.js')
