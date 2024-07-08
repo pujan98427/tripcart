@@ -6,7 +6,6 @@ import Header from "@/components/Header.vue";
 import MultiDelete from "@/components/MultiDelete.vue";
 import Pagination from "@/components/Pagination.vue";
 import TableLoader from "@/components/TableLoader.vue";
-import EditorjsRender from "@/editorjs/EditorjsRender.vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
@@ -509,20 +508,7 @@ const saveNote = (note) => {
 
                                             <td class="px-6 py-4 text-sm text-base-70 w-[200px] md:w-[400px]" >
                                                 <span class="line-clamp-2">
-                                                    <editorjs-render
-                                                        v-if="
-                                                            activity.description &&
-                                                            activity.description
-                                                                .blocks &&
-                                                            activity.description
-                                                                .blocks.length >
-                                                                0
-                                                        "
-                                                        :blocks="[
-                                                            activity.description
-                                                                .blocks[0],
-                                                        ]"
-                                                    />
+                                                    {{ activity.description }}
                                                 </span>
                                             </td>
 

@@ -5,7 +5,6 @@ import Header from "@/components/Header.vue";
 import MultiDelete from "@/components/MultiDelete.vue";
 import Pagination from "@/components/Pagination.vue";
 import TableLoader from "@/components/TableLoader.vue";
-import EditorjsRender from "@/editorjs/EditorjsRender.vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
@@ -324,10 +323,6 @@ function saveSetting() {
       validationErrors.value = error.response.data.errors;
     });
 }
-
-const saveNote = (note) => {
-  seoData.value.detail_description = note;
-};
 </script>
 
 <template>
@@ -526,24 +521,7 @@ const saveNote = (note) => {
 
                     <td class="px-6 py-4 text-sm text-base-70 w-[200px] md:w-[400px]">
                                                 <span class="line-clamp-2">
-                                                    <editorjs-render
-                                                      v-if="
-                                                            destination.description &&
-                                                            destination
-                                                                .description
-                                                                .blocks &&
-                                                            destination
-                                                                .description
-                                                                .blocks.length >
-                                                                0
-                                                        "
-                                                      :blocks="[
-                                                            destination
-                                                                .description
-                                                                .blocks[0],
-                                                        ]"
-                                                    />
-                                                  <!-- {{ destination.description }} -->
+                                                  {{ destination.description }}
                                                 </span>
                     </td>
 
