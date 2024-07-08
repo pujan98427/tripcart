@@ -1,4 +1,4 @@
-import { ref, onMounted, watch } from "vue";
+import { ref, watch } from "vue";
 import { defineStore } from "pinia";
 import { createToaster } from "@/toast";
 import { fetchFormDetails, saveCustomForm, updateForm, deleteForm, deleteFormField } from "@/services/form";
@@ -110,16 +110,15 @@ export const customFormStore = defineStore("customFormStore", () => {
         formField.value.options.push({ label: "" });
     };
 
-    onMounted(async () => {
-        if (route.name === "form-edit") {
-            const response = await fetchFormDetails(route.params.slug);
-            if (response.data.status === "success") {
-                customForm.value = response.data.data;
-            } else {
-                toast.error(response.data.message);
-            }
+    const fetFormDetail = async (slug) => {
+        const response = await fetchFormDetails(slug);
+        if (response.data.status === "success") {
+            customForm.value = response.data.data;
+        } else {
+            toast.error(response.data.message);
         }
-    });
+    };
+
     watch(() => formField.value.type?.id, (newValue) => {
         if (["select", "checkbox", "radio"].includes(newValue)) {
             formField.value.options = [{ label: "" }, { label: "" }];
@@ -303,6 +302,7 @@ export const customFormStore = defineStore("customFormStore", () => {
         showDeleteModal.value = false;
     };
     return {
+        fetFormDetail,
         showDeleteModal,
         formFieldTypes,
         fieldModal,

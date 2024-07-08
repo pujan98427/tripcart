@@ -1,11 +1,25 @@
 <script setup lang="ts">
-import { ref,computed } from "vue";
+import { ref, onMounted, computed } from "vue";
+import ListLoader from "@/components/ListLoader.vue";
 import Header from "./Header.vue";
 import AsideMenu from "./AsideMenu.vue";
 import Field from "./Field.vue";
 import Settings from "./Settings.vue";
+import { useRoute,useRouter } from "vue-router";
+import { customFormStore } from "@/store/customFormStore";
+const formStore = customFormStore();
+const route = useRoute();
 const currentSection = ref<string>("Field");
 const ProfileControl = ref<boolean>(true);
+const loading = ref(false);
+
+onMounted(async () => {
+    if(route.name==='form-edit'){
+        loading.value = true;
+        await formStore.fetFormDetail(route.params.slug);
+        loading.value = false;
+    }            
+});
 
 const customizeField = computed(() => {
     switch (currentSection.value) {
@@ -46,6 +60,7 @@ function toggleProfileControl() {
     <main class="pl-[271px]">
         <section class="max-w-[1139px] p-8 bg-white  mx-auto">
             <div v-if="customizeField" class="transition-all duration-100">
+                <ListLoader v-if="loading" />
                 <transition name="slide-anim">
                     <component
                         :is="customizeField"
