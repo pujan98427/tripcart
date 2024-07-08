@@ -68,6 +68,13 @@ class Search extends Component
 
     public function mount(): void
     {
+        $this->destinationSlug = request('destination');
+        $this->activitySlug = request('activity');
+        $this->minPrice = request('minPrice');
+        $this->maxPrice = request('maxPrice');
+        $this->filterStartDuration = request('startDuration');
+        $this->filterEndDuration = request('endDuration');
+
         $agency = Agency::with([
             'user', 'user.Seo', 'defaultOfManyMenu' => fn ($q) => $q->with([
                 'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
