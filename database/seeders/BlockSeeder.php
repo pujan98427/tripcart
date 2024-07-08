@@ -787,11 +787,6 @@ class BlockSeeder extends Seeder
                 )
             ],
             [
-                'name' => 'Trip Gallery',
-                'type' => 'content',
-                'identifier' => 'trip_gallery'
-            ],
-            [
                 'name' => 'Activities',
                 'type' => 'content',
                 'identifier' => 'activities',

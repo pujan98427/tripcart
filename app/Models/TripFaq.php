@@ -26,4 +26,9 @@ class TripFaq extends Model
     {
         return $this->belongsTo(Faq::class, 'faqable_id');
     }
+
+    public function faqable()
+    {
+        return $this->morphTo();
+    }
 }

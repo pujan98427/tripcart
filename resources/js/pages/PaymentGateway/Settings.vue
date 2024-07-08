@@ -32,7 +32,7 @@ const fetchGatewayMethods = async (): void => {
         const gatewayMethodResponse = await paymentGatewayMethods();
         paymentGateways.value = gatewayMethodResponse?.data?.data?.payment_gateways;  
         pages.value = gatewayMethodResponse?.data?.data?.pages;    
-
+        useGateway.$resetGatewayMethodConsent;
         if(paymentGateways){
             paymentGatewayOptions.value  = paymentGateways.value.map((gateway: any) => {
                 return {
@@ -45,13 +45,15 @@ const fetchGatewayMethods = async (): void => {
             ));
             if(defaultGateway){
                 gatewayMethodConsent.value =  {...defaultGateway};
-            }else{
+            }else{                
                 const defaultGatewaySelection = paymentGatewayOptions.value.find(gateway => (
                     gateway.type == 'book_now_and_pay_later'
                 ));  
                 if(defaultGatewaySelection){
                     gatewayMethodConsent.value.default_gateway = {...defaultGatewaySelection};
-                }                
+                }else{
+                    gatewayMethodConsent.value.default_gateway = {};
+                }
             }
         }
         gatewayMethods.value = gatewayMethodResponse?.data?.data?.payment_gateway_methods;    

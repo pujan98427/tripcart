@@ -23,7 +23,6 @@ class TripRepository
             return Trip::query()
                 ->with(['destinations', 'defaultImage','defaultPrice','difficultyLevel'])
                 ->where([
-                    'user_id' => $userId,
                     'initial_factory' => false,
                     'is_active' => true,
                     'agency_id' => userAgency('id'),
@@ -36,7 +35,6 @@ class TripRepository
             return Trip::query()
                 ->with(['destinations', 'defaultImage','defaultPrice','difficultyLevel'])
                 ->where([
-                    'user_id' => $userId,
                     'initial_factory' => false,
                     'is_active' => true,
                     'agency_id' => userAgency('id'),

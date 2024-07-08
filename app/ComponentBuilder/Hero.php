@@ -20,7 +20,7 @@ class Hero extends ComponentBuilder
 
     public function renderPage(UserPageBlock $userPageBlock): string
     {
-        $userSeo = Seo::select(['trip'])->where('user_id', $userPageBlock->user->id)->where('agency_id', $userPageBlock->user->agency_id)->first();
+        $userSeo = Seo::select(['trip'])->where('agency_id', $userPageBlock->user->agency_id)->first();
         $userDestinations = TripDestination::select(['id','name', 'slug', 'parent_id', 'agency_id'])->where('agency_id', $userPageBlock->user->agency_id)->orderBy('parent_id')->get()->groupBy(function($item) {
             if ($item['parent_id'] != null && $item['parent_id'] != $item['id']) {
                 return $item['parent_id'];

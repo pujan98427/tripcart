@@ -43,11 +43,23 @@ export const useGatewayStore = defineStore("useGatewayStore", () => {
             gatewayMethodConsent.value.gateway_methods.splice(index, 1);
         }
     }
+
+
+    function $resetGatewayMethodConsent() {
+        gatewayMethodConsent.value = {
+            default_gateway: {},
+            gateway_methods: [],
+            privacy_consent: "I agree to ",
+            terms_condition_page: {},
+        };
+    }
+
     return {
         gateway,
         gatewayModal,
         gatewayReset,
         gatewayMethodConsent,
         paymentConsentMethods,
+        $resetGatewayMethodConsent
     };
 });

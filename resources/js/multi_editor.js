@@ -12,6 +12,7 @@ import GalleryImage from "./editorjs/GalleryImage";
 import List from "@editorjs/list";
 
 function initializeEditor(editorId, blocksId) {
+    console.log(blocksId);
     const data = JSON.parse(document.getElementById(blocksId).value.replace("&quot;", "") || "{}");
 
     return new EditorJS({
@@ -48,7 +49,9 @@ function initializeEditors(editors) {
     const editorInstances = {};
 
     editors.forEach((editor, index) => {
-        editorInstances[`editor${index + 1}`] = initializeEditor(editor.editorId, editor.blocksId);
+        if (document.getElementById(editor.editorId) != null) {
+            editorInstances[`editor${index + 1}`] = initializeEditor(editor.editorId, editor.blocksId);
+        }
     });
 
     return editorInstances;
