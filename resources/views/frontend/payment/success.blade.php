@@ -27,6 +27,9 @@
        padding-left:28px;
 
     }
+    .custom-account  .cdx-list{
+        padding-left: 0
+    }
     .custom-account  ol li::before,
     .custom-account  ul li::before{
        background-color: #58C27D;
@@ -44,7 +47,7 @@
        height: 20px;
        content: '';
        position: absolute;
-       top:4px;
+       top:9px;
        left: 0;
 
    }
@@ -206,7 +209,7 @@
                                 @if($traveller->phone)
                                     <div>
                                         <span class=" ">Phone:</span>
-                                        <strong class="font-semibold block">{{ $traveller->phone }}</h3>
+                                        <strong class="font-semibold block">{{ $traveller->phone }}</strong>
                                     </div>
                                 @endif
                                 <div>
@@ -219,12 +222,12 @@
                                 @if ($traveller->email)
                                     <div>
                                         <span class=" ">Email Address:</span>
-                                        <strong class="font-semibold block">{{ $traveller->email }}</h3>
+                                        <strong class="font-semibold block">{{ $traveller->email }}</strong>
                                     </div>
                                 @endif
                                 <div>
                                     <span class=" ">Nationality:</span>
-                                    <strong class="font-semibold block">{{ $traveller->nationality }}</h3>
+                                    <strong class="font-semibold block">{{ $traveller->nationality }}</strong>
                                 </div>
                             </div>
                         </div>
@@ -233,12 +236,12 @@
 
                    <div class="max-w-[603px] mt-6 md:mt-10 w-full mx-auto   bg-[#F5F6F7]  p-8 rounded-xl ">
 
-                    <h3 class="text-lg mb-6">Bank Details:</h3>
+                    <h3 class="text-lg mb-2">Bank Details:</h3>
                     <div class="custom-account">
-                            {{$bankDetails}}
+                           {{-- @dd($bankDetails) --}}
                          <div id="editorJsBankDetail"></div>
                             <textarea type="hidden" id="blocksBankDetail" class="hidden" name="blocks"
-                            hidden>{{ $bankDetails }}</textarea>
+                            hidden>{!! $bankDetails !!}</textarea>
                     </div>
 
                 </div>

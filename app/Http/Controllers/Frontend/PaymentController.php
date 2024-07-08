@@ -85,7 +85,7 @@ class PaymentController extends Controller
             $paymentGateway = $paymentGateways->where('name','Bank Transfer')->first();
             if($paymentGateway){
                 $credential_data = $paymentGateway->userCredentials->first();
-                $bankDetails = $credential_data && $credential_data->value ? Crypt::decryptString($credential_data->value) : '';
+                $bankDetails = $credential_data && $credential_data->value ?$credential_data->value : '';
             }
         }
         $travellerSumAmount = 0;
