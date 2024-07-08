@@ -169,7 +169,7 @@ const emits = defineEmits<{
                     <div class="flex justify-between items-center mb-6 ">
                         <!-- <h1 class="text-3xl">{{ currentIntegration.label }}</h1> -->
                         <h1 class="text-3xl">Payment Gateways</h1>
-                        <SearchField class="max-w-[320px]" />
+                        <!-- <SearchField class="max-w-[320px]" /> -->
                     </div>
                     <div class="border-b border-base-20">
                         <nav aria-label="Tabs" class="-mb-px flex space-x-5">

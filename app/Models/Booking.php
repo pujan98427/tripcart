@@ -41,6 +41,7 @@ class Booking extends Model
             ->send($bookings)
             ->through([
                 \App\QueryFilters\SearchBooking::class,
+                \App\QueryFilters\SortBy::class,
             ])
             ->thenReturn()->paginate(request()->input('perpage', 10));
     }
@@ -48,13 +49,18 @@ class Booking extends Model
     public function getAllBookings()
     {
         return Booking::with([
-            'completedPayment', 'leadTraveller', 'bookkeepings', 'trip'
+            'completedPayment', 'leadTraveller', 'bookkeepings', 'trip', 'incompletedPayment'
         ]);
     }
 
     public function completedPayment(): HasOne
     {
         return $this->hasOne(Payment::class)->where('status', PaymentStatusType::COMPLETED);
+    }
+
+    public function incompletedPayment(): HasOne
+    {
+        return $this->hasOne(Payment::class)->where('status', PaymentStatusType::PENDING);
     }
 
     public function user(): BelongsTo

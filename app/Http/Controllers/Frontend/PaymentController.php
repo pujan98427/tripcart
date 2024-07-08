@@ -4,6 +4,7 @@ declare(strict_types = 1);
 
 namespace App\Http\Controllers\Frontend;
 
+use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
 use App\Jobs\Email\ProcessSequenceEntriesJob;
 use App\Models\Agency;
@@ -82,10 +83,10 @@ class PaymentController extends Controller
         $bankDetails = null;
         if ($paymentDetail->paymentGateway->name=='Bank Transfer') {
             $paymentGateways = $this->credentialService->getPaymentGateways();
-            $paymentGateway = $paymentGateways->where('name','Bank Transfer')->first();
+            $paymentGateway = $paymentGateways->where('type',PaymentGatewayType::BANK_TRANSFER->value)->first();
             if($paymentGateway){
                 $credential_data = $paymentGateway->userCredentials->first();
-                $bankDetails = $credential_data && $credential_data->value ?$credential_data->value : '';
+                $bankDetails = $credential_data && $credential_data->value ? $credential_data->value : '';
             }
         }
         $travellerSumAmount = 0;

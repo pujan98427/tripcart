@@ -158,8 +158,7 @@ function orderCategories(): void {
                 
                     <h2 class="text-3xl text-base-90">Price Category</h2>
                     <subdued>
-                        Organize and categorize your listings based on pricing
-                        tiers.
+                        Add pricing categories for tours.
                     </subdued>
                     <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>
 
@@ -181,16 +180,6 @@ function orderCategories(): void {
                                             class="align-middle inline-flex items-center gap-1 cursor-pointer"
                                             @click="orderCategories"
                                             >Category
-                                            <span
-                                                class="inline-block transition-all"
-                                                :class="
-                                                    sorting === 'asc'
-                                                        ? 'rotate-0'
-                                                        : 'rotate-180'
-                                                "
-                                            >
-                                                <ArrowDownSvg />
-                                            </span>
                                         </span>
                                     </th>
                                     <th
