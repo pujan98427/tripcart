@@ -13,7 +13,7 @@
     .header-bg {
         background: url(/images/background.png) lightgray 50% / cover no-repeat;
     }
-    .has-featured-image :is(.title,.description,.breadcrumb span a){
+    .has-featured-image :is(.title,.breadcrumb-icon,.description,.breadcrumb span a){
         color:rgb(var(--white-color))
     }
     .has-featured-image :is(.breadcrumb span a:hover){
