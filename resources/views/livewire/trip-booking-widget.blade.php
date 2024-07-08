@@ -3,6 +3,10 @@
     .price-highlights ul{
        list-style: none;
    }
+    .price-highlights .cdx-list{
+         padding-left: 0;
+
+    }
    .price-highlights :is(ul,ol) li{
        margin-bottom: 8px;
    }
