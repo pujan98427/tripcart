@@ -40,11 +40,11 @@ Route::group(['middleware' => ['sub-domain', 'redirection']], function () {
 //        Route::get('/archive/{slug}', [PostCategoryController::class, 'customDomainShow'])->name('archive.show');
         if (!app()->runningInConsole()) {
             $seo = Seo::filterByAgency()->first();
-            $seoTrip = $seo->trip;
-            $seoDestination = $seo->destination;
-            $seoActivity = $seo->activity;
-            $seoCategory = $seo->post_category;
-            $seoPost = $seo->post;
+            $seoTrip = data_get($seo, 'trip');
+            $seoDestination = data_get($seo, 'destination');
+            $seoActivity = data_get($seo, 'activity');
+            $seoCategory = data_get($seo, 'post_category');
+            $seoPost = data_get($seo, 'post');
 
             $searchClass = "App\Livewire\Search";
 

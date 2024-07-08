@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests\Blog;
 
+use App\Rules\UniqueSlug;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class PageRequest extends FormRequest
 {
@@ -22,16 +22,15 @@ class PageRequest extends FormRequest
      */
     public function rules(): array
     {
+
         return [
-            'title'            => ['required', 'string', 'max:255'],
-            'slug'             => ['required', 'string', 'max:255', Rule::unique("blog_pages")
-                ->where("user_id", auth()->id())
-                ->ignore($this->blog_page, 'slug')],
-            'status'           => ['required', 'boolean'],
-            'published'        => ['required', 'boolean'],
-            'description'      => ['nullable', 'string'],
-            'gallery_id'       => ['nullable'],
-            'parent_id'        => ['nullable'],
+            'title'       => ['required', 'string', 'max:255'],
+            'slug'        => ['required', 'string', 'max:255', new UniqueSlug( 'blog_pages', $this->blog_page ?? null, 'slug')],
+            'status'      => ['required', 'boolean'],
+            'published'   => ['required', 'boolean'],
+            'description' => ['nullable', 'string'],
+            'gallery_id'  => ['nullable'],
+            'parent_id'   => ['nullable'],
         ];
     }
 }
