@@ -17,8 +17,8 @@
     @vite('resources/scss/frontend.scss')
     @vite('resources/js/livewire.js')
     @livewire("custom_script_header")
-    @livewire("custom-css")
     @stack('styles')
+    @livewire("custom-css")
 
 </head>
 

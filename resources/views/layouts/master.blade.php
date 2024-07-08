@@ -13,8 +13,8 @@
         @vite("resources/scss/app.scss")
         @vite("resources/scss/frontend.scss")
         @livewire("custom_script_header")
-        @livewire("custom-css")
         @stack("styles")
+        @livewire("custom-css")
     </head>
     <body class="antialiased {{$class??""}}" >
         @livewire("custom_script_body")
