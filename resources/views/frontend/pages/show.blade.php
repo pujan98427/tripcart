@@ -17,7 +17,7 @@
         background: url(/images/background.png) lightgray 50% / cover no-repeat;
     }
 
-    .has-featured-image :is(.title,.breadcrumb span a){
+    .has-featured-image :is(.title,.breadcrumb-icon,.breadcrumb-icon,.breadcrumb span a){
         color:rgb(var(--white-color))
     }
     .has-featured-image :is(.breadcrumb span a:hover){

@@ -63,7 +63,7 @@ input {
     @apply text-base-100;
 
     &::placeholder {
-        font-size: 14px;
+        font-size: inherit;
         @apply text-base-40 ;
     }
 }
