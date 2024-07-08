@@ -233,19 +233,19 @@
                         </div>
                     </div>
                 @endforeach
+                @if ($bankDetails)
+                    <div class="max-w-[603px] mt-6 md:mt-10 w-full mx-auto   bg-[#F5F6F7]  p-8 rounded-xl ">
 
-                   <div class="max-w-[603px] mt-6 md:mt-10 w-full mx-auto   bg-[#F5F6F7]  p-8 rounded-xl ">
+                        <h3 class="text-lg mb-2">Bank Details:</h3>
+                        <div class="custom-account">
+                            {{-- @dd($bankDetails) --}}
+                            <div id="editorJsBankDetail"></div>
+                                <textarea type="hidden" id="blocksBankDetail" class="hidden" name="blocks"
+                                hidden>{!! $bankDetails !!}</textarea>
+                        </div>
 
-                    <h3 class="text-lg mb-2">Bank Details:</h3>
-                    <div class="custom-account">
-                           {{-- @dd($bankDetails) --}}
-                         <div id="editorJsBankDetail"></div>
-                            <textarea type="hidden" id="blocksBankDetail" class="hidden" name="blocks"
-                            hidden>{!! $bankDetails !!}</textarea>
                     </div>
-
-                </div>
-
+                @endif
             </div>
         </div>
     </div>

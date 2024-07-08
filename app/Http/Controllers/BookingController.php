@@ -102,7 +102,7 @@ class BookingController extends Controller
             $booking->subtotal    = $bookkeepings->sum("subtotal");
             $booking->discount    = $bookkeepings->sum("discount");
             $booking->amount      = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
-            if ($request["booking"]["mark_complete"]) {
+            if ( array_key_exists("mark_complete",$request["booking"])) {
                 $booking->paid_amount = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
                 $booking->incompletedPayment()->update(['status' => PaymentStatusType::COMPLETED]);
             }elseif($booking->completedPayment) {
