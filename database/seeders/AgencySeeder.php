@@ -33,8 +33,8 @@ class AgencySeeder extends Seeder
                         'first_name' => 'Travel',
                         'last_name' => 'Engine',
                         'slug' => 'travel-engine',
-                        'email' => 'codewing@gmail.com',
-                        'password' => Hash::make('password'),
+                        'email' => 'codewingtest@gmail.com',
+                        'password' => Hash::make('123password123'),
                         'email_verified_at' => now(),
                         'user_type' => 'travel_admin',
                         'is_active' => true
