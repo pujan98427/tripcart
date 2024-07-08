@@ -21,7 +21,7 @@ class SeoController extends Controller
         if ($seo) {
             return new SeoResource($seo);
         } else {
-            return ApiResponse::error([], 'SEO not found');
+            return ApiResponse::error([], 'SEO not available', 200);
         }
     }
 

@@ -128,8 +128,8 @@ const back = () => {
     />
 </template>
 <style>
-.tripTitle:empty:before {
-    content: "Add Tour title";
+.formTitle:empty:before {
+    content: "Add form Title";
     color: #7d89af;
 }
 </style>

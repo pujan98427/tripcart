@@ -22,7 +22,7 @@ class Activities extends ComponentBuilder
         $count = str_contains(data_get($userPageBlock, 'blockLayout.identifier'),'default')?6:8;
         $settings = $userPageBlock->settings;
 
-        $seoActivitySlug = $userPageBlock->user->seo->activity;
+        $seoActivitySlug = data_get($userPageBlock, 'user.seo.activity');
         $settings = json_decode((data_get($userPageBlock, 'settings', null)));
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
