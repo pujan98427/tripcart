@@ -36,7 +36,7 @@ const { showDeleteModal, fieldModal, formField, customForm, formFieldTypes } = s
             <div class="flex-1">
                 <Input
                     class="w-full"
-                    placeholder="Tour name"
+                    placeholder="Form name here ..."
                     type="string"
                     v-model="customForm.title"
                 />
