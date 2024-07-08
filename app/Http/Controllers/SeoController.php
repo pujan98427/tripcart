@@ -73,4 +73,9 @@ class SeoController extends Controller
 
         return ApiResponse::created("Updated successfully", 200);
     }
+
+    public function getReservedSeo()
+    {
+
+    }
 }

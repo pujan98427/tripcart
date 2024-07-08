@@ -23,6 +23,7 @@ import { useDebounceFn } from "@vueuse/core";
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { deleteMultiplePostCategory, deletePostCategory, getPostCategory } from "@/services/post";
+import PreviewSvg from "@/svgs/PreviewSvg.vue";
 
 const toast = createToaster();
 const postCategories = ref<Array<any>>([]);
@@ -249,7 +250,7 @@ function paginationData(pagination_param, page_no) {
                                         <th
                                             class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
-                                            URL
+                                            Slug
                                         </th>
 
                                         <th
@@ -393,7 +394,7 @@ function paginationData(pagination_param, page_no) {
                                                         class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                         :href="`${authStore.user.agency_domain}/category/${postCategory.slug}/`"
                                                     >
-                                                        <EyeSvg />
+                                                        <PreviewSvg />
                                                         <span
                                                             class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                         >
