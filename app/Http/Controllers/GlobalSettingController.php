@@ -13,13 +13,16 @@ class GlobalSettingController extends Controller
 {
     public function index() : JsonResponse
     {
-        $globalSetting = GlobalSetting::where("agency_id", userAgency('id'))->first();
-
-        if(!$globalSetting){
-            return ApiResponse::error([], 'Setting not found');
+        try{
+            $globalSetting = null;
+            $globalSettingData = GlobalSetting::where("agency_id", userAgency('id'))->first();
+            if ($globalSettingData){
+                $globalSetting = new GlobalSettingResource($globalSettingData);
+            }
+            return response()->json($globalSetting);
+        }catch (\Exception $e) {
+            return ApiResponse::error([], $e->getMessage(), 500);
         }
-
-        return response()->json(new GlobalSettingResource($globalSetting));
     }
 
     public function store(GlobalSettingRequest $request)
