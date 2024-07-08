@@ -74,6 +74,13 @@ class Search extends Component
             ])
         ])->filterByDomain()->first();
 
+        /*
+         * Set value for Destination filters
+         */
+        if (!blank(request('destination'))) {
+            $this->destinationSlug = request('destination');
+        }
+
         $this->navigations = $agency->navigationMenuProvider();
         $this->currency = $agency->currency;
 
@@ -199,16 +206,6 @@ class Search extends Component
         /*
          * Set values for filters
          */
-        if (!blank(request('destination'))) {
-            $destination = TripDestination::whereSlug(request('destination'))->first();
-            if ($destination){
-                if (data_get($destination, 'parent_id') === null) {
-                    $this->parentFilterDestinations[] = $destination->id;
-                } else {
-                    $this->filterDestinations[] = $destination->id;
-                }
-            }
-        }
         if (!blank(request('activity'))) {
             $activity = TripActivity::whereSlug(request('activity'))->first();
             if ($activity) {
@@ -255,7 +252,9 @@ class Search extends Component
                 foreach ($parentFilters as $parentFilterId) {
                     $filters[] = $parentFilterId;
                     $parentDestination = TripDestination::with('childDestinations')->where('agency_id', agency()->id)->whereId($parentFilterId)->first();
-                    $filters = array_merge($filters, $parentDestination->childDestinations->pluck('id')->toArray());
+                    if ($parentDestination){
+                        $filters = array_merge($filters, $parentDestination->childDestinations->pluck('id')->toArray());
+                    }
                     $filters = array_unique($filters);
                 }
 

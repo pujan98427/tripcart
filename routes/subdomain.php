@@ -41,10 +41,10 @@ Route::group(['middleware' => ['sub-domain', 'redirection']], function () {
         if (!app()->runningInConsole()) {
             $seo = Seo::filterByAgency()->first();
             $seoTrip = data_get($seo, 'trip');
-            $seoDestination = data_get($seo, 'destination');;
-            $seoActivity = data_get($seo, 'activity');;
-            $seoCategory = data_get($seo, 'post_category');;
-            $seoPost = data_get($seo, 'post');;
+            $seoDestination = data_get($seo, 'destination');
+            $seoActivity = data_get($seo, 'activity');
+            $seoCategory = data_get($seo, 'post_category');
+            $seoPost = data_get($seo, 'post');
 
             $searchClass = "App\Livewire\Search";
 
