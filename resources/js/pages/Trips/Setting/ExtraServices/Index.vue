@@ -62,7 +62,7 @@ const deleteExtraService = async () => {
         showModal.value = false;
         toast.success("Deleted Successfully");
     }catch (error) {
-        toast.error("Error while deleting extra service");
+        toast.error("Error while deleting add-ons");
     }
 };
 
@@ -95,7 +95,7 @@ const cancelModal = () => {
                             <span>
                                 <AddSvg />
                             </span>
-                            Add New Add-ons
+                            Add New Add-on
                         </Button>
                     </div>
                     <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>
@@ -105,7 +105,7 @@ const cancelModal = () => {
                     <template v-else>
                         <EmptyCase
                             v-if="extraService.length < 1"
-                            title="You don't have any Extra Service yet"
+                            title="You don't have any Add-ons yet"
                         >
                         </EmptyCase>
                         <div
@@ -151,7 +151,7 @@ const cancelModal = () => {
                                             >
                                                     <img v-if="service.image"
                                                         :src="service.image"
-                                                        alt="extra services image"
+                                                        alt="add-on image"
                                                         class="w-10 h-10 object-cover rounded-lg"
                                                     />
 

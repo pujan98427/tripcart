@@ -9,6 +9,7 @@ use App\Http\Controllers\Blog\PageController as BlogPageController;
 use App\Http\Controllers\BookingController;
 use App\Http\Controllers\BrevoController;
 use App\Http\Controllers\CacheController;
+use App\Http\Controllers\CustomFormController;
 use App\Http\Controllers\DashboardController;
 use App\Http\Controllers\DifficultyController;
 use App\Http\Controllers\Email\EmailSequenceGlobalController;
@@ -108,7 +109,6 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('trips/{trip}/clone', [TripCloneController::class, 'clone'])->middleware('can:manage_tours');
     Route::get('get-durations', [TripController::class, 'getDurations']);
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
-    Route::apiResource('trips', TripController::class)->except('show')->middleware('can:manage_tours');
     Route::apiResource('extra-services', ExtraServiceController::class);
     Route::get('extra-services-parent', [ExtraServiceController::class, 'getExtraService']);
     Route::get('extra-services-with-items/{services}', [ExtraServiceController::class, 'getExtraServicesWithItems']);
@@ -121,7 +121,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('trip-extra-service/{trip}/{service}', [TripController::class, 'saveTripExtraService']);
     Route::post('clear-trip-extra-service/{trip}', [TripController::class, 'clearTripExtraService']);
     Route::post('trips/delete-selected-trips', [TripController::class, 'deleteSelectedTrips'])->middleware('can:manage_tours');
-    Route::apiResource('trips', TripController::class)->except('store')->middleware('can:manage_tours');
+    Route::apiResource('trips', TripController::class)->middleware('can:manage_tours');
 
     Route::get('get-seo', [SeoController::class, 'index']);
     Route::put('seo', [SeoController::class, 'update']);
@@ -307,6 +307,20 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/status', [FeatureController::class, 'updateStatus']);
         Route::post('/redirection/multi-delete', [FeatureRedirectionController::class, 'multiDelete']);
     });
+
+    Route::controller(CustomFormController::class)
+        ->prefix('custom-forms')
+        ->as('custom-forms.')
+        ->group(function () {
+            Route::get('/', 'index')->name('index');
+            Route::post('/', 'store')->name('store');
+            Route::get('/{slug}', 'show')->name('show');
+            Route::patch('/{slug}', 'update')->name('update');
+            Route::patch('/{slug}/clone', 'clone')->name('clone');
+            Route::delete('/selected', 'selectedDestroy')->name('selected.destroy');
+            Route::delete('/{slug}', 'destroy')->name('destroy');
+            Route::delete('/{form_slug}/fields/{field_slug}', 'destroyField')->name('destroy.field');
+        });
 });
 
 Route::get('oauth/google', [OAuthController::class, 'toGoogle']);

@@ -67,7 +67,7 @@ onBeforeMount(async() => {
                         <div class="flex flex-col tablet-md:flex-row gap-4">
                             <div class="basis-[248px]">
                                 <label class="text-sm font-semibold text-base-100 block" for="email_address">
-                                    Tour Highlight
+                                    Tour Highlights
                                 </label>
                             </div>
                             <div v-if="loadEditor" class="min-h-[230px] relative z-[100] rounded border w-full border-base-30">

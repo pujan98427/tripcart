@@ -26,7 +26,7 @@ class TestEmailFormatService
     {
         $user = User::select(['id', 'first_name', 'last_name', 'email', 'agency_id'])->where('id', $email->user_id)->first();
         //get email header and footer template
-        if ($emailSequenceGlobal = EmailSequenceGlobal::whereUserId($user->id)->where('agency_id', $user->agency_id)->first()) {
+        if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', $user->agency_id)->first()) {
             $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
         }else{
             $globalEmailSequence = null;

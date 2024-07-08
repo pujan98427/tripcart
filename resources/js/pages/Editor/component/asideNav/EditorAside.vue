@@ -250,30 +250,31 @@ const showHideRepeater = (feature_block) => {
 
 const addField = (block_name,blockindex=null,fieldindex=null) => {
     if(fieldindex && blockindex){
+        console.log(builderStore.activeTab.layout_settings[blockindex].fields[fieldindex]);
         builderStore.activeTab.layout_settings[blockindex].fields[fieldindex].features.push(
-            [
-                {
-                    type: "image_picker",
-                    name: "brand_logo",
-                    text: "Logo",
-                    value: null,
-                    classes: "my-2",
-                },
-                {
-                    type: "text",
-                    name: "brand_name",
-                    text: "Brand Name",
-                    value: null,
-                    classes: "my-2",
-                },
-                {
-                    type: "text",
-                    name: "brand_link",
-                    text: "Brand Link",
-                    value: null,
-                    classes: "my-2",
-                },
-            ]);
+        [
+            {
+                type: "image_picker",
+                name: "brand_logo",
+                text: "Recommendation Logo",
+                value: null,
+                classes: "my-2",
+            },
+            {
+                type: "text",
+                name: "brand_name",
+                text: "Brand Name",
+                value: null,
+                classes: "my-2",
+            },
+            {
+                type: "text",
+                name: "brand_link",
+                text: "Brand Link",
+                value: null,
+                classes: "my-2",
+            },
+        ]);
     }else{
         builderStore.activeTab.layout_settings.forEach((block) => {
             if (block.name == "repeator") {

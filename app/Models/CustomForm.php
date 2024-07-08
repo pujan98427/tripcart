@@ -1,0 +1,34 @@
+<?php
+
+namespace App\Models;
+
+use Illuminate\Database\Eloquent\Factories\HasFactory;
+use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\HasOne;
+
+class CustomForm extends Model
+{
+    use HasFactory;
+
+    protected $fillable = [
+        'agency_id',
+        'title',
+        'slug',
+        'is_active',
+    ];
+
+    public function Fields(): HasMany
+    {
+        return $this->hasMany(CustomFormField::class);
+    }
+    public function Settings(): HasOne
+    {
+        return $this->hasOne(CustomFormSetting::class);
+    }
+
+    public function scopeFilterByUserAgency($query)
+    {
+        return $query->where('agency_id', userAgency('id'));     
+    }
+}

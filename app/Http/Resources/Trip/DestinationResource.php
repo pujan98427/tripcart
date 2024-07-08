@@ -16,7 +16,7 @@ class DestinationResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        $firstGallery = $this->galleries()->first();
+        $firstGallery = $this->galleries->first();
         $this->childDestinations->loadCount('trips');
 
         return [

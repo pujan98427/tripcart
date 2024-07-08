@@ -26,7 +26,6 @@ const menuItems = shallowRef([
     { type: "ITEM", label: "Payment History", to: "/account/payment-history", },
     { type: "Header", label: "Misc Settings", icon: AccountSettingSvg },
     { type: "ITEM", label: "Custom Domain", to: "/account/custom-domain", },
-    { type: "ITEM", label: "Translation", to: "/account/translation", },
     { type: "ITEM", label: "Usage", to: "/account/usage", },
     { type: "ITEM", label: "Cache Settings", to: "/account/cache-settings", },
 ]);
@@ -38,6 +37,7 @@ const checkActiveRoute = (item) => {
 async function initData() {
     await accountStore.dispatchGetCountries();
     await accountStore.dispatchGetTimezones();
+    await accountStore.dispatchGetAgencyProfile();
 }
 
 onMounted(() => {

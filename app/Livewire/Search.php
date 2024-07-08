@@ -146,7 +146,7 @@ class Search extends Component
         }
 
 
-        $this->destinations = TripDestination::whereUserId($agency->user->id)
+        $this->destinations = TripDestination::query()
             ->where('agency_id', $agency->id)
             ->where('parent_id', null)
             ->with(
@@ -164,7 +164,7 @@ class Search extends Component
             ->get()
             ->sortByDesc('created_by');
 
-        $this->durations = Trip::whereUserId($agency->user->id)
+        $this->durations = Trip::query()
             ->where('agency_id', $agency->id)
             ->where('duration_value_day', '<>', null)
             ->where('is_published', true)
@@ -176,13 +176,15 @@ class Search extends Component
         if ($this->durations->isEmpty()) {
             $this->durations = collect([5]);
         }
-        $this->activities = TripActivity::whereUserId($agency->user->id)->where('agency_id', agency()->id)->withCount(['trips'=>function($builder){
-            $builder->where('is_published',true);
-        }])->get();
 
-        $this->difficultyLevels = DifficultyLevel::whereUserId($agency->user->id)->where('agency_id', agency()->id)->withCount(['trips'=>function($builder){
-            $builder->where('is_published',true);
-        }])->get();
+        $this->activities = TripActivity::where('agency_id', agency()->id)->withCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }])->get();
+
+        $this->difficultyLevels = DifficultyLevel::where('agency_id', agency()->id)->withCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }])->get();
+
         $prices = TripPrice::whereHas(
             'Trip',
             function ($query) use ($agency) {
@@ -244,7 +246,7 @@ class Search extends Component
     {
         return Trip::query()
             ->with(['destinations', 'activities', 'difficultyLevel', 'defaultPrice', 'galleries'])
-            ->where('agency_id', agency()->id)
+            ->where('agency_id', agency('id'))
             ->where('is_published', true)
             ->where('initial_factory', false)
             ->when(!empty($this->filterDestinations) || !empty($this->parentFilterDestinations), function ($query) {

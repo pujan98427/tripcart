@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace App\Http\Resources\PaymentGateway;
 
+use App\Enums\PaymentGatewayType;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Crypt;
@@ -25,11 +26,16 @@ class PaymentGatewayResource extends JsonResource
             'is_active' => $this->is_active,
             'credential_fields' => $this->credentialFields->map(function ($credentialField) {
                 $credential = optional($credentialField->credential);
+                if($this->type->value==PaymentGatewayType::BANK_TRANSFER->value){
+                    $credentialValue = $credential->value?json_decode($credential->value):[];
+                }else{
+                    $credentialValue = $credential->value?Crypt::decryptString($credential->value):'';
+                }
                 return [
                     'field_name' => $credentialField->field_name,
                     'key_type' => $credentialField->key_type,
                     'label' => $credentialField->label,
-                    'credential' => $credential->value ? Crypt::decryptString($credential->value) : '',
+                    'credential' => $credentialValue,
                 ];
             })
         ];
