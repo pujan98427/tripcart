@@ -24,12 +24,13 @@ use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Notification;
 use Illuminate\View\View;
+use App\Services\UserPaymentGatewayCredential\UserPaymentGatewayCredentialService;
 
 class PaymentController extends Controller
 {
     use AgencyHomePage;
 
-    public function __construct(private readonly PaymentService $paymentService)
+    public function __construct(private readonly PaymentService $paymentService, private readonly UserPaymentGatewayCredentialService $credentialService,)
     {
     }
 
@@ -77,9 +78,6 @@ class PaymentController extends Controller
         $booking = Booking::with(['travellers', 'bookkeepings' => fn($query) => $query->with('accountable')])
             ->where('id', $paymentDetail->booking_id)
             ->first();
-<<<<<<< Updated upstream
-
-=======
         $bankDetails = null;
         if ($paymentDetail->paymentGateway->name=='Bank Transfer') {
             $paymentGateways = $this->credentialService->getPaymentGateways();
@@ -89,7 +87,6 @@ class PaymentController extends Controller
                 $bankDetails = $credential_data && $credential_data->value ? Crypt::decryptString($credential_data->value) : '';
             }
         }
->>>>>>> Stashed changes
         $travellerSumAmount = 0;
         $extraServiceSumAmount = 0;
         $booking->bookkeepings->each(function (Bookkeeping $b) use (&$travellerSumAmount, &$extraServiceSumAmount) {
