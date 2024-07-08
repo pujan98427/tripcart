@@ -228,8 +228,8 @@
                     </span>
                     <select id="" class="w-full sass-ui openInput pl-2" name="" aria-label="pricing" onchange="setPrice(event)">
                         <option>Budget</option>
-                        <option value="200"> Below $200 </option>
-                        <option value="200">  $200 </option>
+                        <option value="[0,200]"> Below $200 </option>
+                        <option value="[200,0]"> Above $200 </option>
                     </select>
                 </div>
                 <div
@@ -259,14 +259,16 @@
                         onchange="setDuration(event)"
                     >
                         <option value="">Duration</option>
-                        <option value="2">2 Days</option>
-                        <option value="6">6 Days</option>
+                        <option value="[0,2]">2 Days</option>
+                        <option value="[0,6]">6 Days</option>
+                        <option value="[0,8]">8 Days</option>
+                        <option value="[0,10]">10 Days</option>
                     </select>
                 </div>
                 <div class="flex items-center basis-[57px]">
                     <a id="searchButton"
-                        class="flex justify-center items-center p-[17px] w-full md:w-auto bg-gradient-custom rounded-lg"
-                        href="{{ isset($userSeo["trip"]) ? "/" . $userSeo["trip"] . '?destination=' : '/' }}" aria-label="link"
+                       class="flex justify-center items-center p-[17px] w-full md:w-auto bg-gradient-custom rounded-lg"
+                       href="{{ isset($userSeo["trip"]) ? "/" . $userSeo["trip"] . '?destination=' : '/' }}" aria-label="link"
                     >
                         <svg
                             fill="none"
@@ -291,8 +293,12 @@
 </section>
 
 <script>
-    let filterDestination = "";
-    let filterActivity = "";
+    let filterDestination = null;
+    let filterActivity = null;
+    let minPrice = null;
+    let maxPrice = null;
+    let startDuration = null;
+    let endDuration = null;
     function setDestination(e){
         filterDestination = e.target.value;
         generateUrl();
@@ -302,15 +308,39 @@
         generateUrl();
     }
     function setPrice(e){
-        alert(e.target.value)
+        let selectedPrice = JSON.parse(e.target.value);
+        minPrice = selectedPrice[0];
+        maxPrice = selectedPrice[1];
         generateUrl();
     }
     function setDuration(e){
-        alert(e.target.value)
+        let selectedDuration = JSON.parse(e.target.value);
+        startDuration = selectedDuration[0];
+        endDuration = selectedDuration[1];
         generateUrl();
     }
     function generateUrl(){
-        let baseUrl = '<?php echo $userSeo["trip"]; ?>';
-        document.getElementById("searchButton").href = baseUrl + '?destination=' + filterDestination + '&activity=' + filterActivity + '&maxPrice=50';
+        let baseUrl = '<?php echo $userSeo["trip"]; ?>' + '?';
+        if(filterDestination !== null){
+            baseUrl += 'destination=' + filterDestination;
+        }
+        if(filterActivity !== null){
+            baseUrl += '&activity=' + filterActivity;
+        }
+        if(minPrice !== null){
+            baseUrl += '&minPrice=' + minPrice;
+        }
+        if(maxPrice !== null){
+            baseUrl += '&maxPrice=' + maxPrice;
+        }
+
+        if(startDuration !== null){
+            baseUrl += '&startDuration=' + startDuration;
+        }
+        if(endDuration !== null){
+            baseUrl += '&endDuration=' + endDuration;
+        }
+
+        document.getElementById("searchButton").href = baseUrl;
     }
 </script>

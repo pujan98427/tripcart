@@ -68,13 +68,6 @@ class Search extends Component
 
     public function mount(): void
     {
-        $this->destinationSlug = request('destination');
-        $this->activitySlug = request('activity');
-        $this->minPrice = request('minPrice');
-        $this->maxPrice = request('maxPrice');
-        $this->filterStartDuration = request('startDuration');
-        $this->filterEndDuration = request('endDuration');
-
         $agency = Agency::with([
             'user', 'user.Seo', 'defaultOfManyMenu' => fn ($q) => $q->with([
                 'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
@@ -92,7 +85,7 @@ class Search extends Component
 
         if (!empty($this->destinationSlug)) {
             $destination = TripDestination::query()
-            ->with(["seoSetting","seoSocialSetting.galleries"])
+                ->with(["seoSetting","seoSocialSetting.galleries"])
                 ->where(
                     [
                         'slug' => $this->destinationSlug,
@@ -102,7 +95,7 @@ class Search extends Component
                 ->select('id', 'name', 'slug', 'description', 'parent_id')
                 ->first();
 
-            if ($destination->parent_id === null) {
+            if (data_get($destination, 'parent_id') === null) {
                 $this->parentFilterDestinations[] = $destination->id;
             } else {
                 $this->filterDestinations[] = $destination->id;
@@ -184,27 +177,56 @@ class Search extends Component
             $this->durations = collect([5]);
         }
         $this->activities = TripActivity::whereUserId($agency->user->id)->where('agency_id', agency()->id)->withCount(['trips'=>function($builder){
-                $builder->where('is_published',true);
-            }])->get();
+            $builder->where('is_published',true);
+        }])->get();
 
         $this->difficultyLevels = DifficultyLevel::whereUserId($agency->user->id)->where('agency_id', agency()->id)->withCount(['trips'=>function($builder){
-                $builder->where('is_published',true);
-            }])->get();
-
+            $builder->where('is_published',true);
+        }])->get();
         $prices = TripPrice::whereHas(
             'Trip',
             function ($query) use ($agency) {
-                $query->whereUserId($agency->user->id);
+                $query->whereAgencyId($agency->id);
                 $query->where('is_published', true);
             }
-
         )
             ->selectRaw('MAX(selling_price) AS maxPrice, MIN(selling_price) AS minPrice')
             ->where('is_default', true)
             ->first();
 
-        $this->minPrice = $prices->minPrice;
-        $this->maxPrice = $prices->maxPrice?:100;
+        /*
+         * Set values for filters
+         */
+        if (!blank(request('destination'))) {
+            $destination = TripDestination::whereSlug(request('destination'))->first();
+            if ($destination){
+                if (data_get($destination, 'parent_id') === null) {
+                    $this->parentFilterDestinations[] = $destination->id;
+                } else {
+                    $this->filterDestinations[] = $destination->id;
+                }
+            }
+        }
+        if (!blank(request('activity'))) {
+            $activity = TripActivity::whereSlug(request('activity'))->first();
+            if ($activity) {
+                $this->filterActivities = [$activity->id];
+            }
+        }
+
+        if (!blank(request('startDuration')) AND request('endDuration')){
+            $this->filterStartDuration = request('startDuration');
+            $this->filterEndDuration = request('endDuration');
+            $this->filterDurations = [$this->filterStartDuration, $this->filterEndDuration];
+        }
+
+        $this->minPrice = (!blank(request('minPrice')) OR request('minPrice') != 0) ? request('minPrice') : $prices->minPrice;
+        $this->maxPrice = (blank(request('maxPrice')) OR request('maxPrice') == 0) ? $prices->maxPrice : request('maxPrice');
+
+        // Swap value if minPrice is greater than maxPrice
+        if ($this->minPrice > $this->maxPrice) {
+            list($this->minPrice, $this->maxPrice) = array($this->maxPrice, $this->minPrice);
+        }
     }
 
     private function setDefaultTitle(): void
@@ -267,8 +289,8 @@ class Search extends Component
     public function hydrate()
     {
         $this->destinations->loadCount(['trips'=>function($builder){
-                $builder->where('is_published',true);
-            }]);
+            $builder->where('is_published',true);
+        }]);
         foreach ($this->destinations as $destination) {
             $destination->childDestinations->loadCount(['trips'=>function($builder){
                 $builder->where('is_published',true);
@@ -276,12 +298,12 @@ class Search extends Component
         }
 
         $this->activities->loadCount(['trips'=>function($builder){
-                $builder->where('is_published',true);
-            }]);
+            $builder->where('is_published',true);
+        }]);
 
         $this->difficultyLevels->loadCount(['trips'=>function($builder){
-                $builder->where('is_published',true);
-            }]);
+            $builder->where('is_published',true);
+        }]);
     }
 
     public function updated()
