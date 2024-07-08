@@ -41,6 +41,7 @@ class Booking extends Model
             ->send($bookings)
             ->through([
                 \App\QueryFilters\SearchBooking::class,
+                \App\QueryFilters\SortBy::class,
             ])
             ->thenReturn()->paginate(request()->input('perpage', 10));
     }

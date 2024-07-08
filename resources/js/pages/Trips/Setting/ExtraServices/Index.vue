@@ -95,7 +95,7 @@ const cancelModal = () => {
                             <span>
                                 <AddSvg />
                             </span>
-                            Add New Add-ons
+                            Add New Add-on
                         </Button>
                     </div>
                     <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>

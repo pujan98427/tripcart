@@ -4,6 +4,7 @@ declare(strict_types = 1);
 
 namespace App\Http\Controllers\Frontend;
 
+use App\Enums\PaymentGatewayType;
 use App\Http\Controllers\Controller;
 use App\Jobs\Email\ProcessSequenceEntriesJob;
 use App\Models\Agency;
@@ -76,7 +77,19 @@ class PaymentController extends Controller
         $booking = Booking::with(['travellers', 'bookkeepings' => fn($query) => $query->with('accountable')])
             ->where('id', $paymentDetail->booking_id)
             ->first();
+<<<<<<< Updated upstream
 
+=======
+        $bankDetails = null;
+        if ($paymentDetail->paymentGateway->name=='Bank Transfer') {
+            $paymentGateways = $this->credentialService->getPaymentGateways();
+            $paymentGateway = $paymentGateways->where('type',PaymentGatewayType::BANK_TRANSFER->value)->first();
+            if($paymentGateway){
+                $credential_data = $paymentGateway->userCredentials->first();
+                $bankDetails = $credential_data && $credential_data->value ? Crypt::decryptString($credential_data->value) : '';
+            }
+        }
+>>>>>>> Stashed changes
         $travellerSumAmount = 0;
         $extraServiceSumAmount = 0;
         $booking->bookkeepings->each(function (Bookkeeping $b) use (&$travellerSumAmount, &$extraServiceSumAmount) {
