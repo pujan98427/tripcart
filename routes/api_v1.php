@@ -259,6 +259,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('delete-blog-page-image', [BlogPageController::class, 'deleteBlogPageImage'])->middleware('can:manage_pages');
     Route::post('blog-page/clone', [BlogPageController::class, 'clone'])->middleware('can:manage_pages');
     Route::post('blog-page/get-parent-data', [BlogPageController::class, 'getParentData'])->middleware('can:manage_pages');
+    Route::post('blog-page/get-custom-form', [BlogPageController::class, 'getCustomForm'])->middleware('can:manage_pages');
     Route::apiResource('/blog-pages', BlogPageController::class)->middleware('can:manage_pages');
 
 

@@ -6,6 +6,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Blog\PageRequest;
 use App\Http\Resources\Blog\PageResource;
 use App\Models\BlogPage;
+use App\Models\CustomForm;
 use App\Models\Galleryable;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
@@ -164,9 +165,36 @@ class PageController extends Controller
             $pagesQuery->where("slug", "!=", $request["slug"]);
         }
 
+        $customForms = CustomForm::query()
+            ->select(['id', 'title', 'slug'])
+            ->where('agency_id', userAgency('id'))
+            ->whereIsActive(true)
+            ->latest()
+            ->get();
+
         return ApiResponse::success([
             'pages'         => $pagesQuery->get(),
+            'customForms'   => $customForms,
             'fileUploadUrl' => url("/"),
+        ], 'Fetched successfully');
+    }
+
+    public function getCustomForm(Request $request)
+    {
+        $customFormFields = CustomForm::query()
+            ->join('custom_form_fields as cff', 'custom_forms.id', '=', 'cff.custom_form_id')
+            ->select("cff.label", "cff.type", "cff.slug", "cff.options", "cff.placeholder")
+            ->where('agency_id', userAgency('id'))
+            ->where('custom_forms.slug', $request->slug)
+            ->get();
+
+        $customFormFields->map(function ($field) {
+            $field->options = json_decode($field->options);
+            return $field;
+        });
+
+        return ApiResponse::success([
+            'customFormFields' => $customFormFields,
         ], 'Fetched successfully');
     }
 }

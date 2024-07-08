@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests\Post;
 
+use App\Rules\UniqueSlug;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class PostRequest extends FormRequest
 {
@@ -24,9 +24,7 @@ class PostRequest extends FormRequest
     {
         return [
             'title'            => ['required', 'string', 'max:255'],
-            'slug'             => ['required', 'string', 'max:255', Rule::unique("posts")
-                ->where("user_id", auth()->id())
-                ->ignore($this->post, 'slug')],
+            'slug'             => ['required', 'string', 'max:255', new UniqueSlug( 'posts', $this->post ?? null, 'slug')],
             'status'           => ['required', 'boolean'],
             'published'        => ['required', 'boolean'],
             'description'      => ['nullable', 'string'],

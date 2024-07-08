@@ -2,7 +2,9 @@
 @section("title")
     Page
 @endsection
-
+@section('meta')
+    @include('frontend.partials.meta-headers')
+@endsection
 <style>
     :root {
         --section-spacing: 40px 0 0 0;
