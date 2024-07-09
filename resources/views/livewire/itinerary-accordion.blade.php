@@ -1,7 +1,7 @@
 <div class="">
     @if ($title)
         <div
-            class="flex justify-between items-center gap-4 cursor-pointer"
+            class="flex justify-between items-center itinerary-accordion-toggle gap-4 cursor-pointer"
             wire:click="$toggle('activeAccordion')"
         >
             <h3
@@ -18,7 +18,7 @@
         </div>
 
         @if ($activeAccordion)
-            <div class="transition-all duration-300 ease-in-out">
+            <div class="transition-all duration-300 ease-in-out itinerary-accordion-content">
                 <div class="mt-6 md:pr-8">
                     <div class="space-y-6">
                         <div class="editor-content">
