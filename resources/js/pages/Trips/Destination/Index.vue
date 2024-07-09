@@ -5,7 +5,6 @@ import Header from "@/components/Header.vue";
 import MultiDelete from "@/components/MultiDelete.vue";
 import Pagination from "@/components/Pagination.vue";
 import TableLoader from "@/components/TableLoader.vue";
-import EditorjsRender from "@/editorjs/EditorjsRender.vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
@@ -32,7 +31,6 @@ import { getSeoData } from "@/services/seo";
 import Modal from "@/components/Modal.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import Input from "@/components/Input.vue";
-import EyeSvg from "@/svgs/EyeSvg.vue";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 
 const toast = createToaster();
@@ -325,10 +323,6 @@ function saveSetting() {
       validationErrors.value = error.response.data.errors;
     });
 }
-
-const saveNote = (note) => {
-  seoData.value.detail_description = note;
-};
 </script>
 
 <template>
@@ -430,7 +424,7 @@ const saveNote = (note) => {
                   <th
                     class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
                   >
-                    Trip
+                    Tours
                   </th>
                   <th
                     class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
@@ -519,7 +513,7 @@ const saveNote = (note) => {
                                                         destination.parent_id
                                                           ? "-"
                                                           : ""
-                                                      }}{{ destination.name }}
+                                                      }} {{ destination.name }}
                                                     </router-link>
                                                 </span>
                                                 </div>
@@ -527,24 +521,7 @@ const saveNote = (note) => {
 
                     <td class="px-6 py-4 text-sm text-base-70 w-[200px] md:w-[400px]">
                                                 <span class="line-clamp-2">
-                                                    <editorjs-render
-                                                      v-if="
-                                                            destination.description &&
-                                                            destination
-                                                                .description
-                                                                .blocks &&
-                                                            destination
-                                                                .description
-                                                                .blocks.length >
-                                                                0
-                                                        "
-                                                      :blocks="[
-                                                            destination
-                                                                .description
-                                                                .blocks[0],
-                                                        ]"
-                                                    />
-                                                  <!-- {{ destination.description }} -->
+                                                  {{ destination.description }}
                                                 </span>
                     </td>
 
@@ -564,7 +541,7 @@ const saveNote = (note) => {
                     >
                                                 <span class="space-x-4">
                                                     <a
-                                                    :href="`${authStore.user.agency_domain}/${seoData.destination ?? ''}/${destination.slug}`"
+                                                    :href="`${authStore.user.agency_domain}/${seoData.destination ?? ''}/${destination.slug}/`"
                                                     target="_blank"
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                                   >

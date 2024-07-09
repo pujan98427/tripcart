@@ -19,7 +19,7 @@
     $nitroVerify = issetVal($seoMataHeaders["nitro_verify"] ?? "");
     $description = issetVal($seoMataHeaders["description"] ?? "");
     $keywords = issetVal($seoMataHeaders["keywords"] ?? $title);
-    $canonical_url = issetVal($seoMataHeaders["canonical_url"] ?? url()->current());
+    $canonical_url = issetVal($seoMataHeaders["canonical_url"] ?? url()->current()).'/';
     $published_time = issetVal($seoMataHeaders["published_time"] ?? "");
     $updated_time = issetVal($seoMataHeaders["updated_time"] ?? "");
     $modified_time = issetVal($seoMataHeaders["modified_time"] ?? "");
