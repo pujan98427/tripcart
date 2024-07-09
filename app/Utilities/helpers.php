@@ -10,6 +10,22 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
+use Illuminate\Support\Facades\Crypt;
+
+if (!function_exists('encode')) {
+    function encode($value='')
+    {
+        $value = $value? $value : strtotime(now());
+        return Crypt::encryptString($value);
+    }
+}
+
+if (!function_exists('decode')) {
+    function decode($value='')
+    {
+        return Crypt::decryptString($value);
+    }
+}
 
 if (!function_exists('storageOrigin')) {
     function storageOrigin($origin = 'default', $userID = '')
@@ -25,6 +41,7 @@ if (!function_exists('storageOrigin')) {
                 } else {
                     $agencyID = agency('id');
                 }
+                $userID = encode($userID);
                 return "agency-$agencyID/user-$userID-$origin";
             });
         }
