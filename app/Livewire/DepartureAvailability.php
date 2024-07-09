@@ -14,15 +14,16 @@ class DepartureAvailability extends Component
     public $selectedIndex = 0;
     public $bookingCardClass = 'hidden';
     public $bookingButtonSelfClass = 'block';
+    public $isDataLoading = false;
     public $currency = '';
 
-    public function mount($dates, $currency, $groupDiscounts, $cutOfTime, $cutOfUnit): void
+    public function mount($dates, $currency, $groupDiscounts, $cutOfTime, $cutOfUnit)
     {
         $this->dates = $dates;
-        $this->$currency = $currency;
-        $this->$groupDiscounts = $groupDiscounts;
-        $this->$cutOfTime = $cutOfTime;
-        $this->$cutOfUnit = $cutOfUnit;
+        $this->currency = $currency;
+        $this->groupDiscounts = $groupDiscounts;
+        $this->cutOfTime = $cutOfTime;
+        $this->cutOfUnit = $cutOfUnit;
     }
 
     public function toggleHandler($index): void
