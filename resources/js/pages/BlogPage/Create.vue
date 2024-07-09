@@ -18,6 +18,7 @@ import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import NewPostEditor from "@/components/NewPostEditor.vue";
 import { useAccountStore } from "@/store/account.store.ts";
 import Modal from "@/components/Modal.vue";
+import RadioToggle from "@/components/RadioToggle.vue";
 
 const editTitle = ref(false);
 const slug = ref(null);
@@ -54,17 +55,18 @@ let editorImage = ref(null);
 const selectCustomForm = async (form) => {
   selectedCustomForm.value = form;
   customFormModal.value = false;
-  let customFormFields = [];
+  let customFormHtml = [];
   await Api()
     .post("blog-page/get-custom-form", { slug: form })
     .then((response: AxiosResponse) => {
-      customFormFields = response.data.data.customFormFields;
+      customFormHtml = response.data.data.customFormHtml;
     })
     .catch((error: AxiosError) => {
       // @ts-expect-error
       toast.error(error.response.data.message);
     });
-  addCustomForm.value.addCustomForm(customFormFields);
+  console.log(customFormHtml);
+  addCustomForm.value.addCustomForm(customFormHtml);
 }
 
 function toggleSeoModal() {
