@@ -30,19 +30,18 @@ const fileInput = ref(null);
 const store = useGalleryStore();
 
 const emits = defineEmits(["fileUploaded"]);
-const dropImagesGallery = ($event) => {
-    imageDrop($event);
-    uploadFilesInGallery();
-};
+// const dropImagesGallery = ($event) => {
+//     imageDrop($event);
+//     uploadFilesInGallery();
+// };
 
 function imageDrop(event) {
     const files = event.dataTransfer.files;
-
+    console.log("Files dropped", files);
     for (let i = 0; i < files.length; i++) {
-        if (["image/jpeg", "image/png", "image/jpg"].includes(files[i].type)) {
-            imageUrls.value.push(URL.createObjectURL(files[i]));
-            filesArray.value.push(files[i]);
-        }
+        imageUrls.value.push(URL.createObjectURL(files[i]));
+        filesArray.value.push(files[i]);
+        uploadFilesInGallery();
     }
 }
 
@@ -72,9 +71,9 @@ const uploadFilesInGallery = async () => {
         uploadErrors.value = [];
         uploadedImages.value = [];
         const requests = filesArray.value.map(async (file, index) => {
+            console.log("File size", file.size);
             if (file.size > 2097152) {
                 uploadErrors.value[index] = "File size too large. Max size is 2MB.";
-                return;
             }
             let cancelTokenSource = axios.CancelToken.source();
             cancelArray.value[index] = cancelTokenSource;
@@ -138,13 +137,13 @@ const previewImages = () => {
                 <input :disabled="uploadSubmitting" id="gallery-upload" ref="fileInput" type="file" name="gallery-upload" accept="image/*" style="display: none" :multiple="props.selectMultiple" @change="previewImagesGallery" />
 
                 <label for="gallery-upload" @dragover.prevent="() => {}"
-                       @dragleave.prevent="() => {}" @drop.prevent="dropImagesGallery($event)">
+                       @dragleave.prevent="() => {}" @drop.prevent="imageDrop($event)">
                     <div  class="rounded-lg py-6 py-14 cursor-pointer text-center border border-base-30 w-full">
                         <span v-if="uploadSubmitting" class="inline-block text-center text-primary-100"><SpinnerSvg1/></span>
                         <span v-else class="inline-block text-center text-primary-100"><UploadSvg /></span>
                         <p class="text-sm mt-3">
                             <span class="font-semibold text-primary-100">Click to upload</span>
-                            or drag and drop 
+                            or drag and drop
                         </p>
                         <p class="text-xs mt-1">PNG, JPG, WEBP, Max upload size 2MB.</p>
                     </div>
@@ -155,35 +154,35 @@ const previewImages = () => {
                 <ul class="mt-4 space-y-6">
                     <template v-for="(url, index) in imageUrls" :key="url">
                         <li  class="relative flex items-center gap-9" :class="cancelArray[index] == null ? 'hidden':''" >
-                                <figure class="w-12 h-12">
-                                    <img v-lazy="{ src: url}" alt="Preview" class="rounded-full aspect-[1] object-cover text-sm"/>
-                                </figure>
-                                <div class="flex-1">
-                                    <div class="flex mb-2">
-                                        <p v-if="filesArray[index]" class="text-sm text-gray-500 font-semibold flex-1" :title="filesArray[index].name">
-                                            {{filesArray[index].name.substring(0,65)}}
-                                            <span class="ml-2">{{formatBytes(filesArray[index].size)}}</span>
-                                        </p>
-                                        <CheckedSvg v-if="progressArray[index] === 100 && !uploadErrors[index]" class="ml-2 text-green-700"/>
-                                        <button v-else  class="text-alert-red hover:alert-red/90" @click.prevent="cancelUpload(index)">
-                                            <CrossSvg />
-                                        </button>
-                                    </div>
-                                    <div class="bg-gray-300 rounded-full w-full h-2.5">
-                                        <div
-                                            :class="progressArray[index] === 100  ? uploadErrors[index]  ? 'bg-alert-red' : 'bg-alert-green' : 'bg-primary-100'"
-                                            :style="progressArray[index] ? `width: calc((${progressArray[index]}% / 100)* 100);` : 'width: 0%'"
-                                            class="h-full rounded-full  flex items-center relative ">
-                                            <span class="absolute text-xs right-0.5 bg-white w-2 h-2 rounded-full"></span>
-                                        </div>
-                                    </div>
-                                    <p class="text-sm text-gray-500 font-semibold flex-1 mt-2">
-                                        <span v-if="canceledIndex.includes(index)" class="text-red-500">Canceled</span>
-                                        <span v-else-if="uploadErrors[index]" class="text-red-500">{{ uploadErrors[index] }}</span>
-                                        <span v-else class="inline-flex">{{ progressArray[index] ?? 0 }}% done</span>
+                            <figure class="w-12 h-12">
+                                <img v-lazy="{ src: url}" alt="Preview" class="rounded-full aspect-[1] object-cover text-sm"/>
+                            </figure>
+                            <div class="flex-1">
+                                <div class="flex mb-2">
+                                    <p v-if="filesArray[index]" class="text-sm text-gray-500 font-semibold flex-1" :title="filesArray[index].name">
+                                        {{filesArray[index].name.substring(0,65)}}
+                                        <span class="ml-2">{{formatBytes(filesArray[index].size)}}</span>
                                     </p>
+                                    <CheckedSvg v-if="progressArray[index] === 100 && !uploadErrors[index]" class="ml-2 text-green-700"/>
+                                    <button v-else  class="text-alert-red hover:alert-red/90" @click.prevent="cancelUpload(index)">
+                                        <CrossSvg />
+                                    </button>
                                 </div>
-                          
+                                <div class="bg-gray-300 rounded-full w-full h-2.5">
+                                    <div
+                                        :class="progressArray[index] === 100  ? uploadErrors[index]  ? 'bg-alert-red' : 'bg-alert-green' : 'bg-primary-100'"
+                                        :style="progressArray[index] ? `width: calc((${progressArray[index]}% / 100)* 100);` : 'width: 0%'"
+                                        class="h-full rounded-full  flex items-center relative ">
+                                        <span class="absolute text-xs right-0.5 bg-white w-2 h-2 rounded-full"></span>
+                                    </div>
+                                </div>
+                                <p class="text-sm text-gray-500 font-semibold flex-1 mt-2">
+                                    <span v-if="canceledIndex.includes(index)" class="text-red-500">Canceled</span>
+                                    <span v-else-if="uploadErrors[index]" class="text-red-500">{{ uploadErrors[index] }}</span>
+                                    <span v-else class="inline-flex">{{ progressArray[index] ?? 0 }}% done</span>
+                                </p>
+                            </div>
+
                         </li>
                     </template>
                 </ul>
