@@ -13,19 +13,50 @@ use Stripe\Stripe;
 use Illuminate\Support\Facades\Crypt;
 
 if (!function_exists('encode')) {
-    function encode($value='')
+    function encode($data='')
     {
-        $value = $value? $value : strtotime(now());
-        return Crypt::encryptString($value);
+        // Remove special characters and symbols from $data
+        $data = preg_replace('/[^\p{L}\p{N}\s]/u', '', $data);
+        $data = $data ? $data : strtotime('now');  // If $data is empty, use current timestamp
+        $key = hash('sha256', 'tripcart', true);   // Generate a 256-bit key using SHA-256
+        $iv = openssl_random_pseudo_bytes(openssl_cipher_iv_length('aes-256-cbc'));  // Generate an initialization vector (IV)
+        $encrypted = openssl_encrypt($data, 'aes-256-cbc', $key, 0, $iv);  // Encrypt data using AES-256-CBC
+        $encoded_data = base64_encode($encrypted . '::' . $iv);  // Base64 encode encrypted data and IV
+        // Remove '=' characters from base64 encoding (if any)
+        $encoded_data = rtrim($encoded_data, '=');
+        // Replace '/' with '_' and '+' with '-'
+        $encoded_data = str_replace('/', '_', $encoded_data);
+        $encoded_data = str_replace('+', '-', $encoded_data);
+        return $encoded_data;  // Return the encoded and sanitized data
     }
 }
 
+
 if (!function_exists('decode')) {
-    function decode($value='')
+    function decode($data='')
     {
-        return Crypt::decryptString($value);
+        // Replace '_' with '/' and '-' with '+'
+        $data = str_replace('_', '/', $data);
+        $data = str_replace('-', '+', $data);
+        // Add '=' padding if necessary for base64 decoding
+        $padding = strlen($data) % 4;
+        if ($padding) {
+            $data .= str_repeat('=', 4 - $padding);
+        }
+        $decoded_data = base64_decode($data);  // Decode the base64 encoded input data
+        if ($decoded_data === false) {
+            return '';  // Return empty string if decoding fails
+        }
+        list($encrypted_data, $iv) = explode('::', $decoded_data, 2);  // Split the data into encrypted data and IV
+        $key = hash('sha256', 'tripcart', true);   // Generate the same key using SHA-256
+        $decrypted = openssl_decrypt($encrypted_data, 'aes-256-cbc', $key, 0, $iv);  // Decrypt using AES-256-CBC
+        // Remove special characters and symbols from decrypted data
+        $decrypted = preg_replace('/[^\p{L}\p{N}\s]/u', '', $decrypted);
+        return $decrypted;  // Return the decrypted data
     }
 }
+
+
 
 if (!function_exists('storageOrigin')) {
     function storageOrigin($origin = 'default', $userID = '')
@@ -41,8 +72,7 @@ if (!function_exists('storageOrigin')) {
                 } else {
                     $agencyID = agency('id');
                 }
-                // $userID = encode($userID);
-                return "agency-$agencyID/user-$userID-$origin";
+                return encode("agency$agencyID")."/".encode("user$userID$origin");
             });
         }
 //        if($user = User::find($userID)){
