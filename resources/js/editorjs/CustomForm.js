@@ -14,14 +14,14 @@ export default class ContactFrom {
         this.readOnly = config.readOnly;
         this.addForm = config.showCustomFormModal;
         this.data = {
-            html: data.html || "",
+            html: data.html || ""
         };
         this.wrapper = document.createElement("div");
     }
 
     render() {
         this.wrapper.classList.add("custom-form-wrapper");
-
+        this.wrapper.id = "custom-form-wrapper";
         if (this.data && this.data.html) {
             this._addForm(this.data.url, this.data.caption);
         } else {
@@ -44,13 +44,14 @@ export default class ContactFrom {
     }
 
     _addForm(html) {
-        console.log(html);
         this.wrapper.innerHTML = html;
     }
+
     save(blockContent) {
-        const html = blockContent.querySelector("#custom-form-html");
-        return Object.assign(this.data, {
-            html: html,
-        });
+        const customFormWrapper = blockContent.querySelector("#custom-form-wrapper");
+        const html = customFormWrapper ? customFormWrapper.innerHTML : "";
+        return {
+            html: html
+        };
     }
 }

@@ -1,6 +1,6 @@
 <script setup lang="ts">
 interface PropsInterface {
-    modelValue: string | object;
+    modelValue?: string | object;
     name?: string;
     value?: string;
     label?: string;

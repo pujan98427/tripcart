@@ -19,6 +19,7 @@ import NewPostEditor from "@/components/NewPostEditor.vue";
 import { useAccountStore } from "@/store/account.store.ts";
 import Modal from "@/components/Modal.vue";
 import RadioToggle from "@/components/RadioToggle.vue";
+import Button from "@/components/Button.vue";
 
 const editTitle = ref(false);
 const slug = ref(null);
@@ -65,7 +66,6 @@ const selectCustomForm = async (form) => {
       // @ts-expect-error
       toast.error(error.response.data.message);
     });
-  console.log(customFormHtml);
   addCustomForm.value.addCustomForm(customFormHtml);
 }
 
@@ -1036,16 +1036,23 @@ function fileSelected(file) {
         />
         <Modal
           @addForm="addForm"
+          title="Select form"
           v-if="customFormModal"
+          :maxHeight="'min-h-[300px]'"
           @close-modal="closeModal"
         >
-          <div>
-            <div class="col-6" v-for="customForm in customForms">
-              <label for="">{{ customForm.title }}</label>
-              <input type="radio" name="customForm" :value="customForm.slug" v-model="selectedCustomForm" />
+          <div class="border-b border-base-30 my-6"></div>
+          <div class="">
+
+            <div class="space-y-6 pb-20 ">
+              <div class="flex items-center gap-2  " v-for="(customForm,index) in customForms">
+                <RadioToggle name="customForm" :label="customForm.title" :value="customForm.slug" @click="selectedCustomForm = customForm.slug"></RadioToggle>
+              </div>
             </div>
 
-            <button type="button" class="" @click="selectCustomForm(selectedCustomForm)">Select</button>
+            <div class="absolute bg-white text-right p-4 left-0 bottom-3 right-0">
+              <Button type="button" class="" @click="selectCustomForm(selectedCustomForm)">Select</Button>
+            </div>
           </div>
         </Modal>
         <div
