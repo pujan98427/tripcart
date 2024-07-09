@@ -358,7 +358,8 @@
                             @endif
                         </div>
                         <div class="mt-2 line-clamp-2">
-                            <x-single-editor-description :content="$description" />
+                        {{$description}}
+                            {{-- <x-single-editor-description :content="$description" /> --}}
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-20))] mt-6"></div>
                         <div class="flex gap-4 lg:hidden items-center justify-between py-4">
