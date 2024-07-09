@@ -161,6 +161,7 @@ watch( props, () => {
                 :site_tagline="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value?props.layout_settings[3].value:null"
                 :show_title="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:false"
                 :show_tagline="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value?props.layout_settings[5].value:false"
+                 :stickyMenu="true"
             />
         </div>
         <Navigation

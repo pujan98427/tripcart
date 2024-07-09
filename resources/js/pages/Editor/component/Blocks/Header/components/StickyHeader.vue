@@ -42,7 +42,7 @@ watch(
                 <div class="container-1320 mx-auto">
                     <nav
                         aria-label="Global"
-                        class="flex items-center justify-between py-2"
+                        class="flex items-center justify-between py-1"
                     >
                         <slot></slot>
                     </nav>

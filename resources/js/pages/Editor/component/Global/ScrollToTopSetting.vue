@@ -150,7 +150,7 @@ const defaultColors = [
                         v-model="setting.value"
                         :tooltips="false"
                         :min="3"
-                        :max="100"
+                        :max="setting.text=='Bottom Offset' ? 400:100"
                         :step="1"
                     ></Slider>
                     <div

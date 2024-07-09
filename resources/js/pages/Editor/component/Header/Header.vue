@@ -5,6 +5,7 @@ import HomeSvg from "@/svgs/HomeSvg.vue";
 import BlogSvg from "@/svgs/BlogSvg.vue";
 
 import { pascalCase } from "change-case";
+import PreviewSvg from "@/svgs/PreviewSvg.vue";
 
 export default {
     components: { HomeSvg, BlogSvg },
@@ -96,12 +97,12 @@ function changeToDefaut() {
             >
                 <ArrowLeftSvg />
             </button>
-            <h1 class="admin text-sm font-medium">Travelsaas</h1>
-            <span
+            <h1 class="admin text-sm font-medium">Trip Cart</h1>
+            <!-- don't remove this ,  <span
                 class="text-xs text-alert-green bg-alert-green/10 pl-5 pr-2 py-1 relative rounded-2xl before:content-[''] before:absolute before:left-2 before:top-2.5 before:w-1.5 before:h-1.5 before:bg-alert-green before:rounded-full"
             >
                 Customer
-            </span>
+            </span> -->
         </div>
         <div class="">
             <v-select
@@ -113,6 +114,7 @@ function changeToDefaut() {
                 label="name"
                 placeholder="Select page"
                 select-on-tab
+                :disabled="true"
             >
                 <template #option="option">
                     <span class="flex items-center gap-3"
@@ -129,7 +131,7 @@ function changeToDefaut() {
                 class="cursor-pointer relative group"
             >
                 <span class="inline-block mr-3.5 group-hover:text-primary-100">
-                    <EyeSvg />
+                    <PreviewSvg />
                 </span>
                 <span
                     class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
@@ -141,7 +143,7 @@ function changeToDefaut() {
                 </span>
             </a>
             <Button
-                class="admin py-[7px] px-6 group rounded-lg text-white border font-medium transition-all"
+                class="admin py-[11px] px-6 group rounded-lg text-white border font-medium transition-all"
                 @click="builderStore.saveUserBlockLayouts"
             >
                 Save

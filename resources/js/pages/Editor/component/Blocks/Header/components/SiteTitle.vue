@@ -9,6 +9,7 @@ interface PropsInterface {
     show_title: boolean;
     show_tagline: boolean;
     centered: boolean;
+    stickyMenu?:boolean;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -19,6 +20,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     show_title: false,
     show_tagline: false,
     centered: false,
+    stickyMenu:false
 });
 </script>
 <template>
@@ -33,6 +35,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
             <img
                 alt="Trip Cart Logo"
                 class="mx-auto "
+                :class="props.stickyMenu ? 'max-h-[50px]':''"
                 :src="props.site_logo"
             />
         </a>
