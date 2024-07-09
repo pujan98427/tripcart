@@ -118,13 +118,13 @@ class AgencyNavigationLinksService
 
     public function postCategories(string | null $category): array
     {
-        $links = [
-            [
-                'label' => 'Post Category List',
-                'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $category),
-                'gid' => ':id/category'
-            ]
-        ];
+//        $links = [
+//            [
+//                'label' => 'Post Category List',
+//                'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $category),
+//                'gid' => ':id/category'
+//            ]
+//        ];
         $postCategories = PostCategory::query()
             ->where('agency_id', userAgency('id'))
             ->where('status', 1)
@@ -144,13 +144,13 @@ class AgencyNavigationLinksService
 
     public function posts(string | null $post): array
     {
-        $links = [
-            [
-                'label' => 'Post List',
-                'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $post),
-                'gid' => ':id/post'
-            ]
-        ];
+//        $links = [
+//            [
+//                'label' => 'Post List',
+//                'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $post),
+//                'gid' => ':id/post'
+//            ]
+//        ];
 
         $posts = Post::query()
             ->where('agency_id', userAgency('id'))
