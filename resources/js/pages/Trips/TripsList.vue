@@ -11,7 +11,7 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { getSeoData } from "@/services/seo";
 import AddSvg from "@/svgs/AddSvg.vue";
-import EyeSvg from "@/svgs/EyeSvg.vue";
+import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import PlaceholderSvg from "@/svgs/PlaceholderSvg.vue";
@@ -389,7 +389,7 @@ const isAllChecked = computed(() => {
                                                             target="_blank"
                                                             class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                         >
-                                                            <EyeSvg />
+                                                            <PreviewSvg />
                                                             <span
                                                                 class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                             >
