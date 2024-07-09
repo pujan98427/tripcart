@@ -385,7 +385,7 @@ const deleteEmail = async () => {
                         </template>
                     </v-select>
                 </div>
-                <div class="flex-1">
+                <div class=" basis-[250px]">
                     <label
                         for="enable_breadcrumb"
                         class="text-sm font-semibold text-base-100"
@@ -405,7 +405,7 @@ const deleteEmail = async () => {
                         </template>
                     </v-select>
                 </div>
-                <div class="flex-1">
+                <div class=" basis-[250px]">
                     <v-select
                         :options="['Minute','Hour','Day','Week','Month']"
                         clearable
