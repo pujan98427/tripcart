@@ -18,6 +18,7 @@ import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import ValidationError from "@/components/ValidationError.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import Checkbox from "@/components/CheckBox.vue";
 
 const location = useRoute();
 const router = useRouter();
@@ -41,6 +42,8 @@ const booking = ref<Booking>({
         group_discounts: {}
     },
     note: "",
+    status: "",
+    mark_complete: false,
     date: {
         start: "",
         end: "",
@@ -82,6 +85,15 @@ const booking = ref<Booking>({
         paid: 0,
         due_amount: 0,
         updated: ""
+    },
+    incompletepayment: {
+        id: "",
+        status: "",
+        vendor: "",
+        total: 0,
+        paid: 0,
+        due_amount: 0,
+        updated: ""
     }
 });
 const loading = ref(false);
@@ -114,6 +126,8 @@ interface Booking {
     group_discounts: object;
   };
   note: string;
+  status: string;
+  mark_complete: boolean;
   date: {
     start: string;
     end: string;
@@ -148,6 +162,15 @@ interface Booking {
     }];
   };
   payment?: {
+    id: number | string;
+    status: string;
+    vendor: string;
+    total: number;
+    paid: number;
+    due_amount: number;
+    updated: string;
+  },
+  incompletepayment?: {
     id: number | string;
     status: string;
     vendor: string;
@@ -305,19 +328,17 @@ function goBack(): void {
       <section class="overflow-hidden pl-[298px]">
         <div class="max-w-[1200px]  p-8 bg-white ml-auto 2xl:mx-auto">
           <div class="flex items-center justify-between gap-4">
-            <h2 class="text-3xl">
-              <!-- <button
-                  class="group hover:text-primary-100"
-                  @click="goBack"
-              >
-                  <span
-                      class="inline-block text-base-50 group-hover:text-primary-100 mr-2"
-                      ><ArrowLeftSvg
-                  /></span>
-                  Booking #{{ location.params.slug }}
-              </button> -->
-              #{{ booking.booking_id }} - {{ booking.travelers.leader.name }}
-            </h2>
+            <div class="flex gap-4">
+                <h2 class="text-3xl">
+                #{{ booking.booking_id }} - {{ booking.travelers.leader.name }}
+                </h2>
+                <span
+                    v-if="booking.status == 'Pending'"
+                    class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize text-[#F79009] bg-[#FFF6EB]"
+                >
+                    {{ booking.status }}
+                </span>
+            </div>
             <div class="inline-flex gap-4">
               <Button :outline="true" @click="editable = true">Edit</Button>
               <Button @click="updateBooking" v-show="editable" class="inline-flex"><spinner-svg1 v-if="loading" class="mr-1 mt-0.5"/>Save</Button>
@@ -664,6 +685,7 @@ function goBack(): void {
 
                   <div
                     class="flex gap-4 md:gap-6 flex-col md:flex-row "
+                    v-if="booking.payment && booking.payment.id"
                   >
                     <div class="space-y-1.5 flex-1">
                       <label class="font-semibold"
@@ -690,6 +712,53 @@ function goBack(): void {
                         v-model="booking.payment.total"
                         readonly
                       />
+                    </div>
+                  </div>
+                  <div
+                    class="flex gap-4 md:gap-6 flex-col md:flex-row "
+                    v-if="booking.incompletepayment && booking.incompletepayment.id"
+                  >
+                    <div class="space-y-1.5 flex-1">
+                      <label class="font-semibold"
+                      >Payment Gateway
+                      </label
+                      >
+                      <Input
+                        placeholder="Stripe"
+                        type="text"
+                        class="min-h-[56px]"
+                        v-model="booking.incompletepayment.vendor"
+                        readonly
+                      />
+                    </div>
+                    <div class="space-y-1.5 flex-1">
+                      <label class="font-semibold"
+                      >Total Amount
+                      </label
+                      >
+                      <Input
+                        placeholder="$6000"
+                        type="number"
+                        class="min-h-[56px]"
+                        v-model="booking.incompletepayment.total"
+                        readonly
+                      />
+                    </div>
+                  </div>
+                  <div
+                    class="flex gap-4 md:gap-6 flex-col md:flex-row mt-6"
+                    v-if="booking.status == 'Pending' && editable"
+                  >
+                    <div class="space-y-1.5 flex-1">
+                        <span
+                            v-if="booking.status == 'Pending'"
+                            class="inline-block text-sm font-medium px-3 py-0.5 rounded-2xl capitalize text-[#F79009] bg-[#FFF6EB]"
+                        >
+                            {{ booking.status }}
+                        </span>
+                    </div>
+                    <div class="space-y-1.5 flex-1">
+                        <Checkbox label="Mark as Complete" v-model="booking.mark_complete" />
                     </div>
                   </div>
                   <div class="space-y-4 mt-12">
@@ -806,7 +875,7 @@ function goBack(): void {
                     >Total Price</strong
                     >
                     <strong class="flex-1 text-xl text-right">
-                      US$ {{ booking.payment.total }}</strong
+                      US$ {{ booking.payment.total?booking.payment.total:booking.incompletepayment.total }}</strong
                     >
                   </div>
                   <div class="border-b border-base-30 my-6"></div>

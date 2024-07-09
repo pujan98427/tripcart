@@ -117,8 +117,7 @@
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
-                            <div class="transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeDuration ? 'hide' : ''"
-                                 >
+                            <div class="transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeDuration ? 'hide' : ''">
                                 <div class="mt-4 ">
                                     <div class="">
                                         <div class="pr-[18px] pl-[7px]">
@@ -127,13 +126,10 @@
                                         <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
                                             <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
                                             <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
-
                                         </div>
                                     </div>
-
                                 </div>
                             </div>
-
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         <div  x-data="{ activePrice: false }">
@@ -151,7 +147,7 @@
                                         <div class="priceSlider" wire:ignore></div>
                                     </div>
                                     <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
-                                        <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[0] : 0 }}</span>
+                                        <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[0] : $minPrice }}</span>
                                         <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[1] : $maxPrice }}</span>
 
                                     </div>
@@ -835,7 +831,7 @@
                                                             </div>
                                                         </div>
                                                     @endif
-                                                  
+
 
                                                         <x-button class="mt-4 block py-2.5 text-center" link="true" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}">
                                                             View Details

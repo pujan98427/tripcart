@@ -2,8 +2,8 @@
 
 namespace App\Http\Requests\Trip;
 
+use App\Rules\UniqueSlug;
 use Illuminate\Foundation\Http\FormRequest;
-use Illuminate\Validation\Rule;
 
 class ActivityRequest extends FormRequest
 {
@@ -15,13 +15,11 @@ class ActivityRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'name' => ['required', 'string', 'max:255'],
-            'slug'             => ['sometimes', 'string', 'max:255', Rule::unique("trip_activities")
-                ->where("user_id", auth()->id())
-                ->ignore($this->activity, 'slug')],
+            'name'        => ['required', 'string', 'max:255'],
+            'slug'        => ['required', 'string', 'max:255', new UniqueSlug('trip_activities', $this->activity ?? null, 'slug')],
             'description' => ['nullable'],
-            'is_active' => ['boolean'],
-            'gallery_id' => ['nullable'],
+            'is_active'   => ['boolean'],
+            'gallery_id'  => ['nullable'],
         ];
     }
 }

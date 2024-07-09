@@ -27,7 +27,7 @@ class BankTransfer extends Payment
             $paymentData = [
                 'payment_gateway_id' => $paymentGateway->id,
                 'booking_id' => $this->booking->id,
-                'status' => PaymentStatusType::COMPLETED
+                'status' => PaymentStatusType::PENDING
             ];
 
             $payment = $this->paymentRepository->create($paymentData);

@@ -19,7 +19,7 @@ class Destinations extends ComponentBuilder
 
     public function renderPage(UserPageBlock $userPageBlock): string
     {
-        $count = str_contains($userPageBlock->blockLayout->identifier,'two')?4:3;
+        $count = str_contains(data_get($userPageBlock, 'blockLayout.identifier'),'two')?4:3;
         $settings = $userPageBlock->settings;
 
         $seoDestinationSlug = data_get($userPageBlock, 'user.seo.destination');
@@ -33,7 +33,7 @@ class Destinations extends ComponentBuilder
         else {
             $destinations = $this->destinationRepository->getDestinations($this->userId,$count);
         }
-        $pageToRender = $userPageBlock->blockLayout->identifier;
+        $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
         $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
         return Blade::render(
             'builder.' . $pageToRender,

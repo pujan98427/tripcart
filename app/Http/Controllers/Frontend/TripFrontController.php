@@ -63,12 +63,14 @@ class TripFrontController extends Controller
                 $faq_schemas = [];
                 if ($trip->faqs->count()) {
                     foreach ($trip->faqs as $faq) {
-                        $answer        = data_get(json_decode($faq->faqable->description, true)["blocks"], "0.data.text");
-                        $faq_schemas[] = [
-                            '@type'    => "Question",
-                            'question' => $faq->faqable->title,
-                            'answer'   => $answer,
-                        ];
+                        if($faq->faqable?->description){
+                            $answer        = data_get((json_decode($faq->faqable->description, true) ?? [])["blocks"], "0.data.text");
+                            $faq_schemas[] = [
+                                '@type'    => "Question",
+                                'question' => $faq->faqable->title,
+                                'answer'   => $answer,
+                            ];
+                        }
                     }
                 }
 

@@ -2,7 +2,9 @@
 @section("title")
     Page
 @endsection
-
+@section('meta')
+    @include('frontend.partials.meta-headers')
+@endsection
 <style>
     :root {
         --section-spacing: 40px 0 0 0;
@@ -17,7 +19,7 @@
         background: url(/images/background.png) lightgray 50% / cover no-repeat;
     }
 
-    .has-featured-image :is(.title,.breadcrumb span a){
+    .has-featured-image :is(.title,.breadcrumb-icon,.breadcrumb-icon,.breadcrumb span a){
         color:rgb(var(--white-color))
     }
     .has-featured-image :is(.breadcrumb span a:hover){
@@ -30,7 +32,7 @@
     </div>
     <div
         class="header-bg {{$page->featured_image ? 'has-featured-image' :''}} "
-        
+
     style="{{ $page->featured_image ? "background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.30) 100%),url( $page->featured_image );  " : "" }}
 "
 {{--        style="{{ $page->featured_image ? "background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.30) 100%)),url('$page->featured_image');" :''  }}"--}}
