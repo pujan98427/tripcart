@@ -133,7 +133,7 @@ class Search extends Component
                         'agency_id' => $agency->id,
                     ]
                 )
-                ->select('id', 'slug', 'name')
+                ->select('id', 'slug', 'name','description')
                 ->first();
 
             $this->filterActivities[] = $activity->id;
