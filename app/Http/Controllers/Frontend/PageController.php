@@ -77,7 +77,7 @@ class PageController extends Controller
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
 
         $page = BlogPage::query()
-            ->with(["parent:id,slug,title"])
+            ->with(["seoSetting", "seoSocialSetting.galleries","parent:id,slug,title"])
             ->whereSlug($slug)
             ->where('agency_id', $agency->id)
             ->wherePublished(true)
@@ -108,7 +108,13 @@ class PageController extends Controller
             $description          = json_decode($page->description, true);
             $page->blocks         = (is_array($description) && count($description)) ? $description["blocks"] : [];
             $page->featured_image = $page->galleries->count() ? GalleryService::getFullImagePathWithUser($page->galleries->first()->image, $agency->user_id) : null;
-
+            $seoMataHeaders = [];
+            $seoMataHeader  = $page->seoSetting;
+            if ($seoMataHeader) {
+                $seoMataHeader->socialSettings = $page->seoSocialSetting;
+                $mapper                        = new SeoMapper();
+                $seoMataHeaders                = $mapper->toArray($seoMataHeader);
+            }
             return view(
                 'frontend.pages.show',
                 [
@@ -117,11 +123,12 @@ class PageController extends Controller
                     'breadcrumb_settings' => $breadcrumb_settings,
                     'site_url'            => $site_url,
                     'navigations'         => $agency->navigationMenuProvider(),
+                    'seoMataHeaders'      => $seoMataHeaders,
                 ]
             );
         } else {
             $post = Post::query()
-                ->with(["author", "postCategories:id,title,slug"])
+                ->with(["seoSetting", "seoSocialSetting.galleries","author", "postCategories:id,title,slug"])
                 ->whereSlug($slug)
                 ->where('agency_id', $agency->id)
                 ->wherePublished(true)
