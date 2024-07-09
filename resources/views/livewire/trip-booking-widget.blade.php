@@ -45,9 +45,9 @@
     "highlight" => "",
     "index" => "",
 ])
-<div class=" rounded-[32px] px-6 py-8 border bg-[rgb(var(--white-color))]  border-[rgb(var(--base-color-20))] z-[1] shadow-6  relative top-3">
+<div class=" rounded-[32px] px-6 py-8 border bg-[rgb(var(--white-color))]  border-[rgb(var(--base-color-20))] z-[1] shadow-6  relative top-3 ">
     @if ($pricing['discount_percentage']>0)
-        <div class="absolute h-[150px] w-[150px] overflow-hidden -right-2.5 -top-2.5
+        <div class="  trip-discount-badge absolute h-[150px] w-[150px] overflow-hidden -right-2.5 -top-2.5
         before:top-0 before:left-[36px] before:border-t-transparent before:border-r-transparent   before:absolute before:-z-[1] before:content-['']  before:border-[5px] before:border-[#B1492A]
             after:bottom-[36px] after:border-t-transparent after:border-r-transparent after:right-0 after:absolute after:-z-[1] after:content-['']   after:border-[5px] after:border-[#B1492A]
         ">
@@ -56,16 +56,16 @@
         </div>
     @endif
     @if($pricing['starting_price'])
-        <div class="">
-            <div class="">
+        <div class="trip-price">
+           
             <span class="text-xl font-semibold mb-1"> From <del
                     class="text-[rgba(var(--base-color-70),0.4)]">{{$currency}}{{$pricing['starting_price']}}</del></span>
                 <strong class="text-5xl block">{{$currency}}{{$pricing['discount_price']}}</strong>
-            </div>
+         
         </div>
     @endif
 
-    <ul class="list-none  space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }} ">
+    <ul class="list-none  price-highlight space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }} ">
 
         @if(!blank($highlight))
             <div class="price-highlights">
