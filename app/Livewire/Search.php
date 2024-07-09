@@ -74,12 +74,46 @@ class Search extends Component
             ])
         ])->filterByDomain()->first();
 
+        $prices = TripPrice::whereHas(
+            'Trip',
+            function ($query) use ($agency) {
+                $query->whereAgencyId($agency->id);
+                $query->where('is_published', true);
+            }
+        )
+            ->selectRaw('MAX(selling_price) AS maxPrice, MIN(selling_price) AS minPrice')
+            ->where('is_default', true)
+            ->first();
+
         /*
-         * Set value for Destination filters
+         * Set values for filters
          */
         if (!blank(request('destination'))) {
             $this->destinationSlug = request('destination');
         }
+        if (!blank(request('minPrice')) AND !blank(request('maxPrice'))) {
+            $minPrice = (int) request('minPrice');
+            $maxPrice = (int) request('maxPrice');
+
+            $this->minPrice = ($minPrice == 0) ? $prices->minPrice : $minPrice;
+            $this->maxPrice = ($maxPrice == 0) ? $prices->maxPrice : $maxPrice;
+
+            $this->filterPrices = [(int)$this->minPrice, (int)$this->maxPrice];
+        }
+
+        if (!blank(request('activity'))) {
+            $activity = TripActivity::whereSlug(request('activity'))->first();
+            if ($activity) {
+                $this->filterActivities = [$activity->id];
+            }
+        }
+
+        if (!blank(request('startDuration')) AND request('endDuration')){
+            $this->filterStartDuration = request('startDuration');
+            $this->filterEndDuration = request('endDuration');
+            $this->filterDurations = [$this->filterStartDuration, $this->filterEndDuration];
+        }
+
 
         $this->navigations = $agency->navigationMenuProvider();
         $this->currency = $agency->currency;
@@ -113,7 +147,7 @@ class Search extends Component
             //seo data populate
             if($destination->description !== "" && $destination->description !== '""' && $destination->description !== null && $destination->description !=='null')
             {
-                $this->decodedDescription = $destination && json_decode($destination->description) && json_decode($destination->description)->blocks[0] ? json_decode($destination->description)->blocks[0]->data->text : null;
+                $this->decodedDescription = $destination && $destination->description ? $destination->description : null;
             }
 
             $seoMataHeader = $destination->seoSetting;
@@ -142,7 +176,7 @@ class Search extends Component
             //seo data populate
             if($activity->description !== "" && $activity->description !== '""' && $activity->description !== null && $activity->description !=='null')
             {
-                $this->decodedDescription = $activity && json_decode($activity->description) && json_decode($activity->description)->blocks[0] ? json_decode($activity->description)->blocks[0]->data->text : null;
+                $this->decodedDescription = $activity && $activity->description ? $activity->description : null;
             }
             $seoMataHeader = $activity->seoSetting;
             if($seoMataHeader){
@@ -191,41 +225,6 @@ class Search extends Component
         $this->difficultyLevels = DifficultyLevel::where('agency_id', agency()->id)->withCount(['trips'=>function($builder){
                 $builder->where('is_published',true);
             }])->get();
-
-        $prices = TripPrice::whereHas(
-            'Trip',
-            function ($query) use ($agency) {
-                $query->whereAgencyId($agency->id);
-                $query->where('is_published', true);
-            }
-        )
-            ->selectRaw('MAX(selling_price) AS maxPrice, MIN(selling_price) AS minPrice')
-            ->where('is_default', true)
-            ->first();
-
-        /*
-         * Set values for filters
-         */
-        if (!blank(request('activity'))) {
-            $activity = TripActivity::whereSlug(request('activity'))->first();
-            if ($activity) {
-                $this->filterActivities = [$activity->id];
-            }
-        }
-
-        if (!blank(request('startDuration')) AND request('endDuration')){
-            $this->filterStartDuration = request('startDuration');
-            $this->filterEndDuration = request('endDuration');
-            $this->filterDurations = [$this->filterStartDuration, $this->filterEndDuration];
-        }
-
-        $this->minPrice = (!blank(request('minPrice')) OR request('minPrice') != 0) ? request('minPrice') : $prices->minPrice;
-        $this->maxPrice = (blank(request('maxPrice')) OR request('maxPrice') == 0) ? $prices->maxPrice : request('maxPrice');
-
-        // Swap value if minPrice is greater than maxPrice
-        if ($this->minPrice > $this->maxPrice) {
-            list($this->minPrice, $this->maxPrice) = array($this->maxPrice, $this->minPrice);
-        }
     }
 
     private function setDefaultTitle(): void
