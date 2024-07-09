@@ -302,7 +302,7 @@ const deleteEmail = async () => {
                     >Copied</span
                     >
                     <select
-                        class="inline-block py-1.5 mb-2 text-sm rounded-lg pl-2 pr-4 font-semibold text-base-400 bg-white"
+                        class="sass-ui !bg-base-20   inline-block py-1.5 mb-2 text-sm rounded-lg  px-4 font-semibold text-base-400  "
                         id="smart_tag_for_subject"
                         @change="
                             addSmartTag(
@@ -438,7 +438,7 @@ const deleteEmail = async () => {
                         >Copied</span
                         >
                         <select
-                            class="inline-block py-1.5  rounded-lg pl-2 pr-4 text-sm font-semibold text-base-400 bg-white"
+                            class="sass-ui !bg-base-20   inline-block py-1.5  text-sm rounded-lg  px-4 font-semibold text-base-400 "
                             @change="
                                 addSmartTagQuill(
                                     (
