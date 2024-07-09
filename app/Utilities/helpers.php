@@ -41,7 +41,7 @@ if (!function_exists('storageOrigin')) {
                 } else {
                     $agencyID = agency('id');
                 }
-                $userID = encode($userID);
+                // $userID = encode($userID);
                 return "agency-$agencyID/user-$userID-$origin";
             });
         }
