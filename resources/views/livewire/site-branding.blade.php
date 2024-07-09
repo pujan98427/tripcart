@@ -4,14 +4,14 @@
 
         }
 </style>
-<div class="trip_cart_Title gap-4 {{ $centered?'text-center':'flex flex-col md:items-center md:flex-row' }}">
+<div class="trip_cart_Title gap-4   {{ $centered?'text-center':'flex flex-col md:items-center md:flex-row' }}">
     @if ($site_logo)
         <a class="inline-block max-w-[var(--logoMaxWidth)]" href="{{ $location }}">
             <img
-            class="mx-auto"
+            class="mx-auto transition-all duration-300 ease-in-out {{$sticky_menu ? 'max-h-[50px]' : 'max-h-none'}}"
             src="{{ $site_logo }}"
-            alt="Trip Cart Logo"
-              
+            alt="Trip Cart Logo"      
+           
             />
         </a>
     @endif
