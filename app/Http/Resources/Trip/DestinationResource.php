@@ -30,6 +30,7 @@ class DestinationResource extends JsonResource
             'trips_count' => ($this->parentTripsCount + $this->childDestinations->sum('trips_count')),
             'description' => $this->description ? $this->description : null,
             'created_at'  => $this->created_at,
+            'children'       => DestinationResource::collection($this->childDestinations),
         ];
     }
 }

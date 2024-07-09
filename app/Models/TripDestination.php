@@ -35,11 +35,12 @@ class TripDestination extends Model
 
     public static function getFilteredDestinationList()
     {
-        $destinations =TripDestination::query()
+        $destinations = TripDestination::query()
             ->select(['id', 'name', 'slug', 'description', 'is_active','created_at','parent_id'])
-            ->with('galleries', 'childDestinations.galleries','parentDestination')
+            ->with('galleries', 'childDestinations', 'childDestinations.galleries','parentDestination')
             ->withCount('trips')
             ->where('agency_id', userAgency('id'))
+            ->where('parent_id', null)
             ->orderBy('created_at','asc');
 
         return app(Pipeline::class)
