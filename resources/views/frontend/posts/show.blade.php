@@ -2,7 +2,9 @@
 @section('title')
     Posts
 @endsection
-{{--<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@editorjs/editorjs@latest/dist/editor.css">--}}
+@section('meta')
+    @include('frontend.partials.meta-headers')
+@endsection
 <style>
     :root {
         --section-spacing: 40px 0 0 0;
