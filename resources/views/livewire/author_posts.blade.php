@@ -55,7 +55,7 @@
 
                     </figure>
                     <div class="flex-1 text-center md:text-left">
-                        <h1 class="text-[28px] md:text-[48px]">
+                        <h1 class="text-48 md:text-[48px]">
                             {{ $author->full_name ?? $author->username }}
                         </h1>
                         <p class="mt-4">

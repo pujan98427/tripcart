@@ -44,7 +44,7 @@
             <div
                 class="w-[min(calc(100%_-_32px),_873px)] mx-auto text-center pt-8 pb-16 md:pt-14 md:pb-24"
             >
-                <h1 class="text-6xl  title">{{ $category->title }}</h1>
+                <h1 class="text-48  title">{{ $category->title }}</h1>
                 <p class="mt-4 description">{{ $category->description }}</p>
             </div>
         </div>

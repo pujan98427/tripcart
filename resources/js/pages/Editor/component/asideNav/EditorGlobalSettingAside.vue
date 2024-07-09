@@ -184,7 +184,7 @@ const changeeGlobalSettingTab = (tab) => {
                     <span class="pr-2">
                         <TypographySvg />
                     </span>
-                    Typography Setting</span
+                    Typography Settings</span
                 >
             </li>
             <div class="border-b border-base-30"></div>
