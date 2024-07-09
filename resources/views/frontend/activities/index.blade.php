@@ -61,7 +61,7 @@
 
         </div>
         <div class="w-[min(calc(100%_-_32px),_873px)] mx-auto pt-8 pb-16 md:pt-14 md:pb-24">
-            <h1 class="text-6xl text-center">{{ $page_title ?? "Activities" }}</h1>
+            <h1 class="text-48 text-center">{{ $page_title ?? "Activities" }}</h1>
             @if ($page_description)
                 <p class="text-center max-w-[864px] mx-auto mt-4">{{ $page_description }}</p>
             @endif
