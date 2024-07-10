@@ -3,7 +3,7 @@ import UploadSvg from "@/svgs/UploadSvg.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import axios from "axios";
-import { ref, watch } from "vue";
+import { ref } from "vue";
 import { useGalleryStore } from "@/store/gallery.store.ts";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
@@ -30,19 +30,14 @@ const fileInput = ref(null);
 const store = useGalleryStore();
 
 const emits = defineEmits(["fileUploaded"]);
-// const dropImagesGallery = ($event) => {
-//     imageDrop($event);
-//     uploadFilesInGallery();
-// };
 
 function imageDrop(event) {
     const files = event.dataTransfer.files;
-    console.log("Files dropped", files);
+    filesArray.value = [...files];
     for (let i = 0; i < files.length; i++) {
         imageUrls.value.push(URL.createObjectURL(files[i]));
-        filesArray.value.push(files[i]);
-        uploadFilesInGallery();
     }
+    uploadFilesInGallery();
 }
 
 function cancelUpload(index) {
@@ -67,16 +62,23 @@ function formatBytes(bytes) {
     else return(bytes / gigaBytes).toFixed(decimal) + " GB"; // return GB if less than a TB
 }
 const uploadFilesInGallery = async () => {
-    try{
-        uploadErrors.value = [];
-        uploadedImages.value = [];
-        const requests = filesArray.value.map(async (file, index) => {
-            console.log("File size", file.size);
-            if (file.size > 2097152) {
-                uploadErrors.value[index] = "File size too large. Max size is 2MB.";
-            }
-            let cancelTokenSource = axios.CancelToken.source();
-            cancelArray.value[index] = cancelTokenSource;
+    uploadSubmitting.value = true;
+    uploadErrors.value = [];
+    uploadedImages.value = [];
+    const requests = filesArray.value.map(async (file, index) => {
+        let cancelTokenSource = axios.CancelToken.source();
+        cancelArray.value[index] = cancelTokenSource;
+
+        /*
+         * Validate file type and size
+         */
+        if (!["image/webp", "image/png", "image/jpeg", "image/jpg"].includes(file.type)) {
+            uploadErrors.value[index] = "Invalid file type. Only PNG, JPG, WEBP files are allowed.";
+        }
+        else if (file.size > 2097152) {
+            uploadErrors.value[index] = "File size too large. Max size is 2MB.";
+        }
+        else{
             const formData = { images: [file] };
             let config = {
                 onUploadProgress: function(progressEvent) {
@@ -85,9 +87,7 @@ const uploadFilesInGallery = async () => {
                 headers: { "Content-Type": "multipart/form-data" },
                 cancelToken: cancelTokenSource.token
             };
-
             try {
-                uploadSubmitting.value = true;
                 const response = await store.dispatchUploadGalleryImages(formData, config);
                 if(response){
                     uploadedImages.value.push(response.data.data);
@@ -97,17 +97,14 @@ const uploadFilesInGallery = async () => {
                 progressArray.value[index] = 0;
                 uploadErrors.value[index] = error.response.data.message;
             }
-        });
-
-        Promise.all(requests).then(async () => {
-            await store.dispatchGetGalleryImages();
-            ImageValidationErrors.value = {};
-            emits("fileUploaded", uploadedImages.value);
-            uploadSubmitting.value = false;
-        });
-    }catch (error){
-        console.log("Error uploading files", error.message);
-    }
+        }
+    });
+    Promise.all(requests).then(async () => {
+        await store.dispatchGetGalleryImages();
+        ImageValidationErrors.value = {};
+        emits("fileUploaded", uploadedImages.value);
+        uploadSubmitting.value = false;
+    });
 };
 
 const previewImagesGallery = () => {
