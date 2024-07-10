@@ -11,30 +11,37 @@ class UniqueSlug implements Rule
     private $id;
     private $idColumn;
     private $table;
+    private $tables;
 
-    public function __construct($table, $id, $idColumn)
+    public function __construct($table, $id, $idColumn, $tables = [])
     {
         $this->id       = $id;
         $this->idColumn = $idColumn;
         $this->table    = $table;
+        $this->tables   = $tables;
     }
 
     public function passes($attribute, $value)
     {
+        if (count($this->tables) == 0) {
+            $this->tables = [$this->table, 'blog_pages', 'posts'];
+        }
         if (in_array($value, app(SeoService::class)->reservedSlugs())) {
             return false;
         }
 
-        $query = DB::table($this->table)
-            ->where('slug', $value)
-            ->where('agency_id', agency("id"));
+        foreach ($this->tables as $table) {
+            $query = DB::table($table)
+                ->where('slug', $value)
+                ->where('agency_id', agency("id"));
 
-        if ($this->id) {
-            $query->where($this->idColumn, '!=', $this->id);
-        }
+            if ($this->id && $table == $this->table) {
+                $query->where($this->idColumn, '!=', $this->id);
+            }
 
-        if ($query->exists()) {
-            return false;
+            if ($query->exists()) {
+                return false;
+            }
         }
 
         return true;

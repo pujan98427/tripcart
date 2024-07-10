@@ -23,7 +23,7 @@ export default class ContactFrom {
         this.wrapper.classList.add("custom-form-wrapper");
         this.wrapper.id = "custom-form-wrapper";
         if (this.data && this.data.html) {
-            this._addForm(this.data.url, this.data.caption);
+            this._addForm(this.data.html);
         } else {
             if (typeof this.addForm === "function") {
                 this.addForm({
@@ -48,10 +48,8 @@ export default class ContactFrom {
     }
 
     save(blockContent) {
-        const customFormWrapper = blockContent.querySelector("#custom-form-wrapper");
-        const html = customFormWrapper ? customFormWrapper.innerHTML : "";
         return {
-            html: html
+            html: blockContent.outerHTML
         };
     }
 }
