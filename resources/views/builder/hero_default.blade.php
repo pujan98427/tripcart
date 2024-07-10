@@ -122,19 +122,23 @@
             >
                 <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                 <div class="relative max-w-[634px] hero-alignment" style="">
-                    <h2
-                        class="text-white text-[clamp(32px,5vw,_var(--headingFontSize))] font-bold md:leading-[1.3]"
-                    >
-                        {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value ? $layout_settings[1]->value : "Let’s Explore Next Great Adventure!" }}
-                    </h2>
-                    <p
-                        class="text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white"
-                    >
-                        {{ $layout_settings && $layout_settings[2] && $layout_settings[2]->value ? $layout_settings[2]->value : "Explore and book a great experience." }}
-                    </p>
-                    <x-button link="true" href="{{$layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:'#'}}" outline="true" class="inline-block px-10 py-3.5 mt-8 [&:not(:hover)]:!text-[rgb(var(--base-color-80))] font-semibold !border-none">
-                        {{ $layout_settings && $layout_settings[3] && $layout_settings[3]->value?$layout_settings[3]->value:"Explore Now" }}
-                    </x-button>
+                    @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value )
+                        <h2 class="text-white text-[clamp(32px,5vw,_var(--headingFontSize))] font-bold md:leading-[1.3]">
+                            {{ $layout_settings[1]->value }}
+                        </h2>
+                    @endif
+                    @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value )
+                        <p
+                            class="text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white"
+                        >
+                            {{ $layout_settings[2]->value }}
+                        </p>
+                    @endif
+                    @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
+                        <x-button link="true" href="{{$layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:'#'}}" outline="true" class="inline-block px-10 py-3.5 mt-8 [&:not(:hover)]:!text-[rgb(var(--base-color-80))] font-semibold !border-none">
+                            {{ $layout_settings[3]->value }}
+                        </x-button>
+                    @endif
                 </div>
             </div>
         </div>

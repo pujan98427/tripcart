@@ -15,12 +15,16 @@
     <div
         class=" bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
     >
-        <h2 class="text-center text-6xl">{{ $layout_settings && $layout_settings[0] && $layout_settings[0]->value?$layout_settings[0]->value:"Most Popular Packages" }}</h2>
-        <p
-            class="mt-2 md:mt-4 text-center lg:text-xl font-medium "
-        >
-            {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"Keep calm and travel" }}
-        </p>
+        @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
+            <h2 class="text-center text-6xl">
+                {{ $layout_settings[0]->value }}
+            </h2>
+        @endif
+        @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
+            <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium">
+                {{ $layout_settings[1]->value }}
+            </p>
+        @endif
         <div
             class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-x-[22px] md:gap-y-16 mt-8 md:mt-14"
         >
@@ -178,9 +182,11 @@
             @endforeach
         </div>
         <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
-            <x-button link="true" href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class=" py-3.5 px-6 mt-6 inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all">
-                {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:"View All Packages" }}
-            </x-button>
+            @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+                <x-button link="true" href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class=" py-3.5 px-6 mt-6 inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all">
+                    {{ $layout_settings[4]->value }}
+                </x-button>
+            @endif
         </div>
     </div>
 

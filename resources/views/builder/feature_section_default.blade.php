@@ -27,14 +27,20 @@
                         class="inline-flex items-center feature-icon justify-center rounded-lg w-[70px] h-[70px] text-[rgb(var(--iconColor))] bg-[rgba(var(--iconColor),0.1)]"
                         style="--iconColor:{{ $rgb }}"
                     >
-                        <i class="fas fa-{{$feature[0] && $feature[0]->value ?$feature[0]->value:'plane-up'}}"></i>
+                        @if ($feature[0] && $feature[0]->value)
+                            <i class="fas fa-{{$feature[0]->value }}"></i>
+                        @endif
                     </span>
-                    <h2 class="text-[clamp(1.375em,5vw,_var(--titleFontSize))] mt-4 md:mt-8">
-                        {{ $feature[2] && $feature[2]->value ?$feature[2]->value:'Best Price Guarantee' }}
-                    </h2>
-                    <p class="mt-2 text-[clamp(16px,5vw,_var(--descriptionFontSize))]">
-                        {{ $feature[3] && $feature[3]->value ? $feature[3]->value:'Discover diverse destinations tailored to your interests through our user-friendly platform.' }}
-                    </p>
+                    @if ($feature[2] && $feature[2]->value )
+                        <h2 class="text-[clamp(1.375em,5vw,_var(--titleFontSize))] mt-4 md:mt-8">
+                            {{ $feature[2]->value }}
+                        </h2>
+                    @endif
+                    @if ($feature[3] && $feature[3]->value )
+                        <p class="mt-2 text-[clamp(16px,5vw,_var(--descriptionFontSize))]">
+                            {{ $feature[3]->value }}
+                        </p>
+                    @endif
                 </div>
             @endforeach
         </div>

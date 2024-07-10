@@ -47,11 +47,11 @@
                 <div class="relative container-1320 mx-auto py-32 text-center">
                     <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                     <div class="relative max-w-[874px] cta-alignment" style="">
-                        <h2
-                            class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] text-[rgb(var(--white-color))]"
-                        >
-                            {{ $layout_settings && $layout_settings[2] && $layout_settings[2]->value ? $layout_settings[2]->value : "Embark on Your Next Adventure: Where Every Journey Begins!" }}
-                        </h2>
+                        @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value )
+                            <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] text-[rgb(var(--white-color))]" >
+                                {{ $layout_settings[2]->value }}
+                            </h2>
+                        @endif
                         <div
                             class="space-y-6 mt-6 text-[rgb(var(--white-color))] text-lg"
                         >
@@ -61,20 +61,13 @@
                                 >
                                     {{ $layout_settings[3]->value }}
                                 </p>
-                            @else
-                                <p
-                                    class="text-[clamp(16px,5vw,_var(--descriptionFontSize))]"
-                                >
-                                    Start your next adventure with Travel Engine
-                                    – your ultimate travel companion. Let your
-                                    wanderlust soar! Start exploring today and
-                                    let unforgettable experiences await!
-                                </p>
                             @endif
                         </div>
-                        <x-button link="true" href="{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value : '#'}}" outline="true" class=" inline-block mt-8 py-3.5 px-6 !border-none [&:not(:hover)]:!text-[rgb(var(--base-color-80))]">
-                            {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value ? $layout_settings[4]->value : "Plan Your Trip" }}
-                        </x-button>
+                        @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+                            <x-button link="true" href="{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value : '#'}}" outline="true" class=" inline-block mt-8 py-3.5 px-6 !border-none [&:not(:hover)]:!text-[rgb(var(--base-color-80))]">
+                                {{ $layout_settings[4]->value }}
+                            </x-button>
+                        @endif
                     </div>
                 </div>
             </div>
