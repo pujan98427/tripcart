@@ -80,7 +80,7 @@
                         <livewire:site-branding :site_logo="$siteLogo" :sticky_menu="true"  :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
                     @endif
                 </div>
-                <livewire:header.navigation :navigations="$navigations" :layout="$render_page"/>
+                <livewire:header.navigation :navigations="$navigations" :layout="$render_page" :sticky_menu="true"/>
             </nav>
             <livewire:header.mobile-navigation
                 :mobileNavigations="$navigations"

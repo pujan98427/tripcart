@@ -8,10 +8,12 @@ class Navigation extends Component
 {
     public $navigations=[];
     public $layout;
+    public $sticky_menu = false;
 
-    public function mount($navigations, $layout){
+    public function mount($navigations, $layout,$sticky_menu=false){
         $this->navigations = $navigations;
         $this->layout = $layout;
+        $this->sticky_menu = $sticky_menu;
     }
 
     public function render()
