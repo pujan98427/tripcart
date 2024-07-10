@@ -54,6 +54,7 @@ Route::group(['middleware' => ['sub-domain', 'redirection']], function () {
             Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
             Route::get("/$seoActivity/{activitySlug}", $searchClass);
             Route::get("/$seoDestination/{destinationSlug}", $searchClass);
+            Route::get("/$seoDestination/{destinationSlug}/{destinationChildSlug}", $searchClass);
             Route::get("/$seoCategory/{slug}", [PostCategoryController::class, 'index'])->name('category.index');
             Route::get("/$seoPost", [PostController::class, 'blog'])->name('agency.blog');
             Route::get('/{slug}', [PageController::class, 'show'])->name('page.show');

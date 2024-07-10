@@ -508,7 +508,7 @@ function saveSetting() {
                                         </td>
                                         <td class="px-6 py-4 whitespace-nowrap">
                                             <span class="space-x-4">
-                                                <a :href="`${authStore.user.agency_domain}/${seoData.destination ?? ''}/${child.slug}/`"
+                                                <a :href="`${authStore.user.agency_domain}/${seoData.destination ?? ''}/${destination.slug}/${child.slug}/`"
                                                    target="_blank"
                                                    class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer">
                                                     <PreviewSvg />

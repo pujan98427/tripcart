@@ -31,12 +31,21 @@
         class="container-1320 mx-auto  destination-two flex flex-wrap items-start gap-5 md:gap-[22px] mt-8 md:mt-14 md:[&>*:not(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[35%] md:[&>*:is(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[63%]"
     >
         @foreach ($destinations as $destination)
+            @php
+                $parent_destination_slug = optional($destination->parentDestination)->slug;
+                $destination_slug = $destination->slug;
+                $url = "/$seoDestinationSlug";
+                if (!empty($parent_destination_slug)) {
+                    $url .= "/$parent_destination_slug";
+                }
+                $url .= "/$destination_slug/";
+            @endphp
             <div
                 class="relative group overflow-hidden  max-h-[450px] rounded-3xl h-full w-full">
 
                 <figure class=" w-full h-full {{ $destination->defaultImage ? '' : 'rounded-3xl ' }}">
                     @if ($destination->defaultImage)
-                        <a  href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}" aria-label="link">
+                        <a  href="{{ $url }}" aria-label="link">
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
@@ -57,7 +66,7 @@
                             <h3 class="text-lg text-white">
                                 <a
                                     class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link"
-                                    href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}"
+                                    href="{{ $url }}"
                                 >{{ $destination->name }}</a
                                 >
                             </h3>

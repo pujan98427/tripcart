@@ -183,8 +183,9 @@ class PageController extends Controller
     {
         $customFormFields = CustomForm::query()
             ->join('custom_form_fields as cff', 'custom_forms.id', '=', 'cff.custom_form_id')
-            ->select("cff.label", "cff.type", "cff.slug", "cff.options", "cff.placeholder")
+            ->select("cff.label", "cff.type", "cff.slug", "cff.options", "cff.placeholder", "cff.is_required")
             ->where('agency_id', userAgency('id'))
+            ->where('custom_forms.is_active', true)
             ->where('custom_forms.slug', $request->slug)
             ->get();
 
@@ -193,8 +194,9 @@ class PageController extends Controller
             return $field;
         });
 
+        $view = view("fields", compact('customFormFields'))->render();
         return ApiResponse::success([
-            'customFormFields' => $customFormFields,
+            'customFormHtml' => $view,
         ], 'Fetched successfully');
     }
 }
