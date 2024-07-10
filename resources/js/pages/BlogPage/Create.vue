@@ -56,18 +56,20 @@ let editorImage = ref(null);
 const selectCustomForm = async (form) => {
   selectedCustomForm.value = form;
   customFormModal.value = false;
-  let customFormHtml = [];
+  let customFormHtml = [],
+    customFormId = null;
   await Api()
     .post("blog-page/get-custom-form", { slug: form })
     .then((response: AxiosResponse) => {
       customFormHtml = response.data.data.customFormHtml;
+      customFormId = response.data.data.customFormId;
     })
     .catch((error: AxiosError) => {
       // @ts-expect-error
       toast.error(error.response.data.message);
     });
-  addCustomForm.value.addCustomForm(customFormHtml);
-}
+  addCustomForm.value.addCustomForm(customFormHtml, customFormId);
+};
 
 function toggleSeoModal() {
   pageSeo.value = !pageSeo.value;
@@ -1046,7 +1048,8 @@ function fileSelected(file) {
 
             <div class="space-y-6 pb-20 ">
               <div class="flex items-center gap-2  " v-for="(customForm,index) in customForms">
-                <RadioToggle name="customForm" :label="customForm.title" :value="customForm.slug" @click="selectedCustomForm = customForm.slug"></RadioToggle>
+                <RadioToggle name="customForm" :label="customForm.title" :value="customForm.slug"
+                             @click="selectedCustomForm = customForm.slug"></RadioToggle>
               </div>
             </div>
 

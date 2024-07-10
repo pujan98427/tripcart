@@ -18,7 +18,7 @@ class CustomFormService
     {
         try {
             $searchKey = request()->has('searchKey') ? request('searchKey') : '';
-            $forms = CustomForm::filterByUserAgency()->when($searchKey, function ($query) use ($searchKey) {
+            $forms     = CustomForm::filterByUserAgency()->when($searchKey, function ($query) use ($searchKey) {
                 return $query->where('title', 'like', '%' . $searchKey . '%');
             })->get(['title', 'slug', 'is_active']);
             return ApiResponse::success($forms, "Form data lists.", Response::HTTP_CREATED);
@@ -28,6 +28,7 @@ class CustomFormService
             return ApiResponse::error([], 'An error occurred while fetching form data.');
         }
     }
+
     public function show($slug): JsonResponse
     {
         try {
@@ -43,6 +44,7 @@ class CustomFormService
             return ApiResponse::error([], 'An error occurred while fetching form data.');
         }
     }
+
     public function store(array $data): JsonResponse
     {
         try {
@@ -58,6 +60,7 @@ class CustomFormService
             return ApiResponse::error([], 'An error occurred while saving form data.');
         }
     }
+
     public function update(array $data, $slug): JsonResponse
     {
         try {
@@ -79,6 +82,7 @@ class CustomFormService
             return ApiResponse::error([], 'An error occurred while saving form data.');
         }
     }
+
     public function clone($slug)
     {
         try {
@@ -86,9 +90,9 @@ class CustomFormService
             if ($form) {
                 $form = $form->toArray();
                 unset($form['id']);
-                $form['title'] = $form['title'] . ' (Copy)';
-                $form['slug'] = $form['slug'] . '-' . rand(1000, 9999);
-                $formCreated = CustomForm::create($form);
+                $form['title']  = $form['title'] . ' (Copy)';
+                $form['slug']   = $form['slug'] . '-' . rand(1000, 9999);
+                $formCreated    = CustomForm::create($form);
                 $form['fields'] = array_map(function ($field) {
                     unset($field['id'], $field['custom_form_id'], $field['updated_at'], $field['created_at']);
                     return $field;
@@ -105,6 +109,7 @@ class CustomFormService
             return ApiResponse::error([], 'An error occurred while saving form data.');
         }
     }
+
     public function destroy($slug)
     {
         try {
@@ -144,5 +149,39 @@ class CustomFormService
             Log::error($e->getMessage());
             return ApiResponse::error([], 'An error occurred while deleting form field.');
         }
+    }
+
+    public function customFormFields($idColumn, $idValue, $agencyId = null)
+    {
+        $customFormFields = CustomForm::query()
+            ->join('custom_form_fields as cff', 'custom_forms.id', '=', 'cff.custom_form_id')
+            ->select("custom_forms.id", "cff.label", "cff.type", "cff.slug", "cff.options", "cff.placeholder", "cff.is_required")
+            ->where('agency_id', $agencyId ?? userAgency('id'))
+            ->where('custom_forms.is_active', true)
+            ->where('custom_forms.' . $idColumn, $idValue)
+            ->get();
+
+        $customFormFields->map(function ($field) {
+            $field->options = $field->options ? json_decode($field->options) : [];
+            return $field;
+        });
+
+        return $customFormFields;
+    }
+
+    public function decodeDescription($description, $agencyId = null)
+    {
+        $description = json_decode($description);
+
+        $blocks              = collect($description->blocks)->each(function ($block) use ($agencyId) {
+            if ($block->type === "customForm") {
+                $customFormFields  = $this->customFormFields("id", $block->data?->customFormId, $agencyId);
+                $block->data->html = view("fields", compact('customFormFields'))->render();
+            }
+            return $block;
+        });
+        $description->blocks = $blocks;
+
+        return $description;
     }
 }

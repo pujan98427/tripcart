@@ -14,7 +14,8 @@ export default class ContactFrom {
         this.readOnly = config.readOnly;
         this.addForm = config.showCustomFormModal;
         this.data = {
-            html: data.html || ""
+            html: data.html || "",
+            customFormId: data.customFormId || ""
         };
         this.wrapper = document.createElement("div");
     }
@@ -22,8 +23,8 @@ export default class ContactFrom {
     render() {
         this.wrapper.classList.add("custom-form-wrapper");
         this.wrapper.id = "custom-form-wrapper";
-        if (this.data && this.data.html) {
-            this._addForm(this.data.html);
+        if (this.data && this.data.customFormId) {
+            this._addForm(this.data.html, this.data.customFormId);
         } else {
             if (typeof this.addForm === "function") {
                 this.addForm({
@@ -43,13 +44,14 @@ export default class ContactFrom {
         return true;
     }
 
-    _addForm(html) {
+    _addForm(html, customFormId) {
         this.wrapper.innerHTML = html;
+        this.data.customFormId = customFormId;
     }
 
     save(blockContent) {
         return {
-            html: blockContent.outerHTML
+            customFormId: this.data.customFormId,
         };
     }
 }

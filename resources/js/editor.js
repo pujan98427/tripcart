@@ -47,6 +47,15 @@ window.addEventListener("DOMContentLoaded", (event) => {
             embed: Embed,
             customForm: { class: CustomForm, config: { readOnly: true } },
 
-        }
+        },
+        // onReady: () => {
+        //     const forms = document.querySelectorAll(".custom_form");
+        //     forms.forEach((form) => {
+        //         const submitButton = document.createElement("button");
+        //         submitButton.type = "submit";
+        //         submitButton.innerText = "Submit";
+        //         form.appendChild(submitButton);
+        //     });
+        // }
     });
 });
