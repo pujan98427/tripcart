@@ -112,7 +112,7 @@ class FeatureController extends Controller
                     'name' => $request->reCaptcha['version']['name'],
                     'value' => $request->reCaptcha['version']['value'],
                 ]) : null,
-                'reCaptcha_site_key' => $request->reCaptcha['site_key'] ? json_encode($request->reCaptcha['site_key']) : null,
+                'reCaptcha_site_key' => $request->reCaptcha['site_key'] ? Crypt::encryptString($request->reCaptcha['site_key']) : null,
                 'reCaptcha_secret_key' => $request->reCaptcha['secret_key'] ? Crypt::encryptString($request->reCaptcha['secret_key']) : null,
                 'reCaptcha_callback' => $request->reCaptcha['callback'] ? json_encode($request->reCaptcha['callback']) : null,
             ]);
