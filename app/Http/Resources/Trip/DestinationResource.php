@@ -22,6 +22,7 @@ class DestinationResource extends JsonResource
         return [
             'id'          => $this->id,
             'parent_id'   => $this->parentDestination ? $this->parentDestination->name : null,
+            'parent_slug'   => $this->parentDestination ? $this->parentDestination->slug : null,
             'name'        => $this->name,
             'slug'        => $this->slug,
             'image'       => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
