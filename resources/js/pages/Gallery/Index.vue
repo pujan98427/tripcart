@@ -171,15 +171,15 @@ watch(
 <template>
 
         <heading />
-        
+
             <aside-menu />
             <main class="pl-[298px] bg-white min-h-full overflow-hidden">
             <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
-               
+
                     <div class="flex items-center justify-between">
                         <h2 class="text-3xl text-base-90 ">
                             Files
-                            
+
                         </h2>
                         <div class="">
                             <Button class="inline-flex items-center text-sm font-semibold gap-2 py-[11px] px-6" @click="toggleMediaUpload">
@@ -206,18 +206,27 @@ watch(
                                         @click="handleGridLayout">
                                         <GridSvg />
                                     </Button>
-    
+
                                 </div>
-                            
+
                         </div>
                         <div class="flex items-center gap-3"  v-if="mediaLayout.grid">
                             <Button
                                 :outline="true"
-                              
+                                v-if="mediaLayout.bulkSelect"
+
+                                class="py-[11px] px-5 text-sm min-w-[124px] !inline-block"
+                                :class="mediaLayout.bulkSelect ? 'bg-primary-100 border-primary-100 text-white' : ''"
+                                @click="checkAllGallery">
+                                Select All
+                            </Button>
+                            <Button
+                                :outline="true"
+
                                 class="py-[11px] px-5 text-sm min-w-[124px] !inline-block"
                                 :class="mediaLayout.bulkSelect ? 'bg-primary-100 border-primary-100 text-white' : ''"
                                 @click="handleMediaBulk">
-                                Bulk Select
+                                {{mediaLayout.bulkSelect ? "Cancel" : "Bulk Select"}}
                             </Button>
 
                         </div>
@@ -287,7 +296,7 @@ watch(
 
                                                 </div>
 
-                                            
+
                                         </td>
 
                                         <td class="px-6 py-4 text-sm">
@@ -380,7 +389,7 @@ watch(
                         </div>
                     </template>
 
-               
+
 
                 <template v-for="(errors, index, position) in ImageValidationErrors">
                     <transition enter-active-class="transition ease-out duration-100"
