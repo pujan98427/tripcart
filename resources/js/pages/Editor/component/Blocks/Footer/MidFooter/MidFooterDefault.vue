@@ -115,7 +115,7 @@ const hexToRgb = (hex: string) => {
                 <div class="flex gap-7 item-center justify-between flex-wrap tablet-md:flex-nowrap">
                     <!-- //recommended -->
                     <div class="space-y-6 md:max-w-[429px]">
-                        <label for="" class="text-2xl font-semibold">{{ props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null }}:</label>
+                        <label for="" class="text-2xl font-semibold" v-if="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]">{{ props.layout_settings[11].fields[0].value?props.layout_settings[11].fields[0].value+':':null }}</label>
                         <Recommendations 
                             :recommendation_label="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null"
                             :recommendations="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1]?props.layout_settings[11].fields[1].features:null"
@@ -124,7 +124,7 @@ const hexToRgb = (hex: string) => {
                     </div>
                      <!-- Affiliated With: -->
                      <div class="space-y-6 md:max-w-[223px]">
-                        <label for="" class="text-2xl font-semibold">{{ props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null }}:</label>
+                        <label for="" class="text-2xl font-semibold" v-if="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]">{{ props.layout_settings[10].fields[0].value?props.layout_settings[10].fields[0].value+':':null }}</label>
                         <Affiliations 
                             
                             :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
@@ -133,7 +133,7 @@ const hexToRgb = (hex: string) => {
                     </div>
                     <!-- Follow Us: -->
                     <div class="space-y-6 " v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[0] && props.layout_settings[9].fields[0].value==true">
-                        <label for="" class="text-2xl font-semibold">{{ props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1]?props.layout_settings[9].fields[1].value:null }}:</label>
+                        <label for="" class="text-2xl font-semibold" v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1]">{{ props.layout_settings[9].fields[1].value?props.layout_settings[9].fields[1].value+':':null }}</label>
                         <FollowUs 
                         :social_icons="(builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].value)?builderStore.userBlockLayouts[0].layout_settings[10].value:null" 
                         :urls="(builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].url)?builderStore.userBlockLayouts[0].layout_settings[10].url:null"

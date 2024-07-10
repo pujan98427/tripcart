@@ -83,14 +83,9 @@ watch(props, () => {
                     <div class="relative max-w-[874px] cta-alignment" style="">
                         <h2
                             class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] text-[rgb(var(--white-color))]"
+                            v-if="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value"
                         >
-                            {{
-                                props.layout_settings &&
-                                props.layout_settings[2] &&
-                                props.layout_settings[2].value
-                                    ? props.layout_settings[2].value
-                                    : "Embark on Your Next Adventure: Where Every Journey Begins!"
-                            }}
+                            {{ props.layout_settings[2].value }}
                         </h2>
                         <div
                             class="space-y-6 mt-6 text-[rgb(var(--white-color))] text-lg"
@@ -105,17 +100,9 @@ watch(props, () => {
                             >
                                 {{ props.layout_settings[3].value }}
                             </p>
-                            <p
-                                class="text-[clamp(16px,5vw,_var(--descriptionFontSize))]"
-                                v-else
-                            >
-                                Start your next adventure with Travel Engine –
-                                your ultimate travel companion. Let your
-                                wanderlust soar! Start exploring today and let
-                                unforgettable experiences await!
-                            </p>
                         </div>
                         <a
+                            v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
                             :href="
                                 props.layout_settings &&
                                 props.layout_settings[5] &&
@@ -125,13 +112,7 @@ watch(props, () => {
                             "
                             class="inline-block rounded-lg mt-8 font-medium transition-all bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] py-3.5 px-6"
                         >
-                            {{
-                                props.layout_settings &&
-                                props.layout_settings[4] &&
-                                props.layout_settings[4].value
-                                    ? props.layout_settings[4].value
-                                    : "Plan Your Trip"
-                            }}
+                            {{ props.layout_settings[4].value }}
                         </a>
                     </div>
                 </div>

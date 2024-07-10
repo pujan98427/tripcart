@@ -147,22 +147,12 @@ const getPostsData = async () => {
         {{ props.style_settings[1]?props.style_settings[1].value:'' }}
     </component>
     <div class="m-[var(--section-spacing)] relative">
-    <h2 class=" text-center text-6xl ">
-        {{
-            props.layout_settings &&
-            props.layout_settings[0] &&
-            props.layout_settings[0].value
-                ? props.layout_settings[0].value
-                : "Latest Articles"
-        }}
+    <h2 class=" text-center text-6xl " v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
+        {{props.layout_settings[0].value}}
     </h2>
-    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]">{{
-            props.layout_settings &&
-            props.layout_settings[1] &&
-            props.layout_settings[1].value
-                ? props.layout_settings[1].value
-                : ""
-        }}</p>
+    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
+        {{ props.layout_settings[1].value }}
+    </p>
     <div class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
         <template v-if="showDummyData">
             <div class=" "
@@ -183,14 +173,8 @@ const getPostsData = async () => {
                     <p class="mt-2 text-lg">
                         Learn how features like destination insights, local recommendations, and interactive maps empower travelers...
                     </p>
-                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group">
-                        {{
-                        props.layout_settings &&
-                        props.layout_settings[4] &&
-                        props.layout_settings[4].value
-                            ? props.layout_settings[4].value
-                            : "Read More"
-                        }}
+                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group" v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value">
+                        {{ props.layout_settings[4].value }}
                         <span class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
                             <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path d="M1.66732 5.06641H12.334M12.334 5.06641L8.33399 9.06641M12.334 5.06641L8.33399 1.06641" stroke="currentcolor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
@@ -227,14 +211,8 @@ const getPostsData = async () => {
                     <p class="mt-2 text-lg">
                         {{ post.short_description }}
                     </p>
-                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group">
-                        {{
-                        props.layout_settings &&
-                        props.layout_settings[3] &&
-                        props.layout_settings[3].value
-                            ? props.layout_settings[3].value
-                            : "Read More"
-                        }}
+                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group" v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value">
+                        {{ props.layout_settings[3].value }}
                         <span class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
                             <ArrowRightSvg />
                         </span>
@@ -245,31 +223,26 @@ const getPostsData = async () => {
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         <a
-                    class=" inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6"
-                    :class="
-                        props.style_settings &&
-                        props.style_settings[0] &&
-                        props.style_settings[0].value &&
-                        props.style_settings[0].value == 'filled'
-                            ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
-                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
-                    "
-                    :href="
-                        props.layout_settings &&
-                        props.layout_settings[5] &&
-                        props.layout_settings[5].value
-                            ? props.layout_settings[5].value
-                            : '#'
-                    "
-                >
-                    {{
-                        props.layout_settings &&
-                        props.layout_settings[4] &&
-                        props.layout_settings[4].value
-                            ? props.layout_settings[4].value
-                            : "View All Articles"
-                    }}
-                </a>
+            class=" inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6"
+            :class="
+                props.style_settings &&
+                props.style_settings[0] &&
+                props.style_settings[0].value &&
+                props.style_settings[0].value == 'filled'
+                    ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
+                    : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
+            "
+            v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
+            :href="
+                props.layout_settings &&
+                props.layout_settings[5] &&
+                props.layout_settings[5].value
+                    ? props.layout_settings[5].value
+                    : '#'
+            "
+        >
+            {{ props.layout_settings[4].value }}
+        </a>
     </div>
 </div>
 </template>

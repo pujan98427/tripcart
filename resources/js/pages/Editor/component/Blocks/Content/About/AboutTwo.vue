@@ -80,14 +80,10 @@ watch(props, () => {
                 <div class="flex-1">
                     <h2
                         class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3]"
-                    >
-                        {{
-                            props.layout_settings &&
-                            props.layout_settings[3] &&
-                            props.layout_settings[3].value
-                                ? props.layout_settings[3].value
-                                : " Embark on Your Next Adventure: Where Every Journey Begins!"
-                        }}
+                        v-if="props.layout_settings &&
+                        props.layout_settings[3] &&
+                        props.layout_settings[3].value">
+                        {{props.layout_settings[3].value}}
                     </h2>
                     <div class="space-y-6 mt-6 text-lg">
                         <p
@@ -118,6 +114,9 @@ watch(props, () => {
                                 ? props.layout_settings[6].value
                                 : '#'
                         "
+                        v-if="props.layout_settings &&
+                        props.layout_settings[5] &&
+                        props.layout_settings[5].value"
                         class="inline-block group rounded-lg mt-10 py-3.5 px-6"
                         :class="
                             props.style_settings &&

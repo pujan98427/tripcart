@@ -188,27 +188,18 @@ const overlayComputed = computed(() => {
                     <div class="relative max-w-[634px] hero-alignment" style="">
                         <h2
                             class="text-white text-[clamp(32px,5vw,_var(--headingFontSize))] font-bold md:leading-[1.18]"
+                            v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value"
                         >
-                            {{
-                                props.layout_settings &&
-                                props.layout_settings[1] &&
-                                props.layout_settings[1].value
-                                    ? props.layout_settings[1].value
-                                    : "Let’s Explore Next Great Adventure!"
-                            }}
+                            {{ props.layout_settings[1].value }}
                         </h2>
                         <p
                             class="text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white"
+                            v-if="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value"
                         >
-                            {{
-                                props.layout_settings &&
-                                props.layout_settings[2] &&
-                                props.layout_settings[2].value
-                                    ? props.layout_settings[2].value
-                                    : "Explore and book a great experience."
-                            }}
+                            {{ props.layout_settings[2].value }}
                         </p>
                         <a
+                            v-if="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value"
                             class="inline-block px-10 py-3.5 mt-8 rounded-lg font-semibold bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-80))] hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))]"
                             :href="
                                 props.layout_settings &&
@@ -218,13 +209,7 @@ const overlayComputed = computed(() => {
                                     : '#'
                             "
                         >
-                            {{
-                                props.layout_settings &&
-                                props.layout_settings[3] &&
-                                props.layout_settings[3].value
-                                    ? props.layout_settings[3].value
-                                    : "Explore Now"
-                            }}
+                            {{ props.layout_settings[3].value }}
                         </a>
                     </div>
                 </div>
