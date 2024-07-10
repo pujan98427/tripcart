@@ -134,13 +134,13 @@ const getActivitiesData = async () => {
             </p>
         </div>
         <div
-            class="container-1320 mx-auto grid grid-cols-2 lg:grid-cols-6 gap-5 md:gap-[22px] mt-8 md:mt-14"
+            class="container-1320 mx-auto flex items-center justify-center flex-wrap gap-5 md:gap-[22px] mt-8 md:mt-14"
         >
             <template v-if="showDummyData">
                 <div
                     v-for="index in 6"
                     :key="index"
-                    class="text-center"
+                    class="text-center basis-[200px] shrink-0"
                 >
                     <figure class="pt-[139%] relative">
                         <div class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  w-full h-full"></div>
@@ -163,7 +163,7 @@ const getActivitiesData = async () => {
                 <div
                     v-for="(activity,index) in activitiesData"
                     :key="index"
-                    class="text-center"
+                    class="text-center basis-[200px] shrink-0"
                 >
                     <figure class="pt-[139%] relative">
                         <img

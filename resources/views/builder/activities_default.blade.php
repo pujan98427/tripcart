@@ -16,11 +16,11 @@
         </p>
     </div>
     <div
-        class="container-1320 mx-auto grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-5 md:gap-[22px] mt-8 md:mt-14"
+        class="container-1320 mx-auto flex items-center justify-center flex-wrap gap-5 md:gap-[22px] mt-8 md:mt-14"
     >
         @foreach ($activities as $activity)
             <div
-                class="text-center">
+                class="text-center basis-[200px] shrink-0">
                 <figure class="pt-[139%] relative">
                     @if ($activity->defaultImage)
                         <a href="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}" aria-label="link">
