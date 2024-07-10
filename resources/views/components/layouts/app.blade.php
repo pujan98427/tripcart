@@ -10,34 +10,40 @@
         @yield('title') |
         {{ config('app.name') }}
     </title>
-
+    @if($customHeaders && $customHeaders->custom_scripts_header)
+        <script>{!! json_decode($customHeaders->custom_scripts_header) !!}</script>
+    @endif
     @livewire("show-master")
     @livewireStyles
     @vite('resources/scss/app.scss')
     @vite('resources/scss/frontend.scss')
     @vite('resources/js/livewire.js')
-    @livewire("custom_script_header")
+    @livewire("custom-css")
     @stack('styles')
     @livewire("custom-css")
 
 </head>
 
 <body class="antialiased ">
-    @livewire("custom_script_body")
-<div class=" min-h-full  relative ">
-    <div id="main ">
-        {{ $slot }}
-    </div>
-    @livewire("scroll-to-top")
-    <footer class="footer m-[var(--section-spacing)]">
-        @livewire("top-footer")
-        @livewire("mid-footer")
-        @livewire("footer")
-    </footer>
+    @if($customHeaders && $customHeaders->custom_scripts_body)
+        <script>{!! json_decode($customHeaders->custom_scripts_body) !!}</script>
+    @endif
+    <div class=" min-h-full  relative ">
+        <div id="main ">
+            {{ $slot }}
+        </div>
+        @livewire("scroll-to-top")
+        <footer class="footer m-[var(--section-spacing)]">
+            @livewire("top-footer")
+            @livewire("mid-footer")
+            @livewire("footer")
+        </footer>
     </div>
 @livewireScripts
 
 @stack('scripts')
-@livewire("custom_script_footer")
+@if($customHeaders && $customHeaders->custom_scripts_footer)
+    <script>{!! json_decode($customHeaders->custom_scripts_footer) !!}</script>
+@endif
 </body>
 </html>

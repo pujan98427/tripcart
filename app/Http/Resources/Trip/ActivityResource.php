@@ -21,7 +21,7 @@ class ActivityResource extends JsonResource
             'id' => $this->id,
             'name' => $this->name,
             'slug' => $this->slug,
-            'description' => json_decode($this->description),
+            'description' => $this->description,
             'is_active' => (bool) $this->is_active,
             'trips_count'=>$this->trips_count,
             'image' => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,

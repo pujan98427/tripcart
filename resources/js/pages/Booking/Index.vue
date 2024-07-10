@@ -23,6 +23,8 @@ const filters = ref({
     perPage: 10,
     page: 1,
     search_booking: "",
+    sort_by: "id",
+    sort_type: "desc",
 });
 watch(
     filters,
@@ -175,7 +177,15 @@ function paginationData(pagination_param, page_no) {
                                         </td>
 
                                         <td class="px-6 py-4 whitespace-nowrap text-sm">
-                                            {{ booking.leader }}
+                                            <router-link
+                                                class="align-middle hover:text-primary-100 inline-block overflow-hidden"
+                                                :to="{
+                                                    name: 'single-booking-report',
+                                                    params: {
+                                                        slug: booking.id,
+                                                    },
+                                                }"
+                                            >{{ booking.leader }}</router-link>
                                         </td>
 
                                         <td class="px-6 py-4 text-sm min-w-[200px] overflow-hidden">

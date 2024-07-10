@@ -19,10 +19,10 @@ class DestinationRepository
     {
         //return trip destinations with default image and is_active having destinationIds if present
         return TripDestination::query()
-            ->with(['defaultImage','trips'])
+            ->with(['parentDestination','defaultImage','trips'])
             ->where([
                 'is_active' => true,
-                'agency_id' => userAgency('id'),
+                'agency_id' => userAgency('id') ?? agency('id'),
             ])
             ->when($destinationIds, fn($query) => $query->whereIn('id', $destinationIds))
             ->limit($count)

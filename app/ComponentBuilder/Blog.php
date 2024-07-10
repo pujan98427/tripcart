@@ -20,13 +20,13 @@ class Blog extends ComponentBuilder
     {
         $count = 3;
         $settings = $userPageBlock->settings;
-        $agencyId = userAgency('id');
+        $agencyId = agency()->id;
 
-        $seoPostSlug = $userPageBlock->user->seo->post;
-        $settings = $userPageBlock->settings?json_decode($userPageBlock->settings):null;
+        $seoPostSlug = data_get($userPageBlock, 'user.seo.post');
+        $settings = json_decode(data_get($userPageBlock, 'settings', null));
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
-        $pageToRender = $userPageBlock->blockLayout->identifier;
+        $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
         if ($pageToRender) {
             $count = $pageToRender=='blog_default'?3:5;
             if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value == 'latest_posts') {

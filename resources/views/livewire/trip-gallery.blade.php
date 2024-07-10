@@ -1,16 +1,16 @@
 <div>
-    <div class="relative">
+    <div class="relative trip-gallery">
         <div
             class="md:grid md:grid-cols-12 gap-2 first:row-span-2 [&>*:not(:first-child)]:col-span-2 max-[767px]:[&>*:not(:first-child)]:hidden max-[767px]:before:content-[''] max-[767px]:before:bg-[rgb(var(--white-color))] max-[767px]:before:top-[calc(100%_-_24px)] max-[767px]:before:left-0 max-[767px]:before:w-full max-[767px]:before:absolute max-[767px]:before:rounded-tl-[32px] max-[767px]:before:h-8 max-[767px]:before:z-[10] max-[767px]:before:rounded-tr-[32px]"
             
         >
             @foreach ($slide_galleries as $index => $gallery)
                 <a
-                    class="relative group first:row-span-2 first:col-span-8 max-h-[282px] first:max-h-[569px] {{ $index >= 5 ? "hidden" : "" }}"
+                    class="relative image-link group first:row-span-2 first:col-span-8 max-h-[282px] first:max-h-[569px] {{ $index >= 5 ? "hidden" : "" }}"
                    onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '{{ json_encode($gallery) }}')"
                 >
                     <img
-                        class="w-full h-full max-[767px]:max-h-[414px] object-cover cursor-pointer"
+                        class="w-full thumbnail h-full max-[767px]:max-h-[414px] object-cover cursor-pointer"
                         srcset="
                             {{ $gallery["image"] }} 480w,
                             {{ $gallery["image"] }} 800w
@@ -47,7 +47,7 @@
         @if ($galleries->count() > 0)
             <button
                 id="openGallery"
-                class="absolute bottom-10 right-4 shadow-1 md:bottom-6 md:right-20 bg-[rgb(var(--white-color))] lg:inline-flex hidden text-[rgb(var(--base-color-100))] items-center gap-4 text-sm rounded-2xl px-6 py-3 hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))]"
+                class="absolute open-gallery bottom-10 right-4 shadow-1 md:bottom-6 md:right-20 bg-[rgb(var(--white-color))] lg:inline-flex hidden text-[rgb(var(--base-color-100))] items-center gap-4 text-sm rounded-2xl px-6 py-3 hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))]"
                onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '')"
             >
                 <span>

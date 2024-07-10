@@ -98,51 +98,47 @@
                 <div class="flex-[0_0_313px] hidden lg:block mb-8 md:mb-12">
                     <div class=" rounded-[32px] px-6 py-8 border border-[rgb(var(--base-color-20))] shadow-6  sticky top-3">
                         <div class="flex justify-between items-center">
-                            <h2 class="text-2xl">
+                            <h2 class="text-2xl filter-title">
                                 Sort & Filter
                             </h2>
                             <div>
                                 <button onclick="clearFilters()"
-                                        class="underline-offset-4 font-normal !bg-white hover:underline-offset-[6px] underline !text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">
+                                        class="underline-offset-4 clear-btn font-normal !bg-white hover:underline-offset-[6px] underline !text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">
                                     Clear all
                                 </button>
                             </div>
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-                        <div  x-data="{ activeDuration: false }">
+                        <div class="filter-item"  x-data="{ activeDuration: false }">
                             <div class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activeDuration = !activeDuration">
-                                <h3 class="text-lg">Duration</h3>
+                                <h3 class="text-lg filter-item__title">Duration</h3>
                                 <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
-                            <div class="transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeDuration ? 'hide' : ''"
-                                 >
+                            <div class="transition-all filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]" :class="activeDuration ? 'hide' : ''">
                                 <div class="mt-4 ">
                                     <div class="">
                                         <div class="pr-[18px] pl-[7px]">
                                             <div class="durationSlider" wire:ignore></div>
                                         </div>
-                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
+                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold  slider-info  ">
                                             <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
                                             <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
-
                                         </div>
                                     </div>
-
                                 </div>
                             </div>
-
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-                        <div  x-data="{ activePrice: false }">
+                        <div class="filter-item" x-data="{ activePrice: false }">
                             <div class="flex items-center justify-between filter-toggle cursor-pointer" x-on:click="activePrice = !activePrice">
-                                <h3 class="text-lg">Price</h3>
+                                <h3 class="text-lg filter-item__title">Price</h3>
                                 <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
-                            <div class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] filter-content"
+                            <div class="transition-all duration-[350ms]  ease-[cubic-bezier(0.5,0,0,1.25)] filter-content"
                             :class="activePrice ? 'hide' : ''"
                                  >
                                 <div class="mt-4 ">
@@ -150,7 +146,7 @@
                                         <div class="priceSlider" wire:ignore></div>
                                     </div>
                                     <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
-                                        <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[0] : 0 }}</span>
+                                        <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[0] : $minPrice }}</span>
                                         <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[1] : $maxPrice }}</span>
 
                                     </div>
@@ -160,10 +156,10 @@
 
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-                        <div x-data="{ activeDestination: false }">
+                        <div class="filter-item" x-data="{ activeDestination: false }">
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                  x-on:click="activeDestination = !activeDestination">
-                                <h3 class="text-lg">Destination</h3>
+                                <h3 class="text-lg filter-item__title">Destination</h3>
                                 <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
@@ -226,10 +222,10 @@
                             </div>
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-                        <div x-data="{ activeActivities: false }">
+                        <div class="filter-item" x-data="{ activeActivities: false }">
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                  x-on:click="activeActivities = !activeActivities">
-                                <h3 class="text-lg">Activities</h3>
+                                <h3 class="text-lg filter-item__title">Activities</h3>
                                 <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
@@ -300,10 +296,10 @@
                             </div>
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-                        <div x-data="{ activeDifficulty: false }">
+                        <div class="filter-item" x-data="{ activeDifficulty: false }">
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                  x-on:click="activeDifficulty = !activeDifficulty">
-                                <h3 class="text-lg">Difficulty Level</h3>
+                                <h3 class="text-lg filter-item__title">Difficulty Level</h3>
                                 <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                     <x-svgs.ChevronDownSvg />
                                 </span>
@@ -339,7 +335,7 @@
                 <div class="w-full mb-8 md:mb-12">
                     <div class="max-[1024px]:px-4 ">
                         <div class="flex items-center justify-between">
-                            <h2 class="text-5xl">{{ $title }}</h2>
+                            <h2 class="text-5xl page-title">{{ $title }}</h2>
                             @if ($trips->total() > 0)
                                 <select wire:change="setSorting($event.target.value)" aria-label="trip sorting"
                                         class="sass-ui text-sm border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl hidden lg:block   max-w-[260px]">
@@ -356,8 +352,9 @@
                                 </select>
                             @endif
                         </div>
-                        <div class="mt-2 line-clamp-2">
-                            <x-single-editor-description :content="$description" />
+                        <div class="mt-4 description">
+                        {{$description}}
+                            {{-- <x-single-editor-description :content="$description" /> --}}
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-20))] mt-6"></div>
                         <div class="flex gap-4 lg:hidden items-center justify-between py-4">
@@ -374,28 +371,28 @@
                                         <div class="bg-[rgb(var(--white-color))] pb-9 px-5 shadow-xl h-full small-scroll overflow-y-auto">
                                             <div
                                                 class="flex items-center pt-9 justify-between bg-[rgb(var(--white-color))] sticky top-0 z-[999]">
-                                                <button class="text-[rgb(var(--base-color-50))] remove-mobile-filter hover:">
+                                                <button class="text-[rgb(var(--base-color-50))] remove-mobile-filter hover:[rgb(var(--primary-color-100))]">
                                                     <x-svgs.CrossSvg />
                                                 </button>
-                                                <h2 class="text-lg font-medium">Sort & Filter</h2>
+                                                <h2 class="text-lg font-medium filter-title">Sort & Filter</h2>
                                                 <button onclick="clearFilters()"
-                                                        class="underline-offset-4 font-normal hover:underline-offset-[6px] underline text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">
+                                                        class="underline-offset-4 clear-btn font-normal hover:underline-offset-[6px] underline text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90">
                                                     Clear all
                                                 </button>
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-                                            <div x-data="{ activeDuration: false }" >
+                                            <div class="filter-item" x-data="{ activeDuration: false }" >
                                                 <div
-                                                    class="flex items-center justify-between filter-toggle cursor-pointer"
+                                                    class=" flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDuration = !activeDuration"
                                                 >
-                                                    <h3 class="text-lg">Duration</h3>
+                                                    <h3 class="text-lg filter-item__title">Duration</h3>
                                                     <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
                                                 <div
-                                                    class=" overflow-hidden transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] " :class="activeDuration ? 'hide' : ''"
+                                                    class=" overflow-hidden filter-content transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] " :class="activeDuration ? 'hide' : ''"
                                                     >
                                                     <div class="mt-4  ">
                                                         <div class="">
@@ -403,7 +400,7 @@
                                                                 <div class="durationSlider" wire:ignore></div>
 
                                                             </div>
-                                                            <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
+                                                            <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold  slider-info ">
                                                                 <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
                                                                 <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
 
@@ -416,24 +413,24 @@
 
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-                                            <div x-data="{ activePrice: false }">
+                                            <div class="filter-item" x-data="{ activePrice: false }">
                                                 <div
                                                     class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activePrice = !activePrice">
-                                                    <h3 class="text-lg">Price</h3>
+                                                    <h3 class="text-lg filter-item__title">Price</h3>
                                                     <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
                                                 <div
-                                                    class=" overflow-hidden transition-all duration-[350ms]  filter-content  ease-[cubic-bezier (0.5,0,0,1.25)]"
+                                                    class=" overflow-hidden  transition-all duration-[350ms]  filter-content  ease-[cubic-bezier (0.5,0,0,1.25)]"
                                                     :class="activePrice ? 'hide' : ''"
                                                     >
                                                     <div class="mt-4 ">
                                                         <div class="pr-[18px] pl-[7px]">
                                                             <div class="priceSlider" wire:ignore></div>
                                                         </div>
-                                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
+                                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold  slider-info ">
                                                             <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[0] : 0 }}</span>
                                                             <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[1] : $maxPrice }}</span>
                                                         </div>
@@ -443,11 +440,11 @@
 
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-                                            <div x-data="{ activeDestination: false }">
+                                            <div class="filter-item" x-data="{ activeDestination: false }">
                                                 <div
                                                     class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDestination = !activeDestination">
-                                                    <h3 class="text-lg">Destination</h3>
+                                                    <h3 class="text-lg filter-item__title">Destination</h3>
                                                     <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
@@ -515,11 +512,11 @@
                                                 </div>
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-                                            <div x-data="{ activeActivities: false }">
+                                            <div class="filter-item" x-data="{ activeActivities: false }">
                                                 <div
                                                     class="flex items-center justify-between cursor-pointer"
                                                     x-on:click="activeActivities = !activeActivities">
-                                                    <h3 class="text-lg">Activities</h3>
+                                                    <h3 class="text-lg filter-item__title">Activities</h3>
                                                     <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
@@ -553,11 +550,11 @@
                                                 </div>
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-                                            <div x-data="{ activeDifficulty: false }">
+                                            <div class="filter-item" x-data="{ activeDifficulty: false }">
                                                 <div
                                                     class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDifficulty = !activeDifficulty">
-                                                    <h3 class="text-lg">Difficulty Level</h3>
+                                                    <h3 class="text-lg filter-item__title">Difficulty Level</h3>
                                                     <span class="text-[rgb(var(--base-color-50))] toggle-button">
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
@@ -616,19 +613,19 @@
                         </div>
                     </div>
                     <div class="max-[1024px]:bg-primary-10 max-[1024px]:px-5 max-[1024px]:py-4">
-                        <p class="text-center lg:text-left lg: mt-6 mt-4 ">{{ $trips->total() }}
+                        <p class="text-center lg:text-left lg:mt-6 mt-4 tour-found">{{ $trips->total() }}
                             tour{{ $trips->total() > 1 ? 's' : '' }} found</p>
                         @if ($trips->total() > 0)
-                            <div class="mt-4 space-y-6 shadow-2  bg-[rgb(var(--white-color))] py-6 rounded-3xl ">
+                            <div class="mt-4 space-y-6 shadow-2 tour-list-wrapper bg-[rgb(var(--white-color))] py-6 rounded-3xl ">
                                 @foreach ($trips as $trip)
-                                    <div class="bg-[rgb(var(--white-color))]">
+                                    <div class="bg-[rgb(var(--white-color))] tour-list-item">
                                         <div class="px-6 ">
                                             <div class="flex md:flex-row flex-col gap-6">
                                                 <div class="relative md:max-w-[321px] w-full z-[1]">
                                                     @if ($trip->galleries->count() >1)
                                                         <div
                                                             id="carouselExampleCaptions{{$trip->id}}"
-                                                            class="relative "
+                                                            class="relative slider-wrapper"
                                                             data-te-carousel-init
                                                             data-te-ride="carousel">
 
@@ -673,7 +670,7 @@
                                                             @if ($trip->galleries->count() >1)
                                                                 <!--Carousel controls - prev item-->
                                                                 <button
-                                                                    class="absolute bottom-0 left-0 top-0 z-[1] flex w-[15%] text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center  transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)]  hover:no-underline   hover:outline-none  focus:no-underline  focus:outline-none motion-reduce:transition-none"
+                                                                    class="absolute bottom-0 btn-prev left-0 top-0 z-[1] flex w-[15%] text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center  transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)]  hover:no-underline   hover:outline-none  focus:no-underline  focus:outline-none motion-reduce:transition-none"
                                                                     type="button"
                                                                     data-te-target="#carouselExampleCaptions{{$trip->id}}"
                                                                     data-te-slide="prev">
@@ -698,7 +695,7 @@
                                                                 </button>
                                                                 <!--Carousel controls - next item-->
                                                                 <button
-                                                                    class=" absolute bottom-0 right-0 text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center !bg-transparent  transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:opacity-90 hover:outline-none  focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
+                                                                    class=" absolute bottom-0 btn-next right-0 text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center !bg-transparent  transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:opacity-90 hover:outline-none  focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
                                                                     type="button"
                                                                     data-te-target="#carouselExampleCaptions{{$trip->id}}"
                                                                     data-te-slide="next">
@@ -726,12 +723,12 @@
                                                     @endif
                                                     {{--       Placeholder Image                                             --}}
                                                     @if($trip->galleries->count() < 1)
-                                                        <div class="bg-[rgba(var(--primary-color-100),0.2)] aspect-video rounded-2xl align-top h-full object-cover block w-full">
+                                                        <div class="bg-[rgba(var(--primary-color-100),0.2)] image-fallback aspect-video rounded-2xl align-top h-full object-cover block w-full">
                                                         </div>
                                                     @endif
                                                     @if ($trip->defaultPrice !== null)
                                                         <span
-                                                            class="bg-[#FF754C] absolute top-[20px] font-semibold -left-[4px]  text-[rgb(var(--white-color))] text-center text-[14px] inline-block max-w-[79px] px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] before:content-[''] before:-top-[7px] before:left-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content">
+                                                            class="bg-[#FF754C] absolute top-[20px] price-badge font-semibold -left-[4px]  text-[rgb(var(--white-color))] text-center text-[14px] inline-block max-w-[79px] px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] before:content-[''] before:-top-[7px] before:left-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content">
 
                                                             <span
                                                                 x-text="calculateSavingPercentage({{ $trip->defaultPrice->crossed_price }}, {{ $trip->defaultPrice->selling_price }})">
@@ -741,7 +738,7 @@
                                                 </div>
 
                                                 <div class="md:max-w-[340px] flex-1">
-                                                    <h3 class="text-3xl"><a
+                                                    <h3 class="text-3xl tour-title"><a
                                                             href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
                                                             class="hover:text-[rgb(var(--primary-color-100))]">{{ $trip->name }}</a>
                                                     </h3>
@@ -752,10 +749,10 @@
                                                         </span>
                                                         <span>(12 reviews)</span>
                                                     </div> --}}
-                                                    <div class="mt-2 line-clamp-2">
+                                                    <div class="mt-2 line-clamp-2 description">
                                                         <x-single-editor-description :content="$trip->description" />
                                                     </div>
-                                                    <div class="space-y-2 mt-4">
+                                                    <div class="space-y-2 mt-4 ">
                                                         @if ($trip->destinations->count() > 0)
                                                             <x-destinations-comma-separated
                                                                 :showLabel="true"
@@ -794,8 +791,8 @@
                                                 </div>
                                                 <div class="md:max-w-[211px] w-full">
                                                     @if ($trip->defaultPrice)
-                                                        <div class="flex justify-between gap-6">
-                                                            <div class="  flex-1">
+                                                        <div class="flex justify-between gap-6 tour-price">
+                                                            <div class="  flex-1 ">
                                                                 <p class="text-sm">Price/day</p>
                                                                 <strong class=" ">
                                                                     @if ($trip->defaultPrice !== null && $trip->duration_value_day)
@@ -833,9 +830,9 @@
                                                             </div>
                                                         </div>
                                                     @endif
-                                                  
 
-                                                        <x-button class="mt-4 block py-2.5 text-center" link="true" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}">
+
+                                                        <x-button class="mt-4 block py-2.5 tour-btn text-center" link="true" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}">
                                                             View Details
                                                         </x-button>
                                                 </div>
@@ -848,7 +845,7 @@
                                 @endforeach
                             </div>
 
-                            <div class="mt-8">
+                            <div class="mt-8 pagination">
                                 {{ $trips->onEachSide(1)->links('livewire.pagination') }}
                             </div>
                         @endif

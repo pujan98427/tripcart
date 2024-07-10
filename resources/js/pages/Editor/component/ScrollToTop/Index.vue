@@ -41,7 +41,7 @@ onUnmounted(() => {
                 @click="scrollToTop"
             >
                 <AlignTopArrowSvg
-                    class="w-[rgb(var(--scroll-to-top-size))] h-[rgb(var(--scroll-to-top-size))]"
+                    class="w-[var(--scroll-to-top-size)] h-[var(--scroll-to-top-size)]"
                 />
             </span>
         </div>

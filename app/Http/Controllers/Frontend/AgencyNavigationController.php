@@ -115,22 +115,22 @@ class AgencyNavigationController extends Controller
             ],
             [
                 'label' => 'Tour',
-                'links' => $linkService->trips($seo->trip)
+                'links' => $linkService->trips(data_get($seo, 'trip'))
             ], [
                 'label' => 'Activity',
-                'links' => $linkService->activities($seo->activity)
+                'links' => $linkService->activities(data_get($seo, 'activity'))
             ],
             [
                 'label' => 'Destination',
-                'links' => $linkService->destinations($seo->destination)
+                'links' => $linkService->destinations(data_get($seo, 'destination'))
             ],
             [
                 'label' => 'Post Category',
-                'links' => $linkService->postCategories($seo->post_category)
+                'links' => $linkService->postCategories(data_get($seo, 'post_category'))
             ],
             [
                 'label' => 'Post',
-                'links' => $linkService->posts($seo->post)
+                'links' => $linkService->posts(data_get($seo, 'post'))
             ],
             [
                 'label' => 'Page',

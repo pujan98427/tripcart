@@ -5,6 +5,8 @@ namespace App\Providers;
 use Illuminate\Support\Arr;
 use Illuminate\Support\ServiceProvider;
 use Illuminate\Support\Str;
+use Illuminate\Support\Facades\View;
+use App\Http\View\Composers\CustomScriptComposer;
 
 class AppServiceProvider extends ServiceProvider
 {
@@ -34,6 +36,10 @@ class AppServiceProvider extends ServiceProvider
 
             return $slugString;
         });
-
+        // Register the view composer
+        View::composer(
+            '*', // This means the composer will be applied to all views
+            CustomScriptComposer::class
+        );
     }
 }

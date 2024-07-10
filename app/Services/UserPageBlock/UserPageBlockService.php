@@ -66,7 +66,7 @@ class UserPageBlockService
         $userPageBlocks = $this->userPageBlockRepository->getPageBlocks($userId, $page->id);
 
         foreach ($userPageBlocks as $userPageBlock) {
-            $componentBuilder = $this->getComponentBuilder($userPageBlock->blockLayout->block->identifier, $userId);
+            $componentBuilder = $this->getComponentBuilder(data_get($userPageBlock, 'blockLayout.block.identifier'), $userId);
             if ($componentBuilder) {
                 $renderedHtml .= $componentBuilder->renderPage($userPageBlock);
             }

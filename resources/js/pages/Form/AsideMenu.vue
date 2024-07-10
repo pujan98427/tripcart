@@ -24,12 +24,12 @@ function showProfileMenu(menu: string, index: number) {
 const asideMenus = [
     {
         name: "Fields",
-        icon: SettingSvg,
+        icon: MarkerPinSvg,
         event: "Field",
     },
     {
         name: "Settings",
-        icon: MarkerPinSvg,
+        icon: SettingSvg,
         event: "Settings",
     },
 ];

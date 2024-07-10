@@ -179,7 +179,7 @@ async function saveSetting() {
         });
         toast.success("Saved successfully");
     } catch (error) {
-        toast.error("Error while saving typography setting");
+        toast.error("Error while saving typography settings");
     }
 }
 </script>
