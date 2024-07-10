@@ -110,7 +110,7 @@ const fetchSingleDestination = async () => {
         const response = await getDestinationBySlug(routeSlug.value);
         formData.value = response.data.data.destination;
         parentSlug.value = response.data.data.destination?.parent_slug;
-        
+
         isParentDestination.value =
             response.data.data.destination.parent_id == null ? true : false;
         if (response.data.data.destination.image_id) {
@@ -135,9 +135,9 @@ const updateDestination = async () => {
         form.append("_method", "PUT");
         form.append("name", formData.value.name);
         form.append("slug", formData.value.slug);
-        form.append("description", formData.value.description);
+        form.append("description", formData.value.description ?? "");
         form.append("is_active", isDestinationDraft.value ? "0" : "1");
-        form.append("parent_id", formData.value.parent_id.toString() ?? "");
+        form.append("parent_id", formData.value.parent_id?.toString() ?? "");
         form.append("gallery_id", selectedImage.value?.id ?? "");
 
         if (
@@ -150,7 +150,7 @@ const updateDestination = async () => {
         const response = await patchDestination(routeSlug.value, form);
         toast.success("Updated successfully");
     } catch (error) {
-        validationErrors.value = error.response.data.errors;
+        validationErrors.value = error.response?.data?.errors;
     }finally {
         submitting.value = false;
     }
@@ -184,7 +184,7 @@ const removeImageFromGallery = async (id: number) => {
 
 function selectThisImage(image: Image, socialType = null) {
     seoSocialType.value = socialType;
-    if (seoSocialType) {
+    if (seoSocialType.value) {
         seoSelectedImage.value[seoSocialType.value] = image;
     } else {
         selectedImage.value = image;

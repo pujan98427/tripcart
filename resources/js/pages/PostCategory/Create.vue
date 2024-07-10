@@ -105,7 +105,7 @@ const createPostCategory = async () => {
         const form = new FormData();
         form.append("title", formData.value.title);
         form.append("slug", formData.value.slug);
-        form.append("description", JSON.stringify(formData.value.description));
+        form.append("description", formData.value.description ?? "");
         form.append("status", isDraft.value ? "0" : "1");
         form.append("parent_id", formData.value.parent_id.id ?? "");
         form.append("gallery_id", selectedImage.value?.id ?? "");
@@ -295,16 +295,8 @@ const requireSeo = ref(false);
                                                 Description
                                             </label>
                                         </div>
-                                        <div
-                                            class="border-t border-base-20 mt-4 pt-6 min-h-[220]"
-                                        >
+                                        <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
                                             <textarea v-model="formData.description" class="mt-1.5 w-full h-32 border mt-4 border-base-30 rounded-lg p-4 min-h-[164px]" placeholder="Add  description here..."></textarea>
-
-<!--                                            <Editor-->
-<!--                                                :note="formData.description"-->
-<!--                                                class=""-->
-<!--                                                @save-note="saveNote"-->
-                                            />
                                         </div>
                                     </div>
 

@@ -147,7 +147,7 @@ const updatePostCategory = async (): void => {
         form.append("_method", "PUT");
         form.append("title", formData.value.title);
         form.append("slug", formData.value.slug);
-        form.append("description", JSON.stringify(formData.value.description));
+        form.append("description", formData.value.description ?? "");
         form.append("stats", isPostCategoryDraft.value ? "0" : "1");
         form.append("parent_id", formData.value.parent_id ?? "");
         form.append("gallery_id", selectedImage.value?.id ?? "");
@@ -208,7 +208,7 @@ function closeModal2() {
 function selectThisImage(image, socialType:string = null) {
     seoSocialType.value = socialType;
 
-    if (seoSocialType) {
+    if (seoSocialType.value) {
         seoSelectedImage.value[seoSocialType.value] = image;
     } else {
         selectedImage.value = image;
@@ -226,7 +226,6 @@ function toggleSeoModal() {
 }
 function CategoryTitle(text) {
     formData.value.title = text;
-
 }
 
 function closeSeoModal() {
@@ -376,22 +375,12 @@ const updateSlug = (slug) => {
                                                 Description
                                             </label>
                                         </div>
-                                        <div
-                                            class="border-t border-base-20 mt-4 pt-6"
-                                        >
+                                        <div class="border-t border-base-20 mt-4 pt-6">
                                             <textarea v-model="formData.description" class="mt-1.5 w-full h-32 border mt-4 border-base-30 rounded-lg p-4 min-h-[164px]" placeholder="Add  description here..."></textarea>
-                                            <!--                                            <Editor class="" />-->
-<!--                                            <Editor-->
-<!--                                                :note="formData.description"-->
-<!--                                                @save-note="saveNote"-->
-<!--                                            />-->
-                                            <!--                                             // TODO: to be updated-->
                                         </div>
                                     </div>
 
-                                    <div
-                                        class="border-b border-base-20 my-8"
-                                    ></div>
+                                    <div class="border-b border-base-20 my-8"></div>
 
                                     <div class="flex gap-4">
                                         <Button class="py-2.5 px-6 inline-flex" type="submit" @click="isPostCategoryDraft = false">
