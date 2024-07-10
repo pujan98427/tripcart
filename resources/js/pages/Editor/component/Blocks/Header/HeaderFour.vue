@@ -148,7 +148,7 @@ watch( props, () => {
             </div>
         </div>
     </header>
-    <StickyHeader v-if="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].value && props.layout_settings[8].value ==true "  :stickyMenu="true">
+    <StickyHeader v-if="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].value && props.layout_settings[8].value ==true "  >
         <div class="flex lg:flex-1" v-if=" (props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value) || (props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value)|| (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value)">
             <SiteTitle
                 :site_logo="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null"
@@ -162,6 +162,7 @@ watch( props, () => {
         </div>
         <Navigation
             :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
+            :stickyMenu="true"
         />
     </StickyHeader>
 </template>
