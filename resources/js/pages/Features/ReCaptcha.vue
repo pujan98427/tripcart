@@ -15,6 +15,8 @@ import MultiDelete from "@/components/MultiDelete.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
+import EyeSvg from "@/svgs/EyeSvg.vue";
+import EyeOffSvg from "@/svgs/EyeOffSvg.vue";
 import { ref, onMounted } from "vue";
 import ValidationError from '@/components/ValidationError.vue';
 import {
@@ -35,6 +37,17 @@ const reCaptcha = ref({
     site_key: "",
     secret_key: "",
     callback: "",
+});
+
+const credential = ref({
+    secret_key: {
+        label: "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI",
+        input_type: "password",
+    },
+    site_key: {
+        label: "6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI",
+        input_type: "password",
+    },
 });
 
 const reCaptchaValidation = ref({
@@ -132,13 +145,37 @@ async function storeRedirection() {
                                     >
                                 </div>
                                 <div class="flex-1">
-                                    <Input
-                                        v-model="reCaptcha.site_key"
-                                        type="text"
-                                        class=""
-                                        placeholder="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
-                                    />
-                                    <ValidationError :errors="reCaptchaValidation.site_key"/>
+                                    <div class="relative">
+                                        <Input
+                                            v-model="reCaptcha.site_key"
+                                            class=""
+                                            :placeholder="credential.site_key.label"
+                                            :type="credential.site_key.input_type ?? 'password'"
+                                        />
+                                        <span
+                                            v-if="credential.site_key.input_type == 'text'"
+                                            class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer"
+                                        >
+                                            <EyeSvg
+                                                class="stroke-base-50 w-5"
+                                                @click.prevent="
+                                                    credential.site_key.input_type = 'password'
+                                                "
+                                            />
+                                        </span>
+                                        <span
+                                            v-else
+                                            class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer"
+                                        >
+                                            <EyeOffSvg
+                                                class="stroke-base-50 w-5"
+                                                @click.prevent="
+                                                    credential.site_key.input_type = 'text'
+                                                "
+                                            />
+                                        </span>
+                                        <ValidationError :errors="reCaptchaValidation.site_key"/>
+                                    </div>
                                 </div>
                             </div>
                             <div
@@ -152,13 +189,37 @@ async function storeRedirection() {
                                     >
                                 </div>
                                 <div class="flex-1">
-                                    <Input
-                                        v-model="reCaptcha.secret_key"
-                                        type="text"
-                                        class=""
-                                        placeholder="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
-                                    />
-                                    <ValidationError :errors="reCaptchaValidation.secret_key"/>
+                                    <div class="relative">
+                                        <Input
+                                            v-model="reCaptcha.secret_key"
+                                            class=""
+                                            :placeholder="credential.secret_key.label"
+                                            :type="credential.secret_key.input_type ?? 'password'"
+                                        />
+                                        <span
+                                            v-if="credential.secret_key.input_type == 'text'"
+                                            class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer"
+                                        >
+                                            <EyeSvg
+                                                class="stroke-base-50 w-5"
+                                                @click.prevent="
+                                                    credential.secret_key.input_type = 'password'
+                                                "
+                                            />
+                                        </span>
+                                        <span
+                                            v-else
+                                            class="pw-icon absolute text-base-50 right-4 bottom-3 cursor-pointer"
+                                        >
+                                            <EyeOffSvg
+                                                class="stroke-base-50 w-5"
+                                                @click.prevent="
+                                                    credential.secret_key.input_type = 'text'
+                                                "
+                                            />
+                                        </span>
+                                        <ValidationError :errors="reCaptchaValidation.secret_key"/>
+                                    </div>
                                 </div>
                             </div>
                             <div

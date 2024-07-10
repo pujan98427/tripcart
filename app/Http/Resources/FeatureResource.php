@@ -41,8 +41,8 @@ class FeatureResource extends JsonResource
                 'css' => json_decode($this->custom_css) ?? null,
             ],
             'reCaptcha' => [
-                'site_key' => Crypt::decryptString($this->reCaptcha_site_key) ?? null,
-                'secret_key' => Crypt::decryptString($this->reCaptcha_secret_key) ?? null,
+                'site_key' => $this->reCaptcha_site_key ? Crypt::decryptString($this->reCaptcha_site_key) : null,
+                'secret_key' => $this->reCaptcha_secret_key ? Crypt::decryptString($this->reCaptcha_secret_key) : null,
                 'version' => json_decode($this->reCaptcha_version) ?? null,
                 'callback' => json_decode($this->reCaptcha_callback) ?? null,
             ],
