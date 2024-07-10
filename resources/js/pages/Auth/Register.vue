@@ -126,7 +126,7 @@ onMounted(async () => {
 
 <template>
     <AuthContainer>
-        <Card
+        <Card :is_register="true"
             title="Create Your Free Account  "
             subTitle="Get started with your free account "
         >
