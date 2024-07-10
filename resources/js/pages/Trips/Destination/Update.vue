@@ -96,9 +96,8 @@ watch(
 const fetchParentDestinations = async () => {
     try {
         const response = await getParentDestination();
-        parentDestinations.value = response.data.data.destinations.map(
-            (_destination) => _destination.label,
-        );
+        let destinations = response.data.data.destinations.filter((item) => item.slug !== routeSlug.value);
+        parentDestinations.value = destinations.map((_destination) => _destination.label);
     } catch (error) {
         toast.error(error.response.data.message);
     }
@@ -110,9 +109,7 @@ const fetchSingleDestination = async () => {
         const response = await getDestinationBySlug(routeSlug.value);
         formData.value = response.data.data.destination;
         parentSlug.value = response.data.data.destination?.parent_slug;
-
-        isParentDestination.value =
-            response.data.data.destination.parent_id == null ? true : false;
+        isParentDestination.value = response.data.data.destination.parent_id == null ? true : false;
         if (response.data.data.destination.image_id) {
             const imageId = response.data.data.destination.image_id;
             selectedImage.value = {
@@ -269,7 +266,7 @@ const updateSlug = (slug: string) => {
                                         </div>
                                     </div>
 
-                                    <div v-if="!isParentDestination" class="flex flex-col tablet-md:flex-row gap-4">
+                                    <div class="flex flex-col tablet-md:flex-row gap-4">
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">
                                             <label class="text-sm font-semibold text-base-100" for="email_address">
                                                 Select Parent
@@ -277,11 +274,12 @@ const updateSlug = (slug: string) => {
                                         </div>
                                         <div class="flex items-center gap-1.5 flex-1">
                                             <v-select
+                                                :disabled="formData.children.length"
                                                 v-model="formData.parent_id"
                                                 :options="parentDestinations"
                                                 class="w-full text-sm"
                                                 clearable
-                                                placeholder="Select Parent Destination"
+                                                :placeholder="formData.children.length ? 'Parent Destination' : 'Select Parent Destination'"
                                                 selectOnTab>
                                                 <template v-slot:no-options>
                                                     <span></span>
