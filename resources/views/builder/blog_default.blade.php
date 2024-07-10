@@ -24,14 +24,14 @@
                         @endif
                     </figure>
                     <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
-                        <div class=" inline-flex items-center gap-6">
-                            <span class="inline-flex items-center gap-2">
+                        <div class="flex items-center flex-wrap gap-2">
+                          
                                 @foreach ($post->postCategories as $category)
-                                    <a href="{{ route("category.index", ["slug" => $category->slug]) }}/" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" aria-label="link">
+                                    <a href="{{ route("category.index", ["slug" => $category->slug]) }}/" class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" aria-label="link">
                                         {{ $category->title }}
                                     </a>
                                 @endforeach
-                            </span>
+                           
                         </div>
                         <h2 class="text-xl mt-4 ">
                             <a href="{{ route("page.show", ["slug" => $post->slug]) }}/" class="hover:text-[rgb(var(--primary-color-100))]">{{ $post->title }}</a>
