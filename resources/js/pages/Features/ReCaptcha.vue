@@ -33,12 +33,14 @@ const redirectionTypes = [
 const reCaptcha = ref({
     version: "",
     site_key: "",
+    secret_key: "",
     callback: "",
 });
 
 const reCaptchaValidation = ref({
     version: [],
     site_key: [],
+    secret_key: [],
     callback: [],
 });
 
@@ -137,6 +139,26 @@ async function storeRedirection() {
                                         placeholder="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
                                     />
                                     <ValidationError :errors="reCaptchaValidation.site_key"/>
+                                </div>
+                            </div>
+                            <div
+                                class="flex flex-col md:items-center md:flex-row gap-4"
+                            >
+                                <div class="basis-[248px]">
+                                    <label
+                                        for="trip"
+                                        class="text-sm font-semibold text-base-100"
+                                        >Secret Key</label
+                                    >
+                                </div>
+                                <div class="flex-1">
+                                    <Input
+                                        v-model="reCaptcha.secret_key"
+                                        type="text"
+                                        class=""
+                                        placeholder="6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI"
+                                    />
+                                    <ValidationError :errors="reCaptchaValidation.secret_key"/>
                                 </div>
                             </div>
                             <div

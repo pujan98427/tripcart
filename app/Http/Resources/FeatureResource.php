@@ -4,6 +4,7 @@ namespace App\Http\Resources;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Crypt;
 
 class FeatureResource extends JsonResource
 {
@@ -41,6 +42,7 @@ class FeatureResource extends JsonResource
             ],
             'reCaptcha' => [
                 'site_key' => json_decode($this->reCaptcha_site_key) ?? null,
+                'secret_key' => Crypt::decryptString($this->reCaptcha_secret_key) ?? null,
                 'version' => json_decode($this->reCaptcha_version) ?? null,
                 'callback' => json_decode($this->reCaptcha_callback) ?? null,
             ],
