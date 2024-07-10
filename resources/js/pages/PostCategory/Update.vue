@@ -59,7 +59,7 @@ interface FormDataInterface {
     slug: string;
     status: boolean;
     parent_id?: string | number | null;
-    description: object;
+    description: string;
 }
 
 interface ValidationErrorsInterface {
@@ -379,11 +379,12 @@ const updateSlug = (slug) => {
                                         <div
                                             class="border-t border-base-20 mt-4 pt-6"
                                         >
+                                            <textarea v-model="formData.description" class="mt-1.5 w-full h-32 border mt-4 border-base-30 rounded-lg p-4 min-h-[164px]" placeholder="Add  description here..."></textarea>
                                             <!--                                            <Editor class="" />-->
-                                            <Editor
-                                                :note="formData.description"
-                                                @save-note="saveNote"
-                                            />
+<!--                                            <Editor-->
+<!--                                                :note="formData.description"-->
+<!--                                                @save-note="saveNote"-->
+<!--                                            />-->
                                             <!--                                             // TODO: to be updated-->
                                         </div>
                                     </div>

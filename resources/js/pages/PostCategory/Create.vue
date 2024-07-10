@@ -298,10 +298,12 @@ const requireSeo = ref(false);
                                         <div
                                             class="border-t border-base-20 mt-4 pt-6 min-h-[220]"
                                         >
-                                            <Editor
-                                                :note="formData.description"
-                                                class=""
-                                                @save-note="saveNote"
+                                            <textarea v-model="formData.description" class="mt-1.5 w-full h-32 border mt-4 border-base-30 rounded-lg p-4 min-h-[164px]" placeholder="Add  description here..."></textarea>
+
+<!--                                            <Editor-->
+<!--                                                :note="formData.description"-->
+<!--                                                class=""-->
+<!--                                                @save-note="saveNote"-->
                                             />
                                         </div>
                                     </div>

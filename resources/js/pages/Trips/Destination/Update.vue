@@ -56,7 +56,7 @@ interface FormDataInterface {
     slug: string;
     is_active: boolean;
     parent_id?: string | number | null;
-    description: object;
+    description: string;
 }
 
 interface ValidationErrorsInterface {
@@ -93,7 +93,7 @@ watch(
     }, 600),
 );
 
-const fetchParentDestinations = async (): void => {
+const fetchParentDestinations = async () => {
     try {
         const response = await getParentDestination();
         parentDestinations.value = response.data.data.destinations.map(
@@ -104,7 +104,7 @@ const fetchParentDestinations = async (): void => {
     }
 };
 
-const fetchSingleDestination = async (): void => {
+const fetchSingleDestination = async () => {
     loaded.value = false;
     try {
         const response = await getDestinationBySlug(routeSlug.value);
@@ -128,7 +128,7 @@ const fetchSingleDestination = async (): void => {
     }
 };
 
-const updateDestination = async (): void => {
+const updateDestination = async () => {
     try {
         submitting.value = true;
         const form = new FormData();
@@ -137,7 +137,7 @@ const updateDestination = async (): void => {
         form.append("slug", formData.value.slug);
         form.append("description", formData.value.description);
         form.append("is_active", isDestinationDraft.value ? "0" : "1");
-        form.append("parent_id", formData.value.parent_id ?? "");
+        form.append("parent_id", formData.value.parent_id.toString() ?? "");
         form.append("gallery_id", selectedImage.value?.id ?? "");
 
         if (
@@ -156,7 +156,7 @@ const updateDestination = async (): void => {
     }
 };
 
-const fetchSeo = async (): void => {
+const fetchSeo = async () => {
     try {
         const response = await getSeoData();
         seoData.value = response.data.data;
@@ -165,7 +165,7 @@ const fetchSeo = async (): void => {
     }
 };
 
-const removeImageFromGallery = async (id): void => {
+const removeImageFromGallery = async (id: number) => {
     if (originalImageId.value && originalImageId.value == id) {
         try {
             const response = await removeDestinationImage({
@@ -183,9 +183,9 @@ const removeImageFromGallery = async (id): void => {
 };
 
 function selectThisImage(image: Image, socialType = null) {
-    seoSocialType = socialType;
+    seoSocialType.value = socialType;
     if (seoSocialType) {
-        seoSelectedImage.value[seoSocialType] = image;
+        seoSelectedImage.value[seoSocialType.value] = image;
     } else {
         selectedImage.value = image;
     }
@@ -195,7 +195,7 @@ function selectThisImage(image: Image, socialType = null) {
  * callback function from PageSeoSetting component. Returns Tab Key *socialType* (facebook, twitter)
  * to open the image gallery dialog
  */
-function toggleSeoImageDialog(socialType) {
+function toggleSeoImageDialog(socialType: string) {
     seoImage.value.openDialog(socialType)
 }
 
@@ -203,7 +203,7 @@ const removeSelectedImage = () => {
     selectedImage.value = null;
 };
 
-const removeSeoSelectedImage = (socialType) => {
+const removeSeoSelectedImage = (socialType: string) => {
     seoSelectedImage.value[socialType] = null;
 };
 
@@ -217,7 +217,7 @@ function closeSeoModal() {
     seoSocialType = null;
 }
 
-const updateSlug = (slug) => {
+const updateSlug = (slug: string) => {
     formData.value.slug = generateSlug(slug);
 };
 </script>
@@ -343,7 +343,7 @@ const updateSlug = (slug) => {
                             </div>
                         </form>
                     </div>
-                
+
 
                     <PageSeoSetting
                         v-if="destinationSeo"
