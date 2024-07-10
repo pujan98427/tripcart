@@ -70,6 +70,16 @@
     <div class="container-1320 mx-auto mt-8 md:mt-14">
         <div class=" grid-cols-3 gap-5 hidden md:grid">
             @foreach ($destinations as $destination)
+            @php
+                $parent_destination_slug = $destination['parent_destination_slug'];
+                $destination_slug = $destination['slug'];
+                $url = $prefixUrl;
+                if (!empty($parent_destination_slug)) {
+                    $url .= "/$parent_destination_slug";
+                }
+                $url .= "/$destination_slug/";
+            @endphp
+
                 <div class="relative group overflow-hidden">
                     <figure class="w-full h-full min-h-[250px]">
                         @if ($destination['image'])
@@ -87,11 +97,9 @@
                     <div class="absolute bottom-0 text-center left-0 right-0  ">
                         <div
                                 class="pb-8 px-4 rounded-b-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
-                            <div
-                                    class=" group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out">
-                                <h2 class="text-2xl text-[rgb(var(--white-color))]"><a
-                                            href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}"  aria-label="link"
-                                            class="hover:text-[rgb(var(--primary-color-100))]">{{ $destination['name'] }}</a>
+                            <div class=" group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out">
+                                <h2 class="text-2xl text-[rgb(var(--white-color))]">
+                                    <a href="{{ $url }}"  aria-label="link" class="hover:text-[rgb(var(--primary-color-100))]">{{ $destination['name'] }}</a>
                                 </h2>
                                 @if ($destination['trips_count'] > 0)
                                     <p class=" text-[rgb(var(--white-color))] mt-2 text-lg">
@@ -99,13 +107,9 @@
                                     </p>
                                 @endif
                             </div>
-                            <div
-                                    class="relative mt-4  translate-y-[97px]  opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out">
-
-                                <x-button class="inline-block py-[7px] px-6" link="true"
-                                          href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}">
-                                    View
-                                    All Tours
+                            <div class="relative mt-4  translate-y-[97px]  opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out">
+                                <x-button class="inline-block py-[7px] px-6" link="true" href="{{ $url }}">
+                                    View All Tours
                                 </x-button>
                             </div>
                         </div>
@@ -115,6 +119,15 @@
         </div>
         <div class=" block md:hidden [&>*:not(:first-child)]:z-[1] transition-all ease-in-out ">
             @foreach ($destinations as $destination)
+            @php
+                $parent_destination_slug = $destination['parent_destination_slug'];
+                $destination_slug = $destination['slug'];
+                $url = $prefixUrl;
+                if (!empty($parent_destination_slug)) {
+                    $url .= "/$parent_destination_slug";
+                }
+                $url .= "/$destination_slug/";
+            @endphp
                 <div
                         class="relative  group overflow-hidden border-t-2 border-white h-[150px]  hover:h-full rounded-lg transition-all ease-in-out [&:not(:hover)+div]:-mt-4">
                     <figure class="w-full h-full ">
@@ -131,8 +144,8 @@
                         @endif
                     </figure>
                     <div class="group-hover:opacity-0  absolute top-6 z-10 left-6 duration-200 transition-all ease-in-out">
-                        <h2 class="text-xl text-[rgb(var(--white-color))]"><a  href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}" 
-                                                                              class="hover:text-[rgb(var(--primary-color-100))]">{{ $destination['name'] }}</a>
+                        <h2 class="text-xl text-[rgb(var(--white-color))]">
+                            <a  href="{{ $url }}" class="hover:text-[rgb(var(--primary-color-100))]">{{ $destination['name'] }}</a>
                         </h2>
                         @if ($destination['trips_count'] > 0)
                             <p class=" text-[rgb(var(--white-color))] mt-2 text-lg">
@@ -145,8 +158,8 @@
                                 class="pb-8 px-4 rounded-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
                             <div
                                     class=" group-hover:translate-y-0 opacity-0 group-hover:opacity-100 translate-y-full duration-300 transition-all ease-in-out">
-                                <h2 class="text-xl  text-[rgb(var(--white-color))]"><a href=""
-                                                                                       class="hover:text-[rgb(var(--primary-color-100))]">{{ $destination['name'] }}</a>
+                                <h2 class="text-xl  text-[rgb(var(--white-color))]">
+                                    <a href="{{ $url }}" class="hover:text-[rgb(var(--primary-color-100))]">{{ $destination['name'] }}</a>
                                 </h2>
                                 @if ($destination['trips_count'] > 0)
                                     <p class=" text-[rgb(var(--white-color))] mt-2 text-lg">
@@ -154,10 +167,8 @@
                                     </p>
                                 @endif
 
-                                <x-button class="inline-block py-[7px] px-6 mt-4" link="true"
-                                          href="{{ $prefixUrl . '/' . $destination['slug'] . '/' }}">
-                                    View
-                                    All Tours
+                                <x-button class="inline-block py-[7px] px-6 mt-4" link="true" href="{{ $url }}">
+                                    View All Tours
                                 </x-button>
                             </div>
                         </div>
