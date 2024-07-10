@@ -28,6 +28,7 @@ const toast = createToaster();
 const route = useRoute();
 const accountStore = useAccountStore();
 
+const parentSlug = ref('');
 const routeSlug = ref(null);
 const parentDestinations = ref<Array<any>>([]);
 const seoData = ref<Array<any>>([]);
@@ -108,6 +109,8 @@ const fetchSingleDestination = async (): void => {
     try {
         const response = await getDestinationBySlug(routeSlug.value);
         formData.value = response.data.data.destination;
+        parentSlug.value = response.data.data.destination?.parent_slug;
+        
         isParentDestination.value =
             response.data.data.destination.parent_id == null ? true : false;
         if (response.data.data.destination.image_id) {
@@ -237,12 +240,7 @@ const updateSlug = (slug) => {
                                     type="text"
                                 />
                                 <div class="flex items-center gap-4">
-                                    <a
-                                        :href="`${
-                                            authStore.user.agency_domain
-                                        }/${seoData.destination ?? ''}/${
-                                            formData.slug
-                                        }/`"
+                                    <a :href="`${authStore.user.agency_domain}/${seoData.destination}${parentSlug?`/${parentSlug}`:''}/${formData.slug}/`"
                                         class="inline-block text-base-100 hover:text-primary-100 ml-1.5 cursor-pointer"
                                         target="_blank"
                                     >

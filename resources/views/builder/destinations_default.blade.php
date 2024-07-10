@@ -18,11 +18,20 @@
         class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
     >
         @foreach ($destinations as $destination)
+            @php
+                $parent_destination_slug = optional($destination->parentDestination)->slug;
+                $destination_slug = $destination->slug;
+                $url = "/$seoDestinationSlug";
+                if (!empty($parent_destination_slug)) {
+                    $url .= "/$parent_destination_slug";
+                }
+                $url .= "/$destination_slug/";
+            @endphp
             <div
                 class="relative group overflow-hidden rounded-lg">
                 <figure class="rounded-lg w-full h-full flex items-center justify-center min-h-[280px]">
                     @if ($destination->defaultImage)
-                    <a  href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}" aria-label="link">
+                    <a  href="{{ $url }}" aria-label="link">
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
@@ -43,11 +52,7 @@
                             class="group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out"
                         >
                             <h3 class="text-2xl text-white">
-                                <a
-                                    class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link"
-                                    href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}"
-                                >{{ $destination->name }}</a
-                                >
+                                <a class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link" href="{{ $url }}"> {{ $destination->name }} </a>
                             </h3>
 
                             <p class="text-white mt-2 text-lg">
@@ -57,7 +62,7 @@
                         <div
                             class="relative mt-4 translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
                         >
-                            <x-button link="true" href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}"   class="inline-block py-[7px] px-6">
+                            <x-button link="true" href="{{ $url }}"   class="inline-block py-[7px] px-6">
                                 {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:"Explore All Tours" }}
                             </x-button>
                         </div>

@@ -26,6 +26,7 @@ class Search extends Component
     public $seoDestinationSlug;
     public $seoActivitySlug;
     public $destinationSlug;
+    public $destinationChildSlug;
     public $activitySlug;
 
     public $title = "Search";
@@ -129,7 +130,7 @@ class Search extends Component
                 ->with(["seoSetting","seoSocialSetting.galleries"])
                 ->where(
                     [
-                        'slug' => $this->destinationSlug,
+                        'slug' => $this->destinationChildSlug?$this->destinationChildSlug:$this->destinationSlug,
                         'agency_id' => $agency->id,
                     ]
                 )

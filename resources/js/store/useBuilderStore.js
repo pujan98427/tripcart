@@ -163,7 +163,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
 
             let userBlockLayoutsSlot;
             if (this.userBlockLayoutIndex === null) {
-                userBlockLayoutsSlot = this.userBlockLayouts.length - 1;
+                userBlockLayoutsSlot = this.userBlockLayouts.length - 3;
             } else if (this.userBlockLayoutIndex && this.userBlockLayoutPosition === "top") {
                 userBlockLayoutsSlot = this.userBlockLayoutIndex;
             } else if (this.userBlockLayoutIndex && this.userBlockLayoutPosition === "bottom") {
