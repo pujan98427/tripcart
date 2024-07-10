@@ -178,11 +178,11 @@ class FormatService
                         ];
                     });
 
-                $seoPostSlug = $seo ? $seo->post : 'blog';
+                $seoPostSlug = $seo? $seo->post: 'blog';
 
                 foreach ($ids as $id) {
                     if ($id) {
-                        $this->slugged[md5(Post::class . '-' . $id)] = '/' . $seoPostSlug . '/' . $this->linkResolver($posts, $id);
+                        $this->slugged[md5(Post::class . '-' . $id)] = '/' . $this->linkResolver($posts, $id);
                     } else {
                         $this->slugged[md5(Post::class . '-' . $id)] = '/' . $seoPostSlug;
                     }
