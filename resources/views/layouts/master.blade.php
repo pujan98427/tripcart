@@ -15,7 +15,6 @@
         @livewireStyles
         @vite("resources/scss/app.scss")
         @vite("resources/scss/frontend.scss")        
-        @livewire("custom-css")
         @stack("styles")
         @livewire("custom-css")
     </head>
