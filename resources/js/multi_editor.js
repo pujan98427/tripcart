@@ -12,7 +12,6 @@ import GalleryImage from "./editorjs/GalleryImage";
 import List from "@editorjs/list";
 
 function initializeEditor(editorId, blocksId) {
-    console.log(blocksId);
     const data = JSON.parse(document.getElementById(blocksId).value.replace("&quot;", "") || "{}");
 
     return new EditorJS({
@@ -57,16 +56,11 @@ function initializeEditors(editors) {
     return editorInstances;
 }
 
+function sayHi() {
+    alert("Hi");
+}
+
 window.addEventListener("DOMContentLoaded", () => {
     const editors = window.editors || [];
     window.editorInstances = initializeEditors(editors);
 });
-
-//if you want to use the editor instances in your code, you can access them like this:
-// @push("scripts")
-// <script>
-// window.editors = [
-//     { editorId: "editorjs", blocksId: "blocks" },
-// ];
-// </script>
-// @endpush
