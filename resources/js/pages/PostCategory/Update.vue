@@ -112,10 +112,8 @@ watch(
 const fetchParentPostCategory = async (): void => {
     try {
         const response = await getParentPostCategory();
-        parentCategories.value =
-            response.data.data.parentPostCategories.map(
-                (_postCategory) => _postCategory.label,
-            );
+        let categories = response.data.data.parentPostCategories.filter((item) => item.slug !== routeSlug.value);
+        parentCategories.value = categories.map((_postCategory) => _postCategory.label);
     }catch (error) {
         toast.error(error.response.data.message);
     }
@@ -332,29 +330,20 @@ const updateSlug = (slug) => {
                                         </div>
                                     </div>
 
-                                    <div
-                                        v-if="!isParentPostCategory"
-                                        class="flex flex-col tablet-md:flex-row gap-4"
-                                    >
-                                        <div
-                                            class="basis-[248px] inline-flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                class="text-sm font-semibold text-base-100"
-                                                for="email_address"
-                                            >
+                                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                            <label class="text-sm font-semibold text-base-100" for="email_address">
                                                 Select Parent
                                             </label>
                                         </div>
-                                        <div
-                                            class="flex items-center gap-1.5 flex-1"
-                                        >
+                                        <div class="flex items-center gap-1.5 flex-1">
                                             <v-select
+                                                :disabled="formData.children.length"
                                                 v-model="formData.parent_id"
                                                 :options="parentCategories"
                                                 class="w-full text-sm"
                                                 clearable
-                                                placeholder="Select Parent Destination"
+                                                :placeholder="formData.children.length ? 'Parent Category' : 'Select Parent Destination'"
                                                 selectOnTab
                                             >
                                                 <template v-slot:no-options>
