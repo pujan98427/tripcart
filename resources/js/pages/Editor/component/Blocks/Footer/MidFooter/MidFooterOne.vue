@@ -119,7 +119,7 @@ const hexToRgb = (hex: string) => {
                         <!-- //recommended -->
                         <div class="flex items-center  gap-1.5 flex-1 ">
                             
-                            <div for="" class="text-sm  basis-[129px] w-full">{{ props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null }}:</div>
+                            <div for="" class="text-sm  basis-[129px] w-full" v-if="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]">{{ props.layout_settings[11].fields[0].value?props.layout_settings[11].fields[0].value+':':null }}</div>
                             <Recommendations 
                                 :recommendations="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1]?props.layout_settings[11].fields[1].features:null"
                                 class="flex-1"
@@ -128,7 +128,7 @@ const hexToRgb = (hex: string) => {
                         </div>
                         <!-- Affiliated With: -->
                         <div class="flex items-center  gap-1.5 justify-end flex-1">
-                            <div for="" class="text-sm max-w-[100px] w-full">{{ props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null }}:</div>
+                            <div for="" class="text-sm max-w-[100px] w-full" v-if="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]">{{ props.layout_settings[10].fields[0].value?props.layout_settings[10].fields[0].value+':':null }}</div>
                             <Affiliations 
                                 :affiliation_label="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null"
                                 :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
