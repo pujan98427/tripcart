@@ -79,86 +79,171 @@
     }
 </style>
 <div>
-    <div class="hidden lg:block">
-        <ul
-            class="lg:flex desktop-menu {{ $layout }} {{ $layout == "header_four" ? " " : "lg:gap-x-8" }}"
-        >
-            @foreach ($navigations as $navigation)
-                <li
-                    class="relative group {{ count($navigation["links"]) ? "has-children" : "" }}"
-                >
-                    @if (count($navigation["links"]) < 1)
-                        <a
-                            href="{{ $navigation["link"] ?: ($navigation["custom_link"] ?: "#") }}"
-                            aria-label=" {{ $navigation["name"] }}"
-                            class="text-[rgb(var(--header-nav-text-color))] text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] {{ $layout == "header_four" ? " inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" : "group-hover:text-[rgb(var(--primary-color-100))]" }}"
-                        >
-                            {{ $navigation["name"] }}
-                        </a>
-                    @else
-                        <a
-                            href="{{ $navigation["link"] ?: ($navigation["custom_link"] ?: "#") }}"
-                             aria-label=" {{ $navigation["name"] }}"
-                            class="text-[rgb(var(--header-nav-text-color))] text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] {{ $layout == "header_four" ? " inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" : "group-hover:text-[rgb(var(--primary-color-100))]" }}"
-                        >
-                            {{ $navigation["name"] }}
-                            <span
-                                class="inline-block rotate-180 text-[rgb(var(--header-nav-text-color))] {{ $layout == "header_four" ? " group-hover:text-[rgb(var(--white-color))]" : "group-hover:text-[rgb(var(--primary-color-100))]" }}"
+    @if ($sticky_menu)
+        <div class="hidden lg:block">
+            <ul
+                class="lg:flex desktop-menu {{ $layout }} {{ $layout == "header_four" ? " " : "lg:gap-x-8" }}"
+            >
+                @foreach ($navigations as $navigation)
+                    <li
+                        class="relative group {{ count($navigation["links"]) ? "has-children" : "" }}"
+                    >
+                        @if (count($navigation["links"]) < 1)
+                            <a
+                                href="{{ $navigation["link"] ?: ($navigation["custom_link"] ?: "#") }}"
+                                aria-label=" {{ $navigation["name"] }}"
+                                class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] text-base-80 group-hover:[rgb(var(--primary-color-100))]"
                             >
-                                <x-svgs.ChevronDownSvg />
-                            </span>
-                        </a>
-                        <ul
-                            class="sub-menu opacity-0 py-1 invisible absolute right-0 z-10 bg-[rgb(var(--white-color))] shadow-8 min-w-[230px] text-[rgb(var(--header-nav-text-color))]"
-                            role="list"
+                                {{ $navigation["name"] }}
+                            </a>
+                        @else
+                            <a
+                                href="{{ $navigation["link"] ?: ($navigation["custom_link"] ?: "#") }}"
+                                aria-label=" {{ $navigation["name"] }}"
+                                class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] inline-flex group items-center gap-2 text-base-80"
                             >
-                            @foreach ($navigation["links"] as $secondLevel)
-                                <li
-                                    class="relative group {{ count($secondLevel["links"]) ? "has-children" : "" }}"
+                                {{ $navigation["name"] }}
+                                <span
+                                    class="inline-block rotate-180 text-base-80 group-hover:text-[rgb(var(--primary-color-100))]"
                                 >
-                                    @if (count($secondLevel["links"]) > 0)
-                                        <a
-                                            href="{{ $secondLevel["link"] ?: ($secondLevel["custom_link"] ?: "#") }}"
-                                            class="px-3.5 py-2 flex justify-between items-center hover:text-[rgb(var(--primary-color-100))]"
-                                            aria-label="  {{ $secondLevel["name"] }}"
-                                        >
-                                            {{ $secondLevel["name"] }}
-                                            <span
-                                                class="inline-block rotate-90 text-base-90"
+                                    <x-svgs.ChevronDownSvg />
+                                </span>
+                            </a>
+                            <ul
+                                class="sub-menu opacity-0 py-1 invisible absolute right-0 z-10 bg-[rgb(var(--white-color))] shadow-8 min-w-[230px]"
+                                role="list"
+                                >
+                                @foreach ($navigation["links"] as $secondLevel)
+                                    <li
+                                        class="relative group {{ count($secondLevel["links"]) ? "has-children" : "" }}"
+                                    >
+                                        @if (count($secondLevel["links"]) > 0)
+                                            <a
+                                                href="{{ $secondLevel["link"] ?: ($secondLevel["custom_link"] ?: "#") }}"
+                                                class="px-3.5 py-2 flex justify-between items-center hover:text-[rgb(var(--primary-color-100))]"
+                                                aria-label="  {{ $secondLevel["name"] }}"
                                             >
-                                                <x-svgs.ChevronDownSvg />
-                                            </span>
-                                        </a>
-                                        <ul
-                                            class="sub-menu opacity-0 py-1 invisible absolute z-10 bg-[rgb(var(--white-color))] shadow-8 min-w-[230px]"
-                                        role="list"
+                                                {{ $secondLevel["name"] }}
+                                                <span
+                                                    class="inline-block rotate-90 text-base-90"
+                                                >
+                                                    <x-svgs.ChevronDownSvg />
+                                                </span>
+                                            </a>
+                                            <ul
+                                                class="sub-menu opacity-0 py-1 invisible absolute z-10 bg-[rgb(var(--white-color))] shadow-8 min-w-[230px]"
+                                            role="list"
+                                                >
+                                                @foreach ($secondLevel["links"] as $thirdLevel)
+                                                    <li class="relative group">
+                                                        <a
+                                                            href="{{ $thirdLevel["link"] ?: ($thirdLevel["custom_link"] ?: "#") }}"
+                                                            class="px-3.5 py-2 block hover:text-[rgb(var(--primary-color-100))]"
+                                                            aria-label="{{ $thirdLevel["name"] }}"
+                                                        >
+                                                            {{ $thirdLevel["name"] }}
+                                                        </a>
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        @else
+                                            <a
+                                                href="{{ $secondLevel["link"] ?: ($secondLevel["custom_link"] ?: "#") }}"
+                                                class="px-3.5 py-2 block hover:text-[rgb(var(--primary-color-100))]"
                                             >
-                                            @foreach ($secondLevel["links"] as $thirdLevel)
-                                                <li class="relative group">
-                                                    <a
-                                                        href="{{ $thirdLevel["link"] ?: ($thirdLevel["custom_link"] ?: "#") }}"
-                                                        class="px-3.5 py-2 block hover:text-[rgb(var(--primary-color-100))]"
-                                                         aria-label="{{ $thirdLevel["name"] }}"
-                                                    >
-                                                        {{ $thirdLevel["name"] }}
-                                                    </a>
-                                                </li>
-                                            @endforeach
-                                        </ul>
-                                    @else
-                                        <a
-                                            href="{{ $secondLevel["link"] ?: ($secondLevel["custom_link"] ?: "#") }}"
-                                            class="px-3.5 py-2 block hover:text-[rgb(var(--primary-color-100))]"
-                                        >
-                                            {{ $secondLevel["name"] }}
-                                        </a>
-                                    @endif
-                                </li>
-                            @endforeach
-                        </ul>
-                    @endif
-                </li>
-            @endforeach
-        </ul>
-    </div>
+                                                {{ $secondLevel["name"] }}
+                                            </a>
+                                        @endif
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @endif
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+    @else
+        <div class="hidden lg:block">
+            <ul
+                class="lg:flex desktop-menu {{ $layout }} {{ $layout == "header_four" ? " " : "lg:gap-x-8" }}"
+            >
+                @foreach ($navigations as $navigation)
+                    <li
+                        class="relative group {{ count($navigation["links"]) ? "has-children" : "" }}"
+                    >
+                        @if (count($navigation["links"]) < 1)
+                            <a
+                                href="{{ $navigation["link"] ?: ($navigation["custom_link"] ?: "#") }}"
+                                aria-label=" {{ $navigation["name"] }}"
+                                class="text-[rgb(var(--header-nav-text-color))] text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] {{ $layout == "header_four" ? " inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" : "group-hover:text-[rgb(var(--primary-color-100))]" }}"
+                            >
+                                {{ $navigation["name"] }}
+                            </a>
+                        @else
+                            <a
+                                href="{{ $navigation["link"] ?: ($navigation["custom_link"] ?: "#") }}"
+                                aria-label=" {{ $navigation["name"] }}"
+                                class="text-[rgb(var(--header-nav-text-color))] text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] {{ $layout == "header_four" ? " inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" : "group-hover:text-[rgb(var(--primary-color-100))]" }}"
+                            >
+                                {{ $navigation["name"] }}
+                                <span
+                                    class="inline-block rotate-180 text-[rgb(var(--header-nav-text-color))] {{ $layout == "header_four" ? " group-hover:text-[rgb(var(--white-color))]" : "group-hover:text-[rgb(var(--primary-color-100))]" }}"
+                                >
+                                    <x-svgs.ChevronDownSvg />
+                                </span>
+                            </a>
+                            <ul
+                                class="sub-menu opacity-0 py-1 invisible absolute right-0 z-10 bg-[rgb(var(--white-color))] shadow-8 min-w-[230px] text-[rgb(var(--header-nav-text-color))]"
+                                role="list"
+                                >
+                                @foreach ($navigation["links"] as $secondLevel)
+                                    <li
+                                        class="relative group {{ count($secondLevel["links"]) ? "has-children" : "" }}"
+                                    >
+                                        @if (count($secondLevel["links"]) > 0)
+                                            <a
+                                                href="{{ $secondLevel["link"] ?: ($secondLevel["custom_link"] ?: "#") }}"
+                                                class="px-3.5 py-2 flex justify-between items-center hover:text-[rgb(var(--primary-color-100))]"
+                                                aria-label="  {{ $secondLevel["name"] }}"
+                                            >
+                                                {{ $secondLevel["name"] }}
+                                                <span
+                                                    class="inline-block rotate-90 text-base-90"
+                                                >
+                                                    <x-svgs.ChevronDownSvg />
+                                                </span>
+                                            </a>
+                                            <ul
+                                                class="sub-menu opacity-0 py-1 invisible absolute z-10 bg-[rgb(var(--white-color))] shadow-8 min-w-[230px]"
+                                            role="list"
+                                                >
+                                                @foreach ($secondLevel["links"] as $thirdLevel)
+                                                    <li class="relative group">
+                                                        <a
+                                                            href="{{ $thirdLevel["link"] ?: ($thirdLevel["custom_link"] ?: "#") }}"
+                                                            class="px-3.5 py-2 block hover:text-[rgb(var(--primary-color-100))]"
+                                                            aria-label="{{ $thirdLevel["name"] }}"
+                                                        >
+                                                            {{ $thirdLevel["name"] }}
+                                                        </a>
+                                                    </li>
+                                                @endforeach
+                                            </ul>
+                                        @else
+                                            <a
+                                                href="{{ $secondLevel["link"] ?: ($secondLevel["custom_link"] ?: "#") }}"
+                                                class="px-3.5 py-2 block hover:text-[rgb(var(--primary-color-100))]"
+                                            >
+                                                {{ $secondLevel["name"] }}
+                                            </a>
+                                        @endif
+                                    </li>
+                                @endforeach
+                            </ul>
+                        @endif
+                    </li>
+                @endforeach
+            </ul>
+        </div>
+    @endif
 </div>
