@@ -7,13 +7,13 @@
 <div class="m-[var(--section-spacing)] relative activity-section">
     <div class="container-1320 mx-auto">
         @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-            <h2 class="text-center text-6xl">
+            <h2 class="text-center text-6xl section-title">
                 {{ $layout_settings[1]->value }}
             </h2>
         @endif
         @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
             <p
-                class="mt-2 md:mt-4 text-center lg:text-xl font-medium"
+                class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description"
             >
                 {{ $layout_settings[2]->value }}
             </p>
@@ -25,7 +25,7 @@
         @foreach ($activities as $activity)
             <div
                 class="text-center basis-[200px] shrink-0">
-                <figure class="pt-[139%] relative">
+                <figure class="pt-[139%] relative act-thumbnail">
                     @if ($activity->defaultImage)
                         <a href="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}" aria-label="link">
                             <img
@@ -37,18 +37,18 @@
 
                         </a>
                     @else
-                    <div  class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  w-full h-full"></div>
+                    <div  class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  w-full h-full fallback-img"></div>
                     @endif
                 </figure>
                 <div class="pt-6">
-                    <h3 class="text-2xl">
+                    <h3 class="text-2xl act-title">
                         <a
                             class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link"
                             href="{{ '/' . $seoActivitySlug . '/' . $activity->slug }}"
                         >{{ $activity->name }}
                         </a>
                     </h3>
-                    <p class=" text-lg mt-1">
+                    <p class=" text-lg mt-1 act-description">
                         {{ $activity->trips_count }} {{ $activity->trips_count>1?'tours':'tour' }}
                     </p>
                 </div>
@@ -57,7 +57,7 @@
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
-            <x-button link="true" href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class="inline-block relative w-full overflow-hidden py-3.5 px-6">
+            <x-button link="true" href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class="inline-block relative w-full overflow-hidden py-3.5 px-6 section-btn">
                 {{ $layout_settings[4]->value }}
             </x-button>
         @endif

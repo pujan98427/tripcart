@@ -7,12 +7,12 @@
 
 <div class="m-[var(--section-spacing)] relative destination-section">
     @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-        <h2 class="text-center text-6xl">
+        <h2 class="text-center text-6xl section-title">
             {{ $layout_settings[1]->value }}
         </h2>
     @endif
     @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
-        <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium">
+        <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description">
             {{ $layout_settings[2]->value }}
         </p>
     @endif
@@ -31,7 +31,7 @@
             @endphp
             <div
                 class="relative group overflow-hidden rounded-lg">
-                <figure class="rounded-lg w-full h-full flex items-center justify-center min-h-[280px]">
+                <figure class="rounded-lg w-full h-full flex items-center justify-center min-h-[280px] dest-thumbnail">
                     @if ($destination->defaultImage)
                     <a  href="{{ $url }}" aria-label="link">
                         <img
@@ -41,7 +41,7 @@
                         />
                     </a>
                     @else
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-full w-full md:aspect-square"></div>
+                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-full w-full md:aspect-square fallback-img"></div>
                     @endif
                 </figure>
                 <div class="absolute bottom-0 text-center left-0 right-0">
@@ -52,11 +52,11 @@
                             class="group-hover:translate-y-0  duration-300 transition-all ease-in-out"
                               :class="$layout_settings && $layout_settings[4] && $layout_settings[4]->value?'translate-y-[64px]':''"
                         >
-                            <h3 class="text-2xl text-white">
+                            <h3 class="text-2xl text-white dest-title">
                                 <a class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link" href="{{ $url }}"> {{ $destination->name }} </a>
                             </h3>
 
-                            <p class="text-white mt-2 text-lg">
+                            <p class="text-white mt-2 text-lg dest-description">
                                 {{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }} tours
                             </p>
                         </div>
@@ -65,7 +65,7 @@
                             class="relative mt-4 translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
                         >
                             
-                                <x-button link="true" href="{{ $url }}"   class="inline-block py-[7px] px-6">
+                                <x-button link="true" href="{{ $url }}"   class="inline-block py-[7px] px-6 dest-btn">
                                     {{ $layout_settings[4]->value }}
                                 </x-button>
                             
@@ -78,7 +78,7 @@
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
-            <x-button link="true" href="{{ $layout_settings && $layout_settings[6] && $layout_settings[6]->value?$layout_settings[6]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class="inline-block  relative w-full   py-3.5 px-6">
+            <x-button link="true" href="{{ $layout_settings && $layout_settings[6] && $layout_settings[6]->value?$layout_settings[6]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class="inline-block  relative w-full   py-3.5 px-6 section-btn">
                 {{ $layout_settings[5]->value }}
             </x-button>
         @endif
