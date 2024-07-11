@@ -11,7 +11,6 @@ import { useRouter } from "vue-router";
 const showResendButton = ref(true);
 const router = useRouter();
 const toast = createToaster();
-const emailSent = ref(true);
 
 interface credentialInterface {
     email: string;
@@ -24,7 +23,6 @@ const resendPasswordResetEmail = async () => {
     try{
         const response = await forgetpassword({...credentials.value});
         if(response.status === 200){
-            emailSent.value = true;
             toast.success("An email for password reset has been sent to you. Check your email.");
         }
     }catch (error){
@@ -37,7 +35,6 @@ function resendPasswordForgotEmail() {
     resendPasswordResetEmail();
     setTimeout(() => {
         showResendButton.value = true;
-        emailSent.value = false;
     }, 60000);
 }
 
@@ -53,15 +50,6 @@ onBeforeMount(async () => {
         <Card title="" sub-title="" class="text-center">
             <div class="">
                 <div class="text-center">
-                    <p
-                        class="border border-l-[5px] px-4 py-3.5 border-alert-green text-sm"
-                        v-if="emailSent"
-                    >
-                        <span class="mr-2">
-                            <SuccessSvg />
-                        </span>
-                        <span> Password reset email sent successfully.</span>
-                    </p>
                     <p>
                         You will receive an email with password reset link in a few minutes. Make sure to check your spam or junk folder.
                     </p>
