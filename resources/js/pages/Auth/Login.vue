@@ -167,7 +167,13 @@ const passwordType = computed(() => {
                         <EyeOffSvg class="stroke-base-50 w-5" />
                     </span>
                 </div>
-                <p class="text-sm mt-2"><a href="/forget-password" class="underline-offset-4 text-base-50 hover:text-primary-100 font-medium hover:underline">Forgot your password?</a></p>
+                <p class="text-sm mt-2">
+                    <router-link
+                        :to="{ name: 'forget-password' }"
+                            class="underline-offset-4 text-base-50 hover:text-primary-100 font-medium hover:underline"
+                        > Forgot your password?
+                    </router-link>
+                </p>
                 <Button
                     @click="loginSubmit"
                     classes="py-[11px] inline-flex items-center justify-center gap-2 w-full px-4  font-semibold"
@@ -190,11 +196,10 @@ const passwordType = computed(() => {
                     Sign up with Email
                 </button> -->
                 <router-link
-                :to="{ name: 'register' }"
+                    :to="{ name: 'register' }"
                         class="text-primary-100"
-                    > Sign up! </ router-link
-                    >
-                 
+                    > Sign up! 
+                </router-link>
                 </p>
             </div>
         </Card>
