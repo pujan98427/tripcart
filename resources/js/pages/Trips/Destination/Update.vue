@@ -246,7 +246,7 @@ const updateSlug = (slug) => {
                                     >
                                         <PreviewSvg />
                                     </a>
-                                    <button @click.prevent="toggleSeoModal" class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]">
+                                    <button @click.prevent="toggleSeoModal" class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm whitespace-nowrap font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]">
                                         <span><RankSvg /></span>
                                         SEO
                                     </button>

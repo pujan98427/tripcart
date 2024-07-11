@@ -4,16 +4,16 @@
         --descriptionFontSize: {{ $style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->description->value . "px" : "24px" }};
     }
     [id='userBlockLayout-{{ $componentIndex }}'][alignment='left']
-    .hero-alignment {
+        .hero-alignment {
         text-align: left;
     }
     [id='userBlockLayout-{{ $componentIndex }}'][alignment='center']
-    .hero-alignment {
+        .hero-alignment {
         text-align: center;
         margin: 0 auto;
     }
     [id='userBlockLayout-{{ $componentIndex }}'][alignment='right']
-    .hero-alignment {
+        .hero-alignment {
         text-align: right;
         margin-left: auto;
     }
@@ -48,10 +48,7 @@
                             // Check if the src contains 'youtube' or 'vimeo'
                             if (strpos($src, "youtube") !== false) {
                                 $videoId = explode("/", parse_url($src, PHP_URL_PATH))[2];
-                                $src =
-                                    strpos($src, "?") !== false
-                                        ? "$src&mute=1&autoplay=1&loop=1&playlist=$videoId"
-                                        : "$src?mute=1&autoplay=1&loop=1&playlist=$videoId";
+                                $src = strpos($src, "?") !== false ? "$src&mute=1&autoplay=1&loop=1&playlist=$videoId" : "$src?mute=1&autoplay=1&loop=1&playlist=$videoId";
                             } elseif (strpos($src, "vimeo") !== false) {
                                 $src = strpos($src, "?") !== false ? "$src&autoplay=true&loop=true&muted=true" : "$src?autoplay=true&loop=true&muted=true";
                             }
@@ -122,20 +119,29 @@
             >
                 <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                 <div class="relative max-w-[634px] hero-alignment" style="">
-                    @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value )
-                        <h2 class="text-white text-[clamp(32px,5vw,_var(--headingFontSize))] font-bold md:leading-[1.3]">
+                    @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
+                        <h2
+                            class="text-white text-[clamp(32px,5vw,_var(--headingFontSize))] font-bold md:leading-[1.3]"
+                        >
                             {{ $layout_settings[1]->value }}
                         </h2>
                     @endif
-                    @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value )
+
+                    @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
                         <p
                             class="text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white"
                         >
                             {{ $layout_settings[2]->value }}
                         </p>
                     @endif
+
                     @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
-                        <x-button link="true" href="{{$layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:'#'}}" outline="true" class="inline-block px-10 py-3.5 mt-8 [&:not(:hover)]:!text-[rgb(var(--base-color-80))] font-semibold !border-none">
+                        <x-button
+                            link="true"
+                            href="{{$layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:'#'}}"
+                            outline="true"
+                            class="inline-block px-10 py-3.5 mt-8 [&:not(:hover)]:!text-[rgb(var(--base-color-80))] font-semibold !border-none"
+                        >
                             {{ $layout_settings[3]->value }}
                         </x-button>
                     @endif
@@ -152,7 +158,7 @@
                 <div
                     class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
                 >
-                    <span class="">
+                    <span class="inline-block pr-2">
                         <svg
                             fill="none"
                             height="20"
@@ -169,25 +175,116 @@
                             />
                         </svg>
                     </span>
-                    <select id="" class="w-full sass-ui openInput pl-2" name="" aria-label="destinations" onchange="setDestination(event)">
+                    {{--
+                        <select
+                        id=""
+                        class="w-full sass-ui openInput pl-2"
+                        name=""
+                        aria-label="destinations"
+                        onchange="setDestination(event)"
+                        >
                         <option disabled selected>Destinations</option>
                         @foreach ($userDestinations as $destinations)
-                            @foreach ($destinations as $destination)
-                                <option value="{{ $destination["slug"] }}">
-                                    @if ($destination["parent_id"])
-                                        -{{ $destination["name"] }}
-                                    @else
-                                        {{ $destination["name"] }}
-                                    @endif
-                                </option>
-                            @endforeach
+                        @foreach ($destinations as $destination)
+                        <option value="{{ $destination["slug"] }}">
+                        @if ($destination["parent_id"])
+                        -{{ $destination["name"] }}
+                        @else
+                        {{ $destination["name"] }}
+                        @endif
+                        </option>
                         @endforeach
-                    </select>
+                        @endforeach
+                        </select>
+                    --}}
+
+                    <div
+                        x-data="{
+                            open: false,
+                            selected: 'Destinations', 
+                            toggle() {
+                                if (this.open) {
+                                    return this.close()
+                                }
+
+                                this.$refs.button.focus()
+
+                                this.open = true
+                            },
+                            close(focusAfter) {
+                                if (! this.open) return
+
+                                this.open = false
+
+                                focusAfter && focusAfter.focus()
+                            },
+                            select(option, value) {
+                                this.selected = option
+                                this.close()
+                                const event = { target: { value: value } }
+                                setDestination(event)
+                            },
+                        }"
+                        x-on:keydown.escape.prevent.stop="close($refs.button)"
+                        x-on:focusin.window="! $refs.panel.contains($event.target) && close()"
+                        x-id="['destination-button']"
+                        class="relative w-full"
+                    >
+                        <!-- Button and rest of the component... -->
+                        <button
+                            x-ref="button"
+                            x-on:click="toggle()"
+                            :aria-expanded="open.toString()"
+                            :aria-controls="$id('destination-button')"
+                            type="button"
+                            class="flex items-center justify-between font-normal gap-2 bg-white py-2.5 w-full"
+                        >
+                            <span x-text="selected"></span>
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                class="h-5 w-5 text-gray-400"
+                                viewBox="0 0 20 20"
+                                fill="currentColor"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                    clip-rule="evenodd"
+                                />
+                            </svg>
+                        </button>
+                        <!-- Panel -->
+                        <ul
+                            x-ref="panel"
+                            x-show="open"
+                            x-transition.origin.top.left
+                            x-on:click.outside="close($refs.button)"
+                            :id="$id('destination-button')"
+                            style="display: none"
+                            class="absolute left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
+                        >
+                            {{-- <option disabled selected>Activities</option> --}}
+                            @foreach ($userDestinations as $destinations)
+                                @foreach ($destinations as $destination)
+                                    <li
+                                        x-on:click="select('{{ $destination["name"] }}', '{{ $destination["slug"] }}')"
+                                        class="w-full first-of-type:rounded-t-md cursor-pointer last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500"
+                                    >
+                                        @if ($destination["parent_id"])
+                                            -{{ $destination["name"] }}
+                                        @else
+                                            {{ $destination["name"] }}
+                                        @endif
+                                    </li>
+                                @endforeach
+                            @endforeach
+                        </ul>
+                    </div>
                 </div>
                 <div
                     class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
                 >
-                    <span class="">
+                    <span class="inline-block pr-2">
                         <svg
                             fill="none"
                             height="19"
@@ -201,19 +298,108 @@
                             />
                         </svg>
                     </span>
-                    <select id="" class="w-full sass-ui openInput pl-2" name="" aria-label="activities" onchange="setActivity(event)">
+                    {{--
+                        <select
+                        id=""
+                        class="w-full sass-ui openInput pl-2"
+                        name=""
+                        aria-label="activities"
+                        onchange="setActivity(event)"
+                        >
                         <option disabled selected>Activities</option>
                         @foreach ($userActivities as $activity)
-                            <option value="{{ $activity["slug"] }}">
-                                {{ $activity["name"] }}
-                            </option>
+                        <option value="{{ $activity["slug"] }}">
+                        {{ $activity["name"] }}
+                        </option>
                         @endforeach
-                    </select>
+                        </select>
+                    --}}
+                    <div
+                        x-data="{
+                            open: false,
+                            selected: 'Activities', 
+                            toggle() {
+                                if (this.open) {
+                                    return this.close()
+                                }
+
+                                this.$refs.button.focus()
+
+                                this.open = true
+                            },
+                            close(focusAfter) {
+                                if (! this.open) return
+
+                                this.open = false
+
+                                focusAfter && focusAfter.focus()
+                            },
+                            select(option, value) {
+                                this.selected = option
+                                this.close()
+                                const event = { target: { value: value } }
+                                setActivity(event)
+                            },
+                        }"
+                        x-on:keydown.escape.prevent.stop="close($refs.button)"
+                        x-on:focusin.window="! $refs.panel.contains($event.target) && close()"
+                        x-id="['activities-button']"
+                        class="relative w-full"
+                    >
+                        <!-- Button and rest of the component... -->
+                        <button
+                            x-ref="button"
+                            x-on:click="toggle()"
+                            :aria-expanded="open.toString()"
+                            :aria-controls="$id('dropdown-button')"
+                            type="button"
+                            class="flex items-center justify-between font-normal gap-2 bg-white py-2.5 w-full"
+                        >
+                            <span x-text="selected"></span>
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                class="h-5 w-5 text-gray-400"
+                                viewBox="0 0 20 20"
+                                fill="currentColor"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                    clip-rule="evenodd"
+                                />
+                            </svg>
+                        </button>
+                        <!-- Panel -->
+                        <ul
+                            x-ref="panel"
+                            x-show="open"
+                            x-transition.origin.top.left
+                            x-on:click.outside="close($refs.button)"
+                            :id="$id('activities-button')"
+                            style="display: none"
+                            class="absolute left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
+                        >
+                            {{-- <option disabled selected>Activities</option> --}}
+                            @foreach ($userActivities as $activity)
+                                {{--
+                                    <option value="{{ $activity["slug"] }}">
+                                    {{ $activity["name"] }}
+                                    </option>
+                                --}}
+                                <li
+                                    x-on:click="select('{{ $activity["name"] }}', '{{ $activity["slug"] }}')"
+                                    class="w-full first-of-type:rounded-t-md cursor-pointer last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500"
+                                >
+                                    {{ $activity["name"] }}
+                                </li>
+                            @endforeach
+                        </ul>
+                    </div>
                 </div>
                 <div
                     class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
                 >
-                    <span class="">
+                    <span class="inline-block pr-2">
                         <svg
                             fill="none"
                             height="16"
@@ -230,16 +416,92 @@
                             />
                         </svg>
                     </span>
-                    <select id="" class="w-full sass-ui openInput pl-2" name="" aria-label="pricing" onchange="setPrice(event)">
-                        <option>Budget</option>
-                        <option value="[0,200]"> Below $200 </option>
-                        <option value="[200,0]"> Above $200 </option>
-                    </select>
+
+                    <div
+                        x-data="{
+                            open: false,
+                            selected: 'Budget', 
+                            toggle() {
+                                if (this.open) {
+                                    return this.close()
+                                }
+
+                                this.$refs.button.focus()
+
+                                this.open = true
+                            },
+                            close(focusAfter) {
+                                if (! this.open) return
+
+                                this.open = false
+
+                                focusAfter && focusAfter.focus()
+                            },
+                            select(option, value) {
+                                this.selected = option
+                                this.close()
+                                const event = { target: { value: value } }
+                                setPrice(event)
+                            },
+                        }"
+                        x-on:keydown.escape.prevent.stop="close($refs.button)"
+                        x-on:focusin.window="! $refs.panel.contains($event.target) && close()"
+                        x-id="['price-button']"
+                        class="relative w-full"
+                    >
+                        <!-- Button and rest of the component... -->
+                        <button
+                            x-ref="button"
+                            x-on:click="toggle()"
+                            :aria-expanded="open.toString()"
+                            :aria-controls="$id('dropdown-button')"
+                            type="button"
+                            class="flex items-center justify-between font-normal gap-2 bg-white py-2.5 w-full"
+                        >
+                            <span x-text="selected"></span>
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                class="h-5 w-5 text-gray-400"
+                                viewBox="0 0 20 20"
+                                fill="currentColor"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                    clip-rule="evenodd"
+                                />
+                            </svg>
+                        </button>
+                        <!-- Panel -->
+                        <ul
+                            x-ref="panel"
+                            x-show="open"
+                            x-transition.origin.top.left
+                            x-on:click.outside="close($refs.button)"
+                            :id="$id('price-button')"
+                            style="display: none"
+                            class="absolute left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
+                        >
+                            <li
+                                x-on:click="select('Below $200', '[0,200]')"
+                                class="w-full first-of-type:rounded-t-md cursor-pointer last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500"
+                            >
+                                Below $200
+                            </li>
+
+                            <li
+                                x-on:click="select('Above $200', '[200,0]')"
+                                class="w-full first-of-type:rounded-t-md cursor-pointer last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500"
+                            >
+                                Above $200
+                            </li>
+                        </ul>
+                    </div>
                 </div>
                 <div
                     class="flex items-center flex-1 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3"
                 >
-                    <span class="">
+                    <span class="inline-block pr-2">
                         <svg
                             fill="none"
                             height="20"
@@ -256,23 +518,112 @@
                             />
                         </svg>
                     </span>
-                    <select
-                        id=""
-                        class="w-full sass-ui outline-none border-0 openInput pl-2"
-                        aria-label="duration"
-                        onchange="setDuration(event)"
+
+                    <div
+                        x-data="{
+                            open: false,
+                            selected: 'Duration', 
+                            toggle() {
+                                if (this.open) {
+                                    return this.close()
+                                }
+
+                                this.$refs.button.focus()
+
+                                this.open = true
+                            },
+                            close(focusAfter) {
+                                if (! this.open) return
+
+                                this.open = false
+
+                                focusAfter && focusAfter.focus()
+                            },
+                            select(option, value) {
+                                this.selected = option
+                                this.close()
+                                console.log('Selected value:', value)
+                                // Mimic an event object and call setDuration
+                                const event = { target: { value: value } }
+                                setDuration(event)
+                            },
+                        }"
+                        x-on:keydown.escape.prevent.stop="close($refs.button)"
+                        x-on:focusin.window="! $refs.panel.contains($event.target) && close()"
+                        x-id="['dropdown-button']"
+                        class="relative w-full"
                     >
-                        <option value="">Duration</option>
-                        <option value="[0,2]">2 Days</option>
-                        <option value="[0,6]">6 Days</option>
-                        <option value="[0,8]">8 Days</option>
-                        <option value="[0,10]">10 Days</option>
-                    </select>
+                        <!-- Button and rest of the component... -->
+                        <button
+                            x-ref="button"
+                            x-on:click="toggle()"
+                            :aria-expanded="open.toString()"
+                            :aria-controls="$id('dropdown-button')"
+                            type="button"
+                            class="flex items-center justify-between font-normal gap-2 bg-white py-2.5 w-full"
+                        >
+                            <span x-text="selected"></span>
+                            <!-- Display selected value -->
+
+                            <!-- Heroicon: chevron-down -->
+                            <svg
+                                xmlns="http://www.w3.org/2000/svg"
+                                class="h-5 w-5 text-gray-400"
+                                viewBox="0 0 20 20"
+                                fill="currentColor"
+                            >
+                                <path
+                                    fill-rule="evenodd"
+                                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                                    clip-rule="evenodd"
+                                />
+                            </svg>
+                        </button>
+                        <!-- Panel -->
+                        <ul
+                            x-ref="panel"
+                            x-show="open"
+                            x-transition.origin.top.left
+                            x-on:click.outside="close($refs.button)"
+                            :id="$id('dropdown-button')"
+                            style="display: none"
+                            class="absolute left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
+                        >
+                            <li
+                                x-on:click="select('2 Days', '[0,2]')"
+                                class="w-full first-of-type:rounded-t-md cursor-pointer last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500"
+                            >
+                                2 Days
+                            </li>
+
+                            <li
+                                x-on:click="select('6 Days', '[0,6]')"
+                                class="w-full first-of-type:rounded-t-md cursor-pointer last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500"
+                            >
+                                6 Days
+                            </li>
+                            <li
+                                x-on:click="select('8 Days', '[0,8]')"
+                                class="w-full first-of-type:rounded-t-md cursor-pointer last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500"
+                            >
+                                8 Days
+                            </li>
+
+                            <li
+                                x-on:click="select('10 Days', '[0,10]')"
+                                class="w-full first-of-type:rounded-t-md last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500"
+                            >
+                                10 Days
+                            </li>
+                        </ul>
+                    </div>
                 </div>
                 <div class="flex items-center basis-[57px]">
-                    <a id="searchButton"
-                       class="flex justify-center items-center p-[17px] w-full md:w-auto bg-gradient-custom rounded-lg"
-                       href="{{ isset($userSeo["trip"]) ? "/" . $userSeo["trip"] . '?destination=' : '/' }}" aria-label="link"
+                    <a
+                        id="searchButton"
+                        class="flex justify-center items-center p-[17px] w-full md:w-auto bg-gradient-custom rounded-lg"
+                        href="{{ isset($userSeo["trip"]) ? "/" . $userSeo["trip"] . "?destination=" : "/" }}"
+                        aria-label="link"
                     >
                         <svg
                             fill="none"
@@ -303,48 +654,54 @@
     let maxPrice = null;
     let startDuration = null;
     let endDuration = null;
-    function setDestination(e){
+    function setDestination(e) {
         filterDestination = e.target.value;
         generateUrl();
     }
-    function setActivity(e){
+    function setActivity(e) {
         filterActivity = e.target.value;
         generateUrl();
     }
-    function setPrice(e){
+    function setPrice(e) {
         let selectedPrice = JSON.parse(e.target.value);
         minPrice = selectedPrice[0];
         maxPrice = selectedPrice[1];
+        console.log('Selected price:', minPrice, maxPrice);
         generateUrl();
     }
-    function setDuration(e){
-        let selectedDuration = JSON.parse(e.target.value);
-        startDuration = selectedDuration[0];
-        endDuration = selectedDuration[1];
-        generateUrl();
+    function setDuration(e) {
+        try {
+            let selectedDuration = JSON.parse(e.target.value);
+            startDuration = selectedDuration[0];
+            endDuration = selectedDuration[1];
+            generateUrl();
+        } catch (error) {
+            console.error('Error parsing duration:', error);
+            // Handle the error appropriately
+        }
     }
-    function generateUrl(){
+    function generateUrl() {
         let baseUrl = '<?php echo $userSeo["trip"]; ?>' + '?';
-        if(filterDestination !== null){
+        if (filterDestination !== null) {
             baseUrl += 'destination=' + filterDestination;
         }
-        if(filterActivity !== null){
+        if (filterActivity !== null) {
             baseUrl += '&activity=' + filterActivity;
         }
-        if(minPrice !== null){
+        if (minPrice !== null) {
             baseUrl += '&minPrice=' + minPrice;
         }
-        if(maxPrice !== null){
+        if (maxPrice !== null) {
             baseUrl += '&maxPrice=' + maxPrice;
         }
 
-        if(startDuration !== null){
+        if (startDuration !== null) {
             baseUrl += '&startDuration=' + startDuration;
         }
-        if(endDuration !== null){
+        if (endDuration !== null) {
             baseUrl += '&endDuration=' + endDuration;
         }
 
-        document.getElementById("searchButton").href = baseUrl;
+        document.getElementById('searchButton').href = baseUrl;
     }
 </script>
