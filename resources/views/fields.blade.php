@@ -14,12 +14,13 @@
                     </div>
                     @if(in_array($field->type, ['text', 'email', 'number', 'phone']))
                         <input type="{{ $field->type }}"
+                               value="{{ old($field->slug) }}"
                                class="w-full mt-2 rounded-lg  shadow-1 h-11 border border-base-30 text-base-100 placeholder-base-40 text-sm py-2.5 px-4" name="{{ $field->slug }}"/>
                     @endif
                     @if($field->type === 'textarea')
                         <textarea
                                 class="w-full mt-2 border text-sm placeholder:text-base-40 border-base-30 rounded-lg small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]"
-                                placeholder="{{ $field->placeholder}}" name="{{ $field->slug }}"></textarea>
+                                placeholder="{{ $field->placeholder}}" name="{{ $field->slug }}">{{ old($field->slug) }}</textarea>
                     @endif
                     @if($field->type == "radio")
                         <div class="flex items-center gap-4 mt-4 flex-wrap">
@@ -30,6 +31,7 @@
                                         name="{{$field->slug}}"
                                         id="{{$field->slug}}"
                                         value="{{$option->label}}"
+                                        {{ old($field->slug) == $option->label ? 'checked' : ''}}
                                         class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
                                 />
                                 <label
@@ -54,6 +56,7 @@
                                         name="{{ $field->slug }}"
                                         value="{{$option->label}}"
                                         id="{{ $option->label }}"
+                                        {{ old($field->slug) == $option->label ? 'checked' : ''}}
                                 />
                                 <label
                                         for="{{ $option->label }}"
@@ -76,7 +79,7 @@
                                 class="sass-ui mt-2 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg" name="{{ $field->slug }}">
                             <option value="">Select {{ $field->label }}</option>
                             @foreach($field->options as $option)
-                                <option value="{{ $option->label }}">{{ $option->label }}</option>
+                                <option value="{{ $option->label }}" {{old($field->slug) == $option->label ? "selected": ""}}>{{ $option->label }}</option>
                             @endforeach
                         </select>
                     @endif
