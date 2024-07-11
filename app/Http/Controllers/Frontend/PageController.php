@@ -4,10 +4,14 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Enums\PageType;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Frontend\CustomFormRequest;
 use App\Http\Resources\Blog\PageResource;
 use App\Http\Resources\SeoMapper;
+use App\Mail\CustomForm;
+use App\Mail\CustomFormAdmin;
 use App\Models\Agency;
 use App\Models\BlogPage;
+use App\Models\CustomFormSetting;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
 use App\Models\Post;
@@ -17,6 +21,8 @@ use App\Services\UserPageBlock\UserPageBlockService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 
@@ -107,7 +113,7 @@ class PageController extends Controller
                 ];
             }
 
-            $page->description    = json_encode(app(CustomFormService::class)->decodeDescription($page->description, \agency("id")));
+            $page->description    = json_encode(app(CustomFormService::class)->decodeDescription($page->description, \agency("id"), true));
             $page->featured_image = $page->galleries->count() ? GalleryService::getFullImagePathWithUser($page->galleries->first()->image, $agency->user_id) : null;
             $seoMataHeaders       = [];
             $seoMataHeader        = $page->seoSetting;
@@ -206,5 +212,17 @@ class PageController extends Controller
                 ]
             );
         }
+    }
+
+    public function pageForm(CustomFormRequest $request)
+    {
+        $customFormSetting = CustomFormSetting::query()->where("custom_form_id", $request->custom_form_id)->first();
+        try {
+            Mail::to($request["email"])->queue(new CustomForm($customFormSetting, $request->all()));
+            Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting, $request->all()));
+        } catch (\Exception $exception) {
+            Log::channel('mail')->error($exception);
+        }
+        return back()->with('message', $customFormSetting->confirmation_message);
     }
 }
