@@ -9,6 +9,7 @@ use App\Models\BlogPage;
 use App\Models\CustomForm;
 use App\Models\Galleryable;
 use App\Response\ApiResponse;
+use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -20,7 +21,6 @@ use Symfony\Component\HttpFoundation\Response;
 
 class PageController extends Controller
 {
-
     public function index(): AnonymousResourceCollection
     {
         return PageResource::collection(BlogPage::filteredBlogPageList());
@@ -57,7 +57,7 @@ class PageController extends Controller
 
     }
 
-    public function show(string $slug): JsonResponse
+    public function show(string $slug, CustomFormService $customFormService): JsonResponse
     {
         $page = BlogPage::query()
             ->with('galleries')
@@ -65,6 +65,7 @@ class PageController extends Controller
             ->where('agency_id', userAgency('id'))
             ->first();
 
+        $page->description = $customFormService->decodeDescription($page->description);
         return ApiResponse::success([
             'page'       => new PageResource($page),
             'parentSlug' => $page->parent?->slug,
@@ -179,24 +180,14 @@ class PageController extends Controller
         ], 'Fetched successfully');
     }
 
-    public function getCustomForm(Request $request)
+    public function getCustomForm(Request $request, CustomFormService $customFormService)
     {
-        $customFormFields = CustomForm::query()
-            ->join('custom_form_fields as cff', 'custom_forms.id', '=', 'cff.custom_form_id')
-            ->select("cff.label", "cff.type", "cff.slug", "cff.options", "cff.placeholder", "cff.is_required")
-            ->where('agency_id', userAgency('id'))
-            ->where('custom_forms.is_active', true)
-            ->where('custom_forms.slug', $request->slug)
-            ->get();
-
-        $customFormFields->map(function ($field) {
-            $field->options = json_decode($field->options);
-            return $field;
-        });
+        $customFormFields = $customFormService->customFormFields("slug", $request->slug);
 
         $view = view("fields", compact('customFormFields'))->render();
         return ApiResponse::success([
             'customFormHtml' => $view,
+            'customFormId'   => $customFormFields->first()->id,
         ], 'Fetched successfully');
     }
 }

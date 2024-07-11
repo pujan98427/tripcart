@@ -15,8 +15,8 @@
         @livewireStyles
         @vite("resources/scss/app.scss")
         @vite("resources/scss/frontend.scss")        
-        @livewire("custom-css")
         @stack("styles")
+        @livewire("custom-css")
     </head>
     <body class="antialiased {{$class??""}}" >
         @if($customHeaders && $customHeaders->custom_scripts_body)

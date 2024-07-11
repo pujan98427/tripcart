@@ -74,7 +74,6 @@
         animation-direction: alternate;
     }
 </style>
-@livewire("show-master")
 @stack("styles")
 @endassets
 

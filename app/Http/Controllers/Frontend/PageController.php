@@ -4,12 +4,14 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Enums\PageType;
 use App\Http\Controllers\Controller;
+use App\Http\Resources\Blog\PageResource;
 use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
 use App\Models\BlogPage;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
 use App\Models\Post;
+use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
 use App\Services\UserPageBlock\UserPageBlockService;
 use App\Traits\AgencyHomePage;
@@ -77,7 +79,7 @@ class PageController extends Controller
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
 
         $page = BlogPage::query()
-            ->with(["seoSetting", "seoSocialSetting.galleries","parent:id,slug,title"])
+            ->with(["seoSetting", "seoSocialSetting.galleries", "parent:id,slug,title"])
             ->whereSlug($slug)
             ->where('agency_id', $agency->id)
             ->wherePublished(true)
@@ -105,20 +107,20 @@ class PageController extends Controller
                 ];
             }
 
-            $description          = json_decode($page->description, true);
-            $page->blocks         = (is_array($description) && count($description)) ? $description["blocks"] : [];
+            $page->description    = json_encode(app(CustomFormService::class)->decodeDescription($page->description, \agency("id")));
             $page->featured_image = $page->galleries->count() ? GalleryService::getFullImagePathWithUser($page->galleries->first()->image, $agency->user_id) : null;
-            $seoMataHeaders = [];
-            $seoMataHeader  = $page->seoSetting;
+            $seoMataHeaders       = [];
+            $seoMataHeader        = $page->seoSetting;
             if ($seoMataHeader) {
                 $seoMataHeader->socialSettings = $page->seoSocialSetting;
                 $mapper                        = new SeoMapper();
                 $seoMataHeaders                = $mapper->toArray($seoMataHeader);
             }
+
             return view(
                 'frontend.pages.show',
                 [
-                    'page'                => $page,
+                    'page'                => new PageResource($page, true),
                     'breadcrumbs'         => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
                     'site_url'            => $site_url,
@@ -128,7 +130,7 @@ class PageController extends Controller
             );
         } else {
             $post = Post::query()
-                ->with(["seoSetting", "seoSocialSetting.galleries","author", "postCategories:id,title,slug"])
+                ->with(["seoSetting", "seoSocialSetting.galleries", "author", "postCategories:id,title,slug"])
                 ->whereSlug($slug)
                 ->where('agency_id', $agency->id)
                 ->wherePublished(true)
