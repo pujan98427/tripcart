@@ -9,6 +9,7 @@ import Checklist from "@editorjs/checklist";
 import NestedList from "@editorjs/nested-list";
 import Embed from "@editorjs/embed";
 import GalleryImage from "./editorjs/GalleryImage";
+import CustomForm from "./editorjs/CustomForm";
 
 window.addEventListener("DOMContentLoaded", (event) => {
     const data = JSON.parse(document.getElementById("blocks").value.replace("&quot;", "") || "{}");
@@ -43,7 +44,18 @@ window.addEventListener("DOMContentLoaded", (event) => {
                     defaultStyle: "unordered",
                 },
             },
-            embed: Embed
-        }
+            embed: Embed,
+            customForm: { class: CustomForm, config: { readOnly: true } },
+
+        },
+        // onReady: () => {
+        //     const forms = document.querySelectorAll(".custom_form");
+        //     forms.forEach((form) => {
+        //         const submitButton = document.createElement("button");
+        //         submitButton.type = "submit";
+        //         submitButton.innerText = "Submit";
+        //         form.appendChild(submitButton);
+        //     });
+        // }
     });
 });

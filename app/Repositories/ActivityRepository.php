@@ -22,9 +22,8 @@ class ActivityRepository
             ->with(['defaultImage'])
             ->withCount('trips')
             ->where([
-                'user_id' => $userId,
                 'is_active' => true,
-                'agency_id' => userAgency('id'),
+                'agency_id' => userAgency('id') ?? agency('id'),
             ])
             ->when($activityIds, fn($query) => $query->whereIn('id', $activityIds))
             ->limit($count)

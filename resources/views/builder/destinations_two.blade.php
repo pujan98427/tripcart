@@ -19,24 +19,33 @@
 @endif
 
 <div class="m-[var(--section-spacing)] relative destination-section">
-    <h2 class="text-center text-6xl">
-        {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"Next Travel Destinations" }}
-    </h2>
-    <p
-        class="mt-2 md:mt-4 text-center lg:text-xl font-medium"
-    >
-        {{ $layout_settings && $layout_settings[2] && $layout_settings[2]->value?$layout_settings[2]->value:"Popular Destinations" }}
-    </p>
+    @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
+        <h2 class="text-center text-6xl">
+            {{ $layout_settings[1]->value }}
+        </h2>
+    @endif
+    @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
+        <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium"> {{ $layout_settings[2]->value }}</p>
+    @endif
     <div
         class="container-1320 mx-auto  destination-two flex flex-wrap items-start gap-5 md:gap-[22px] mt-8 md:mt-14 md:[&>*:not(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[35%] md:[&>*:is(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[63%]"
     >
         @foreach ($destinations as $destination)
+            @php
+                $parent_destination_slug = optional($destination->parentDestination)->slug;
+                $destination_slug = $destination->slug;
+                $url = "/$seoDestinationSlug";
+                if (!empty($parent_destination_slug)) {
+                    $url .= "/$parent_destination_slug";
+                }
+                $url .= "/$destination_slug/";
+            @endphp
             <div
                 class="relative group overflow-hidden  max-h-[450px] rounded-3xl h-full w-full">
 
                 <figure class=" w-full h-full {{ $destination->defaultImage ? '' : 'rounded-3xl ' }}">
                     @if ($destination->defaultImage)
-                        <a  href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}" aria-label="link">
+                        <a  href="{{ $url }}" aria-label="link">
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
@@ -44,7 +53,7 @@
                         />
                         </a>
                     @else
-                    <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-[250px] w-full md:h-auto aspect-video md:aspect-square" v-else></div>
+                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-[250px] w-full md:h-auto aspect-video md:aspect-square" v-else></div>
                     @endif
                 </figure>
                 <div class="absolute bottom-0  left-0 right-0">
@@ -57,7 +66,7 @@
                             <h3 class="text-lg text-white">
                                 <a
                                     class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link"
-                                    href="{{ '/' . $seoDestinationSlug . '/' . $destination->slug }}"
+                                    href="{{ $url }}"
                                 >{{ $destination->name }}</a
                                 >
                             </h3>
@@ -77,8 +86,10 @@
         @endforeach
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
-        <x-button link="true" href="{{ $layout_settings && $layout_settings[6] && $layout_settings[6]->value?$layout_settings[6]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class="inline-block relative w-full overflow-hidden py-3.5 px-6">
-            {{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:"View All Destinations" }}
-        </x-button>
+        @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
+            <x-button link="true" href="{{ $layout_settings && $layout_settings[6] && $layout_settings[6]->value?$layout_settings[6]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class="inline-block relative w-full overflow-hidden py-3.5 px-6">
+                {{ $layout_settings[5]->value }}
+            </x-button>
+        @endif
     </div>
 </div>

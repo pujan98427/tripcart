@@ -124,7 +124,7 @@ watch(
             <TableLoader />
         </div>
         <template v-else>
-            <EmptyCase v-if="store.users.data?.length < 1 " title="You don't have any users yet"/>
+            <EmptyCase v-if="store.users.data?.length < 1 " title="You haven't added any team members."/>
             <div v-else class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden">
                 <table class="w-full rounded-lg">
                     <thead class="w-full">

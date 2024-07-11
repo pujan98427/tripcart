@@ -147,7 +147,7 @@ watch( props, () => {
 
         </div>
     </header>
-    <StickyHeader v-if="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].value && props.layout_settings[8].value ==true ">
+    <StickyHeader v-if="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].value && props.layout_settings[8].value ==true "  >
         <div class="flex lg:flex-1" v-if=" (props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value) || (props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value)|| (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value)">
             <SiteTitle
                 :site_logo="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null"
@@ -156,10 +156,12 @@ watch( props, () => {
                 :site_tagline="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value?props.layout_settings[3].value:null"
                 :show_title="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value?props.layout_settings[4].value:false"
                 :show_tagline="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value?props.layout_settings[5].value:false"
+                 :stickyMenu="true"
             />
         </div>
         <Navigation
             :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
+            :stickyMenu="true"
         />
     </StickyHeader>
 </template>

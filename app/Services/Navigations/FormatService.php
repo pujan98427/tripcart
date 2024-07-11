@@ -5,6 +5,9 @@ namespace App\Services\Navigations;
 use App\Models\Agency;
 use App\Models\AgencyNavigation;
 use App\Models\AgencyNavigationMenu;
+use App\Models\BlogPage;
+use App\Models\Post;
+use App\Models\PostCategory;
 use App\Models\Seo;
 use App\Models\Trip;
 use App\Models\TripActivity;
@@ -143,6 +146,67 @@ class FormatService
                     }
                 }
             }
+            if ($type === PostCategory::class) {
+                $ids = $group->pluck('resource_id');
+
+                $postCategories = PostCategory::whereIn('id', $ids)
+                    ->get(['id', 'slug'])
+                    ->mapWithKeys(function ($d) {
+                        return [
+                            $d->id => $d->slug
+                        ];
+                    });
+
+                $seoPostCategorySlug = $seo ? $seo->post_category : 'category';
+
+                foreach ($ids as $id) {
+                    if ($id) {
+                        $this->slugged[md5(PostCategory::class . '-' . $id)] = '/' . $seoPostCategorySlug . '/' . $this->linkResolver($postCategories, $id);
+                    } else {
+                        $this->slugged[md5(PostCategory::class . '-' . $id)] = '/' . $seoPostCategorySlug;
+                    }
+                }
+            }
+            if ($type === Post::class) {
+                $ids = $group->pluck('resource_id');
+
+                $posts = Post::whereIn('id', $ids)
+                    ->get(['id', 'slug'])
+                    ->mapWithKeys(function ($d) {
+                        return [
+                            $d->id => $d->slug
+                        ];
+                    });
+
+                $seoPostSlug = $seo? $seo->post: 'blog';
+
+                foreach ($ids as $id) {
+                    if ($id) {
+                        $this->slugged[md5(Post::class . '-' . $id)] = '/' . $this->linkResolver($posts, $id);
+                    } else {
+                        $this->slugged[md5(Post::class . '-' . $id)] = '/' . $seoPostSlug;
+                    }
+                }
+            }
+            if ($type === BlogPage::class) {
+                $ids = $group->pluck('resource_id');
+
+                $pages = BlogPage::whereIn('id', $ids)
+                    ->get(['id', 'slug'])
+                    ->mapWithKeys(function ($d) {
+                        return [
+                            $d->id => $d->slug
+                        ];
+                    });
+
+                foreach ($ids as $id) {
+                    if ($id) {
+                        $this->slugged[md5(BlogPage::class . '-' . $id)] = '/' . $this->linkResolver($pages, $id);
+                    } else {
+                        $this->slugged[md5(BlogPage::class . '-' . $id)] = '#';
+                    }
+                }
+            }
 
             if ($type === 'App\Models\AwayLink') {
                 foreach ($group as $g) {
@@ -164,6 +228,10 @@ class FormatService
         $navigations = [];
 
         $this->menus->each(function ($menu) use (&$navigations) {
+            // if ($menu->name=='Post Category List') {
+            //     dd($menu->initial_slug);
+            // }
+            \Log::info($menu->name);
             $navigations[] = [
                 'label' => $menu->name,
                 'gid' => $menu->general_id,

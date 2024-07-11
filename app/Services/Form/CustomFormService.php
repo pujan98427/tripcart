@@ -1,0 +1,187 @@
+<?php
+
+declare(strict_types=1);
+
+namespace App\Services\Form;
+
+use App\Http\Resources\Form\CustomFormResource;
+use App\Models\CustomForm;
+use App\Response\ApiResponse;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Log;
+use Symfony\Component\HttpFoundation\Response;
+
+class CustomFormService
+{
+    public function index(): JsonResponse
+    {
+        try {
+            $searchKey = request()->has('searchKey') ? request('searchKey') : '';
+            $forms     = CustomForm::filterByUserAgency()->when($searchKey, function ($query) use ($searchKey) {
+                return $query->where('title', 'like', '%' . $searchKey . '%');
+            })->get(['title', 'slug', 'is_active']);
+            return ApiResponse::success($forms, "Form data lists.", Response::HTTP_CREATED);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'An error occurred while fetching form data.');
+        }
+    }
+
+    public function show($slug): JsonResponse
+    {
+        try {
+            $form = CustomForm::where('slug', $slug)->with('fields', 'settings')->filterByUserAgency()->first();
+            if (!$form) {
+                return ApiResponse::error([], 'Trying to fetch a non-existing form.');
+            }
+            $mappedData = CustomFormResource::collection([$form])->resolve();
+            return ApiResponse::success($mappedData[0], "Form data lists.", Response::HTTP_CREATED);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'An error occurred while fetching form data.');
+        }
+    }
+
+    public function store(array $data): JsonResponse
+    {
+        try {
+            DB::beginTransaction();
+            $form = CustomForm::create($data + ['agency_id' => userAgency('id')]);
+            $form->fields()->createMany($data['form_fields']);
+            $form->settings()->create($data['form_settings']);
+            DB::commit();
+            return ApiResponse::success($data, "Form data saved successfully.", Response::HTTP_CREATED);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'An error occurred while saving form data.');
+        }
+    }
+
+    public function update(array $data, $slug): JsonResponse
+    {
+        try {
+            DB::beginTransaction();
+            $form = CustomForm::where('slug', $slug)->filterByUserAgency()->first();
+            if (!$form) {
+                return ApiResponse::error([], 'Trying to update a non-existing form.');
+            }
+            $form->update($data);
+            $form->fields()->delete();
+            $form->fields()->createMany($data['form_fields']);
+            $form->settings()->delete();
+            $form->settings()->create($data['form_settings']);
+            DB::commit();
+            return ApiResponse::success($data, "Form data saved successfully.", Response::HTTP_CREATED);
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'An error occurred while saving form data.');
+        }
+    }
+
+    public function clone($slug)
+    {
+        try {
+            $form = CustomForm::where('slug', $slug)->with('fields', 'settings')->filterByUserAgency()->first();
+            if ($form) {
+                $form = $form->toArray();
+                unset($form['id']);
+                $form['title']  = $form['title'] . ' (Copy)';
+                $form['slug']   = $form['slug'] . '-' . rand(1000, 9999);
+                $formCreated    = CustomForm::create($form);
+                $form['fields'] = array_map(function ($field) {
+                    unset($field['id'], $field['custom_form_id'], $field['updated_at'], $field['created_at']);
+                    return $field;
+                }, $form['fields']);
+                $formCreated->fields()->createMany($form['fields']);
+                unset($form['settings']['id'], $form['settings']['custom_form_id'], $form['settings']['created_at'], $form['settings']['updated_at']);
+                $formCreated->settings()->create($form['settings']);
+                $forms = CustomForm::filterByUserAgency()->get(['title', 'slug', 'is_active']);
+                return ApiResponse::success($forms, "Form data copied successfully", Response::HTTP_CREATED);
+            }
+            return ApiResponse::error([], 'Trying to clone a non-existing form.');
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'An error occurred while saving form data.');
+        }
+    }
+
+    public function destroy($slug)
+    {
+        try {
+            $form = CustomForm::where('slug', $slug)->filterByUserAgency()->first();
+            if (!$form) {
+                return ApiResponse::error([], 'Trying to delete a non-existing form.');
+            }
+            $form->delete();
+            return ApiResponse::success([], "Form deleted successfully.", Response::HTTP_CREATED);
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'An error occurred while deleting form.');
+        }
+    }
+
+    public function selectedDestroy($slugs)
+    {
+        try {
+            CustomForm::whereIn('slug', $slugs)->filterByUserAgency()->delete();
+            return ApiResponse::success([], "Forms deleted successfully.", Response::HTTP_CREATED);
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'An error occurred while deleting form.');
+        }
+    }
+
+    public function destroyField($form_slug, $field_slug)
+    {
+        try {
+            $form = CustomForm::where('slug', $form_slug)->filterByUserAgency()->first();
+            if (!$form) {
+                return ApiResponse::error([], 'Trying to delete a field from a non-existing form.');
+            }
+            $form->fields()->where('slug', $field_slug)->delete();
+            return ApiResponse::success([], "Form field deleted successfully.", Response::HTTP_CREATED);
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'An error occurred while deleting form field.');
+        }
+    }
+
+    public function customFormFields($idColumn, $idValue, $agencyId = null)
+    {
+        $customFormFields = CustomForm::query()
+            ->join('custom_form_fields as cff', 'custom_forms.id', '=', 'cff.custom_form_id')
+            ->select("custom_forms.id", "cff.label", "cff.type", "cff.slug", "cff.options", "cff.placeholder", "cff.is_required")
+            ->where('agency_id', $agencyId ?? userAgency('id'))
+            ->where('custom_forms.is_active', true)
+            ->where('custom_forms.' . $idColumn, $idValue)
+            ->get();
+
+        $customFormFields->map(function ($field) {
+            $field->options = $field->options ? json_decode($field->options) : [];
+            return $field;
+        });
+
+        return $customFormFields;
+    }
+
+    public function decodeDescription($description, $agencyId = null)
+    {
+        $description = json_decode($description);
+
+        $blocks              = collect($description->blocks)->each(function ($block) use ($agencyId) {
+            if ($block->type === "customForm") {
+                $customFormFields  = $this->customFormFields("id", $block->data?->customFormId, $agencyId);
+                $block->data->html = view("fields", compact('customFormFields'))->render();
+            }
+            return $block;
+        });
+        $description->blocks = $blocks;
+
+        return $description;
+    }
+}

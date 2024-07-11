@@ -207,25 +207,14 @@ function showMoreDestinations(index) {
             class="bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
         >
             <div class=" ">
-                <h2 class="text-center text-6xl">
-                    {{
-                        props.layout_settings &&
-                        props.layout_settings[0] &&
-                        props.layout_settings[0].value
-                            ? props.layout_settings[0].value
-                            : "Our Tour Packages"
-                    }}
+                <h2 class="text-center text-6xl" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
+                    {{ props.layout_settings[0].value }}
                 </h2>
                 <p
                     class="mt-2 md:mt-4 text-center lg:text-xl font-medium "
+                    v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value"
                 >
-                    {{
-                        props.layout_settings &&
-                        props.layout_settings[1] &&
-                        props.layout_settings[1].value
-                            ? props.layout_settings[1].value
-                            : "Keep calm and travel"
-                    }}
+                    {{ props.layout_settings[1].value }}
                 </p>
                 <div
                     class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
@@ -623,6 +612,7 @@ function showMoreDestinations(index) {
             </div>
             <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
                 <a
+                    v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
                     class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6"
                     :class="
                         props.style_settings &&
@@ -640,13 +630,7 @@ function showMoreDestinations(index) {
                             : '#'
                     "
                 >
-                    {{
-                        props.layout_settings &&
-                        props.layout_settings[4] &&
-                        props.layout_settings[4].value
-                            ? props.layout_settings[4].value
-                            : "View All Packages"
-                    }}
+                    {{ props.layout_settings[4].value }}
                 </a>
             </div>
         </div>

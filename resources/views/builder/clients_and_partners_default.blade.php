@@ -12,11 +12,13 @@
 
 <div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative">
     <div class=" container-1320 mx-auto">
-        <h2 class=" text-center   relative before:content-[''] before:absolute before:top-[50%] before:-translate-y-[50%] before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:z-[0]">
-            <span class="bg-[rgb(var(--white-color))] relative text-[clamp(16px,5vw,_var(--titleFontSize))]  inline-block px-6">
-                {{$layout_settings && $layout_settings[0] && $layout_settings[0]->value? $layout_settings[0]->value : 'Associated with:' }}
-            </span>
-        </h2>
+        @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
+            <h2 class=" text-center   relative before:content-[''] before:absolute before:top-[50%] before:-translate-y-[50%] before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:z-[0]">
+                <span class="bg-[rgb(var(--white-color))] relative text-[clamp(16px,5vw,_var(--titleFontSize))]  inline-block px-6">
+                    {{ $layout_settings[0]->value }}
+                </span>
+            </h2>
+        @endif
         @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->features)
             <div class="flex items-center justify-center flex-wrap gap-5 md:gap-[22px] mt-8 ">
                 @foreach ($layout_settings[1]->features as $brand)

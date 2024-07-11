@@ -21,7 +21,7 @@ class TripFrontController extends Controller
 
     public function tripDetail(Request $request, $trip_url, $slug)
     {
-        if (BlogPage::whereSlug($slug)->where('agency_id', agency('id'))->first()){
+        if (BlogPage::whereSlug($slug)->where('agency_id', agency('id'))->first()) {
             return app(PageController::class)->show($slug);
 //            return redirect()->action([PageController::class, "show"], ["slug" => $slug, "account" => $domain]);
         }
@@ -50,7 +50,7 @@ class TripFrontController extends Controller
         $seo      = $agency->seo;
         $currency = $agency->currency;
         if ($trip_url === $seo->trip) {
-            $trip = Trip::with(["seoSetting","seoSocialSetting.galleries",'prices' => fn ($query) => $query->with('groupDiscounts'),'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->where('is_published', 1)->first();
+            $trip = Trip::with(["seoSetting", "seoSocialSetting.galleries", 'prices' => fn($query) => $query->with('groupDiscounts'), 'cutOfDetail'])->where('agency_id', $agency->id)->whereSlug($slug)->where('is_published', 1)->first();
             if ($trip) {
                 $seoMataHeaders = [];
                 $seoMataHeader  = $trip->seoSetting;
@@ -58,6 +58,20 @@ class TripFrontController extends Controller
                     $seoMataHeader->socialSettings = $trip->seoSocialSetting;
                     $mapper                        = new SeoMapper();
                     $seoMataHeaders                = $mapper->toArray($seoMataHeader);
+                }
+
+                $faq_schemas = [];
+                if ($trip->faqs->count()) {
+                    foreach ($trip->faqs as $faq) {
+                        if($faq->faqable?->description){
+                            $answer        = data_get((json_decode($faq->faqable->description, true) ?? [])["blocks"], "0.data.text");
+                            $faq_schemas[] = [
+                                '@type'    => "Question",
+                                'question' => $faq->faqable->title,
+                                'answer'   => $answer,
+                            ];
+                        }
+                    }
                 }
 
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
@@ -106,7 +120,10 @@ class TripFrontController extends Controller
                     });
                 }
                 $trip = (new TripResource($trip))->resolve();
+
                 return view('frontend.trip_detail2', [
+                    'seo'                    => $seo,
+                    'faq_schemas'            => $faq_schemas,
                     'itineraries'            => $trip['itineraries'],
                     'decodedtripDescription' => $decodedDescription,
                     'breadcrumbs'            => $breadcrumbs,

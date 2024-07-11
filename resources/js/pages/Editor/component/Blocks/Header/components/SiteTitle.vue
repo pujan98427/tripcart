@@ -9,6 +9,7 @@ interface PropsInterface {
     show_title: boolean;
     show_tagline: boolean;
     centered: boolean;
+    stickyMenu?:boolean;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -19,6 +20,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     show_title: false,
     show_tagline: false,
     centered: false,
+    stickyMenu:false
 });
 </script>
 <template>
@@ -33,17 +35,21 @@ const props = withDefaults(defineProps<PropsInterface>(), {
             <img
                 alt="Trip Cart Logo"
                 class="mx-auto "
+                :class="props.stickyMenu ? 'max-h-[50px]':''"
                 :src="props.site_logo"
             />
         </a>
         <div class="">
             <p class="">
-                <a class="text-[rgb(var(--siteTitleColor))] text-5xl inline-block text-[clamp(32px,5vw,var(--siteTitleFontSize))] no-underline"
+                <a class=" text-5xl inline-block text-[clamp(32px,5vw,var(--siteTitleFontSize))] font-semibold no-underline"
+                :class="props.stickyMenu ? 'text-base-100':'text-[rgb(var(--siteTitleColor))]'"
                 v-if="props.show_title">
                     {{ props.site_title }}
                 </a>
             </p>
-            <p class="mt-1.5 text-[rgb(var(--siteTaglineColor))] text-[clamp(14px,5vw,var(--siteTaglineFontSize))]" v-if="props.show_tagline">{{ props.site_tagline }}</p>
+            <p class="mt-1.5  text-[clamp(14px,5vw,var(--siteTaglineFontSize))]"
+            :class="props.stickyMenu ? 'text-base-80':'text-[rgb(var(--siteTaglineColor))]'"
+            v-if="props.show_tagline">{{ props.site_tagline }}</p>
 
         </div>
     </div>

@@ -4,9 +4,11 @@ import SiteBranding from '@/components/SiteBranding.vue';
 interface PropsInterface {
     title?: string;
     subTitle?: string;
+   is_register?: boolean;
 }
 
 const props = defineProps<PropsInterface>();
+
 </script>
 
 <template>
@@ -22,4 +24,16 @@ const props = defineProps<PropsInterface>();
         }}</span>
         <slot></slot>
     </div>
+    <p v-if="props.is_register" 
+        class="text-base-50 text-sm max-w-[360px] mx-auto font-medium text-center"
+                >
+                Already have an account?
+              
+                <router-link
+                :to="{ name: 'login' }"
+                        class="text-primary-100"
+                    > Sign in! </ router-link
+                    >
+                 
+    </p>
 </template>

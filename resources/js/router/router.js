@@ -10,7 +10,7 @@ router.beforeEach(async (to, from, next) => {
     document.title = `Travel Engine - ${to.meta.title}`;
     const trialRemainingDays = JSON.parse(localStorage.getItem("trialRemainingDays"));
     const isSubscribed = JSON.parse(localStorage.getItem("isSubscribed"));
-    if(!trialRemainingDays && !isSubscribed && !['login','plans','register'].includes(to.name.trim())){
+    if(!trialRemainingDays && !isSubscribed && !['login','plans','register', 'verify-email'].includes(to.name.trim())){
         next({
             name: 'plans'
         });

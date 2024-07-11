@@ -22,7 +22,10 @@ import { computed } from "@vue/reactivity";
 import { useDebounceFn } from "@vueuse/core";
 import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
+
 import { deleteMultiplePostCategory, deletePostCategory, getPostCategory } from "@/services/post";
+import PreviewSvg from "@/svgs/PreviewSvg.vue";
+
 
 const toast = createToaster();
 const postCategories = ref<Array<any>>([]);
@@ -47,9 +50,9 @@ const fetchPostCategories = async () => {
         } else {
             postCategories.value = response.data;
         }
-    }catch (error) {
+    } catch (error) {
         toast.error(error.response.data.message);
-    }finally {
+    } finally {
         loading.value = false;
     }
 };
@@ -59,7 +62,7 @@ const deletePostCategories = async (slug: string): void => {
         const response = await deletePostCategory(slug);
         toast.success("Deleted successfully");
         fetchPostCategories();
-    }catch (error) {
+    } catch (error) {
         toast.error(error.response.data.message);
     }
 };
@@ -86,7 +89,7 @@ const deleteSelected = async (): void => {
         });
         await fetchPostCategories();
         toast.success("Deleted successfully");
-    }catch (e) {
+    } catch (e) {
         toast.error("Unable to delete");
     }
 };
@@ -175,8 +178,9 @@ function paginationData(pagination_param, page_no) {
                         </h2>
 
                         <div class="flex justify-center items-center gap-3">
-                            <SearchField class="max-w-[320px]"
-                                         v-model="filters.search_post_category"
+                            <SearchField
+                                class="max-w-[320px]"
+                                v-model="filters.search_post_category"
                             />
 
                             <Button
@@ -249,7 +253,7 @@ function paginationData(pagination_param, page_no) {
                                         <th
                                             class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
-                                            URL
+                                            Slug
                                         </th>
 
                                         <th
@@ -275,7 +279,7 @@ function paginationData(pagination_param, page_no) {
                                             class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                                         >
                                             <td
-                                                class="px-6 py-4 tablet-md:min-w-[300px] tablet-md:max-w-[400px] whitespace-nowrap relative font-medium text-sm text-base-100 text-left align-middle"
+                                                class="px-6 py-4 w-[300px] md:w-[500px] relative font-medium text-sm text-base-100 text-left align-middle"
                                             >
                                                 <span
                                                     class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
@@ -304,50 +308,61 @@ function paginationData(pagination_param, page_no) {
                                                         ></label>
                                                     </span>
                                                 </span>
-                                                <span
-                                                    class="align-middle pl-8 inline-block mr-3"
+                                           
+
+                                             
+
+                                                <div
+                                                    class="flex items-center pl-8"
                                                 >
-                                                    <img
+                                                    <span
+                                                        class="align-middle basis-10 inline-block mr-3"
                                                         v-if="
                                                             postCategory.image
                                                         "
-                                                        :src="
-                                                            postCategory.image
-                                                        "
-                                                        alt="Destination image"
-                                                        class="w-10 h-10 object-cover rounded-lg"
-                                                    />
-
-                                                    <PlaceholderSvg
-                                                        v-else
-                                                        class="w-10 h-10 rounded-lg"
-                                                    />
-                                                </span>
-
-                                                <span
-                                                    class="align-middle inline-block "
-                                                >
-                                                    <router-link
-                                                        class=" hover:text-primary-100"
-                                                        :to="{
-                                                            name: 'update-post-category',
-                                                            params: {
-                                                                slug: postCategory.slug,
-                                                            },
-                                                        }"
                                                     >
-                                                        {{
-                                                            postCategory.parent_id
-                                                                ? "-"
-                                                                : ""
-                                                        }}{{
-                                                            postCategory.title
-                                                        }}
-                                                    </router-link>
-                                                </span>
+                                                        <img
+                                                            :src="
+                                                                postCategory.image
+                                                            "
+                                                            alt="Destination image"
+                                                            class="w-10 h-10 object-cover rounded-lg"
+                                                        />
+                                                    </span>
+                                                    <span
+                                                        class="align-middle basis-10 inline-block mr-3"
+                                                        v-else
+                                                    >
+                                                        <PlaceholderSvg
+                                                            class="w-10 h-10 rounded-lg"
+                                                        />
+                                                    </span>
+
+                                                    <span
+                                                        class="align-middle inline-block overflow-hidden flex-1"
+                                                    >
+                                                        <router-link
+                                                            class="line-clamp-2 hover:text-primary-100"
+                                                            :to="{
+                                                                name: 'update-post-category',
+                                                                params: {
+                                                                    slug: postCategory.slug,
+                                                                },
+                                                            }"
+                                                        >
+                                                            {{
+                                                                postCategory.parent_id
+                                                                    ? "-"
+                                                                    : ""
+                                                            }}{{
+                                                                postCategory.title
+                                                            }}
+                                                        </router-link>
+                                                    </span>
+                                                </div>
                                             </td>
 
-                                            <td class="px-6 py-4 text-sm">
+                                            <td class="px-6 py-4 text-sm w-[300px] md:w-[500px]">
                                                 <span class="line-clamp-2">
                                                     <editorjs-render
                                                         v-if="
@@ -369,8 +384,10 @@ function paginationData(pagination_param, page_no) {
                                                 </span>
                                             </td>
 
-                                            <td class="px-6 py-4 text-sm">
-                                                <span class="inline-block whitespace-nowrap">
+                                            <td class="px-6 py-4 text-sm w-[200px]  md:w-[400px]">
+                                                <span
+                                                    class="inline-block line-clamp-2"
+                                                >
                                                     {{ postCategory.slug }}
                                                 </span>
                                             </td>
@@ -387,13 +404,13 @@ function paginationData(pagination_param, page_no) {
                                             <td
                                                 class="px-6 py-4 whitespace-nowrap"
                                             >
-                                                <span class="space-x-6">
+                                                <span class="space-x-4">
                                                     <a
                                                         target="_blank"
                                                         class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                         :href="`${authStore.user.agency_domain}/category/${postCategory.slug}/`"
                                                     >
-                                                        <EyeSvg />
+                                                        <PreviewSvg />
                                                         <span
                                                             class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                         >

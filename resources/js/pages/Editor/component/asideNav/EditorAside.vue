@@ -250,12 +250,13 @@ const showHideRepeater = (feature_block) => {
 
 const addField = (block_name,blockindex=null,fieldindex=null) => {
     if(fieldindex && blockindex){
+        console.log(builderStore.activeTab.layout_settings[blockindex].fields[fieldindex]);
         builderStore.activeTab.layout_settings[blockindex].fields[fieldindex].features.push(
         [
             {
                 type: "image_picker",
                 name: "brand_logo",
-                text: "Logo",
+                text: "Recommendation Logo",
                 value: null,
                 classes: "my-2",
             },
@@ -420,7 +421,7 @@ const updateColorSettings = (colorSetting) =>{
 };
 
 const toggleSeoModal = () =>{
-  emits("toggleSeoModal");
+    emits("toggleSeoModal");
 };
 
 const updateTypographySettings = (colorSetting) =>{
@@ -435,24 +436,9 @@ const updateScrollToTopSettings = (colorSetting) =>{
     emits("updateScrollToTopSettings", colorSetting);
 };
 
-
-// function selectThisImage(image) {
-//     if (repeatorImage.value == true) {
-//         builderStore.activeTab.layout_settings[1].features[
-//             repeatorIndex.value
-//         ][0].value = image;
-//     } else {
-//         builderStore.activeTab.layout_settings[imageIndex.value].options.image.value =
-//             image;
-//     }
-    
-// }
-
 function removeImage(block) {
     block.options.image.value = null;
 }
-
-
 </script>
 
 <template>
@@ -477,7 +463,7 @@ function removeImage(block) {
                     </button>
                     <span
                         class="border-l border-base-30 pl-3 ml-4 inline-flex items-center leading-[1.3]"
-                        >{{ builderStore.settingTitle }}</span
+                    >{{ builderStore.settingTitle }}</span
                     >
                 </h2>
                 <div class="border-b border-base-20"></div>
@@ -575,7 +561,7 @@ function removeImage(block) {
                                             class="text-sm inline-flex items-center gap-2"
                                         >
                                             <span class="font-medium"
-                                                >Select Image</span
+                                            >Select Image</span
                                             >
                                             <span
                                                 class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
@@ -584,7 +570,7 @@ function removeImage(block) {
                                                 <ToolTip
                                                     class="max-w-[200px!important]"
                                                     :centerMode="true"
-                                                    >Recommended image size
+                                                >Recommended image size
                                                     1920px x 750px</ToolTip
                                                 >
                                             </span>
@@ -608,7 +594,7 @@ function removeImage(block) {
                                                     >
                                                         <span
                                                             class="font-semibold text-primary-100"
-                                                            >Click to
+                                                        >Click to
                                                             upload</span
                                                         >
                                                         or drag and drop
@@ -653,7 +639,7 @@ function removeImage(block) {
                                     </div>
                                     <div class="" v-if="block.options.image.allow_opacity">
                                         <label class="text-sm font-medium"
-                                            >Overlay opacity</label
+                                        >Overlay opacity</label
                                         >
                                         <div
                                             class="flex-1 flex gap-4 items-center mt-2.5"
@@ -681,7 +667,7 @@ function removeImage(block) {
                                                 {{
                                                     block.options.image.opacity
                                                         ? block.options.image
-                                                              .opacity
+                                                            .opacity
                                                         : 0
                                                 }}&nbsp; %
                                             </div>
@@ -768,13 +754,13 @@ function removeImage(block) {
                                     >
                                         <template #selected-option="option">
                                             <span>{{
-                                                snakeToTitle(option.label)
-                                            }}</span>
+                                                    snakeToTitle(option.label)
+                                                }}</span>
                                         </template>
                                         <template #option="option">
                                             <span>{{
-                                                snakeToTitle(option.label)
-                                            }}</span>
+                                                    snakeToTitle(option.label)
+                                                }}</span>
                                         </template>
                                         <template v-slot:no-options>
                                             <span></span>
@@ -897,7 +883,7 @@ function removeImage(block) {
                                 <div class="inline-flex items-center gap-1">
                                     <span
                                         class="text-sm inline-block font-medium"
-                                        >{{ block.text }}
+                                    >{{ block.text }}
                                     </span>
                                     <span
                                         class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
@@ -906,7 +892,7 @@ function removeImage(block) {
                                         <ToolTip
                                             class="max-w-[200px!important]"
                                             :centerMode="true"
-                                            >{{ block.description }}</ToolTip
+                                        >{{ block.description }}</ToolTip
                                         >
                                     </span>
                                 </div>
@@ -956,8 +942,8 @@ function removeImage(block) {
                                 <Accordion class="px-6">
                                     <template #AccodionTitle>
                                         <strong class="text-sm font-semibold">{{
-                                            block.text
-                                        }}</strong>
+                                                block.text
+                                            }}</strong>
                                     </template>
 
                                     <div class="mt-4 space-y-6 px-4 -mx-4">
@@ -986,19 +972,19 @@ function removeImage(block) {
                                                 >
                                                     <label
                                                         class="text-sm font-medium cursor-pointer"
-                                                        >{{
+                                                    >{{
                                                             block.text ==
                                                             "Features"
                                                                 ? feature[2]
-                                                                      .value
+                                                                    .value
                                                                     ? feature[2]
-                                                                          .value
+                                                                        .value
                                                                     : "Feature"
                                                                 : feature[1]
+                                                                    .value
+                                                                    ? feature[1]
                                                                         .value
-                                                                  ? feature[1]
-                                                                        .value
-                                                                  : "Brand"
+                                                                    : "Brand"
                                                         }}</label
                                                     >
                                                 </div>
@@ -1065,7 +1051,7 @@ function removeImage(block) {
                                                                             :centerMode="
                                                                                 true
                                                                             "
-                                                                            >Recommended
+                                                                        >Recommended
                                                                             image
                                                                             size
                                                                             187px
@@ -1143,7 +1129,7 @@ function removeImage(block) {
                                                                             >
                                                                                 <span
                                                                                     class="font-semibold text-primary-100"
-                                                                                    >Click
+                                                                                >Click
                                                                                     to
                                                                                     upload</span
                                                                                 >
@@ -1166,7 +1152,7 @@ function removeImage(block) {
                                                             <div class="">
                                                                 <label
                                                                     class="text-sm inline-block font-semibold text-base-500 mb-1.5"
-                                                                    >{{
+                                                                >{{
                                                                         field.text
                                                                     }}</label
                                                                 >
@@ -1261,7 +1247,7 @@ function removeImage(block) {
                                                             <div class="">
                                                                 <label
                                                                     class="text-sm inline-block font-semibold text-base-500 mb-1.5"
-                                                                    >{{
+                                                                >{{
                                                                         field.text
                                                                     }}</label
                                                                 >
@@ -1283,7 +1269,7 @@ function removeImage(block) {
                                                             <div class="">
                                                                 <label
                                                                     class="inline-block text-sm font-semibold text-base-500 mb-1.5"
-                                                                    >{{
+                                                                >{{
                                                                         field.text
                                                                     }}</label
                                                                 >
@@ -1333,8 +1319,8 @@ function removeImage(block) {
                                             <Accordion class="">
                                                 <template #AccodionTitle>
                                                     <strong class="text-sm font-semibold">{{
-                                                        field.text
-                                                    }}</strong>
+                                                            field.text
+                                                        }}</strong>
                                                 </template>
 
                                                 <div class="mt-4 space-y-6 px-4 -mx-4">
@@ -1363,7 +1349,7 @@ function removeImage(block) {
                                                             >
                                                                 <label
                                                                     class="text-sm font-medium cursor-pointer"
-                                                                    >{{
+                                                                >{{
                                                                         field.text ==
                                                                         "Features"
                                                                             ? feature[2]
@@ -1372,10 +1358,10 @@ function removeImage(block) {
                                                                                     .value
                                                                                 : "Feature"
                                                                             : feature[1]
+                                                                                .value
+                                                                                ? feature[1]
                                                                                     .value
-                                                                            ? feature[1]
-                                                                                    .value
-                                                                            : "Brand"
+                                                                                : "Brand"
                                                                     }}</label
                                                                 >
                                                             </div>
@@ -1408,13 +1394,9 @@ function removeImage(block) {
                                                             </span>
                                                         </div>
                                                         <form
-                                                            v-if="
-                                                                showRepeater ==
-                                                                'feature_' + featureindex
-                                                            "
+                                                            v-if="showRepeater == 'feature_' + featureindex"
                                                             class="mt-4"
                                                         >
-                                                            <!--  -->
                                                             <fieldset class="space-y-4">
                                                                 <template
                                                                     v-for="(
@@ -1437,18 +1419,9 @@ function removeImage(block) {
                                                                                     class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                                                                 >
                                                                                     <HelpToolSvg />
-                                                                                    <ToolTip
-                                                                                        class="max-w-[200px!important]"
-                                                                                        :centerMode="
-                                                                                            true
-                                                                                        "
-                                                                                        >Recommended
-                                                                                        image
-                                                                                        size
-                                                                                        187px
-                                                                                        x
-                                                                                        187px</ToolTip
-                                                                                    >
+                                                                                    <ToolTip class="max-w-[200px!important]" :centerMode="true">
+                                                                                        Recommended image size 187px x 187px
+                                                                                    </ToolTip>
                                                                                 </span>
                                                                             </span>
                                                                             <div class="mt-2">
@@ -1521,7 +1494,7 @@ function removeImage(block) {
                                                                                         >
                                                                                             <span
                                                                                                 class="font-semibold text-primary-100"
-                                                                                                >Click
+                                                                                            >Click
                                                                                                 to
                                                                                                 upload</span
                                                                                             >
@@ -1542,12 +1515,7 @@ function removeImage(block) {
                                                                         "
                                                                     >
                                                                         <div class="">
-                                                                            <label
-                                                                                class="text-sm inline-block font-semibold text-base-500 mb-1.5"
-                                                                                >{{
-                                                                                    fieldset.text
-                                                                                }}</label
-                                                                            >
+                                                                            <label class="text-sm inline-block font-semibold text-base-500 mb-1.5">{{fieldset.text }}</label>
                                                                             <IconList
                                                                                 class="six-cols"
                                                                                 style="
@@ -1571,9 +1539,7 @@ function removeImage(block) {
                                                                             <label
                                                                                 class="text-sm inline-block"
                                                                             >
-                                                                                {{
-                                                                                    fieldset.text
-                                                                                }}
+                                                                                {{fieldset.text }}
                                                                             </label>
                                                                             <div
                                                                                 class="relative inline-flex"
@@ -1639,7 +1605,7 @@ function removeImage(block) {
                                                                         <div class="">
                                                                             <label
                                                                                 class="text-sm inline-block font-semibold text-base-500 mb-1.5"
-                                                                                >{{
+                                                                            >{{
                                                                                     fieldset.text
                                                                                 }}</label
                                                                             >
@@ -1661,7 +1627,7 @@ function removeImage(block) {
                                                                         <div class="">
                                                                             <label
                                                                                 class="inline-block text-sm font-semibold text-base-500 mb-1.5"
-                                                                                >{{
+                                                                            >{{
                                                                                     fieldset.text
                                                                                 }}</label
                                                                             >
@@ -1706,7 +1672,7 @@ function removeImage(block) {
                                             <div class="inline-flex items-center gap-1">
                                                 <span
                                                     class="text-sm inline-block font-medium"
-                                                    >{{ field.text }}
+                                                >{{ field.text }}
                                                 </span>
                                                 <span
                                                     class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
@@ -1715,7 +1681,7 @@ function removeImage(block) {
                                                     <ToolTip
                                                         class="max-w-[200px!important]"
                                                         :centerMode="true"
-                                                        >{{ field.description }}</ToolTip
+                                                    >{{ field.description }}</ToolTip
                                                     >
                                                 </span>
                                             </div>
@@ -1728,7 +1694,7 @@ function removeImage(block) {
                                         </div>
                                         <div class="" v-if="field.type == 'text'">
                                             <label class="text-sm block font-medium">
-                                                {{ field.text }} 
+                                                {{ field.text }}
                                             </label>
                                             <fieldset class="mt-1.5">
                                                 <Input
@@ -1741,7 +1707,7 @@ function removeImage(block) {
                                         </div>
                                         <div class="" v-if="field.type == 'url'">
                                             <label class="text-sm block font-medium">
-                                                {{ field.text }} 
+                                                {{ field.text }}
                                             </label>
                                             <fieldset class="mt-1.5">
                                                 <Input
@@ -1761,7 +1727,7 @@ function removeImage(block) {
                                 v-if="block.type == 'social_network'"
                             >
                                 <div class="">
-                                   
+
                                     <label class=" block font-medium" >{{ block.text }}</label>
                                     <fieldset class="mt-1.5">
                                         <v-select
@@ -1775,13 +1741,13 @@ function removeImage(block) {
                                         >
                                             <template #selected-option="option">
                                                 <span>{{
-                                                    snakeToTitle(option.label)
-                                                }}</span>
+                                                        snakeToTitle(option.label)
+                                                    }}</span>
                                             </template>
                                             <template #option="option">
                                                 <span>{{
-                                                    snakeToTitle(option.label)
-                                                }}</span>
+                                                        snakeToTitle(option.label)
+                                                    }}</span>
                                             </template>
                                             <template v-slot:no-options>
                                                 <span></span>
@@ -1963,7 +1929,7 @@ function removeImage(block) {
                 <EditorGlobalSettingAside @updateColorSettings="updateColorSettings" @updateTypographySettings="updateTypographySettings" @updateButtonSettings="updateButtonSettings" @updateScrollToTopSettings="updateScrollToTopSettings" />
             </div>
             <div v-if="builderStore.showSeoSettingTab">
-              <SeoSettingAside @toggleSeoModal="toggleSeoModal"/>
+                <SeoSettingAside @toggleSeoModal="toggleSeoModal"/>
             </div>
             <div v-if="builderStore.showPageSettingTab">
                 <div class="pt-6">

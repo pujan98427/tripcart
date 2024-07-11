@@ -110,10 +110,7 @@ const apprehendOAuthSignal = (event) => {
         .catch((error) => {});
 };
 
-function gotoCreateAccount() {
-    authStore.clearAuthSession();
-    router.push({ name: "register" });
-}
+
 
 const passwordType = computed(() => {
     return passwordTypePassword.value ? "password" : "text";
@@ -170,6 +167,7 @@ const passwordType = computed(() => {
                         <EyeOffSvg class="stroke-base-50 w-5" />
                     </span>
                 </div>
+                <p class="text-sm mt-2"><a href="/forget-password" class="underline-offset-4 text-base-50 hover:text-primary-100 font-medium hover:underline">Forgot your password?</a></p>
                 <Button
                     @click="loginSubmit"
                     classes="py-[11px] inline-flex items-center justify-center gap-2 w-full px-4  font-semibold"
@@ -180,39 +178,23 @@ const passwordType = computed(() => {
                     /></span>
                     {{ btnLabel }}
                 </Button>
-                <Button :primaryOutline="true"
-                    @click="gotoCreateAccount"
-                    classes="py-[11px] w-full px-4 font-semibold"
-                >
-                    Sign up with Email
-                </Button>
+               
                 <p
                     class="text-base-50 text-sm max-w-[360px] mx-auto font-medium text-center"
                 >
-                    By clicking either button, you agree to our
-                    <a
-                        class="hover:text-primary-100"
-                        href="javascript:;"
-                        rel="noopener noreferrer"
-                        target="_blank"
-                    >Terms</a
+                    Don't have an account? 
+                    <!-- <button 
+                   
+                    classes="underline-offset-4 hover:underline-offset-[6px] !underline hover:text-primary-100"
+                >
+                    Sign up with Email
+                </button> -->
+                <router-link
+                :to="{ name: 'register' }"
+                        class="text-primary-100"
+                    > Sign up! </ router-link
                     >
-                    ,
-                    <a
-                        class="hover:text-primary-100"
-                        href="javascript:;"
-                        rel="noopener noreferrer"
-                        target="_blank"
-                    >Privacy Policy</a
-                    >
-                    and
-                    <a
-                        class="hover:text-primary-100"
-                        href="javascript:;"
-                        rel="noopener noreferrer"
-                        target="_blank"
-                    >Security Policy.</a
-                    >
+                 
                 </p>
             </div>
         </Card>

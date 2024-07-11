@@ -2,7 +2,9 @@
 @section('title')
     Posts
 @endsection
-{{--<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@editorjs/editorjs@latest/dist/editor.css">--}}
+@section('meta')
+    @include('frontend.partials.meta-headers')
+@endsection
 <style>
     :root {
         --section-spacing: 40px 0 0 0;
@@ -42,10 +44,10 @@
 
         </div>
         <div class=" w-[min(calc(100%_-_32px),_873px)]  mx-auto pt-8  md:pt-20  text-center">
-        <span class="inline-flex items-center justify-center gap-2 mb-2">
+        <span class="flex items-center flex-wrap justify-center gap-2 mb-2">
             @foreach ($post->postCategories as $postCategory)
                 <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
-                   class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm
+                   class="rounded-[30px] px-4 min-w-fit inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm
                 font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{
                 $postCategory->title }}</a>
             @endforeach
@@ -274,4 +276,27 @@
     @endif
 
 @endsection
+@if($seo->is_post_schema_enabled)
+    @php
+         $type = issetVal($seoMataHeaders["type"] ?? "");
+         $title = issetVal($seoMataHeaders["title"] ?? "");
+         $description = issetVal($seoMataHeaders["description"] ?? "");
+         $canonical_url = issetVal($seoMataHeaders["canonical_url"] ?? url()->current());
+    @endphp
+    @push('scripts')
+        <script type="application/ld+json">
+            {
+                "@context": "http://schema.org",
+                "@type": "{{ $type }}",
+        "name": "{{ $title }}",
+        "url": "{{ $canonical_url }}",
+        "description": "{{ $description }}",
+        "provider": {
+            "@type": "Organization",
+            "name": "{{ $title }}"
+        }
+    }
+        </script>
+    @endpush
+@endif
 @vite('resources/js/editor.js')

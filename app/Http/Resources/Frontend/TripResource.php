@@ -80,7 +80,7 @@ class TripResource extends JsonResource
             'dates'             => $pricing ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
                 ->setBufferTime($this->buffer_time)
                 ->setTripSlug($this->slug)
-                ->queryDomain($this->user_id)
+                ->queryDomain($this->agency_id)
                 ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
                 ->dates($this->id) : ''
         ];

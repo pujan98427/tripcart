@@ -142,7 +142,7 @@ const changeeGlobalSettingTab = (tab) => {
                 <AlignTopArrowSvg />
             </span>
 
-            <span class="pl-2 w-full">Scroll To Top</span>
+            <span class="pl-2 w-full">Scroll To Top </span>
             <span class="text-base-50 w-5">
                 <ChevronRightSvg />
             </span>
@@ -164,7 +164,7 @@ const changeeGlobalSettingTab = (tab) => {
                     <span class="pr-2">
                         <PaletteSvg />
                     </span>
-                    Color Setting</span
+                    Color Settings</span
                 >
             </li>
             <div class="border-b border-base-30"></div>
@@ -184,7 +184,7 @@ const changeeGlobalSettingTab = (tab) => {
                     <span class="pr-2">
                         <TypographySvg />
                     </span>
-                    Typography Setting</span
+                    Typography Settings</span
                 >
             </li>
             <div class="border-b border-base-30"></div>
@@ -225,7 +225,7 @@ const changeeGlobalSettingTab = (tab) => {
                     <span class="pr-2">
                         <AlignTopArrowSvg />
                     </span>
-                    Scroll To Top Setting</span
+                    Scroll To Top Settings</span
                 >
             </li>
             <ScrollToTopSetting

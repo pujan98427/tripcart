@@ -28,7 +28,7 @@ class EmailTemplateFormattingService
         if ($resource = $entry->resourceable_type::find($entry->resourceable_id)) {
             $user = User::select(['id', 'first_name', 'last_name', 'email', 'agency_id'])->where('id', $entry->user_id)->first();
 
-            if ($emailSequenceGlobal = EmailSequenceGlobal::whereUserId($user->id)->where('agency_id', $user->agency_id)->first()) {
+            if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', $user->agency_id)->first()) {
                 $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
             }else{
                 $globalEmailSequence = null;

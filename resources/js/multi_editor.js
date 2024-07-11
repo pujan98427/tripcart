@@ -48,22 +48,19 @@ function initializeEditors(editors) {
     const editorInstances = {};
 
     editors.forEach((editor, index) => {
-        editorInstances[`editor${index + 1}`] = initializeEditor(editor.editorId, editor.blocksId);
+        if (document.getElementById(editor.editorId) != null) {
+            editorInstances[`editor${index + 1}`] = initializeEditor(editor.editorId, editor.blocksId);
+        }
     });
 
     return editorInstances;
+}
+
+function sayHi() {
+    alert("Hi");
 }
 
 window.addEventListener("DOMContentLoaded", () => {
     const editors = window.editors || [];
     window.editorInstances = initializeEditors(editors);
 });
-
-//if you want to use the editor instances in your code, you can access them like this:
-// @push("scripts")
-// <script>
-// window.editors = [
-//     { editorId: "editorjs", blocksId: "blocks" },
-// ];
-// </script>
-// @endpush

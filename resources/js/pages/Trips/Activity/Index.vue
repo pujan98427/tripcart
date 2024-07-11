@@ -6,7 +6,6 @@ import Header from "@/components/Header.vue";
 import MultiDelete from "@/components/MultiDelete.vue";
 import Pagination from "@/components/Pagination.vue";
 import TableLoader from "@/components/TableLoader.vue";
-import EditorjsRender from "@/editorjs/EditorjsRender.vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
@@ -32,7 +31,7 @@ import RankSvg from "@/svgs/RankSvg.vue";
 import SearchField from "@/components/SearchField.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import { getAllActivities } from "@/services/activity";
-import EyeSvg from "@/svgs/EyeSvg.vue";
+import PreviewSvg from "@/svgs/PreviewSvg.vue";
 
 const toast = createToaster();
 const activities = ref<Array<any>>([]);
@@ -417,7 +416,7 @@ const saveNote = (note) => {
                                         <th
                                             class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
                                         >
-                                            Trip
+                                            Tours
                                         </th>
                                         <th
                                             class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
@@ -509,20 +508,7 @@ const saveNote = (note) => {
 
                                             <td class="px-6 py-4 text-sm text-base-70 w-[200px] md:w-[400px]" >
                                                 <span class="line-clamp-2">
-                                                    <editorjs-render
-                                                        v-if="
-                                                            activity.description &&
-                                                            activity.description
-                                                                .blocks &&
-                                                            activity.description
-                                                                .blocks.length >
-                                                                0
-                                                        "
-                                                        :blocks="[
-                                                            activity.description
-                                                                .blocks[0],
-                                                        ]"
-                                                    />
+                                                    {{ activity.description }}
                                                 </span>
                                             </td>
 
@@ -542,11 +528,11 @@ const saveNote = (note) => {
                                             >
                                                 <span class="space-x-4">
                                                     <a
-                                                    :href="`${authStore.user.agency_domain}/${seoData.activity ?? ''}/${activity.slug}`"
+                                                    :href="`${authStore.user.agency_domain}/${seoData.activity ?? ''}/${activity.slug}/`"
                                                     target="_blank"
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                                   >
-                                                        <EyeSvg />
+                                                        <PreviewSvg />
                                                         <span
                                                           class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                         >

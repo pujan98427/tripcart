@@ -90,7 +90,7 @@ class SetterService
         if ($extras) {
             $extraSlugs = array_column($extras, 'extra');
 
-            $persistedExtras = ExtraServiceItem::where('user_id', static::$userId)
+            $persistedExtras = ExtraServiceItem::where('agency_id', static::$agencyId)
                 ->whereIn('slug', $extraSlugs)
                 ->get(['id', 'slug'])
                 ->mapWithKeys(function ($e) {

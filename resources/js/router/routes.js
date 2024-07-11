@@ -288,16 +288,31 @@ let routes = [
         },
     },
     {
-        path: "/form-builder",
-        name: "form-builder",
-        component: importPageFromDir("FormBuilder", "Index"),
+        path: "/form/index",
+        name: "form",
+        component: importPageFromDir("Form", "Index"),
         meta: {
-            title: "FormBuilder",
+            title: "Form",
+        },
+    },
+    {
+        path: "/form/create",
+        name: "form-create",
+        component: importPageFromDir("Form", "Create"),
+        meta: {
+            title: "Form Create",
+        },
+    },{
+        path: "/form/:slug/edit",
+        name: "form-edit",
+        component: importPageFromDir("Form", "Create"),
+        meta: {
+            title: "Form Create",
         },
     },
     {
         path: "/:pathMatch(.*)*",
-        redirect: "/404",
+        redirect: "/not-found",
     },
     {
         name: "not-found",
@@ -307,10 +322,6 @@ let routes = [
             title: "404 - Not Found",
             auth: false,
         },
-    },
-    {
-        path: "/:pathMatch(.*)*",
-        redirect: "/404",
     },
     {
         name: "forbidden",

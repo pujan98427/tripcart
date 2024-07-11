@@ -41,6 +41,7 @@ class DatabaseSeeder extends Seeder
             CountriesTableSeeder::class,
             TimezonesTableSeeder::class,
             PaymentPlanSeeder::class,
+            PageTypeSeeder::class,
         ]);
     }
 }

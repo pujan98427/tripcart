@@ -14,11 +14,12 @@
         $robots = "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large";
     }
     // SEO meta tags
+    $type = issetVal($seoMataHeaders["type"] ?? "");
     $title = issetVal($seoMataHeaders["title"] ?? "");
     $nitroVerify = issetVal($seoMataHeaders["nitro_verify"] ?? "");
     $description = issetVal($seoMataHeaders["description"] ?? "");
     $keywords = issetVal($seoMataHeaders["keywords"] ?? $title);
-    $canonical_url = issetVal($seoMataHeaders["canonical_url"] ?? url()->current());
+    $canonical_url = issetVal($seoMataHeaders["canonical_url"] ?? url()->current()).'/';
     $published_time = issetVal($seoMataHeaders["published_time"] ?? "");
     $updated_time = issetVal($seoMataHeaders["updated_time"] ?? "");
     $modified_time = issetVal($seoMataHeaders["modified_time"] ?? "");
@@ -239,17 +240,3 @@
     <meta name="msapplication-TileImage" content="{{ $icon }}" />
     <meta property="msapplication-TileImage" content="{{ $icon }}" />
 @endif
-
-<script type="application/ld+json">
-    {
-        "@context": "http://schema.org",
-        "@type": "Trip",
-        "name": "{{ $title }}",
-        "url": "{{ $canonical_url }}",
-        "description": "{{ $description }}",
-        "provider": {
-            "@type": "Organization",
-            "name": "{{ $title }}"
-        }
-    }
-</script>

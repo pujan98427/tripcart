@@ -828,6 +828,15 @@ function updateAgeRange(count: string, index: number): void {
                                 <template v-slot:no-options>
                                     <span></span>
                                 </template>
+                                <template #search="{ attributes, events }">
+                                    <input
+                                        v-bind="attributes"
+                                        v-on="events"
+                                        placeholder="search"
+                                        class="vs__search !bg-white"
+
+                                    />
+                                </template>
                                 <template #list-footer>
                                     <div
                                         class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full"
