@@ -26,6 +26,24 @@ let routes = [
         },
     },
     {
+        path: "/forget-password",
+        name: "forget-password",
+        component: importPageFromDir("Auth", "ForgetPassword"),
+        meta: {
+            title: "Forget Password",
+            auth: false,
+        },
+    },
+    {
+        path: "/password-notification",
+        name: "password-notification",
+        component: importPageFromDir("Auth", "PasswordNotification"),
+        meta: {
+            title: "Password Reset Successful",
+            auth: false,
+        },
+    },
+    {
         path: "/verify-email",
         name: "verify-email",
         component: importPageFromDir("Auth", "VerifyEmail"),

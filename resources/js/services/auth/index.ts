@@ -37,6 +37,23 @@ export async function login(credentials) {
     });
 }
 
+export async function forgetpassword(credentials) {
+    await axios({
+        method: "GET",
+        headers: { "Content-Type": "application/json", Accept: "application/json", },
+        url: "/sanctum/csrf-cookie",
+        baseURL: "/",
+    });
+
+    return axios({
+        method: "post",
+        headers: { "Content-Type": "application/json", Accept: "application/json", },
+        url: "/forgot-password",
+        data: credentials,
+        baseURL: "/",
+    });
+}
+
 export async function sendVerificationEmail() {
     await axios.get("/sanctum/csrf-cookie");
     return axios({
