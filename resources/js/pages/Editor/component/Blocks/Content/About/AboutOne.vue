@@ -71,19 +71,20 @@ watch(props, () => {
                 </div>
             </figure>
             <div class="flex-1">
-                <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3]">
-                    {{props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value ? props.layout_settings[3].value : "Unleashing the Power of Your Wanderlust"}}
+                <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3]" v-if="props.layout_settings &&
+                        props.layout_settings[3] &&
+                        props.layout_settings[3].value">
+                    {{props.layout_settings[3].value}}
                 </h2>
                 <div class="space-y-6 mt-6  text-[clamp(16px,5vw,_var(--descriptionFontSize))]">
                     <p v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value">{{props.layout_settings[4].value}}</p>
-                    <div v-else>
-                        <p>Welcome to Travel Engine, where every journey is an exploration of passion, discovery, and the boundless beauty our world has to offer. Established with the vision of simplifying travel, we are not just a travel agency; we are your ultimate partner in crafting unforgettable experiences.</p>
-                        <p>Welcome to Travel Engine, where every journey is an exploration of passion, discovery, and the boundless beauty our world has to offer. Established with the vision of simplifying travel, we are not just a travel agency; we are your ultimate partner in crafting unforgettable experiences.</p>
-                    </div>
                 </div>
                 <a
                     :href="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].value ? props.layout_settings[6].value : '#'"
                     class="inline-block group rounded-lg mt-10 py-3.5 px-6"
+                    v-if="props.layout_settings &&
+                        props.layout_settings[5] &&
+                        props.layout_settings[5].value"
                     :class="
                             props.style_settings &&
                             props.style_settings[1] &&

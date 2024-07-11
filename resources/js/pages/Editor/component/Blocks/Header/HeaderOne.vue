@@ -143,7 +143,7 @@ watch( props, () => {
             </div>
         </div>
     </header>
-    <StickyHeader v-if="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].value && props.layout_settings[8].value ==true ">
+    <StickyHeader v-if="props.layout_settings && props.layout_settings[8] && props.layout_settings[8].value && props.layout_settings[8].value ==true "  >
         <div class="flex lg:flex-1" v-if=" (props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value) || (props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value)|| (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value)">
             <SiteTitle
                 :site_logo="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options && props.layout_settings[0].options.image && props.layout_settings[0].options.image.value ?props.layout_settings[0].options.image.value.path:null"
@@ -157,55 +157,10 @@ watch( props, () => {
         </div>
         <Navigation
             :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
+            :stickyMenu="true"
         />
     </StickyHeader>
 </template>
 <style scoped>
-.has-children:hover > .sub-menu {
-    opacity: 1;
-    visibility: visible;
-}
-
-.desktop-menu ul ul {
-    left: 100%;
-    right: auto;
-    top: 0;
-}
-
-.mobile-menu,
-.mobile-menu ul {
-    list-style: none;
-    display: flex;
-    flex-direction: column;
-    overflow: hidden;
-}
-
-.mobile-menu ul {
-    margin-left: 15px;
-    transition: max-height 0.3s ease-in-out;
-}
-
-.mobile-menu ul ul {
-    margin-left: 15px;
-    transition: max-height 0.3s ease-in-out;
-}
-
-.mobile-menu li ul {
-    max-height: 0 !important;
-    transition: max-height 0.5s ease-in-out;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-}
-
-.mobile-menu ul ul ul {
-    margin-left: 15px;
-    transition: max-height 0.3s ease-out;
-}
-
-.mobile-menu .sub-menu.show-list {
-    max-height: 500px !important;
-    transition: max-height 0.5s ease-in-out;
-    animation-iteration-count: infinite;
-    animation-direction: alternate;
-}
+@import url("./HeaderSass/header.scss");
 </style>

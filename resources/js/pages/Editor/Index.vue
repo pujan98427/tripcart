@@ -93,14 +93,14 @@ import Modal from "@/components/Modal.vue";
 import ScrollToTop from "./component/ScrollToTop/Index.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types.ts";
-
+import { useEventBus } from '@/eventBus';
 import TemplateLibrary from "./component/template-library/TemplateLibrary.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import EditorSelection from "@/pages/Editor/component/Selection/EditorSelection.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import { useAccountStore } from "@/store/account.store.ts";
 import { useAuthStore } from "@/store/useAuthStore.ts";
-
+const { emitEvent } = useEventBus();
 const builderStore = useBuilderStore();
 const accountStore = useAccountStore();
 const authStore = useAuthStore();
@@ -130,6 +130,8 @@ const isFieldSet = ref(false);
 
 function handleCustomizer() {
     toggleCustomizer.value = !toggleCustomizer.value;
+    emitEvent('sideBarToggler', toggleCustomizer.value );
+
 }
 
 function handleCustomizerForBlockLayout(blockLayout, index) {

@@ -6,14 +6,18 @@
 
 <div class="m-[var(--section-spacing)] relative activity-section">
     <div class="container-1320 mx-auto">
-        <h2 class="text-center text-6xl">
-            {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"Most Popular Activities" }}
-        </h2>
-        <p
-            class="mt-2 md:mt-4 text-center lg:text-xl font-medium"
-        >
-            {{ $layout_settings && $layout_settings[2] && $layout_settings[2]->value?$layout_settings[2]->value:"Find and book a great experience." }}
-        </p>
+        @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
+            <h2 class="text-center text-6xl">
+                {{ $layout_settings[1]->value }}
+            </h2>
+        @endif
+        @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
+            <p
+                class="mt-2 md:mt-4 text-center lg:text-xl font-medium"
+            >
+                {{ $layout_settings[2]->value }}
+            </p>
+        @endif
     </div>
     <div
         class="container-1320 mx-auto flex items-center justify-center flex-wrap gap-5 md:gap-[22px] mt-8 md:mt-14"
@@ -52,9 +56,11 @@
         @endforeach
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
-        <x-button link="true" href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class="inline-block relative w-full overflow-hidden py-3.5 px-6">
-            {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:"View All Activites" }}
-        </x-button>
+        @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+            <x-button link="true" href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class="inline-block relative w-full overflow-hidden py-3.5 px-6">
+                {{ $layout_settings[4]->value }}
+            </x-button>
+        @endif
 
     </div>
 </div>

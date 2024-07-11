@@ -1,12 +1,19 @@
 <script setup>
 import { ref, onMounted, onUnmounted, watch } from "vue";
+import { useEventBus } from "@/eventBus";
 
 let isSticky = ref(false);
 let header = ref(null);
-
+const { onEvent, offEvent } = useEventBus();
+const BarToggler = ref(true);
 onMounted(() => {
     header.value = document.querySelector(".site-header");
+     onEvent("sideBarToggler", (data) => {
+        BarToggler.value = data
+    });
+ 
 });
+
 
 watch(
     () => header.value,
@@ -37,7 +44,8 @@ watch(
     >
         <template v-if="isSticky">
             <div
-                class="bg-white top-[79px] left-[321px] right-0 shadow-4 fixed z-[9999] transition-all"
+                class="bg-white top-[79px] right-0 shadow-4 fixed z-[9999] transition-all"
+                :class="BarToggler? 'left-[321px]':'left-0'"
             >
                 <div class="container-1320 mx-auto">
                     <nav
