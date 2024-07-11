@@ -169,14 +169,17 @@ class CustomFormService
         return $customFormFields;
     }
 
-    public function decodeDescription($description, $agencyId = null)
+    public function decodeDescription($description, $agencyId = null, $renderForFrontend = false)
     {
         $description = json_decode($description);
+        if (!is_object($description) || empty((array)$description)) {
+            return $description;
+        }
 
-        $blocks              = collect($description->blocks)->each(function ($block) use ($agencyId) {
+        $blocks              = collect($description->blocks)->each(function ($block) use ($agencyId, $renderForFrontend) {
             if ($block->type === "customForm") {
                 $customFormFields  = $this->customFormFields("id", $block->data?->customFormId, $agencyId);
-                $block->data->html = view("fields", compact('customFormFields'))->render();
+                $block->data->html = view("fields", compact('customFormFields', 'renderForFrontend'))->render();
             }
             return $block;
         });

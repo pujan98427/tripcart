@@ -182,9 +182,9 @@ class PageController extends Controller
 
     public function getCustomForm(Request $request, CustomFormService $customFormService)
     {
-        $customFormFields = $customFormService->customFormFields("slug", $request->slug);
-
-        $view = view("fields", compact('customFormFields'))->render();
+        $customFormFields  = $customFormService->customFormFields("slug", $request->slug);
+        $renderForFrontend = false;
+        $view              = view("fields", compact('customFormFields', 'renderForFrontend'))->render();
         return ApiResponse::success([
             'customFormHtml' => $view,
             'customFormId'   => $customFormFields->first()->id,

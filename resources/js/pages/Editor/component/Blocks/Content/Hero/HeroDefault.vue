@@ -246,7 +246,7 @@ const overlayComputed = computed(() => {
                             />
                         </svg>
                     </span>
-                    <select id="" class="w-full sass-ui openInput pl-2" name="">
+                    <select id="" class="w-full sass-ui openInput pl-2 opacity-100" disabled name="">
                         <option>Destinations</option>
                         <option>Nepal</option>
                         <option>Illam</option>
@@ -270,7 +270,7 @@ const overlayComputed = computed(() => {
                             />
                         </svg>
                     </span>
-                    <select id="" class="w-full sass-ui openInput pl-2" name="">
+                    <select id="" class="w-full sass-ui openInput pl-2 opacity-100" disabled name="">
                         <option>Activities</option>
                         <option>Hiking</option>
                         <option>Skiing</option>
@@ -297,7 +297,7 @@ const overlayComputed = computed(() => {
                             />
                         </svg>
                     </span>
-                    <select id="" class="w-full sass-ui openInput pl-2" name="">
+                    <select id="" class="w-full sass-ui openInput pl-2 opacity-100" disabled name="">
                         <option>Budget</option>
                         <option>Hiking</option>
                         <option>Skiing</option>
@@ -326,7 +326,7 @@ const overlayComputed = computed(() => {
                     </span>
                     <select
                         id=""
-                        class="w-full sass-ui outline-none border-0 openInput pl-2"
+                        class="w-full sass-ui outline-none border-0 openInput pl-2 opacity-100" disabled
                         name=""
                     >
                         <option>Duration</option>
