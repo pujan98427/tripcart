@@ -1,8 +1,8 @@
 <div>
     <div class="flex items-center justify-between mb-10">
-        <h2 class="text-5xl ">{{ $tripItineraryTitle }}</h2>
+        <h2 class="text-5xl itinerary-title ">{{ $tripItineraryTitle }}</h2>
         <div class="flex items-center gap-2">
-            <span class="[rgb(var(--base-color-80))] text-sm font-medium whitespace-nowrap">Expand all</span>
+            <span class="[rgb(var(--base-color-80))] expand-btn text-sm font-medium whitespace-nowrap">Expand all</span>
             <livewire:switch-toggle :component="'itinerary'"/>
         </div>
     </div>
