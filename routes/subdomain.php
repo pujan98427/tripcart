@@ -28,7 +28,7 @@ Route::group(['middleware' => ['sub-domain', 'redirection']], function () {
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
     Route::post('/checkout', [CheckoutController::class, 'store']);
-
+    Route::post("/page-form", [PageController::class, 'pageForm'])->name('page.form');
     Route::prefix('payments')->group(function () {
         Route::get('success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success');
         Route::get('cancel/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.cancel');

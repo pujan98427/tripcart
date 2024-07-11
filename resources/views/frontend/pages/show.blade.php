@@ -94,17 +94,42 @@
 
         </div>
     --}}
+
+        <div id="toast-body" class="fixed bottom-32 transition-transform duration-300 ease-in-out    " >
+           <div class="rounded py-2 px-5 text-white text-sm bg-green-500 ">
+               <p id="toast-message"></p>
+           </div>
+
+        </div>
+
     <div
         class="w-[min(calc(100%_-_32px),_873px)] mx-auto mt-8 md:mt-16 editor-content text-lg"
     >
+
         {{-- @include('frontend.partials.editor_content', ['editorData' => $page->blocks]) --}}
         <div id="editorjs"></div>
         <textarea type="hidden" id="blocks" name="blocks" hidden>
-{{ old("blocks", $page->description ?? "") }}</textarea
+        {{ old("blocks", $page->description ?? "") }}</textarea
         >
-
         {{-- <editor-js-read-only :editor-data="{{ json_encode($page->blocks) }}"></editor-js-read-only> --}}
     </div>
 @endsection
+@push('scripts')
+<script>
+    function showToast(message) {
+        const toastBody = document.getElementById('toast-body');
+        const toastMessage = document.getElementById('toast-message');
+        toastMessage.textContent = message;
+        toastBody.classList.add ('right-10');
 
+        // Hide the toast after 3 seconds
+        setTimeout(() => {
+            toastBody.classList.add ('right-full');
+        }, 10000);
+    }
+@if(session('message'))
+    showToast('{{ session('message') }}');
+@endif
+</script>
+@endpush
 @vite("resources/js/editor.js")
