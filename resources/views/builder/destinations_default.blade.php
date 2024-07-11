@@ -49,7 +49,8 @@
                         class="pb-8 rounded-b-lg pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]"
                     >
                         <div
-                            class="group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out"
+                            class="group-hover:translate-y-0  duration-300 transition-all ease-in-out"
+                              :class="$layout_settings && $layout_settings[4] && $layout_settings[4]->value?'translate-y-[64px]':''"
                         >
                             <h3 class="text-2xl text-white">
                                 <a class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link" href="{{ $url }}"> {{ $destination->name }} </a>
@@ -59,15 +60,17 @@
                                 {{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }} tours
                             </p>
                         </div>
+                        @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                         <div
                             class="relative mt-4 translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
                         >
-                            @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+                            
                                 <x-button link="true" href="{{ $url }}"   class="inline-block py-[7px] px-6">
                                     {{ $layout_settings[4]->value }}
                                 </x-button>
-                            @endif
+                            
                         </div>
+                        @endif
                     </div>
                 </div>
             </div>

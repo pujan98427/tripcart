@@ -196,7 +196,7 @@ const getPostsData = async () => {
             </div>
         </template>
         <template v-else>
-            <div class="" v-if="postsData.length > 1">
+            <div class="" v-if="postsData.length > 0">
                     <div class=" " >
                         <figure class="relative">
                             <img :src="postsData[0].featured_image" v-if="postsData[0].featured_image" class="rounded-2xl" alt="" srcset="">
