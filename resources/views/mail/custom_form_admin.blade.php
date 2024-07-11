@@ -19,7 +19,7 @@
                                     <strong>
                                         {{ $key }}:
                                     </strong>
-                                    {{ $value }}
+                                    {{ is_array($value) ? implode(", ", $value) :  $value }}
                                 </div>
                             @endif
                         @endforeach
