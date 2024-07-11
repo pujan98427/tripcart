@@ -100,7 +100,7 @@
                 </div>
 
                 <div class="flex-[0_0_380px] hidden lg:block ">
-                    <div class="sticky top-0">
+                    <div class="sticky top-12">
                         <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency" :highlight="$highlight"
                                                       :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
                                                       :index=2 />
