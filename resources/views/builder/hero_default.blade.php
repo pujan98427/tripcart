@@ -201,7 +201,7 @@
                     <div
                         x-data="{
                             open: false,
-                            selected: 'Destinations', // Placeholder for the selected value
+                            selected: 'Destinations', 
                             toggle() {
                                 if (this.open) {
                                     return this.close()
@@ -261,7 +261,7 @@
                             x-on:click.outside="close($refs.button)"
                             :id="$id('destination-button')"
                             style="display: none"
-                            class="absolute left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[9999]"
+                            class="absolute left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
                         >
                             {{-- <option disabled selected>Activities</option> --}}
                             @foreach ($userDestinations as $destinations)
@@ -317,7 +317,7 @@
                     <div
                         x-data="{
                             open: false,
-                            selected: 'Activities', // Placeholder for the selected value
+                            selected: 'Activities', 
                             toggle() {
                                 if (this.open) {
                                     return this.close()
@@ -377,7 +377,7 @@
                             x-on:click.outside="close($refs.button)"
                             :id="$id('activities-button')"
                             style="display: none"
-                            class="absolute left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[9999]"
+                            class="absolute left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
                         >
                             {{-- <option disabled selected>Activities</option> --}}
                             @foreach ($userActivities as $activity)
@@ -420,7 +420,7 @@
                     <div
                         x-data="{
                             open: false,
-                            selected: 'Budget', // Placeholder for the selected value
+                            selected: 'Budget', 
                             toggle() {
                                 if (this.open) {
                                     return this.close()
@@ -480,7 +480,7 @@
                             x-on:click.outside="close($refs.button)"
                             :id="$id('price-button')"
                             style="display: none"
-                            class="absolute left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[9999]"
+                            class="absolute left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
                         >
                             <li
                                 x-on:click="select('Below $200', '[0,200]')"
@@ -522,7 +522,7 @@
                     <div
                         x-data="{
                             open: false,
-                            selected: 'Duration', // Placeholder for the selected value
+                            selected: 'Duration', 
                             toggle() {
                                 if (this.open) {
                                     return this.close()
@@ -587,7 +587,7 @@
                             x-on:click.outside="close($refs.button)"
                             :id="$id('dropdown-button')"
                             style="display: none"
-                            class="absolute left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[9999]"
+                            class="absolute left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
                         >
                             <li
                                 x-on:click="select('2 Days', '[0,2]')"

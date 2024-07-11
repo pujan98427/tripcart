@@ -586,7 +586,7 @@ class BlockSeeder extends Seeder
                                         "type"=>"icon_selector",
                                         "name"=>"feature_icon",
                                         "text" => "Icon",
-                                        "value" => null,
+                                        "value" => 'plane-up',
                                         "classes"=>'my-2',
                                     ],
                                     [
@@ -617,7 +617,7 @@ class BlockSeeder extends Seeder
                                         "type"=>"icon_selector",
                                         "name"=>"feature_icon",
                                         "text" => "Icon",
-                                        "value" => null,
+                                        "value" => 'plane-up',
                                         "classes"=>'my-2',
                                     ],
                                     [
@@ -648,7 +648,7 @@ class BlockSeeder extends Seeder
                                         "type"=>"icon_selector",
                                         "name"=>"feature_icon",
                                         "text" => "Icon",
-                                        "value" => null,
+                                        "value" => 'plane-up',
                                         "classes"=>'my-2',
                                     ],
                                     [
