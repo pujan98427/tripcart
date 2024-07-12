@@ -28,13 +28,13 @@
                     <div class="mt-4">
                         Thank you for choosing  {{ config('app.name') ?? 'TripCart' }}. We look forward to helping you create and manage your professional travel booking website.
                     </div>
-                </div>
-                <div class="mt-8">
-                    Best regards,
-                    <br />
-                    <strong>
-                        {{ config('app.name') ?? 'TripCart' }}
-                    </strong>
+                    <div class="mt-8">
+                        Best regards,
+                        <br />
+                        <strong>
+                            {{ config('app.name') ?? 'TripCart' }}
+                        </strong>
+                    </div>
                 </div>
             </td>
         </tr>
