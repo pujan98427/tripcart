@@ -15,7 +15,7 @@
         <figure class="basis-7">
             @if ($svgIcon)
                 <a
-                    class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                    class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] social-icons"
                     href="{{ $social_icon_urls->$social_icon->value }}"
                     target="_blank"
                     aria-label="{{ $social_icon }}"

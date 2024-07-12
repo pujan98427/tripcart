@@ -1,6 +1,6 @@
 <div>
     <div
-        class="bg-[rgb(var(--bg-color))] text-center md:text-left py-6 px-4 text-[rgb(var(--footer-text-color))]"
+        class="bg-[rgb(var(--bg-color))] text-center md:text-left py-6 footer-section px-4 text-[rgb(var(--footer-text-color))]"
         style="
             --bg-color: {{ $backgroundColor }};
             --footer-text-color: {{ $textColor }};
@@ -9,14 +9,14 @@
         <div
             class="flex container-1320 mx-auto md:items-center gap-4 flex-wrap {{ $showPaymentGateways && $copyrightMessage ? "flex-col md:flex-row flex-wrap md:flex-nowrap md:justify-between" : "md:justify-center" }}"
         >
-            <p class="footer-credit">{{ $copyrightMessage }}</p>
+            <p class="footer-credit copyright-msg">{{ $copyrightMessage }}</p>
             @if ($showPaymentGateways)
                 <div
-                    class="payment-support inline-flex items-center gap-4 justify-center font-semibold"
-                >
+                    class="payment-support inline-flex items-center gap-4 justify-center font-semibold payment-gateways"
+                
                     <span class="">We Accept:</span>
                     @foreach ($paymentGateways as $gateway)
-                        <figure class="">
+                        <figure class="payment-thumbnail">
                             <img
                                 src="{{ asset($gateway->icon) }}"
                                 alt="{{ $gateway->name }}"

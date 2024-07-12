@@ -10,10 +10,10 @@
    </style>
 @endif
 
-<div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative">
+<div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative partner-section">
     <div class=" container-1320 mx-auto">
         @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
-            <h2 class=" text-center   relative before:content-[''] before:absolute before:top-[50%] before:-translate-y-[50%] before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:z-[0]">
+            <h2 class=" text-center   relative before:content-[''] before:absolute before:top-[50%] before:-translate-y-[50%] before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:z-[0] section-title">
                 <span class="bg-[rgb(var(--white-color))] relative text-[clamp(16px,5vw,_var(--titleFontSize))]  inline-block px-6">
                     {{ $layout_settings[0]->value }}
                 </span>
@@ -24,14 +24,14 @@
                 @foreach ($layout_settings[1]->features as $brand)
                     <div class="basis-[245px]">
                         @if ($brand[0] && $brand[0]->value)
-                            <figure class="">
+                            <figure class="thumbnail">
                                 <a href="{{ $brand[2]->value? :'#'}}" target="_blank">
                                     <img src="{{ $brand[0]->value->path }}"
                                         class="" alt="{{ $brand[1]->value }}" srcset="">
                                 </a>
                             </figure>
                         @else
-                            <figure class="w-full h-full min-h-[187px]">
+                            <figure class="w-full h-full min-h-[187px] fallback-img">
                                 <div class="rounded-lg w-full bg-[rgba(var(--primary-color-100),0.2)] h-full md:aspect-square"></div>
                             </figure>
                         @endif
@@ -42,7 +42,7 @@
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 md:gap-[22px] mt-8 ">
                 @for ($i = 0; $i < 6; $i++)
                     <div>
-                        <figure class="w-full h-full min-h-[187px]">
+                        <figure class="w-full h-full min-h-[187px] fallback-img">
                             <div class="rounded-lg w-full bg-[rgba(var(--primary-color-100),0.2)] h-full md:aspect-square"></div>
                         </figure>
                     </div>
