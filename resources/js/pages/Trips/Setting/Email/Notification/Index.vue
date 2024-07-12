@@ -239,7 +239,7 @@ const deleteEmail = async () => {
                             class="min-w-[250px] right-0 z-10"
                             @outside="outsideClicked"
                         >
-                            <div class="-my-3">
+                            <div class="-mt-3 -mb-4">
                                 <div class="">
                                     <button
                                         class="px-3 py-2.5 cursor-pointer w-full text-left   flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
@@ -438,7 +438,7 @@ const deleteEmail = async () => {
                         >Copied</span
                         >
                         <select
-                            class="sass-ui !bg-base-20   inline-block py-1.5  text-sm rounded-lg  px-4 font-semibold text-base-400 "
+                            class="sass-ui !bg-base-20 min-w-[210px]  inline-block py-1.5  text-sm rounded-lg  px-4 font-semibold text-base-400 "
                             @change="
                                 addSmartTagQuill(
                                     (
