@@ -65,7 +65,7 @@ class PageController extends Controller
             ->where('agency_id', userAgency('id'))
             ->first();
 
-        $page->description = $customFormService->decodeDescription($page->description);
+        $page->description = $customFormService->decodeDescription(data_get($page, 'description'));
         return ApiResponse::success([
             'page'       => new PageResource($page),
             'parentSlug' => $page->parent?->slug,
