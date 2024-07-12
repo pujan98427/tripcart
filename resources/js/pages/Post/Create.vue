@@ -36,6 +36,7 @@ const accountStore = useAccountStore();
 const authStore = useAuthStore();
 const postSeo = ref(false);
 const showTempPreviewLink = ref(false);
+const tempPreviewMessage = ref("");
 let seoSocialType = ref(null);
 
 const ErrorModal = ref(false);
@@ -235,7 +236,12 @@ const createPost = async (): void => {
     }
     formData.value.gallery_id = selectedImage.value?.id ?? "";
     const response = await savePost({ ...formData.value });
-    toast.success("Created successfully");
+    // toast.success("Created successfully");
+    showTempPreviewLink.value = true;
+    tempPreviewMessage.value = "Post created.";
+    setTimeout(() => {
+      showTempPreviewLink.value = false;
+    }, 10000);
     router.push({
       name: "update-post",
       params: { slug: formData.value.slug }
@@ -274,6 +280,7 @@ const updatePost = async () => {
     slug.value = formData.value.slug;
     fetchPost(slug.value);
     // formData.value.description = JSON.parse(formData.value.description);
+    tempPreviewMessage.value = "Post updated.";
     showTempPreviewLink.value = true;
     setTimeout(() => {
       showTempPreviewLink.value = false;
@@ -583,7 +590,7 @@ function closeModal2() {
           v-if="showTempPreviewLink"
         >
           <p class="inline-flex items-center">
-            Post updated.
+            {{ tempPreviewMessage }}
             <a
               :href="postUrl"
               class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"

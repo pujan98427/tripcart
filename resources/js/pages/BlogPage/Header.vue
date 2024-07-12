@@ -20,6 +20,7 @@ import { deleteBlogPage } from "@/services/page";
 import { usePageStore } from "@/store/page.store.ts";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types.ts";
+import { deleteSinglePost } from "@/services/post";
 
 const toast = createToaster();
 const router = useRouter();
@@ -50,9 +51,15 @@ const toggleDeleteModal = (slug: string): void => {
 const cancelDelete = (): void => {
     showDeleteModal.value = false;
 };
-const confirmDelete = (): void => {
+const confirmDelete = async() => {
     showDeleteModal.value = false;
-    store.dispatchDeletePage(deleteSlug.value);
+    try {
+      const response = await store.dispatchDeletePage(deleteSlug.value);;
+      toast.success("Deleted successfully");
+      await router.push({ name: "blog-page" });
+    }catch (error) {
+      toast.error(error.response.data.message);
+    }
 };
 
 const deletePage = async (slug: string): void => {

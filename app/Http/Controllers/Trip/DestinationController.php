@@ -32,27 +32,8 @@ class DestinationController extends Controller
 
     public function store(DestinationRequest $request): JsonResponse
     {
-        $agency = userAgency();
         $validatedData = $request->validated();
         $validatedData['user_id'] = auth()->id();
-        if (!$request->filled('slug')) {
-            $validatedData['slug'] = Str::slugify(TripDestination::class, $validatedData['name']);
-        }
-//        $validatedData['slug'] = Str::slugify(TripDestination::class, $validatedData['name']);
-
-        if ($request->has('slug')) {
-            $userDestinationSlugs = TripDestination::where('agency_id', $agency->id)->pluck('slug')->toArray();
-            if (in_array($request->slug, $userDestinationSlugs, true)) {
-                return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
-            } else{
-                $validatedData['slug'] = $request->slug;
-            }
-        }
-        if ($request->filled('parent_id')) {
-            $parentDestination = TripDestination::where('name', $request->parent_id)->where('agency_id', $agency->id)->first()->id;
-
-            $validatedData['parent_id'] = $parentDestination;
-        }
 
         $destination = userAgency()?->destinations()->create($validatedData);
 
@@ -84,18 +65,6 @@ class DestinationController extends Controller
         $validatedData = $request->validated();
         $validatedData['agency_id'] = $agency->id;
         $destination = TripDestination::whereSlug($slug)->where('agency_id', $agency->id)->first();
-
-        $userDestinationSlugs = TripDestination::where('agency_id', $agency->id)->whereNot('id', $destination->id)->pluck('slug')->toArray();
-        if (in_array($request->slug, $userDestinationSlugs, true)) {
-            return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple destinations']]], 422);
-        }
-
-        $validatedData['parent_id'] = null;
-
-        if ($request->filled('parent_id')) {
-            $parentDestination = TripDestination::where('name', $request->parent_id)->where('agency_id', $agency->id)->first();
-            $validatedData['parent_id'] = $parentDestination->id;
-        }
 
         if ($request->has('previous_image_id')) {
             GalleryService::removeGalleryAssociations($request->previous_image_id, $destination->id, TripDestination::class);

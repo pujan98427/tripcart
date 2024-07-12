@@ -223,6 +223,6 @@ class PageController extends Controller
         } catch (\Exception $exception) {
             Log::channel('mail')->error($exception);
         }
-        return back()->with('message', $customFormSetting->confirmation_message);
+        return back()->with('message', $customFormSetting->confirmation_message ?? "Submitted Successfully!");
     }
 }

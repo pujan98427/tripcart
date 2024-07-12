@@ -15,6 +15,7 @@
                     @if(in_array($field->type, ['text', 'email', 'number', 'phone']))
                         <input type="{{ $field->type }}"
                                value="{{ old($field->slug) }}"
+                               placeholder="{{ $field->placeholder }}"
                                class="w-full mt-2 rounded-lg  shadow-1 h-11 border border-base-30 text-base-100 placeholder-base-40 text-sm py-2.5 px-4" name="{{ $field->slug }}"/>
                     @endif
                     @if($field->type === 'textarea')

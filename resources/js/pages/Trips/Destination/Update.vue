@@ -65,6 +65,7 @@ interface ValidationErrorsInterface {
     slug: Array<string>;
     description: Array<string>;
     images: Array<string>;
+    parent_id: Array<string>;
 }
 
 const validationErrors = ref<ValidationErrorsInterface>({
@@ -73,6 +74,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
     slug: [],
     description: [],
     images: [],
+    parent_id: [],
 });
 
 onMounted(() => {
@@ -97,7 +99,7 @@ const fetchParentDestinations = async () => {
     try {
         const response = await getParentDestination();
         let destinations = response.data.data.destinations.filter((item) => item.slug !== routeSlug.value);
-        parentDestinations.value = destinations.map((_destination) => _destination.label);
+        parentDestinations.value = destinations;
     } catch (error) {
         toast.error(error.response.data.message);
     }
@@ -145,6 +147,14 @@ const updateDestination = async () => {
         }
 
         const response = await patchDestination(routeSlug.value, form);
+        validationErrors.value = {
+          name: [],
+          is_active: [],
+          description: [],
+          slug: [],
+          images: [],
+          parent_id: [],
+        };
         toast.success("Updated successfully");
     } catch (error) {
         validationErrors.value = error.response?.data?.errors;
@@ -272,7 +282,7 @@ const updateSlug = (slug: string) => {
                                                 Select Parent
                                             </label>
                                         </div>
-                                        <div class="flex items-center gap-1.5 flex-1">
+                                        <div class="flex-1">
                                             <v-select
                                                 :disabled="formData.children.length"
                                                 v-model="formData.parent_id"
@@ -280,13 +290,16 @@ const updateSlug = (slug: string) => {
                                                 class="w-full text-sm"
                                                 clearable
                                                 :placeholder="formData.children.length ? 'Parent Destination' : 'Select Parent Destination'"
+                                                :reduce="parent_destination => parent_destination.id">
                                                 selectOnTab>
                                                 <template v-slot:no-options>
                                                     <span></span>
                                                 </template>
                                             </v-select>
+                                          <ValidationError :errors="validationErrors.parent_id" />
                                         </div>
                                     </div>
+
 
                                     <div class="">
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">
