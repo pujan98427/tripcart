@@ -38,7 +38,9 @@
         <div class="absolute inset-0">
             @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value == "video")
                 @if ($layout_settings[0]->options->video->value)
-                    <div class="h-full w-full object-cover object-center hero-video-wrapper">
+                    <div
+                        class="h-full w-full object-cover object-center hero-video-wrapper"
+                    >
                         @php
                             $iframe = $layout_settings[0]->options->video->value;
                             $explode_string = explode("src", $iframe);
@@ -63,7 +65,9 @@
                         {!! $final_iframe !!}
                     </div>
                 @else
-                    <div class="h-full hero-image-wrapper w-full object-cover object-center">
+                    <div
+                        class="h-full hero-image-wrapper w-full object-cover object-center"
+                    >
                         <img
                             src="/images/static/hero_bg.jpg"
                             alt="excurlo static hero banner image"
@@ -129,7 +133,7 @@
 
                     @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
                         <p
-                            class=" description text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white"
+                            class="description text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white"
                         >
                             {{ $layout_settings[2]->value }}
                         </p>
@@ -178,7 +182,7 @@
                     <div
                         x-data="{
                             open: false,
-                            selected: 'Destinations', 
+                            selected: 'Destinations',
                             toggle() {
                                 if (this.open) {
                                     return this.close()
@@ -205,7 +209,7 @@
                         x-on:keydown.escape.prevent.stop="close($refs.button)"
                         x-on:focusin.window="! $refs.panel.contains($event.target) && close()"
                         x-id="['destination-button']"
-                        class="relative w-full "
+                        class="relative w-full"
                     >
                         <!-- Button and rest of the component... -->
                         <button
@@ -294,7 +298,7 @@
                     <div
                         x-data="{
                             open: false,
-                            selected: 'Activities', 
+                            selected: 'Activities',
                             toggle() {
                                 if (this.open) {
                                     return this.close()
@@ -397,7 +401,7 @@
                     <div
                         x-data="{
                             open: false,
-                            selected: 'Budget', 
+                            selected: 'Budget',
                             toggle() {
                                 if (this.open) {
                                     return this.close()
@@ -476,7 +480,7 @@
                     </div>
                 </div>
                 <div
-                    class="flex  search-item items-center flex-1 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3"
+                    class="flex search-item items-center flex-1 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3"
                 >
                     <span class="inline-block pr-2">
                         <svg
@@ -496,105 +500,117 @@
                         </svg>
                     </span>
 
-                    <div
+                    <x-select
+                        @selected.window="handleSelectedEvent($event, 'select1')"
+                        :options="['2 Days' => '[0,2]', '6 Days' => '[0,6]', '8 Days' => '[0,8]', '10 Days' => '[0,10]']"
+                    />
+                    <x-select
+                        @selected.window="handleSelectedEvent($event, 'select2')"
+                        :options="['2 Days' => '[0,2]', '6 Days' => '[0,6]', '8 Days' => '[0,8]', '10 Days' => '[0,10]']"
+                    />
+
+                    {{--
+                        <div
                         x-data="{
-                            open: false,
-                            selected: 'Duration', 
-                            toggle() {
-                                if (this.open) {
-                                    return this.close()
-                                }
-
-                                this.$refs.button.focus()
-
-                                this.open = true
-                            },
-                            close(focusAfter) {
-                                if (! this.open) return
-
-                                this.open = false
-
-                                focusAfter && focusAfter.focus()
-                            },
-                            select(option, value) {
-                                this.selected = option
-                                this.close()
-                                console.log('Selected value:', value)
-                                // Mimic an event object and call setDuration
-                                const event = { target: { value: value } }
-                                setDuration(event)
-                            },
+                        open: false,
+                        selected: 'Duration',
+                        toggle() {
+                        if (this.open) {
+                        return this.close()
+                        }
+                        
+                        this.$refs.button.focus()
+                        
+                        this.open = true
+                        },
+                        close(focusAfter) {
+                        if (! this.open) return
+                        
+                        this.open = false
+                        
+                        focusAfter && focusAfter.focus()
+                        },
+                        select(option, value) {
+                        this.selected = option
+                        this.close()
+                        console.log('Selected value:', value)
+                        // Mimic an event object and call setDuration
+                        const event = { target: { value: value } }
+                        setDuration(event)
+                        },
                         }"
                         x-on:keydown.escape.prevent.stop="close($refs.button)"
                         x-on:focusin.window="! $refs.panel.contains($event.target) && close()"
                         x-id="['dropdown-button']"
                         class="relative w-full"
-                    >
+                        >
                         <!-- Button and rest of the component... -->
                         <button
-                            x-ref="button"
-                            x-on:click="toggle()"
-                            :aria-expanded="open.toString()"
-                            :aria-controls="$id('dropdown-button')"
-                            type="button"
-                            class="flex items-center justify-between font-normal gap-2 bg-white py-2.5 w-full"
+                        x-ref="button"
+                        x-on:click="toggle()"
+                        :aria-expanded="open.toString()"
+                        :aria-controls="$id('dropdown-button')"
+                        type="button"
+                        class="flex items-center justify-between font-normal gap-2 bg-white py-2.5 w-full"
                         >
-                            <span x-text="selected"></span>
-                            <!-- Display selected value -->
-
-                            <!-- Heroicon: chevron-down -->
-                            <svg
-                                xmlns="http://www.w3.org/2000/svg"
-                                class="h-5 w-5 text-gray-400"
-                                viewBox="0 0 20 20"
-                                fill="currentColor"
-                            >
-                                <path
-                                    fill-rule="evenodd"
-                                    d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
-                                    clip-rule="evenodd"
-                                />
-                            </svg>
+                        <span x-text="selected"></span>
+                        <!-- Display selected value -->
+                        
+                        <!-- Heroicon: chevron-down -->
+                        <svg
+                        xmlns="http://www.w3.org/2000/svg"
+                        class="h-5 w-5 text-gray-400"
+                        viewBox="0 0 20 20"
+                        fill="currentColor"
+                        >
+                        <path
+                        fill-rule="evenodd"
+                        d="M5.293 7.293a1 1 0 011.414 0L10 10.586l3.293-3.293a1 1 0 111.414 1.414l-4 4a1 1 0 01-1.414 0l-4-4a1 1 0 010-1.414z"
+                        clip-rule="evenodd"
+                        />
+                        </svg>
                         </button>
                         <!-- Panel -->
                         <ul
-                            x-ref="panel"
-                            x-show="open"
-                            x-transition.origin.top.left
-                            x-on:click.outside="close($refs.button)"
-                            :id="$id('dropdown-button')"
-                            style="display: none"
-                            class="absolute left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
+                        x-ref="panel"
+                        x-show="open"
+                        x-transition.origin.top.left
+                        x-on:click.outside="close($refs.button)"
+                        :id="$id('dropdown-button')"
+                        style="display: none"
+                        class="absolute left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
                         >
-                            <li
-                                x-on:click="select('2 Days', '[0,2]')"
-                                class="w-full first-of-type:rounded-t-md cursor-pointer last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500"
-                            >
-                                2 Days
-                            </li>
-
-                            <li
-                                x-on:click="select('6 Days', '[0,6]')"
-                                class="w-full first-of-type:rounded-t-md cursor-pointer last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500"
-                            >
-                                6 Days
-                            </li>
-                            <li
-                                x-on:click="select('8 Days', '[0,8]')"
-                                class="w-full first-of-type:rounded-t-md cursor-pointer last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500"
-                            >
-                                8 Days
-                            </li>
-
-                            <li
-                                x-on:click="select('10 Days', '[0,10]')"
-                                class="w-full first-of-type:rounded-t-md last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500"
-                            >
-                                10 Days
-                            </li>
+                        <li
+                        x-on:click="select('2 Days', '[0,2]')"
+                        class="w-full first-of-type:rounded-t-md cursor-pointer last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500"
+                        >
+                        2 Days
+                        </li>
+                        
+                        <li
+                        x-on:click="select('6 Days', '[0,6]')"
+                        class="w-full first-of-type:rounded-t-md cursor-pointer last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500"
+                        >
+                        6 Days
+                        </li>
+                        <li
+                        x-on:click="select('8 Days', '[0,8]')"
+                        class="w-full first-of-type:rounded-t-md cursor-pointer last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500"
+                        >
+                        8 Days
+                        </li>
+                        
+                        <li
+                        x-on:click="select('10 Days', '[0,10]')"
+                        class="w-full first-of-type:rounded-t-md last-of-type:rounded-b-md px-4 py-2.5 text-left text-sm hover:bg-gray-50 disabled:text-gray-500"
+                        >
+                        10 Days
+                        </li>
                         </ul>
-                    </div>
+                        </div>
+                    --}}
                 </div>
+
                 <div class="flex items-center search-item basis-[57px]">
                     <a
                         id="searchButton"
@@ -643,7 +659,6 @@
         let selectedPrice = JSON.parse(e.target.value);
         minPrice = selectedPrice[0];
         maxPrice = selectedPrice[1];
-        console.log('Selected price:', minPrice, maxPrice);
         generateUrl();
     }
     function setDuration(e) {
@@ -657,6 +672,38 @@
             // Handle the error appropriately
         }
     }
+    // function handleSelectedEvent(event) {
+
+    //     console.log('Option selected:', event.detail.value);
+
+    // }
+    // function initComponent() {
+    //     console.log('Component initialized');
+    //     return {
+    //         handleSelectedEvent(event){
+    //             console.log('Option selected:', event.detail.value);
+    //         }
+    //     };
+    // }
+    document.addEventListener('DOMContentLoaded', function () {
+        console.log('DOM loaded');
+        window.addEventListener('selected', function (event) {
+            console.log('Option selected:', event.detail.value);
+            // Assuming event.detail contains an identifier alongside the value
+            if (event.detail.id === 'select1') {
+                console.log(
+                    'Option selected from select1:',
+                    event.detail.value,
+                );
+            } else if (event.detail.id === 'select2') {
+                console.log(
+                    'Option selected from select2:',
+                    event.detail.value,
+                );
+            }
+        });
+    });
+
     function generateUrl() {
         let baseUrl = '<?php echo $userSeo["trip"]; ?>' + '?';
         if (filterDestination !== null) {

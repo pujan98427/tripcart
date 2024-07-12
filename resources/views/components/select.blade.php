@@ -14,7 +14,6 @@
             if (focusAfter) focusAfter.focus();
         },
         select(option, value) {
-        
             this.selected = option;
             this.close();
             this.$dispatch('selected', { option: option, value: value });
