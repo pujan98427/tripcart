@@ -15,12 +15,12 @@
                         To reset your password, click on the link below:
                     </div>
                     <div class="mt-4">
-                        <a href="#" class="font-semibold block text-[rgb(var(--primary-color-100))]" target="_blank" rel="noopener">
+                        <a href="{{ $url }}" class="font-semibold block text-[rgb(var(--primary-color-100))]" target="_blank" rel="noopener">
                             Reset Password Link
                         </a>
                     </div>
                     <div class="mt-4">
-                        This link will be valid for 24 hours. After this period, you will need to request a new password reset.
+                        This link will be valid for 60 minutes. After this period, you will need to request a new password reset.
                     </div>
                     <div class="mt-4">
                         If you encounter any issues or have any questions, feel free to contact our support team at {{ $supportEmail ?? '' }} . We are here to assist you.
