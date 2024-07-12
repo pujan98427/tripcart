@@ -96,7 +96,7 @@ const createDestination = async () => {
         const form = new FormData();
         form.append("name", formData.value.name);
         form.append("slug", formData.value.slug);
-        form.append("description", formData.value.description);
+        form.append("description", formData.value.description ?? "");
         form.append("is_active", isDestinationDraft.value ? "0" : "1");
         form.append("parent_id", formData.value.parent_id.label ?? "");
         form.append("gallery_id", selectedImage.value?.id ?? "");
@@ -188,7 +188,7 @@ const updateSlug = (slug) => {
                                             <label for="email_address" class="text-sm font-semibold text-base-100">
                                                 Description
                                             </label>
-                                        </div>                                       
+                                        </div>
                                         <textarea v-model="formData.description" class="mt-1.5 w-full h-32 border mt-4 border-base-30 rounded-lg p-4 min-h-[164px]" placeholder="Add  description here..."></textarea>
                                     </div>
 

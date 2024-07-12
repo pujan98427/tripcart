@@ -38,7 +38,7 @@
         <div class="absolute inset-0">
             @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value == "video")
                 @if ($layout_settings[0]->options->video->value)
-                    <div class="h-full w-full object-cover object-center">
+                    <div class="h-full w-full object-cover object-center hero-video-wrapper">
                         @php
                             $iframe = $layout_settings[0]->options->video->value;
                             $explode_string = explode("src", $iframe);
@@ -63,7 +63,7 @@
                         {!! $final_iframe !!}
                     </div>
                 @else
-                    <div class="h-full w-full object-cover object-center">
+                    <div class="h-full hero-image-wrapper w-full object-cover object-center">
                         <img
                             src="/images/static/hero_bg.jpg"
                             alt="excurlo static hero banner image"
@@ -109,7 +109,7 @@
         @endphp
 
         <div
-            class="relative"
+            class="relative bg-overlay"
             style="
                 background-color: {{ $layout_settings[0]->value == "image" ? $imageOverlay : "" }};
             "
@@ -121,7 +121,7 @@
                 <div class="relative max-w-[634px] hero-alignment" style="">
                     @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
                         <h2
-                            class="text-white text-[clamp(32px,5vw,_var(--headingFontSize))] font-bold md:leading-[1.3]"
+                            class="text-white title text-[clamp(32px,5vw,_var(--headingFontSize))] font-bold md:leading-[1.3]"
                         >
                             {{ $layout_settings[1]->value }}
                         </h2>
@@ -129,7 +129,7 @@
 
                     @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
                         <p
-                            class="text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white"
+                            class=" description text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white"
                         >
                             {{ $layout_settings[2]->value }}
                         </p>
@@ -140,7 +140,7 @@
                             link="true"
                             href="{{$layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:'#'}}"
                             outline="true"
-                            class="inline-block px-10 py-3.5 mt-8 [&:not(:hover)]:!text-[rgb(var(--base-color-80))] font-semibold !border-none"
+                            class="inline-block px-10 outline-btn py-3.5 mt-8 [&:not(:hover)]:!text-[rgb(var(--base-color-80))] font-semibold !border-none"
                         >
                             {{ $layout_settings[3]->value }}
                         </x-button>
@@ -151,12 +151,12 @@
     </div>
 
     @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
-        <div class="-mt-[46px] px-4 relative">
+        <div class="-mt-[46px] px-4 relative trip-search">
             <div
                 class="shadow-15 bg-white max-w-[1098px] mx-auto md:flex md:items-center p-4 rounded-2xl"
             >
                 <div
-                    class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
+                    class="flex search-item items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
                 >
                     <span class="inline-block pr-2">
                         <svg
@@ -175,29 +175,6 @@
                             />
                         </svg>
                     </span>
-                    {{--
-                        <select
-                        id=""
-                        class="w-full sass-ui openInput pl-2"
-                        name=""
-                        aria-label="destinations"
-                        onchange="setDestination(event)"
-                        >
-                        <option disabled selected>Destinations</option>
-                        @foreach ($userDestinations as $destinations)
-                        @foreach ($destinations as $destination)
-                        <option value="{{ $destination["slug"] }}">
-                        @if ($destination["parent_id"])
-                        -{{ $destination["name"] }}
-                        @else
-                        {{ $destination["name"] }}
-                        @endif
-                        </option>
-                        @endforeach
-                        @endforeach
-                        </select>
-                    --}}
-
                     <div
                         x-data="{
                             open: false,
@@ -228,7 +205,7 @@
                         x-on:keydown.escape.prevent.stop="close($refs.button)"
                         x-on:focusin.window="! $refs.panel.contains($event.target) && close()"
                         x-id="['destination-button']"
-                        class="relative w-full"
+                        class="relative w-full "
                     >
                         <!-- Button and rest of the component... -->
                         <button
@@ -282,7 +259,7 @@
                     </div>
                 </div>
                 <div
-                    class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
+                    class="flex items-center search-item flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
                 >
                     <span class="inline-block pr-2">
                         <svg
@@ -397,7 +374,7 @@
                     </div>
                 </div>
                 <div
-                    class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
+                    class="flex search-item items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
                 >
                     <span class="inline-block pr-2">
                         <svg
@@ -499,7 +476,7 @@
                     </div>
                 </div>
                 <div
-                    class="flex items-center flex-1 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3"
+                    class="flex  search-item items-center flex-1 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3"
                 >
                     <span class="inline-block pr-2">
                         <svg
@@ -618,7 +595,7 @@
                         </ul>
                     </div>
                 </div>
-                <div class="flex items-center basis-[57px]">
+                <div class="flex items-center search-item basis-[57px]">
                     <a
                         id="searchButton"
                         class="flex justify-center items-center p-[17px] w-full md:w-auto bg-gradient-custom rounded-lg"

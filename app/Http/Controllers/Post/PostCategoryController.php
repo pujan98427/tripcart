@@ -22,9 +22,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class PostCategoryController extends Controller
 {
-    public function __construct(
-        private readonly DestinationRepository $destinationRepository,
-    )
+    public function __construct(private readonly DestinationRepository $destinationRepository,)
     {
     }
 

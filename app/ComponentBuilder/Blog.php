@@ -20,7 +20,7 @@ class Blog extends ComponentBuilder
     {
         $count = 3;
         $settings = $userPageBlock->settings;
-        $agencyId = agency()->id;
+        $agencyId = userAgency('id') ?? agency('id');
 
         $seoPostSlug = data_get($userPageBlock, 'user.seo.post');
         $settings = json_decode(data_get($userPageBlock, 'settings', null));

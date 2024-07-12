@@ -29,7 +29,7 @@ class DestinationResource extends JsonResource
             'image_id'    => $firstGallery ? $firstGallery->id : null,
             'is_active'   => (bool)$this->is_active,
             'trips_count' => ($this->parentTripsCount + $this->childDestinations->sum('trips_count')),
-            'description' => $this->description ? $this->description : null,
+            'description' => $this->description,
             'created_at'  => $this->created_at,
             'children'       => DestinationResource::collection($this->childDestinations),
         ];

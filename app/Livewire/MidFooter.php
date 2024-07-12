@@ -35,6 +35,7 @@ class MidFooter extends Component
         $agency = agency();
         //header block
         $headerPageBlock = UserPageBlock::query()
+            ->where('agency_id', $agency->id)
             ->whereHas('blockLayout', function ($query) {
                 $query->where('identifier','like', '%header%');
             })
