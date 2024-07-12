@@ -383,7 +383,6 @@ function showMoreDestinations(index) {
                             :src="trip.default_image"
                             class="rounded-t-2xl aspect-video object-cover"
                             alt=""
-                            srcset=""
                             v-if="trip.default_image"
                         />
                         <div
