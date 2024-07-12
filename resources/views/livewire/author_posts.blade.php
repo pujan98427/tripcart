@@ -23,7 +23,7 @@
     @livewire('header', ['navigations' => $navigations])
 
     <div class="">
-        <div class="header-bg">
+        <div class="header-bg page-banner">
             <div class="container-1320 mx-auto pt-6">
                 @if ($breadcrumb_settings["enabled"])
                     <livewire:bread-crumb
@@ -37,7 +37,7 @@
             >
                 <div class="flex flex-col md:flex-row gap-4 md:gap-8 w-full">
                     <figure
-                        class="max-w-[200px] max-h-[200px] w-full mx-auto overflow-hidden"
+                        class="max-w-[200px] max-h-[200px] w-full mx-auto overflow-hidden author-avatar"
                     >
                         @if($author->avatar)
                             <img
@@ -47,7 +47,7 @@
                             />
                         @else
                             <img
-                                class="w-full h-full object-cover rounded-full"
+                                class="w-full h-full object-cover rounded-full fallback-avatar"
                                 src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
                                 alt=""
                             />
@@ -55,20 +55,20 @@
 
                     </figure>
                     <div class="flex-1 text-center md:text-left">
-                        <h1 class="text-48 md:text-[48px]">
+                        <h1 class="text-48 md:text-[48px] author-username">
                             {{ $author->full_name ?? $author->username }}
                         </h1>
-                        <p class="mt-4">
+                        <p class="mt-4 author-bio">
                             {{ $author->bio }}
                         </p>
                         <div
-                            class="flex items-center justify-center md:justify-start gap-2 mt-6"
+                            class="flex items-center justify-center md:justify-start gap-2 mt-6 social-links"
                         >
                             @if ($author->facebook_link)
                             <a
                                 href="{{$author->facebook_link}}"
                                 target="_blank"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] facebook"
                             >
                                 <x-svgs.FacebookSvg />
                             </a>
@@ -78,7 +78,7 @@
                             <a
                                 href="{{$author->twitter_link}}"
                                 target="_blank"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] twitter"
                             >
                                 <x-svgs.TwitterSvg />
                             </a>
@@ -88,17 +88,17 @@
                             <a
                                 href="{{$author->linkedin_link}}"
                                 target="_blank"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] linkedin"
                             >
                                 <x-svgs.LinkedInSvg />
                             </a>
                             @endif
 
-                            @if ($author->facebook_link)
+                            @if ($author->youtube_link)
                             <a
-                                href="{{$author->facebook_link}}"
+                                href="{{$author->youtube_link}}"
                                 target="_blank"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] youtube"
                             >
                                 <x-svgs.YoutubeSvg />
                             </a>
@@ -108,7 +108,7 @@
                             <a
                                 href="{{$author->instagram_link}}"
                                 target="_blank"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]"
+                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] instagram"
                             >
                                 <x-svgs.InstagramSvg />
                             </a>
