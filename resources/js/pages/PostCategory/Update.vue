@@ -59,7 +59,7 @@ interface FormDataInterface {
     slug: string;
     status: boolean;
     parent_id?: string | number | null;
-    description: object;
+    description: string;
 }
 
 interface ValidationErrorsInterface {
@@ -112,10 +112,8 @@ watch(
 const fetchParentPostCategory = async (): void => {
     try {
         const response = await getParentPostCategory();
-        parentCategories.value =
-            response.data.data.parentPostCategories.map(
-                (_postCategory) => _postCategory.label,
-            );
+        let categories = response.data.data.parentPostCategories.filter((item) => item.slug !== routeSlug.value);
+        parentCategories.value = categories.map((_postCategory) => _postCategory.label);
     }catch (error) {
         toast.error(error.response.data.message);
     }
@@ -147,7 +145,7 @@ const updatePostCategory = async (): void => {
         form.append("_method", "PUT");
         form.append("title", formData.value.title);
         form.append("slug", formData.value.slug);
-        form.append("description", JSON.stringify(formData.value.description));
+        form.append("description", formData.value.description ?? "");
         form.append("stats", isPostCategoryDraft.value ? "0" : "1");
         form.append("parent_id", formData.value.parent_id ?? "");
         form.append("gallery_id", selectedImage.value?.id ?? "");
@@ -208,7 +206,7 @@ function closeModal2() {
 function selectThisImage(image, socialType:string = null) {
     seoSocialType.value = socialType;
 
-    if (seoSocialType) {
+    if (seoSocialType.value) {
         seoSelectedImage.value[seoSocialType.value] = image;
     } else {
         selectedImage.value = image;
@@ -226,7 +224,6 @@ function toggleSeoModal() {
 }
 function CategoryTitle(text) {
     formData.value.title = text;
-
 }
 
 function closeSeoModal() {
@@ -333,29 +330,20 @@ const updateSlug = (slug) => {
                                         </div>
                                     </div>
 
-                                    <div
-                                        v-if="!isParentPostCategory"
-                                        class="flex flex-col tablet-md:flex-row gap-4"
-                                    >
-                                        <div
-                                            class="basis-[248px] inline-flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                class="text-sm font-semibold text-base-100"
-                                                for="email_address"
-                                            >
+                                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                            <label class="text-sm font-semibold text-base-100" for="email_address">
                                                 Select Parent
                                             </label>
                                         </div>
-                                        <div
-                                            class="flex items-center gap-1.5 flex-1"
-                                        >
+                                        <div class="flex items-center gap-1.5 flex-1">
                                             <v-select
+                                                :disabled="formData.children.length"
                                                 v-model="formData.parent_id"
                                                 :options="parentCategories"
                                                 class="w-full text-sm"
                                                 clearable
-                                                placeholder="Select Parent Destination"
+                                                :placeholder="formData.children.length ? 'Parent Category' : 'Select Parent Destination'"
                                                 selectOnTab
                                             >
                                                 <template v-slot:no-options>
@@ -376,21 +364,12 @@ const updateSlug = (slug) => {
                                                 Description
                                             </label>
                                         </div>
-                                        <div
-                                            class="border-t border-base-20 mt-4 pt-6"
-                                        >
-                                            <!--                                            <Editor class="" />-->
-                                            <Editor
-                                                :note="formData.description"
-                                                @save-note="saveNote"
-                                            />
-                                            <!--                                             // TODO: to be updated-->
+                                        <div class="border-t border-base-20 mt-4 pt-6">
+                                            <textarea v-model="formData.description" class="mt-1.5 w-full h-32 border mt-4 border-base-30 rounded-lg p-4 min-h-[164px]" placeholder="Add  description here..."></textarea>
                                         </div>
                                     </div>
 
-                                    <div
-                                        class="border-b border-base-20 my-8"
-                                    ></div>
+                                    <div class="border-b border-base-20 my-8"></div>
 
                                     <div class="flex gap-4">
                                         <Button class="py-2.5 px-6 inline-flex" type="submit" @click="isPostCategoryDraft = false">
