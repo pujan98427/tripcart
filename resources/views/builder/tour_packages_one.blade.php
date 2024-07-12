@@ -45,7 +45,7 @@
                 <div
                     class="px-6 pt-4 pb-8 border border-[rgba(var(--base-color-30),1)] rounded-b-2xl"
                 >
-                    <div class=" inline-flex items-center dest-list">
+                    <div class=" inline-flex items-center">
                         <x-destinations-comma-separated
                             :showLabel="false"
                             :destinations="$trip->destinations"

@@ -59,7 +59,7 @@
                             @endif
                         </figure>
                         <div class="px-6 pt-4 pb-8">
-                            <div class=" inline-flex items-center dest-list">
+                            <div class=" inline-flex items-center">
                                 <x-destinations-comma-separated
                                     :showLabel="false"
                                     :destinations="$trip->destinations"
