@@ -20,9 +20,10 @@ class PostCategory extends Model
     {
         $posts = PostCategory::query()
             ->select(['id', 'title', 'slug', 'description', 'status', 'created_at', 'parent_id'])
-            ->with(['galleries', 'childPostCategories.galleries', 'parentPostCategory'])
+            ->with(['galleries', 'childPostCategories', 'childPostCategories.galleries', 'parentPostCategory'])
             ->withCount('posts')
             ->where('agency_id', userAgency('id'))
+            ->whereNull('parent_id')
             ->latest();
 
         return app(Pipeline::class)

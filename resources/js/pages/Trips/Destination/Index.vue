@@ -468,18 +468,8 @@ function saveSetting() {
                                         </td>
                                     </tr>
 
-                                    <tr v-for="(child, index) in destination.children" :key="index" class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0">
+                                    <tr v-for="(child, c_index) in destination.children" :key="c_index" class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0">
                                         <td class="px-6 py-4 w-[200px] md:w-[400px] relative font-medium text-sm text-base-100 text-left align-middle">
-<!--                                            <span class="mr-3 inline-block absolute top-2/4 -translate-y-2/4">-->
-<!--                                                <span class="inline-flex items-center">-->
-<!--                                                    <input class="hidden simple-checkbox" type="checkbox"-->
-<!--                                                           :id="child.slug"-->
-<!--                                                           :value="child.slug"-->
-<!--                                                           v-model="checkedDestination"-->
-<!--                                                    />-->
-<!--                                                    <label :for="child.slug" class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>-->
-<!--                                                </span>-->
-<!--                                            </span>-->
                                             <div class="flex items-center pl-8">
                                                 <span v-if="child.image" class="align-middle basis-10 inline-block mr-3">
                                                     <img :src="child.image" alt="Destination image" class="w-10 h-10 object-cover rounded-lg" />
