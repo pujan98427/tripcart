@@ -61,7 +61,7 @@ const closeDialogOverly = () => {
                     :class="props.maxHeight=='' ? 'min-h-[440px]' : props.maxHeight"
                     >
                     <h3 class="text-xl" v-if="props.title">
-                        {{ props.title }} {{props.persistent}}
+                        {{ props.title }}
                     </h3>
                     <button class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]" @click.prevent="closeDialog"
                         >
