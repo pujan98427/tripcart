@@ -61,7 +61,7 @@
                 <div
                     class="px-6 relative z-[2] -mt-4 pt-4 pb-8 rounded-tl-3xl rounded-b-3xl bg-[rgb(var(--white-color))]"
                 >
-                    <div class=" inline-flex items-center">
+                    <div class=" inline-flex items-center dest-list">
                         <x-destinations-comma-separated
                             :showLabel="false"
                             :destinations="$trip->destinations"
