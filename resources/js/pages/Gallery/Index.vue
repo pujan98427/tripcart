@@ -373,7 +373,7 @@ watch(
             <image-preview v-model:image="selectedImage" v-model:open-dialog="imageModal"/>
 
             <transition
-                enter-active-class="transition ease-out duration-1000000"
+                enter-active-class="transition ease-out duration-100"
                 enter-from-class="transform opacity-0 scale-95"
                 enter-to-class="transform opacity-100 scale-100"
                 leave-active-class="transition ease-in duration-75"
