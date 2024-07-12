@@ -42,13 +42,13 @@
             style="{{ $layout_settings[0]->options->image->value && $layout_settings[0]->options->image->value->path ? "background-image: url(" . $layout_settings[0]->options->image->value->path . ");" : "background-image:url(/images/static/hero_bg.jpg)" }}"
         >
             <div
-                class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)] rounded-[32px]"
+                class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)] rounded-[32px] bg-gradient"
             >
                 <div class="relative container-1320 mx-auto py-32 text-center">
                     <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                     <div class="relative max-w-[874px] cta-alignment" style="">
                         @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value )
-                            <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] text-[rgb(var(--white-color))]" >
+                            <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] text-[rgb(var(--white-color))] cta-title" >
                                 {{ $layout_settings[2]->value }}
                             </h2>
                         @endif
@@ -57,14 +57,14 @@
                         >
                             @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
                                 <p
-                                    class="text-[clamp(16px,5vw,_var(--descriptionFontSize))]"
+                                    class="text-[clamp(16px,5vw,_var(--descriptionFontSize))] cta-description"
                                 >
                                     {{ $layout_settings[3]->value }}
                                 </p>
                             @endif
                         </div>
                         @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
-                            <x-button link="true" href="{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value : '#'}}" outline="true" class=" inline-block mt-8 py-3.5 px-6 !border-none [&:not(:hover)]:!text-[rgb(var(--base-color-80))]">
+                            <x-button link="true" href="{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value : '#'}}" outline="true" class=" inline-block mt-8 py-3.5 px-6 !border-none [&:not(:hover)]:!text-[rgb(var(--base-color-80))] cta-btn">
                                 {{ $layout_settings[4]->value }}
                             </x-button>
                         @endif

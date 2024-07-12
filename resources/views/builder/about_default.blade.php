@@ -30,30 +30,30 @@
     <div
         class="container-1320 mx-auto flex   gap-10 md:gap-24 about-alignment"
     >
-        <figure class="md:basis-[572px]">
+        <figure class="md:basis-[572px] thumbnail-wrapper">
             @if($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
                 <img
-                    class="md:max-h-[672px] w-full h-full object-cover rounded-3xl"
+                    class="md:max-h-[672px] w-full h-full object-cover rounded-3xl primary"
                     src="{{$layout_settings[0]->options->image->value->path}}"
                     alt="{{$layout_settings[0]->options->image->value->alt_text}}"
                 />
             @else
-                <div class="bg-[rgba(var(--primary-color-100),0.2)] h-[300px] md:h-[672px] w-full  object-cover rounded-3xl"></div>
+                <div class="bg-[rgba(var(--primary-color-100),0.2)] h-[300px] md:h-[672px] w-full  object-cover rounded-3xl primary-fallback-img"></div>
             @endif
         </figure>
         <div class="flex-1">
             @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value )
-                <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize,40px))]/[1.3]">
+                <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize,40px))]/[1.3] about-title">
                     {{ $layout_settings[3]->value }}
                 </h2>
             @endif
-            <div class="space-y-6 mt-6  text-[clamp(16px,5vw,_var(--descriptionFontSize))]">
+            <div class="space-y-6 mt-6  text-[clamp(16px,5vw,_var(--descriptionFontSize))] about-description">
                 @if($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                     <p>{{$layout_settings[4]->value}}</p>
                 @endif
             </div>
             @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value )
-                <x-button link="true" href="{{$layout_settings && $layout_settings[6] && $layout_settings[6]->value ? $layout_settings[6]->value : '#'}}" outline="{{$style_settings && $style_settings[1] && $style_settings[1]->value && $style_settings[1]->value == 'ghost'}}"  class="inline-block mt-10 py-3.5 px-6">
+                <x-button link="true" href="{{$layout_settings && $layout_settings[6] && $layout_settings[6]->value ? $layout_settings[6]->value : '#'}}" outline="{{$style_settings && $style_settings[1] && $style_settings[1]->value && $style_settings[1]->value == 'ghost'}}"  class="inline-block mt-10 py-3.5 px-6 section-btn">
                     {{ $layout_settings[5]->value }}
                 </x-button>
             @endif

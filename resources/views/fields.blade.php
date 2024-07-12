@@ -53,7 +53,7 @@
                                 <input
                                         class="hidden simple-checkbox"
                                         type="checkbox"
-                                        name="{{ $field->slug }}"
+                                        name="{{ $field->slug }}[]"
                                         value="{{$option->label}}"
                                         id="{{ $option->label }}"
                                         {{ old($field->slug) == $option->label ? 'checked' : ''}}
