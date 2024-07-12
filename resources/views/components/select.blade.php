@@ -1,4 +1,4 @@
-@props(['options', 'type'])
+@props(['options', 'type','class' => ''])
 <?php $id = $type; ?>
 <div
     x-data="{
@@ -22,7 +22,7 @@
     x-on:keydown.escape.prevent.stop="close($refs.button)"
     x-on:focusin.window="! $refs.panel.contains($event.target) && close()"
     x-id="['dropdown-button']"
-    class="relative w-full"
+    class="relative w-full {{ $class }}"
 >
     <button
         x-ref="button"

@@ -67,7 +67,7 @@ function emitOwner(mailOwner: string) {
                 :value="element.value"
             />
             <label
-                class="inline-block gap-2 py-2.5 group-first:rounded-l-lg group-last:rounded-r-lg cursor-pointer text-sm hover:text-primary-100 bg-white transition-all font-semibold duration-300 ease-in-out px-4 w-full text-center"
+                class="inline-block gap-2 py-2.5 whitespace-nowrap group-first:rounded-l-lg group-last:rounded-r-lg cursor-pointer text-sm hover:text-primary-100 bg-white transition-all font-semibold duration-300 ease-in-out px-4 w-full text-center"
                 :class="
                     ACSelector == element.value
                         ? 'text-primary-100 '
