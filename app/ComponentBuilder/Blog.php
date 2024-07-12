@@ -54,6 +54,7 @@ class Blog extends ComponentBuilder
                     ->where('agency_id', $agencyId)
                     ->wherePublished(true)
                     ->latest()
+                    ->whereIn('id', [])
                     ->take($count)
                     ->get();
                 }
