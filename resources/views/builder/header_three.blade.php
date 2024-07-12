@@ -46,7 +46,7 @@
         <div class="container-1320 mx-auto">
             <div
                   
-                class="hidden lg:flex items-center justify-between site-branding"
+                class="hidden lg:flex items-center justify-between"
             >
                 @if ($siteLogo || $siteTitle || $siteTagline)
                     <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
@@ -73,8 +73,8 @@
     </div>
     @if ($stickyMenu)
         <x-sticky-header>
-            <nav class="hidden lg:flex items-center justify-between navigation" aria-label="Global">
-                <div class="flex lg:flex-1 site-branding" >
+            <nav class="hidden lg:flex items-center justify-between" aria-label="Global">
+                <div class="flex lg:flex-1" >
                     @if ($siteLogo || $siteTitle || $siteTagline)
                         <livewire:site-branding :site_logo="$siteLogo" :sticky_menu="true" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
                     @endif
