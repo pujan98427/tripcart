@@ -56,7 +56,7 @@ interface FormDataInterface {
     slug: string;
     is_active: boolean;
     parent_id?: string | number | null;
-    description: object;
+    description: string;
 }
 
 interface ValidationErrorsInterface {
@@ -93,26 +93,23 @@ watch(
     }, 600),
 );
 
-const fetchParentDestinations = async (): void => {
+const fetchParentDestinations = async () => {
     try {
         const response = await getParentDestination();
-        parentDestinations.value = response.data.data.destinations.map(
-            (_destination) => _destination.label,
-        );
+        let destinations = response.data.data.destinations.filter((item) => item.slug !== routeSlug.value);
+        parentDestinations.value = destinations.map((_destination) => _destination.label);
     } catch (error) {
         toast.error(error.response.data.message);
     }
 };
 
-const fetchSingleDestination = async (): void => {
+const fetchSingleDestination = async () => {
     loaded.value = false;
     try {
         const response = await getDestinationBySlug(routeSlug.value);
         formData.value = response.data.data.destination;
         parentSlug.value = response.data.data.destination?.parent_slug;
-        
-        isParentDestination.value =
-            response.data.data.destination.parent_id == null ? true : false;
+        isParentDestination.value = response.data.data.destination.parent_id == null ? true : false;
         if (response.data.data.destination.image_id) {
             const imageId = response.data.data.destination.image_id;
             selectedImage.value = {
@@ -128,16 +125,16 @@ const fetchSingleDestination = async (): void => {
     }
 };
 
-const updateDestination = async (): void => {
+const updateDestination = async () => {
     try {
         submitting.value = true;
         const form = new FormData();
         form.append("_method", "PUT");
         form.append("name", formData.value.name);
         form.append("slug", formData.value.slug);
-        form.append("description", formData.value.description);
+        form.append("description", formData.value.description ?? "");
         form.append("is_active", isDestinationDraft.value ? "0" : "1");
-        form.append("parent_id", formData.value.parent_id ?? "");
+        form.append("parent_id", formData.value.parent_id?.toString() ?? "");
         form.append("gallery_id", selectedImage.value?.id ?? "");
 
         if (
@@ -150,13 +147,13 @@ const updateDestination = async (): void => {
         const response = await patchDestination(routeSlug.value, form);
         toast.success("Updated successfully");
     } catch (error) {
-        validationErrors.value = error.response.data.errors;
+        validationErrors.value = error.response?.data?.errors;
     }finally {
         submitting.value = false;
     }
 };
 
-const fetchSeo = async (): void => {
+const fetchSeo = async () => {
     try {
         const response = await getSeoData();
         seoData.value = response.data.data;
@@ -165,7 +162,7 @@ const fetchSeo = async (): void => {
     }
 };
 
-const removeImageFromGallery = async (id): void => {
+const removeImageFromGallery = async (id: number) => {
     if (originalImageId.value && originalImageId.value == id) {
         try {
             const response = await removeDestinationImage({
@@ -183,9 +180,9 @@ const removeImageFromGallery = async (id): void => {
 };
 
 function selectThisImage(image: Image, socialType = null) {
-    seoSocialType = socialType;
-    if (seoSocialType) {
-        seoSelectedImage.value[seoSocialType] = image;
+    seoSocialType.value = socialType;
+    if (seoSocialType.value) {
+        seoSelectedImage.value[seoSocialType.value] = image;
     } else {
         selectedImage.value = image;
     }
@@ -195,7 +192,7 @@ function selectThisImage(image: Image, socialType = null) {
  * callback function from PageSeoSetting component. Returns Tab Key *socialType* (facebook, twitter)
  * to open the image gallery dialog
  */
-function toggleSeoImageDialog(socialType) {
+function toggleSeoImageDialog(socialType: string) {
     seoImage.value.openDialog(socialType)
 }
 
@@ -203,7 +200,7 @@ const removeSelectedImage = () => {
     selectedImage.value = null;
 };
 
-const removeSeoSelectedImage = (socialType) => {
+const removeSeoSelectedImage = (socialType: string) => {
     seoSelectedImage.value[socialType] = null;
 };
 
@@ -217,7 +214,7 @@ function closeSeoModal() {
     seoSocialType = null;
 }
 
-const updateSlug = (slug) => {
+const updateSlug = (slug: string) => {
     formData.value.slug = generateSlug(slug);
 };
 </script>
@@ -269,7 +266,7 @@ const updateSlug = (slug) => {
                                         </div>
                                     </div>
 
-                                    <div v-if="!isParentDestination" class="flex flex-col tablet-md:flex-row gap-4">
+                                    <div class="flex flex-col tablet-md:flex-row gap-4">
                                         <div class="basis-[248px] inline-flex items-center gap-1.5">
                                             <label class="text-sm font-semibold text-base-100" for="email_address">
                                                 Select Parent
@@ -277,11 +274,12 @@ const updateSlug = (slug) => {
                                         </div>
                                         <div class="flex items-center gap-1.5 flex-1">
                                             <v-select
+                                                :disabled="formData.children.length"
                                                 v-model="formData.parent_id"
                                                 :options="parentDestinations"
                                                 class="w-full text-sm"
                                                 clearable
-                                                placeholder="Select Parent Destination"
+                                                :placeholder="formData.children.length ? 'Parent Destination' : 'Select Parent Destination'"
                                                 selectOnTab>
                                                 <template v-slot:no-options>
                                                     <span></span>
@@ -343,7 +341,7 @@ const updateSlug = (slug) => {
                             </div>
                         </form>
                     </div>
-                
+
 
                     <PageSeoSetting
                         v-if="destinationSeo"

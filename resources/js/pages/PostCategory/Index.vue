@@ -57,11 +57,11 @@ const fetchPostCategories = async () => {
     }
 };
 
-const deletePostCategories = async (slug: string): void => {
+const deletePostCategories = async (slug: string) => {
     try {
         const response = await deletePostCategory(slug);
         toast.success("Deleted successfully");
-        fetchPostCategories();
+        await fetchPostCategories();
     } catch (error) {
         toast.error(error.response.data.message);
     }
@@ -82,7 +82,7 @@ const confirmDelete = (): void => {
     }
 };
 
-const deleteSelected = async (): void => {
+const deleteSelected = async () => {
     try {
         const response = await deleteMultiplePostCategory({
             post_category_slugs: checkedPostCategories.value,
@@ -200,147 +200,74 @@ function paginationData(pagination_param, page_no) {
                         <TableLoader />
                     </div>
                     <template v-else>
-                        <EmptyCase
-                            v-if="postCategories.data.length < 1"
-                            title="You don't have any post categories yet"
-                        >
-                        </EmptyCase>
-                        <div
-                            class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
-                            v-else
-                        >
+                        <EmptyCase v-if="postCategories.data.length < 1" title="You don't have any post categories yet"></EmptyCase>
+                        <div v-else class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden">
                             <table class="w-full rounded-lg">
                                 <thead class="w-full">
-                                    <tr class="rounded-t-2xl bg-base-10">
-                                        <th
-                                            class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
-                                        >
-                                            <span
-                                                class="inline-flex items-center"
-                                            >
-                                                <input
-                                                    class="hidden select-all-checkbox"
-                                                    type="checkbox"
-                                                    id="checkAllPostCategories"
-                                                    :checked="isAllChecked"
-                                                    @click="
-                                                        checkAllPostCategories
-                                                    "
-                                                    v-model="isAllSelected"
-                                                />
-                                                <label
-                                                    for="checkAllPostCategories"
-                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
-                                                ></label>
-                                            </span>
+                                <tr class="rounded-t-2xl bg-base-10">
+                                    <th class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">
+                                        <span class="inline-flex items-center">
+                                            <input
+                                                class="hidden select-all-checkbox"
+                                                type="checkbox"
+                                                id="checkAllPostCategories"
+                                                :checked="isAllChecked"
+                                                @click="
+                                                    checkAllPostCategories
+                                                "
+                                                v-model="isAllSelected"
+                                            />
+                                            <label
+                                                for="checkAllPostCategories"
+                                                class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                            ></label>
+                                        </span>
+                                        <span class="align-middle inline-flex items-center gap-1">Title</span>
+                                    </th>
+                                    <th class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm">
+                                        Description
+                                    </th>
 
-                                            <span
-                                                class="align-middle inline-flex items-center gap-1"
-                                                >Title
-                                                <!-- <span
-                                                    class="inline-block transition-all"
-                                                >
-                                                    <ArrowDownSvg />
-                                                </span> -->
-                                            </span>
-                                        </th>
-                                        <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
-                                        >
-                                            Description
-                                        </th>
+                                    <th class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm">
+                                        Slug
+                                    </th>
 
-                                        <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
-                                        >
-                                            Slug
-                                        </th>
-
-                                        <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
-                                        >
-                                            Posts
-                                        </th>
-                                        <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
-                                        >
-                                            Actions
-                                        </th>
-                                    </tr>
+                                    <th class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center">
+                                        Posts
+                                    </th>
+                                    <th class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm">
+                                        Actions
+                                    </th>
+                                </tr>
                                 </thead>
                                 <tbody class="w-full">
-                                    <template
-                                        v-for="(
-                                            postCategory, index
-                                        ) in postCategories.data"
-                                        :key="index"
-                                    >
-                                        <tr
-                                            class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
-                                        >
-                                            <td
-                                                class="px-6 py-4 w-[300px] md:w-[500px] relative font-medium text-sm text-base-100 text-left align-middle"
-                                            >
-                                                <span
-                                                    class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
-                                                >
-                                                    <span
-                                                        class="inline-flex items-center"
-                                                    >
+                                <template v-for="(postCategory, index) in postCategories.data" :key="index">
+                                    <tr class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0">
+                                        <td class="px-6 py-4 w-[300px] md:w-[500px] relative font-medium text-sm text-base-100 text-left align-middle">
+                                                <span class="mr-3 inline-block absolute top-2/4 -translate-y-2/4">
+                                                    <span class="inline-flex items-center">
                                                         <input
                                                             class="hidden simple-checkbox"
                                                             type="checkbox"
-                                                            :id="
-                                                                postCategory.slug
-                                                            "
-                                                            :value="
-                                                                postCategory.slug
-                                                            "
-                                                            v-model="
-                                                                checkedPostCategories
-                                                            "
+                                                            :id="postCategory.slug"
+                                                            :value="postCategory.slug"
+                                                            v-model="checkedPostCategories"
                                                         />
-                                                        <label
-                                                            :for="
-                                                                postCategory.slug
-                                                            "
-                                                            class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
-                                                        ></label>
+                                                        <label :for="postCategory.slug" class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
                                                     </span>
                                                 </span>
-                                           
-
-                                             
-
-                                                <div
-                                                    class="flex items-center pl-8"
-                                                >
-                                                    <span
-                                                        class="align-middle basis-10 inline-block mr-3"
-                                                        v-if="
-                                                            postCategory.image
-                                                        "
-                                                    >
-                                                        <img
-                                                            :src="
-                                                                postCategory.image
-                                                            "
-                                                            alt="Destination image"
-                                                            class="w-10 h-10 object-cover rounded-lg"
+                                            <div class="flex items-center pl-8">
+                                                    <span v-if="postCategory.image" class="align-middle basis-10 inline-block mr-3">
+                                                        <img :src="postCategory.image"
+                                                             alt="Destination image"
+                                                             class="w-10 h-10 object-cover rounded-lg"
                                                         />
                                                     </span>
-                                                    <span
-                                                        class="align-middle basis-10 inline-block mr-3"
-                                                        v-else
-                                                    >
-                                                        <PlaceholderSvg
-                                                            class="w-10 h-10 rounded-lg"
-                                                        />
+                                                <span v-else class="align-middle basis-10 inline-block mr-3">
+                                                        <PlaceholderSvg class="w-10 h-10 rounded-lg" />
                                                     </span>
 
-                                                    <span
-                                                        class="align-middle inline-block overflow-hidden flex-1"
-                                                    >
+                                                <span class="align-middle inline-block overflow-hidden flex-1">
                                                         <router-link
                                                             class="line-clamp-2 hover:text-primary-100"
                                                             :to="{
@@ -359,109 +286,195 @@ function paginationData(pagination_param, page_no) {
                                                             }}
                                                         </router-link>
                                                     </span>
-                                                </div>
-                                            </td>
+                                            </div>
+                                        </td>
 
-                                            <td class="px-6 py-4 text-sm w-[300px] md:w-[500px]">
-                                                <span class="line-clamp-2">
-                                                    <editorjs-render
-                                                        v-if="
-                                                            postCategory.description &&
-                                                            postCategory
-                                                                .description
-                                                                .blocks &&
-                                                            postCategory
-                                                                .description
-                                                                .blocks.length >
-                                                                0
-                                                        "
-                                                        :blocks="[
-                                                            postCategory
-                                                                .description
-                                                                .blocks[0],
-                                                        ]"
-                                                    />
-                                                </span>
-                                            </td>
+                                        <td class="px-6 py-4 text-sm w-[300px] md:w-[500px]">
+                                            <span class="line-clamp-2">
+                                                <editorjs-render
+                                                    v-if="
+                                                        postCategory.description &&
+                                                        postCategory
+                                                            .description
+                                                            .blocks &&
+                                                        postCategory
+                                                            .description
+                                                            .blocks.length >
+                                                            0
+                                                    "
+                                                    :blocks="[
+                                                        postCategory
+                                                            .description
+                                                            .blocks[0],
+                                                    ]"
+                                                />
+                                            </span>
+                                        </td>
 
-                                            <td class="px-6 py-4 text-sm w-[200px]  md:w-[400px]">
-                                                <span
-                                                    class="inline-block line-clamp-2"
+                                        <td class="px-6 py-4 text-sm w-[200px]  md:w-[400px]">
+                                            <span class="inline-block line-clamp-2">{{ postCategory.slug }}</span>
+                                        </td>
+
+                                        <td class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]">
+                                            {{postCategory.posts_count > 0 ? postCategory.posts_count : "-"}}
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="space-x-4">
+                                                <a
+                                                    target="_blank"
+                                                    class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                                                    :href="`${authStore.user.agency_domain}/category/${postCategory.slug}/`"
                                                 >
-                                                    {{ postCategory.slug }}
-                                                </span>
-                                            </td>
-
-                                            <td
-                                                class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]"
-                                            >
-                                                {{
-                                                    postCategory.posts_count > 0
-                                                        ? postCategory.posts_count
-                                                        : "-"
-                                                }}
-                                            </td>
-                                            <td
-                                                class="px-6 py-4 whitespace-nowrap"
-                                            >
-                                                <span class="space-x-4">
-                                                    <a
-                                                        target="_blank"
-                                                        class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
-                                                        :href="`${authStore.user.agency_domain}/category/${postCategory.slug}/`"
-                                                    >
-                                                        <PreviewSvg />
-                                                        <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                        >
-                                                            <span
-                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                            ></span>
-                                                            Preview
-                                                        </span>
-                                                    </a>
-                                                    <router-link
-                                                        class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
-                                                        :to="{
-                                                            name: 'update-post-category',
-                                                            params: {
-                                                                slug: postCategory.slug,
-                                                            },
-                                                        }"
-                                                    >
-                                                        <EditSvg />
-                                                        <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                        >
-                                                            <span
-                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                            ></span>
-                                                            Edit
-                                                        </span>
-                                                    </router-link>
-
+                                                    <PreviewSvg />
                                                     <span
-                                                        class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
-                                                        @click="
-                                                            toggleDeleteModal(
-                                                                postCategory.slug,
-                                                            )
-                                                        "
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                     >
-                                                        <DeleteSvg />
                                                         <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                        >
-                                                            <span
-                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                            ></span>
-                                                            Delete
-                                                        </span>
+                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                        ></span>
+                                                        Preview
+                                                    </span>
+                                                </a>
+                                                <router-link
+                                                    class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                                                    :to="{
+                                                        name: 'update-post-category',
+                                                        params: {
+                                                            slug: postCategory.slug,
+                                                        },
+                                                    }"
+                                                >
+                                                    <EditSvg />
+                                                    <span
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                    >
+                                                        <span
+                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                        ></span>
+                                                        Edit
+                                                    </span>
+                                                </router-link>
+
+                                                <span
+                                                    class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
+                                                    @click="
+                                                        toggleDeleteModal(
+                                                            postCategory.slug,
+                                                        )
+                                                    "
+                                                >
+                                                    <DeleteSvg />
+                                                    <span
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                    >
+                                                        <span
+                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                        ></span>
+                                                        Delete
                                                     </span>
                                                 </span>
-                                            </td>
-                                        </tr>
-                                    </template>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                    <!--Children-->
+                                    <tr v-for="(child, c_index) in postCategory.children" :key="c_index" class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0">
+                                        <td class="px-6 py-4 w-[300px] md:w-[500px] relative font-medium text-sm text-base-100 text-left align-middle">
+                                            <!--                                                <span class="mr-3 inline-block absolute top-2/4 -translate-y-2/4">-->
+                                            <!--                                                    <span class="inline-flex items-center">-->
+                                            <!--                                                        <input-->
+                                            <!--                                                            class="hidden simple-checkbox"-->
+                                            <!--                                                            type="checkbox"-->
+                                            <!--                                                            :id="child.slug"-->
+                                            <!--                                                            :value="child.slug"-->
+                                            <!--                                                            v-model="checkedPostCategories"-->
+                                            <!--                                                        />-->
+                                            <!--                                                        <label :for="child.slug" class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>-->
+                                            <!--                                                    </span>-->
+                                            <!--                                                </span>-->
+                                            <div class="flex items-center pl-8">
+                                                    <span v-if="child.image" class="align-middle basis-10 inline-block mr-3">
+                                                        <img :src="child.image"
+                                                             alt="Destination image"
+                                                             class="w-10 h-10 object-cover rounded-lg"
+                                                        />
+                                                    </span>
+                                                <span v-else class="align-middle basis-10 inline-block mr-3">
+                                                        <PlaceholderSvg class="w-10 h-10 rounded-lg" />
+                                                    </span>
+
+                                                <span class="align-middle inline-block overflow-hidden flex-1">
+                                                    <router-link :to="{name: 'update-post-category',params: {slug: child.slug}}" class="line-clamp-2 hover:text-primary-100">
+                                                        {{child.parent_id ? "-" : ""}} {{child.title}}
+                                                    </router-link>
+                                                </span>
+                                            </div>
+                                        </td>
+
+                                        <td class="px-6 py-4 text-sm w-[300px] md:w-[500px]">
+                                            <span class="line-clamp-2">
+                                                <editorjs-render
+                                                    v-if="
+                                                        child.description &&
+                                                        child
+                                                            .description
+                                                            .blocks &&
+                                                        child
+                                                            .description
+                                                            .blocks.length >
+                                                            0
+                                                    "
+                                                    :blocks="[
+                                                        child
+                                                            .description
+                                                            .blocks[0],
+                                                    ]"
+                                                />
+                                            </span>
+                                        </td>
+
+                                        <td class="px-6 py-4 text-sm w-[200px]  md:w-[400px]">
+                                            <span class="inline-block line-clamp-2">{{ child.slug }}</span>
+                                        </td>
+
+                                        <td class="px-6 py-4 text-sm text-center tablet-md:min-w-[200px]">
+                                            {{child.posts_count > 0 ? child.posts_count : "-"}}
+                                        </td>
+                                        <td class="px-6 py-4 whitespace-nowrap">
+                                            <span class="space-x-4">
+                                                <a
+                                                    target="_blank"
+                                                    class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                                                    :href="`${authStore.user.agency_domain}/category/${child.slug}/`"
+                                                >
+                                                    <PreviewSvg />
+                                                    <span
+                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                    >
+                                                        <span
+                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                        ></span>
+                                                        Preview
+                                                    </span>
+                                                </a>
+                                                <router-link :to="{name: 'update-post-category', params: {slug: child.slug}}" class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer">
+                                                    <EditSvg />
+                                                    <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
+                                                        <span class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
+                                                        Edit
+                                                    </span>
+                                                </router-link>
+
+                                                <span @click="toggleDeleteModal(child.slug)" class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer">
+                                                    <DeleteSvg />
+                                                    <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
+                                                        <span class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
+                                                        Delete
+                                                    </span>
+                                                </span>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </template>
                                 </tbody>
                                 <DeleteModal
                                     v-if="showDeleteModal"
