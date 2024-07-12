@@ -67,7 +67,7 @@ const confirmDelete = async () => {
                 leave-active-class="transition ease-in duration-75"
                 leave-from-class="transform opacity-100 scale-100"
                 leave-to-class="transform opacity-0 scale-95">
-        <Modal v-if="openDialog" title="Edit File" :maxHeight="''" :maxWidth="'max-w-[1063px]'" @closeModal="closeModal">
+        <Modal v-if="openDialog" title="Edit File" :max-height="''" :max-width="'max-w-[1063px]'" @close-modal="closeModal">
             <div class="my-4 border-t border-base-20"></div>
             <div class="flex gap-5">
                 <div class="flex-1 h-full">
@@ -98,7 +98,7 @@ const confirmDelete = async () => {
                 </div>
                 <update-image v-model:image="image"/>
             </div>
-            <DeleteModal v-if="showDeleteModal" @confirmDelete="confirmDelete" @cancelDelete="closeDelete" :submitting="deleteSubmitting"/>
+            <DeleteModal v-if="showDeleteModal" :submitting="deleteSubmitting" @confirm-delete="confirmDelete" @cancel-delete="closeDelete"/>
         </Modal>
     </transition>
 </template>

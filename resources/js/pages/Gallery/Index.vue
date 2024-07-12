@@ -9,7 +9,6 @@ import Modal from "@/components/Modal.vue";
 import Heading from "@/components/Header.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
-import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import DownloadSvg from "@/svgs/DownloadSvg.vue";
 import SearchField from "@/components/SearchField.vue";
@@ -28,7 +27,6 @@ const store = useGalleryStore();
 const toast = createToaster();
 
 const loading = ref(true);
-const ErrorModal = ref(false);
 const deleteDialog = ref(false);
 const isAllSelected = ref(false);
 const toggleMedia = ref(false);
@@ -47,6 +45,7 @@ const galleryImages = computed(() => {
 });
 const imageModal = ref(false);
 const deleteSubmitting = ref(false);
+const uploading = ref(false);
 const selectedImage = ref<Image>(<Image>{});
 
 /* Methods */
@@ -54,12 +53,6 @@ async function initData() {
     loading.value = true;
     await store.dispatchGetGalleryImages();
     loading.value = false;
-}
-
-function closeModal2(index) {
-    document.body.classList.remove("overflow-hidden");
-    removeUploadedImageIndex(index);
-    ErrorModal.value = false;
 }
 
 function toggleMediaUpload() {
@@ -121,7 +114,6 @@ const removeUploadedImage = (index) => {
     imageUrls.value.splice(index, 1);
     filesArray.value.splice(index, 1);
 };
-
 
 function showDeleteDialog(imageId) {
     checkedImages.value = [imageId];
@@ -371,33 +363,6 @@ watch(
                 </div>
             </template>
 
-            <template v-for="(errors, index, position) in ImageValidationErrors">
-                <transition enter-active-class="transition ease-out duration-100"
-                            enter-from-class="transform opacity-0 scale-95"
-                            enter-to-class="transform opacity-100 scale-100"
-                            leave-active-class="transition ease-in duration-75"
-                            leave-from-class="transform opacity-100 scale-100"
-                            leave-to-class="transform opacity-0 scale-95">
-                    <Modal v-if="ErrorModal"
-                           class="!z-[999999]"
-                           title=""
-                           @closeModal="closeModal2(index)"
-                           :maxHeight="'max-h-auto'"
-                           :max-width="'max-w-[444px]'">
-                        <div class="text-center">
-                                <span class="inline-block p-2.5 rounded-full text-red-500 bg-red-200 pulse-alert shadow-[0_0_8px_8px_#fee2e2]">
-                                    <DeleteAlertSvg />
-                                </span>
-                            <ul class="mt-6 space-y-3 inline-block">
-                                <li class="" v-for="error in errors" :key="error">
-                                    <span class="border-b font-medium border-alert-red">-{{ error }}</span>
-                                </li>
-                            </ul>
-                        </div>
-                    </Modal>
-                </transition>
-            </template>
-
             <DeleteModal v-if="deleteDialog" @confirmDelete="confirmDelete" @cancelDelete="clearDelete" :submitting="deleteSubmitting"/>
 
             <MultiDelete v-if="checkedImages.length > 1" class="z-[9999]"
@@ -414,8 +379,8 @@ watch(
                 leave-active-class="transition ease-in duration-75"
                 leave-from-class="transform opacity-100 scale-100"
                 leave-to-class="transform opacity-0 scale-95">
-                <Modal v-if="toggleMedia" title="Upload Your Media" :parentMaxHeight="'max-h-[630px]'"  :maxHeight="'max-h-auto'" @closeModal="closeUploadModal">
-                    <upload-form select-multiple />
+                <Modal v-if="toggleMedia" :persistent="uploading" title="Upload Your Media" :parentMaxHeight="'max-h-[630px]'"  :maxHeight="'max-h-auto'" @close-modal="closeUploadModal">
+                    <upload-form select-multiple @uploading="(status) => {uploading = status;}"/>
                 </Modal>
             </transition>
         </section>
