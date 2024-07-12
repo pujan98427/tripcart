@@ -230,6 +230,7 @@ class PostController extends Controller
                     ->where('agency_id', $agency->id)
                     ->wherePublished(true)
                     ->latest()
+                    ->whereIn('id', [])
                     ->take($count)
                     ->get();
                 }

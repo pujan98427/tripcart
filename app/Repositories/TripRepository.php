@@ -39,7 +39,7 @@ class TripRepository
                     'is_active' => true,
                     'agency_id' => userAgency('id') ?? agency('id'),
                 ])
-                ->when($tripIds, fn($query) => $query->whereIn('id', $tripIds))
+                ->whereIn('id', $tripIds)
                 ->limit($no_of_trips)
                 ->when($tripIds, function ($query) use ($tripIds) {
                     $order = implode(',', array_map('intval', $tripIds));
