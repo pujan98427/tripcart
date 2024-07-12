@@ -123,7 +123,7 @@ watch( props, () => {
                 </div>
             </div>
         </div>
-        <div class="bg-[rgb(var(--mainHeaderBackgroundColor))]">
+        <div class="bg-[rgb(var(--mainHeaderBackgroundColor))] header-section">
             <div class="container-1320 mx-auto">
                 <div
                   

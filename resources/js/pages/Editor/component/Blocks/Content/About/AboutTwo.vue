@@ -79,7 +79,7 @@ watch(props, () => {
             >
                 <div class="flex-1">
                     <h2
-                        class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3]"
+                        class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] about-title"
                         v-if="props.layout_settings &&
                         props.layout_settings[3] &&
                         props.layout_settings[3].value">
@@ -97,7 +97,7 @@ watch(props, () => {
                         </p>
                         <div v-else>
                             <p
-                                class="text-[clamp(16px,5vw,_var(--descriptionFontSize))]"
+                                class="text-[clamp(16px,5vw,_var(--descriptionFontSize))] about-description"
                             >
                                 Start your next adventure with Travel Engine –
                                 your ultimate travel companion. Let your
@@ -117,7 +117,7 @@ watch(props, () => {
                         v-if="props.layout_settings &&
                         props.layout_settings[5] &&
                         props.layout_settings[5].value"
-                        class="inline-block group rounded-lg mt-10 py-3.5 px-6"
+                        class="inline-block group rounded-lg mt-10 py-3.5 px-6 section-btn"
                         :class="
                             props.style_settings &&
                             props.style_settings[1] &&
@@ -135,9 +135,9 @@ watch(props, () => {
                         }}</a
                     >
                 </div>
-                <figure class="md:basis-[561px]">
+                <figure class="md:basis-[561px] thumbnail">
                     <img
-                        class="max-h-[450px] w-full h-full object-cover rounded-3xl"
+                        class="max-h-[450px] w-full h-full object-cover rounded-3xl primary"
                         :src="
                             props.layout_settings[0].options['image'].value.path
                         "
@@ -153,7 +153,7 @@ watch(props, () => {
                         "
                     />
                     <div
-                        class="bg-[rgba(var(--primary-color-100),0.2)] h-[450px] w-full object-cover rounded-3xl"
+                        class="bg-[rgba(var(--primary-color-100),0.2)] h-[450px] w-full object-cover rounded-3xl primary-fallback-img"
                         v-else
                     ></div>
                 </figure>
