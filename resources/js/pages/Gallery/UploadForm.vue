@@ -29,7 +29,7 @@ const fileInput = ref(null);
 
 const store = useGalleryStore();
 
-const emits = defineEmits(["fileUploaded"]);
+const emits = defineEmits(["fileUploaded", "uploading"]);
 
 function imageDrop(event) {
     const files = event.dataTransfer.files;
@@ -62,6 +62,7 @@ function formatBytes(bytes) {
     else return(bytes / gigaBytes).toFixed(decimal) + " GB"; // return GB if less than a TB
 }
 const uploadFilesInGallery = async () => {
+    emits("uploading", true);
     uploadSubmitting.value = true;
     uploadErrors.value = [];
     uploadedImages.value = [];
@@ -104,6 +105,7 @@ const uploadFilesInGallery = async () => {
         ImageValidationErrors.value = {};
         emits("fileUploaded", uploadedImages.value);
         uploadSubmitting.value = false;
+        emits("uploading", false);
     });
 };
 

@@ -331,7 +331,7 @@ class TripController extends Controller
                     $trip_ids = Arr::pluck($layout_settings[3]['trips_id'], 'id');
                     $trips = $this->tripRepository->getTrips(auth()->user()->id, $count, 'custom', $trip_ids);
                 }else{
-                    $trips = $this->tripRepository->getTrips(auth()->user()->id, $count);
+                    $trips = $this->tripRepository->getTrips(auth()->user()->id, $count,'custom',[]);
                 }
             }
         } else {
