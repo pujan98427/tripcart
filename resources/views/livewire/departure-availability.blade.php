@@ -1,7 +1,7 @@
 <div>
     <div x-data="bookingComponent()" x-init="init">
         <div>
-            <h2 class="text-5xl">Booking</h2>
+            <h2 class="text-5xl title">Booking</h2>
             <div class="mt-8">
                 <template x-if="dates.selectors.length > 1">
                     <div class="lg:grid grid-cols-6 gap-4 hidden">
@@ -12,7 +12,7 @@
                                     'bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))]': item.current,
                                     'border-[rgb(var(--base-color-30))] hover:bg-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] text-[rgb(var(--base-color-50))]': !item.current
                                 }"
-                                class="items-center border rounded-lg p-3 text-sm font-medium"
+                                class="items-center border rounded-lg p-3 text-sm font-medium single-date"
                                 :aria-current="item.current ? 'page' : ''"
                             >
                                 <span x-text="item.label"></span>
@@ -47,7 +47,7 @@
                         >
                                
                                     <template x-if="date.hasGroupDiscount">
-                                        <div class="absolute group -top-2.5">
+                                        <div class="absolute group -top-2.5 group-discount">
                                             <button
                                                 class="font-semibold capitalize px-3 py-1.5 rounded-2xl whitespace-nowrap inline-block text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)] text-xs"
                                                 x-on:mouseover="showConfirmationBox = true"
@@ -63,10 +63,10 @@
                                                 <span class="border-[12px] -top-6 inline-block drop-shadow-1 absolute left-10 sm:left-2/4 -translate-x-2/4 border-transparent border-b-white"></span>
                                                 <div class="py-5 px-6">
                                                     <div class="flex items-center justify-between">
-                                                        <strong class="font-medium">No. of Travellers</strong>
-                                                        <strong class="font-medium">Price/Person</strong>
+                                                        <strong class="font-medium traveller-count">No. of Travellers</strong>
+                                                        <strong class="font-medium price-per-person">Price/Person</strong>
                                                     </div>
-                                                    <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
+                                                    <div class="border-b border-[rgb(var(--base-color-30))] separator my-4"></div>
                                                     <div class="space-y-4">
                                                         <template x-for="(discount, discountIndex) in groupDiscounts" :key="discountIndex">
                                                             <div class="flex items-center justify-between">
@@ -83,14 +83,14 @@
                                         </div>
                                     </template>
                                     <template x-if="date.price.discount">
-                                        <span class="absolute -top-[10px] right-[24px] inline-block text-[14px] font-bold px-[12px] py-[2px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C]" x-text="date.price.discount_percentage + '%' + ' off'"></span>
+                                        <span class="absolute -top-[10px] right-[24px] inline-block text-[14px] font-bold px-[12px] py-[2px] text-[rgb(var(--white-color))] rounded-2xl capitalize bg-[#FF754C] date-badge" x-text="date.price.discount_percentage + '%' + ' off'"></span>
                                     </template>
                                     <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between lg:gap-12">
                                         <div class="flex justify-between lg:items-center gap-8">
                                             <div class="relative">
                                                 <div class="space-y-1">
-                                                    <span class="block font-semibold" x-text="date.start.day"></span>
-                                                    <strong class="text-2xl block" x-text="date.start.date"></strong>
+                                                    <span class="block font-semibold start-day" x-text="date.start.day"></span>
+                                                    <strong class="text-2xl block start-date" x-text="date.start.date"></strong>
                                                 </div>
                                             </div>
                                             <span>
@@ -99,24 +99,24 @@
                                             </span>
                                             <div class="relative">
                                                 <div class="space-y-1">
-                                                    <span class="block font-semibold" x-text="date.end.day"></span>
-                                                    <strong class="text-2xl block" x-text="date.end.date"></strong>
+                                                    <span class="block font-semibold end-day" x-text="date.end.day"></span>
+                                                    <strong class="text-2xl block end-date" x-text="date.end.date"></strong>
                                                 </div>
                                             </div>
                                         </div>
                                         <div class="flex max-[1024px]:border-t max-[1024px]:border-[rgb(var(--base-color-30))] max-[1024px]:mt-4 max-[1024px]:pt-4 lg:items-center flex-row-reverse justify-between lg:flex-row gap-12">
                                             <div class="space-y-1 text-center">
-                                                <strong class="text-3xl block" x-text="currency + date.price.selling"></strong>
-                                                <span class="inline-block lg:whitespace-nowrap text-lg font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4" x-text="currency + date.price.crossed"></span>
+                                                <strong class="text-3xl block selling-rpice" x-text="currency + date.price.selling"></strong>
+                                                <span class="inline-block lg:whitespace-nowrap text-lg font-semibold relative before:content-[''] before:w-[calc(100%_+_20px)] before:absolute before:h-0.5 before:bg-[#F54D4D] before:left-2/4 before:top-2/4 before:-translate-y-2/4 before:-translate-x-2/4 crossed-price" x-text="currency + date.price.crossed"></span>
                                             </div>
-                                            <div class="space-y-1 md:text-center">
-                                                <span class="block font-semibold" x-text="date.available"></span>
+                                            <div class="space-y-1 md:text-center availability">
+                                                <span class="block font-semibold date" x-text="date.available"></span>
                                                 <span class="block">Available</span>
                                             </div>
                                         </div>
                                         <div>
                                             <a :href="date.booking">
-                                                <x-button type="button" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5">Book Now</x-button>
+                                                <x-button type="button" class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 book-btn">Book Now</x-button>
                                             </a>
                                         </div>
                                     </div>
@@ -136,7 +136,7 @@
                         </x-button> --}}
                         <x-button
                         type="button"
-                        class="mt-6 lg:mt-8 py-3 px-10"
+                        class="mt-6 lg:mt-8 py-3 px-10 upcoming-date-btn"
                         x-on:click="toggleBookingCards"
                     >
                         <span x-show="!bookingCardClass">Show More Upcoming Dates</span>
