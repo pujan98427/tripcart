@@ -82,48 +82,52 @@
                 @endif
             </div>
         </div>
-        <div class="py-10 border-y  border-white/[0.08] footer-client-section">
-            <div class=" container-1320 mx-auto">
-                <div class="flex gap-7 item-center justify-between flex-wrap tablet-md:flex-nowrap">
-                    <!-- //recommended -->
-                    @if ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1] && $layout_settings[11]->fields[1]->features && count($layout_settings[11]->fields[1]->features) >0)
-                        <div class="space-y-6 md:max-w-[429px]">
-                            @if ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0])
-                                <div for="" class="text-2xl font-semibold">{{ $layout_settings[11]->fields[0]->value? $layout_settings[11]->fields[0]->value.':':null }}</div>
-                            @endif
-                            <livewire:footer.recommendations
-                                :recommendations="$layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1]?$layout_settings[11]->fields[1]->features:null"
-                                :imageSize="'basis-[110px]'"
-                            />
-                        </div>
-                    @endif
-                    <!-- Affiliated With: -->
-                    @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features && count($layout_settings[10]->fields[1]->features) >0)
-                        <div class="space-y-6 md:max-w-[223px]">
-                            @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0])
-                                <div for="" class="text-2xl font-semibold">{{ $layout_settings[10]->fields[0]->value ?$layout_settings[10]->fields[0]->value.':':null }}</div>
-                            @endif
-                            <livewire:footer.affiliations
-                                :affiliations="$layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1]?$layout_settings[10]->fields[1]->features:null"
-                                :imageSize="'basis-7'"
-                            />
-                        </div>
-                    @endif
-                    <!-- Follow Us: -->
-                    @if ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[0] && $layout_settings[9]->fields[0]->value==true)
-                        <div class="space-y-6">
-                            @if ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[1])
-                                <div for="" class="text-2xl font-semibold">{{ $layout_settings[9]->fields[1]->value ? $layout_settings[9]->fields[1]->value.':' :null }}</div>
-                            @endif
-                            <livewire:footer.followus
-                                :social_icons="$social_icons"
-                                :social_icon_urls="$social_icon_urls"
-                            />
-                        </div>
-                    @endif
+        @if (($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0] && $layout_settings[11]->field[0]->value)||($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1] && $layout_settings[11]->fields[1]->features && count($layout_settings[11]->fields[1]->features) >0)
+        ||($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0] && $layout_settings[10]->field[0]->value)||($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features && count($layout_settings[10]->fields[1]->features) >0)
+        ||($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[1] && $layout_settings[9]->fields[1]->value) || (count($social_icons)>0))
+            <div class="py-10 border-y  border-white/[0.08] footer-client-section">
+                <div class=" container-1320 mx-auto">
+                    <div class="flex gap-7 item-center justify-between flex-wrap tablet-md:flex-nowrap">
+                        <!-- //recommended -->
+                        @if ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1] && $layout_settings[11]->fields[1]->features && count($layout_settings[11]->fields[1]->features) >0)
+                            <div class="space-y-6 md:max-w-[429px]">
+                                @if ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0])
+                                    <div for="" class="text-2xl font-semibold">{{ $layout_settings[11]->fields[0]->value? $layout_settings[11]->fields[0]->value.':':null }}</div>
+                                @endif
+                                <livewire:footer.recommendations
+                                    :recommendations="$layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1]?$layout_settings[11]->fields[1]->features:null"
+                                    :imageSize="'basis-[110px]'"
+                                />
+                            </div>
+                        @endif
+                        <!-- Affiliated With: -->
+                        @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features && count($layout_settings[10]->fields[1]->features) >0)
+                            <div class="space-y-6 md:max-w-[223px]">
+                                @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0])
+                                    <div for="" class="text-2xl font-semibold">{{ $layout_settings[10]->fields[0]->value ?$layout_settings[10]->fields[0]->value.':':null }}</div>
+                                @endif
+                                <livewire:footer.affiliations
+                                    :affiliations="$layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1]?$layout_settings[10]->fields[1]->features:null"
+                                    :imageSize="'basis-7'"
+                                />
+                            </div>
+                        @endif
+                        <!-- Follow Us: -->
+                        @if ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[0] && $layout_settings[9]->fields[0]->value==true)
+                            <div class="space-y-6">
+                                @if ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[1])
+                                    <div for="" class="text-2xl font-semibold">{{ $layout_settings[9]->fields[1]->value ? $layout_settings[9]->fields[1]->value.':' :null }}</div>
+                                @endif
+                                <livewire:footer.followus
+                                    :social_icons="$social_icons"
+                                    :social_icon_urls="$social_icon_urls"
+                                />
+                            </div>
+                        @endif
+                    </div>
                 </div>
-            </div>
 
-        </div>
+            </div>
+        @endif
     @endif
 </div>

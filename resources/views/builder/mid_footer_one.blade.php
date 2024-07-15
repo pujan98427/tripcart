@@ -86,37 +86,41 @@
                     @endif
                 </div>
         </div>
-        <div class="py-10 border-y  border-white/[0.08] footer-client-section">
-            <div class="container-1320 mx-auto ">
-                <div class="flex items-center justify-between flex-wrap tablet-md:flex-nowrap
-                gap-6 ">
-                    <!-- //recommended -->
-                    @if ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1] && $layout_settings[11]->fields[1]->features && count($layout_settings[11]->fields[1]->features) >0)
-                        <div class="flex items-center  gap-1.5 tablet-md:flex-1">
-                            @if ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0])
-                                <div for="" class="text-sm shrink-0  basis-[129px] w-full">{{ $layout_settings[11]->fields[0]->value? $layout_settings[11]->fields[0]->value.':':null }}</div>
-                            @endif
-                            <livewire:footer.recommendations
-                                :recommendations="$layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1]?$layout_settings[11]->fields[1]->features:null"
-                                class="flex-1"
-                                :imageSize="'basis-[110px]'"
-                            />
-                        </div>
-                    @endif
-                    <!-- Affiliated With: -->
-                    @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features && count($layout_settings[10]->fields[1]->features) >0)
-                        <div class="flex items-center  gap-1.5 justify-end tablet-md:flex-1">
-                            @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0])
-                                <div for="" class="text-sm max-w-[100px] w-full">{{ $layout_settings[10]->fields[0]->value ?$layout_settings[10]->fields[0]->value.':':null }}</div>
-                            @endif
-                            <livewire:footer.affiliations
-                                :affiliations="$layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1]?$layout_settings[10]->fields[1]->features:null"
-                                :imageSize="'basis-7'"
-                            />
-                        </div>
-                    @endif
+        @if (($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0] && $layout_settings[11]->field[0]->value)||($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1] && $layout_settings[11]->fields[1]->features && count($layout_settings[11]->fields[1]->features) >0)
+        ||($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0] && $layout_settings[10]->field[0]->value)||($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features && count($layout_settings[10]->fields[1]->features) >0)
+        )
+            <div class="py-10 border-y  border-white/[0.08] footer-client-section">
+                <div class="container-1320 mx-auto ">
+                    <div class="flex items-center justify-between flex-wrap tablet-md:flex-nowrap
+                    gap-6 ">
+                        <!-- //recommended -->
+                        @if ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1] && $layout_settings[11]->fields[1]->features && count($layout_settings[11]->fields[1]->features) >0)
+                            <div class="flex items-center  gap-1.5 tablet-md:flex-1">
+                                @if ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0])
+                                    <div for="" class="text-sm shrink-0  basis-[129px] w-full">{{ $layout_settings[11]->fields[0]->value? $layout_settings[11]->fields[0]->value.':':null }}</div>
+                                @endif
+                                <livewire:footer.recommendations
+                                    :recommendations="$layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1]?$layout_settings[11]->fields[1]->features:null"
+                                    class="flex-1"
+                                    :imageSize="'basis-[110px]'"
+                                />
+                            </div>
+                        @endif
+                        <!-- Affiliated With: -->
+                        @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features && count($layout_settings[10]->fields[1]->features) >0)
+                            <div class="flex items-center  gap-1.5 justify-end tablet-md:flex-1">
+                                @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0])
+                                    <div for="" class="text-sm max-w-[100px] w-full">{{ $layout_settings[10]->fields[0]->value ?$layout_settings[10]->fields[0]->value.':':null }}</div>
+                                @endif
+                                <livewire:footer.affiliations
+                                    :affiliations="$layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1]?$layout_settings[10]->fields[1]->features:null"
+                                    :imageSize="'basis-7'"
+                                />
+                            </div>
+                        @endif
+                    </div>
                 </div>
             </div>
-        </div>
+        @endif
     @endif
 </div>
