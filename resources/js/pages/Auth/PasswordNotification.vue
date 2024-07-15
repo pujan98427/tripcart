@@ -26,7 +26,7 @@ const resendPasswordResetEmail = async () => {
             toast.success("An email for password reset has been sent to you. Check your email.");
         }
     }catch (error){
-        `toast.error(error.response.data.message);`
+        toast.error(error.response.data.message);
     }
 };
 
