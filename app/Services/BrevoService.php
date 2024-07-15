@@ -68,7 +68,7 @@ class BrevoService
 
             return true;
         } catch (ClientException $e) {
-            Log::channel('payment')->info($e->getMessage());
+            Log::error($e->getMessage());
             return $e->getMessage();
         }
     }
@@ -152,7 +152,7 @@ class BrevoService
 
             return true;
         } catch (ClientException $e) {
-            Log::channel('payment')->info($e->getMessage());
+            Log::error($e->getMessage());
             return $e->getMessage();
         }
     }
@@ -183,7 +183,7 @@ class BrevoService
 
             return true;
         } catch (ClientException $e) {
-            Log::channel('payment')->info($e->getMessage());
+            Log::error($e->getMessage());
             return $e->getMessage();
         }
     }
@@ -209,7 +209,7 @@ class BrevoService
 
             return true;
         } catch (ClientException $e) {
-            Log::channel('payment')->info($e->getMessage());
+            Log::error($e->getMessage());
             return $e->getMessage();
         }
     }

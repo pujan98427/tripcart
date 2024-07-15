@@ -29,7 +29,7 @@
             {{ $customcss->value }}
         </style>
     @endif
-    <div class="bg-[rgb(var(--topHeaderBackgroundColor))] hidden md:block {{ $button_url?'':'py-3' }}">
+    <div class="bg-[rgb(var(--topHeaderBackgroundColor))] header-section hidden md:block {{ $button_url?'':'py-3' }}">
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4">
                 @if ($contact_email || $contact_phone)
@@ -47,8 +47,8 @@
     </div>
     <div class="bg-[rgb(var(--mainHeaderBackgroundColor))] py-4">
         <div class="container-1320 mx-auto">
-            <nav class="hidden lg:flex items-center justify-between   " aria-label="Global">
-                <div class="flex lg:flex-1 " >
+            <nav class="hidden lg:flex items-center justify-between navigation" aria-label="Global">
+                <div class="flex lg:flex-1" >
                     @if ($siteLogo || $siteTitle || $siteTagline)
                         <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
                     @endif
@@ -74,8 +74,8 @@
     </div>
     @if ($stickyMenu)
         <x-sticky-header>
-            <nav class="hidden lg:flex items-center justify-between  " aria-label="Global">
-                <div class="flex lg:flex-1 " >
+            <nav class="hidden lg:flex items-center justify-between" aria-label="Global">
+                <div class="flex lg:flex-1" >
                     @if ($siteLogo || $siteTitle || $siteTagline)
                         <livewire:site-branding :site_logo="$siteLogo" :sticky_menu="true"  :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
                     @endif

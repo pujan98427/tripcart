@@ -76,9 +76,9 @@ watch(props, () => {
         <div
             class="container-1320 mx-auto flex items-center gap-10 md:gap-24 about-alignment"
         >
-            <figure class="md:basis-[572px]">
+            <figure class="md:basis-[572px] thumbnail-wrapper">
                 <img
-                    class="md:max-h-[672px] w-full h-full object-cover rounded-3xl"
+                    class="md:max-h-[672px] w-full h-full object-cover rounded-3xl primary"
                     :src="props.layout_settings[0].options['image'].value.path"
                     :alt="
                         props.layout_settings[0].options['image'].value.alt_text
@@ -91,18 +91,18 @@ watch(props, () => {
                     "
                 />
                 <div
-                    class="bg-[rgba(var(--primary-color-100),0.2)] md:h-[672px] object-cover rounded-3xl"
+                    class="bg-[rgba(var(--primary-color-100),0.2)] md:h-[672px] object-cover rounded-3xl primary-fallback-img"
                     v-else
                 ></div>
             </figure>
             <div class="flex-1">
-                <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3]" v-if="props.layout_settings &&
+                <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] about-title" v-if="props.layout_settings &&
                         props.layout_settings[3] &&
                         props.layout_settings[3].value">
                     {{props.layout_settings[3].value}}
                 </h2>
                 <div
-                    class="space-y-6 mt-6 text-[clamp(16px,5vw,_var(--descriptionFontSize))]"
+                    class="space-y-6 mt-6 text-[clamp(16px,5vw,_var(--descriptionFontSize))] about-description"
                 >
                     <p
                         v-if="
@@ -125,7 +125,7 @@ watch(props, () => {
                     v-if="props.layout_settings &&
                         props.layout_settings[5] &&
                         props.layout_settings[5].value"
-                    class="inline-block group rounded-lg mt-10 py-3.5 px-6"
+                    class="inline-block group rounded-lg mt-10 py-3.5 px-6 section-btn"
                     :class="
                         props.style_settings &&
                         props.style_settings[1] &&

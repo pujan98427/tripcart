@@ -68,13 +68,13 @@ onMounted(() => {
     :style="`--bg-color:${props.style_settings[0] && props.style_settings[0].value ?hexToRgb(props.style_settings[0].value):'rgb(16,31,55)'};
         --footer-text-color:${props.style_settings[1] && props.style_settings[1].value ?hexToRgb(props.style_settings[1].value):'rgb(255,255,255)'}`"
     >
-        <div class="bg-[rgb(var(--bg-color))]   text-center md:text-left py-6 px-4  text-[rgb(var(--footer-text-color))]"
+        <div class="bg-[rgb(var(--bg-color))]   text-center md:text-left py-6 px-4  text-[rgb(var(--footer-text-color))] footer-section"
        >
             <div class="flex  container-1320 mx-auto md:items-center gap-4 flex-wrap" :class="((props.layout_settings && props.layout_settings[0]) && props.layout_settings[0].value && (props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true))? 'flex-col md:flex-row flex-wrap md:flex-nowrap md:justify-between':'md:justify-center'">
-                <p class='footer-credit' v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">{{ replaceToken(props.layout_settings[0].value) }}</p>
-                <div class="payment-support flex items-center justify-center gap-4 font-semibold" v-if="(props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true)">
+                <p class='footer-credit copyright-msg' v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">{{ replaceToken(props.layout_settings[0].value) }}</p>
+                <div class="payment-support flex items-center justify-center gap-4 font-semibold payment-gateways" v-if="(props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true)">
                     <span class="">We Accept:</span>
-                    <figure class="" v-for="(payment_gateway,index) in paymentGateways" :key="index">
+                    <figure class="payment-thumbnail" v-for="(payment_gateway,index) in paymentGateways" :key="index">
                         <img :alt="payment_gateway.name" :src="'/'+payment_gateway.icon">
                     </figure>
                 </div>

@@ -1,4 +1,4 @@
-<div class="">
+<div class="navigation">
     <div class="space-y-6">
         <h2 class="widget-title text-[rgb(var(--footerTextColor))] text-2xl">{{ $navigation_title }}</h2>
         <ul class="footer-menu text-[rgb(var(--footerTextColor))] space-y-5">

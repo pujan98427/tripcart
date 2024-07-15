@@ -30,7 +30,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 
         }
     </component>
-    <div class="trip_cart_Title  gap-4" :class="props.centered ? 'text-center':'flex md:items-center flex-col md:flex-row'" >
+    <div class="trip_cart_Title site-branding gap-4" :class="props.centered ? 'text-center':'flex md:items-center flex-col md:flex-row'" >
         <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="#" v-if="props.site_logo" >
             <img
                 alt="Trip Cart Logo"

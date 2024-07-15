@@ -138,14 +138,14 @@ const overlayComputed = computed(() => {
                     <div
                         v-if="props.layout_settings[0].options['video'].value"
                         v-html="autoplayVideo"
-                        class="h-full w-full object-cover object-center"
+                        class="h-full w-full object-cover object-center hero-video-wrapper"
                     ></div>
                 
                     <img
                     v-else
                         src="/images/static/hero_bg.jpg"
                         alt="tripcart static hero banner image"
-                        class="object-cover w-full h-full mx-auto"
+                        class="object-cover w-full h-full mx-auto hero-image-wrapper"
                     />
                   
                     
@@ -160,13 +160,13 @@ const overlayComputed = computed(() => {
                                 .alt_text
                         "
                         v-if="props.layout_settings[0].options['image'].value"
-                        class="object-cover mx-auto"
+                        class="object-cover mx-auto hero-image-wrapper"
                     />
                   
                     <img  v-else
                         src="/images/static/hero_bg.jpg"
                         alt="tripcart static hero banner image"
-                        class="object-cover w-full h-full mx-auto"
+                        class="object-cover w-full h-full mx-auto hero-image-wrapper"
                     />
                 </template>
                 <div
@@ -187,20 +187,20 @@ const overlayComputed = computed(() => {
                     <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                     <div class="relative max-w-[634px] hero-alignment" style="">
                         <h2
-                            class="text-white text-[clamp(32px,5vw,_var(--headingFontSize))] font-bold md:leading-[1.18]"
+                            class="text-white text-[clamp(32px,5vw,_var(--headingFontSize))] font-bold md:leading-[1.18] title"
                             v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value"
                         >
                             {{ props.layout_settings[1].value }}
                         </h2>
                         <p
-                            class="text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white"
+                            class="text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white description"
                             v-if="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value"
                         >
                             {{ props.layout_settings[2].value }}
                         </p>
                         <a
                             v-if="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value"
-                            class="inline-block px-10 py-3.5 mt-8 rounded-lg font-semibold bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-80))] hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))]"
+                            class="inline-block px-10 py-3.5 mt-8 rounded-lg font-semibold bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-80))] hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] outline-btn"
                             :href="
                                 props.layout_settings &&
                                 props.layout_settings[4] &&
@@ -227,7 +227,7 @@ const overlayComputed = computed(() => {
                 class="shadow-15 bg-white max-w-[1098px] mx-auto md:flex md:items-center p-4 rounded-2xl"
             >
                 <div
-                    class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
+                    class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30 search-item"
                 >
                     <span class="">
                         <svg
@@ -254,7 +254,7 @@ const overlayComputed = computed(() => {
                     </select>
                 </div>
                 <div
-                    class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
+                    class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30 search-item"
                 >
                     <span class="">
                         <svg
@@ -278,7 +278,7 @@ const overlayComputed = computed(() => {
                     </select>
                 </div>
                 <div
-                    class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
+                    class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30 search-item"
                 >
                     <span class="">
                         <svg

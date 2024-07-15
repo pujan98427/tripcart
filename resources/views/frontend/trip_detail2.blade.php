@@ -41,7 +41,7 @@
                     @endphp
 
                     <div id="tripNav"
-                         class=" mb-8 sticky top-0 bg-[rgb(var(--white-color))] overflow-hidden scroll-mt-14 z-[9998]">
+                         class=" mb-8 sticky top-0 bg-[rgb(var(--white-color))] overflow-hidden scroll-mt-14 z-[9998] trip-nav">
                         <livewire:trip-detail-nav :trip="[
                             'overview' => $hasTripDescription,
                             'itinerary' => $itineraries && count($itineraries) > 0 ? true : false,
@@ -60,7 +60,7 @@
                     @endif
 
                     @if ($itineraries && count($itineraries))
-                        <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-10">
+                        <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-10 trip-itinerary">
                             <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title? :'Tour Itinerary'"
                                                             :itineraries="$itineraries" :durationType="$durationType"
                                                             :galleries="$galleries" />
@@ -68,13 +68,13 @@
                     @endif
 
                     @if ($includeExcludes)
-                        <section id="includeExclude">
+                        <section id="includeExclude" class="include-exclude">
                             <livewire:trip-include-exclude :includeExcludes="$includeExcludes" />
                         </section>
                     @endif
 
                     @if ($dates && count($dates['dates']) > 0)
-                        <section id="availability" class="lg:mb-16 mb-8 scroll-mt-10">
+                        <section id="availability" class="lg:mb-16 mb-8 scroll-mt-10 trip-availability">
                             <livewire:departure-availability :dates="$dates" :currency="$currency"
                                                              :groupDiscounts="$groupDiscounts"
                                                              :cutOfTime="$cutOfDetail['cutoff_time']"
