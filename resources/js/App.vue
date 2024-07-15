@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { useGalleryStore } from "@/store/gallery.store.ts";
-import { onMounted, ref, watch } from "vue";
+import { onMounted, ref } from "vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import { useAccountStore } from "@/store/account.store.ts";
 import Preloader from "@/components/Preloader.vue";
