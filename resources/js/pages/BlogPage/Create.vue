@@ -40,7 +40,7 @@ let seoSocialType = ref(null);
 const originalImageId = ref(null);
 const selectedImage = ref(null);
 const showTempPreviewLink = ref(false);
-
+const tempPreviewMessage = ref("");
 const customFormModal = ref(false);
 const customForms = ref([]);
 const selectedCustomForm = ref(null);
@@ -228,7 +228,14 @@ const createPage = (): void => {
   Api()
     .post("/blog-pages", { ...formData.value })
     .then((response: AxiosResponse) => {
-      toast.success("Created successfully");
+
+      // toast.success("Created successfully");
+      showTempPreviewLink.value = true;
+      tempPreviewMessage.value = "Page created successfully";
+      setTimeout(() => {
+        showTempPreviewLink.value = false;
+      }, 10000);
+
       router.push({
         name: "update-blog-page",
         params: { slug: formData.value.slug }
@@ -267,6 +274,7 @@ const updatePage = (): void => {
       slug.value = formData.value.slug;
       fetchBlogPage(slug.value);
       showTempPreviewLink.value = true;
+      tempPreviewMessage.value = "Page updated successfully";
       setTimeout(() => {
         showTempPreviewLink.value = false;
       }, 10000);
@@ -1063,7 +1071,7 @@ function fileSelected(file) {
           v-if="showTempPreviewLink"
         >
           <p class="inline-flex items-center">
-            Page updated.
+            {{ tempPreviewMessage }}
             <a
               :href="pageUrl"
               class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"

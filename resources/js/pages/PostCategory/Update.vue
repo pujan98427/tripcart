@@ -68,6 +68,7 @@ interface ValidationErrorsInterface {
     slug: Array<string>;
     description: Array<string>;
     images: Array<string>;
+    parent_id: Array<string>;
 }
 
 const formData = ref<FormDataInterface>({
@@ -85,6 +86,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
     slug: [],
     description: [],
     images: [],
+    parent_id: [],
 });
 
 onMounted(() => {
@@ -112,8 +114,7 @@ watch(
 const fetchParentPostCategory = async (): void => {
     try {
         const response = await getParentPostCategory();
-        let categories = response.data.data.parentPostCategories.filter((item) => item.slug !== routeSlug.value);
-        parentCategories.value = categories.map((_postCategory) => _postCategory.label);
+        parentCategories.value = response.data.data.parentPostCategories.filter((item) => item.slug !== routeSlug.value);
     }catch (error) {
         toast.error(error.response.data.message);
     }
@@ -159,6 +160,14 @@ const updatePostCategory = async (): void => {
 
         const response = await updatePostCategoryData(routeSlug.value, form);
         fetchSinglePostCategory();
+        validationErrors.value = {
+            title: [],
+            status: [],
+            slug: [],
+            description: [],
+            images: [],
+            parent_id: [],
+        };
         toast.success("Updated successfully");
         routeSlug.value = formData.value.slug;
     }catch (error) {
@@ -336,20 +345,21 @@ const updateSlug = (slug) => {
                                                 Select Parent
                                             </label>
                                         </div>
-                                        <div class="flex items-center gap-1.5 flex-1">
+                                        <div class="flex-1">
                                             <v-select
                                                 :disabled="formData.children.length"
                                                 v-model="formData.parent_id"
                                                 :options="parentCategories"
                                                 class="w-full text-sm"
                                                 clearable
-                                                :placeholder="formData.children.length ? 'Parent Category' : 'Select Parent Destination'"
                                                 selectOnTab
-                                            >
+                                                :placeholder="formData.children.length ? 'Parent Category' : 'Select Parent Destination'"
+                                                :reduce="parent_category => parent_category.id">
                                                 <template v-slot:no-options>
                                                     <span></span>
                                                 </template>
                                             </v-select>
+                                            <ValidationError :errors="validationErrors.parent_id" />
                                         </div>
                                     </div>
 
