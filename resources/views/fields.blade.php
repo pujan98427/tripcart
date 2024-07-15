@@ -1,6 +1,6 @@
 <form action="{{ route("page.form") }}" class="custom_form" method="POST">
     @csrf
-    <input type="hidden" name="custom_form_id" value="{{ $customFormFields->first()->id }}"/>
+    <input type="hidden" name="custom_form_id" value="{{ $customFormFields->first()?$customFormFields->first()->id:null }}"/>
     <div class="flex gap-4">
         <div class="flex-1 px-6 py-4 space-y-6">
             @foreach($customFormFields as $field)
@@ -15,6 +15,7 @@
                     @if(in_array($field->type, ['text', 'email', 'number', 'phone']))
                         <input type="{{ $field->type }}"
                                value="{{ old($field->slug) }}"
+                               placeholder="{{ $field->placeholder }}"
                                class="w-full mt-2 rounded-lg  shadow-1 h-11 border border-base-30 text-base-100 placeholder-base-40 text-sm py-2.5 px-4" name="{{ $field->slug }}"/>
                     @endif
                     @if($field->type === 'textarea')
@@ -87,7 +88,13 @@
                 </div>
             @endforeach
             @if ($renderForFrontend)
-                <button type="submit" class="bg-primary-100 p-5 text-white text-sm font-semibold py-3 rounded-lg">Submit</button>
+                <button x-data={spinner:false} @click='spinner=true' type="submit" class="bg-primary-100 p-5 inline-flex items-center gap-2 text-white text-sm font-semibold py-3 rounded-lg">
+                    
+                    Submit
+                    <span x-show="spinner" >
+                        <x-svgs.SpinnerSvg />
+                    </span>
+                </button>
             @endif
         </div>
     </div>

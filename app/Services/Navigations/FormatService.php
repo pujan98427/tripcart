@@ -228,10 +228,6 @@ class FormatService
         $navigations = [];
 
         $this->menus->each(function ($menu) use (&$navigations) {
-            // if ($menu->name=='Post Category List') {
-            //     dd($menu->initial_slug);
-            // }
-            \Log::info($menu->name);
             $navigations[] = [
                 'label' => $menu->name,
                 'gid' => $menu->general_id,

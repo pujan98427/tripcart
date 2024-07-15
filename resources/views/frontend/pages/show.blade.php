@@ -94,13 +94,21 @@
 
         </div>
     --}}
-
-        <div id="toast-body" class="fixed bottom-32 transition-transform duration-300 ease-in-out    " >
-           <div class="rounded py-2 px-5 text-white text-sm bg-green-500 ">
-               <p id="toast-message"></p>
-           </div>
-
-        </div>
+    @if(session('message'))
+    <div id="toast-body" class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out" style="display: block;">
+       <div class="rounded py-4 px-6 font-medium text-sm bg-[#F6FEF9] border border-[#12B76A]">
+           <p>{{ session('message') }}</p>
+       </div>
+    </div>
+    <script>
+        setTimeout(function() {
+            var toastBody = document.getElementById('toast-body');
+            if (toastBody) {
+                toastBody.style.display = 'none';
+            }
+        }, 5000);
+    </script>
+@endif
 
     <div
         class="w-[min(calc(100%_-_32px),_873px)] mx-auto mt-8 md:mt-16 editor-content text-lg"
@@ -115,21 +123,19 @@
     </div>
 @endsection
 @push('scripts')
-<script>
+{{-- <script>
     function showToast(message) {
         const toastBody = document.getElementById('toast-body');
         const toastMessage = document.getElementById('toast-message');
         toastMessage.textContent = message;
-        toastBody.classList.add ('right-10');
+        toastBody.classList.add ('right-10 block');
 
         // Hide the toast after 3 seconds
         setTimeout(() => {
-            toastBody.classList.add ('right-full');
+            toastBody.classList.add ('right-full ');
         }, 10000);
     }
-@if(session('message'))
-    showToast('{{ session('message') }}');
-@endif
-</script>
+
+</script> --}}
 @endpush
 @vite("resources/js/editor.js")
