@@ -6,8 +6,10 @@ namespace App\Services\Form;
 
 use App\Http\Resources\Form\CustomFormResource;
 use App\Models\CustomForm;
+use App\Models\Feature;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
@@ -179,7 +181,15 @@ class CustomFormService
         $blocks = collect(data_get($description,'blocks'))->each(function ($block) use ($agencyId, $renderForFrontend) {
             if ($block->type === "customForm") {
                 $customFormFields  = $this->customFormFields("id", $block->data?->customFormId, $agencyId);
-                $block->data->html = view("fields", compact('customFormFields', 'renderForFrontend'))->render();
+                $siteKey = null;
+                $recaptchaVersion = null;
+                if($renderForFrontend){
+                    $feature = Feature::where('agency_id', $agencyId)->first();
+                    $siteKey = $feature->is_reCaptcha_enabled ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
+                    $recaptchaVersion = $feature->is_reCaptcha_enabled ? json_decode($feature->reCaptcha_version)->value : null;
+                    // Log::info(json_decode($feature->reCaptcha_version)->value);
+                }
+                $block->data->html = view("fields", compact('customFormFields', 'renderForFrontend', 'siteKey', 'recaptchaVersion'))->render();
             }
             return $block;
         });
