@@ -55,8 +55,25 @@ interface ValidationErrorsInterface {
     description: Array<string>;
     slug: Array<string>;
     images: Array<string>;
+    parent_id: Array<string>;
 }
 
+const formData = ref<FormDataInterface>({
+    name: "",
+    is_active: true,
+    slug: "",
+    parent_id: "",
+    description: "",
+});
+
+const validationErrors = ref<ValidationErrorsInterface>({
+    name: [],
+    is_active: [],
+    description: [],
+    slug: [],
+    images: [],
+    parent_id: [],
+});
 
 onMounted(() => {
     fetchParentDestinations();
@@ -97,7 +114,7 @@ const createDestination = async () => {
         form.append("slug", formData.value.slug);
         form.append("description", formData.value.description ?? "");
         form.append("is_active", isDestinationDraft.value ? "0" : "1");
-        form.append("parent_id", formData.value.parent_id.label ?? "");
+        form.append("parent_id", formData.value.parent_id ?? "");
         form.append("gallery_id", selectedImage.value?.id ?? "");
 
         const response = await saveDestination(form);
@@ -105,6 +122,14 @@ const createDestination = async () => {
             name: "update-destination",
             params: { slug: formData.value.slug },
         });
+        validationErrors.value = {
+            name: [],
+            is_active: [],
+            description: [],
+            slug: [],
+            images: [],
+            parent_id: [],
+        };
         toast.success("Created successfully");
     }catch (error){
         validationErrors.value = error.response.data.errors;
@@ -173,12 +198,21 @@ const updateSlug = (slug) => {
                                                 Select Parent
                                             </label>
                                         </div>
-                                        <div class="flex items-center gap-1.5 flex-1">
-                                            <v-select class="w-full text-sm" v-model="formData.parent_id" :options="parentDestinations" clearable selectOnTab placeholder="Select Parent Destination">
+                                        <div class="flex-1">
+                                            <v-select
+                                              class="w-full text-sm"
+                                              v-model="formData.parent_id"
+                                              :options="parentDestinations"
+                                              clearable
+                                              selectOnTab
+                                              placeholder="Select Parent Destination"
+                                              :reduce="parent_destination => parent_destination.id">
+                                            >
                                                 <template v-slot:no-options>
                                                     <span></span>
                                                 </template>
                                             </v-select>
+                                          <ValidationError :errors="validationErrors.parent_id" />
                                         </div>
                                     </div>
 

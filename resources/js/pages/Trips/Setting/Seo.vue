@@ -212,17 +212,7 @@ const finalUrl = computed<string>(() => {
                                         >
                                             Tour</label
                                         >
-                                        <span
-                                            class="inline-block text-base-50 group relative cursor-pointer"
-                                        >
-                                            <HelpToolSvg />
-                                            <ToolTip
-                                                >Enable clear navigation paths
-                                                for users by setting up and
-                                                customizing breadcrumb
-                                                trails</ToolTip
-                                            >
-                                        </span>
+                                        
                                     </div>
                                     <div
                                         class="flex-1 flex items-center gap-1.5"
@@ -271,17 +261,7 @@ const finalUrl = computed<string>(() => {
                                         >
                                             Destination</label
                                         >
-                                        <span
-                                            class="inline-block text-base-50 group relative cursor-pointer"
-                                        >
-                                            <HelpToolSvg />
-                                            <ToolTip
-                                                >Enable clear navigation paths
-                                                for users by setting up and
-                                                customizing breadcrumb
-                                                trails</ToolTip
-                                            >
-                                        </span>
+                                       
                                     </div>
 
                                     <div
@@ -331,9 +311,7 @@ const finalUrl = computed<string>(() => {
                                         >
                                             Activities</label
                                         >
-                                        <span class="inline-block text-base-50">
-                                            <HelpToolSvg />
-                                        </span>
+                                     
                                     </div>
 
                                     <div
@@ -386,9 +364,7 @@ const finalUrl = computed<string>(() => {
                                         >
                                             Blog Listing Page</label
                                         >
-                                        <span class="inline-block text-base-50">
-                                            <HelpToolSvg />
-                                        </span>
+                                      
                                     </div>
 
                                     <div
@@ -440,9 +416,7 @@ const finalUrl = computed<string>(() => {
                                   >
                                     Post Category</label
                                   >
-                                  <span class="inline-block text-base-50">
-                                            <HelpToolSvg />
-                                        </span>
+                               
                                 </div>
 
                                 <div
@@ -502,17 +476,7 @@ const finalUrl = computed<string>(() => {
                                             >
                                                 Enable Breadcrumb</label
                                             >
-                                            <span
-                                                class="inline-block text-base-50 group relative cursor-pointer"
-                                            >
-                                                <HelpToolSvg />
-                                                <ToolTip
-                                                    >Enable clear navigation
-                                                    paths for users by setting
-                                                    up and customizing
-                                                    breadcrumb trails</ToolTip
-                                                >
-                                            </span>
+                                          
                                         </div>
                                         <div class="flex-1">
                                             <SwitchToggle
@@ -536,11 +500,7 @@ const finalUrl = computed<string>(() => {
                                             >
                                                 Separator</label
                                             >
-                                            <span
-                                                class="inline-block text-base-50"
-                                            >
-                                                <HelpToolSvg />
-                                            </span>
+                                           
                                         </div>
                                         <div
                                             class="flex content-between gap-4 mt-4"
@@ -579,17 +539,7 @@ const finalUrl = computed<string>(() => {
                                             >
                                                 Homepage Settings</label
                                             >
-                                            <span
-                                                class="inline-block text-base-50 group relative cursor-pointer"
-                                            >
-                                                <HelpToolSvg />
-                                                <ToolTip
-                                                    >Enable clear navigation
-                                                    paths for users by setting
-                                                    up and customizing
-                                                    breadcrumb trails</ToolTip
-                                                >
-                                            </span>
+                                        
                                         </div>
                                         <div class="flex-1">
                                             <Input
@@ -623,16 +573,7 @@ const finalUrl = computed<string>(() => {
                                     >
                                         Enable Tour Schema</label
                                     >
-                                    <span
-                                        class="inline-block text-base-50 group relative cursor-pointer"
-                                    >
-                                        <HelpToolSvg />
-                                        <ToolTip
-                                            >Enable clear navigation paths for
-                                            users by setting up and customizing
-                                            breadcrumb trails</ToolTip
-                                        >
-                                    </span>
+                                  
                                 </div>
                                 <div class="flex-1">
                                     <SwitchToggle
@@ -652,16 +593,7 @@ const finalUrl = computed<string>(() => {
                                     >
                                         Enable Post Schema</label
                                     >
-                                    <span
-                                        class="inline-block text-base-50 group relative cursor-pointer"
-                                    >
-                                        <HelpToolSvg />
-                                        <ToolTip
-                                            >Enable clear navigation paths for
-                                            users by setting up and customizing
-                                            breadcrumb trails</ToolTip
-                                        >
-                                    </span>
+                                   
                                 </div>
                                 <div class="flex-1">
                                     <SwitchToggle
@@ -681,16 +613,7 @@ const finalUrl = computed<string>(() => {
                                     >
                                         Enable FAQ's Schema</label
                                     >
-                                    <span
-                                        class="inline-block text-base-50 group relative cursor-pointer"
-                                    >
-                                        <HelpToolSvg />
-                                        <ToolTip
-                                            >Enable clear navigation paths for
-                                            users by setting up and customizing
-                                            breadcrumb trails</ToolTip
-                                        >
-                                    </span>
+                                    
                                 </div>
                                 <div class="flex-1">
                                     <SwitchToggle

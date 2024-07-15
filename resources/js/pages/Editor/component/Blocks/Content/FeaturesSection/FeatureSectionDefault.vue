@@ -65,7 +65,7 @@ watch( props, () => {
 
             >
                 <span
-                    class="inline-flex items-center text-3xl feature-icon justify-center rounded-lg w-[70px] h-[70px] text-[rgb(var(--iconColor))] bg-[rgba(var(--iconColor),0.1)]"
+                    class="inline-flex feature-icon items-center text-3xl feature-icon justify-center rounded-lg w-[70px] h-[70px] text-[rgb(var(--iconColor))] bg-[rgba(var(--iconColor),0.1)]"
                     :style="`--iconColor:${feature[1] && feature[1].value ?hexToRgb(feature[1].value):'rgb(0,0,0)'}`"
                 >
                 <i
@@ -73,10 +73,10 @@ watch( props, () => {
                     :class="`fas fa-${feature[0].value}`"
                 ></i>
                 </span>
-                <h2 class="text-[clamp(1.375rem,5vw,_var(--titleFontSize))] mt-4 md:mt-8" v-if="feature[2] && feature[2].value ">
+                <h2 class="text-[clamp(1.375rem,5vw,_var(--titleFontSize))] mt-4 md:mt-8 feature-title" v-if="feature[2] && feature[2].value ">
                     {{ feature[2].value }}
                 </h2>
-                <p class="mt-2 text-[clamp(16px,5vw,_var(--descriptionFontSize))]" v-if="feature[3] && feature[3].value">
+                <p class="mt-2 text-[clamp(16px,5vw,_var(--descriptionFontSize))] feature-description" v-if="feature[3] && feature[3].value">
                     {{  feature[3].value }}
                 </p>
             </div>

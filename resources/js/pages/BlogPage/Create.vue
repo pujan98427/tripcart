@@ -41,7 +41,7 @@ let seoSocialType = ref(null);
 const originalImageId = ref(null);
 const selectedImage = ref(null);
 const showTempPreviewLink = ref(false);
-
+const tempPreviewMessage = ref("");
 const customFormModal = ref(false);
 const customForms = ref([]);
 const selectedCustomForm = ref(null);
@@ -217,58 +217,66 @@ const createPage = (): void => {
         formData.value.description = JSON.stringify(formData.value.description);
     }
 
-    formData.value.gallery_id = selectedImage.value?.id ?? "";
-    Api()
-        .post("/blog-pages", { ...formData.value })
-        .then((response: AxiosResponse) => {
-            toast.success("Created successfully");
-            router.push({
-                name: "update-blog-page",
-                params: { slug: formData.value.slug }
-            });
-            createMode.value = false;
-            slug.value = formData.value.slug;
-            fetchBlogPage(slug.value);
-            btnText.value = "Update";
-        })
-        .catch((error: AxiosError) => {
-            if (error.response?.status === 422) {
-                // @ts-expect-error
-                validationErrors.value = error.response.data.errors;
-            }
-        });
+  formData.value.gallery_id = selectedImage.value?.id ?? "";
+  Api()
+    .post("/blog-pages", { ...formData.value })
+    .then((response: AxiosResponse) => {
+
+      // toast.success("Created successfully");
+      showTempPreviewLink.value = true;
+      tempPreviewMessage.value = "Page created successfully";
+      setTimeout(() => {
+        showTempPreviewLink.value = false;
+      }, 10000);
+
+      router.push({
+        name: "update-blog-page",
+        params: { slug: formData.value.slug }
+      });
+      createMode.value = false;
+      slug.value = formData.value.slug;
+      fetchBlogPage(slug.value);
+      btnText.value = "Update";
+    })
+    .catch((error: AxiosError) => {
+      if (error.response?.status === 422) {
+        // @ts-expect-error
+        validationErrors.value = error.response.data.errors;
+      }
+    });
 };
 
 const updatePage = (): void => {
-    if (typeof formData.value.description !== "string") {
-        formData.value.description = JSON.stringify(formData.value.description);
-    }
-    formData.value.gallery_id = selectedImage.value?.id ?? "";
-    if (
-        originalImageId.value &&
-        originalImageId.value != selectedImage.value?.id
-    ) {
-        formData.value.previous_image_id = originalImageId.value ?? "";
-    }
-    Api()
-        .put(`/blog-pages/${slug.value}`, { ...formData.value })
-        .then((response: AxiosResponse) => {
-            router.push({
-                name: "update-blog-page",
-                params: { slug: formData.value.slug }
-            });
-            slug.value = formData.value.slug;
-            fetchBlogPage(slug.value);
-            showTempPreviewLink.value = true;
-            setTimeout(() => {
-                showTempPreviewLink.value = false;
-            }, 10000);
-            // toast.success("Updated successfully");
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        });
+  if (typeof formData.value.description !== "string") {
+    formData.value.description = JSON.stringify(formData.value.description);
+  }
+  formData.value.gallery_id = selectedImage.value?.id ?? "";
+  if (
+    originalImageId.value &&
+    originalImageId.value != selectedImage.value?.id
+  ) {
+    formData.value.previous_image_id = originalImageId.value ?? "";
+  }
+  Api()
+    .put(`/blog-pages/${slug.value}`, { ...formData.value })
+    .then((response: AxiosResponse) => {
+      router.push({
+        name: "update-blog-page",
+        params: { slug: formData.value.slug }
+      });
+      slug.value = formData.value.slug;
+      fetchBlogPage(slug.value);
+      showTempPreviewLink.value = true;
+      tempPreviewMessage.value = "Page updated successfully";
+      setTimeout(() => {
+        showTempPreviewLink.value = false;
+      }, 10000);
+      // toast.success("Updated successfully");
+    })
+    .catch((error: AxiosError) => {
+      // @ts-expect-error
+      validationErrors.value = error.response.data.errors;
+    });
 };
 
 const fetchSeo = (): void => {
@@ -476,79 +484,81 @@ function fileSelected(file) {
                                 <EditSvg />
                             </span>
                         </span>
-                        <ValidationError
-                            :errors="validationErrors.slug"
-                        />
-                        <p class="text-base-50 mt-6 font-medium"><strong>{{ authStore.user.name }}</strong> published
-                            this on <strong>{{ formData.published_on }}.</strong></p>
-                        <div class="py-14">
-                            <NewPostEditor
-                                v-if="loaded"
-                                :note="formData.description"
-                                :customForm="true"
-                                @save-note="saveNote"
-                                :selectedImage="selectedImage"
-                                @toggleImageModalPost="toggleImageModalPost"
-                                @showCustomFormModal="addForm"
-                            />
-                        </div>
-                    </div>
-                </div>
-                <PageSeoSetting
-                    v-if="pageSeo"
-                    :page-id="formData.id"
-                    :agency-id="accountStore.companyProfile.id"
-                    :seoSelectedImage="seoSelectedImage"
-                    :slug="formData.slug"
-                    :title="formData.title"
-                    :url="`${authStore.user.agency_domain}/${formData.slug}/`"
-                    page-type="page"
-                    style="z-index: 9999"
-                    @closeModal="closeSeoModal"
-                    @openSeoGallery="toggleImageModalPost"
-                    @removeSeoSelectedImage="removeSeoSelectedImage"
-                    @selectSeoImage="selectThisImage"
-                />
-                <Modal
-                    @addForm="addForm"
-                    title="Select form"
-                    v-if="customFormModal"
-                    :maxHeight="'min-h-[300px]'"
-                    @close-modal="closeModal"
-                >
-                    <div class="border-b border-base-30 my-6"></div>
-                    <div class="">
 
-                        <div class="space-y-6 pb-20 ">
-                            <div class="flex items-center gap-2  " v-for="(customForm,index) in customForms">
-                                <RadioToggle name="customForm" :label="customForm.title" :value="customForm.slug"
-                                             @click="selectedCustomForm = customForm.slug"></RadioToggle>
-                            </div>
-                        </div>
+            <ValidationError
+              :errors="validationErrors.slug"
+            />
+            <p class="text-base-50 mt-6 font-medium"><strong>{{ authStore.user.name }}</strong> published
+              this on <strong>{{ formData.published_on }}.</strong></p>
+            <div class="py-14">
+              <NewPostEditor
+                v-if="loaded"
+                :note="formData.description"
+                :customForm="true"
+                @save-note="saveNote"
+                :selectedImage="selectedImage"
+                @toggleImageModalPost="toggleImageModalPost"
+                @showCustomFormModal="addForm"
+              />
+            </div>
+           
 
-                        <div class="absolute bg-white text-right p-4 left-0 bottom-3 right-0">
-                            <Button type="button" class="" @click="selectCustomForm(selectedCustomForm)">Select</Button>
-                        </div>
-                    </div>
-                </Modal>
-                <div
-                    class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6"
-                    v-if="showTempPreviewLink"
-                >
-                    <p class="inline-flex items-center">
-                        Page updated.
-                        <a
-                            :href="pageUrl"
-                            class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
-                            target="_blank"
-                        >View Page</a
-                        >
-                    </p>
-                </div>
-            </section>
-        </main>
+          </div>
+        </div>
+        <PageSeoSetting
+          v-if="pageSeo"
+          :page-id="formData.id"
+          :agency-id="accountStore.companyProfile.id"
+          :seoSelectedImage="seoSelectedImage"
+          :slug="formData.slug"
+          :title="formData.title"
+          :url="`${authStore.user.agency_domain}/${formData.slug}/`"
+          page-type="page"
+          style="z-index: 9999"
+          @closeModal="closeSeoModal"
+          @openSeoGallery="toggleImageModalPost"
+          @removeSeoSelectedImage="removeSeoSelectedImage"
+          @selectSeoImage="selectThisImage"
+        />
+        <Modal
+          @addForm="addForm"
+          title="Select form"
+          v-if="customFormModal"
+          :maxHeight="'min-h-[300px]'"
+          @close-modal="closeModal"
+        >
+          <div class="border-b border-base-30 my-6"></div>
+          <div class="">
 
-    </div>
+            <div class="space-y-6 pb-20 ">
+              <div class="flex items-center gap-2  " v-for="(customForm,index) in customForms">
+                <RadioToggle name="customForm" :label="customForm.title" :value="customForm.slug"
+                             @click="selectedCustomForm = customForm.slug"></RadioToggle>
+              </div>
+            </div>
+
+            <div class="absolute bg-white text-right p-4 left-0 bottom-3 right-0">
+              <Button type="button" class="" @click="selectCustomForm(selectedCustomForm)">Select</Button>
+            </div>
+          </div>
+        </Modal>
+        <div
+          class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6"
+          v-if="showTempPreviewLink"
+        >
+          <p class="inline-flex items-center">
+            {{ tempPreviewMessage }}
+            <a
+              :href="pageUrl"
+              class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
+              target="_blank"
+            >View Page</a
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
 
 </template>
 <style lang="scss" scoped>

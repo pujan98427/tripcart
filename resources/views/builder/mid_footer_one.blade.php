@@ -19,7 +19,7 @@
                     <div class="space-y-6">
                         @if ($showLogo)
                             <div class="">
-                                <figure >
+                                <figure class="site-logo">
                                     <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="/">
                                         @if ($siteLogo)
                                             <img
@@ -31,7 +31,7 @@
                                     </a>
                                 </figure>
                                 @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
-                                    <p class="mt-2">{{ $layout_settings[3]->value }}</p>
+                                    <p class="mt-2 logo-description">{{ $layout_settings[3]->value }}</p>
                                 @endif
                             </div>
                         @endif
@@ -40,13 +40,13 @@
                                 @foreach ($layout_settings[4]->features as $field)
                                     <div class="flex items-center gap-2 text-sm text-[rgb(var(--footerTextColor))]">
                                         <span
-                                            class="inline-block align-middle text-[rgb(var(--footerTextColor))]"
+                                            class="inline-block align-middle text-[rgb(var(--footerTextColor))] icon"
                                         >
                                             <i
                                                 class="fas fa-{{ $field && $field[0]->value ? $field[0]->value:'phone-volume' }}"
                                             ></i>
                                         </span>
-                                        <a href="{{ $field && $field[2]->value? $field[2]->value:'#' }}">{{ $field && $field[1]->value ? $field[1]->value:'' }}</a>
+                                        <a href="{{ $field && $field[2]->value? $field[2]->value:'#' }}" class="field-title">{{ $field && $field[1]->value ? $field[1]->value:'' }}</a>
                                     </div>
                                 @endforeach
                             </div>
@@ -85,13 +85,13 @@
                     @endif
                 </div>
         </div>
-        <div class="py-10 border-y  border-white/[0.08]">
+        <div class="py-10 border-y  border-white/[0.08] footer-client-section">
             <div class="container-1320 mx-auto ">
                 <div class="flex items-center justify-between flex-wrap tablet-md:flex-nowrap
                 gap-6 ">
                     <!-- //recommended -->
                     @if ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1] && $layout_settings[11]->fields[1]->features && count($layout_settings[11]->fields[1]->features) >0)
-                        <div class="flex items-center  gap-1.5 tablet-md:flex-1 ">
+                        <div class="flex items-center  gap-1.5 tablet-md:flex-1">
                             @if ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0])
                                 <div for="" class="text-sm shrink-0  basis-[129px] w-full">{{ $layout_settings[11]->fields[0]->value? $layout_settings[11]->fields[0]->value.':':null }}</div>
                             @endif

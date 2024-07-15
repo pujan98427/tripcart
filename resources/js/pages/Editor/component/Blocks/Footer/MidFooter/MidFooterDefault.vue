@@ -55,7 +55,7 @@ const hexToRgb = (hex: string) => {
                 <!-- column 1 -->
                 <div class="space-y-6">
                     <div class=""v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true)">
-                        <figure >
+                        <figure class="site-logo">
                             <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="#" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value" >
                                 <img
                                     alt=" Logo"
@@ -71,7 +71,7 @@ const hexToRgb = (hex: string) => {
                                 />
                             </a>
                         </figure>
-                        <p class="mt-2" v-if="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value">{{ props.layout_settings[3].value }}</p>
+                        <p class="mt-2 logo-description" v-if="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value">{{ props.layout_settings[3].value }}</p>
 
                     </div>
 
@@ -87,7 +87,7 @@ const hexToRgb = (hex: string) => {
                                     :class="`fas fa-${field && field[0].value ?field[0].value:'phone-volume'}`"
                                 ></i>
                             </span>
-                            <a :href="field && field[2].value? field[2].value:'#'">{{ field && field[1].value ?field[1].value:'' }}</a>
+                            <a :href="field && field[2].value? field[2].value:'#'" class="field-title">{{ field && field[1].value ?field[1].value:'' }}</a>
                         </div>
                     </div>
                 </div>
@@ -110,7 +110,7 @@ const hexToRgb = (hex: string) => {
                  />
             </div>
         </div>
-        <div class="py-10 border-y  border-white/[0.08]">
+        <div class="py-10 border-y  border-white/[0.08] footer-client-section">
             <div class=" container-1320 mx-auto">
                 <div class="flex gap-7 item-center justify-between flex-wrap tablet-md:flex-nowrap">
                     <!-- //recommended -->

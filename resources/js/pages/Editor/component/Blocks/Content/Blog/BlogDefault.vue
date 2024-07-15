@@ -146,11 +146,11 @@ const getPostsData = async () => {
     <component :is="'style'">
         {{ props.style_settings[1]?props.style_settings[1].value:'' }}
     </component>
-    <div class="m-[var(--section-spacing)] relative">
-    <h2 class=" text-center text-6xl " v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
+    <div class="m-[var(--section-spacing)] relative blog-section">
+    <h2 class=" text-center text-6xl section-title" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
         {{props.layout_settings[0].value}}
     </h2>
-    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
+    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))] section-description" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
         {{ props.layout_settings[1].value }}
     </p>
     <div class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
@@ -159,21 +159,21 @@ const getPostsData = async () => {
             v-for="item in 3" >
                 <figure>
                     <div
-                        class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
+                        class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video fallback-img"
                     ></div>
                 </figure>
                 <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
-                    <div class=" flex items-center flex-wrap gap-2">
+                    <div class=" flex items-center flex-wrap gap-2 category-list">
                        
                             <a href="" class="rounded-[30px] px-4 min-w-fit inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Lifestyle</a>
                             <a href="" class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Hiking</a>
                        
                     </div>
-                    <h2 class="text-xl mt-4 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Maximizing Your Wanderlust: How We Enhances Exploration</a></h2>
-                    <p class="mt-2 text-lg">
+                    <h2 class="text-xl mt-4 blog-title"><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Maximizing Your Wanderlust: How We Enhances Exploration</a></h2>
+                    <p class="mt-2 text-lg blog-description">
                         Learn how features like destination insights, local recommendations, and interactive maps empower travelers...
                     </p>
-                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group" v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value">
+                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group blog-btn" v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value">
                         {{ props.layout_settings[4].value }}
                         <span class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
                             <svg width="14" height="10" viewBox="0 0 14 10" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -187,18 +187,18 @@ const getPostsData = async () => {
         <template v-else>
             <div class=" "
             v-for="(post,index) in postsData" :key="index" >
-                <figure>
+                <figure class="blog-thumbnail">
                     <img
                         v-if="post.featured_image"
                         :src="post.featured_image"
                         class="rounded-t-2xl" alt="" srcset="">
                     <div
                         v-else
-                        class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
+                        class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video fallback-img"
                     ></div>
                 </figure>
                 <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
-                    <div class="flex items-center flex-wrap gap-2">
+                    <div class="flex items-center flex-wrap gap-2 category-list">
                        
                             <a href="" class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                 v-for="(category,category_index) in post.post_categories" :key="category_index"
@@ -207,11 +207,11 @@ const getPostsData = async () => {
                             </a>
                        
                     </div>
-                    <h2 class="text-xl mt-4 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">{{ post.title }}</a></h2>
-                    <p class="mt-2 text-lg">
+                    <h2 class="text-xl mt-4 "><a href="" class="hover:text-[rgb(var(--primary-color-100))] blog-title">{{ post.title }}</a></h2>
+                    <p class="mt-2 text-lg blog-description">
                         {{ post.short_description }}
                     </p>
-                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group" v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value">
+                    <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group blog-btn" v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value">
                         {{ props.layout_settings[3].value }}
                         <span class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
                             <ArrowRightSvg />
@@ -223,7 +223,7 @@ const getPostsData = async () => {
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         <a
-            class=" inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6"
+            class=" inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
             :class="
                 props.style_settings &&
                 props.style_settings[0] &&

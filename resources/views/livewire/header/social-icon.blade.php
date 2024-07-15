@@ -1,4 +1,4 @@
-<div class="header-icon flex items-center gap-8 text-lg">
+<div class="header-icon flex items-center gap-8 text-lg socials">
     @foreach ($social_icons as $social_icon)
         @php
             $iconMapping = [

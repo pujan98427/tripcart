@@ -31,7 +31,7 @@
         @livewire('header', ['navigations' => $navigations])
     </div>
     <div
-        class="header-bg {{$page->featured_image ? 'has-featured-image' :''}} "
+        class="header-bg page-banner {{$page->featured_image ? 'has-featured-image' :''}} "
 
     style="{{ $page->featured_image ? "background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.30) 100%),url( $page->featured_image );  " : "" }}
 "

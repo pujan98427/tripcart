@@ -35,6 +35,7 @@ const accountStore = useAccountStore();
 const authStore = useAuthStore();
 const postSeo = ref(false);
 const showTempPreviewLink = ref(false);
+const tempPreviewMessage = ref("");
 let seoSocialType = ref(null);
 const originalImageId = ref(null);
 let seoSelectedImage = ref({
@@ -225,26 +226,30 @@ const fetchPost = async (slug: string): void => {
 };
 
 const createPost = async (): void => {
-    try {
-        if (typeof formData.value.description !== "string") {
-            formData.value.description = JSON.stringify(formData.value.description);
-        }
-        formData.value.gallery_id = selectedImage.value?.id ?? "";
-        const response = await savePost({ ...formData.value });
-        toast.success("Created successfully");
-        router.push({
-            name: "update-post",
-            params: { slug: formData.value.slug }
-        });
-        slug.value = formData.value.slug;
-        fetchPost(slug.value);
-        createMode.value = false;
+  try {
+    if (typeof formData.value.description !== "string") {
+      formData.value.description = JSON.stringify(formData.value.description);
+    }
+    formData.value.gallery_id = selectedImage.value?.id ?? "";
+    const response = await savePost({ ...formData.value });
+    // toast.success("Created successfully");
+    showTempPreviewLink.value = true;
+    tempPreviewMessage.value = "Post created.";
+    setTimeout(() => {
+      showTempPreviewLink.value = false;
+    }, 10000);
+    router.push({
+      name: "update-post",
+      params: { slug: formData.value.slug }
+    });
+    slug.value = formData.value.slug;
+    fetchPost(slug.value);
+    createMode.value = false;
 
-        btnText.value = "Update";
-    } catch (error) {
-        if (error.response?.status === 422) {
-            validationErrors.value = error.response.data.errors;
-        }
+    btnText.value = "Update";
+  } catch (error) {
+    if (error.response?.status === 422) {
+      validationErrors.value = error.response.data.errors;
     }
 };
 
@@ -276,6 +281,33 @@ const updatePost = async () => {
     } catch (error) {
         validationErrors.value = error.response.data.errors;
     }
+
+    formData.value.gallery_id = selectedImage.value?.id ?? "";
+    if (
+      originalImageId.value &&
+      originalImageId.value != selectedImage.value?.id
+    ) {
+      formData.value.previous_image_id = originalImageId.value ?? "";
+    }
+
+    const response = await modifyPost(slug.value, { ...formData.value });
+    //slug might have changed so update url
+    router.push({
+      name: "update-post",
+      params: { slug: formData.value.slug }
+    });
+    slug.value = formData.value.slug;
+    fetchPost(slug.value);
+    // formData.value.description = JSON.parse(formData.value.description);
+    tempPreviewMessage.value = "Post updated.";
+    showTempPreviewLink.value = true;
+    setTimeout(() => {
+      showTempPreviewLink.value = false;
+    }, 10000);
+    // toast.success("Updated successfully");
+  } catch (error) {
+    validationErrors.value = error.response.data.errors;
+  }
 };
 
 const fetchSeo = (): void => {
@@ -518,39 +550,45 @@ function PostTitle(text) {
                         </transition>
 
                     </div>
-                </div>
-                <PageSeoSetting
-                    v-if="postSeo"
-                    :page-id="formData.id"
-                    :agency-id="accountStore.companyProfile.id"
-                    :seoSelectedImage="seoSelectedImage"
-                    :slug="formData.slug"
-                    :title="formData.title"
-                    :url="`${authStore.user.agency_domain}/${formData.slug}/`"
-                    page-type="post"
-                    style="z-index: 9999"
-                    @closeModal="closeSeoModal"
-                    @openSeoGallery="toggleImageModalPost"
-                    @removeSeoSelectedImage="removeSeoSelectedImage"
-                    @selectSeoImage="selectThisImage"
-                />
-                <div
-                    class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6"
-                    v-if="showTempPreviewLink"
-                >
-                    <p class="inline-flex items-center">
-                        Post updated.
-                        <a
-                            :href="postUrl"
-                            class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
-                            target="_blank"
-                        >View post</a
-                        >
-                    </p>
-                </div>
-            </section>
-        </main>
-    </div>
+                  </div>
+                </form>
+              </Modal>
+            </transition>
+
+          </div>
+        </div>
+        <PageSeoSetting
+          v-if="postSeo"
+          :page-id="formData.id"
+          :agency-id="accountStore.companyProfile.id"
+          :seoSelectedImage="seoSelectedImage"
+          :slug="formData.slug"
+          :title="formData.title"
+          :url="`${authStore.user.agency_domain}/${formData.slug}/`"
+          page-type="post"
+          style="z-index: 9999"
+          @closeModal="closeSeoModal"
+          @openSeoGallery="toggleImageModalPost"
+          @removeSeoSelectedImage="removeSeoSelectedImage"
+          @selectSeoImage="selectThisImage"
+        />
+        <div
+          class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6"
+          v-if="showTempPreviewLink"
+        >
+          <p class="inline-flex items-center">
+            {{ tempPreviewMessage }}
+            <a
+              :href="postUrl"
+              class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
+              target="_blank"
+            >View post</a
+            >
+          </p>
+        </div>
+      </section>
+    </main>
+  </div>
 </template>
 <style lang="scss" scoped>
 .postTitle:empty:before {

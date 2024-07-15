@@ -4,7 +4,7 @@
 
         }
 </style>
-<div class="trip_cart_Title gap-4   {{ $centered?'text-center':'flex flex-col md:items-center md:flex-row' }}">
+<div class="trip_cart_Title site-branding gap-4   {{ $centered?'text-center':'flex flex-col md:items-center md:flex-row' }}">
     @if ($site_logo)
         <a class="inline-block max-w-[var(--logoMaxWidth)]" href="{{ $location }}">
             <img

@@ -130,11 +130,11 @@ const getDestinationsData = async () => {
         {{ props.style_settings[1]?props.style_settings[1].value:'' }}
     </component>
     <div  class="m-[var(--section-spacing)] relative destination-section">
-        <h2 class="text-center text-6xl" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
+        <h2 class="text-center text-6xl section-title" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
             {{ props.layout_settings[1].value }}
         </h2>
         <p
-            class="mt-2 md:mt-4 text-center lg:text-xl font-medium "
+            class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description"
             v-if="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value"
         >
             {{ props.layout_settings[2].value }}
@@ -148,7 +148,7 @@ const getDestinationsData = async () => {
                     class="relative group overflow-hidden"
                 >
                     <figure class="w-full h-full min-h-[426px]">
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-full md:aspect-square"></div>
+                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-full md:aspect-square fallback-img"></div>
                     </figure>
                     <div class="absolute bottom-0 text-center left-0 right-0">
                         <div
@@ -157,7 +157,7 @@ const getDestinationsData = async () => {
                             <div
                                 class="group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out"
                             >
-                                <h3 class="text-2xl text-white">
+                                <h3 class="text-2xl text-white dest-title">
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
                                         href="javascript:void()"
@@ -165,7 +165,7 @@ const getDestinationsData = async () => {
                                     >
                                 </h3>
 
-                                <p class="text-white mt-2 text-lg">
+                                <p class="text-white mt-2 text-lg dest-description">
                                     15 tours
                                 </p>
                             </div>
@@ -174,7 +174,7 @@ const getDestinationsData = async () => {
                             >
                                 <a
                                     v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
-                                    class="inline-block rounded-lg py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-white text-white border-[rgb(var(--primary-color-100))]"
+                                    class="inline-block rounded-lg py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-white text-white border-[rgb(var(--primary-color-100))] dest-btn"
                                     href="javascript:void();"
                                 >{{ props.layout_settings[4].value }}</a
                                 >
@@ -188,14 +188,14 @@ const getDestinationsData = async () => {
                     v-for="(destination,index) in destinationsData" :key="index"
                     class="relative group overflow-hidden"
                 >
-                    <figure class="w-full h-full flex items-center">
+                    <figure class="w-full h-full flex items-center dest-thumbnail">
                         <img
                             :src="destination.image"
                             alt=""
                             v-if="destination.image"
                             class="rounded-lg md:aspect-square m-auto object-cover"
                         />
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-full w-full md:aspect-square" v-else></div>
+                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-full w-full md:aspect-square fallbacl-img" v-else></div>
                     </figure>
                     <div class="absolute bottom-0 text-center left-0 right-0">
                         <div
@@ -207,13 +207,13 @@ const getDestinationsData = async () => {
                             >
                                 <h3 class="text-2xl text-white">
                                     <a
-                                        class="hover:text-[rgb(var(--primary-color-100))]"
+                                        class="hover:text-[rgb(var(--primary-color-100))] dest-title"
                                         href="javascript:void()"
                                     >{{ destination.name }}</a
                                     >
                                 </h3>
 
-                                <p class="text-white mt-2 text-lg">
+                                <p class="text-white mt-2 text-lg dest-description">
                                     {{ destination.trips_count }} {{ destination.trips_count>1?'tours':'tour' }}
                                 </p>
                             </div>
@@ -223,7 +223,7 @@ const getDestinationsData = async () => {
                             >
                                 <a
                                    
-                                    class="inline-block rounded-lg py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-white text-white border-[rgb(var(--primary-color-100))]"
+                                    class="inline-block rounded-lg py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-white text-white border-[rgb(var(--primary-color-100))] dest-btn"
                                     href="javascript:void();"
                                 >{{ props.layout_settings[4].value }}</a
                                 >
@@ -236,7 +236,7 @@ const getDestinationsData = async () => {
         <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
             <a
                 v-if="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value"
-                class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6"
+                class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
                 :class="props.style_settings && props.style_settings[0] && props.style_settings[0].value && props.style_settings[0].value=='filled'
                             ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
                             : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'"
