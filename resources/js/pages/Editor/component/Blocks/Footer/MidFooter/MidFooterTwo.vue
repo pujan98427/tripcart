@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, ref } from "vue";
+import { computed } from "vue";
 import EmailSvg from "@/svgs/EmailSvg.vue";
 import PhoneSvg from "@/svgs/PhoneSvg.vue";
 import Navigation from "@/pages/Editor/component/Blocks/Footer/MidFooter/Navigation.vue";
@@ -41,6 +41,21 @@ const hexToRgb = (hex: string) => {
         ? `${parseInt(result[1], 16)},${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}`
         : null;
 };
+const shouldApplyGridClass = computed(() => {
+    const layoutSettings = props.layout_settings;
+    const indicesToCheck = [5, 6, 7, 8];
+    let nullCount = 0;
+
+    for (let i of indicesToCheck) {
+        if (!layoutSettings[i] || !layoutSettings[i].menu_id) {
+            nullCount++;
+        }
+        if (nullCount >= 2) {
+            return false;
+        }
+    }
+    return true;
+});
 </script>
 <template>
     <component :is="'style'">
@@ -70,9 +85,13 @@ const hexToRgb = (hex: string) => {
         </div>
 
         <div class="container-1320 mx-auto">
-                <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16">
+                <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16"
+                   :class="shouldApplyGridClass ? 'md:grid-cols-[400px,repeat(auto-fit,_minmax(180px,_1fr))]':''"
+                >
                     <!-- column 1 -->
-                    <div class="space-y-6">
+                    <div class="space-y-6"
+                 
+                    >
                         <div class=""v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true)">
                             <figure class="site-logo">
                                 <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="#" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value" >
