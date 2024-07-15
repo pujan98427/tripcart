@@ -156,7 +156,7 @@ watch( props, () => {
                     />
                 </div>
         </div>
-            <div class="py-10 border-y  border-white/[0.08] footer-client-section" v-if="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0] && props.layout_settings[10].fields[0].value) || (props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1] && $props.layout_settings[10].fields[1].features.length)
+            <div class="py-10 border-t  border-white/[0.08] footer-client-section" v-if="(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0] && props.layout_settings[10].fields[0].value) || (props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1] && $props.layout_settings[10].fields[1].features.length)
             || (props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1] && props.layout_settings[9].fields[1].value) || (builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].value.length)
             " >
                 <div class="container-1320 mx-auto ">

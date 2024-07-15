@@ -82,10 +82,10 @@
                 @endif
             </div>
         </div>
-        @if (($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0] && $layout_settings[11]->field[0]->value)||($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1] && $layout_settings[11]->fields[1]->features && count($layout_settings[11]->fields[1]->features) >0)
-        ||($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0] && $layout_settings[10]->field[0]->value)||($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features && count($layout_settings[10]->fields[1]->features) >0)
+        @if (($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0] && $layout_settings[11]->fields[0]->value)||($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1] && $layout_settings[11]->fields[1]->features && count($layout_settings[11]->fields[1]->features) >0)
+        ||($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0] && $layout_settings[10]->fields[0]->value)||($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features && count($layout_settings[10]->fields[1]->features) >0)
         ||($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[1] && $layout_settings[9]->fields[1]->value) || (count($social_icons)>0))
-            <div class="py-10 border-y  border-white/[0.08] footer-client-section">
+            <div class="py-10 border-t  border-white/[0.08] footer-client-section">
                 <div class=" container-1320 mx-auto">
                     <div class="flex gap-7 item-center justify-between flex-wrap tablet-md:flex-nowrap">
                         <!-- //recommended -->

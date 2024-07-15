@@ -1,6 +1,6 @@
 <div>
     <div
-        class="bg-[rgb(var(--bg-color))] text-center md:text-left py-6 footer-section px-4 text-[rgb(var(--footer-text-color))]"
+        class="bg-[rgb(var(--bg-color))] border-t  border-white/[0.08] text-center md:text-left py-6 footer-section px-4 text-[rgb(var(--footer-text-color))]"
         style="
             --bg-color: {{ $backgroundColor }};
             --footer-text-color: {{ $textColor }};
