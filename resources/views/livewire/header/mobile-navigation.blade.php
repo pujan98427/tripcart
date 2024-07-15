@@ -153,7 +153,7 @@
                     @endif
                 </div>
                 <div class="">
-                    @if ($buttonLabel)
+                    @if ($buttonLabel && $buttonUrl)
                         <livewire:header.button
                             :button_label="$buttonLabel"
                             :button_url="$buttonUrl"

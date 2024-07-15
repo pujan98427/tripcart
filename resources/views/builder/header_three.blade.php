@@ -35,7 +35,7 @@
                     <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
                 @endif
                 <div class="">
-                    @if ($button_label)
+                    @if ($button_label && $button_url)
                         <livewire:header.button :button_label="$button_label" :button_url="$button_url" />
                     @endif
                 </div>
