@@ -667,7 +667,7 @@ const styles = reactive<Styles>({
         size: {
             type: "",
             text: "",
-            value: 56,
+            value: 20,
             unit: "px",
         },
         right_offset: {
