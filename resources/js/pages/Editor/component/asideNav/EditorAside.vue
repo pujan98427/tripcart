@@ -558,9 +558,9 @@ function removeImage(block) {
                                 >
                                     <div class="">
                                         <span
-                                            class="text-sm inline-flex items-center gap-2"
+                                            class=" inline-flex items-center gap-2"
                                         >
-                                            <span class="font-medium"
+                                            <span class="font-medium text-sm"
                                             >Select Image</span
                                             >
                                             <span
@@ -568,7 +568,7 @@ function removeImage(block) {
                                             >
                                                 <HelpToolSvg />
                                                 <ToolTip
-                                                    class="max-w-[200px!important]"
+                                                    class="max-w-[200px!important] !z-[99999]"
                                                     :centerMode="true"
                                                 >Recommended image size
                                                     1920px x 750px</ToolTip
@@ -890,7 +890,7 @@ function removeImage(block) {
                                     >
                                         <HelpToolSvg />
                                         <ToolTip
-                                            class="max-w-[200px!important]"
+                                            class="max-w-[200px!important] !z-[99999]"
                                             :centerMode="true"
                                         >{{ block.description }}</ToolTip
                                         >
@@ -1666,7 +1666,7 @@ function removeImage(block) {
                                             </Accordion>
                                         </div>
                                         <div
-                                            class="px-6 flex items-center justify-between"
+                                            class="flex items-center justify-between"
                                             v-if="field.type == 'switch_toggle'"
                                         >
                                             <div class="inline-flex items-center gap-1">
@@ -1679,7 +1679,7 @@ function removeImage(block) {
                                                 >
                                                     <HelpToolSvg />
                                                     <ToolTip
-                                                        class="max-w-[200px!important]"
+                                                        class="max-w-[200px!important] !z-[99999]"
                                                         :centerMode="true"
                                                     >{{ field.description }}</ToolTip
                                                     >

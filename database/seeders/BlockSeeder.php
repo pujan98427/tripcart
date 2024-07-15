@@ -1218,6 +1218,29 @@ class BlockSeeder extends Seeder
                 'name' => 'Top Footer',
                 'type' => 'footer',
                 'identifier' => 'top_footer',
+                'layout_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"switch_toggle",
+                            "name"=>"show_image",
+                            "text" => "Show Image",
+                            "value" => true,
+                            "description" => "Enable this option to show image at Footer section",
+                            "classes"=>'my-2',
+                        ],
+                    ]
+                ),
+                'style_settings'=>json_encode(
+                    [
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
+                            "value" => null,
+                            "classes"=>'',
+                        ],
+                    ]
+                ),
             ],
             [
                 'name' => 'Mid Footer',
@@ -1426,21 +1449,21 @@ class BlockSeeder extends Seeder
                                                 "type"=>"image_picker",
                                                 "name"=>"brand_logo",
                                                 "text" => "Affiliation Logo",
-                                                "value" => null,
+                                                "value" => ['path'=>asset('images/static/dummyLogo.png')],
                                                 "classes"=>'my-2',
                                             ],
                                             [
                                                 "type"=>"text",
                                                 "name"=>"brand_name",
                                                 "text" => "Brand Name",
-                                                "value" => null,
+                                                "value" => "Logo",
                                                 "classes"=>'my-2',
                                             ],
                                             [
                                                 "type"=>"text",
                                                 "name"=>"brand_link",
                                                 "text" => "Brand Link",
-                                                "value" => null,
+                                                "value" => "#",
                                                 "classes"=>'my-2',
                                             ],
                                         ],
@@ -1472,21 +1495,21 @@ class BlockSeeder extends Seeder
                                                 "type"=>"image_picker",
                                                 "name"=>"brand_logo",
                                                 "text" => "Recommendation Logo",
-                                                "value" => null,
+                                                "value" => ['path'=>asset('images/static/dummyImage.png')],
                                                 "classes"=>'my-2',
                                             ],
                                             [
                                                 "type"=>"text",
                                                 "name"=>"brand_name",
                                                 "text" => "Brand Name",
-                                                "value" => null,
+                                                "value" => 'Logo',
                                                 "classes"=>'my-2',
                                             ],
                                             [
                                                 "type"=>"text",
                                                 "name"=>"brand_link",
                                                 "text" => "Brand Link",
-                                                "value" => null,
+                                                "value" => '#',
                                                 "classes"=>'my-2',
                                             ],
                                         ],
@@ -1513,7 +1536,16 @@ class BlockSeeder extends Seeder
                             "name"=>"text_color",
                             "value"=>"#FFFFFF",
                             "default"=>"#FFFFFF",
-                            "classes"=>'py-3',
+                            "classes"=>'border-b my-4',
+                        ],
+                        [
+                            "type"=>"slider",
+                            "text" => "Font Size",
+                            "name"=>"font_size",
+                            "options" => [
+                                "menu" => ["text" => "Menu", "value" => 16, "default"=>16,"name"=>"menu_size"],
+                            ],
+                            "classes"=>'border-b my-4',
                         ],
                         [
                             "name"=>"custom_css",

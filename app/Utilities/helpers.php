@@ -62,7 +62,7 @@ if (!function_exists('storageOrigin')) {
     function storageOrigin($origin = 'default', $userID = '')
     {
         $userID    = $userID ?: auth()->id();
-        $cacheName = "storageOrigin-$userID-$origin";
+        $cacheName = "storageOrigin-$origin";
         if (Cache::has($cacheName)) {
             return Cache::get($cacheName);
         } else {
@@ -72,15 +72,9 @@ if (!function_exists('storageOrigin')) {
                 } else {
                     $agencyID = agency('id');
                 }
-                return base64_encode("agency$agencyID")."/".base64_encode("user$userID$origin");
+                return base64_encode("agency$agencyID");
             });
         }
-//        if($user = User::find($userID)){
-//            $agencyID = $user->agency_id;
-//        }else{
-//            $agencyID = agency('id');
-//        }
-//        return "agency-$agencyID/user-$userID-$origin";
     }
 }
 
