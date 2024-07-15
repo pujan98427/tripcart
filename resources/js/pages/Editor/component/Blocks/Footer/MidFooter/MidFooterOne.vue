@@ -70,7 +70,6 @@ const shouldApplyGridClass = computed(() => {
         <div class="container-1320 mx-auto">
                 <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16"
                 :class="shouldApplyGridClass ? 'md:grid-cols-[400px,repeat(auto-fit,_minmax(180px,_1fr))]':''">
-                >
                     <!-- column 1 -->
                     <div class="space-y-6">
                         <div class=""v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true)">

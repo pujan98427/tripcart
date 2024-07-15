@@ -910,7 +910,8 @@ function seoSelectThisImage(image: Image, socialType = null) {
   }
 }
 const settingToggler=(blockLayout,index)=>{
-    handleCustomizerForBlockLayout(blockLayout, index)
+    builderStore.openSettingTab = false;
+    builderStore.changeSettingTab(blockLayout);
 }
 </script>
 
