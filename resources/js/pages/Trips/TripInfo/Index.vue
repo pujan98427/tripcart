@@ -6,13 +6,11 @@ import IconList from "@/components/IconList.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import ValidationError from "@/components/ValidationError.vue";
-import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { createToaster } from "@/toast";
 import { onMounted, ref } from "vue";
 import AddSvg from "@/svgs/AddSvg.vue";
-import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import {
