@@ -34,6 +34,9 @@ use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Password;
 use App\Http\Controllers\Controller;
 use App\Models\SequenceEntry;
+use App\Notifications\PasswordResetRequestNotification;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
@@ -507,6 +510,27 @@ class AuthController extends Controller
         }
         catch (ModelNotFoundException|\Exception $exception){
             return ApiResponse::error([], $exception->getMessage(), 200);
+        }
+    }
+
+    public function forgetPassword(Request $request){
+        $request->validate([
+            'email' => 'required|email'
+        ]);
+
+        $user = User::where('email', $request->email)->first();
+        if ($user) {
+            $token = Password::getRepository()->create($user);
+            $url = route('password.reset', $token);
+            $reset = new PasswordReset();
+            $reset->email = $user->email;
+            $reset->token = $token;
+            $reset->save();
+            $user->notify(new PasswordResetRequestNotification('support@tripcart.com', $url));
+        }else {
+            $validator = Validator::make([], []);
+            $validator->errors()->add('email', "We can't find a user with that email address.");
+            return throw new ValidationException($validator);
         }
     }
 }

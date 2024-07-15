@@ -50,7 +50,7 @@ export async function forgetpassword(credentials) {
         headers: { "Content-Type": "application/json", Accept: "application/json", },
         url: "/forgot-password",
         data: credentials,
-        baseURL: "/",
+        baseURL: "/api/v1",
     });
 }
 

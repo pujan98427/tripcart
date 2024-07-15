@@ -72,7 +72,7 @@ if (!function_exists('storageOrigin')) {
                 } else {
                     $agencyID = agency('id');
                 }
-                return encode("agency$agencyID")."/".encode("user$userID$origin");
+                return base64_encode("agency$agencyID")."/".base64_encode("user$userID$origin");
             });
         }
 //        if($user = User::find($userID)){

@@ -157,7 +157,7 @@ class CustomFormService
             ->join('custom_form_fields as cff', 'custom_forms.id', '=', 'cff.custom_form_id')
             ->select("custom_forms.id", "cff.label", "cff.type", "cff.slug", "cff.options", "cff.placeholder", "cff.is_required")
             ->where('agency_id', $agencyId ?? userAgency('id'))
-            ->where('custom_forms.is_active', true)
+            ->where('cff.is_active', true)
             ->where('custom_forms.' . $idColumn, $idValue)
             ->get();
 
@@ -176,7 +176,7 @@ class CustomFormService
             return $description;
         }
 
-        $blocks              = collect($description->blocks)->each(function ($block) use ($agencyId, $renderForFrontend) {
+        $blocks = collect(data_get($description,'blocks'))->each(function ($block) use ($agencyId, $renderForFrontend) {
             if ($block->type === "customForm") {
                 $customFormFields  = $this->customFormFields("id", $block->data?->customFormId, $agencyId);
                 $block->data->html = view("fields", compact('customFormFields', 'renderForFrontend'))->render();

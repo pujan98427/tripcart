@@ -19,7 +19,7 @@ class PostCategoryResource extends JsonResource
 
         return [
             'id'          => $this->id,
-            'parent_id'   => $this->parentPostCategory ? $this->parentPostCategory->title : null,
+            'parent_id'   => $this->parentPostCategory ? $this->parentPostCategory->id : null,
             'title'       => $this->title,
             'slug'        => $this->slug,
             'image'       => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
