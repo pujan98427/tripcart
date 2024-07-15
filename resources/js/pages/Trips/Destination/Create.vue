@@ -26,20 +26,6 @@ let submitting = ref(false);
 const parentDestinations = ref<Array<any>>([]);
 const seoData = ref<Array<any>>([]);
 const isDestinationDraft = ref(false);
-const formData = ref<FormDataInterface>({
-    name: "",
-    is_active: true,
-    slug: "",
-    parent_id: "",
-    description: "",
-});
-const validationErrors = ref<ValidationErrorsInterface>({
-    name: [],
-    is_active: [],
-    description: [],
-    slug: [],
-    images: [],
-});
 
 interface FormDataInterface {
     name: string;
@@ -65,14 +51,13 @@ const formData = ref<FormDataInterface>({
     parent_id: "",
     description: "",
 });
-
 const validationErrors = ref<ValidationErrorsInterface>({
+    parent_id: [],
     name: [],
     is_active: [],
     description: [],
     slug: [],
-    images: [],
-    parent_id: [],
+    images: []
 });
 
 onMounted(() => {
@@ -86,13 +71,6 @@ const generateSlug = (name) => {
 
 watch(
     () => formData.value.name,
-    debounce((newName) => {
-        formData.value.slug = generateSlug(newName);
-    }, 600),
-);
-
-watch(
-    () => formData.value.slug,
     debounce((newName) => {
         formData.value.slug = generateSlug(newName);
     }, 600),
