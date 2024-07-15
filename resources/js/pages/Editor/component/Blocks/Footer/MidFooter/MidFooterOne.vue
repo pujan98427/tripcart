@@ -102,7 +102,7 @@ watch( props, () => {
 
                         <div class="space-y-5" v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].features && props.layout_settings[4].features.length >0">
                             <div
-                                class="flex items-center gap-2 text-sm text-[rgb(var(--footerTextColor))]"
+                                class="flex items-center gap-2  text-[rgb(var(--footerTextColor))]"
                                 v-for="(field, contactindex) in props.layout_settings[4].features" :key="contactindex"
                             >
                                 <span
