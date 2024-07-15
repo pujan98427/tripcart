@@ -378,7 +378,7 @@ function showMoreDestinations(index) {
             </template>
             <template v-else>
                 <div v-for="(trip, index) in tripsData" :key="index">
-                    <figure class="tour-thumbnail"
+                    <figure class="tour-thumbnail">
                         <img
                             :src="trip.default_image"
                             class="rounded-t-2xl aspect-video object-cover"

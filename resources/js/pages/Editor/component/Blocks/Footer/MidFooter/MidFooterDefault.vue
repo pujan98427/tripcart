@@ -47,13 +47,16 @@ const hexToRgb = (hex: string) => {
             --footerTextColor: {{ props.style_settings[1] && props.style_settings[1].value ?hexToRgb(props.style_settings[1].value):'rgb(255,255,255)' }};
             --footerBgColor: {{ props.style_settings[0] && props.style_settings[0].value ?hexToRgb(props.style_settings[0].value):'rgb(16,31,55)' }};
             --logoMaxWidth: {{ props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:'120' }}px;
+            --footerMenuFontSize:16px
         }
+       
+   
     </component>
     <div class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer relative">
         <div class="container-1320 mx-auto">
             <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16">
                 <!-- column 1 -->
-                <div class="space-y-6">
+                <div class="space-y-6 widget">
                     <div class=""v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true)">
                         <figure class="site-logo">
                             <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="#" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value" >
@@ -110,12 +113,13 @@ const hexToRgb = (hex: string) => {
                  />
             </div>
         </div>
-        <div class="py-10 border-y  border-white/[0.08] footer-client-section">
+        <div class="py-10 border-y  border-white/[0.08] footer-client-section" >
             <div class=" container-1320 mx-auto">
                 <div class="flex gap-7 item-center justify-between flex-wrap tablet-md:flex-nowrap">
                     <!-- //recommended -->
                     <div class="space-y-6 md:max-w-[429px]">
                         <label for="" class="text-2xl font-semibold" v-if="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]">{{ props.layout_settings[11].fields[0].value?props.layout_settings[11].fields[0].value+':':null }}</label>
+                        
                         <Recommendations 
                             :recommendation_label="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null"
                             :recommendations="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1]?props.layout_settings[11].fields[1].features:null"
