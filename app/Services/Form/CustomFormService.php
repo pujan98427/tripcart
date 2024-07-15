@@ -176,7 +176,7 @@ class CustomFormService
             return $description;
         }
 
-        $blocks              = collect($description->blocks)->each(function ($block) use ($agencyId, $renderForFrontend) {
+        $blocks = collect(data_get($description,'blocks'))->each(function ($block) use ($agencyId, $renderForFrontend) {
             if ($block->type === "customForm") {
                 $customFormFields  = $this->customFormFields("id", $block->data?->customFormId, $agencyId);
                 $block->data->html = view("fields", compact('customFormFields', 'renderForFrontend'))->render();
