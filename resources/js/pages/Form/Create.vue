@@ -18,7 +18,7 @@ onMounted(async () => {
         loading.value = true;
         await formStore.fetFormDetail(route.params.slug);
         loading.value = false;
-    }            
+    }
 });
 
 const customizeField = computed(() => {
@@ -62,10 +62,7 @@ function toggleProfileControl() {
             <div v-if="customizeField" class="transition-all duration-100">
                 <ListLoader v-if="loading" />
                 <transition name="slide-anim">
-                    <component
-                        :is="customizeField"
-                        @saved="showNextComponent"
-                    ></component>
+                    <component :is="customizeField" />
                 </transition>
             </div>
         </section>

@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from "vue";
 import Button from "@/components/Button.vue";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import Input from "@/components/Input.vue";
@@ -32,7 +31,7 @@ const { showDeleteModal, fieldModal, formField, customForm, formFieldTypes } = s
                     Form Name
                 </label>
             </div>
-           
+
             <div class="flex-1">
                 <Input
                     class="w-full"
@@ -52,7 +51,7 @@ const { showDeleteModal, fieldModal, formField, customForm, formFieldTypes } = s
                 @start="drag = true"
             >
             <template #item="{element: fields, index: formIndex}">
-                        <div 
+                        <div
                             class="border border-base-30 border-b-0 last:border-b first:rounded-t-lg last:rounded-b-lg relative"
                         >
                             <span
@@ -72,15 +71,15 @@ const { showDeleteModal, fieldModal, formField, customForm, formFieldTypes } = s
                                         :placeholder="fields.placeholder"
                                         :type="fields.type?.id"
                                     />
-                                  
+
                                     <textarea v-else-if="fields.type?.id === 'textarea'" class="w-full mt-2 border text-sm placeholder:text-base-40 border-base-30 rounded-lg small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]" v-autoResize :placeholder="fields.placeholder"></textarea>
                                     <div v-else-if="fields.type?.id === 'radio'" class="flex items-center flex-wrap gap-4 mt-4">
                                         <RadioToggle v-for="(option,index) in fields.options" :key="index" :label="option.label" :name="fields.label"/>
-                                    </div>                                 
+                                    </div>
                                     <div v-else-if="fields.type?.id === 'checkbox'"  class="flex items-center flex-wrap gap-4 mt-4">
                                         <CheckBox  v-for="(option,index) in fields.options" :key="index" :label="option.label" :name="fields.label"/>
                                     </div>
-                                   
+
                                     <select v-else-if="fields.type?.id === 'select'" class="sass-ui mt-2 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg">
                                         <option value="">Select {{ fields.label }}</option>
                                         <option v-for="(option,index) in fields.options" :key="index" :value="option.label">{{option.label}}</option>
@@ -103,7 +102,7 @@ const { showDeleteModal, fieldModal, formField, customForm, formFieldTypes } = s
                             </div>
                         </div>
                     </template>
-                    
+
                 </draggable>
         </div>
 
@@ -128,7 +127,7 @@ const { showDeleteModal, fieldModal, formField, customForm, formFieldTypes } = s
                     class="text-sm font-semibold text-base-100"
                     >Field Type</label
                 >
-             
+
 
                 <v-select
                     v-model="formField.type"
@@ -200,7 +199,7 @@ const { showDeleteModal, fieldModal, formField, customForm, formFieldTypes } = s
                         <CrossSvg class="w-[18px]" @click="formStore.removeOption(index)"/>
                     </span>
                 </div>
-                
+
 
                 <button
                     class="mt-4 flex items-center gap-1.5 hover:gap-2 text-primary-100 hover:text-primary-100/90 font-medium text-sm"
