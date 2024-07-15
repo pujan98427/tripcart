@@ -4,7 +4,8 @@ import Recommendations from "@/pages/Editor/component/Blocks/Footer/MidFooter/Re
 import Affiliations from "@/pages/Editor/component/Blocks/Footer/MidFooter/Affiliations.vue";
 import FollowUs from "@/pages/Editor/component/Blocks/Footer/MidFooter/FollowUs.vue";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
-import { onMounted, ref } from "vue";
+
+import { computed } from "vue";
 const builderStore = useBuilderStore();
 
 interface PropsInterface {
@@ -39,6 +40,23 @@ const hexToRgb = (hex: string) => {
         ? `${parseInt(result[1], 16)},${parseInt(result[2], 16)}, ${parseInt(result[3], 16)}`
         : null;
 };
+
+const shouldApplyGridClass = computed(() => {
+    const layoutSettings = props.layout_settings;
+    const indicesToCheck = [5, 6, 7, 8];
+    let nullCount = 0;
+
+    for (let i of indicesToCheck) {
+        if (!layoutSettings[i] || !layoutSettings[i].menu_id) {
+            nullCount++;
+        }
+        if (nullCount >= 2) {
+            return false;
+        }
+    }
+    return true;
+});
+
 </script>
 <template>
     <component :is="'style'">
@@ -47,13 +65,16 @@ const hexToRgb = (hex: string) => {
             --footerTextColor: {{ props.style_settings[1] && props.style_settings[1].value ?hexToRgb(props.style_settings[1].value):'rgb(255,255,255)' }};
             --footerBgColor: {{ props.style_settings[0] && props.style_settings[0].value ?hexToRgb(props.style_settings[0].value):'rgb(16,31,55)' }};
             --logoMaxWidth: {{ props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:'120' }}px;
+            --footerMenuFontSize: {{ props.style_settings && props.style_settings[2] && props.style_settings[2].value?props.style_settings[2].value:'16' }}px;
         }
     </component>
+
     <div class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer relative">
         <div class="container-1320 mx-auto">
-            <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16">
+            <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))]    py-16"
+            :class="shouldApplyGridClass ? 'md:grid-cols-[400px,repeat(auto-fit,_minmax(180px,_1fr))]':''">
                 <!-- column 1 -->
-                <div class="space-y-6">
+                <div class="space-y-6 widget ">
                     <div class="" v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true)">
                         <figure class="site-logo">
                             <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="#" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value" >
@@ -110,7 +131,12 @@ const hexToRgb = (hex: string) => {
                  />
             </div>
         </div>
-        <div class="py-10 border-y  border-white/[0.08] footer-client-section">
+        <div class="py-10 border-y  border-white/[0.08] footer-client-section" 
+            v-if="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0] && props.layout_settings[11].fields[0].value) || (props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1] && props.layout_settings[11].fields[1].features.length)
+            ||(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0] && props.layout_settings[10].fields[0].value) || (props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1] && $props.layout_settings[10].fields[1].features.length)
+            || (props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1] && props.layout_settings[9].fields[1].value) || (builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].value.length)
+            " 
+        >
             <div class=" container-1320 mx-auto">
                 <div class="flex gap-7 item-center justify-between flex-wrap tablet-md:flex-nowrap">
                     <!-- //recommended -->

@@ -12,9 +12,7 @@
             <p class="footer-credit copyright-msg">{{ $copyrightMessage }}</p>
             @if ($showPaymentGateways)
                 <div
-                    class="payment-support inline-flex items-center gap-4 justify-center font-semibold payment-gateways"
-                
-                    <span class="">We Accept:</span>
+                    class="payment-support inline-flex items-center gap-4 justify-center font-semibold payment-gateways">
                     @foreach ($paymentGateways as $gateway)
                         <figure class="payment-thumbnail">
                             <img
