@@ -1666,7 +1666,7 @@ function removeImage(block) {
                                             </Accordion>
                                         </div>
                                         <div
-                                            class="px-6 flex items-center justify-between"
+                                            class="flex items-center justify-between"
                                             v-if="field.type == 'switch_toggle'"
                                         >
                                             <div class="inline-flex items-center gap-1">
