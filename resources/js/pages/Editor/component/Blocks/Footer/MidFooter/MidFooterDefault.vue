@@ -42,7 +42,7 @@ const hexToRgb = (hex: string) => {
 </script>
 <template>
     <component :is="'style'">
-        {{ props.style_settings[2]?props.style_settings[2].value:'' }}
+        {{ props.style_settings[3]?props.style_settings[3].value:'' }}
         .mid-footer{
             --footerTextColor: {{ props.style_settings[1] && props.style_settings[1].value ?hexToRgb(props.style_settings[1].value):'rgb(255,255,255)' }};
             --footerBgColor: {{ props.style_settings[0] && props.style_settings[0].value ?hexToRgb(props.style_settings[0].value):'rgb(16,31,55)' }};
@@ -54,7 +54,7 @@ const hexToRgb = (hex: string) => {
             <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16">
                 <!-- column 1 -->
                 <div class="space-y-6">
-                    <div class=""v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true)">
+                    <div class="" v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true)">
                         <figure class="site-logo">
                             <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="#" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value" >
                                 <img

@@ -6,9 +6,9 @@
         }
 </style>
 
-@if ($style_settings && $style_settings[2] && $style_settings[2]->value)
+@if ($style_settings && $style_settings[3] && $style_settings[3]->value)
     <style>
-        {{ $style_settings[2]->value }}
+        {{ $style_settings[3]->value }}
     </style>
 @endif
 <div id="userBlockLayout-{{ $componentIndex }}" class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer ">

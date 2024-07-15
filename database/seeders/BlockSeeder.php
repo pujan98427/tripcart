@@ -1218,6 +1218,29 @@ class BlockSeeder extends Seeder
                 'name' => 'Top Footer',
                 'type' => 'footer',
                 'identifier' => 'top_footer',
+                'layout_settings'=>json_encode(
+                    [
+                        [
+                            "type"=>"switch_toggle",
+                            "name"=>"show_image",
+                            "text" => "Show Image",
+                            "value" => true,
+                            "description" => "Enable this option to show image at Footer section",
+                            "classes"=>'my-2',
+                        ],
+                    ]
+                ),
+                'style_settings'=>json_encode(
+                    [
+                        [
+                            "name"=>"custom_css",
+                            "type"=>"custom_css",
+                            "text" => "Custom CSS",
+                            "value" => null,
+                            "classes"=>'',
+                        ],
+                    ]
+                ),
             ],
             [
                 'name' => 'Mid Footer',
@@ -1514,6 +1537,15 @@ class BlockSeeder extends Seeder
                             "value"=>"#FFFFFF",
                             "default"=>"#FFFFFF",
                             "classes"=>'py-3',
+                        ],
+                        [
+                            "type"=>"slider",
+                            "text" => "Font Size",
+                            "name"=>"font_size",
+                            "options" => [
+                                "menu" => ["text" => "Menu", "value" => 16, "default"=>16,"name"=>"menu_size"],
+                            ],
+                            "classes"=>'border-b my-4',
                         ],
                         [
                             "name"=>"custom_css",

@@ -44,7 +44,7 @@ const hexToRgb = (hex: string) => {
 </script>
 <template>
     <component :is="'style'">
-        {{ props.style_settings[2]?props.style_settings[2].value:'' }}
+        {{ props.style_settings[3]?props.style_settings[3].value:'' }}
         .mid-footer{
             --footerTextColor: {{ props.style_settings[1] && props.style_settings[1].value ?hexToRgb(props.style_settings[1].value):'rgb(255,255,255)' }};
             --footerBgColor: {{ props.style_settings[0] && props.style_settings[0].value ?hexToRgb(props.style_settings[0].value):'rgb(16,31,55)' }};
