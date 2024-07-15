@@ -5,7 +5,7 @@ import Affiliations from "@/pages/Editor/component/Blocks/Footer/MidFooter/Affil
 import FollowUs from "@/pages/Editor/component/Blocks/Footer/MidFooter/FollowUs.vue";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 
-import { computed } from "vue";
+import { computed, reactive, watch } from "vue";
 const builderStore = useBuilderStore();
 
 interface PropsInterface {
@@ -18,6 +18,7 @@ interface PropsInterface {
 interface Styles {
     backgroundColor: string;
     textColor: string;
+    footerMenuFontSize: string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -57,15 +58,25 @@ const shouldApplyGridClass = computed(() => {
     return true;
 });
 
+const styles = reactive<Styles>({
+    backgroundColor: props.style_settings && props.style_settings[0] && props.style_settings[0].value ? hexToRgb(props.style_settings[0].value) : "rgb(16,31,55)",
+    textColor: props.style_settings && props.style_settings[1] && props.style_settings[1].value ? hexToRgb(props.style_settings[1].value) : "rgb(255,255,255)",
+    footerMenuFontSize: props.style_settings && props.style_settings[2] && props.style_settings[2].options?props.style_settings[2].options['menu'].value+'px':'16px',
+
+});
+
+watch( props, () => {
+    styles.footerMenuFontSize = props.style_settings && props.style_settings[2] && props.style_settings[2].options?props.style_settings[2].options['menu'].value+'px':'16px';
+});
 </script>
 <template>
     <component :is="'style'">
         {{ props.style_settings[3]?props.style_settings[3].value:'' }}
         .mid-footer{
-            --footerTextColor: {{ props.style_settings[1] && props.style_settings[1].value ?hexToRgb(props.style_settings[1].value):'rgb(255,255,255)' }};
-            --footerBgColor: {{ props.style_settings[0] && props.style_settings[0].value ?hexToRgb(props.style_settings[0].value):'rgb(16,31,55)' }};
+            --footerTextColor: {{ styles.textColor }};
+            --footerBgColor: {{ styles.backgroundColor }};
             --logoMaxWidth: {{ props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:'120' }}px;
-            --footerMenuFontSize: {{ props.style_settings && props.style_settings[2] && props.style_settings[2].value?props.style_settings[2].value:'16' }}px;
+            --footerMenuFontSize: {{ styles.footerMenuFontSize }}
         }
     </component>
 

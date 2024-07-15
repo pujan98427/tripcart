@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { computed } from "vue";
+import { computed, reactive, watch } from "vue";
 import EmailSvg from "@/svgs/EmailSvg.vue";
 import PhoneSvg from "@/svgs/PhoneSvg.vue";
 import Navigation from "@/pages/Editor/component/Blocks/Footer/MidFooter/Navigation.vue";
@@ -19,6 +19,7 @@ interface PropsInterface {
 interface Styles {
     backgroundColor: string;
     textColor: string;
+    footerMenuFontSize: string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -56,15 +57,25 @@ const shouldApplyGridClass = computed(() => {
     }
     return true;
 });
+const styles = reactive<Styles>({
+    backgroundColor: props.style_settings && props.style_settings[0] && props.style_settings[0].value ? hexToRgb(props.style_settings[0].value) : "rgb(16,31,55)",
+    textColor: props.style_settings && props.style_settings[1] && props.style_settings[1].value ? hexToRgb(props.style_settings[1].value) : "rgb(255,255,255)",
+    footerMenuFontSize: props.style_settings && props.style_settings[2] && props.style_settings[2].options?props.style_settings[2].options['menu'].value+'px':'16px',
+
+});
+
+watch( props, () => {
+    styles.footerMenuFontSize = props.style_settings && props.style_settings[2] && props.style_settings[2].options?props.style_settings[2].options['menu'].value+'px':'16px';
+});
 </script>
 <template>
     <component :is="'style'">
         {{ props.style_settings[3]?props.style_settings[3].value:'' }}
         .mid-footer{
-            --footerTextColor: {{ props.style_settings[1] && props.style_settings[1].value ?hexToRgb(props.style_settings[1].value):'rgb(255,255,255)' }};
-            --footerBgColor: {{ props.style_settings[0] && props.style_settings[0].value ?hexToRgb(props.style_settings[0].value):'rgb(16,31,55)' }};
+            --footerTextColor: {{ styles.textColor }};
+            --footerBgColor: {{ styles.backgroundColor }};
             --logoMaxWidth: {{ props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:'120' }}px;
-            --footerMenuFontSize: {{ props.style_settings && props.style_settings[2] && props.style_settings[2].value?props.style_settings[2].value:'16' }}px;
+            --footerMenuFontSize: {{ styles.footerMenuFontSize }}
         }
     </component>
     <div class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer relative">
@@ -93,7 +104,7 @@ const shouldApplyGridClass = computed(() => {
                     <div class="space-y-6"
                  
                     >
-                        <div class=""v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true)">
+                        <div class="" v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true)">
                             <figure class="site-logo">
                                 <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="#" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value" >
                                     <img

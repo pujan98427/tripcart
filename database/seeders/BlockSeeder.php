@@ -1536,7 +1536,7 @@ class BlockSeeder extends Seeder
                             "name"=>"text_color",
                             "value"=>"#FFFFFF",
                             "default"=>"#FFFFFF",
-                            "classes"=>'py-3',
+                            "classes"=>'border-b my-4',
                         ],
                         [
                             "type"=>"slider",
