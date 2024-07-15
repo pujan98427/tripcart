@@ -1,9 +1,17 @@
-import { ref, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { defineStore } from "pinia";
 import { createToaster } from "@/toast";
-import { fetchFormDetails, saveCustomForm, updateForm, deleteForm, deleteFormField } from "@/services/form";
+import {
+    fetchFormDetails,
+    saveCustomForm,
+    updateForm,
+    deleteForm,
+    deleteFormField,
+    fetchFromAddress
+} from "@/services/form";
 import { useRoute, useRouter } from "vue-router";
-
+import { useAccountStore } from "@/store/account.store.ts";
+const accountStore = useAccountStore();
 export const customFormStore = defineStore("customFormStore", () => {
     const toast = createToaster();
     const route = useRoute();
@@ -13,10 +21,13 @@ export const customFormStore = defineStore("customFormStore", () => {
     const formDeleteSlug = ref("");
     const fieldDeleteSlug = ref("");
     const fieldIndex = ref("");
+    const fromAddress = ref("notification@tripcart.com");
+    const fromAddresses = ref([]);
+
     const formFieldTypes = ref([
         {
             type: "Text",
-            id: "text",
+            id: "text"
         },
         {
             type: "Email",
@@ -48,7 +59,8 @@ export const customFormStore = defineStore("customFormStore", () => {
             id: "select",
         },
     ]);
-
+    const adminEmail = computed(() => accountStore.companyProfile.user?.email);
+    const fromName = computed(() => accountStore.companyProfile.title);
     const customForm = ref({
         title: "",
         slug: "",
@@ -110,10 +122,19 @@ export const customFormStore = defineStore("customFormStore", () => {
         formField.value.options.push({ label: "" });
     };
 
-    const fetFormDetail = async (slug) => {
+    const setFormDetail = async (slug) => {
         const response = await fetchFormDetails(slug);
         if (response.data.status === "success") {
             customForm.value = response.data.data;
+        } else {
+            toast.error(response.data.message);
+        }
+    };
+
+    const getFormAddress = async (agency_id) => {
+        const response = await fetchFromAddress(agency_id);
+        if (response.data.status === "success") {
+            fromAddresses.value = response.data.data;
         } else {
             toast.error(response.data.message);
         }
@@ -233,16 +254,28 @@ export const customFormStore = defineStore("customFormStore", () => {
         formSettingCurrentTab.value = index;
     }
 
+    function initializeFormSetting() {
+        customForm.value.form_settings = {
+            admin_notification_to_address: adminEmail,
+            from_name: fromName,
+            from_address: fromAddress.value,
+            reply_to: adminEmail,
+            email_subject: "General Inquiry Form",
+            email_message: "",
+            confirmation_message: "Thank you for submitting the form. We will get back to you soon.",
+        };
+    }
+
     async function $saveForm() {
         let formData = { ...customForm.value };
         if (customForm.value.slug === '') {
             formData.slug = slug(customForm.value.title);
         }
+
         formData.form_fields = customForm.value.form_fields.map((field) => {
             return { ...field, type: field.type.id};
         });
-
-
+        console.log(formData);
 
         if (route.name === "form-edit") {
             const response = await updateForm(formData.slug, formData);
@@ -250,9 +283,9 @@ export const customFormStore = defineStore("customFormStore", () => {
                 toast.success(response.data.message);
             } else {
                 toast.error(response.data.message);
-            } 
+            }
         }else{
-            const response = await saveCustomForm(formData);    
+            const response = await saveCustomForm(formData);
             if (response.data.status === "success") {
                 toast.success(response.data.message);
                 if (route.name === "form-create") {
@@ -265,7 +298,7 @@ export const customFormStore = defineStore("customFormStore", () => {
                 }
             } else {
                 toast.error(response.data.message);
-            } 
+            }
         }
     }
 
@@ -286,7 +319,7 @@ export const customFormStore = defineStore("customFormStore", () => {
                 customForm.value.form_fields = customForm.value.form_fields.filter((field) => field.slug !== fieldDeleteSlug.value);
             } else {
                 toast.error(response.data.message);
-            } 
+            }
         }else{
             const response = await deleteForm(formDeleteSlug.value);
             if (response.data.status === "success") {
@@ -294,15 +327,15 @@ export const customFormStore = defineStore("customFormStore", () => {
                 await router.push({name: "form"});
             } else {
                 toast.error(response.data.message);
-            } 
-        }        
+            }
+        }
     };
-    
+
     const cancelDelete = () => {
         showDeleteModal.value = false;
     };
     return {
-        fetFormDetail,
+        setFormDetail,
         showDeleteModal,
         formFieldTypes,
         fieldModal,
@@ -320,6 +353,9 @@ export const customFormStore = defineStore("customFormStore", () => {
         removeOption,
         toggleDeleteModal,
         confirmDelete,
-        cancelDelete
+        cancelDelete,
+        fromAddresses,
+        getFormAddress,
+        initializeFormSetting,
     };
 });

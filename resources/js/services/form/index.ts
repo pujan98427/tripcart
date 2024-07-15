@@ -24,3 +24,7 @@ export async function deleteSelectedForms(slugs) {
 export async function deleteForm(slug) {
     return await Api().delete(`custom-forms/${slug}`);
 }
+
+export async function fetchFromAddress(agency_id) {
+    return await Api().get(`custom-forms/email-detail/${agency_id}`);
+}

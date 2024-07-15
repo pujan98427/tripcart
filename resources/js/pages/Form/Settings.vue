@@ -1,10 +1,20 @@
 <script setup lang="ts">
 import Input from "@/components/Input.vue";
-
+import { Quill, QuillEditor } from "@vueup/vue-quill";
+import "@vueup/vue-quill/dist/vue-quill.snow.css";
 import { storeToRefs } from "pinia";
 import { customFormStore } from "@/store/customFormStore";
+import VSelect from "vue-select";
+import smartTags from "@/helpers/customFormSmartTags";
+
 const formStore = customFormStore();
-const { formSettingTabs, formSettingCurrentTab, customForm } = storeToRefs(formStore);
+const { formSettingTabs, formSettingCurrentTab, customForm, fromAddresses } = storeToRefs(formStore);
+const addSmartTagQuill = (text_to_add) => {
+    let div = document.getElementById("editorquill");
+    let quill_instance = Quill.find(div);
+    var caret = quill_instance.getSelection(true);
+    quill_instance.insertText(caret, text_to_add);
+};
 
 </script>
 
@@ -13,7 +23,7 @@ const { formSettingTabs, formSettingCurrentTab, customForm } = storeToRefs(formS
     <div class="border-b border-base-30 my-6">
         <nav aria-label="Tabs" class="-mb-px flex space-x-5">
             <button
-                v-for="(item, index) in formSettingTabs"
+                v-for="(item) in formSettingTabs"
                 :key="item.label"
                 :class="[
                     formSettingCurrentTab === item.current
@@ -37,7 +47,7 @@ const { formSettingTabs, formSettingCurrentTab, customForm } = storeToRefs(formS
         leave-from-class="transform opacity-100 scale-100"
         leave-to-class="transform opacity-0 scale-95"
     >
-    <div class="space-y-6" v-if="formSettingCurrentTab == 'email_notifications'">
+    <div v-if="formSettingCurrentTab == 'email_notifications'" class="space-y-6">
         <div class="border border-base-30 rounded-lg pt-4 px-6 pb-6">
             <h3 class="text-xl">Admin Notification</h3>
             <div class="border-b border-base-30 mt-4 mb-6"></div>
@@ -46,7 +56,7 @@ const { formSettingTabs, formSettingCurrentTab, customForm } = storeToRefs(formS
                     <label class="text-sm font-semibold text-base-100" for="email_address"> To Address </label>
                 </div>
                 <div class="flex-1">
-                    <Input class="w-full" placeholder="Email address" type="email" v-model="customForm.form_settings.admin_notification_to_address"/>
+                    <Input v-model="customForm.form_settings.admin_notification_to_address" class="w-full" placeholder="Email address" type="email"/>
                 </div>
             </div>
         </div>
@@ -59,7 +69,7 @@ const { formSettingTabs, formSettingCurrentTab, customForm } = storeToRefs(formS
                         <label class="text-sm font-semibold text-base-100" for="email_address"> From Name </label>
                     </div>
                     <div class="flex-1">
-                        <Input class="w-full" placeholder="company name" type="text" v-model="customForm.form_settings.from_name"/>
+                        <Input v-model="customForm.form_settings.from_name" class="w-full" placeholder="company name" type="text"/>
                     </div>
                 </div>
                 <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -67,7 +77,20 @@ const { formSettingTabs, formSettingCurrentTab, customForm } = storeToRefs(formS
                         <label class="text-sm font-semibold text-base-100" for="email_address"> From Address </label>
                     </div>
                     <div class="flex-1">
-                        <Input class="w-full" placeholder="%admin_email% " type="email" v-model="customForm.form_settings.from_address"/>
+                      <v-select
+                        v-model="customForm.form_settings.from_address"
+                        class="w-full text-sm"
+                        :options="fromAddresses"
+                        clearable
+                        select-on-tab
+                        :reduce="from_address => from_address.id">
+                        placeholder="%admin_email%"
+                        >
+                        <template #no-options>
+                          <span></span>
+                        </template>
+                      </v-select>
+<!--                        <Input v-model="customForm.form_settings.from_address" class="w-full" placeholder="%admin_email% " type="email"/>-->
                     </div>
                 </div>
                 <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -75,7 +98,7 @@ const { formSettingTabs, formSettingCurrentTab, customForm } = storeToRefs(formS
                         <label class="text-sm font-semibold text-base-100" for="email_address"> Reply To </label>
                     </div>
                     <div class="flex-1">
-                        <Input class="w-full" placeholder="%field_id='%'" type="email" v-model="customForm.form_settings.reply_to"/>
+                        <Input v-model="customForm.form_settings.reply_to" class="w-full" placeholder="%field_id='%'" type="email"/>
                     </div>
                 </div>
                 <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -83,20 +106,63 @@ const { formSettingTabs, formSettingCurrentTab, customForm } = storeToRefs(formS
                         <label class="text-sm font-semibold text-base-100" for="email_address"> Email Subject </label>
                     </div>
                     <div class="flex-1">
-                        <Input class="w-full" placeholder="General Inquiry Form" type="text" v-model="customForm.form_settings.email_subject"/>
+                        <Input v-model="customForm.form_settings.email_subject" class="w-full" placeholder="General Inquiry Form" type="text"/>
                     </div>
                 </div>
-                <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[200px]">
-                        <label class="text-sm font-semibold text-base-100" for="email_address"> Email Message </label>
-                    </div>
-                    <div class="flex-1">
-                        <textarea class="w-full h-32 border border-base-30 rounded-lg p-4 min-h-[164px]" placeholder="%all_fields% " v-model="customForm.form_settings.email_message"></textarea>
-                        <p class="text-base-60 mt-1.5 text-xs">
-                            To display all form fields, use the <strong>%all_fields%</strong> Smart Tag.
-                        </p>
-                    </div>
+
+              <div class="">
+                <div class="flex items-center justify-between">
+                  <label
+                    for="enable_breadcrumb"
+                    class="text-sm font-semibold text-base-100"
+                  >
+                    Email Content
+                  </label>
+                  <div class="space-x-2">
+                    <select
+                      class="sass-ui !bg-base-20 min-w-[210px]  inline-block py-1.5  text-sm rounded-lg  px-4 font-semibold text-base-400 "
+                      @change="
+                                addSmartTagQuill(
+                                    (
+                                        $event.target as HTMLSelectElement
+                                    ).value
+                                )
+                            "
+                    >
+                      <!-- use select 2 -->
+                      <option value="" selected disabled>
+                        Personalization
+                      </option>
+                      <option
+                        v-for="(
+                                    tag, index
+                                ) in smartTags"
+                        :key="index"
+                        :value="tag"
+                      >
+                        {{ tag }}
+                      </option>
+                    </select>
+                  </div>
                 </div>
+
+                <div class="mt-4">
+                  <QuillEditor
+                    id="editorquill"
+                    v-model:content="customForm.form_settings.email_message"
+                    theme="snow"
+                    toolbar="essential"
+                    content-type="html"
+                    style="min-height: 150px;font-size:14px !important;     font-family: inherit;"
+                  />
+                </div>
+<!--                <ValidationError-->
+<!--                  :errors="-->
+<!--                            formStore.validationErrors?.name-->
+<!--                        "-->
+<!--                />-->
+              </div>
+
             </div>
         </div>
     </div>
@@ -110,10 +176,10 @@ const { formSettingTabs, formSettingCurrentTab, customForm } = storeToRefs(formS
         leave-from-class="transform opacity-100 scale-100"
         leave-to-class="transform opacity-0 scale-95"
     >
-    <div class="space-y-6" v-if="formSettingCurrentTab == 'confirmations'">
-        <div class="">            
+    <div v-if="formSettingCurrentTab == 'confirmations'" class="space-y-6">
+        <div class="">
             <label class="text-sm font-semibold text-base-100" for="email_address"> Successful form submission message </label>
-            <textarea class="w-full mt-1.5 h-32 border border-base-30 rounded-lg p-4 min-h-[140px]" placeholder="Your text here..." v-model="customForm.form_settings.confirmation_message"></textarea>          
+            <textarea v-model="customForm.form_settings.confirmation_message" class="w-full mt-1.5 h-32 border border-base-30 rounded-lg p-4 min-h-[140px]" placeholder="Your text here..."></textarea>
         </div>
     </div>
     </transition>

@@ -7,18 +7,23 @@ import Field from "./Field.vue";
 import Settings from "./Settings.vue";
 import { useRoute,useRouter } from "vue-router";
 import { customFormStore } from "@/store/customFormStore";
+import { useAccountStore } from "@/store/account.store.ts";
 const formStore = customFormStore();
 const route = useRoute();
 const currentSection = ref<string>("Field");
 const ProfileControl = ref<boolean>(true);
 const loading = ref(false);
+const accountStore = useAccountStore();
 
 onMounted(async () => {
+  await formStore.getFormAddress(accountStore.companyProfile.id);
     if(route.name==='form-edit'){
         loading.value = true;
-        await formStore.fetFormDetail(route.params.slug);
+        await formStore.setFormDetail(route.params.slug);
         loading.value = false;
-    }            
+    }else{
+      formStore.initializeFormSetting();
+    }
 });
 
 const customizeField = computed(() => {
