@@ -33,7 +33,7 @@ import {
     getTripExtraService,
     saveExtraService, updateExtraService
 } from "@/services/trip";
-const { onEvent, offEvent } = useEventBus();
+const { emitEvent, onEvent, offEvent } = useEventBus();
 const router = useRouter();
 const route = useRoute();
 const useAuth = useAuthStore();
@@ -400,7 +400,8 @@ const createTripExtraService = (payload:any) => {
                     checkIfTripExists(generalTrip.value.slug);
                 }
                 if(showToast){                    
-                    toast.success('Created Successfully');
+                    // toast.success('Created Successfully');
+                    emitEvent('tripSavedEventHandler');
                 }                
             })
             .catch((error: AxiosError) => {
@@ -420,11 +421,13 @@ const createTripExtraService = (payload:any) => {
             )
             .then((response: AxiosResponse) => {
                 apiResource.keepHit('tour-addons-clear-service',{timeout:1000,state:false})
-                if(is_updated){
-                    emits('saved', 'TripInfoSetting');
-                }else{
+                if(!is_updated){
                     checkIfTripExists(generalTrip.value.slug);
-                }                
+                }
+                if(showToast){                    
+                    // toast.success('Created Successfully');
+                    emitEvent('tripSavedEventHandler');
+                }                 
             })
             .catch((error: AxiosError) => {
                 // toast.error('Failed to save extra info');
