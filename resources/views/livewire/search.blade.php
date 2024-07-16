@@ -956,19 +956,12 @@
                 start: [0, {{ $maxPrice }}],
                 step: 50,
                 connect: true,
-                // tooltips: {
-                //     to: function(value) {
-                //         return parseInt(value);
-                //     }
-                // },
                 range: {
                     'min': 0,
-                    'max': {{ $maxPrice }}
+                    'max': {{ $maxPrice ?? 0 }}
                 }
             });
             priceSlider.noUiSlider.on('set', setFilterPrices);
-
-
         });
 
 
