@@ -23,19 +23,19 @@ class CustomFormRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'string', 'max:255', Rule::unique("custom_forms")->ignore($this->slug,'slug')],
-            'is_active' => ['required'],
-            'form_fields' => ['required'],
+            'title'               => ['required', 'string', 'max:255'],
+            'slug'                => ['required', 'string', 'max:255', Rule::unique("custom_forms")->ignore($this->slug, 'slug')],
+            'is_active'           => ['required'],
+            'form_fields'         => ['required'],
             'form_fields.*.label' => ['required', 'string', 'max:255'],
-            'form_settings' => ['required'],
+            'form_settings'       => ['required'],
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'is_active' => 'status',
+            'is_active'           => 'status',
             'form_fields.*.label' => 'label',
         ];
     }

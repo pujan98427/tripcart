@@ -34,12 +34,12 @@ alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value
 >
 
     <div
-        class="container-1320 mx-auto flex flex-col-reverse md:flex-row items-center flex-wrap gap-10 md:gap-24 about-alignment"
+        class="container-1320 mx-auto flex flex-col-reverse md:flex-row items-center flex-wrap gap-6 md:gap-24 about-alignment"
     >
         <figure class="md:basis-[572px] thumbnail-wrapper">
             @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
                 <img
-                    class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover rounded-full primary"
+                    class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover rounded-lg md:rounded-full primary"
                     src="{{ $layout_settings[0]->options->image->value->path }}"
                     alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
                 />
