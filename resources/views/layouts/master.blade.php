@@ -6,7 +6,6 @@
         <meta name="csrf-token" content="{{ csrf_token() }}" />
         @yield("meta")
         <title>@yield("title") | {{ config("app.name") }}</title>
-        <script src="https://www.google.com/recaptcha/api.js" async defer></script>
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         @if($customHeaders && $customHeaders->custom_scripts_header)

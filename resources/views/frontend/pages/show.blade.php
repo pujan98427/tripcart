@@ -26,6 +26,9 @@
         color:rgb(var(--primary-color-100))
     }
 </style>
+{{--@push("styles")--}}
+{{--    <script src="https://www.google.com/recaptcha/api.js" async defer></script>--}}
+{{--@endpush--}}
 @section("content")
     <div class="shadow-11">
         @livewire('header', ['navigations' => $navigations])
@@ -114,28 +117,18 @@
         class="w-[min(calc(100%_-_32px),_873px)] mx-auto mt-8 md:mt-16 editor-content text-lg"
     >
 
-        {{-- @include('frontend.partials.editor_content', ['editorData' => $page->blocks]) --}}
         <div id="editorjs"></div>
         <textarea type="hidden" id="blocks" name="blocks" hidden>
         {{ old("blocks", $page->description ?? "") }}</textarea
         >
-        {{-- <editor-js-read-only :editor-data="{{ json_encode($page->blocks) }}"></editor-js-read-only> --}}
     </div>
 @endsection
 @push('scripts')
-{{-- <script>
-    function showToast(message) {
-        const toastBody = document.getElementById('toast-body');
-        const toastMessage = document.getElementById('toast-message');
-        toastMessage.textContent = message;
-        toastBody.classList.add ('right-10 block');
-
-        // Hide the toast after 3 seconds
-        setTimeout(() => {
-            toastBody.classList.add ('right-full ');
-        }, 10000);
-    }
-
-</script> --}}
+    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script>
+        function onSubmit(token) {
+            document.getElementById("demo-form").submit();
+        }
+    </script>
 @endpush
 @vite("resources/js/editor.js")

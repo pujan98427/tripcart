@@ -78,7 +78,7 @@
                     </div>
                     @if ($recaptchaVersion == "v2-checkbox")
                         <div class="g-recaptcha" data-size="inline" data-sitekey="{{$siteKey}}"></div>
-                        <button class="g-recaptcha btn btn-primary" 
+                        <button class="g-recaptcha btn btn-primary"
                         type="submit">Submit</button>
                     @else
                         <button class="g-recaptcha btn btn-primary"

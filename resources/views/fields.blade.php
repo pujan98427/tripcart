@@ -1,4 +1,5 @@
-<form action="{{ route("page.form") }}" class="custom_form" method="POST" id="customForm-{{$customFormFields->first()?$customFormFields->first()->id:null}}">
+@php($formId = "customForm-".$customFormFields->first()?$customFormFields->first()->id: \Illuminate\Support\Str::random(5))
+<form action="{{ route("page.form") }}" class="custom_form" method="POST" id="{{ $formId }}">
     @csrf
     <input type="hidden" name="custom_form_id" value="{{ $customFormFields->first()?$customFormFields->first()->id:null }}"/>
     <div class="flex gap-4">
@@ -88,37 +89,27 @@
                 </div>
             @endforeach
             @if ($renderForFrontend)
-                @if ($recaptchaVersion == "v2-checkbox")
-                    <div class="g-recaptcha" data-size="inline" data-sitekey="{{$siteKey}}"></div>
-                    {{-- <button class="g-recaptcha btn btn-primary" 
-                    type="submit">Submit</button> --}}
-                    <button x-data={spinner:false} @click='spinner=true' type="submit" class="bg-primary-100 p-5 inline-flex items-center gap-2 text-white text-sm font-semibold py-3 rounded-lg">
-                    
+                    @include('frontend.partials.error_message', ['field' => 'g-recaptcha-response'])
+                    @if ($recaptchaVersion == "v2-checkbox")
+                        <div class="g-recaptcha" data-size="inline" data-sitekey="{{$siteKey}}"></div>
+                    @endif
+                    <script>
+                        function onSubmit{{$formId}}(token) {
+                            alert('Form submitted');
+                            document.getElementById({{ $formId }}).submit();
+                        }
+                    </script>
+                    <button x-data={spinner:false}
+                            data-sitekey="{{$siteKey}}"
+                            data-callback='onSubmit{{$formId}}'
+                            @click='spinner=true'
+                            class="g-recaptcha bg-primary-100 p-5 inline-flex items-center gap-2 text-white text-sm font-semibold py-3 rounded-lg">
                         Submit
                         <span x-show="spinner" >
                             <x-svgs.SpinnerSvg />
                         </span>
                     </button>
-                @elseif($recaptchaVersion == "v2-invisible" || $recaptchaVersion == "v3")
-                    {{-- <button class="g-recaptcha btn btn-primary"
-                    data-sitekey="{{$siteKey}}" 
-                    data-callback='onSubmit'>Submit</button> --}}
-                    <button x-data={spinner:false} @click='spinner=true' type="submit" class="g-recaptcha bg-primary-100 p-5 inline-flex items-center gap-2 text-white text-sm font-semibold py-3 rounded-lg"  data-sitekey="{{$siteKey}}">
-                        Submit
-                        <span x-show="spinner" >
-                            <x-svgs.SpinnerSvg />
-                        </span>
-                    </button>
-                @else
-                    <button x-data={spinner:false} @click='spinner=true' type="submit" class="g-recaptcha bg-primary-100 p-5 inline-flex items-center gap-2 text-white text-sm font-semibold py-3 rounded-lg">
-                        
-                        Submit
-                        <span x-show="spinner" >
-                            <x-svgs.SpinnerSvg />
-                        </span>
-                    </button>
-                @endif
-            @endif
+                    @endif
         </div>
     </div>
 </form>

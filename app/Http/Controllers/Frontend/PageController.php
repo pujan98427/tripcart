@@ -249,6 +249,7 @@ class PageController extends Controller
 
     public function pageForm(CustomFormRequest $request)
     {
+        dd($request->all());
         $customFormSetting = CustomFormSetting::query()->where("custom_form_id", $request->custom_form_id)->first();
         try {
             $agency = agency();
