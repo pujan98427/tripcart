@@ -1,4 +1,4 @@
-<form action="{{ route("page.form") }}" class="custom_form" method="POST">
+<form action="{{ secure_url(route("page.form")) }}" class="custom_form" method="POST">
     @csrf
     <input type="hidden" name="custom_form_id" value="{{ $customFormFields->first()?$customFormFields->first()->id:null }}"/>
     <div class="flex gap-4">
