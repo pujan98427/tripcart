@@ -35,7 +35,7 @@ class Footer extends Component
         //replace the {current_year} with the current year
         $this->copyrightMessage = str_replace('{current_year}', date('Y'), $this->copyrightMessage);
         $this->paymentGateways = agencyPaymentMethods();
-        $this->showPaymentGateways = $this->paymentGateways?true:false;
+        $this->showPaymentGateways = $layout_settings?$layout_settings[1]->value:false;
         //convert background color from hex to rgb
         $this->backgroundColor = $this->style_settings?$this->hexToRgb($this->style_settings[0]->value):'16, 16, 17';
         $this->textColor = $this->style_settings?$this->hexToRgb($this->style_settings[1]->value):'255, 255, 255';
