@@ -410,7 +410,6 @@ function toggleFieldsetRepeaterGallery(index,blockindex) {
 const emits = defineEmits([
     "updateColorSettings",
     "updateTypographySettings",
-    "updateButtonSettings",
     "updateScrollToTopSettings",
     "openImageGallery",
     "toggleSeoModal",
@@ -426,10 +425,6 @@ const toggleSeoModal = () =>{
 
 const updateTypographySettings = (colorSetting) =>{
     emits("updateTypographySettings", colorSetting);
-};
-
-const updateButtonSettings = (colorSetting) =>{
-    emits("updateButtonSettings", colorSetting);
 };
 
 const updateScrollToTopSettings = (colorSetting) =>{
@@ -1926,7 +1921,7 @@ function removeImage(block) {
         </div>
         <div v-else class="">
             <div class="" v-if="builderStore.showGlobalSettingTab">
-                <EditorGlobalSettingAside @updateColorSettings="updateColorSettings" @updateTypographySettings="updateTypographySettings" @updateButtonSettings="updateButtonSettings" @updateScrollToTopSettings="updateScrollToTopSettings" />
+                <EditorGlobalSettingAside @updateColorSettings="updateColorSettings" @updateTypographySettings="updateTypographySettings" @updateScrollToTopSettings="updateScrollToTopSettings" />
             </div>
             <div v-if="builderStore.showSeoSettingTab">
                 <SeoSettingAside @toggleSeoModal="toggleSeoModal"/>
