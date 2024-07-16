@@ -174,6 +174,7 @@ onUnmounted(() => {
                                     default-block="unorderedList"
                                     :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
                                 />
+                                
                             </div>
                             <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.includes_list"/> -->
                             <ValidationError
