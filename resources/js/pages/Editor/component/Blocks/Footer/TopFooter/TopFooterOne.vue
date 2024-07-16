@@ -24,4 +24,5 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     >
        <img src="/images/footer/TopFooterOne.png" alt="" srcset="">
     </div>
+    <div class="m-[var(--section-spacing)]" v-else></div>
 </template>

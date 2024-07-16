@@ -20,8 +20,10 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     <component :is="'style'">
         {{ props.style_settings[0]?props.style_settings[0].value:'' }}
     </component>
+   
     <div class=" footer m-[var(--section-spacing)] top-footer-img" v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true)"
     >
        <img src="/images/footer/TopFooterDefault.png" alt="" srcset="">
     </div>
+    <div class="m-[var(--section-spacing)]" v-else></div>
 </template>

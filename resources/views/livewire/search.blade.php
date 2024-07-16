@@ -186,7 +186,7 @@
                                                         {{ $destination->name }}
                                                     </label>
                                                 </div>
-                                                <span class="text-[rgb(var(--base-color-50))]">
+                                                <span class="text-sm text-[rgb(var(--base-color-50))]">
                                                     {{ $destination->trips_count }}
                                                     {{-- {{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }} --}}
                                                 </span>
@@ -211,7 +211,7 @@
                                                                 </label>
                                                             </div>
                                                             <span
-                                                                class="text-[rgb(var(--base-color-50))]">{{ $childDestination->trips_count }}</span>
+                                                                class=" text-sm text-[rgb(var(--base-color-50))]">{{ $childDestination->trips_count }}</span>
                                                         </div>
                                                     </div>
                                                 @endforeach
@@ -261,7 +261,7 @@
                                                     {{ $activity->name }}
                                                 </label>
                                             </div>
-                                            <span class="text-[rgb(var(--base-color-50))]">{{ $activity->trips_count }}</span>
+                                            <span class=" text-sm text-[rgb(var(--base-color-50))]">{{ $activity->trips_count }}</span>
                                         </div>
                                     @endforeach
 
@@ -281,7 +281,7 @@
                                                         {{ $activity->name }}
                                                     </label>
                                                 </div>
-                                                <span class="text-[rgb(var(--base-color-50))]">{{ $activity->trips_count }}</span>
+                                                <span class="text-sm text-[rgb(var(--base-color-50))]">{{ $activity->trips_count }}</span>
                                             </div>
                                         @endforeach
                                     @endif
@@ -324,7 +324,7 @@
                                                     {{ $difficultyLevel->title }}
                                                 </label>
                                             </div>
-                                            <span class="text-[rgb(var(--base-color-50))]">{{ $difficultyLevel->trips_count }}</span>
+                                            <span class=" text-sm text-[rgb(var(--base-color-50))]">{{ $difficultyLevel->trips_count }}</span>
                                         </div>
                                     @endforeach
                                 </div>
@@ -475,7 +475,7 @@
                                                                         </label>
                                                                     </div>
                                                                     <span
-                                                                        class="text-[rgb(var(--base-color-50))]">{{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }}</span>
+                                                                        class="text-sm text-[rgb(var(--base-color-50))]">{{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }}</span>
                                                                 </div>
                                                                 @if (isset($destination->childDestinations))
                                                                     @foreach ($destination->childDestinations as $childDestination)
@@ -502,7 +502,7 @@
                                                                                     </label>
                                                                                 </div>
                                                                                 <span
-                                                                                    class="text-[rgb(var(--base-color-50))]">{{ $childDestination->trips_count }}</span>
+                                                                                    class="text-sm text-[rgb(var(--base-color-50))]">{{ $childDestination->trips_count }}</span>
                                                                             </div>
                                                                         </div>
                                                                     @endforeach
@@ -544,7 +544,7 @@
                                                                     </label>
                                                                 </div>
                                                                 <span
-                                                                    class="text-[rgb(var(--base-color-50))]">{{ $activity->trips_count }}</span>
+                                                                    class=" text-sm text-[rgb(var(--base-color-50))]">{{ $activity->trips_count }}</span>
                                                             </div>
                                                         @endforeach
                                                     </div>
@@ -583,7 +583,7 @@
                                                                     </label>
                                                                 </div>
                                                                 <span
-                                                                    class="text-[rgb(var(--base-color-50))]">{{ $difficultyLevel->trips_count }}</span>
+                                                                    class="text-sm text-[rgb(var(--base-color-50))]">{{ $difficultyLevel->trips_count }}</span>
                                                             </div>
                                                         @endforeach
                                                     </div>
@@ -956,19 +956,12 @@
                 start: [0, {{ $maxPrice }}],
                 step: 50,
                 connect: true,
-                // tooltips: {
-                //     to: function(value) {
-                //         return parseInt(value);
-                //     }
-                // },
                 range: {
                     'min': 0,
-                    'max': {{ $maxPrice }}
+                    'max': {{ $maxPrice ?? 0 }}
                 }
             });
             priceSlider.noUiSlider.on('set', setFilterPrices);
-
-
         });
 
 

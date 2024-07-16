@@ -170,7 +170,7 @@ watch( props, () => {
                             <Affiliations
                                :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
                                 class="flex-1"
-                                :imageSize="'basis-7'"
+                                :imageSize="'max-w-[28px]'"
                                 />
                         </div>
                         <!-- follows: -->

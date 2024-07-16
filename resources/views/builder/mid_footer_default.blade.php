@@ -96,7 +96,7 @@
                                 @endif
                                 <livewire:footer.recommendations
                                     :recommendations="$layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1]?$layout_settings[11]->fields[1]->features:null"
-                                    :imageSize="'basis-[110px]'"
+                                    :imageSize="'max-w-[110px]'"
                                 />
                             </div>
                         @endif
@@ -108,7 +108,7 @@
                                 @endif
                                 <livewire:footer.affiliations
                                     :affiliations="$layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1]?$layout_settings[10]->fields[1]->features:null"
-                                    :imageSize="'basis-7'"
+                                    :imageSize="'max-w-[28px]'"
                                 />
                             </div>
                         @endif
