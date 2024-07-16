@@ -8,6 +8,8 @@ import { onBeforeRouteLeave } from "vue-router";
 import TripGeneralSetting from "./TripGeneralSetting.vue";
 import { deleteTrip } from "@/services/trip";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
+import { useEventBus } from '@/eventBus';
+const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const tripStore = useTripStore();
 const { generalTrip,tripCheckerStack } = storeToRefs(tripStore);
@@ -60,18 +62,10 @@ function toggleProfileControl() {
     ProfileControl.value = !ProfileControl.value;
 }
 
-function showNextComponent(menu: string) {
-    if (menu !== "CycleComplete") {
-        currentSection.value = menu;
-    }
-    showTripUrl.value = true;
-    setTimeout(() => {
-        showTripUrl.value = false;
-    }, 10000);
-}
 const seoData = ref<Array<any>>([]);
 
 onBeforeRouteLeave(async (to, from, next) => {
+    offEvent('tripSavedEventHandler');
     if (to.name === "402") {
         useTrip.$reset();
         next();
@@ -102,6 +96,12 @@ onMounted(() => {
     tripCheckerStack.value.slug='';
     tripCheckerStack.value.is_published=false;
     generalTrip.value.slug = '';
+    onEvent('tripSavedEventHandler', (data) => {
+        showTripUrl.value = true;
+        setTimeout(() => {
+            showTripUrl.value = false;
+        }, 10000);
+      });
 });
 </script>
 <template>
@@ -135,24 +135,21 @@ onMounted(() => {
                         class="transition-all duration-100"
                     >
                         <transition name="slide-anim">
-                            <component
-                                :is="customizeField"
-                                @saved="showNextComponent"
-                            ></component>
+                            <component :is="customizeField"></component>
                         </transition>
                     </div>
                 </div>
                 <div
-                    class="fixed bottom-6 right-6 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6"
+                    class="fixed bottom-6 right-6 text-white text-sm bg-[#000000d9] z-[9999] rounded-lg py-3 px-6"
                     v-if="showTripUrl"
                 >
                     <p class="inline-flex items-center">
-                        post updated.
+                        Tour Created.
                         <a
                             :href="useTrip.generalTrip.tripLink"
                             class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
                             target="_blank"
-                            >View post</a
+                            >View Tour</a
                         >
                     </p>
                 </div>

@@ -19,7 +19,7 @@ import List from "@editorjs/list";
 
 const toast = createToaster();
 const router = useRouter();
-const { onEvent, offEvent } = useEventBus();
+const { emitEvent, onEvent, offEvent } = useEventBus();
 const tripStore = useTripStore();
 const apiResource = apiResourceStatus();
 const { generalTrip,tripCheckerStack, includesExcludes } = storeToRefs(tripStore);
@@ -70,7 +70,8 @@ const createIncludeExcludes = async (payload:any): void => {
             checkIfTripExists(generalTrip.value.slug);
         }
         if (showToast) {
-            toast.success("Saved successfully");
+            // toast.success("Saved successfully");
+            emitEvent('tripSavedEventHandler');
         }
     } catch (error) {
         apiResource.keepHit('tour-includes-update',{timeout:0,state:false})
