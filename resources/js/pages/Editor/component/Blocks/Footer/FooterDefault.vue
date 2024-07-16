@@ -70,7 +70,7 @@ onMounted(() => {
     >
         <div class="bg-[rgb(var(--bg-color))]   text-center md:text-left py-6 px-4  text-[rgb(var(--footer-text-color))] "
        >
-            <div class="flex  container-1320 mx-auto md:items-center gap-4 flex-wrap" :class="((props.layout_settings && props.layout_settings[0]) && props.layout_settings[0].value && (props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true))? 'flex-col md:flex-row flex-wrap md:flex-nowrap md:justify-between':'md:justify-center'">
+            <div class="flex  container-1320 mx-auto md:items-center gap-4 flex-wrap" :class="((props.layout_settings && props.layout_settings[0]) && props.layout_settings[0].value && (props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true) && paymentGateways.length)? 'flex-col md:flex-row flex-wrap md:flex-nowrap md:justify-between':'md:justify-center'">
                 <p class='footer-credit copyright-msg' v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">{{ replaceToken(props.layout_settings[0].value) }}</p>
                 <div class="payment-support text-white flex items-center justify-center gap-4 font-semibold payment-gateways" v-if="(props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true) && paymentGateways.length">
                     <figure class="payment-thumbnail" v-for="(payment_gateway,index) in paymentGateways" :key="index">
