@@ -4,7 +4,7 @@ import { useEventBus } from "@/eventBus";
 
 let isSticky = ref(false);
 let header = ref(null);
-const { onEvent, offEvent } = useEventBus();
+const { emitEvent, onEvent, offEvent } = useEventBus();
 const BarToggler = ref(true);
 onMounted(() => {
     header.value = document.querySelector(".site-header");

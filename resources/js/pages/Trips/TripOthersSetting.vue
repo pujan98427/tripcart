@@ -15,7 +15,7 @@ const toast = createToaster();
 const router = useRouter();
 const tripStore = useTripStore();
 const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
-const { onEvent,offEvent } = useEventBus();
+const { emitEvent, onEvent,offEvent } = useEventBus();
 const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
@@ -78,7 +78,8 @@ const updateOtherInfo = async (payload:any) => {
             checkIfTripExists(generalTrip.value.slug);
         }
         if (showToast) {            
-            toast.success("Saved successfully");
+            // toast.success("Saved successfully");
+            emitEvent('tripSavedEventHandler');
         }
     } catch (error) {
         apiResource.keepHit('tour-others-update',{timeout:0,state:false})
