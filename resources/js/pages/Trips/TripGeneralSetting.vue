@@ -44,7 +44,7 @@ const apiResource = apiResourceStatus();
 const router = useRouter();
 const route = useRoute();
 const toast = createToaster();
-const { onEvent, offEvent } = useEventBus();
+const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const activitiesData = ref([]);
 const difficultyLevelsData = ref([]);
@@ -332,7 +332,8 @@ const updateTrip = async (payload:any): void => {
         }
         
         if (showToast) {
-            toast.success(message);
+            // toast.success(message);
+            emitEvent('tripSavedEventHandler');
         }        
     }catch (error) {
         apiResource.keepHit('tour-general-update',{timeout:0,state:false})

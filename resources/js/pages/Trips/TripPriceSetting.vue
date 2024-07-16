@@ -29,7 +29,7 @@ const location = useRoute();
 const router = useRouter();
 const useAuth = useAuthStore();
 const currency = ref([]);
-const { onEvent, offEvent } = useEventBus();
+const { emitEvent, onEvent, offEvent } = useEventBus();
 /**
  * Pricing
  */
@@ -219,7 +219,8 @@ function savePricing(payload:any): void {
                 checkIfTripExists(generalTrip.value.slug);
             }
             if (showToast) {                
-                toast.success(response.data.message);
+                // toast.success(response.data.message);
+                emitEvent('tripSavedEventHandler');
             }
         })
         .catch((error: AxiosError) => {
