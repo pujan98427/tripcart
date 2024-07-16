@@ -234,38 +234,41 @@ export const customFormStore = defineStore("customFormStore", () => {
     }
 
     async function $saveForm() {
-        let formData = { ...customForm.value };
-        if (customForm.value.slug === '') {
-            formData.slug = slug(customForm.value.title);
-        }
-        formData.form_fields = customForm.value.form_fields.map((field) => {
-            return { ...field, type: field.type.id};
-        });
+        try {
+            let formData = { ...customForm.value };
+            if (customForm.value.slug === '') {
+                formData.slug = slug(customForm.value.title);
+            }
+            formData.form_fields = customForm.value.form_fields.map((field) => {
+                return { ...field, type: field.type.id };
+            });
 
 
-
-        if (route.name === "form-edit") {
-            const response = await updateForm(formData.slug, formData);
-            if (response.data.status === "success") {
-                toast.success(response.data.message);
-            } else {
-                toast.error(response.data.message);
-            } 
-        }else{
-            const response = await saveCustomForm(formData);    
-            if (response.data.status === "success") {
-                toast.success(response.data.message);
-                if (route.name === "form-create") {
-                    await router.push({
-                        name: "form-edit",
-                        params: {
-                            slug: formData.slug,
-                        },
-                    });
+            if (route.name === "form-edit") {
+                const response = await updateForm(formData.slug, formData);
+                if (response.data.status === "success") {
+                    toast.success(response.data.message);
+                } else {
+                    toast.error(response.data.message);
                 }
             } else {
-                toast.error(response.data.message);
-            } 
+                const response = await saveCustomForm(formData);
+                if (response.data.status === "success") {
+                    toast.success(response.data.message);
+                    if (route.name === "form-create") {
+                        await router.push({
+                            name: "form-edit",
+                            params: {
+                                slug: formData.slug,
+                            },
+                        });
+                    }
+                } else {
+                    toast.error(response.data.message);
+                }
+            }
+        } catch (error) {
+            toast.error(error.response.data.message);
         }
     }
 
@@ -286,7 +289,7 @@ export const customFormStore = defineStore("customFormStore", () => {
                 customForm.value.form_fields = customForm.value.form_fields.filter((field) => field.slug !== fieldDeleteSlug.value);
             } else {
                 toast.error(response.data.message);
-            } 
+            }
         }else{
             const response = await deleteForm(formDeleteSlug.value);
             if (response.data.status === "success") {
@@ -294,10 +297,10 @@ export const customFormStore = defineStore("customFormStore", () => {
                 await router.push({name: "form"});
             } else {
                 toast.error(response.data.message);
-            } 
-        }        
+            }
+        }
     };
-    
+
     const cancelDelete = () => {
         showDeleteModal.value = false;
     };

@@ -28,18 +28,18 @@
             {{ $customcss->value }}
         </style>
     @endif
-    <div class="bg-[rgb(var(--topHeaderBackgroundColor))]  hidden lg:block">
+    <div class="bg-[rgb(var(--topHeaderBackgroundColor))] header-section hidden lg:block">
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4 py-5">
                 @if ($siteLogo || $siteTitle || $siteTagline)
                     <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
                 @endif
-                <div class="flex items-center gap-4">
+                <div class="flex items-center gap-4 contact">
                     @if ($contact_email || $contact_phone)
                         <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
                     @endif
                     <div class="">
-                        @if ($button_label)
+                        @if ($button_label && $button_url)
                             <livewire:header.button radius="true" :button_label="$button_label" :button_url="$button_url" />
                         @endif
                     </div>
@@ -49,9 +49,9 @@
     </div>
     <div class="bg-[rgb(var(--mainHeaderBackgroundColor))] py-4 lg:py-0">
         <div class="container-1320 mx-auto">
-            <nav aria-label="Global" class="flex items-center justify-between">
+            <nav aria-label="Global" class="flex items-center justify-between navigation">
                 <livewire:header.navigation   :navigations="$navigations" :layout="$render_page" />
-                <div class="hidden lg:flex items-center gap-8 text-lg">
+                <div class="hidden lg:flex items-center gap-8 text-lg socials">
                     <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
                 </div>
             </nav>
@@ -74,8 +74,8 @@
     </div>
     @if ($stickyMenu)
         <x-sticky-header>
-            <nav class="hidden lg:flex items-center justify-between   " aria-label="Global">
-                <div class="flex lg:flex-1 " >
+            <nav class="hidden lg:flex items-center justify-between" aria-label="Global">
+                <div class="flex lg:flex-1" >
                     @if ($siteLogo || $siteTitle || $siteTagline)
                         <livewire:site-branding :site_logo="$siteLogo" :sticky_menu="true" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
                     @endif

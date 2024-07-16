@@ -113,7 +113,7 @@ watch( props, () => {
         {{ props.style_settings[12]?props.style_settings[12].value:'' }}
     </component>
     <header class="relative site-header">
-        <div class="bg-[rgb(var(--topHeaderBackgroundColor))]">
+        <div class="bg-[rgb(var(--topHeaderBackgroundColor))] header-section">
             <div class="container-1320 mx-auto">
                 <div class="flex items-center justify-between flex-wrap gap-4 py-6">
                     <Contact :email_text="(props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields)?props.layout_settings[9].fields[0].value:null" :contact_text="(props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields)?props.layout_settings[9].fields[1].value:null"  />

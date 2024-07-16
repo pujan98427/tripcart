@@ -34,14 +34,23 @@ import { getAllActivities } from "@/services/activity";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 
 const toast = createToaster();
-const activities = ref<Array<any>>([]);
 const router = useRouter();
+const accountStore = useAccountStore();
+const authStore = useAuthStore();
+
+const activities = ref<Array<any>>([]);
 const loading = ref(true);
 const fetchedSeoData = ref(false);
 const show_delete_modal = ref(false);
 const deleteSlug = ref("");
-const accountStore = useAccountStore();
-const authStore = useAuthStore();
+const isAllSelected = ref(false);
+const checkedActivities = ref([]);
+let seoSocialType = ref(null);
+const selectedImage = ref(null);
+const activitySeo = ref(false);
+let seoSelectedImage = ref({ facebook: null, twitter: null });
+const showActivitySetting = ref(false);
+const seoImage = ref(null);
 
 onMounted(() => {
   fetchSeo();
@@ -136,10 +145,6 @@ function paginationData(pagination_param, page_no) {
 /*
     Bulk Delete Action
  */
-const isAllSelected = ref(false);
-
-const checkedActivities = ref([]);
-
 const toggleDeleteModal = (slug: string): void => {
     show_delete_modal.value = !show_delete_modal.value;
     deleteSlug.value = slug;
@@ -243,11 +248,6 @@ const galleryFormData = ref<galleryFormDataInterface>({
     created_at: "",
 });
 
-let seoSocialType = ref(null);
-const selectedImage = ref(null);
-const activitySeo = ref(false);
-let seoSelectedImage = ref({ facebook: null, twitter: null });
-
 function toggleSeoModal() {
     activitySeo.value = !activitySeo.value;
 }
@@ -257,8 +257,6 @@ function closeSeoModal() {
     activitySeo.value = false;
     seoSocialType = null;
 }
-
-const seoImage = ref(null);
 
 function toggleSeoImageDialog(socialType) {
     seoImage.value.openDialog(socialType);
@@ -277,8 +275,6 @@ function selectThisImage(image: Image, socialType = null) {
         galleryFormData.value = <Image>{};
     }
 }
-
-const showActivitySetting = ref(false);
 
 interface ValidationErrorsInterface {
     title: Array<string>;
@@ -311,10 +307,6 @@ function saveSetting() {
             validationErrors.value = error.response.data.errors;
         });
 }
-
-const saveNote = (note) => {
-    seoData.value.detail_description = note;
-};
 </script>
 
 <template>
@@ -411,7 +403,7 @@ const saveNote = (note) => {
                                             Description
                                         </th>
 
-                                      
+
 
                                         <th
                                             class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
@@ -512,7 +504,7 @@ const saveNote = (note) => {
                                                 </span>
                                             </td>
 
-                                           
+
 
                                             <td
                                                 class="px-6 py-4 text-sm text-center w-[100px]"

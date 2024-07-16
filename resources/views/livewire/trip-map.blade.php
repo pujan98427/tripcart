@@ -9,8 +9,8 @@
 @endpush
 
 <div class="trip-map">
-    <h2 class="text-4xl ">{{$map['title']}}</h2>
-    <div class="mt-8 trip--map__container">
+    <h2 class="text-4xl title">{{$map['title']}}</h2>
+    <div class="mt-8 trip--map__container content">
         @if($map['map_type'] === 'iframe')
             {!! $map['iframe'] !!}
         @else

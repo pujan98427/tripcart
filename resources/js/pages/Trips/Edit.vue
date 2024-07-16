@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import Header from "@/components/Header.vue";
 import Layout from "@/layouts/Layout.vue";
 import TripAside from "@/pages/Trips/nav/TripAside.vue";
 import { useAuthStore } from "@/store/useAuthStore";
@@ -16,24 +15,10 @@ import TripItinerarySetting from "./TripItinerarySetting.vue";
 import TripMapSetting from "./TripMapSetting.vue";
 import TripOthersSetting from "./TripOthersSetting.vue";
 import TripPriceSetting from "./TripPriceSetting.vue";
-import GoBackButton from "./nav/GoBackButton.vue";
 import ExtraServices from "./TripExtraServiceSetting.vue";
 import { getSeoData } from "@/services/seo";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
-import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
-import useImageModal from "@/composables/useImageModal.js";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
-const { imageModal, images, toggleImageModal, getGalleryImages } =
-    useImageModal();
-const {
-    fileInput,
-    imageUrls,
-    previewImages,
-    removeUploadedImage,
-    uploadInGallery,
-    imageDrop,
-    upload_in_progress,
-} = useGalleryFunctions();
 
 const authStore = useAuthStore();
 const tripStore = useTripStore();
@@ -134,8 +119,8 @@ const toggleImageModalGeneral = (socialType = null): void => {
     seoImage.value.openDialog(socialType);
 };
 const updateSelectedImages = (image, socialType = null): void => {
-    seoSocialType = socialType;
-    seoSelectedImage.value[seoSocialType] = image;
+    seoSocialType.value = socialType;
+    seoSelectedImage.value[socialType] = image;
 };
 </script>
 <template>

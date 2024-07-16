@@ -667,7 +667,7 @@ const styles = reactive<Styles>({
         size: {
             type: "",
             text: "",
-            value: 56,
+            value: 20,
             unit: "px",
         },
         right_offset: {
@@ -909,7 +909,10 @@ function seoSelectThisImage(image: Image, socialType = null) {
     galleryFormData.value = <Image>{};
   }
 }
-
+const settingToggler=(blockLayout,index)=>{
+    builderStore.openSettingTab = false;
+    builderStore.changeSettingTab(blockLayout);
+}
 </script>
 
 <template>
@@ -1038,6 +1041,7 @@ function seoSelectThisImage(image: Image, socialType = null) {
                 "
                 class="builder-frontend base-font-size [font-family:var(--tripCart-fontFamily)] "
             >
+       
                 <div
                     v-if="builderStore.userBlockLayouts"
                     :style="{ '--colorpicker-test': builderStore.color }"
@@ -1059,7 +1063,9 @@ function seoSelectThisImage(image: Image, socialType = null) {
                         <section
                             class="relative outline-option-wrapper scroll-mt-28"
                             :id="`userBlockLayout-${index}`"
+                            @click="settingToggler(builderStore.userBlockLayouts[index],index)"
                         >
+                      
                             <transition name="slide-up" appear>
                                 <editor-selection
                                     v-if="
