@@ -65,7 +65,7 @@
                         <div
                             class="relative mt-4 md:translate-y-[97px] md:opacity-0 md:group-hover:opacity-100 md:group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
                         >
-                            @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value?)
+                            @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                                 <x-button link="true" outline="true" href="{{ $url }}"   class="inline-block py-[7px] px-6 dest-btn">
                                     {{ $layout_settings[4]->value }}
                                 </x-button>
