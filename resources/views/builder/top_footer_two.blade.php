@@ -1,3 +1,10 @@
-<div class=" footer m-[var(--section-spacing)]">
-    <img src="{{ asset('images/footer/TopFooterTwo.png') }}" class="w-full object-cover" alt="" srcset="">
+@if ($style_settings && $style_settings[0] && $style_settings[0]->value)
+    <style>
+        {{ $style_settings[0]->value }}
+    </style>
+@endif
+<div id="userBlockLayout-{{ $componentIndex }}" class=" footer m-[var(--section-spacing)] top-footer-img">
+    @if ($showImage)
+        <img src="{{ asset('images/footer/TopFooterTwo.png') }}" class="w-full object-cover" alt="" srcset="">
+    @endif
 </div>

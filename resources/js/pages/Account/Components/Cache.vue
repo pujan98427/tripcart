@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import { createToaster } from "@/toast";
-import Button from '@/components/Button.vue';
+import Button from "@/components/Button.vue";
 import { ref } from "vue";
 
 import { useAccountStore } from "@/store/account.store.ts";

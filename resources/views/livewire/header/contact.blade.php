@@ -1,4 +1,4 @@
-<div class="trip_cart_Title">
+<div class="trip_cart_Title contact">
     <div
         class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-10 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
         >

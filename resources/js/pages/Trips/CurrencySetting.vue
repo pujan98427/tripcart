@@ -1,5 +1,4 @@
 <script setup lang="ts">
-
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Header from "@/components/Header.vue";
 import Button from "@/components/Button.vue";

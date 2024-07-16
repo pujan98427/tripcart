@@ -1,32 +1,14 @@
 <script setup lang="ts">
-import Header from "@/components/Header.vue";
 import Layout from "@/layouts/Layout.vue";
 import TripAside from "@/pages/Trips/nav/TripAside.vue";
-import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
 import { computed, onBeforeMount, onMounted, ref, defineAsyncComponent } from "vue";
-import { onBeforeRouteLeave, useRouter } from "vue-router";
+import { onBeforeRouteLeave } from "vue-router";
 import TripGeneralSetting from "./TripGeneralSetting.vue";
-import GoBackButton from "./nav/GoBackButton.vue";
 import { deleteTrip } from "@/services/trip";
-import { getSeoData } from "@/services/seo";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
-import useGalleryFunctions from "@/composables/useGalleryFunctions.js";
-import useImageModal from "@/composables/useImageModal.js";
-const { imageModal, images, toggleImageModal, getGalleryImages } =
-    useImageModal();
-const {
-    fileInput,
-    imageUrls,
-    previewImages,
-    removeUploadedImage,
-    uploadInGallery,
-    imageDrop,
-    upload_in_progress,
-} = useGalleryFunctions();
 
-const authStore = useAuthStore();
 const tripStore = useTripStore();
 const { generalTrip,tripCheckerStack } = storeToRefs(tripStore);
 
@@ -34,7 +16,6 @@ const currentSection = ref<string>("GeneralSetting");
 const ProfileControl = ref<boolean>(true);
 const showTripUrl = ref(false);
 const useTrip = useTripStore();
-const router = useRouter();
 
 const customizeField = computed(() => {
     switch (currentSection.value) {
@@ -89,14 +70,7 @@ function showNextComponent(menu: string) {
     }, 10000);
 }
 const seoData = ref<Array<any>>([]);
-const fetchSeo = async (): void => {
-    try {
-        const response = await getSeoData();
-        seoData.value = response.data.data;
-    } catch (error) {
-        console.log(error);
-    }
-};
+
 onBeforeRouteLeave(async (to, from, next) => {
     if (to.name === "402") {
         useTrip.$reset();
@@ -120,9 +94,6 @@ onBeforeRouteLeave(async (to, from, next) => {
     }
     return;
 });
-const goBack = (): void => {
-    router.push({ name: "trips-list" });
-};
 
 onBeforeMount(() => {
     tripCheckerStack.value.is_back = false;

@@ -226,10 +226,10 @@ function showMoreDestinations(index) {
         {{ props.style_settings[3]?props.style_settings[3].value:'' }}
     </component>
     <div class="m-[var(--section-spacing)] relative tour-package-section">
-        <h2 class="text-center text-6xl" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
+        <h2 class="text-center text-6xl section-title" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
             {{ props.layout_settings[0].value }}
         </h2>
-        <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium " v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
+        <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
             {{ props.layout_settings[1].value }}
         </p>
         <div
@@ -246,19 +246,19 @@ function showMoreDestinations(index) {
                 >
                     <figure>
                         <div
-                            class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
+                            class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video fallback-img"
                         ></div>
                     </figure>
                     <div
                         class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
                     >
-                        <div class=" inline-flex items-center">
+                        <div class=" inline-flex items-center dest-list">
                             <a class="hover:text-[rgb(var(--primary-color-100))]" href=""
                                 >Solukhumbu</a
                             >,
                             <a class="hover:text-[rgb(var(--primary-color-100))]" href="">Nepal</a>
                         </div>
-                        <h3 class="text-3xl mt-2">
+                        <h3 class="text-3xl mt-2 tour-title">
                             <a class="hover:text-[rgb(var(--primary-color-100))]" href=""
                                 >Everest Base Camp Trek Without Lukla Flight</a
                             >
@@ -271,9 +271,9 @@ function showMoreDestinations(index) {
                                     class="inline-flex items-center flex-nowrap"
                                 >
                                     <span
-                                        class="inline-flex items-center gap-2"
+                                        class="inline-flex items-center gap-2 duration"
                                     >
-                                        <span
+                                        <span class="icon"
                                             ><svg
                                                 fill="none"
                                                 height="20"
@@ -312,9 +312,9 @@ function showMoreDestinations(index) {
                                     class="inline-flex items-center flex-nowrap"
                                 >
                                     <span
-                                        class="inline-flex items-center gap-2"
+                                        class="inline-flex items-center gap-2 total-pax"
                                     >
-                                        <span>
+                                        <span class="icon">
                                             <svg
                                                 fill="none"
                                                 height="20"
@@ -338,9 +338,9 @@ function showMoreDestinations(index) {
                                     class="inline-flex items-center flex-nowrap"
                                 >
                                     <span
-                                        class="inline-flex items-center gap-2"
+                                        class="inline-flex items-center gap-2 difficulty-level"
                                     >
-                                        <span>
+                                        <span class="icon">
                                             <svg
                                                 fill="none"
                                                 height="20"
@@ -364,11 +364,11 @@ function showMoreDestinations(index) {
                         <div class="border-t border-base-30 my-6"></div>
                         <div class="flex items-center justify-between gap-4">
                             <span class="inline-flex items-start gap-2">
-                                <del class="text-alert-red">$499</del>
-                                <strong class="text-5xl">$339</strong>
+                                <del class="text-alert-red crossed-price">$499</del>
+                                <strong class="text-5xl selling-price">$339</strong>
                             </span>
                             <a
-                                class="group relative overflow-hidden rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] font-medium transition-all hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))] px-6 py-3.5"
+                                class="group relative overflow-hidden rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] font-medium transition-all hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
                                 href=""
                                 >View Details</a
                             >
@@ -378,16 +378,15 @@ function showMoreDestinations(index) {
             </template>
             <template v-else>
                 <div v-for="(trip, index) in tripsData" :key="index">
-                    <figure>
+                    <figure class="tour-thumbnail">
                         <img
                             :src="trip.default_image"
                             class="rounded-t-2xl aspect-video object-cover"
                             alt=""
-                            srcset=""
                             v-if="trip.default_image"
                         />
                         <div
-                            class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
+                            class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video fallback-img"
                             v-else
                         ></div>
                     </figure>
@@ -395,7 +394,7 @@ function showMoreDestinations(index) {
                         class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
                     >
                         <div
-                            class=" inline-flex items-center flex-wrap"
+                        class=" inline-flex items-center flex-wrap dest-list"
                         >
                             <!-- <a class="hover:text-[rgb(var(--primary-color-100))]" href="" v-for="(destination,destinationindex) in trip.destinations" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
                                     <a href="">add rest of destinations here</a> -->
@@ -444,7 +443,7 @@ function showMoreDestinations(index) {
                                 </span>
                             </transition>
                         </div>
-                        <h3 class="text-3xl mt-2">
+                        <h3 class="text-3xl mt-2 tour-title">
                             <a class="hover:text-[rgb(var(--primary-color-100))]" href="">{{
                                 trip.name
                             }}</a>
@@ -458,9 +457,9 @@ function showMoreDestinations(index) {
                                     v-if="trip.duration_value_day"
                                 >
                                     <span
-                                        class="inline-flex items-center gap-2"
+                                        class="inline-flex items-center gap-2 duration"
                                     >
-                                        <span
+                                        <span class="icon"
                                             ><svg
                                                 fill="none"
                                                 height="20"
@@ -506,9 +505,9 @@ function showMoreDestinations(index) {
                                     v-if="trip.default_price"
                                 >
                                     <span
-                                        class="inline-flex items-center gap-2"
+                                        class="inline-flex items-center gap-2 total-pax"
                                     >
-                                        <span>
+                                        <span class="icon">
                                             <svg
                                                 fill="none"
                                                 height="20"
@@ -538,9 +537,9 @@ function showMoreDestinations(index) {
                                     v-if="trip.difficulty_level"
                                 >
                                     <span
-                                        class="inline-flex items-center gap-2"
+                                        class="inline-flex items-center gap-2 difficulty-level"
                                     >
-                                        <span>
+                                        <span class="icon">
                                             <svg
                                                 fill="none"
                                                 height="20"
@@ -567,13 +566,13 @@ function showMoreDestinations(index) {
                                 class="inline-flex items-start flex-wrap gap-2 flex-1"
                             >
                                 <del
-                                    class="text-alert-red"
+                                    class="text-alert-red crossed-price"
                                     v-if="trip.default_price !== null"
                                     >{{ currency }}
                                     {{ trip.default_price.crossed_price }}</del
                                 >
                                 <strong
-                                    class="text-5xl"
+                                    class="text-5xl selling-price"
                                     v-if="trip.default_price !== null"
                                     >{{ currency }}
                                     {{
@@ -582,7 +581,7 @@ function showMoreDestinations(index) {
                                 >
                             </span>
                             <a
-                                class="group relative overflow-hidden md:whitespace-nowrap rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] font-medium transition-all hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))] px-6 py-3.5"
+                                class="group relative overflow-hidden md:whitespace-nowrap rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] font-medium transition-all hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
                                 href=""
                                 >View Details</a
                             >
@@ -594,7 +593,7 @@ function showMoreDestinations(index) {
         <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
             <a
                 v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
-                class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6"
+                class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
                 :class="
                     props.style_settings &&
                     props.style_settings[0] &&

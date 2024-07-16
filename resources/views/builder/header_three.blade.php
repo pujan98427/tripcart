@@ -28,14 +28,14 @@
             {{ $customcss->value }}
         </style>
     @endif
-    <div class="bg-[rgb(var(--topHeaderBackgroundColor))] hidden lg:block">
+    <div class="bg-[rgb(var(--topHeaderBackgroundColor))] header-section hidden lg:block">
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4">
                 @if ($contact_email || $contact_phone)
                     <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
                 @endif
                 <div class="">
-                    @if ($button_label)
+                    @if ($button_label && $button_url)
                         <livewire:header.button :button_label="$button_label" :button_url="$button_url" />
                     @endif
                 </div>
@@ -46,7 +46,7 @@
         <div class="container-1320 mx-auto">
             <div
                   
-                class="hidden lg:flex items-center justify-between "
+                class="hidden lg:flex items-center justify-between"
             >
                 @if ($siteLogo || $siteTitle || $siteTagline)
                     <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
@@ -73,8 +73,8 @@
     </div>
     @if ($stickyMenu)
         <x-sticky-header>
-            <nav class="hidden lg:flex items-center justify-between   " aria-label="Global">
-                <div class="flex lg:flex-1 " >
+            <nav class="hidden lg:flex items-center justify-between" aria-label="Global">
+                <div class="flex lg:flex-1" >
                     @if ($siteLogo || $siteTitle || $siteTagline)
                         <livewire:site-branding :site_logo="$siteLogo" :sticky_menu="true" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
                     @endif

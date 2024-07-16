@@ -1,5 +1,4 @@
 <script setup lang="ts">
-import { onMounted, ref, watch } from "vue";
 import Button from "@/components/Button.vue";
 import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import Input from "@/components/Input.vue";
@@ -32,7 +31,7 @@ const { showDeleteModal, fieldModal, formField, customForm, formFieldTypes } = s
                     Form Name
                 </label>
             </div>
-           
+
             <div class="flex-1">
                 <Input
                     v-model="customForm.title"
@@ -44,6 +43,7 @@ const { showDeleteModal, fieldModal, formField, customForm, formFieldTypes } = s
         </div>
 
         <div class="mt-6">
+
             <draggable
                 v-model="customForm.form_fields"
                 group="formFields"
@@ -101,8 +101,28 @@ v-if="['text','email','number','phone'].includes(fields.type?.id)"
                                         <DeleteSvg />
                                     </button>
                                 </div>
+
+                                <select v-else-if="fields.type?.id === 'select'" class="sass-ui mt-2 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg">
+                                    <option value="">Select {{ fields.label }}</option>
+                                    <option v-for="(option,index) in fields.options" :key="index" :value="option.label">{{option.label}}</option>
+                                </select>
+                                <p class="text-base-60 mt-2 text-xs">
+                                    {{ fields.description }}
+                                </p>
+                            </div>
+                            <div
+                                class="basis-[194px] inline-flex gap-2 items-center justify-center bg-base-10 border-l border-base-30"
+                            >
+                                <SwitchToggle v-model="customForm.form_fields[formIndex].is_active" v-if="!['name', 'email'].includes(fields.slug)"/>
+                                <Button :outline="true" @click="formStore.$editField(formIndex)">
+                                    Edit
+                                </Button>
+                                <button @click="formStore.toggleDeleteModal(customForm.slug,fields.slug)" class="text-alert-red hover:text-alert-red/90" v-if="!['name', 'email'].includes(fields.slug)">
+                                    <DeleteSvg />
+                                </button>
                             </div>
                         </div>
+
                     </template>
 
                 </draggable>
@@ -127,7 +147,7 @@ v-if="['text','email','number','phone'].includes(fields.type?.id)"
                 <label
                     for="field_name"
                     class="text-sm font-semibold text-base-100"
-                    >Field Type</label
+                >Field Type</label
                 >
 
 
@@ -145,7 +165,7 @@ v-if="['text','email','number','phone'].includes(fields.type?.id)"
                 <label
                     for="field_name"
                     class="text-sm font-semibold text-base-100"
-                    >Label <span class="text-alert-red">*</span></label
+                >Label <span class="text-alert-red">*</span></label
                 >
                 <Input
                     v-model="formField.label"
@@ -165,7 +185,7 @@ v-if="['text','email','number','phone'].includes(fields.type?.id)"
                 <label
                     for="field_name"
                     class="text-sm font-semibold text-base-100"
-                    >Placeholder</label
+                >Placeholder</label
                 >
                 <Input
                     v-model="formField.placeholder"
@@ -186,7 +206,7 @@ v-if="['text','email','number','phone'].includes(fields.type?.id)"
                 <label
                     for="field_name"
                     class="text-sm font-semibold text-base-100"
-                    >Options</label
+                >Options</label
                 >
                 <div v-for="(option, index) in formField.options" :key="index" class="mt-1.5 flex items-center gap-4" >
                     <Input
@@ -215,7 +235,7 @@ v-if="['text','email','number','phone'].includes(fields.type?.id)"
                 <label
                     for="field_name"
                     class="text-sm font-semibold text-base-100"
-                    >Description</label
+                >Description</label
                 >
                 <Input
                     v-model="formField.description"
@@ -228,7 +248,7 @@ v-if="['text','email','number','phone'].includes(fields.type?.id)"
                 <label
                     for="field_name"
                     class="text-sm font-semibold text-base-100"
-                    >Required</label
+                >Required</label
                 >
                 <div class="flex gap-4 mt-4">
                     <RadioToggle
