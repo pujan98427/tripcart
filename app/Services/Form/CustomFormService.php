@@ -4,8 +4,10 @@ declare(strict_types=1);
 
 namespace App\Services\Form;
 
+use App\Enums\IntegrationType;
 use App\Http\Resources\Form\CustomFormResource;
 use App\Models\CustomForm;
+use App\Models\EmailIntegration;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\DB;
@@ -176,7 +178,7 @@ class CustomFormService
             return $description;
         }
 
-        $blocks = collect(data_get($description,'blocks'))->each(function ($block) use ($agencyId, $renderForFrontend) {
+        $blocks              = collect(data_get($description, 'blocks'))->each(function ($block) use ($agencyId, $renderForFrontend) {
             if ($block->type === "customForm") {
                 $customFormFields  = $this->customFormFields("id", $block->data?->customFormId, $agencyId);
                 $block->data->html = view("fields", compact('customFormFields', 'renderForFrontend'))->render();
@@ -186,5 +188,27 @@ class CustomFormService
         $description->blocks = $blocks;
 
         return $description;
+    }
+
+    public function emailDetail($agencyId)
+    {
+        $details = [[
+            'label'  => 'notification@tripcart.com',
+            'id' => 'notification@tripcart.com',
+        ]];
+        $emailIntegration = EmailIntegration::query()
+            ->select(['id', 'sender_email'])
+            ->where('agency_id', $agencyId)
+            ->where('integration_type', IntegrationType::OTHER)
+            ->first();
+
+        if ($emailIntegration) {
+            $details[] = ([
+                'label'  => $emailIntegration->sender_email,
+                'id' => $emailIntegration->sender_email,
+            ]);
+        }
+
+        return ApiResponse::success($details, "Integration found");
     }
 }

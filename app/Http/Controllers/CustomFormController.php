@@ -44,4 +44,9 @@ class CustomFormController extends Controller
     {
         return $this->formService->destroyField($form_slug,$field_slug);
     }
+
+    public function emailDetail($agency_id)
+    {
+        return $this->formService->emailDetail($agency_id);
+    }
 }
