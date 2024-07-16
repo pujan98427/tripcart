@@ -26,7 +26,7 @@ import { apiResourceStatus } from "@/store/apiResourceStatus";
 const apiResource = apiResourceStatus();
 
 const useAuth = useAuthStore();
-const { onEvent, offEvent } = useEventBus();
+const { emitEvent, onEvent, offEvent } = useEventBus();
 const router = useRouter();
 const currency = ref([]);
 
@@ -194,7 +194,8 @@ async function saveDate(payload:any): void {
             checkIfTripExists(generalTrip.value.slug);
         }
         if (showToast) {            
-            toast.success("Saved successfully");
+            // toast.success("Saved successfully");
+            emitEvent('tripSavedEventHandler');
         }
     }catch (error) {
         apiResource.keepHit('tour-date-update',{timeout:0,state:false})

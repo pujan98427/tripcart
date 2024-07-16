@@ -25,7 +25,7 @@ const useTrip = useTripStore();
 const { t } = useLocalization("en", messages);
 const location = useRoute();
 const router = useRouter();
-const { onEvent, offEvent } = useEventBus();
+const { emitEvent, onEvent, offEvent } = useEventBus();
 const { generalTrip,tripCheckerStack } = storeToRefs(useTrip);
 const apiResource = apiResourceStatus();
 
@@ -126,7 +126,8 @@ function save(payload:any): void {
                     checkIfTripExists(generalTrip.value.slug);
                 }  
                 if (canEmit) {                                      
-                    toast.success(response.data.message);
+                    // toast.success(response.data.message);
+                    emitEvent('tripSavedEventHandler');
                 } else {
                     toast.success("Faqs arranged successfully");
                 }

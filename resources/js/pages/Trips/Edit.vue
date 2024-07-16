@@ -19,6 +19,8 @@ import ExtraServices from "./TripExtraServiceSetting.vue";
 import { getSeoData } from "@/services/seo";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import { useEventBus } from '@/eventBus';
+const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const authStore = useAuthStore();
 const tripStore = useTripStore();
@@ -91,6 +93,7 @@ function showNextComponent(menu: string) {
 }
 
 onBeforeRouteLeave((to, from, next) => {
+    offEvent('tripSavedEventHandler');
     if (to.name === "402") {
         useTrip.$reset();
         next();
@@ -111,6 +114,12 @@ onBeforeMount(() => {
 
 onMounted(() => {
     fetchSeo();
+    onEvent('tripSavedEventHandler', (data) => {
+        showTripUrl.value = true;
+        setTimeout(() => {
+            showTripUrl.value = false;
+        }, 10000);
+      });
 });
 
 const seoImage = ref(null);
@@ -165,16 +174,16 @@ const updateSelectedImages = (image, socialType = null): void => {
                     </div>
                 </div>
                 <div
-                    class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6"
+                    class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] z-[9999] rounded-lg py-3 px-6"
                     v-if="showTripUrl"
                 >
                     <p class="inline-flex items-center">
-                        post updated.
+                        Tour Updated.
                         <a
                             :href="useTrip.generalTrip.tripLink"
                             class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
                             target="_blank"
-                            >View post</a
+                            >View Tour</a
                         >
                     </p>
                 </div>
