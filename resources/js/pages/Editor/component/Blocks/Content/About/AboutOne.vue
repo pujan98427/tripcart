@@ -49,11 +49,11 @@ watch(props, () => {
     </component>
     <div  class="m-[var(--section-spacing)] relative about-section" :alignment="styles.imageAlignment">
         <div
-            class="container-1320 mx-auto flex items-center  gap-10 md:gap-24 about-alignment"
+            class="container-1320 mx-auto flex items-center  gap-6 md:gap-24 about-alignment"
         >
             <figure class="md:basis-[572px] thumbnail-wrapper">
                 <img
-                    class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover rounded-full primary"
+                    class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover rounded-lg md:rounded-full primary"
                     :src="props.layout_settings[0].options['image'].value.path"
                     :alt="props.layout_settings[0].options['image'].value.alt_text"
                     v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options['image'] && props.layout_settings[0].options['image'].value"

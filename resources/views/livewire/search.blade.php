@@ -363,7 +363,8 @@
                                     class="py-[11px] mobile-filter-toggle hover:border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] rounded-lg border border-[rgb(var(--base-color-30))] gap-2 inline-flex  px-6  text-sm">
                                     <span>
                                         <x-svgs.FilterSvg />
-                                    </span>Filter
+                                    </span>
+                                    <span class="hidden sm:block">Filter</span> 
                                 </button>
                                 <div
                                     class="pointer-events-none fixed mobile-filter-content inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full ">
