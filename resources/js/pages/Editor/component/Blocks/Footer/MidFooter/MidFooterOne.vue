@@ -153,7 +153,7 @@ watch( props, () => {
                             <Recommendations 
                                 :recommendations="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1]?props.layout_settings[11].fields[1].features:null"
                                 class="flex-1"
-                                :imageSize="'basis-[110px]'"
+                                :imageSize="' max-w-[110px]'"
                                 />
                         </div>
                         <!-- Affiliated With: -->
@@ -162,7 +162,7 @@ watch( props, () => {
                             <Affiliations 
                                 :affiliation_label="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null"
                                 :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
-                                 :imageSize="'basis-7'"
+                                 :imageSize="'max-w-[28px]'"
                                 />
                         </div>
                     

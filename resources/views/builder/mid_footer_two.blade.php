@@ -107,7 +107,7 @@
                                 @endif
                                 <livewire:footer.affiliations
                                     :affiliations="$layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1]?$layout_settings[10]->fields[1]->features:null"
-                                    :imageSize="'basis-7'"
+                                    :imageSize="'max-w-[28px]'"
                                     class="flex-1"
                                 />
                             </div>
