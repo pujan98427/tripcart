@@ -164,7 +164,8 @@ class AuthController extends Controller
     {
         try {
             $authUser = auth()->user();
-            $agencyData = $authUser->agency;
+//            load agency with user relation and select only id and email
+            $agencyData = $authUser->agency->load('user:id,first_name,last_name,email');
             if (!blank($agencyData)) {
                 $agency = new AgencyResource($agencyData);
                 return ApiResponse::successObject($agency, 'success', 200);

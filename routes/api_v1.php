@@ -315,6 +315,7 @@ Route::middleware('auth:sanctum')->group(function () {
         ->as('custom-forms.')
         ->group(function () {
             Route::get('/', 'index')->name('index');
+            Route::get('/email-detail/{agency_id}', 'emailDetail')->name('email_detail');
             Route::post('/', 'store')->name('store');
             Route::get('/{slug}', 'show')->name('show');
             Route::patch('/{slug}', 'update')->name('update');
