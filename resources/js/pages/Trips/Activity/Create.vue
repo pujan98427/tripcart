@@ -35,7 +35,7 @@ const createMode = ref(true);
 let seoSelectedImage = ref({ facebook: null, twitter: null, });
 let seoSocialType = ref(null);
 let submitting = ref(false);
-const selectedImage = ref(null);
+const selectedImage = ref("");
 const originalImageId = ref(null);
 const activitySeo = ref(false);
 
@@ -181,7 +181,7 @@ const getFormName = async () => {
 /**
  * Activity image handling
  */
-const removeImageFromGallery = async (id): void => {
+const removeImageFromGallery = async (id) => {
     if (originalImageId.value && originalImageId.value == id) {
         try {
             const response = await deleteTripActivityImage({
@@ -210,11 +210,10 @@ const removeSelectedImageActivity = (id): void => {
 function selectThisImage(image, socialType = null) {
     seoSocialType.value = socialType;
 
-    if (seoSocialType) {
+    if (socialType) {
         seoSelectedImage.value[socialType] = image;
     } else {
         selectedImage.value = image;
-        galleryFormData.value = <Image>{};
     }
 }
 
@@ -239,28 +238,6 @@ const updateSlug = (slug) => {
     formData.value.slug = generateSlug(slug);
 };
 
-interface galleryFormDataInterface {
-    id: number | null;
-    title: string;
-    caption: string;
-    alt_text: string;
-    size: string;
-    height: string;
-    width: string;
-    path: string;
-    created_at: string;
-}
-const galleryFormData = ref<galleryFormDataInterface>({
-    id: null,
-    title: "",
-    caption: "",
-    alt_text: "",
-    height: "",
-    width: "",
-    size: "",
-    path: "",
-    created_at: "",
-});
 </script>
 
 <template>
