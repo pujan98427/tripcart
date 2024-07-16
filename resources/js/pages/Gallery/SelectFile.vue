@@ -166,7 +166,7 @@ function checkSelected(id: number) {
                             <ul class="flex flex-wrap gap-4">
                                 <li v-for="(image, key) in store.galleryImages"
                                     :key="key"
-                                    class="h-full w-full cursor-pointer rounded-xl"
+                                    class="h-full w-full cursor-pointer rounded-xl min-w-[150px]"
                                     :class="galleryDirective.attachmentDetail && imageModal ? 'flex-[1_0_calc(100%_/_8)] max-w-[calc(100%_/_7)]' : 'flex-[1_0_calc(100%_/_10)] max-w-[calc(100%_/_10)]'">
 
                                     <div class="relative rounded-lg" @click.prevent="toggleAttachmentDetail(image)">
