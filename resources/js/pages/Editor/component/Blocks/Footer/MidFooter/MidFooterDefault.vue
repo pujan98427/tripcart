@@ -156,7 +156,7 @@ watch( props, () => {
                         <Recommendations 
                             :recommendation_label="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null"
                             :recommendations="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1]?props.layout_settings[11].fields[1].features:null"
-                            :imageSize="'basis-[110px]'"
+                            :imageSize="'max-w-[110px]'"
                         />
                     </div>
                      <!-- Affiliated With: -->
@@ -165,7 +165,7 @@ watch( props, () => {
                         <Affiliations 
                             
                             :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
-                            :imageSize="'basis-7'"
+                            :imageSize="'max-w-[28px]'"
                         />
                     </div>
                     <!-- Follow Us: -->

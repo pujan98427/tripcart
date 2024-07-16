@@ -772,7 +772,7 @@ watch(globalSettings, (newData) => {
         globalSettings?.scroll_to_top_setting?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.scroll_to_top_setting?.bg_color?.color) : "42, 133, 255";
         styles.scrollToTopSetting.enable_scroll_to_top.value = globalSettings?.scroll_to_top_setting?.enable_scroll_to_top?.value ?? true;
         styles.scrollToTopSetting.size.value =
-            globalSettings?.scroll_to_top_setting?.size?.value ?? 48;
+            globalSettings?.scroll_to_top_setting?.size?.value ?? 20;
         styles.scrollToTopSetting.size.unit =
             globalSettings?.scroll_to_top_setting?.size?.unit ?? "px";
         styles.scrollToTopSetting.right_offset.value =
