@@ -362,7 +362,6 @@ const updateSlug = (slug) => {
                                                     Featured Image</label
                                                 >
                                             </div>
-                                            {{selectedImage}}
                                             <div class="mt-1" v-if="!selectedImage">
                                                 <div
                                                     class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
