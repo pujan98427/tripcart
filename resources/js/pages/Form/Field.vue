@@ -91,26 +91,6 @@ v-if="['text','email','number','phone'].includes(fields.type?.id)"
                                     </p>
                                 </div>
                                 <div
-                                    class="basis-[194px] inline-flex gap-2 items-center justify-center bg-base-10 border-l border-base-30"
-                                >
-                                    <SwitchToggle v-if="!['name', 'email'].includes(fields.slug)" v-model="customForm.form_fields[formIndex].is_active"/>
-                                    <Button :outline="true" @click="formStore.$editField(formIndex)">
-                                        Edit
-                                    </Button>
-                                    <button v-if="!['name', 'email'].includes(fields.slug)" class="text-alert-red hover:text-alert-red/90" @click="formStore.toggleDeleteModal(customForm.slug,fields.slug)">
-                                        <DeleteSvg />
-                                    </button>
-                                </div>
-
-                                <select v-else-if="fields.type?.id === 'select'" class="sass-ui mt-2 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg">
-                                    <option value="">Select {{ fields.label }}</option>
-                                    <option v-for="(option,index) in fields.options" :key="index" :value="option.label">{{option.label}}</option>
-                                </select>
-                                <p class="text-base-60 mt-2 text-xs">
-                                    {{ fields.description }}
-                                </p>
-                            </div>
-                            <div
                                 class="basis-[194px] inline-flex gap-2 items-center justify-center bg-base-10 border-l border-base-30"
                             >
                                 <SwitchToggle v-model="customForm.form_fields[formIndex].is_active" v-if="!['name', 'email'].includes(fields.slug)"/>
@@ -121,6 +101,8 @@ v-if="['text','email','number','phone'].includes(fields.type?.id)"
                                     <DeleteSvg />
                                 </button>
                             </div>
+                            </div>
+                            
                         </div>
 
                     </template>
