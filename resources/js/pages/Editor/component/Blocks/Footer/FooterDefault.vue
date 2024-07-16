@@ -72,8 +72,7 @@ onMounted(() => {
        >
             <div class="flex  container-1320 mx-auto md:items-center gap-4 flex-wrap" :class="((props.layout_settings && props.layout_settings[0]) && props.layout_settings[0].value && (props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true))? 'flex-col md:flex-row flex-wrap md:flex-nowrap md:justify-between':'md:justify-center'">
                 <p class='footer-credit copyright-msg' v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">{{ replaceToken(props.layout_settings[0].value) }}</p>
-                <div class="payment-support flex items-center justify-center gap-4 font-semibold payment-gateways" v-if="(props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true)">
-                   
+                <div class="payment-support text-white flex items-center justify-center gap-4 font-semibold payment-gateways" v-if="(props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true) && paymentGateways.length">
                     <figure class="payment-thumbnail" v-for="(payment_gateway,index) in paymentGateways" :key="index">
                         <img :alt="payment_gateway.name" :src="'/'+payment_gateway.icon">
                     </figure>
