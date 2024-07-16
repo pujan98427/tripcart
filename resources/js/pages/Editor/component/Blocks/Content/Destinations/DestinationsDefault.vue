@@ -193,9 +193,9 @@ const getDestinationsData = async () => {
                             :src="destination.image"
                             alt=""
                             v-if="destination.image"
-                            class="rounded-lg md:aspect-square m-auto object-cover"
+                            class="rounded-lg md:aspect-square m-auto w-full h-full sm:w-auto sm:h-auto object-cover"
                         />
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-full w-full md:aspect-square fallbacl-img" v-else></div>
+                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-full w-full md:aspect-square fallback-img" v-else></div>
                     </figure>
                     <div class="absolute bottom-0 text-center left-0 right-0">
                         <div

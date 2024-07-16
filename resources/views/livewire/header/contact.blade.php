@@ -1,6 +1,6 @@
 <div class="trip_cart_Title contact">
     <div
-        class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-10 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
+        class="  "
         >
         @if ($this->contact_email)
             <div
@@ -14,7 +14,7 @@
         @endif
         @if ($this->contact_phone)
             <div
-                class="inline-flex items-center gap-2 text-sm group  {{$mobile_button?'':'text-[rgb(var(--headerIconTextColor))]'}}"
+                class="inline-flex items-center gap-2 mt-3 text-sm group  {{$mobile_button?'':'text-[rgb(var(--headerIconTextColor))]'}}"
             >
                 <span class="inline-block align-middle  group-hover:text-[rgb(var(--primary-color-100))] {{$mobile_button?'text-[rgb(var(--primary-color-100))]':'text-[rgb(var(--headerIconTextColor))]'}}">
                     <x-svgs.PhoneSvg />

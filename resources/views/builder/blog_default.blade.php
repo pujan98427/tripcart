@@ -23,7 +23,7 @@
                             class="rounded-t-2xl" alt="{{ $post->title }}">
                         @else
                             <div
-                                class="rounded-t-lg w-full bg-[rgba(var(--primary-color-100),0.2)] h-full aspect-video fallback-img"
+                                class="rounded-t-lg w-full bg-[rgba(var(--primary-color-100),0.2)]  max-h-[280px] min-h-[280px] aspect-video fallback-img"
                             ></div>
                         @endif
                     </figure>
