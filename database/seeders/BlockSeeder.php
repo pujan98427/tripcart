@@ -1200,7 +1200,7 @@ class BlockSeeder extends Seeder
                             "text" => "Font Size",
                             "name"=>"font_size",
                             "options" => [
-                                "title" => ["text" => "Title", "value" => 40, "default"=>40,"name"=>"about_title"],
+                                "title" => ["text" => "Title", "value" => 16, "default"=>16,"name"=>"about_title"],
                             ],
                             "classes"=>'border-b my-4',
                         ],
