@@ -1,6 +1,8 @@
-<form action="{{ secure_url(route("page.form")) }}" class="custom_form" method="POST">
+@php($formId = "CustomForm".($customFormFields->first()?$customFormFields->first()->id: \Illuminate\Support\Str::random(5)))
+<form action="{{ secure_url(route("page.form")) }}" class="custom_form" method="POST" id="{{ $formId }}">
     @csrf
-    <input type="hidden" name="custom_form_id" value="{{ $customFormFields->first()?$customFormFields->first()->id:null }}"/>
+    <input type="hidden" name="custom_form_id"
+           value="{{ $customFormFields->first()?$customFormFields->first()->id:null }}" />
     <div class="flex gap-4">
         <div class="flex-1 px-6 py-4 space-y-6">
             @foreach($customFormFields as $field)
@@ -8,7 +10,7 @@
                     <div class="">
                         <label class="text-sm font-semibold text-base-100"> {{ $field->label }} </label>
                         @if ($field->is_required)
-{{--                            <span class="ml-1.5 text-[12px] text-base-80 font-medium bg-base-20 inline-block py-0.5 px-2 rounded-2xl">Required</span>--}}
+                            {{--                            <span class="ml-1.5 text-[12px] text-base-80 font-medium bg-base-20 inline-block py-0.5 px-2 rounded-2xl">Required</span>--}}
                             <span class="text-alert-red ml-0.5 text-sm"> * </span>
                         @endif
                     </div>
@@ -16,12 +18,14 @@
                         <input type="{{ $field->type }}"
                                value="{{ old($field->slug) }}"
                                placeholder="{{ $field->placeholder }}"
-                               class="w-full mt-2 rounded-lg  shadow-1 h-11 border border-base-30 text-base-100 placeholder-base-40 text-sm py-2.5 px-4" name="{{ $field->slug }}"/>
+                               class="w-full mt-2 rounded-lg  shadow-1 h-11 border border-base-30 text-base-100 placeholder-base-40 text-sm py-2.5 px-4"
+                               name="{{ $field->slug }}" />
                     @endif
                     @if($field->type === 'textarea')
                         <textarea
                                 class="w-full mt-2 border text-sm placeholder:text-base-40 border-base-30 rounded-lg small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]"
-                                placeholder="{{ $field->placeholder}}" name="{{ $field->slug }}">{{ old($field->slug) }}</textarea>
+                                placeholder="{{ $field->placeholder}}"
+                                name="{{ $field->slug }}">{{ old($field->slug) }}</textarea>
                     @endif
                     @if($field->type == "radio")
                         <div class="flex items-center gap-4 mt-4 flex-wrap">
@@ -77,7 +81,8 @@
 
                     @if ($field->type == 'select')
                         <select
-                                class="sass-ui mt-2 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg" name="{{ $field->slug }}">
+                                class="sass-ui mt-2 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
+                                name="{{ $field->slug }}">
                             <option value="">Select {{ $field->label }}</option>
                             @foreach($field->options as $option)
                                 <option value="{{ $option->label }}" {{old($field->slug) == $option->label ? "selected": ""}}>{{ $option->label }}</option>
@@ -88,12 +93,21 @@
                 </div>
             @endforeach
             @if ($renderForFrontend)
-                <button x-data={spinner:false} @click='spinner=true' type="submit" class="bg-primary-100 p-5 inline-flex items-center gap-2 text-white text-sm font-semibold py-3 rounded-lg">
-                    
+                @include('frontend.partials.error_message', ['field' => 'g-recaptcha-response'])
+                @if ($recaptchaVersion == "v2-checkbox")
+                    <div class="g-recaptcha" data-size="inline" data-sitekey="{{$siteKey}}"></div>
+                @endif
+                <button x-data={spinner:false}
+                        @if ($recaptchaVersion == "v3" || $recaptchaVersion == "v2-invisible")
+                            data-sitekey="{{$siteKey}}"
+                            data-callback='onSubmit{{$formId}}'
+                        @endif
+                        @click='spinner=true'
+                        class="g-recaptcha bg-primary-100 p-5 inline-flex items-center gap-2 text-white text-sm font-semibold py-3 rounded-lg">
                     Submit
-                    <span x-show="spinner" >
-                        <x-svgs.SpinnerSvg />
-                    </span>
+                    <span x-show="spinner">
+                            <x-svgs.SpinnerSvg />
+                        </span>
                 </button>
             @endif
         </div>
