@@ -34,22 +34,61 @@ import Input from "@/components/Input.vue";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 
 const toast = createToaster();
+const authStore = useAuthStore();
+const accountStore = useAccountStore();
+const router = useRouter();
+
 const destinations = ref<Array<any>>([]);
 const totalDestinations = ref<Number>(0);
 const loading = ref(true);
 const fetchedSeoData = ref(false);
 const show_delete_modal = ref(false);
 const deleteSlug = ref("");
-const selectedAll = ref(false);
-const authStore = useAuthStore();
-const accountStore = useAccountStore();
-const router = useRouter();
+const seoImage = ref(null);
 
+const galleryFormData = ref<galleryFormDataInterface>({
+    id: null,
+    title: "",
+    caption: "",
+    alt_text: "",
+    height: "",
+    width: "",
+    size: "",
+    path: "",
+    created_at: ""
+});
+let seoSocialType = ref(null);
+const selectedImage = ref(null);
+const destinationSeo = ref(false);
+let seoSelectedImage = ref({ facebook: null, twitter: null });
+const seoData = ref({
+    detail_title: "Destinations",
+    detail_description: "",
+    slug: "",
+    name: "Destinations",
+    activity: "",
+    description: ""
+});
+const emptyMessage = ref({
+    title: "No destinations available",
+});
+
+const filters = ref({
+    perPage: 10,
+    page: 1,
+    search_destination: ""
+});
+const isAllSelected = ref(false);
+const checkedDestination = ref([]);
+const showDestinationSetting = ref(false);
+const validationErrors = ref<ValidationErrorsInterface>({
+    title: [],
+    description: []
+});
 
 onMounted(() => {
     fetchSeo();
     fetchDestinations();
-    // accountStore.dispatchGetAgencyProfile();
 });
 const debounceFn = useDebounceFn(() => {
     fetchDestinations();
@@ -146,10 +185,6 @@ const cancelDeleteSelected = () => {
     isAllSelected.value = false;
 };
 
-const isAllSelected = ref(false);
-
-const checkedDestination = ref([]);
-
 const checkAllDestinations = () => {
     isAllSelected.value = !isAllSelected.value;
 
@@ -171,16 +206,6 @@ function addDestination() {
         name: "create-destination"
     });
 }
-
-const emptyMessage = ref({
-    title: "No destinations available",
-});
-
-const filters = ref({
-    perPage: 10,
-    page: 1,
-    search_destination: ""
-});
 
 watch(
     filters,
@@ -208,14 +233,6 @@ function paginationData(pagination_param, page_no) {
     }
 }
 
-const seoData = ref({
-    detail_title: "Destinations",
-    detail_description: "",
-    slug: "",
-    name: "Destinations",
-    activity: "",
-    description: ""
-});
 const fetchSeo = async (): void => {
     try {
         const response = await getSeoData("destination");
@@ -244,22 +261,6 @@ interface galleryFormDataInterface {
     created_at: string;
 }
 
-const galleryFormData = ref<galleryFormDataInterface>({
-    id: null,
-    title: "",
-    caption: "",
-    alt_text: "",
-    height: "",
-    width: "",
-    size: "",
-    path: "",
-    created_at: ""
-});
-let seoSocialType = ref(null);
-const selectedImage = ref(null);
-const destinationSeo = ref(false);
-let seoSelectedImage = ref({ facebook: null, twitter: null });
-
 function toggleSeoModal() {
     destinationSeo.value = !destinationSeo.value;
 }
@@ -270,8 +271,6 @@ function closeSeoModal() {
     seoSocialType = null;
 }
 
-const seoImage = ref(null);
-
 function toggleSeoImageDialog(socialType) {
     seoImage.value.openDialog(socialType);
 }
@@ -281,26 +280,19 @@ const removeSeoSelectedImage = (socialType) => {
 };
 
 function selectThisImage(image: Image, socialType = null) {
-    seoSocialType = socialType;
+    seoSocialType.value = socialType;
     if (seoSocialType) {
-        seoSelectedImage.value[seoSocialType] = image;
+        seoSelectedImage.value[socialType] = image;
     } else {
         selectedImage.value = image;
         galleryFormData.value = <Image>{};
     }
 }
 
-const showDestinationSetting = ref(false);
-
 interface ValidationErrorsInterface {
     title: Array<string>;
     description: Array<string>;
 }
-
-const validationErrors = ref<ValidationErrorsInterface>({
-    title: [],
-    description: []
-});
 
 function toggleDestinationSetting() {
     showDestinationSetting.value = !showDestinationSetting.value;

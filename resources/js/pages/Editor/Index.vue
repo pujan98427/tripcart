@@ -111,7 +111,6 @@ onMounted(() => {
 
 const globalSettings = reactive<globalSetting>({
     color_setting: [],
-    button_setting: [],
     typography_setting: [],
     scroll_to_top_setting: [],
 });
@@ -181,7 +180,6 @@ async function getSetting() {
     try {
         const response = await fetchGlobalSettings();
         globalSettings.color_setting = response.data.color_setting;
-        globalSettings.button_setting = response.data.button_setting;
         globalSettings.typography_setting = response.data.typography_setting;
         globalSettings.scroll_to_top_setting = response.data.scroll_to_top_setting;
     } catch (error) {}
@@ -203,89 +201,6 @@ interface Styles {
             title: string;
             color: string;
             showColorPicker: boolean;
-        };
-    };
-    buttonSetting: {
-        font_size: {
-            type: string;
-            value: string;
-            unit: string;
-        };
-        button_type_settings: {
-            normal: {
-                title: {
-                    type: string;
-                    text: string;
-                };
-                isActive: {
-                    type: string;
-                    value: boolean;
-                };
-                text_color: {
-                    type: string;
-                    title: string;
-                    color: string;
-                    showColorPicker: boolean;
-                };
-                bg_color: {
-                    type: string;
-                    title: string;
-                    color: string;
-                    showColorPicker: boolean;
-                };
-                border_color: {
-                    type: string;
-                    title: string;
-                    color: string;
-                    showColorPicker: boolean;
-                };
-                border_radius: {
-                    type: string;
-                    unit: string;
-                    title: string;
-                    top: string;
-                    right: string;
-                    bottom: string;
-                    left: string;
-                };
-            };
-            hover: {
-                title: {
-                    type: string;
-                    text: string;
-                };
-                isActive: {
-                    type: string;
-                    value: boolean;
-                };
-                text_color: {
-                    type: string;
-                    title: string;
-                    color: string;
-                    showColorPicker: boolean;
-                };
-                bg_color: {
-                    type: string;
-                    title: string;
-                    color: string;
-                    showColorPicker: boolean;
-                };
-                border_color: {
-                    type: string;
-                    title: string;
-                    color: string;
-                    showColorPicker: boolean;
-                };
-                border_radius: {
-                    type: string;
-                    unit: string;
-                    title: string;
-                    top: string;
-                    right: string;
-                    bottom: string;
-                    left: string;
-                };
-            };
         };
     };
     typographySetting: {
@@ -454,89 +369,6 @@ const styles = reactive<Styles>({
             showColorPicker: false,
         },
     },
-    buttonSetting: {
-        font_size: {
-            type: "range",
-            value: "24",
-            unit: "px",
-        },
-        button_type_settings: {
-            normal: {
-                title: {
-                    type: "normal",
-                    text: "Normal",
-                },
-                isActive: {
-                    type: "boolean",
-                    value: true,
-                },
-                text_color: {
-                    type: "color_picker",
-                    title: "Text Color",
-                    color: "255, 255, 255",
-                    showColorPicker: false,
-                },
-                bg_color: {
-                    type: "color_picker",
-                    title: "Background Color",
-                    color: "42, 133, 255",
-                    showColorPicker: false,
-                },
-                border_color: {
-                    type: "color_picker",
-                    title: "Border Color",
-                    color: "42, 133, 255",
-                    showColorPicker: false,
-                },
-                border_radius: {
-                    type: "input_radius",
-                    unit: "px",
-                    title: "Border Radius",
-                    top: "8",
-                    right: "8",
-                    bottom: "8",
-                    left: "8",
-                },
-            },
-            hover: {
-                title: {
-                    type: "hover",
-                    text: "Hover",
-                },
-                isActive: {
-                    type: "boolean",
-                    value: true,
-                },
-                text_color: {
-                    type: "color_picker",
-                    title: "Text Color",
-                    color: "42, 133, 255",
-                    showColorPicker: false,
-                },
-                bg_color: {
-                    type: "color_picker",
-                    title: "Background Color",
-                    color: "255, 255, 255",
-                    showColorPicker: false,
-                },
-                border_color: {
-                    type: "color_picker",
-                    title: "Border Color",
-                    color: "255, 255, 255",
-                    showColorPicker: false,
-                },
-                border_radius: {
-                    type: "input_radius",
-                    unit: "px",
-                    title: "Border Radius",
-                    top: "8",
-                    right: "8",
-                    bottom: "8",
-                    left: "8",
-                },
-            },
-        },
-    },
     typographySetting: {
         base_font: {
             title: {
@@ -667,7 +499,7 @@ const styles = reactive<Styles>({
         size: {
             type: "",
             text: "",
-            value: 56,
+            value: 20,
             unit: "px",
         },
         right_offset: {
@@ -679,7 +511,7 @@ const styles = reactive<Styles>({
         bottom_offset: {
             type: "",
             text: "",
-            value: 20,
+            value: 40,
             unit: "px",
         },
     },
@@ -700,9 +532,6 @@ const updateColorSettings = (colorSetting) => {
 const updateTypographySettings = (typographySetting) => {
     globalSettings.typography_setting = typographySetting;
 };
-const updateButtonSettings = (buttonSetting) => {
-    globalSettings.button_setting = buttonSetting;
-};
 const updateScrollToTopSettings = (scrollToTopSetting) => {
     globalSettings.scroll_to_top_setting = scrollToTopSetting;
 };
@@ -722,49 +551,6 @@ watch(globalSettings, (newData) => {
         globalSettings?.color_setting?.heading?.color.includes('#') ? convertHexToRgb(globalSettings?.color_setting?.heading?.color) : "0,0,0";
         styles.colorSettings.body_text.color =
         globalSettings?.color_setting?.body_text?.color.includes('#') ? convertHexToRgb(globalSettings?.color_setting?.body_text?.color) : "0,0,0";
-        styles.buttonSetting.font_size.value =
-            globalSettings?.button_setting?.font_size?.value ?? "48";
-        styles.buttonSetting.font_size.unit =
-            globalSettings?.button_setting?.font_size?.unit ?? "px";
-        styles.buttonSetting.button_type_settings.normal.text_color.color =
-        globalSettings?.button_setting?.button_type_settings?.normal?.text_color?.color.includes('#') ? convertHexToRgb(globalSettings?.button_setting?.button_type_settings?.normal?.text_color?.color) : "42, 133, 255";
-        styles.buttonSetting.button_type_settings.normal.bg_color.color =
-        globalSettings?.button_setting?.button_type_settings?.normal?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.button_setting?.button_type_settings?.normal?.bg_color?.color) : "255, 255, 255";
-        styles.buttonSetting.button_type_settings.normal.border_color.color =
-        globalSettings?.button_setting?.button_type_settings?.normal?.border_color?.color.includes('#') ? convertHexToRgb(globalSettings?.button_setting?.button_type_settings?.normal?.border_color?.color) : "42, 133, 255";
-        styles.buttonSetting.button_type_settings.normal.border_radius.top =
-            globalSettings?.button_setting?.button_type_settings?.normal
-                ?.border_radius?.top ?? "8";
-        styles.buttonSetting.button_type_settings.normal.border_radius.right =
-            globalSettings?.button_setting?.button_type_settings?.normal
-                ?.border_radius?.right ?? "8";
-        styles.buttonSetting.button_type_settings.normal.border_radius.bottom =
-            globalSettings?.button_setting?.button_type_settings?.normal
-                ?.border_radius?.bottom ?? "8";
-        styles.buttonSetting.button_type_settings.normal.border_radius.left =
-            globalSettings?.button_setting?.button_type_settings?.normal
-                ?.border_radius?.left ?? "8";
-        styles.buttonSetting.button_type_settings.normal.border_radius.unit =
-            globalSettings?.button_setting?.button_type_settings?.normal
-                ?.border_radius?.unit ?? "px";
-        styles.buttonSetting.button_type_settings.hover.text_color.color =
-        globalSettings?.button_setting?.button_type_settings?.hover?.text_color?.color.includes('#') ? convertHexToRgb(globalSettings?.button_setting?.button_type_settings?.hover?.text_color?.color) : "42, 133, 255";
-        styles.buttonSetting.button_type_settings.hover.bg_color.color =
-        globalSettings?.button_setting?.button_type_settings?.hover?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.button_setting?.button_type_settings?.hover?.bg_color?.color) : "255, 255, 255";
-        styles.buttonSetting.button_type_settings.hover.border_color.color =
-        globalSettings?.button_setting?.button_type_settings?.hover?.border_color?.color.includes('#') ? convertHexToRgb(globalSettings?.button_setting?.button_type_settings?.hover?.border_color?.color) : "42, 133, 255";
-        styles.buttonSetting.button_type_settings.hover.border_radius.top =
-            globalSettings?.button_setting?.button_type_settings?.normal
-                ?.border_radius?.top ?? "8";
-        styles.buttonSetting.button_type_settings.hover.border_radius.right =
-            globalSettings?.button_setting?.button_type_settings?.normal
-                ?.border_radius?.right ?? "8";
-        styles.buttonSetting.button_type_settings.hover.border_radius.bottom =
-            globalSettings?.button_setting?.button_type_settings?.normal
-                ?.border_radius?.bottom ?? "8";
-        styles.buttonSetting.button_type_settings.hover.border_radius.left =
-            globalSettings?.button_setting?.button_type_settings?.normal
-                ?.border_radius?.left ?? "8";
         styles.scrollToTopSetting.enable_scroll_to_top.value =
             globalSettings?.scroll_to_top_setting?.enable_scroll_to_top
                 ?.value ?? true;
@@ -772,18 +558,18 @@ watch(globalSettings, (newData) => {
         globalSettings?.scroll_to_top_setting?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.scroll_to_top_setting?.bg_color?.color) : "42, 133, 255";
         styles.scrollToTopSetting.enable_scroll_to_top.value = globalSettings?.scroll_to_top_setting?.enable_scroll_to_top?.value ?? true;
         styles.scrollToTopSetting.size.value =
-            globalSettings?.scroll_to_top_setting?.size?.value ?? 48;
+            globalSettings?.scroll_to_top_setting?.size?.value ?? 20;
         styles.scrollToTopSetting.size.unit =
             globalSettings?.scroll_to_top_setting?.size?.unit ?? "px";
         styles.scrollToTopSetting.right_offset.value =
             globalSettings?.scroll_to_top_setting?.right_offset?.value ??
-            20;
+            40;
         styles.scrollToTopSetting.right_offset.unit =
             globalSettings?.scroll_to_top_setting?.right_offset?.unit ??
             "px";
         styles.scrollToTopSetting.bottom_offset.value =
             globalSettings?.scroll_to_top_setting?.bottom_offset
-                ?.value ?? 20;
+                ?.value ?? 40;
         styles.scrollToTopSetting.bottom_offset.unit =
             globalSettings?.scroll_to_top_setting?.bottom_offset?.unit ??
             "px";
@@ -909,7 +695,10 @@ function seoSelectThisImage(image: Image, socialType = null) {
     galleryFormData.value = <Image>{};
   }
 }
-
+const settingToggler=(blockLayout,index)=>{
+    builderStore.openSettingTab = false;
+    builderStore.changeSettingTab(blockLayout);
+}
 </script>
 
 <template>
@@ -933,9 +722,6 @@ function seoSelectThisImage(image: Image, socialType = null) {
          --button-hover-font-color:
         {{  styles.colorSettings.brand.color  }};
         --button-hover-bg-color:--white-color;
-         --button-hover-border-color:{{
-            styles.buttonSetting.button_type_settings.hover.border_color.color
-        }};
         --button-border-radius:8px ;
 
         --text-base:{{
@@ -1012,7 +798,6 @@ function seoSelectThisImage(image: Image, socialType = null) {
                         <EditorAside
                             @updateColorSettings="updateColorSettings"
                             @updateTypographySettings="updateTypographySettings"
-                            @updateButtonSettings="updateButtonSettings"
                             @updateScrollToTopSettings="updateScrollToTopSettings"
                             @openImageGallery="openAsideImageGallery"
                             @toggleSeoModal="toggleSeoModal"
@@ -1038,6 +823,7 @@ function seoSelectThisImage(image: Image, socialType = null) {
                 "
                 class="builder-frontend base-font-size [font-family:var(--tripCart-fontFamily)] "
             >
+       
                 <div
                     v-if="builderStore.userBlockLayouts"
                     :style="{ '--colorpicker-test': builderStore.color }"
@@ -1059,7 +845,9 @@ function seoSelectThisImage(image: Image, socialType = null) {
                         <section
                             class="relative outline-option-wrapper scroll-mt-28"
                             :id="`userBlockLayout-${index}`"
+                            @click="settingToggler(builderStore.userBlockLayouts[index],index)"
                         >
+                      
                             <transition name="slide-up" appear>
                                 <editor-selection
                                     v-if="

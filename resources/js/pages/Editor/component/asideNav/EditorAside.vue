@@ -410,7 +410,6 @@ function toggleFieldsetRepeaterGallery(index,blockindex) {
 const emits = defineEmits([
     "updateColorSettings",
     "updateTypographySettings",
-    "updateButtonSettings",
     "updateScrollToTopSettings",
     "openImageGallery",
     "toggleSeoModal",
@@ -426,10 +425,6 @@ const toggleSeoModal = () =>{
 
 const updateTypographySettings = (colorSetting) =>{
     emits("updateTypographySettings", colorSetting);
-};
-
-const updateButtonSettings = (colorSetting) =>{
-    emits("updateButtonSettings", colorSetting);
 };
 
 const updateScrollToTopSettings = (colorSetting) =>{
@@ -558,9 +553,9 @@ function removeImage(block) {
                                 >
                                     <div class="">
                                         <span
-                                            class="text-sm inline-flex items-center gap-2"
+                                            class=" inline-flex items-center gap-2"
                                         >
-                                            <span class="font-medium"
+                                            <span class="font-medium text-sm"
                                             >Select Image</span
                                             >
                                             <span
@@ -568,7 +563,7 @@ function removeImage(block) {
                                             >
                                                 <HelpToolSvg />
                                                 <ToolTip
-                                                    class="max-w-[200px!important]"
+                                                    class="max-w-[200px!important] !z-[99999]"
                                                     :centerMode="true"
                                                 >Recommended image size
                                                     1920px x 750px</ToolTip
@@ -890,7 +885,7 @@ function removeImage(block) {
                                     >
                                         <HelpToolSvg />
                                         <ToolTip
-                                            class="max-w-[200px!important]"
+                                            class="max-w-[200px!important] !z-[99999]"
                                             :centerMode="true"
                                         >{{ block.description }}</ToolTip
                                         >
@@ -1666,7 +1661,7 @@ function removeImage(block) {
                                             </Accordion>
                                         </div>
                                         <div
-                                            class="px-6 flex items-center justify-between"
+                                            class="flex items-center justify-between"
                                             v-if="field.type == 'switch_toggle'"
                                         >
                                             <div class="inline-flex items-center gap-1">
@@ -1679,7 +1674,7 @@ function removeImage(block) {
                                                 >
                                                     <HelpToolSvg />
                                                     <ToolTip
-                                                        class="max-w-[200px!important]"
+                                                        class="max-w-[200px!important] !z-[99999]"
                                                         :centerMode="true"
                                                     >{{ field.description }}</ToolTip
                                                     >
@@ -1926,7 +1921,7 @@ function removeImage(block) {
         </div>
         <div v-else class="">
             <div class="" v-if="builderStore.showGlobalSettingTab">
-                <EditorGlobalSettingAside @updateColorSettings="updateColorSettings" @updateTypographySettings="updateTypographySettings" @updateButtonSettings="updateButtonSettings" @updateScrollToTopSettings="updateScrollToTopSettings" />
+                <EditorGlobalSettingAside @updateColorSettings="updateColorSettings" @updateTypographySettings="updateTypographySettings" @updateScrollToTopSettings="updateScrollToTopSettings" />
             </div>
             <div v-if="builderStore.showSeoSettingTab">
                 <SeoSettingAside @toggleSeoModal="toggleSeoModal"/>

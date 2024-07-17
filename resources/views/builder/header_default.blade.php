@@ -37,7 +37,7 @@
                 @endif
                 <div class="flex items-center gap-8">
                     <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
-                    @if ($button_label)
+                    @if ($button_label && $button_url)
                         <livewire:header.button :button_label="$button_label" :button_url="$button_url" />
                     @endif
                 </div>

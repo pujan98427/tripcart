@@ -10,51 +10,42 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
-use Illuminate\Support\Facades\Crypt;
 
 if (!function_exists('encode')) {
     function encode($data='')
     {
-        // Remove special characters and symbols from $data
-        $data = preg_replace('/[^\p{L}\p{N}\s]/u', '', $data);
-        $data = $data ? $data : strtotime('now');  // If $data is empty, use current timestamp
-        $key = hash('sha256', 'tripcart', true);   // Generate a 256-bit key using SHA-256
-        $iv = openssl_random_pseudo_bytes(openssl_cipher_iv_length('aes-256-cbc'));  // Generate an initialization vector (IV)
-        $encrypted = openssl_encrypt($data, 'aes-256-cbc', $key, 0, $iv);  // Encrypt data using AES-256-CBC
-        $encoded_data = base64_encode($encrypted . '::' . $iv);  // Base64 encode encrypted data and IV
-        // Remove '=' characters from base64 encoding (if any)
+        $key = config('travel-sass.encryption.key'); // Replace with your actual secret key
+        $iv = config('travel-sass.encryption.iv'); // Replace with a fixed IV (16 bytes for AES-256-CBC)
+        $data = strval($data);
+        $encrypted = openssl_encrypt($data, 'aes-256-cbc', $key, 0, $iv);
+        $encoded_data = base64_encode($encrypted);
         $encoded_data = rtrim($encoded_data, '=');
-        // Replace '/' with '_' and '+' with '-'
         $encoded_data = str_replace('/', '_', $encoded_data);
         $encoded_data = str_replace('+', '-', $encoded_data);
-        return $encoded_data;  // Return the encoded and sanitized data
+        return $encoded_data;  // Return the encoded data
     }
 }
-
 
 if (!function_exists('decode')) {
     function decode($data='')
     {
-        // Replace '_' with '/' and '-' with '+'
         $data = str_replace('_', '/', $data);
         $data = str_replace('-', '+', $data);
-        // Add '=' padding if necessary for base64 decoding
         $padding = strlen($data) % 4;
         if ($padding) {
             $data .= str_repeat('=', 4 - $padding);
         }
-        $decoded_data = base64_decode($data);  // Decode the base64 encoded input data
+        $decoded_data = base64_decode($data);
         if ($decoded_data === false) {
             return '';  // Return empty string if decoding fails
         }
-        list($encrypted_data, $iv) = explode('::', $decoded_data, 2);  // Split the data into encrypted data and IV
-        $key = hash('sha256', 'tripcart', true);   // Generate the same key using SHA-256
-        $decrypted = openssl_decrypt($encrypted_data, 'aes-256-cbc', $key, 0, $iv);  // Decrypt using AES-256-CBC
-        // Remove special characters and symbols from decrypted data
-        $decrypted = preg_replace('/[^\p{L}\p{N}\s]/u', '', $decrypted);
+        $key = config('travel-sass.encryption.key'); // Replace with your actual secret key
+        $iv = config('travel-sass.encryption.iv'); // Replace with a fixed IV (16 bytes for AES-256-CBC)
+        $decrypted = openssl_decrypt($decoded_data, 'aes-256-cbc', $key, 0, $iv);
         return $decrypted;  // Return the decrypted data
     }
 }
+
 
 
 
@@ -62,7 +53,7 @@ if (!function_exists('storageOrigin')) {
     function storageOrigin($origin = 'default', $userID = '')
     {
         $userID    = $userID ?: auth()->id();
-        $cacheName = "storageOrigin-$userID-$origin";
+        $cacheName = "storageOrigin-$origin";
         if (Cache::has($cacheName)) {
             return Cache::get($cacheName);
         } else {
@@ -72,15 +63,9 @@ if (!function_exists('storageOrigin')) {
                 } else {
                     $agencyID = agency('id');
                 }
-                return base64_encode("agency$agencyID")."/".base64_encode("user$userID$origin");
+                return encode("agency$agencyID");
             });
         }
-//        if($user = User::find($userID)){
-//            $agencyID = $user->agency_id;
-//        }else{
-//            $agencyID = agency('id');
-//        }
-//        return "agency-$agencyID/user-$userID-$origin";
     }
 }
 

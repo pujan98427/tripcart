@@ -8,7 +8,7 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import { createToaster } from "@/toast";
 import { debounce } from "lodash";
-import { onMounted, ref, watch, reactive } from "vue";
+import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
@@ -18,11 +18,11 @@ import { Image } from "@/services/gallery/types.ts";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
-const selectedImage = ref(null);
-let submitting = ref(false);
-
 const toast = createToaster();
 const router = useRouter();
+
+const selectedImage = ref(null);
+let submitting = ref(false);
 const parentDestinations = ref<Array<any>>([]);
 const seoData = ref<Array<any>>([]);
 const isDestinationDraft = ref(false);
@@ -51,14 +51,13 @@ const formData = ref<FormDataInterface>({
     parent_id: "",
     description: "",
 });
-
 const validationErrors = ref<ValidationErrorsInterface>({
+    parent_id: [],
     name: [],
     is_active: [],
     description: [],
     slug: [],
-    images: [],
-    parent_id: [],
+    images: []
 });
 
 onMounted(() => {
@@ -72,13 +71,6 @@ const generateSlug = (name) => {
 
 watch(
     () => formData.value.name,
-    debounce((newName) => {
-        formData.value.slug = generateSlug(newName);
-    }, 600),
-);
-
-watch(
-    () => formData.value.slug,
     debounce((newName) => {
         formData.value.slug = generateSlug(newName);
     }, 600),

@@ -24,7 +24,6 @@ const switchGlobalSettingsTab = () => {
 const emits = defineEmits([
     "updateColorSettings",
     "updateTypographySettings",
-    "updateButtonSettings",
     "updateScrollToTopSettings",
 ]);
 
@@ -34,10 +33,6 @@ const updateColorSettings = (colorSetting) => {
 
 const updateTypographySettings = (colorSetting) => {
     emits("updateTypographySettings", colorSetting);
-};
-
-const updateButtonSettings = (colorSetting) => {
-    emits("updateButtonSettings", colorSetting);
 };
 
 const updateScrollToTopSettings = (colorSetting) => {

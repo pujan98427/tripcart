@@ -4,9 +4,11 @@ declare(strict_types=1);
 
 namespace App\Services\Form;
 
+use App\Enums\IntegrationType;
 use App\Http\Resources\Form\CustomFormResource;
 use App\Models\CustomForm;
 use App\Models\Feature;
+use App\Models\EmailIntegration;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Facades\Crypt;
@@ -197,5 +199,27 @@ class CustomFormService
         });
 
         return $customFormFields;
+    }
+
+    public function emailDetail($agencyId)
+    {
+        $details = [[
+            'label'  => 'notification@tripcart.com',
+            'id' => 'notification@tripcart.com',
+        ]];
+        $emailIntegration = EmailIntegration::query()
+            ->select(['id', 'sender_email'])
+            ->where('agency_id', $agencyId)
+            ->where('integration_type', IntegrationType::OTHER)
+            ->first();
+
+        if ($emailIntegration) {
+            $details[] = ([
+                'label'  => $emailIntegration->sender_email,
+                'id' => $emailIntegration->sender_email,
+            ]);
+        }
+
+        return ApiResponse::success($details, "Integration found");
     }
 }

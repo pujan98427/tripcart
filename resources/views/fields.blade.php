@@ -1,5 +1,5 @@
 @php($formId = "CustomForm".($customFormFields->first()?$customFormFields->first()->id: \Illuminate\Support\Str::random(5)))
-<form action="{{ route("page.form") }}" class="custom_form" method="POST" id="{{ $formId }}">
+<form action="{{ secure_url(route("page.form")) }}" class="custom_form" method="POST" id="{{ $formId }}">
     @csrf
     <input type="hidden" name="custom_form_id"
            value="{{ $customFormFields->first()?$customFormFields->first()->id:null }}" />

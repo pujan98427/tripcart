@@ -159,7 +159,7 @@ const getPostsData = async () => {
             v-for="item in 3" >
                 <figure>
                     <div
-                        class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video fallback-img"
+                        class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] max-h-[280px] min-h-[280px] aspect-video fallback-img"
                     ></div>
                 </figure>
                 <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
@@ -187,14 +187,14 @@ const getPostsData = async () => {
         <template v-else>
             <div class=" "
             v-for="(post,index) in postsData" :key="index" >
-                <figure class="blog-thumbnail">
+                <figure class="blog-thumbnail rounded-t-l overflow-hidden">
                     <img
                         v-if="post.featured_image"
                         :src="post.featured_image"
                         class="rounded-t-2xl" alt="" srcset="">
                     <div
                         v-else
-                        class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video fallback-img"
+                        class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video w-full max-h-[280px] min-h-[280px] fallback-img"
                     ></div>
                 </figure>
                 <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">

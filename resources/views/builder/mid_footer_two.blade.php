@@ -3,12 +3,13 @@
             --footerTextColor: {{ $footerTextColor }};
             --footerBgColor: {{ $footerBgColor }};
             --logoMaxWidth: {{ $logoMaxWidth }};
+            --footerMenuFontSize: {{ $footerMenuFontSize }};
         }
 </style>
 
-@if ($style_settings && $style_settings[2] && $style_settings[2]->value)
+@if ($style_settings && $style_settings[3] && $style_settings[3]->value)
     <style>
-        {{ $style_settings[2]->value }}
+        {{ $style_settings[3]->value }}
     </style>
 @endif
 <div id="userBlockLayout-{{ $componentIndex }}" class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer ">
@@ -30,7 +31,7 @@
             </div>
         @endif
         <div class="container-1320 mx-auto">
-            <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16">
+            <div class="grid gap-7 grid-cols-[repeat(auto-fit,_minmax(225px,_1fr))] py-16 {{ $shouldApplyGridClass ? 'md:grid-cols-[400px,repeat(auto-fit,_minmax(180px,_1fr))]':'' }}">
                 <!-- column 1 -->
                 <div class="space-y-6">
                     @if ($showLogo)
@@ -93,35 +94,38 @@
                 @endif
             </div>
         </div>
-        <div class="py-10 border-y  border-white/[0.08] footer-client-section">
-            <div class="container-1320 mx-auto ">
-                <div class="flex items-center flex-wrap tablet-md:flex-nowrap gap-6 ">
-                    <!-- //affiliations -->
-                    @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features && count($layout_settings[10]->fields[1]->features) >0)
-                        <div class="flex items-center flex-wrap  gap-6 tablet-md:flex-1 ">
-                            @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0])
-                                <div for="" class="text-xl  shrink-0">{{ $layout_settings[10]->fields[0]->value ?$layout_settings[10]->fields[0]->value.':':null }}</div>
-                            @endif
-                            <livewire:footer.affiliations
-                                :affiliations="$layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1]?$layout_settings[10]->fields[1]->features:null"
-                                :imageSize="'basis-7'"
-                                class="flex-1"
-                            />
-                        </div>
-                    @endif
-                    @if ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[0] && $layout_settings[9]->fields[0]->value==true)
-                        <div class="flex items-center flex-wrap tablet-md:flex-nowrap gap-6 tablet-md:justify-end tablet-md:flex-1">
-                            @if ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[1])
-                                <div for="" class="text-xl shrink-0">{{ $layout_settings[9]->fields[1]->value ? $layout_settings[9]->fields[1]->value.':' :null }}</div>
-                            @endif
-                            <livewire:footer.followus
-                                :social_icons="$social_icons"
-                                :social_icon_urls="$social_icon_urls"
-                            />
-                        </div>
-                    @endif
+        @if (($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0] && $layout_settings[10]->fields[0]->value)||($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features && count($layout_settings[10]->fields[1]->features) >0)
+        ||($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[1] && $layout_settings[9]->fields[1]->value) || (count($social_icons)>0))
+            <div class="py-10 border-t  border-white/[0.08] footer-client-section">
+                <div class="container-1320 mx-auto ">
+                    <div class="flex items-center flex-wrap tablet-md:flex-nowrap gap-6 ">
+                        <!-- //affiliations -->
+                        @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features && count($layout_settings[10]->fields[1]->features) >0)
+                            <div class="flex items-center flex-wrap  gap-6 tablet-md:flex-1 ">
+                                @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0])
+                                    <div for="" class="text-xl  shrink-0">{{ $layout_settings[10]->fields[0]->value ?$layout_settings[10]->fields[0]->value.':':null }}</div>
+                                @endif
+                                <livewire:footer.affiliations
+                                    :affiliations="$layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1]?$layout_settings[10]->fields[1]->features:null"
+                                    :imageSize="'max-w-[28px]'"
+                                    class="flex-1"
+                                />
+                            </div>
+                        @endif
+                        @if ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[0] && $layout_settings[9]->fields[0]->value==true)
+                            <div class="flex items-center flex-wrap tablet-md:flex-nowrap gap-6 tablet-md:justify-end tablet-md:flex-1">
+                                @if ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[1])
+                                    <div for="" class="text-xl shrink-0">{{ $layout_settings[9]->fields[1]->value ? $layout_settings[9]->fields[1]->value.':' :null }}</div>
+                                @endif
+                                <livewire:footer.followus
+                                    :social_icons="$social_icons"
+                                    :social_icon_urls="$social_icon_urls"
+                                />
+                            </div>
+                        @endif
+                    </div>
                 </div>
             </div>
-        </div>
+        @endif
     @endif
 </div>

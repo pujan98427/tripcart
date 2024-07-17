@@ -55,7 +55,7 @@
                     class="hidden lg:flex lg:items-center lg:justify-between lg:gap-x-8"
                 >
                     <livewire:header.navigation :navigations="$navigations" :layout="$render_page"/>
-                    @if ($button_label)
+                    @if ($button_label && $button_url)
                         <livewire:header.button :button_label="$button_label" :button_url="$button_url" />
                     @endif
                 </div>

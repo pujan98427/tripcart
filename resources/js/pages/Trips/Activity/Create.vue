@@ -19,15 +19,14 @@ import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { useAccountStore } from "@/store/account.store.ts";
+import { Image } from "@/services/gallery/types.ts";
 
 const authStore = useAuthStore();
-
-const selectedImage = ref(null);
-const ErrorModal = ref(false);
 const toast = createToaster();
 const route = useRoute();
 const router = useRouter();
 const accountStore = useAccountStore();
+
 const slug = ref(null);
 const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
@@ -36,6 +35,9 @@ const createMode = ref(true);
 let seoSelectedImage = ref({ facebook: null, twitter: null, });
 let seoSocialType = ref(null);
 let submitting = ref(false);
+const selectedImage = ref("");
+const originalImageId = ref(null);
+const activitySeo = ref(false);
 
 interface FormDataInterface {
     id: number;
@@ -179,10 +181,7 @@ const getFormName = async () => {
 /**
  * Activity image handling
  */
-
-const originalImageId = ref(null);
-
-const removeImageFromGallery = async (id): void => {
+const removeImageFromGallery = async (id) => {
     if (originalImageId.value && originalImageId.value == id) {
         try {
             const response = await deleteTripActivityImage({
@@ -209,21 +208,18 @@ const removeSelectedImageActivity = (id): void => {
 };
 
 function selectThisImage(image, socialType = null) {
-    seoSocialType = socialType;
+    seoSocialType.value = socialType;
 
-    if (seoSocialType) {
-        seoSelectedImage.value[seoSocialType] = image;
+    if (socialType) {
+        seoSelectedImage.value[socialType] = image;
     } else {
         selectedImage.value = image;
-        galleryFormData.value = <Image>{};
     }
 }
 
 const removeSelectedImage = () => {
     selectedImage.value = null;
 };
-
-const activitySeo = ref(false);
 
 function toggleSeoModal() {
     activitySeo.value = !activitySeo.value;
@@ -241,29 +237,6 @@ const removeSeoSelectedImage = (socialType) => {
 const updateSlug = (slug) => {
     formData.value.slug = generateSlug(slug);
 };
-
-interface galleryFormDataInterface {
-    id: number | null;
-    title: string;
-    caption: string;
-    alt_text: string;
-    size: string;
-    height: string;
-    width: string;
-    path: string;
-    created_at: string;
-}
-const galleryFormData = ref<galleryFormDataInterface>({
-    id: null,
-    title: "",
-    caption: "",
-    alt_text: "",
-    height: "",
-    width: "",
-    size: "",
-    path: "",
-    created_at: "",
-});
 
 </script>
 

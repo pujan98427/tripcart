@@ -45,14 +45,14 @@ const defaultLayoutSettings =ref(
             "type":"text",
             "name":"title",
             "text" : "Title",
-            "value" : null,
+            "value" : "Most Popular Activities",
             "classes":'my-2',
         },
         {
             "type":"description",
             "name":"description",
             "text" : "Description",
-            "value" : null,
+            "value" : "Find and book a great experience.",
             "classes":'border-b my-4',
         },
         {
@@ -70,11 +70,11 @@ const defaultLayoutSettings =ref(
             "type":"text",
             "name":"button_label",
             "text" : "Button Label",
-            "value" : null,
+            "value" : "View All Activities",
             "classes":'my-2',
         },
         {
-            "type":"text",
+            "type":"url",
             "name":"button_url",
             "text" : "Button URL",
             "value" : null,
@@ -93,6 +93,13 @@ const defaultStyleSettings = ref(
                 "ghost" : {"text" : "Ghost", "value" : null},
             },
             "classes":'border-b my-4',
+        },
+        {
+            "name": "custom_css",
+            "type": "custom_css",
+            "text": "Custom CSS",
+            "value": null,
+            "classes": "",
         },
     ]);
 watch( props, () => {

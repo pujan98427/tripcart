@@ -90,7 +90,7 @@
                     >
                         @if (count($navigation["links"]) < 1)
                             <a
-                                href="{{ $navigation["link"] ?: ($navigation["custom_link"] ?: "#") }}"
+                                href="{{ $navigation["link"] ? "$navigation[link]/" : ($navigation["custom_link"] ?: "#") }}"
                                 aria-label=" {{ $navigation["name"] }}"
                                 class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] text-base-80 group-hover:[rgb(var(--primary-color-100))]"
                             >
@@ -98,7 +98,7 @@
                             </a>
                         @else
                             <a
-                                href="{{ $navigation["link"] ?: ($navigation["custom_link"] ?: "#") }}"
+                                href="{{ $navigation["link"] ? "$navigation[link]/" : ($navigation["custom_link"] ?: "#") }}"
                                 aria-label=" {{ $navigation["name"] }}"
                                 class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] inline-flex group items-center gap-2 text-base-80"
                             >
@@ -119,7 +119,7 @@
                                     >
                                         @if (count($secondLevel["links"]) > 0)
                                             <a
-                                                href="{{ $secondLevel["link"] ?: ($secondLevel["custom_link"] ?: "#") }}"
+                                                href="{{ $secondLevel["link"] ? "$secondLevel[link]/" : ($secondLevel["custom_link"] ?: "#") }}"
                                                 class="px-3.5 py-2 flex justify-between items-center hover:text-[rgb(var(--primary-color-100))]"
                                                 aria-label="  {{ $secondLevel["name"] }}"
                                             >
@@ -137,7 +137,7 @@
                                                 @foreach ($secondLevel["links"] as $thirdLevel)
                                                     <li class="relative group">
                                                         <a
-                                                            href="{{ $thirdLevel["link"] ?: ($thirdLevel["custom_link"] ?: "#") }}"
+                                                            href="{{ $thirdLevel["link"] ? "$thirdLevel[link]/" : ($thirdLevel["custom_link"] ?: "#") }}"
                                                             class="px-3.5 py-2 block hover:text-[rgb(var(--primary-color-100))]"
                                                             aria-label="{{ $thirdLevel["name"] }}"
                                                         >
@@ -148,7 +148,7 @@
                                             </ul>
                                         @else
                                             <a
-                                                href="{{ $secondLevel["link"] ?: ($secondLevel["custom_link"] ?: "#") }}"
+                                                href="{{ $secondLevel["link"] ? "$secondLevel[link]/" : ($secondLevel["custom_link"] ?: "#") }}"
                                                 class="px-3.5 py-2 block hover:text-[rgb(var(--primary-color-100))]"
                                             >
                                                 {{ $secondLevel["name"] }}
@@ -173,7 +173,7 @@
                     >
                         @if (count($navigation["links"]) < 1)
                             <a
-                                href="{{ $navigation["link"] ?: ($navigation["custom_link"] ?: "#") }}"
+                                href="{{ $navigation["link"] ? str_replace('//','/', "$navigation[link]/") : ($navigation["custom_link"] ?: "#") }}"
                                 aria-label=" {{ $navigation["name"] }}"
                                 class="text-[rgb(var(--header-nav-text-color))] text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] {{ $layout == "header_four" ? " inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" : "group-hover:text-[rgb(var(--primary-color-100))]" }}"
                             >
@@ -181,7 +181,7 @@
                             </a>
                         @else
                             <a
-                                href="{{ $navigation["link"] ?: ($navigation["custom_link"] ?: "#") }}"
+                                href="{{ $navigation["link"] ? "$navigation[link]/" : ($navigation["custom_link"] ?: "#") }}"
                                 aria-label=" {{ $navigation["name"] }}"
                                 class="text-[rgb(var(--header-nav-text-color))] text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] {{ $layout == "header_four" ? " inline-block px-4 py-6 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" : "group-hover:text-[rgb(var(--primary-color-100))]" }}"
                             >
@@ -202,7 +202,7 @@
                                     >
                                         @if (count($secondLevel["links"]) > 0)
                                             <a
-                                                href="{{ $secondLevel["link"] ?: ($secondLevel["custom_link"] ?: "#") }}"
+                                                href="{{ $secondLevel["link"] ? "$secondLevel[link]/" : ($secondLevel["custom_link"] ?: "#") }}"
                                                 class="px-3.5 py-2 flex justify-between items-center hover:text-[rgb(var(--primary-color-100))]"
                                                 aria-label="  {{ $secondLevel["name"] }}"
                                             >
@@ -220,7 +220,7 @@
                                                 @foreach ($secondLevel["links"] as $thirdLevel)
                                                     <li class="relative group">
                                                         <a
-                                                            href="{{ $thirdLevel["link"] ?: ($thirdLevel["custom_link"] ?: "#") }}"
+                                                            href="{{ $thirdLevel["link"] ? "$thirdLevel[link]/" : ($thirdLevel["custom_link"] ?: "#") }}"
                                                             class="px-3.5 py-2 block hover:text-[rgb(var(--primary-color-100))]"
                                                             aria-label="{{ $thirdLevel["name"] }}"
                                                         >
@@ -231,7 +231,7 @@
                                             </ul>
                                         @else
                                             <a
-                                                href="{{ $secondLevel["link"] ?: ($secondLevel["custom_link"] ?: "#") }}"
+                                                href="{{ $secondLevel["link"] ? "$secondLevel[link]/" : ($secondLevel["custom_link"] ?: "#") }}"
                                                 class="px-3.5 py-2 block hover:text-[rgb(var(--primary-color-100))]"
                                             >
                                                 {{ $secondLevel["name"] }}

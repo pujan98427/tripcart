@@ -40,7 +40,7 @@ class CustomFormAdmin extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'mail.custom_form_admin',
+            markdown: 'mail.custom_form_admin',
             with: [
                 'mailSetting' => $this->mailSetting,
                 'mailData'    => $this->mailData,

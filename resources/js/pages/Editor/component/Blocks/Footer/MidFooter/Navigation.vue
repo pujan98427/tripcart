@@ -31,11 +31,13 @@ watch( props, () => {
 });
 </script>
 <template>
-    <div class="navigations">
+    
+    <div class="widget">
                 <div class="space-y-6">
                     <h2 class="widget-title text-[rgb(var(--footerTextColor))] text-2xl">{{ props.navigation_name }}</h2>
-                    <ul class="footer-menu text-[rgb(var(--footerTextColor))] space-y-5">
+                    <ul class="footer-menu text-[rgb(var(--footerTextColor))] [font-size:var(--footerMenuFontSize,16px)]  space-y-3">
                         <li
+                        class=""
                             v-for="(navigation, index) in navigations"
                             :key="index"
                         >

@@ -45,14 +45,14 @@ const defaultLayoutSettings =ref(
             "type":"text",
             "name":"title",
             "text" : "Title",
-            "value" : null,
+            "value" : "Next Travel Destinations",
             "classes":'my-2',
         },
         {
             "type":"description",
             "name":"description",
             "text" : "Description",
-            "value" : null,
+            "value" : "Popular Destinations",
             "classes":'border-b my-4',
         },
         {
@@ -70,18 +70,18 @@ const defaultLayoutSettings =ref(
             "type":"text",
             "name":"destionation_button_label",
             "text" : "Destination Button Label",
-            "value" : null,
+            "value" : "Explore All Tours",
             "classes":'my-2',
         },
         {
             "type":"text",
             "name":"button_label",
             "text" : "Button Label",
-            "value" : null,
+            "value" : "View All Destinations",
             "classes":'my-2',
         },
         {
-            "type":"text",
+            "type":"url",
             "name":"button_url",
             "text" : "Button URL",
             "value" : null,
@@ -100,6 +100,13 @@ const defaultStyleSettings = ref(
                 "ghost" : {"text" : "Ghost", "value" : null},
             },
             "classes":'border-b my-4',
+        },
+        {
+            "name": "custom_css",
+            "type": "custom_css",
+            "text": "Custom CSS",
+            "value": null,
+            "classes": "",
         },
     ]);
 watch( props, () => {
@@ -193,9 +200,9 @@ const getDestinationsData = async () => {
                             :src="destination.image"
                             alt=""
                             v-if="destination.image"
-                            class="rounded-lg md:aspect-square m-auto object-cover"
+                            class="rounded-lg md:aspect-square m-auto w-full h-full sm:w-auto sm:h-auto object-cover"
                         />
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-full w-full md:aspect-square fallbacl-img" v-else></div>
+                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-full w-full md:aspect-square fallback-img" v-else></div>
                     </figure>
                     <div class="absolute bottom-0 text-center left-0 right-0">
                         <div

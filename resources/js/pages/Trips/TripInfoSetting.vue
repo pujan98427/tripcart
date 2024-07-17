@@ -20,7 +20,7 @@ const apiResource = apiResourceStatus();
 const toast = createToaster();
 const router = useRouter();
 const useTrip = useTripStore();
-const { onEvent, offEvent } = useEventBus();
+const { emitEvent, onEvent, offEvent } = useEventBus();
 interface Info {
     id?: number;
     name: string;
@@ -113,7 +113,8 @@ function save(payload:any): void {
                 checkIfTripExists(generalTrip.value.slug);
             }
             if (showToast) {                
-                toast.success("Infos saved successfully");
+                // toast.success("Infos saved successfully");
+                emitEvent('tripSavedEventHandler');
             }
         })
         .catch((error) => {
