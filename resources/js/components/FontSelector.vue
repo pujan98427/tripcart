@@ -1,36 +1,43 @@
 <script setup lang="ts">
+import {ref, watch} from 'vue';
 import fonts from "@/helpers/googleFonts.js";
+import VSelect from "vue-select";
+import "vue-select/dist/vue-select.css";
 
 interface PropsInterface {
-    modelValue: string;
+    modelValue?: string;
 }
-
 const props = defineProps<PropsInterface>();
-defineEmits(["update:modelValue"]);
+const selectedFontFamily = ref(props.modelValue);
+const emits = defineEmits(["update:modelValue"]);
+
+watch(() => selectedFontFamily.value, (newValue) => {
+    if(newValue){
+        emits('update:modelValue', newValue.family + ', ' + newValue.category);
+    }
+});
 </script>
 
 <template>
     <div class="tablet-md:max-w-[420px] xl:max-w-[645px] w-full space-y-6">
-        <select
-            class="sass-ui h-11 rounded-lg pr-[42px] pl-4 py-1 border border-dark inline-block w-full"
-            name="font_family"
-            id="font_family"
-            :value="props.modelValue"
-            @change="
-                $emit(
-                    'update:modelValue',
-                    ($event.target as HTMLSelectElement).value
-                )
-            "
+        <v-select
+            v-model="selectedFontFamily"
+            class="  w-full"
+            :options="fonts"
+            clearable
+            label="family"
+            selectOnTab
+            placeholder="Choose Font Family"
         >
-            <option value="" disabled>Select Font</option>
-            <option
-                :value="`${font.family}, ${font.category}`"
-                v-for="font in fonts"
-                :key="font.family"
-            >
-                {{ font.family }}
-            </option>
-        </select>
+            <template #search="{ attributes, events }">
+                <input
+                    v-bind="attributes"
+                    v-on="events"
+                    placeholder="Search font family"
+                    class="vs__search !bg-white"
+
+                />
+            </template>
+        </v-select>
     </div>
 </template>

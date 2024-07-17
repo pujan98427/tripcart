@@ -201,6 +201,7 @@ const fetchSeo = async (): void => {
 
                         <div class="flex justify-center items-center gap-3">
                             <SearchField
+                                v-if="posts.data?.length >= 1 "
                                 class="max-w-[320px]"
                                 v-model="filters.search_post"
                             />
