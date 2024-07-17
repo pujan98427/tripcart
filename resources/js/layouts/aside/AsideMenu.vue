@@ -1,12 +1,8 @@
 <script setup>
 import { ref, getCurrentInstance, watch, shallowRef, onBeforeMount } from "vue";
 import { useRoute } from "vue-router";
-import ActivitiesSvg from "@/svgs/ActivitiesSvg.vue";
-import AppearanceSvg from "@/svgs/AppearanceSvg.vue";
 import BookingSvg from "@/svgs/BookingSvg.vue";
 import DashboardSvg from "@/svgs/DashboardSvg.vue";
-import NavigationSvg from "@/svgs/NavigationSvg.vue";
-import DestinationSvg from "@/svgs/DestinationSvg.vue";
 import IntegrationSvg from "@/svgs/IntegrationSvg.vue";
 import MediaSvg from "@/svgs/MediaSvg.vue";
 import BuilderSvg from "@/svgs/BuilderSvg.vue";
@@ -14,8 +10,9 @@ import SettingSvg from "@/svgs/SettingSvg.vue";
 import TripSvg from "@/svgs/TripSvg.vue";
 import PinSvg from "@/svgs/PinSvg.vue";
 import FileCheckSvg from "@/svgs/FileCheckSvg.vue";
-import PuzzlePieceSvg from "@/svgs/PuzzlePieceSvg.vue";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
+import EmailOutlineSvg from "@/svgs/EmailOutlineSvg.vue";
+import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 const { proxy } = getCurrentInstance();
 
 const menuItems = shallowRef([]);
@@ -23,12 +20,8 @@ const route = useRoute();
 const activeSubmenus = ref({});
 
 const allMenuItems = [
-    {
-        type: "LEVEL_1",
-        label: "Dashboard",
-        icon: DashboardSvg,
-        to: "/dashboard",
-    },
+    { type: "LEVEL_1", label: "Dashboard", icon: DashboardSvg, to: "/dashboard" },
+    { type: "HEADER", label: "" },
     {
         type: "LEVEL_2",
         label: "Tour",
@@ -36,20 +29,12 @@ const allMenuItems = [
         permission: "travel_admin | manage_tours",
         submenu: [
             { label: "All Tours", icon: false, to: "/tours" },
-            { label: "Add New", icon: false, to: "/tours/create" },
+            { label: "Destinations", icon: false, to: "/destinations" },
+            { label: "Activities", icon: false, to: "/activities" },
+            { label: "Tour Info", icon: false, to: "/tour/settings/info" },
+            { label: "Difficulty Level", icon: false, to: "/trip/settings/difficulties" },
+            { label: "Add-ons Services", icon: false, to: "/trip/settings/extra-services/index" },
         ],
-    },
-    {
-        type: "LEVEL_1",
-        label: "Destinations",
-        icon: DestinationSvg,
-        to: "/destinations",
-    },
-    {
-        type: "LEVEL_1",
-        label: "Activities",
-        icon: ActivitiesSvg,
-        to: "/activities",
     },
     {
         type: "LEVEL_2",
@@ -57,98 +42,43 @@ const allMenuItems = [
         icon: SettingSvg,
         permission: "travel_admin | manage_tours",
         submenu: [
-            { label: "SEO", icon: false, to: "/trip/settings/seo" },
-            { label: "Tour Info", icon: false, to: "/tour/settings/info" },
-            {
-                label: "Difficulty Level",
-                icon: false,
-                to: "/trip/settings/difficulties",
-            },
-            {
-                label: "Pricing Category",
-                icon: false,
-                to: "/trip/settings/price-categories",
-            },
-            {
-                label: "Add-ons",
-                icon: false,
-                to: "/trip/settings/extra-services/index",
-            },
-            {
-                label: "Notifications",
-                icon: false,
-                to: "/trip/settings/notifications",
-            },
-            {
-                label: "Miscellaneous",
-                icon: false,
-                to: "/trip/settings/miscellaneous",
-            },
+            { label: "Pricing Category", icon: false, to: "/trip/settings/price-categories" },
+            { label: "Currency", icon: false, to: "/tour/currency" },
+            { label: "Miscellaneous", icon: false, to: "/trip/settings/miscellaneous" },
         ],
     },
     { type: "LEVEL_1", label: "Booking", icon: BookingSvg, to: "/bookings" },
-    {
-        type: "LEVEL_1",
-        label: "Navigation",
-        icon: NavigationSvg,
-        to: "/navigations",
-    },
-    {
-        type: "LEVEL_1",
-        label: "Currency",
-        icon: DashboardSvg,
-        to: "/tour/currency",
-    },
-    {
-        type: "LEVEL_1",
-        label: "Account Setting",
-        icon: SettingSvg,
-        to: "/account/personal-info",
-    },
-
-    { type: "HEADER", label: "Admin Center" },
-
-    {
-        type: "LEVEL_1",
-        label: "Integration",
-        icon: IntegrationSvg,
-        to: "/integration",
-    },
-    { type: "LEVEL_1", label: "Builder", icon: BuilderSvg, to: "/editor" },
+    { type: "HEADER", label: "" },
+    { type: "LEVEL_1", label: "Posts", icon: PinSvg, to: "/post", permission: "manage_posts | travel_admin", },
+    { type: "LEVEL_1", label: "Pages", icon: FileCheckSvg, to: "/blog-page", permission: "manage_pages | travel_admin", },
     { type: "LEVEL_1", label: "Media", icon: MediaSvg, to: "/media" },
+    { type: "HEADER", label: "" },
     {
         type: "LEVEL_2",
-        label: "Pages",
-        icon: FileCheckSvg,
-        permission: "manage_pages | travel_admin",
-        submenu: [
-            { label: "All Pages", icon: false, to: "/blog-page" },
-            { label: "Add New Page", icon: false, to: "/blog-page/create" },
-        ],
-    },
-    {
-        type: "LEVEL_2",
-        label: "Posts",
-        icon: PinSvg,
+        label: "Website Settings",
+        icon: BuilderSvg,
         permission: "manage_posts | travel_admin",
         submenu: [
-            { label: "All Posts", icon: false, to: "/post" },
-            { label: "Add New Post", icon: false, to: "/post/create" },
-            { label: "Categories", icon: false, to: "/post-category" },
+            { label: "Website Builder", icon: false, to: "/editor" },
+            { label: "Menu", icon: false, to: "/navigations" },
+            { label: "Custom Domain", icon: false, to: "/account/custom-domain" },
+            { label: "SEO", icon: false, to: "/trip/settings/seo" },
         ],
     },
     {
-        type: "LEVEL_1",
-        label: "Features",
-        icon: PuzzlePieceSvg,
-        to: "/features",
+        type: "LEVEL_2",
+        label: "Apps",
+        icon: IntegrationSvg,
+        permission: "",
+        submenu: [
+            { label: "Payment Gateways", icon: false, to: "/integration" },
+            { label: "Tools", icon: false, to: "/features" },
+            { label: "Form Builder", icon: false, to: "/form/index" },
+        ],
     },
-    {
-        type: "LEVEL_1",
-        label: "Forms",
-        icon: FileCheckSvg,
-        to: "/form/index",
-    },
+    { type: "LEVEL_1", label: "Email Notifications", icon: EmailOutlineSvg, to: "/trip/settings/notifications", },
+    { type: "HEADER", label: "" },
+    { type: "LEVEL_1", label: "Account Settings", icon: UserCircleSvg, to: "/account/personal-info", },
 ];
 
 const toggleMenu = (item) => {
@@ -271,7 +201,7 @@ onBeforeMount(() => {
                             class="layout-submenu    space-y-[2px]"
                         >
                         <template  v-for="(submenu, ind) in item.submenu"  :key="ind">
-                       
+
                             <li    class="d-menu-list-content cursor-pointer font-semibold text-base-70 hyphen">
                                 <router-link
                                     :to="submenu.to"
@@ -296,7 +226,7 @@ onBeforeMount(() => {
                                 </router-link>
 
                             </li>
-              
+
                         </template>
                         </ul>
                     </li>
@@ -351,7 +281,7 @@ onBeforeMount(() => {
     padding-bottom: 0px;
     opacity: 0;
     visibility: hidden;
-    animation: heightFullToZero 300ms ease-in-out forwards;
+    //animation: heightFullToZero 300ms ease-in-out forwards;
     transition:  max-height 300ms ease-in-out, opacity 300ms, visibility 0s linear 300ms;
 }
 
