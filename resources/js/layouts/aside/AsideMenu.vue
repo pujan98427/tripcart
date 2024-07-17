@@ -291,7 +291,7 @@ onBeforeMount(() => {
     padding-bottom: 8px;
     opacity: 1;
     visibility: visible;
-    animation: heightZeroToFull 300ms ease-in-out forwards;
+    //animation: heightZeroToFull 300ms ease-in-out forwards;
     transition: max-height 300ms ease-in-out, opacity 300ms, visibility 0s;
 }
 @keyframes heightFullToZero {
