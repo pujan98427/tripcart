@@ -12,6 +12,7 @@ import PinSvg from "@/svgs/PinSvg.vue";
 import FileCheckSvg from "@/svgs/FileCheckSvg.vue";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 import EmailOutlineSvg from "@/svgs/EmailOutlineSvg.vue";
+import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 const { proxy } = getCurrentInstance();
 
 const menuItems = shallowRef([]);
@@ -20,6 +21,7 @@ const activeSubmenus = ref({});
 
 const allMenuItems = [
     { type: "LEVEL_1", label: "Dashboard", icon: DashboardSvg, to: "/dashboard" },
+    { type: "HEADER", label: "" },
     {
         type: "LEVEL_2",
         label: "Tour",
@@ -76,7 +78,7 @@ const allMenuItems = [
     },
     { type: "LEVEL_1", label: "Email Notifications", icon: EmailOutlineSvg, to: "/trip/settings/notifications", },
     { type: "HEADER", label: "" },
-    { type: "LEVEL_1", label: "Account Settings", icon: SettingSvg, to: "/account/personal-info", },
+    { type: "LEVEL_1", label: "Account Settings", icon: UserCircleSvg, to: "/account/personal-info", },
 ];
 
 const toggleMenu = (item) => {

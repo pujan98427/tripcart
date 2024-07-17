@@ -27,21 +27,17 @@ onMounted(() => {
 </script>
 
 <template>
-    <router-view v-slot="{ Component }">
-        <transition name="fade">
-            <component v-if="!loading" :is="Component" />
-            <Preloader v-else/>
-        </transition>
-    </router-view>
+    <router-view v-if="!loading" />
+    <Preloader v-else/>
 </template>
 <style lang="scss" scoped>
 .fade-enter-active,
 .face-leave-active {
-  transition: opacity 0.5s ease;
+    transition: opacity 0.5s ease;
 }
 
 .fade-enter-from,
 .fade-leave-to {
-  @apply opacity-0;
+    @apply opacity-0;
 }
 </style>
