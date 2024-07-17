@@ -24,7 +24,7 @@
                         @else
                            
                             <img 
-                            src="{{'/images/blocks/blog/blog-'.strval($index).'.jpg'}}"
+                            src="{{'/images/blocks/blog/blog-l-'.strval($index).'.jpg'}}"
                             alt="blog fallback image"
                             class="rounded-t-lg fallback-img "
                         />
