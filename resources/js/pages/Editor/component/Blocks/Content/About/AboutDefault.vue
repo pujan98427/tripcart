@@ -76,9 +76,9 @@ watch(props, () => {
         <div
             class="container-1320 mx-auto flex items-center gap-10 md:gap-24 about-alignment"
         >
-            <figure class="md:basis-[572px]">
+            <figure class="md:basis-[572px] thumbnail-wrapper">
                 <img
-                    class="md:max-h-[672px] w-full h-full object-cover rounded-3xl"
+                    class="md:max-h-[672px] w-full h-full object-cover rounded-3xl primary"
                     :src="props.layout_settings[0].options['image'].value.path"
                     :alt="
                         props.layout_settings[0].options['image'].value.alt_text
@@ -91,22 +91,18 @@ watch(props, () => {
                     "
                 />
                 <div
-                    class="bg-[rgba(var(--primary-color-100),0.2)] md:h-[672px] object-cover rounded-3xl"
+                    class="bg-[rgba(var(--primary-color-100),0.2)] md:h-[672px] object-cover rounded-3xl primary-fallback-img"
                     v-else
                 ></div>
             </figure>
             <div class="flex-1">
-                <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3]">
-                    {{
-                        props.layout_settings &&
+                <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] about-title" v-if="props.layout_settings &&
                         props.layout_settings[3] &&
-                        props.layout_settings[3].value
-                            ? props.layout_settings[3].value
-                            : "Unleashing the Power of Your Wanderlust"
-                    }}
+                        props.layout_settings[3].value">
+                    {{props.layout_settings[3].value}}
                 </h2>
                 <div
-                    class="space-y-6 mt-6 text-[clamp(16px,5vw,_var(--descriptionFontSize))]"
+                    class="space-y-6 mt-6 text-[clamp(16px,5vw,_var(--descriptionFontSize))] about-description"
                 >
                     <p
                         v-if="
@@ -117,24 +113,6 @@ watch(props, () => {
                     >
                         {{ props.layout_settings[4].value }}
                     </p>
-                    <div v-else>
-                        <p>
-                            Welcome to Travel Engine, where every journey is an
-                            exploration of passion, discovery, and the boundless
-                            beauty our world has to offer. Established with the
-                            vision of simplifying travel, we are not just a
-                            travel agency; we are your ultimate partner in
-                            crafting unforgettable experiences.
-                        </p>
-                        <p>
-                            Welcome to Travel Engine, where every journey is an
-                            exploration of passion, discovery, and the boundless
-                            beauty our world has to offer. Established with the
-                            vision of simplifying travel, we are not just a
-                            travel agency; we are your ultimate partner in
-                            crafting unforgettable experiences.
-                        </p>
-                    </div>
                 </div>
                 <a
                     :href="
@@ -144,7 +122,10 @@ watch(props, () => {
                             ? props.layout_settings[6].value
                             : '#'
                     "
-                    class="inline-block group rounded-lg mt-10 py-3.5 px-6"
+                    v-if="props.layout_settings &&
+                        props.layout_settings[5] &&
+                        props.layout_settings[5].value"
+                    class="inline-block group rounded-lg mt-10 py-3.5 px-6 section-btn"
                     :class="
                         props.style_settings &&
                         props.style_settings[1] &&
@@ -153,14 +134,9 @@ watch(props, () => {
                             ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
                             : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
                     "
-                    >{{
-                        props.layout_settings &&
-                        props.layout_settings[5] &&
-                        props.layout_settings[5].value
-                            ? props.layout_settings[5].value
-                            : "More About Us"
-                    }}</a
-                >
+                    >
+                    {{props.layout_settings[5].value}}
+                </a>
 
             </div>
         </div>

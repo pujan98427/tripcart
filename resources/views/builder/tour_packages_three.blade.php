@@ -15,17 +15,23 @@
     <div
         class=" bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
     >
-        <h2 class="text-center text-6xl">{{ $layout_settings && $layout_settings[0] && $layout_settings[0]->value?$layout_settings[0]->value:"Most Popular Packages" }}</h2>
-        <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium ">
-            {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"Keep calm and travel" }}
-        </p>
+        @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
+            <h2 class="text-center text-6xl section-title">
+                {{ $layout_settings[0]->value }}
+            </h2>
+        @endif
+        @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
+            <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description">
+                {{ $layout_settings[1]->value }}
+            </p>
+        @endif
         <div
             class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-x-[22px] md:gap-y-16 mt-8 md:mt-14"
         >
         @foreach ($trips as $trip)
             <div
                 class="bg-white border border-base-30 rounded-3xl transition-all ease-in-out">
-                <figure class="relative rounded-3xl z-[2]">
+                <figure class="relative rounded-3xl z-[2] tour-thumbnail">
                     <div class="relative overflow-hidden">
                         @if ($trip->defaultImage)
                         <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}" aria-label="link">
@@ -34,7 +40,7 @@
                             class="rounded-t-2xl aspect-video object-cover" alt="" srcset="">
                         </a>
                             @else
-                            <div class="rounded-t-3xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video ">
+                            <div class="rounded-t-3xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video fallback-img">
 
                             </div>
 
@@ -46,7 +52,7 @@
                     </div>
                     @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)
                         <span
-                            class="bg-[var(--batchBackgroundColor)] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center  inline-block max-w-[79px] w-full px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[linear-gradient(to_right,_rgba(0,0,0,0.6)_0%,var(--batchBackgroundColor)_100%)] "
+                            class="bg-[var(--batchBackgroundColor)] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center  inline-block max-w-[79px] w-full px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[linear-gradient(to_right,_rgba(0,0,0,0.6)_0%,var(--batchBackgroundColor)_100%)] tour-badge"
                         >
                             <span>{{ ceil (($trip->defaultPrice->crossed_price-$trip->defaultPrice->selling_price)*100 /$trip->defaultPrice->crossed_price)}} </span>% OFF
                         </span>
@@ -64,7 +70,7 @@
                             :showMore="false"
                             :key="'destinations-' . $trip->destinations" />
                     </div>
-                    <h3 class="text-xl mt-2">
+                    <h3 class="text-xl mt-2 tour-title">
                         <a class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
                             >{{ $trip->name }}</a
                         >
@@ -75,8 +81,8 @@
                         >
                             @if ($trip->duration_value_day)
                                 <li class="inline-flex items-center flex-nowrap">
-                                    <span class="inline-flex items-center gap-2">
-                                        <span
+                                    <span class="inline-flex items-center gap-2 duration">
+                                        <span class="icon"
                                             ><svg
                                                 fill="none"
                                                 height="20"
@@ -110,8 +116,8 @@
                             @endif
                             @if($trip->defaultPrice)
                                 <li class="inline-flex items-center flex-nowrap">
-                                    <span class="inline-flex items-center gap-2">
-                                        <span>
+                                    <span class="inline-flex items-center gap-2 total-pax">
+                                        <span class="icon">
                                             <svg
                                                 fill="none"
                                                 height="20"
@@ -135,8 +141,8 @@
                             @endif
                             @if ($trip->difficultyLevel)
                                 <li class="inline-flex items-center flex-nowrap">
-                                    <span class="inline-flex items-center gap-2">
-                                        <span>
+                                    <span class="inline-flex items-center gap-2 difficulty-level">
+                                        <span class="icon">
                                             <svg
                                                 fill="none"
                                                 height="20"
@@ -162,13 +168,13 @@
                     <div class="flex items-center justify-between gap-4">
                         <span class="inline-flex items-start gap-2">
                             @if ($trip->defaultPrice !== null)
-                                <del class="text-alert-red"> {{ $currency }}{{ $trip->defaultPrice->crossed_price }}</del>
+                                <del class="text-alert-red crossed-price"> {{ $currency }}{{ $trip->defaultPrice->crossed_price }}</del>
                             @endif
                             @if ($trip->defaultPrice !== null)
-                                <strong class="text-5xl">{{ $currency }}{{ $trip->defaultPrice->selling_price }}</strong>
+                                <strong class="text-5xl selling-price">{{ $currency }}{{ $trip->defaultPrice->selling_price }}</strong>
                             @endif
                         </span>
-                        <x-button link="true" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"  class="inline-block px-6 py-3.5 text-center">
+                        <x-button link="true" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"  class="inline-block px-6 py-3.5 text-center tour-btn">
                             View Details
                         </x-button>
                     </div>
@@ -177,9 +183,11 @@
         @endforeach
         </div>
         <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
-            <x-button link="true" href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class=" py-3.5 px-6 mt-6 inline-block relative w-full overflow-hidden ">
-                {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:"View All Packages" }}
-            </x-button>
+            @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+                <x-button link="true" href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class=" py-3.5 px-6 mt-6 inline-block relative w-full overflow-hidden section-btn">
+                    {{ $layout_settings[4]->value }}
+                </x-button>
+            @endif
         </div>
     </div>
 

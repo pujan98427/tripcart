@@ -85,7 +85,7 @@ const deleteImage= async (index): void => {
         formData.value[index].image=null;
         toast.success("Deleted Successfully");
     }catch (error) {
-        toast.error("Error while deleting extra service item");
+        toast.error("Error while deleting add-on item");
     }
 }
 const getCurrencies = async () => {

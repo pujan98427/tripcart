@@ -128,7 +128,7 @@ const updateFeatureStatus = (section, value) => {
                                 <div class="p-4">
                                     <reCaptchaSvg class="text-primary-100"/>
                                     <h3 class="  mt-2">reCaptcha Integration</h3>
-                                    <p class="mt-2 text-sm text-base-70">Add reCaptcha.</p>
+                                    <p class="mt-2 text-sm text-base-70">Add reCaptcha to protect forms from bots and spam submission.</p>
                                 </div>
                                 <div class="border-t border-base-30 "></div>
                                 

@@ -14,7 +14,7 @@ class CustomFormField extends Model
         'slug',
         'type',
         'is_required',
-        'Placeholder',
+        'placeholder',
         'hint',
         'options',
         'description',

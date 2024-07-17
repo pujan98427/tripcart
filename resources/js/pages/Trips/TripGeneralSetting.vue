@@ -44,7 +44,7 @@ const apiResource = apiResourceStatus();
 const router = useRouter();
 const route = useRoute();
 const toast = createToaster();
-const { onEvent, offEvent } = useEventBus();
+const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const activitiesData = ref([]);
 const difficultyLevelsData = ref([]);
@@ -75,6 +75,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
 
 const destinationFormData = ref<createDestinationInterface>({
     name: "",
+    slug: "",
     parent_id: "",
 });
 
@@ -84,6 +85,7 @@ const destinationValidationErrors = ref<destinationValidationErrorsInterface>({
 
 const activityFormData = ref<createActivityInterface>({
     name: "",
+    slug: "",
 });
 
 const activityValidationErrors = ref<activityValidationErrorsInterface>({
@@ -126,6 +128,7 @@ onMounted(async () => {
 
 interface createDestinationInterface {
     name?: string;
+    slug?: string;
     parent_id?: string | number | null;
 }
 
@@ -135,6 +138,7 @@ interface destinationValidationErrorsInterface {
 
 interface createActivityInterface {
     name?: string;
+    slug?: string;
 }
 
 interface activityValidationErrorsInterface {
@@ -332,7 +336,8 @@ const updateTrip = async (payload:any): void => {
         }
         
         if (showToast) {
-            toast.success(message);
+            // toast.success(message);
+            emitEvent('tripSavedEventHandler');
         }        
     }catch (error) {
         apiResource.keepHit('tour-general-update',{timeout:0,state:false})
@@ -355,6 +360,7 @@ const debouncedSlugGenerator = useDebounceFn(
         if (tripStore.isInitialTrip) {
             generalTrip.value.slug = generateSlug(generalTrip.value.name);
         }
+        destinationFormData.value.slug = generateSlug(destinationFormData.value.name);
         activityFormData.value.slug = generateSlug(activityFormData.value.name);
     },
     500,
@@ -409,8 +415,8 @@ const createDestination = async (): void => {
     try{
         const form = new FormData();
         form.append("name", destinationFormData.value.name);
-        form.append("parent_id", destinationFormData.value.parent_id.label ?? "");
-
+        form.append("parent_id", destinationFormData.value.parent_id?.id ?? "");
+        form.append("slug", destinationFormData.value.slug ?? "");
         const response = await saveDestination(form);
         newDestinationModal.value = false;
         destinationFormData.value = {
@@ -632,7 +638,7 @@ function updateAgeRange(count: string, index: number): void {
                                 @input="
                                     updateAgeRange($event.target.textContent, 0)
                                 "
-                                class="font-semibold text-xs py-1.5 px-1.5 openInput rounded-lg shadow-1 border border-base-30 text-base-100"
+                                class="font-semibold text-xs py-1.5 px-1.5 whitespace-nowrap openInput rounded-lg shadow-1 border border-base-30 text-base-100"
                             >
                                 {{ generalTrip.age_range[0] }}
                             </div>
@@ -648,7 +654,7 @@ function updateAgeRange(count: string, index: number): void {
                                     updateAgeRange($event.target.textContent, 1)
                                 "
                                 v-numericOnly
-                                class="font-semibold text-xs py-1.5 px-1.5 openInput rounded-lg shadow-1 border border-base-30 text-base-100"
+                                class="font-semibold text-xs py-1.5 px-1.5 whitespace-nowrap openInput rounded-lg shadow-1 border border-base-30 text-base-100"
                             >
                                 {{ generalTrip.age_range[1] }}
                             </div>
@@ -703,9 +709,9 @@ function updateAgeRange(count: string, index: number): void {
                                     :class="
                                         showDropdown ? 'rotate-180' : 'rotate-0'
                                     "
-                                    class="absolute transition-all scale-75 duration-300 ease-in-out right-[14px] inline-block top-4 text-base-50"
+                                    class="absolute transition-all scale-75  duration-300 ease-in-out right-[14px] inline-block top-4 text-base-50"
                                 >
-                                    <ChevronFatDownSvg />
+                                    <ChevronFatDownSvg  />
                                 </span>
                             </button>
                             <transition
@@ -718,7 +724,7 @@ function updateAgeRange(count: string, index: number): void {
                             >
                                 <div
                                     v-if="showDropdown"
-                                    class="overflow-y-auto overflow-x-hidden select-dropdown small-scroll absolute top-full left-0 border max-h-[332px] bg-white border-base-20 mt-1 w-full rounded-lg z-[9999]"
+                                    class="overflow-y-auto overflow-x-hidden shadow-[0px_3px_6px_0px_rgba(0,_0,_0,_.15)] select-dropdown small-scroll absolute top-full left-0  max-h-[332px] bg-white  mt-1 w-full rounded-lg z-[9999]"
                                 >
                                     <div
                                         v-for="destination in savedDestinations"
@@ -728,7 +734,7 @@ function updateAgeRange(count: string, index: number): void {
                                             :class="
                                                 destination.child_destinations
                                                     .length > 0
-                                                    ? 'border-b border-base-20'
+                                                    ? 'border-b border-base-30'
                                                     : ''
                                             "
                                             class="flex items-center p-4 hover:bg-gray-50 rounded-t-lg"
@@ -747,7 +753,7 @@ function updateAgeRange(count: string, index: number): void {
                                                 />
                                                 <label
                                                     :for="destination.slug"
-                                                    class="rounded-[3px] border border-dark w-4 h-4 cursor-pointer"
+                                                    class="rounded-[3px] border border-base-30 w-4 h-4 cursor-pointer"
                                                 ></label>
                                             </span>
                                             <label
@@ -778,7 +784,7 @@ function updateAgeRange(count: string, index: number): void {
                                                 />
                                                 <label
                                                     :for="child.slug"
-                                                    class="rounded-[3px] border border-dark w-4 h-4 cursor-pointer"
+                                                    class="rounded-[3px] border border-base-30 w-4 h-4 cursor-pointer"
                                                 ></label>
                                             </span>
                                             <label
@@ -790,7 +796,7 @@ function updateAgeRange(count: string, index: number): void {
                                         </div>
                                     </div>
                                     <div
-                                        class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full"
+                                        class="text-right pt-2.5 pb-4 px-2 border-t border-base-30 bg-white sticky bottom-0 left-0 w-full"
                                     >
                                         <button
                                             class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
@@ -819,7 +825,7 @@ function updateAgeRange(count: string, index: number): void {
                             <v-select
                                 v-model="generalTrip.activities"
                                 :options="activitiesData"
-                                class="w-full text-[12px] font-medium"
+                                class="w-full text-[12px] "
                                 clearable
                                 multiple
                                 placeholder="Select Trip Activities"
@@ -929,7 +935,7 @@ function updateAgeRange(count: string, index: number): void {
                             >
                         </div>
                         <div class="mt-4">
-                            <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                            <div class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
                                 @click="toggleImageModalGeneral()">
                                 <span class="inline-block text-center text-primary-100">
                                     <UploadSvg />

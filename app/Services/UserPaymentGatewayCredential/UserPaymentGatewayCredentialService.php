@@ -48,14 +48,22 @@ class UserPaymentGatewayCredentialService
         $paymentGateway = $this->paymentGatewayRepository->firstOrFail($paymentGatewayType);
 
         $paymentGateway->credentialFields()->each(
-            function ($credentialField) use ($credentials) {
+            function ($credentialField) use ($credentials, $paymentGatewayType) {
                 $fieldName = $credentialField->field_name;
                 if (array_key_exists($fieldName, $credentials) && $credentialFieldValue = $credentials[$fieldName]) {
-                    $this->userPaymentGatewayCredentialRepository->storeCredentials(
-                        auth()->id(),
-                        $credentialField->id,
-                        Crypt::encryptString($credentialFieldValue)
-                    );
+                    if($paymentGatewayType==="bank_transfer"){
+                        $this->userPaymentGatewayCredentialRepository->storeCredentials(
+                            auth()->id(),
+                            $credentialField->id,
+                            json_encode($credentialFieldValue)
+                        );
+                    }else{
+                        $this->userPaymentGatewayCredentialRepository->storeCredentials(
+                            auth()->id(),
+                            $credentialField->id,
+                            Crypt::encryptString($credentialFieldValue)
+                        );
+                    }                    
                 }
             }
         );

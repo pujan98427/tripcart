@@ -30,7 +30,7 @@ const updateImageInformation = (async () => {
 
 <template>
     <div class="bg-primary-10 max-w-[352px] w-full rounded-lg p-6">
-        <h4 class="text-lg text-base-90">Details New</h4>
+        <h4 class="text-lg text-base-90">Details</h4>
         <div class="my-4 border-base-30 border-b"></div>
         <div class="space-y-3">
             <div class="flex text-sm justify-between gap-3">
@@ -68,7 +68,7 @@ const updateImageInformation = (async () => {
                         <label for="title" class="text-sm font-medium text-base-100">Caption</label>
 
                         <textarea
-                            class="mt-1.5 w-full border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
+                            class="mt-1.5 w-full text-sm border border-base-30 rounded shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
                             v-model="image.caption"
                             cols="50"
                             placeholder="Add caption here"

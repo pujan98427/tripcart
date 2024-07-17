@@ -25,6 +25,7 @@ class Feature extends Model
         'reCaptcha_version',
         'reCaptcha_site_key',
         'reCaptcha_callback',
+        'reCaptcha_secret_key',
     ];
     protected $casts = [
         'is_redirection_enabled' => 'boolean',

@@ -191,7 +191,7 @@ const testConnection = async () => {
                 <div class="flex-1">
                     <Input
                         class="w-full"
-                        placeholder="user@travelsaas.com"
+                        placeholder="user@domain.com"
                         type="email"
                         v-model="emailSettings.sender_email"
                     />

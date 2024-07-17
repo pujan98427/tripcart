@@ -1,5 +1,4 @@
 <script setup lang="ts">
-
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Header from "@/components/Header.vue";
 import Button from "@/components/Button.vue";
@@ -12,17 +11,13 @@ import TableLoader from "@/components/TableLoader.vue";
 import { getCurrency, getSavedCurrencyData, storeCurrency } from "@/services/trip";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
+
 const authStore = useAuthStore();
 const toast = createToaster();
 const currencies = ref([]);
 const savedCurrency = ref([]);
 const showSelect = ref(false);
 const loading = ref(false);
-
-onMounted(() => {
-    getCurrencies();
-});
-
 const getSavedCurrency = async () => {
     try{
         const response = await getSavedCurrencyData();
@@ -115,3 +110,9 @@ const saveCurrency = async () => {
     </main>
 
 </template>
+<style scoped>
+ #app{
+  min-height: 100%;
+  height: 100%;
+}
+</style>

@@ -29,12 +29,15 @@ class MidFooter extends Component
     public $navigations_5;
     public $social_icons;
     public $social_icon_urls;
+    public $shouldApplyGridClass = false;
+    public $footerMenuFontSize;
 
     public function mount()
     {
         $agency = agency();
         //header block
         $headerPageBlock = UserPageBlock::query()
+            ->where('agency_id', $agency->id)
             ->whereHas('blockLayout', function ($query) {
                 $query->where('identifier','like', '%header%');
             })
@@ -42,6 +45,7 @@ class MidFooter extends Component
         $headerSiteLogo = null;
         $this->social_icons = null;
         $this->social_icon_urls = null;
+        $this->shouldApplyGridClass = false;
         if ($headerPageBlock) {
             $header_settings = $headerPageBlock->settings?json_decode($headerPageBlock->settings):null;
             $header_layout_settings = $header_settings?$header_settings[0]->layout_settings:null;
@@ -52,6 +56,7 @@ class MidFooter extends Component
             }
         }
         $userPageBlock = $agency ? UserPageBlock::query()
+        ->where('agency_id', $agency->id)
         ->whereHas('blockLayout', function ($query) {
             $query->where('identifier','like', '%mid_footer%');
         })
@@ -64,6 +69,7 @@ class MidFooter extends Component
         if ($this->style_settings) {
             $this->footerTextColor= $this->style_settings[1] && $this->style_settings[1]->value ?$this->hexToRgb($this->style_settings[1]->value):'255,255,255';
             $this->footerBgColor= $this->style_settings[0] && $this->style_settings[0]->value ?$this->hexToRgb($this->style_settings[0]->value):'16, 16, 17';
+            $this->footerMenuFontSize = $this->style_settings && $this->style_settings[2] && $this->style_settings[2]->options?$this->style_settings[2]->options->menu->value.'px':'16px';
         }
         if ($this->layout_settings) {
             $this->logoMaxWidth = $this->layout_settings && $this->layout_settings[2] && $this->layout_settings[2]->value?$this->layout_settings[2]->value.'px':'120px';
@@ -116,6 +122,7 @@ class MidFooter extends Component
                     $this->navigations_5 = $this->getMenuNavigations($menu_id_5,$agency);
                 }
             }
+            $this->shouldApplyGridClass = (($menu_id_2 && $menu_id_3) || ($menu_id_2 && $menu_id_4) || ($menu_id_2 && $menu_id_5) || ($menu_id_3 && $menu_id_4) || ($menu_id_3 && $menu_id_5) || ($menu_id_4 && $menu_id_5))?true:false;
         }
     }
 
@@ -141,6 +148,8 @@ class MidFooter extends Component
             'navigations_5'=>$this->navigations_5,
             'social_icons'=>$this->social_icons,
             'social_icon_urls'=>$this->social_icon_urls,
+            'shouldApplyGridClass'=>$this->shouldApplyGridClass,
+            'footerMenuFontSize'=>$this->footerMenuFontSize,
         ]);
     }
     private function hexToRgb($hex): string

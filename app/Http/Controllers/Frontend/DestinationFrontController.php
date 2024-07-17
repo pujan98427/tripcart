@@ -77,6 +77,7 @@ class DestinationFrontController extends Controller
                     'trip_destinations.slug',
                     'trip_destinations.user_id',
                     'parentDestination.name as parent_destination',
+                    'parentDestination.slug as parent_destination_slug',
                     DB::raw('COUNT(swe_trips.id) as trips_count'),
                     'galleries.image as image',
                     'galleries.title as image_title',

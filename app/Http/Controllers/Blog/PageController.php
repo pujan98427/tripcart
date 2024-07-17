@@ -6,8 +6,10 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Blog\PageRequest;
 use App\Http\Resources\Blog\PageResource;
 use App\Models\BlogPage;
+use App\Models\CustomForm;
 use App\Models\Galleryable;
 use App\Response\ApiResponse;
+use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -19,7 +21,6 @@ use Symfony\Component\HttpFoundation\Response;
 
 class PageController extends Controller
 {
-
     public function index(): AnonymousResourceCollection
     {
         return PageResource::collection(BlogPage::filteredBlogPageList());
@@ -56,7 +57,7 @@ class PageController extends Controller
 
     }
 
-    public function show(string $slug): JsonResponse
+    public function show(string $slug, CustomFormService $customFormService): JsonResponse
     {
         $page = BlogPage::query()
             ->with('galleries')
@@ -64,6 +65,7 @@ class PageController extends Controller
             ->where('agency_id', userAgency('id'))
             ->first();
 
+        $page->description = $customFormService->decodeDescription(data_get($page, 'description'));
         return ApiResponse::success([
             'page'       => new PageResource($page),
             'parentSlug' => $page->parent?->slug,
@@ -164,9 +166,28 @@ class PageController extends Controller
             $pagesQuery->where("slug", "!=", $request["slug"]);
         }
 
+        $customForms = CustomForm::query()
+            ->select(['id', 'title', 'slug'])
+            ->where('agency_id', userAgency('id'))
+            ->whereIsActive(true)
+            ->latest()
+            ->get();
+
         return ApiResponse::success([
             'pages'         => $pagesQuery->get(),
+            'customForms'   => $customForms,
             'fileUploadUrl' => url("/"),
+        ], 'Fetched successfully');
+    }
+
+    public function getCustomForm(Request $request, CustomFormService $customFormService)
+    {
+        $customFormFields  = $customFormService->customFormFields("slug", $request->slug);
+        $renderForFrontend = false;
+        $view              = view("fields", compact('customFormFields', 'renderForFrontend'))->render();
+        return ApiResponse::success([
+            'customFormHtml' => $view,
+            'customFormId'   => $customFormFields->first()->id,
         ], 'Fetched successfully');
     }
 }

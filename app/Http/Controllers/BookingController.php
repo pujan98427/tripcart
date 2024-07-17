@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Enums\PaymentStatusType;
 use App\Http\Requests\Booking\BookingUpdateRequest;
 use App\Http\Resources\BookingResource;
 use App\Http\Resources\BookingShowResource;
@@ -101,7 +102,12 @@ class BookingController extends Controller
             $booking->subtotal    = $bookkeepings->sum("subtotal");
             $booking->discount    = $bookkeepings->sum("discount");
             $booking->amount      = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
-            $booking->paid_amount = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
+            if ( array_key_exists("mark_complete",$request["booking"])) {
+                $booking->paid_amount = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
+                $booking->incompletedPayment()->update(['status' => PaymentStatusType::COMPLETED]);
+            }elseif($booking->completedPayment) {
+                $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
+            }
             $booking->starts_at   = Carbon::parse($request["booking"]["date"]["start"]);
             $booking->ends_at     = Carbon::parse($request["booking"]["date"]["end"]);
             $booking->created_at  = Carbon::parse($request["booking"]["date"]["booked"]);

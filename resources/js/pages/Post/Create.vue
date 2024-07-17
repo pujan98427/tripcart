@@ -3,7 +3,7 @@ import Header from "./Header.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
-import { computed, onMounted, reactive, ref, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { debounce } from "lodash";
 import { createToaster } from "@/toast";
@@ -12,7 +12,6 @@ import Input from "@/components/Input.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import Modal from "@/components/Modal.vue";
 import Button from "@/components/Button.vue";
-import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import Api from "@/services/Api.ts";
@@ -35,9 +34,9 @@ const seoData = ref<Array<any>>([]);
 const accountStore = useAccountStore();
 const authStore = useAuthStore();
 const postSeo = ref(false);
+const showTempPreviewLink = ref(false);
+const tempPreviewMessage = ref("");
 let seoSocialType = ref(null);
-
-const ErrorModal = ref(false);
 const originalImageId = ref(null);
 let seoSelectedImage = ref({
     facebook: null,
@@ -185,7 +184,7 @@ onMounted(() => {
 });
 
 const generateSlug = (title: string): string => {
-    return title.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-');
+    return title.trim().toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "").replace(/-{2,}/g, "-");
 };
 watch(
     () => formData.value.title,
@@ -203,8 +202,7 @@ watch(
     }, 600)
 );
 
-const postUrl = computed(() => authStore.user.agency_domain + "/" + formData.value.slug + "/");
-
+const postUrl = computed(() => formData.value.slug ? (authStore.user.agency_domain +  "/" + formData.value.slug + "/") : authStore.user.agency_domain +  "/");
 
 const fetchPost = async (slug: string): void => {
     loaded.value = false;
@@ -228,16 +226,21 @@ const fetchPost = async (slug: string): void => {
 };
 
 const createPost = async (): void => {
-    try {
+  try {
         if (typeof formData.value.description !== "string") {
-          formData.value.description = JSON.stringify(formData.value.description);
+        formData.value.description = JSON.stringify(formData.value.description);
         }
         formData.value.gallery_id = selectedImage.value?.id ?? "";
         const response = await savePost({ ...formData.value });
-        toast.success("Created successfully");
+        // toast.success("Created successfully");
+        showTempPreviewLink.value = true;
+        tempPreviewMessage.value = "Post created.";
+        setTimeout(() => {
+        showTempPreviewLink.value = false;
+        }, 10000);
         router.push({
-            name: "update-post",
-            params: { slug: formData.value.slug }
+        name: "update-post",
+        params: { slug: formData.value.slug }
         });
         slug.value = formData.value.slug;
         fetchPost(slug.value);
@@ -246,15 +249,15 @@ const createPost = async (): void => {
         btnText.value = "Update";
     } catch (error) {
         if (error.response?.status === 422) {
-            validationErrors.value = error.response.data.errors;
+        validationErrors.value = error.response.data.errors;
         }
-    }
+    };
 };
 
 const updatePost = async () => {
     try {
         if (typeof formData.value.description !== "string") {
-          formData.value.description = JSON.stringify(formData.value.description);
+            formData.value.description = JSON.stringify(formData.value.description);
         }
         formData.value.gallery_id = selectedImage.value?.id ?? "";
         if (
@@ -272,8 +275,10 @@ const updatePost = async () => {
         });
         slug.value = formData.value.slug;
         fetchPost(slug.value);
-        // formData.value.description = JSON.parse(formData.value.description);
-        toast.success("Updated successfully");
+        showTempPreviewLink.value = true;
+        setTimeout(() => {
+            showTempPreviewLink.value = false;
+        }, 10000);
     } catch (error) {
         validationErrors.value = error.response.data.errors;
     }
@@ -366,19 +371,14 @@ function PostTitle(text) {
     formData.value.title = text;
 
 }
-
-function closeModal2() {
-    document.body.classList.remove("overflow-hidden");
-    ErrorModal.value = false;
-}
 </script>
 <template>
-    <div class="max-w-[1127px] mt-16  mx-auto px-8" v-if="!loaded"   >
-        
-        <TableLoader/>
+    <div class="max-w-[1127px] mt-16  mx-auto px-8" v-if="!loaded">
+
+        <TableLoader />
     </div>
     <div v-else class="bg-white min-h-full">
-        <select-file ref="blogFeature" @file-selected="selectThisImage"/>
+        <select-file ref="blogFeature" @file-selected="selectThisImage" />
         <Header
             :selectedImage="selectedImage"
             :formData="formData"
@@ -474,40 +474,7 @@ function closeModal2() {
                             />
 
                         </div>
-                        <template
-                            v-for="(
-                                errors, index, position
-                            ) in validationErrors.images"
-                        >
-                            <Modal
-                                v-if="ErrorModal"
-                                title=""
-                                @closeModal="closeModal2"
-                                :maxHeight="'max-h-auto'"
-                                :max-width="'max-w-[444px]'"
-                            >
-                                <div class="text-center">
-                                    <span
-                                        class="inline-block p-2.5 rounded-full text-red-500 bg-red-200 pulse-alert shadow-[0_0_8px_8px_#fee2e2]"
-                                    >
-                                        <DeleteAlertSvg />
-                                    </span>
-                                    <ul class="mt-6 space-y-3 inline-block">
-                                        <li
-                                            class=""
-                                            v-for="error in errors"
-                                            :key="error"
-                                        >
-                                            <span
-                                                class="border-b font-medium border-alert-red"
-                                            >
-                                                -{{ error }}</span
-                                            >
-                                        </li>
-                                    </ul>
-                                </div>
-                            </Modal>
-                        </template>
+
                         <transition
                             enter-active-class="transition ease-out duration-100"
                             enter-from-class="transform opacity-0 scale-95"
@@ -555,7 +522,6 @@ function closeModal2() {
                                 </form>
                             </Modal>
                         </transition>
-
                     </div>
                 </div>
                 <PageSeoSetting
@@ -565,19 +531,31 @@ function closeModal2() {
                     :seoSelectedImage="seoSelectedImage"
                     :slug="formData.slug"
                     :title="formData.title"
-                    :url="`${authStore.user.agency_domain}/${
-                        seoData.post ?? ''
-                    }/${formData.slug}/`"
+                    :url="`${authStore.user.agency_domain}/${formData.slug}/`"
                     page-type="post"
                     style="z-index: 9999"
                     @closeModal="closeSeoModal"
                     @openSeoGallery="toggleImageModalPost"
                     @removeSeoSelectedImage="removeSeoSelectedImage"
                     @selectSeoImage="selectThisImage"
-                />
+                    />
+                <div
+                class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6"
+                v-if="showTempPreviewLink"
+                >
+                <p class="inline-flex items-center">
+                    {{ tempPreviewMessage }}
+                    <a
+                    :href="postUrl"
+                    class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
+                    target="_blank"
+                    >View post</a
+                    >
+                </p>
+                </div>
             </section>
         </main>
-    </div>
+  </div>
 </template>
 <style lang="scss" scoped>
 .postTitle:empty:before {

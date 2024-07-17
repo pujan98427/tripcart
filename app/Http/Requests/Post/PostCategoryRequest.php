@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Post;
 
+use App\Models\PostCategory;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 
@@ -25,11 +26,19 @@ class PostCategoryRequest extends FormRequest
         return [
             'title'       => ['required', 'string', 'max:255'],
 //            'slug'        => ['sometimes', 'string', 'max:255'],
-            'slug'             => ['sometimes', 'string', 'max:255', Rule::unique("post_categories")
-                ->where("user_id", auth()->id())
+            'slug'        => ['required', 'string', 'max:255', Rule::unique("post_categories")
+                ->where("agency_id", userAgency("id"))
                 ->ignore($this->post_category, 'slug')],
             'description' => ['nullable', 'string'],
-            'parent_id'   => ['nullable'],
+            'parent_id'   => ['nullable', function ($attr, $val, $fail) {
+                $parentPostCategory = PostCategory::with("parentPostCategory")->find($val);
+                if (!$parentPostCategory) {
+                    $fail('Parent post category not found');
+                }
+                if (!is_null($parentPostCategory->parentPostCategory)) {
+                    $fail('Parent post category cannot have parent');
+                }
+            }],
         ];
     }
 }

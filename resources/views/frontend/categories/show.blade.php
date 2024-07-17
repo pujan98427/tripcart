@@ -25,7 +25,7 @@
         @livewire('header', ['navigations' => $navigations])
     </div>
 
-    <div class=" ">
+    <div class="page-banner ">
         <div class="container-1320 mx-auto pt-6">
             @if ($breadcrumb_settings['enabled'])
                 <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
@@ -39,9 +39,9 @@
 {{--                   class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>--}}
 {{--            @endforeach--}}
 {{--        </span>--}}
-            <h1 class="text-6xl">{{ $category->title }}</h1>
+            <h1 class="text-48 title">{{ $category->title }}</h1>
             <div
-                class="mt-4 inline-flex items-center gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-40),1)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2">
+                class="mt-4 inline-flex items-center gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-40),1)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2 category-author">
                 @if ($category->author)
                     <span>
                         Written by: {{ $category->author->first_name . ' '. $category->author->last_name }}
@@ -54,7 +54,7 @@
             </div>
             </span>
         </div>
-        <figure class="container-1320 mx-auto mt-10 md:mt-24 text-center">
+        <figure class="container-1320 mx-auto mt-10 md:mt-24 text-center thumbnail">
             @if ($category->featured_image)
                 <img
                     src="{{ $category->featured_image }}"
@@ -67,7 +67,7 @@
         </figure>
 
     </div>
-    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-14 editor-content space-y-4">
+    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-14 editor-content space-y-4 description">
         <div id="editorjs"></div>
         <textarea type="hidden" id="blocks" name="blocks" hidden>{{ old('blocks', $category->description ?? '') }}</textarea>
 

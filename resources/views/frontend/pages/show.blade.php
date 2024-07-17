@@ -2,7 +2,9 @@
 @section("title")
     Page
 @endsection
-
+@section('meta')
+    @include('frontend.partials.meta-headers')
+@endsection
 <style>
     :root {
         --section-spacing: 40px 0 0 0;
@@ -17,20 +19,23 @@
         background: url(/images/background.png) lightgray 50% / cover no-repeat;
     }
 
-    .has-featured-image :is(.title,.breadcrumb span a){
+    .has-featured-image :is(.title,.breadcrumb-icon,.breadcrumb-icon,.breadcrumb span a){
         color:rgb(var(--white-color))
     }
     .has-featured-image :is(.breadcrumb span a:hover){
         color:rgb(var(--primary-color-100))
     }
 </style>
+{{--@push("styles")--}}
+{{--    <script src="https://www.google.com/recaptcha/api.js" async defer></script>--}}
+{{--@endpush--}}
 @section("content")
     <div class="shadow-11">
         @livewire('header', ['navigations' => $navigations])
     </div>
     <div
-        class="header-bg {{$page->featured_image ? 'has-featured-image' :''}} "
-        
+        class="header-bg page-banner {{$page->featured_image ? 'has-featured-image' :''}} "
+
     style="{{ $page->featured_image ? "background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.30) 100%),url( $page->featured_image );  " : "" }}
 "
 {{--        style="{{ $page->featured_image ? "background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.30) 100%)),url('$page->featured_image');" :''  }}"--}}
@@ -92,17 +97,40 @@
 
         </div>
     --}}
+    @if(session('message'))
+    <div id="toast-body" class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out" style="display: block;">
+       <div class="rounded py-4 px-6 font-medium text-sm bg-[#F6FEF9] border border-[#12B76A]">
+           <p>{{ session('message') }}</p>
+       </div>
+    </div>
+    <script>
+        setTimeout(function() {
+            var toastBody = document.getElementById('toast-body');
+            if (toastBody) {
+                toastBody.style.display = 'none';
+            }
+        }, 5000);
+    </script>
+@endif
+
     <div
         class="w-[min(calc(100%_-_32px),_873px)] mx-auto mt-8 md:mt-16 editor-content text-lg"
     >
-        {{-- @include('frontend.partials.editor_content', ['editorData' => $page->blocks]) --}}
+
         <div id="editorjs"></div>
         <textarea type="hidden" id="blocks" name="blocks" hidden>
-{{ old("blocks", $page->description ?? "") }}</textarea
+        {{ old("blocks", $page->description ?? "") }}</textarea
         >
-
-        {{-- <editor-js-read-only :editor-data="{{ json_encode($page->blocks) }}"></editor-js-read-only> --}}
     </div>
 @endsection
-
+@push('scripts')
+    <script src="https://www.google.com/recaptcha/api.js" defer></script>
+    <script>
+        @foreach($customFormIds as $customFormId)
+            function onSubmitCustomForm{{ $customFormId }}(token) {
+                document.getElementById("CustomForm{{ $customFormId }}").submit();
+            }
+        @endforeach
+    </script>
+@endpush
 @vite("resources/js/editor.js")

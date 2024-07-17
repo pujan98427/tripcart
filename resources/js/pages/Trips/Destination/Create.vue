@@ -1,36 +1,28 @@
 <script setup lang="ts">
 import Button from "@/components/Button.vue";
-import Editor from "@/components/Editor.vue";
 import Header from "@/components/Header.vue";
 import Input from "@/components/Input.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import { createToaster } from "@/toast";
 import { debounce } from "lodash";
-import { onMounted, ref, watch, reactive } from "vue";
+import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
-import Modal from "@/components/Modal.vue";
-import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import { getParentDestination, saveDestination } from "@/services/trip";
 import { getSeoData } from "@/services/seo";
-import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
 import { Image } from "@/services/gallery/types.ts";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
-const ErrorModal = ref(false);
-const imageId = ref(null);
-const clickedImage = ref(null);
-const selectedImage = ref(null);
-let submitting = ref(false);
-
 const toast = createToaster();
 const router = useRouter();
+
+const selectedImage = ref(null);
+let submitting = ref(false);
 const parentDestinations = ref<Array<any>>([]);
 const seoData = ref<Array<any>>([]);
 const isDestinationDraft = ref(false);
@@ -49,6 +41,7 @@ interface ValidationErrorsInterface {
     description: Array<string>;
     slug: Array<string>;
     images: Array<string>;
+    parent_id: Array<string>;
 }
 
 const formData = ref<FormDataInterface>({
@@ -58,13 +51,13 @@ const formData = ref<FormDataInterface>({
     parent_id: "",
     description: "",
 });
-
 const validationErrors = ref<ValidationErrorsInterface>({
+    parent_id: [],
     name: [],
     is_active: [],
     description: [],
     slug: [],
-    images: [],
+    images: []
 });
 
 onMounted(() => {
@@ -78,13 +71,6 @@ const generateSlug = (name) => {
 
 watch(
     () => formData.value.name,
-    debounce((newName) => {
-        formData.value.slug = generateSlug(newName);
-    }, 600),
-);
-
-watch(
-    () => formData.value.slug,
     debounce((newName) => {
         formData.value.slug = generateSlug(newName);
     }, 600),
@@ -104,9 +90,9 @@ const createDestination = async () => {
         const form = new FormData();
         form.append("name", formData.value.name);
         form.append("slug", formData.value.slug);
-        form.append("description", JSON.stringify(formData.value.description));
+        form.append("description", formData.value.description ?? "");
         form.append("is_active", isDestinationDraft.value ? "0" : "1");
-        form.append("parent_id", formData.value.parent_id.label ?? "");
+        form.append("parent_id", formData.value.parent_id ?? "");
         form.append("gallery_id", selectedImage.value?.id ?? "");
 
         const response = await saveDestination(form);
@@ -114,6 +100,14 @@ const createDestination = async () => {
             name: "update-destination",
             params: { slug: formData.value.slug },
         });
+        validationErrors.value = {
+            name: [],
+            is_active: [],
+            description: [],
+            slug: [],
+            images: [],
+            parent_id: [],
+        };
         toast.success("Created successfully");
     }catch (error){
         validationErrors.value = error.response.data.errors;
@@ -129,14 +123,6 @@ const fetchSeo = async () => {
     }catch (error){}
 };
 
-const saveNote = (note) => {
-    formData.value.description = note;
-};
-function closeModal2() {
-    document.body.classList.remove("overflow-hidden");
-    ErrorModal.value = false;
-}
-
 function selectThisImage(image: Image) {
     selectedImage.value = image;
 }
@@ -148,10 +134,7 @@ const removeSelectedImage = () => {
 const updateSlug = (slug) => {
     formData.value.slug = generateSlug(slug);
 };
-const galleryDirective = reactive({
-    attachmentDetail: false,
-    selectedOption: "library",
-});
+
 </script>
 
 <template>
@@ -193,12 +176,21 @@ const galleryDirective = reactive({
                                                 Select Parent
                                             </label>
                                         </div>
-                                        <div class="flex items-center gap-1.5 flex-1">
-                                            <v-select class="w-full text-sm" v-model="formData.parent_id" :options="parentDestinations" clearable selectOnTab placeholder="Select Parent Destination">
+                                        <div class="flex-1">
+                                            <v-select
+                                              class="w-full text-sm"
+                                              v-model="formData.parent_id"
+                                              :options="parentDestinations"
+                                              clearable
+                                              selectOnTab
+                                              placeholder="Select Parent Destination"
+                                              :reduce="parent_destination => parent_destination.id">
+                                            >
                                                 <template v-slot:no-options>
                                                     <span></span>
                                                 </template>
                                             </v-select>
+                                          <ValidationError :errors="validationErrors.parent_id" />
                                         </div>
                                     </div>
 
@@ -208,9 +200,7 @@ const galleryDirective = reactive({
                                                 Description
                                             </label>
                                         </div>
-                                        <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
-                                            <Editor :note="formData.description" class="" @save-note="saveNote" />
-                                        </div>
+                                        <textarea v-model="formData.description" class="mt-1.5 w-full h-32 border mt-4 border-base-30 rounded-lg p-4 min-h-[164px]" placeholder="Add  description here..."></textarea>
                                     </div>
 
                                     <div class="border-b border-base-20"></div>
@@ -225,10 +215,6 @@ const galleryDirective = reactive({
                                     <div class="">
                                         <div class="inline-flex items-center gap-1.5">
                                             <label for="email_address" class="text-sm font-semibold text-base-100">Featured Image</label>
-                                            <span class="inline-block group text-base-50 relative">
-                                                <HelpToolSvg />
-                                                <ToolTip class="max-w-[200px!important]" :centerMode="true">Recommended image size425px x 425px</ToolTip>
-                                            </span>
                                         </div>
                                         <div class="mt-1" v-if="!selectedImage">
                                             <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
@@ -260,20 +246,6 @@ const galleryDirective = reactive({
                                 </div>
                             </div>
                         </form>
-                        <template v-for="(errors, index, position) in validationErrors.images">
-                            <Modal v-if="ErrorModal" title="" @closeModal="closeModal2" :maxHeight="'max-h-auto'" :max-width="'max-w-[444px]'">
-                                <div class="text-center">
-                                    <span class="inline-block p-2.5 rounded-full text-red-500 bg-red-200 pulse-alert shadow-[0_0_8px_8px_#fee2e2]">
-                                        <DeleteAlertSvg />
-                                    </span>
-                                    <ul class="mt-6 space-y-3 inline-block">
-                                        <li class="" v-for="error in errors" :key="error">
-                                            <span class="border-b font-medium border-alert-red">-{{ error }}</span>
-                                        </li>
-                                    </ul>
-                                </div>
-                            </Modal>
-                        </template>
                     </div>
                 </div>
             </section>

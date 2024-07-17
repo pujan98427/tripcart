@@ -30,7 +30,7 @@ const { itinerariesList, generalTrip, tripCheckerStack } = storeToRefs(tripStore
 const tripSlug = tripStore.getOldSlug;
 const router = useRouter();
 const selectedItineraryIndex = ref(null);
-const { onEvent, offEvent } = useEventBus();
+const { emitEvent, onEvent, offEvent } = useEventBus();
 const apiResource = apiResourceStatus();
 
 interface validationErrorInterface {
@@ -207,7 +207,8 @@ const saveItineraries = async (payload:any): void => {
             checkIfTripExists(generalTrip.value?.slug??'');
         }
         if (showToast) {
-            toast.success("Saved successfully");
+            // toast.success("Saved successfully");
+            emitEvent('tripSavedEventHandler');
         }
     } catch (error) {
         apiResource.keepHit('tour-itinerary-update',{timeout:0,state:false})

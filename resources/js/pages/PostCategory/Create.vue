@@ -47,6 +47,7 @@ interface ValidationErrorsInterface {
     description: Array<string>;
     slug: Array<string>;
     images: Array<string>;
+    parent_id: Array<string>;
 }
 
 const formData = ref<FormDataInterface>({
@@ -56,14 +57,15 @@ const formData = ref<FormDataInterface>({
     parent_id: "",
     description: "",
 });
-
-const validationErrors = ref<ValidationErrorsInterface>({
-    title: [],
-    status: [],
-    description: [],
-    slug: [],
-    images: [],
-});
+const initialValidationErrors = {
+  title: [],
+  status: [],
+  description: [],
+  slug: [],
+  images: [],
+  parent_id: []
+};
+const validationErrors = ref<ValidationErrorsInterface>(initialValidationErrors);
 
 onMounted(() => {
     fetchParentPostCategories();
@@ -105,9 +107,9 @@ const createPostCategory = async () => {
         const form = new FormData();
         form.append("title", formData.value.title);
         form.append("slug", formData.value.slug);
-        form.append("description", JSON.stringify(formData.value.description));
+        form.append("description", formData.value.description ?? "");
         form.append("status", isDraft.value ? "0" : "1");
-        form.append("parent_id", formData.value.parent_id.id ?? "");
+        form.append("parent_id", formData.value.parent_id ?? "");
         form.append("gallery_id", selectedImage.value?.id ?? "");
 
         const response = await savePostCategory(form);
@@ -115,6 +117,7 @@ const createPostCategory = async () => {
             name: "update-post-category",
             params: { slug: formData.value.slug },
         });
+        validationErrors.value = initialValidationErrors;
         toast.success("Created successfully");
     }catch (error) {
         validationErrors.value = error.response.data.errors;
@@ -267,7 +270,7 @@ const requireSeo = ref(false);
                                             </label>
                                         </div>
                                         <div
-                                            class="flex items-center gap-1.5 flex-1"
+                                            class="flex-1"
                                         >
                                             <v-select
                                                 class="w-full text-sm"
@@ -275,12 +278,14 @@ const requireSeo = ref(false);
                                                 :options="parentPostCategories"
                                                 clearable
                                                 selectOnTab
+                                                :reduce="parent_post_category => parent_post_category.id">
                                                 placeholder="Select Parent Post Category"
                                             >
                                                 <template v-slot:no-options>
                                                     <span></span>
                                                 </template>
                                             </v-select>
+                                          <ValidationError :errors="validationErrors.parent_id" />
                                         </div>
                                     </div>
 
@@ -295,14 +300,8 @@ const requireSeo = ref(false);
                                                 Description
                                             </label>
                                         </div>
-                                        <div
-                                            class="border-t border-base-20 mt-4 pt-6 min-h-[220]"
-                                        >
-                                            <Editor
-                                                :note="formData.description"
-                                                class=""
-                                                @save-note="saveNote"
-                                            />
+                                        <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
+                                            <textarea v-model="formData.description" class="mt-1.5 w-full h-32 border mt-4 border-base-30 rounded-lg p-4 min-h-[164px]" placeholder="Add  description here..."></textarea>
                                         </div>
                                     </div>
 

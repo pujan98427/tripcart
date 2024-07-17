@@ -39,39 +39,32 @@
             class="container-1320 mx-auto flex items-center about-section-alignment flex-col md:flex-row gap-10 md:gap-24"
         >
             <div class="flex-1">
-                <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3]">
-                    {{ $layout_settings && $layout_settings[3] && $layout_settings[3]->value ? $layout_settings[3]->value : " Embark on Your Next Adventure: Where Every Journey Begins!" }}
-                </h2>
-                <div class="space-y-6 mt-6 text-lg">
+                @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
+                    <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] about-title">
+                        {{ $layout_settings[3]->value }}
+                    </h2>
+                @endif
+                <div class="space-y-6 mt-6 text-lg about-description">
                     @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                         <p>{{ $layout_settings[4]->value }}</p>
-                    @else
-                        <div>
-                            <p
-                                class="text-[clamp(16px,5vw,_var(--descriptionFontSize))]"
-                            >
-                                Start your next adventure with Travel Engine –
-                                your ultimate travel companion. Let your
-                                wanderlust soar! Start exploring today and let
-                                unforgettable experiences await!
-                            </p>
-                        </div>
                     @endif
                 </div>
-                <x-button link="true" href="{{$layout_settings && $layout_settings[6] && $layout_settings[6]->value ? $layout_settings[6]->value : '#'}}" outline="{{$style_settings && $style_settings[1] && $style_settings[1]->value && $style_settings[1]->value == 'ghost'}}"  class="inline-block mt-10 py-3.5 px-6">
-                    {{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value : "Plan Your Trip"}}
-                </x-button>
+                @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value )
+                    <x-button link="true" href="{{$layout_settings && $layout_settings[6] && $layout_settings[6]->value ? $layout_settings[6]->value : '#'}}" outline="{{$style_settings && $style_settings[1] && $style_settings[1]->value && $style_settings[1]->value == 'ghost'}}"  class="inline-block mt-10 py-3.5 px-6 section-btn">
+                        {{ $layout_settings[5]->value }}
+                    </x-button>
+                @endif
             </div>
-            <figure class="md:basis-[561px]">
+            <figure class="md:basis-[561px] thumbnail">
                 @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
                     <img
-                        class="max-h-[450px] w-full h-full object-cover rounded-3xl"
+                        class="max-h-[450px] w-full h-full object-cover rounded-3xl primary"
                         src="{{ $layout_settings[0]->options->image->value->path }}"
                         alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
                     />
                 @else
                     <div
-                        class="bg-[rgba(var(--primary-color-100),0.2)] md:h-[450px] w-full object-cover rounded-3xl"
+                        class="bg-[rgba(var(--primary-color-100),0.2)] md:h-[450px] w-full object-cover rounded-3xl primary-fallback-img"
                     ></div>
                 @endif
             </figure>

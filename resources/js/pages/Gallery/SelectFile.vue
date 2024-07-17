@@ -158,15 +158,15 @@ function checkSelected(id: number) {
                 </label>
             </span>
             </div>
-            <div class="border-b border-base-30 mb-6"></div>
-            <div v-if="galleryDirective.selectedOption ==='library'">
+            <div class="border-b border-base-30 "></div>
+            <div class="mt-8" v-if="galleryDirective.selectedOption ==='library'">
                 <template v-if="store.galleryImages.length > 0">
-                    <div class="flex gap-6">
+                    <div class="flex items-start gap-6">
                         <div class="flex-1">
                             <ul class="flex flex-wrap gap-4">
                                 <li v-for="(image, key) in store.galleryImages"
                                     :key="key"
-                                    class="h-full w-full cursor-pointer rounded-xl"
+                                    class="h-full w-full cursor-pointer rounded-xl min-w-[150px]"
                                     :class="galleryDirective.attachmentDetail && imageModal ? 'flex-[1_0_calc(100%_/_8)] max-w-[calc(100%_/_7)]' : 'flex-[1_0_calc(100%_/_10)] max-w-[calc(100%_/_10)]'">
 
                                     <div class="relative rounded-lg" @click.prevent="toggleAttachmentDetail(image)">
@@ -209,7 +209,7 @@ function checkSelected(id: number) {
                                     leave-active-class="transition ease-in duration-75"
                                     leave-from-class="transform opacity-100 scale-100"
                                     leave-to-class="transform opacity-0 scale-95">
-                            <update-image v-if="galleryDirective.attachmentDetail && imageModal" v-model:image="galleryFormData"/>
+                            <update-image class="sticky top-6" v-if="galleryDirective.attachmentDetail && imageModal" v-model:image="galleryFormData"/>
                         </transition>
                     </div>
                 </template>

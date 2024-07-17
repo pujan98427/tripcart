@@ -49,41 +49,42 @@ watch(props, () => {
     </component>
     <div  class="m-[var(--section-spacing)] relative about-section" :alignment="styles.imageAlignment">
         <div
-            class="container-1320 mx-auto flex items-center  gap-10 md:gap-24 about-alignment"
+            class="container-1320 mx-auto flex items-center  gap-6 md:gap-24 about-alignment"
         >
-            <figure class="md:basis-[572px]">
+            <figure class="md:basis-[572px] thumbnail-wrapper">
                 <img
-                    class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover rounded-full"
+                    class="md:max-h-[672px] max-w-[426px] w-full h-full object-cover rounded-lg md:rounded-full primary"
                     :src="props.layout_settings[0].options['image'].value.path"
                     :alt="props.layout_settings[0].options['image'].value.alt_text"
                     v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].options['image'] && props.layout_settings[0].options['image'].value"
                 />
-                <div class=" bg-[rgba(var(--primary-color-100),0.2)]  md:h-[672px] w-[426px]  object-cover rounded-full" v-else></div>
+                <div class=" bg-[rgba(var(--primary-color-100),0.2)]  md:h-[672px] w-[426px]  object-cover rounded-full primary-fallback-img" v-else></div>
                 <div class="hidden md:block border-8 border-white max-w-[256px] relative rounded-full h-[354px] ml-auto  -mt-[50%]">
                     <img
-                        class=" w-full h-full object-cover rounded-full"
+                        class=" w-full h-full object-cover rounded-full secondary"
                         :src="props.layout_settings[1].options['image'].value.path"
                         :alt="props.layout_settings[1].options['image'].value.alt_text"
                         v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options['image'] && props.layout_settings[1].options['image'].value"
                     />
-                    <div class=" bg-[rgba(var(--primary-color-100),0.2)] w-full h-full object-cover rounded-full" v-else></div>
+                    <div class=" bg-[rgba(var(--primary-color-100),0.2)] w-full h-full object-cover rounded-full secondary-fallback-img" v-else></div>
 
                 </div>
             </figure>
             <div class="flex-1">
-                <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3]">
-                    {{props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value ? props.layout_settings[3].value : "Unleashing the Power of Your Wanderlust"}}
+                <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] about-title" v-if="props.layout_settings &&
+                        props.layout_settings[3] &&
+                        props.layout_settings[3].value">
+                    {{props.layout_settings[3].value}}
                 </h2>
-                <div class="space-y-6 mt-6  text-[clamp(16px,5vw,_var(--descriptionFontSize))]">
+                <div class="space-y-6 mt-6  text-[clamp(16px,5vw,_var(--descriptionFontSize))] about-description">
                     <p v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value">{{props.layout_settings[4].value}}</p>
-                    <div v-else>
-                        <p>Welcome to Travel Engine, where every journey is an exploration of passion, discovery, and the boundless beauty our world has to offer. Established with the vision of simplifying travel, we are not just a travel agency; we are your ultimate partner in crafting unforgettable experiences.</p>
-                        <p>Welcome to Travel Engine, where every journey is an exploration of passion, discovery, and the boundless beauty our world has to offer. Established with the vision of simplifying travel, we are not just a travel agency; we are your ultimate partner in crafting unforgettable experiences.</p>
-                    </div>
                 </div>
                 <a
                     :href="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].value ? props.layout_settings[6].value : '#'"
-                    class="inline-block group rounded-lg mt-10 py-3.5 px-6"
+                    class="inline-block group rounded-lg mt-10 py-3.5 px-6 section-btn"
+                    v-if="props.layout_settings &&
+                        props.layout_settings[5] &&
+                        props.layout_settings[5].value"
                     :class="
                             props.style_settings &&
                             props.style_settings[1] &&

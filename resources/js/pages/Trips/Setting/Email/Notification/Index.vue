@@ -239,7 +239,7 @@ const deleteEmail = async () => {
                             class="min-w-[250px] right-0 z-10"
                             @outside="outsideClicked"
                         >
-                            <div class="-my-3">
+                            <div class="-mt-3 -mb-4">
                                 <div class="">
                                     <button
                                         class="px-3 py-2.5 cursor-pointer w-full text-left   flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
@@ -302,7 +302,7 @@ const deleteEmail = async () => {
                     >Copied</span
                     >
                     <select
-                        class="inline-block py-1.5 mb-2 text-sm rounded-lg pl-2 pr-4 font-semibold text-base-400 bg-white"
+                        class="sass-ui !bg-base-20   inline-block py-1.5 mb-2 text-sm rounded-lg  px-4 font-semibold text-base-400  "
                         id="smart_tag_for_subject"
                         @change="
                             addSmartTag(
@@ -385,7 +385,7 @@ const deleteEmail = async () => {
                         </template>
                     </v-select>
                 </div>
-                <div class="flex-1">
+                <div class=" basis-[250px]">
                     <label
                         for="enable_breadcrumb"
                         class="text-sm font-semibold text-base-100"
@@ -405,7 +405,7 @@ const deleteEmail = async () => {
                         </template>
                     </v-select>
                 </div>
-                <div class="flex-1">
+                <div class=" basis-[250px]">
                     <v-select
                         :options="['Minute','Hour','Day','Week','Month']"
                         clearable
@@ -438,7 +438,7 @@ const deleteEmail = async () => {
                         >Copied</span
                         >
                         <select
-                            class="inline-block py-1.5  rounded-lg pl-2 pr-4 text-sm font-semibold text-base-400 bg-white"
+                            class="sass-ui !bg-base-20 min-w-[210px]  inline-block py-1.5  text-sm rounded-lg  px-4 font-semibold text-base-400 "
                             @change="
                                 addSmartTagQuill(
                                     (

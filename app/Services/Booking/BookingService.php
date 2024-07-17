@@ -3,6 +3,7 @@
 
 namespace App\Services\Booking;
 
+use App\Enums\PaymentGatewayType;
 use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\BookingTraveller;
@@ -45,7 +46,7 @@ class BookingService extends SetterService
      * @param string|int $tripId
      * @return Booking
      */
-    public static function save($total, $discount, $startDate, $endDate, $tripId): Booking
+    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType): Booking
     {
         $booking = Booking::create([
             'user_id'            => static::$userId,
@@ -57,10 +58,10 @@ class BookingService extends SetterService
             'subtotal'           => (int)$total + (int)$discount,
             'discount'           => (int)$discount,
             'amount'             => (int)$total,
-            'paid_amount'        => (int)$total,
+            'paid_amount'        => $paymentType== PaymentGatewayType::BANK_TRANSFER->value|| $paymentType== PaymentGatewayType::BOOK_NOW_AND_PAY_LATER->value?0:(int)$total,
             'starts_at'          => $startDate,
             'ends_at'            => $endDate,
-            'is_payment_settled' => 1
+            'is_payment_settled' => $paymentType== PaymentGatewayType::BANK_TRANSFER->value|| $paymentType== PaymentGatewayType::BOOK_NOW_AND_PAY_LATER->value?0:1
         ]);
 
         static::bookkeeping($booking);

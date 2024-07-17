@@ -3,6 +3,10 @@
     .price-highlights ul{
        list-style: none;
    }
+    .price-highlights .cdx-list{
+         padding-left: 0;
+
+    }
    .price-highlights :is(ul,ol) li{
        margin-bottom: 8px;
    }
@@ -45,30 +49,30 @@
     "highlight" => "",
     "index" => "",
 ])
-<div class=" rounded-[32px] px-6 py-8 border bg-[rgb(var(--white-color))]  border-[rgb(var(--base-color-20))] z-[1] shadow-6  relative top-3">
+<div class=" rounded-[32px] px-6 py-8 border bg-[rgb(var(--white-color))]  border-[rgb(var(--base-color-20))] z-[1] shadow-6  relative top-3 booking-widget">
     @if ($pricing['discount_percentage']>0)
-        <div class="absolute h-[150px] w-[150px] overflow-hidden -right-2.5 -top-2.5
+        <div class="  trip-discount-badge absolute h-[150px] w-[150px] overflow-hidden -right-2.5 -top-2.5
         before:top-0 before:left-[36px] before:border-t-transparent before:border-r-transparent   before:absolute before:-z-[1] before:content-['']  before:border-[5px] before:border-[#B1492A]
-            after:bottom-[36px] after:border-t-transparent after:border-r-transparent after:right-0 after:absolute after:-z-[1] after:content-['']   after:border-[5px] after:border-[#B1492A]
+            after:bottom-[36px] after:border-t-transparent after:border-r-transparent after:right-0 after:absolute after:-z-[1] after:content-['']   after:border-[5px] after:border-[#B1492A] trip-badge
         ">
             <span class="bg-[#FF754C] text-center absolute text-[12px] font-bold  -left-[25px] w-[255px] rotate-45 top-[30px] text-[rgb(var(--white-color))] px-[10px] py-[6px]
             ">{{ $pricing['discount_percentage'] }}% OFF</span>
         </div>
     @endif
     @if($pricing['starting_price'])
-        <div class="">
-            <div class="">
+        <div class="trip-price">
+           
             <span class="text-xl font-semibold mb-1"> From <del
-                    class="text-[rgba(var(--base-color-70),0.4)]">{{$currency}}{{$pricing['starting_price']}}</del></span>
-                <strong class="text-5xl block">{{$currency}}{{$pricing['discount_price']}}</strong>
-            </div>
+                    class="text-[rgba(var(--base-color-70),0.4)] crossed-price">{{$currency}}{{$pricing['starting_price']}}</del></span>
+                <strong class="text-5xl block discount-price">{{$currency}}{{$pricing['discount_price']}}</strong>
+         
         </div>
     @endif
 
-    <ul class="list-none  space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }} ">
+    <ul class="list-none  price-highlight space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }} ">
 
         @if(!blank($highlight))
-            <div class="price-highlights">
+            <div class="price-highlights-wrapper">
 {{--                <x-editor-description :content="json_encode($highlight)" />--}}
                 <div id="editorJsBookingWidget{{$index}}"></div>
                 <textarea type="hidden" id="blocksBookingWidget{{$index}}" class="hidden" name="blocks"
@@ -99,13 +103,13 @@
         {{-- @endfor --}}
 </ul>
     @if ($isChooseDateButtonEnabled)
-        <x-button link="true" href="#availability" class=" py-3 w-full px-4 mt-6 lg:uppercase inline-block text-center capitalize whitespace-nowrap max-[1024px]:mt-5">
+        <x-button link="true" href="#availability" class=" py-3 w-full choose-date-btn px-4 mt-6 lg:uppercase inline-block text-center capitalize whitespace-nowrap max-[1024px]:mt-5">
             Choose your date
         </x-button>
     @endif
-    <x-button type="button"  outline="true"   class="py-3 w-full px-4 mt-4 lg:uppercase capitalize">
+    {{-- <x-button type="button"  outline="true"   class="py-3 inquire-btn w-full px-4 mt-4 lg:uppercase capitalize">
         Inquire Now
-    </x-button>
+    </x-button> --}}
 
 
 </div>

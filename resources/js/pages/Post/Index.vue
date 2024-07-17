@@ -23,6 +23,7 @@ import EmptyCase from "@/components/EmptyCase.vue";
 import Api from "@/services/Api.ts";
 import { copyPost, deleteMultiplePost, deleteSinglePost, getAllPosts } from "@/services/post";
 import { getSeoData } from "@/services/seo";
+import PreviewSvg from "@/svgs/PreviewSvg.vue";
 
 const showDeleteModal = ref(false);
 const deleteSlug = ref("");
@@ -200,6 +201,7 @@ const fetchSeo = async (): void => {
 
                         <div class="flex justify-center items-center gap-3">
                             <SearchField
+                                v-if="posts.data?.length >= 1 "
                                 class="max-w-[320px]"
                                 v-model="filters.search_post"
                             />
@@ -352,7 +354,7 @@ const fetchSeo = async (): void => {
                                                         target="_blank"
                                                         class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                                     >
-                                                        <EyeSvg />
+                                                        <PreviewSvg />
                                                         <span
                                                             class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                         >

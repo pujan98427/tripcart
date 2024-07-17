@@ -28,7 +28,7 @@ Route::group(['middleware' => ['sub-domain', 'redirection']], function () {
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
     Route::post('/checkout', [CheckoutController::class, 'store']);
-
+    Route::post("/page-form", [PageController::class, 'pageForm'])->name('page.form');
     Route::prefix('payments')->group(function () {
         Route::get('success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success');
         Route::get('cancel/{paymentId}', [PaymentController::class, 'cancel'])->name('payments.cancel');
@@ -40,11 +40,11 @@ Route::group(['middleware' => ['sub-domain', 'redirection']], function () {
 //        Route::get('/archive/{slug}', [PostCategoryController::class, 'customDomainShow'])->name('archive.show');
         if (!app()->runningInConsole()) {
             $seo = Seo::filterByAgency()->first();
-            $seoTrip = $seo->trip;
-            $seoDestination = $seo->destination;
-            $seoActivity = $seo->activity;
-            $seoCategory = $seo->post_category;
-            $seoPost = $seo->post;
+            $seoTrip = data_get($seo, 'trip');
+            $seoDestination = data_get($seo, 'destination');
+            $seoActivity = data_get($seo, 'activity');
+            $seoCategory = data_get($seo, 'post_category');
+            $seoPost = data_get($seo, 'post');
 
             $searchClass = "App\Livewire\Search";
 
@@ -54,6 +54,7 @@ Route::group(['middleware' => ['sub-domain', 'redirection']], function () {
             Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
             Route::get("/$seoActivity/{activitySlug}", $searchClass);
             Route::get("/$seoDestination/{destinationSlug}", $searchClass);
+            Route::get("/$seoDestination/{destinationSlug}/{destinationChildSlug}", $searchClass);
             Route::get("/$seoCategory/{slug}", [PostCategoryController::class, 'index'])->name('category.index');
             Route::get("/$seoPost", [PostController::class, 'blog'])->name('agency.blog');
             Route::get('/{slug}', [PageController::class, 'show'])->name('page.show');

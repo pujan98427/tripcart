@@ -19,11 +19,11 @@
     $nitroVerify = issetVal($seoMataHeaders["nitro_verify"] ?? "");
     $description = issetVal($seoMataHeaders["description"] ?? "");
     $keywords = issetVal($seoMataHeaders["keywords"] ?? $title);
-    $canonical_url = issetVal($seoMataHeaders["canonical_url"] ?? url()->current());
+    $canonical_url = issetVal($seoMataHeaders["canonical_url"] ?? url()->current()).'/';
     $published_time = issetVal($seoMataHeaders["published_time"] ?? "");
     $updated_time = issetVal($seoMataHeaders["updated_time"] ?? "");
     $modified_time = issetVal($seoMataHeaders["modified_time"] ?? "");
-    $icon = issetVal($seoMataHeaders["icon"] ?? "");
+    
     // Facebook Open Graph meta tags
     $ogTitle = "";
     $ogDescription = "";
@@ -70,6 +70,13 @@
                     $twitterImageHeight = $social["galleries"][0]["height"];
                 }
             }
+        }
+    }
+    $layoutSettings = layoutSettings();
+    $icon = "";
+    if($layoutSettings){
+        if($siteFavicon = collect($layoutSettings)->where('slug','site_favicon')->first()){
+            $icon  = $siteFavicon['options']['path'];
         }
     }
 @endphp

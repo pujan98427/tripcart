@@ -156,7 +156,7 @@ class ShowService
                         ];
                     });
 
-                $seoPostCategorySlug = 'category';
+                $seoPostCategorySlug = $seo? $seo->post_category : 'category';
 
                 foreach ($ids as $id) {
                     if ($id) {
@@ -176,15 +176,20 @@ class ShowService
                             $d->id => $d->slug
                         ];
                     });
+                $seoPostSlug = $seo? $seo->post: 'blog';
 
                 foreach ($ids as $id) {
-                    $this->slugged[md5(Post::class . '-' . $id)] = '/' . $posts[$id];
+                    if ($id) {
+                        $this->slugged[md5(Post::class . '-' . $id)] = '/' . $this->linkResolver($posts, $id);
+                    } else {
+                        $this->slugged[md5(Post::class . '-' . $id)] = '/' . $seoPostSlug;
+                    }
                 }
             }
 
             if ($type === BlogPage::class) {
                 $ids = $group->pluck('resource_id');
-                $page = BlogPage::whereIn('id', $ids)
+                $pages = BlogPage::whereIn('id', $ids)
                     ->get(['id', 'slug'])
                     ->mapWithKeys(function ($d) {
                         return [
@@ -193,8 +198,12 @@ class ShowService
                     });
 
                 foreach ($ids as $id) {
-                    $this->slugged[md5(BlogPage::class . '-' . $id)] = '/' . $page[$id];
-                }
+                    if ($id) {
+                            $this->slugged[md5(BlogPage::class . '-' . $id)] = '/' . $this->linkResolver($pages, $id);
+                        } else {
+                            $this->slugged[md5(BlogPage::class . '-' . $id)] = '#';
+                        }
+                    }
             }
 
             if ($type === 'App\Models\AwayLink') {

@@ -7,6 +7,7 @@
     <div class="flex items-center justify-between lg:hidden">
         @if ($siteLogo || $siteTitle || $siteTagline)
             <livewire:site-branding
+                :sticky_menu="true"
                 :site_logo="$siteLogo"
                 :site_title="$siteTitle"
                 :site_tagline="$siteTagline"
@@ -58,7 +59,7 @@
                         <ul class="mobile-menu"  role="list">
                             @foreach ($mobileNavigations as $navigation)
                                 <li
-                                    class="relative group text-[rgb(var(--header-nav-text-color))] {{ count($navigation["links"]) ? "has-children" : "" }}"
+                                    class="relative group text-base-80 {{ count($navigation["links"]) ? "has-children" : "" }}"
                                     @if (count($navigation['links'])) x-data="{ showSubmenu: false }" @endif
                                 >
                                     @if (count($navigation["links"]) < 1)
@@ -152,7 +153,7 @@
                     @endif
                 </div>
                 <div class="">
-                    @if ($buttonLabel)
+                    @if ($buttonLabel && $buttonUrl)
                         <livewire:header.button
                             :button_label="$buttonLabel"
                             :button_url="$buttonUrl"

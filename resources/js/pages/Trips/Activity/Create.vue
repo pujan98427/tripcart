@@ -1,13 +1,10 @@
 <script lang="ts" setup>
 import Button from "@/components/Button.vue";
-import Editor from "@/components/Editor.vue";
 import Header from "@/components/Header.vue";
 import Input from "@/components/Input.vue";
-import Modal from "@/components/Modal.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
-import DeleteAlertSvg from "@/svgs/DeleteAlertSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import { createToaster } from "@/toast";
 import { debounce } from "lodash";
@@ -19,20 +16,17 @@ import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import { createTripActivity, updateTripActivity, getTripActivity, deleteTripActivityImage} from "@/services/trip";
 import { getSeoData } from "@/services/seo";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
-import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { useAccountStore } from "@/store/account.store.ts";
+import { Image } from "@/services/gallery/types.ts";
 
 const authStore = useAuthStore();
-
-const selectedImage = ref(null);
-const ErrorModal = ref(false);
 const toast = createToaster();
 const route = useRoute();
 const router = useRouter();
 const accountStore = useAccountStore();
+
 const slug = ref(null);
 const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
@@ -41,6 +35,9 @@ const createMode = ref(true);
 let seoSelectedImage = ref({ facebook: null, twitter: null, });
 let seoSocialType = ref(null);
 let submitting = ref(false);
+const selectedImage = ref("");
+const originalImageId = ref(null);
+const activitySeo = ref(false);
 
 interface FormDataInterface {
     id: number;
@@ -130,7 +127,7 @@ const fetchActivity = async (slug: string): void => {
 
 const createActivity = async () => {
     try {
-        formData.value.description = JSON.stringify(formData.value.description);
+        formData.value.description = formData.value.description;
         formData.value.gallery_id = selectedImage.value?.id ?? "";
         const response = await createTripActivity({ ...formData.value })
         createMode.value = false;
@@ -148,7 +145,7 @@ const createActivity = async () => {
 
 const updateActivity = async () => {
     try {
-        formData.value.description = JSON.stringify(formData.value.description);
+        formData.value.description = formData.value.description;
         formData.value.gallery_id = selectedImage.value?.id ?? "";
         if (
             originalImageId.value &&
@@ -170,9 +167,6 @@ const fetchSeo = async () => {
         seoData.value = response.data.data;
     }catch (e) {}
 };
-const saveNote = (note) => {
-    formData.value.description = note;
-};
 
 const getFormName = async () => {
     submitting.value = true;
@@ -187,10 +181,7 @@ const getFormName = async () => {
 /**
  * Activity image handling
  */
-
-const originalImageId = ref(null);
-
-const removeImageFromGallery = async (id): void => {
+const removeImageFromGallery = async (id) => {
     if (originalImageId.value && originalImageId.value == id) {
         try {
             const response = await deleteTripActivityImage({
@@ -216,27 +207,19 @@ const removeSelectedImageActivity = (id): void => {
     }
 };
 
-function closeModal2() {
-    document.body.classList.remove("overflow-hidden");
-    ErrorModal.value = false;
-}
-
 function selectThisImage(image, socialType = null) {
-    seoSocialType = socialType;
+    seoSocialType.value = socialType;
 
-    if (seoSocialType) {
-        seoSelectedImage.value[seoSocialType] = image;
+    if (socialType) {
+        seoSelectedImage.value[socialType] = image;
     } else {
         selectedImage.value = image;
-        galleryFormData.value = <Image>{};
     }
 }
 
 const removeSelectedImage = () => {
     selectedImage.value = null;
 };
-
-const activitySeo = ref(false);
 
 function toggleSeoModal() {
     activitySeo.value = !activitySeo.value;
@@ -254,29 +237,6 @@ const removeSeoSelectedImage = (socialType) => {
 const updateSlug = (slug) => {
     formData.value.slug = generateSlug(slug);
 };
-
-interface galleryFormDataInterface {
-    id: number | null;
-    title: string;
-    caption: string;
-    alt_text: string;
-    size: string;
-    height: string;
-    width: string;
-    path: string;
-    created_at: string;
-}
-const galleryFormData = ref<galleryFormDataInterface>({
-    id: null,
-    title: "",
-    caption: "",
-    alt_text: "",
-    height: "",
-    width: "",
-    size: "",
-    path: "",
-    created_at: "",
-});
 
 </script>
 
@@ -374,15 +334,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
                                             </label>
                                         </div>
                                     </div>
-                                    <div
-                                        class="border-t border-base-20 mt-4 pt-6"
-                                    >
-                                        <Editor
-                                            :note="formData.description"
-                                            class=""
-                                            @save-note="saveNote"
-                                        />
-                                    </div>
+                                    <textarea v-model="formData.description" class="mt-1.5 w-full h-32 border mt-4 border-base-30 rounded-lg p-4 min-h-[164px]" placeholder="Add  description here..."></textarea>
                                 </div>
 
                                 <div class="border-b border-base-20"></div>
@@ -409,17 +361,6 @@ const galleryFormData = ref<galleryFormDataInterface>({
                                                 >
                                                     Featured Image</label
                                                 >
-                                                <span
-                                                    class="inline-block group text-base-50 relative"
-                                                >
-                                                <HelpToolSvg />
-                                                <ToolTip
-                                                    class="max-w-[200px!important]"
-                                                    :centerMode="true"
-                                                >Recommended image size
-                                                    425px x 425px</ToolTip
-                                                >
-                                            </span>
                                             </div>
                                             <div class="mt-1" v-if="!selectedImage">
                                                 <div
@@ -453,30 +394,6 @@ const galleryFormData = ref<galleryFormDataInterface>({
                         </div>
                     </form>
                 </div>
-
-                <template v-for="(errors, index, position) in validationErrors.images">
-                    <transition
-                        enter-active-class="transition ease-out duration-100"
-                        enter-from-class="transform opacity-0 scale-95"
-                        enter-to-class="transform opacity-100 scale-100"
-                        leave-active-class="transition ease-in duration-75"
-                        leave-from-class="transform opacity-100 scale-100"
-                        leave-to-class="transform opacity-0 scale-95"
-                    >
-                        <Modal v-if="ErrorModal" :max-width="'max-w-[444px]'" :maxHeight="'max-h-auto'" title="" @closeModal="closeModal2">
-                            <div class="text-center">
-                                <span class="inline-block p-2.5 rounded-full text-red-500 bg-red-200 pulse-alert shadow-[0_0_8px_8px_#fee2e2]">
-                                    <DeleteAlertSvg />
-                                </span>
-                                <ul class="mt-6 space-y-3 inline-block">
-                                    <li v-for="error in errors" :key="error" class="">
-                                        <span class="border-b font-medium border-alert-red">-{{ error }}</span>
-                                    </li>
-                                </ul>
-                            </div>
-                        </Modal>
-                    </transition>
-                </template>
 
                 <PageSeoSetting
                     v-if="activitySeo"

@@ -16,7 +16,7 @@ use App\Repositories\UserPageBlockRepository;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Facades\Gate;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
-
+use Illuminate\Support\Facades\Cache;
 class UserPageBlockService
 {
     public function __construct(
@@ -53,7 +53,7 @@ class UserPageBlockService
         $this->userPageBlockRepository->deleteAllByUserIdAndPageId($userId, $page->id);
 
         $pageLayouts = $page->userPageBlocks()->createMany($userBlockLayouts);
-
+        Cache::forget("meta_layout_settings_" . slug(userAgency('title')));
         // Returning the added layout to get the exact data of user block layouts which is created recently
         return $pageLayouts;
     }
@@ -66,7 +66,7 @@ class UserPageBlockService
         $userPageBlocks = $this->userPageBlockRepository->getPageBlocks($userId, $page->id);
 
         foreach ($userPageBlocks as $userPageBlock) {
-            $componentBuilder = $this->getComponentBuilder($userPageBlock->blockLayout->block->identifier, $userId);
+            $componentBuilder = $this->getComponentBuilder(data_get($userPageBlock, 'blockLayout.block.identifier'), $userId);
             if ($componentBuilder) {
                 $renderedHtml .= $componentBuilder->renderPage($userPageBlock);
             }

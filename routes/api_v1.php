@@ -66,9 +66,10 @@ Route::get('/timezones', [\App\Http\Controllers\CountryColtroller::class, 'getTi
 Route::post('/upload-file', [FileController::class, 'upload']);
 Route::post('/delete-file', [FileController::class, 'delete']);
 Route::get('/fetch-url', [FileController::class, 'authUser']);
+Route::post('/forgot-password', [AuthController::class, 'forgetPassword'])->name('user-forgot-password')->middleware('throttle:1,1');
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/purge-cache', [CacheController::class, 'purgeCache'])->middleware('throttle:1,60');;
+    Route::post('/purge-cache', [CacheController::class, 'purgeCache'])->middleware('throttle:1,60');
     Route::get('/user', [AuthController::class, 'authUser']);
     Route::get('/get-dashboard-records', [DashboardController::class, 'getRecords']);
     Route::get('/get-dashboard-bookings/{period}', [DashboardController::class, 'getDashboardBookingsRevenues']);
@@ -259,6 +260,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('delete-blog-page-image', [BlogPageController::class, 'deleteBlogPageImage'])->middleware('can:manage_pages');
     Route::post('blog-page/clone', [BlogPageController::class, 'clone'])->middleware('can:manage_pages');
     Route::post('blog-page/get-parent-data', [BlogPageController::class, 'getParentData'])->middleware('can:manage_pages');
+    Route::post('blog-page/get-custom-form', [BlogPageController::class, 'getCustomForm'])->middleware('can:manage_pages');
     Route::apiResource('/blog-pages', BlogPageController::class)->middleware('can:manage_pages');
 
 
@@ -313,6 +315,7 @@ Route::middleware('auth:sanctum')->group(function () {
         ->as('custom-forms.')
         ->group(function () {
             Route::get('/', 'index')->name('index');
+            Route::get('/email-detail/{agency_id}', 'emailDetail')->name('email_detail');
             Route::post('/', 'store')->name('store');
             Route::get('/{slug}', 'show')->name('show');
             Route::patch('/{slug}', 'update')->name('update');

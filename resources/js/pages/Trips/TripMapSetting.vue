@@ -20,7 +20,7 @@ const router = useRouter();
 const tripStore = useTripStore();
 const { generalTrip, tripCheckerStack, map } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
-const { onEvent, offEvent } = useEventBus();
+const { emitEvent, onEvent, offEvent } = useEventBus();
 
 interface validationErrorInterface {
     title: Array<string>;
@@ -101,7 +101,8 @@ const createMapSetting = async (payload:any): void => {
             checkIfTripExists(generalTrip.value.slug);
         }
         if(showToast){
-            toast.success("Saved successfully");
+            // toast.success("Saved successfully");
+            emitEvent('tripSavedEventHandler');
         }
     }catch (error) {
         apiResource.keepHit('tour-map-update',{timeout:0,state:false})

@@ -4,10 +4,14 @@ declare(strict_types=1);
 
 namespace App\Services\Form;
 
+use App\Enums\IntegrationType;
 use App\Http\Resources\Form\CustomFormResource;
 use App\Models\CustomForm;
+use App\Models\Feature;
+use App\Models\EmailIntegration;
 use App\Response\ApiResponse;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Support\Facades\Crypt;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Log;
 use Symfony\Component\HttpFoundation\Response;
@@ -18,7 +22,7 @@ class CustomFormService
     {
         try {
             $searchKey = request()->has('searchKey') ? request('searchKey') : '';
-            $forms = CustomForm::filterByUserAgency()->when($searchKey, function ($query) use ($searchKey) {
+            $forms     = CustomForm::filterByUserAgency()->when($searchKey, function ($query) use ($searchKey) {
                 return $query->where('title', 'like', '%' . $searchKey . '%');
             })->get(['title', 'slug', 'is_active']);
             return ApiResponse::success($forms, "Form data lists.", Response::HTTP_CREATED);
@@ -28,6 +32,7 @@ class CustomFormService
             return ApiResponse::error([], 'An error occurred while fetching form data.');
         }
     }
+
     public function show($slug): JsonResponse
     {
         try {
@@ -43,6 +48,7 @@ class CustomFormService
             return ApiResponse::error([], 'An error occurred while fetching form data.');
         }
     }
+
     public function store(array $data): JsonResponse
     {
         try {
@@ -58,6 +64,7 @@ class CustomFormService
             return ApiResponse::error([], 'An error occurred while saving form data.');
         }
     }
+
     public function update(array $data, $slug): JsonResponse
     {
         try {
@@ -79,6 +86,7 @@ class CustomFormService
             return ApiResponse::error([], 'An error occurred while saving form data.');
         }
     }
+
     public function clone($slug)
     {
         try {
@@ -86,9 +94,9 @@ class CustomFormService
             if ($form) {
                 $form = $form->toArray();
                 unset($form['id']);
-                $form['title'] = $form['title'] . ' (Copy)';
-                $form['slug'] = $form['slug'] . '-' . rand(1000, 9999);
-                $formCreated = CustomForm::create($form);
+                $form['title']  = $form['title'] . ' (Copy)';
+                $form['slug']   = $form['slug'] . '-' . rand(1000, 9999);
+                $formCreated    = CustomForm::create($form);
                 $form['fields'] = array_map(function ($field) {
                     unset($field['id'], $field['custom_form_id'], $field['updated_at'], $field['created_at']);
                     return $field;
@@ -105,6 +113,7 @@ class CustomFormService
             return ApiResponse::error([], 'An error occurred while saving form data.');
         }
     }
+
     public function destroy($slug)
     {
         try {
@@ -144,5 +153,73 @@ class CustomFormService
             Log::error($e->getMessage());
             return ApiResponse::error([], 'An error occurred while deleting form field.');
         }
+    }
+
+    public function decodeDescription($description, $agencyId = null, $renderForFrontend = false)
+    {
+        $description = json_decode($description);
+        if (!is_object($description) || empty((array)$description)) {
+            return $description;
+        }
+
+        $blocks              = collect(data_get($description, 'blocks'))->each(function ($block) use ($agencyId, $renderForFrontend) {
+            if ($block->type === "customForm") {
+                $customFormFields = $this->customFormFields("id", $block->data?->customFormId, $agencyId);
+                $siteKey          = null;
+                $recaptchaVersion = null;
+                if ($renderForFrontend) {
+                    $feature          = Feature::where('agency_id', $agencyId)->first();
+                    if ($feature){
+                        $siteKey          = $feature->is_reCaptcha_enabled ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
+                        $recaptchaVersion = $feature->is_reCaptcha_enabled ? json_decode($feature->reCaptcha_version)->value : null;
+                    }
+                }
+                $block->data->html = view("fields", compact('customFormFields', 'renderForFrontend', 'siteKey', 'recaptchaVersion'))->render();
+            }
+            return $block;
+        });
+        $description->blocks = $blocks;
+
+        return $description;
+    }
+
+    public function customFormFields($idColumn, $idValue, $agencyId = null)
+    {
+        $customFormFields = CustomForm::query()
+            ->join('custom_form_fields as cff', 'custom_forms.id', '=', 'cff.custom_form_id')
+            ->select("custom_forms.id", "cff.label", "cff.type", "cff.slug", "cff.options", "cff.placeholder", "cff.is_required")
+            ->where('agency_id', $agencyId ?? userAgency('id'))
+            ->where('cff.is_active', true)
+            ->where('custom_forms.' . $idColumn, $idValue)
+            ->get();
+
+        $customFormFields->map(function ($field) {
+            $field->options = $field->options ? json_decode($field->options) : [];
+            return $field;
+        });
+
+        return $customFormFields;
+    }
+
+    public function emailDetail($agencyId)
+    {
+        $details = [[
+            'label'  => 'notification@tripcart.com',
+            'id' => 'notification@tripcart.com',
+        ]];
+        $emailIntegration = EmailIntegration::query()
+            ->select(['id', 'sender_email'])
+            ->where('agency_id', $agencyId)
+            ->where('integration_type', IntegrationType::OTHER)
+            ->first();
+
+        if ($emailIntegration) {
+            $details[] = ([
+                'label'  => $emailIntegration->sender_email,
+                'id' => $emailIntegration->sender_email,
+            ]);
+        }
+
+        return ApiResponse::success($details, "Integration found");
     }
 }

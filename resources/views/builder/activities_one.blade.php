@@ -6,14 +6,18 @@
 
 <div class="m-[var(--section-spacing)] relative activity-section">
     <div class="container-1320 mx-auto">
-        <h2 class="text-center text-6xl">
-            {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value?$layout_settings[1]->value:"Most Popular Activities" }}
-        </h2>
-        <p
-            class="mt-2 md:mt-4 text-center lg:text-xl font-medium"
-        >
-            {{ $layout_settings && $layout_settings[2] && $layout_settings[2]->value?$layout_settings[2]->value:"Find and book a great experience." }}
-        </p>
+        @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
+            <h2 class="text-center text-6xl section-title">
+                {{ $layout_settings[1]->value }}
+            </h2>
+        @endif
+        @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
+            <p
+                class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description"
+            >
+                {{ $layout_settings[2]->value }}
+            </p>
+        @endif
     </div>
     <div
         class="container-1320 mx-auto grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-[22px] mt-8 md:mt-14"
@@ -21,7 +25,7 @@
         @foreach ($activities as $activity)
             <div
                 class="border border-base-30 rounded-[32px] p-6 shadow-[0_0_0_0px_#00000000] hover:shadow-[16px_32px_40px_0px_#00000014] transition-all duration-300 ease-in-out">
-                <figure>
+                <figure class="act-thumbnail">
                     @if ($activity->defaultImage)
                     <a href="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}" aria-label="link">
                         <img
@@ -33,11 +37,11 @@
 
                     </a>
                     @else
-                    <div   class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] w-[72px] h-[72px] object-cover  "></div>
+                    <div   class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] w-[72px] h-[72px] object-cover fallback-img "></div>
                     @endif
                 </figure>
                 <div class="pt-6">
-                    <h3 class="text-xl">
+                    <h3 class="text-xl act-title">
                         <a
                         aria-label="link"
                             class="hover:text-[rgb(var(--primary-color-100))]"
@@ -45,7 +49,7 @@
                         >{{ $activity->name }}
                         </a>
                     </h3>
-                    <p class="  mt-1">
+                    <p class="  mt-1 act-description">
                         {{ $activity->trips_count }} {{ $activity->trips_count>1?'tours':'tour' }}
                     </p>
                 </div>
@@ -53,8 +57,10 @@
         @endforeach
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
-        <x-button link="true" href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class="inline-block relative w-full overflow-hidden py-3.5 px-6">
-            {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:"View All Activites" }}
-        </x-button>
+        @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+            <x-button link="true" href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class="inline-block relative w-full overflow-hidden py-3.5 px-6 section-btn">
+                {{ $layout_settings[4]->value }}
+            </x-button>
+        @endif
     </div>
 </div>

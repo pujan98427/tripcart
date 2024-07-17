@@ -4,17 +4,28 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Enums\PageType;
 use App\Http\Controllers\Controller;
+use App\Http\Requests\Frontend\CustomFormRequest;
+use App\Http\Resources\Blog\PageResource;
 use App\Http\Resources\SeoMapper;
+use App\Mail\CustomForm;
+use App\Mail\CustomFormAdmin;
 use App\Models\Agency;
 use App\Models\BlogPage;
+use App\Models\CustomFormSetting;
+use App\Models\Feature;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
 use App\Models\Post;
+use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
 use App\Services\UserPageBlock\UserPageBlockService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
 
@@ -25,7 +36,7 @@ class PageController extends Controller
     public function __construct(private readonly UserPageBlockService $userPageBlockService)
     {
     }
-
+    
     public function index(Request $request): View|RedirectResponse
     {
         return $this->renderPage($request, PageType::HOME);
@@ -77,7 +88,7 @@ class PageController extends Controller
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
 
         $page = BlogPage::query()
-            ->with(["parent:id,slug,title"])
+            ->with(["seoSetting", "seoSocialSetting.galleries", "parent:id,slug,title"])
             ->whereSlug($slug)
             ->where('agency_id', $agency->id)
             ->wherePublished(true)
@@ -105,23 +116,39 @@ class PageController extends Controller
                 ];
             }
 
-            $description          = json_decode($page->description, true);
-            $page->blocks         = (is_array($description) && count($description)) ? $description["blocks"] : [];
+            $customFormIds = [];
+            if(!empty($description = json_decode($page->description, true))){
+                $formIds =  collect($description["blocks"])->where("type", "customForm")->map(function ($block) {
+                    return $block["data"]["customFormId"];
+                });
+                $customFormIds = $formIds->toArray();
+            }
+
+            $page->description    = json_encode(app(CustomFormService::class)->decodeDescription($page->description, \agency("id"), true));
             $page->featured_image = $page->galleries->count() ? GalleryService::getFullImagePathWithUser($page->galleries->first()->image, $agency->user_id) : null;
+            $seoMataHeaders       = [];
+            $seoMataHeader        = $page->seoSetting;
+            if ($seoMataHeader) {
+                $seoMataHeader->socialSettings = $page->seoSocialSetting;
+                $mapper                        = new SeoMapper();
+                $seoMataHeaders                = $mapper->toArray($seoMataHeader);
+            }
 
             return view(
                 'frontend.pages.show',
                 [
-                    'page'                => $page,
+                    'page'                => new PageResource($page, true),
+                    'customFormIds'       => $customFormIds,
                     'breadcrumbs'         => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
                     'site_url'            => $site_url,
                     'navigations'         => $agency->navigationMenuProvider(),
+                    'seoMataHeaders'      => $seoMataHeaders,
                 ]
             );
         } else {
             $post = Post::query()
-                ->with(["author", "postCategories:id,title,slug"])
+                ->with(["seoSetting", "seoSocialSetting.galleries", "author", "postCategories:id,title,slug"])
                 ->whereSlug($slug)
                 ->where('agency_id', $agency->id)
                 ->wherePublished(true)
@@ -197,5 +224,27 @@ class PageController extends Controller
                 ]
             );
         }
+    }
+
+    public function pageForm(CustomFormRequest $request)
+    {
+        $customFormSetting = CustomFormSetting::query()->where("custom_form_id", $request->custom_form_id)->first();
+        try {
+            $agency = agency();
+            $feature = Feature::where('agency_id', $agency->id)->first();
+            if($feature->is_reCaptcha_enabled) {
+                $secretKey = Crypt::decryptString($feature->reCaptcha_secret_key);
+                $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+                    'secret' => $secretKey,
+                    'response' => $request['g-recaptcha-response'],
+                ]);
+            }
+
+            Mail::to($request["email"])->queue(new CustomForm($customFormSetting, $request->all()));
+            Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting, $request->all()));
+        } catch (\Exception $exception) {
+            Log::channel('mail')->error($exception);
+        }
+        return back()->with('message', $customFormSetting->confirmation_message ?? "Submitted Successfully!");
     }
 }

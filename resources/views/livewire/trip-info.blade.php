@@ -1,9 +1,9 @@
 <link rel="stylesheet" href="{{ asset('css/all.min.css') }}" />
 <div
-    class="bg-base-10 border  border-[rgb(var(--base-color-30))] py-6 px-6  lg:px-8 lg:py-10 rounded-3xl grid grid-cols-2 md:grid-cols-3 gap-10 mt-8">
+    class="bg-base-10 trip-info border  border-[rgb(var(--base-color-30))] py-6 px-6  lg:px-8 lg:py-10 rounded-3xl grid grid-cols-2 md:grid-cols-3 gap-10 mt-8">
     @foreach($tripInfos as $tripInfo)
     @if ($tripInfo['value'])
-    <div class="flex gap-3 flex-[1_0_30%]">
+    <div class="flex gap-3 tripInfo-item flex-[1_0_30%]">
         <div class="text-[rgb(var(--base-color-40))]">
             @if ($tripInfo['name']=='Difficulty')
             @switch($tripInfo['icon'])
@@ -26,9 +26,9 @@
             @endif
         </div>
         <div class="">
-            <p class="text-[rgb(var(--base-color-50))] text-sm">{{$tripInfo['name']}}</p>
+            <p class="text-[rgb(var(--base-color-50))] text-sm title">{{$tripInfo['name']}}</p>
             @if (is_array($tripInfo['value']))
-            <span class="text-[rgb(var(--base-color-100))] block font-semibold mt-0.5">
+            <span class="text-[rgb(var(--base-color-100))] block font-semibold mt-0.5 value">
                 @foreach ($tripInfo['value'] as $index=>$item)
                 @if ($tripInfo['name']=='Destination' || $tripInfo['name']=='Activities')
                     <a class="hover:text-[rgb(var(--primary-color-100))] inline-block outline-none" href="{{ $tripInfo['link'][$index] }}">{{$item}}</a>
@@ -46,7 +46,7 @@
                
             </span>
             @else
-            <p class="text-[rgb(var(--base-color-100))] font-semibold mt-0.5 {{$tripInfo['name']=='Difficulty' ? 'inline-flex gap-1 items-center' : ''}}">{{$tripInfo['value']}}
+            <p class="text-[rgb(var(--base-color-100))] font-semibold mt-0.5 value {{$tripInfo['name']=='Difficulty' ? 'inline-flex gap-1 items-center' : ''}}">{{$tripInfo['value']}}
                   @if ($tripInfo['name']=='Difficulty' && $tripInfo['tooltip'])
                 <span class="cursor-pointer text-[rgb(var(--base-color-50))] group relative">
                     <x-svgs.TooltipSvg />

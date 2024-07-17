@@ -152,8 +152,8 @@ async function downloadInvoice(id, number, date, index) {
                             <span
                                 class="inline-flex items-center text-xs gap-1 font-medium px-3 py-0.5 rounded-2xl capitalize"
                                 :class="
-                                    invoice.status 
-                                        ? ' bg-[#E6F5EE] text-alert-green' 
+                                    invoice.status
+                                        ? ' bg-[#E6F5EE] text-alert-green'
                                         : 'text-alert-red bg-[#E6F5EE]'
                                 "
                             >
@@ -199,10 +199,10 @@ async function downloadInvoice(id, number, date, index) {
                                 <span  class="text-base-100 w-5 h-5 inline-block"  v-if="downloadButtonIndex === index">
                                     <SpinnerSvg
                                 class="animate-spin"
-                                       
+
                                     />
                                 </span>
-                               
+
                                     <span v-else>
                                         <DownloadSvg />
                                         <span
@@ -229,7 +229,7 @@ async function downloadInvoice(id, number, date, index) {
         <!--invoice download   -->
         <ModalInvoice
             v-if="invoiceModal"
-            :invoiceId="invoiceId"
+            :invoice-id="invoiceId"
             @close="invoiceModal = false"
         />
     </div>

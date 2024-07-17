@@ -19,7 +19,7 @@ import List from "@editorjs/list";
 
 const toast = createToaster();
 const router = useRouter();
-const { onEvent, offEvent } = useEventBus();
+const { emitEvent, onEvent, offEvent } = useEventBus();
 const tripStore = useTripStore();
 const apiResource = apiResourceStatus();
 const { generalTrip,tripCheckerStack, includesExcludes } = storeToRefs(tripStore);
@@ -70,7 +70,8 @@ const createIncludeExcludes = async (payload:any): void => {
             checkIfTripExists(generalTrip.value.slug);
         }
         if (showToast) {
-            toast.success("Saved successfully");
+            // toast.success("Saved successfully");
+            emitEvent('tripSavedEventHandler');
         }
     } catch (error) {
         apiResource.keepHit('tour-includes-update',{timeout:0,state:false})
@@ -173,6 +174,7 @@ onUnmounted(() => {
                                     default-block="unorderedList"
                                     :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
                                 />
+                                
                             </div>
                             <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.includes_list"/> -->
                             <ValidationError
@@ -249,6 +251,7 @@ onUnmounted(() => {
 </template>
 
 <style>
+.include-exclude .ce-toolbar__settings-btn,
 .include-exclude .ce-toolbar__plus{
     display: none;
 }

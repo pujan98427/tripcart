@@ -1,6 +1,6 @@
 <div>
     @if ($recommendations)
-        <div class="flex items-center gap-4 {{$classes}}">
+        <div class="flex items-center gap-4 recommendations {{$classes}}">
             @foreach ($recommendations as $recommendation)
                 <figure class="{{ $imageSize }}">
                     <a href="{{ $recommendation[2]->value?$recommendation[2]->value:'#' }}" target="_blank" aria-label="{{ $recommendation[1]->value }}">

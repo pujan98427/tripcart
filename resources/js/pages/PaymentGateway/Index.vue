@@ -23,6 +23,8 @@ import {
 } from "@/services/payment";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import { useGatewayStore } from "@/store/paymentGateway";
+import Editor from "@/components/Editor.vue";
+import List from "@editorjs/list";
 const useGateway = useGatewayStore();
 const { gateway, gatewayModal } = storeToRefs(useGateway);
 
@@ -151,6 +153,10 @@ const saveGateway = async () => {
     toast.success(response.data?.message);
     useGateway.gatewayReset();
 };
+
+const emits = defineEmits<{
+    (event: "saved", menu: string);
+}>();
 </script>
 
 <template>
@@ -163,7 +169,7 @@ const saveGateway = async () => {
                     <div class="flex justify-between items-center mb-6 ">
                         <!-- <h1 class="text-3xl">{{ currentIntegration.label }}</h1> -->
                         <h1 class="text-3xl">Payment Gateways</h1>
-                        <SearchField class="max-w-[320px]" />
+                        <!-- <SearchField class="max-w-[320px]" /> -->
                     </div>
                     <div class="border-b border-base-20">
                         <nav aria-label="Tabs" class="-mb-px flex space-x-5">
@@ -363,9 +369,24 @@ const saveGateway = async () => {
                 <div class="border-b border-base-30 my-6"></div>
                 <form class="space-y-6" @submit.prevent="saveGateway">
                     <!-- field -->
-                    <div v-if="gateway.name =='Bank Transfer'">
-                        <textarea v-model="gateway.credential_fields[0].credential" v-autoResize rows="2" class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded-lg shadow-1 py-2.5 px-4" placeholder="Your bank details here..."></textarea>
-                    </div>
+                    <template v-if="gateway.name =='Bank Transfer'">
+                    
+                        <!-- <textarea v-model="gateway.credential_fields[0].credential" v-autoResize rows="2" class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded-lg shadow-1 py-2.5 px-4" placeholder="Your bank details here..."></textarea> -->
+                        <div class="bank-payment">
+                            <Editor
+                                :note="gateway.credential_fields[0].credential"
+                                @saveNote="
+                                    (data) =>
+                                        (gateway.credential_fields[0].credential =
+                                            data)
+                                "
+                                :autofocus="true"
+                                default-block="unorderedList"
+                                :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
+                            />
+
+                        </div>
+                    </template>
                     <div v-for="( credential, credentialIndex) in gateway.credential_fields"
                          v-else
                         class="flex flex-col tablet-md:flex-row gap-4"
@@ -426,3 +447,9 @@ const saveGateway = async () => {
         </main>
     </Layout>
 </template>
+<style>
+.bank-payment .ce-toolbar__settings-btn,
+.bank-payment .ce-toolbar__plus{
+    display: none;
+}
+</style>

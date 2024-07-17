@@ -4,22 +4,22 @@
     </style>
 @endif
 
-<div id="userBlockLayout-{{ $componentIndex }}" class="mt-10 md:mt-24">
-    <h2 class="text-center text-6xl">
-        {{ $layout_settings && $layout_settings[0] && $layout_settings[0]->value ? $layout_settings[0]->value : "Latest Articles" }}
-    </h2>
-    <p
-        class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]"
-    >
-        {{ $layout_settings && $layout_settings[1] && $layout_settings[1]->value ? $layout_settings[1]->value : "" }}
-    </p>
+<div id="userBlockLayout-{{ $componentIndex }}" class="mt-10 md:mt-24 blog-section">
+    @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
+        <h2 class="text-center text-6xl section-title">
+            {{ $layout_settings[0]->value }}
+        </h2>
+    @endif
+    @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
+        <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))] section-description">{{ $layout_settings[1]->value }}</p>
+    @endif
     <div
         class="container-1320 mx-auto grid md:grid-cols-2 gap-5 md:gap-8 lg:gap-14 mt-8 md:mt-14"
     >
         @if ($posts->count() > 0)
             <div class="">
                 <div class=" ">
-                    <figure class="relative">
+                    <figure class="relative blog-thumbnail">
                         @if ($posts->first()->featured_image)
                             <img
                                 src="{{ $posts->first()->featured_image }}"
@@ -28,11 +28,11 @@
                             />
                         @else
                             <div
-                                class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video"
+                                class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video fallback-img"
                             ></div>
                         @endif
                         <div class="absolute top-6 left-6">
-                            <span class="inline-flex items-center gap-2">
+                            <div class="flex items-center flex-wrap gap-2 category-list">
                                 @foreach ($posts->first()->postCategories as $category)
                                     <a
                                         href="{{ route("category.index", ["slug" => $category->slug]) }}/"  aria-label="link"
@@ -41,7 +41,7 @@
                                         {{ $category->title }}
                                     </a>
                                 @endforeach
-                            </span>
+                            </div>
                         </div>
                     </figure>
                     <div class="pt-6 px-6">
@@ -82,7 +82,7 @@
                         </figure>
                         <div class="px-6 flex-1">
                             <div class="inline-flex items-center gap-6">
-                                <span class="inline-flex items-center gap-2">
+                                <div class="flex items-center flex-wrap gap-2 category-list">
                                     @foreach ($post->postCategories as $category)
                                         <a
                                             href="{{ route("category.index", ["slug" => $category->slug]) }}/"   aria-label="link"
@@ -91,9 +91,9 @@
                                             {{ $category->title }}
                                         </a>
                                     @endforeach
-                                </span>
+                                </div>
                             </div>
-                            <h2 class="text-xl mt-3">
+                            <h2 class="text-xl mt-3 blog-title">
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug]) }}/"   aria-label="link"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
@@ -108,8 +108,10 @@
         </div>
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
-        <x-button link="true" href='{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:"/$seoPostSlug/" }}' outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class="inline-block relative w-full overflow-hidden py-3.5 px-6">
-            {{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value?$layout_settings[4]->value:"View All Articles" }}
-        </x-button>
+        @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+            <x-button link="true" href='{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:"/$seoPostSlug/" }}' outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class="inline-block relative w-full overflow-hidden py-3.5 px-6 section-btn">
+                {{ $layout_settings[4]->value }}
+            </x-button>
+        @endif
     </div>
 </div>

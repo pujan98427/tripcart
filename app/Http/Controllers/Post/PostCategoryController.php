@@ -22,9 +22,7 @@ use Symfony\Component\HttpFoundation\Response;
 
 class PostCategoryController extends Controller
 {
-    public function __construct(
-        private readonly DestinationRepository $destinationRepository,
-    )
+    public function __construct(private readonly DestinationRepository $destinationRepository,)
     {
     }
 
@@ -36,11 +34,6 @@ class PostCategoryController extends Controller
     public function store(PostCategoryRequest $request): JsonResponse
     {
         $validatedData = $request->validated();
-        if (!$request->filled('slug')) {
-            $validatedData['slug'] = Str::slugify(PostCategory::class, $validatedData['title']);
-        }
-
-//        $validatedData['slug'] = Str::slugify(PostCategory::class, $validatedData['title']);
         $validatedData["user_id"] = auth()->id();
         $validatedData["agency_id"] = userAgency('id');
         $postCategory = PostCategory::create($validatedData);
@@ -72,17 +65,6 @@ class PostCategoryController extends Controller
     {
         $validatedData = $request->validated();
         $postCategory = PostCategory::whereSlug($slug)->where('agency_id', userAgency('id'))->first();
-
-        if ($postCategory->title != $validatedData['title']) {
-            $validatedData['slug'] = Str::slugify(PostCategory::class, $validatedData['title']);
-        }
-
-        $validatedData['parent_id'] = null;
-
-        if ($request->filled('parent_id')) {
-            $parentCategory = PostCategory::where('title', $request->parent_id)->where('agency_id', userAgency('id'))->first();
-            $validatedData['parent_id'] = $parentCategory->id;
-        }
 
         if ($request->has('previous_image_id')) {
             GalleryService::removeGalleryAssociations($request->previous_image_id, $postCategory->id, PostCategory::class);

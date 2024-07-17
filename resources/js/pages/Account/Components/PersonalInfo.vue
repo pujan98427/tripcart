@@ -98,7 +98,7 @@ const confirmDelete = async () => {
         const response  = await store.dispatchDeleteAgencyProfile(formData)
         if (response){
             toast.success(response.data.message);
-            window.location.href = '/';
+            window.location.reload();
         }
     }catch (error) {
         toast.error(error.response.data.message);
@@ -259,7 +259,7 @@ onMounted(() => {
                         <ValidationError v-if="validationErrors.facebook_link" :errors="validationErrors.facebook_link" />
                     </div>
                     <div class="">
-                        <label for="trip" class="text-sm font-medium text-base-90">Linkedin</label>
+                        <label for="trip" class="text-sm font-medium text-base-90">LinkedIn</label>
                         <Input v-model="profile.linkedin_link" type="url" class="mt-1.5" placeholder="Paste link here..." />
                         <ValidationError v-if="validationErrors.linkedin_link" :errors="validationErrors.linkedin_link" />
                     </div>

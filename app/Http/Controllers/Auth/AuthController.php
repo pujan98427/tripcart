@@ -28,11 +28,15 @@ use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Password;
 use App\Http\Controllers\Controller;
 use App\Models\SequenceEntry;
+use App\Notifications\PasswordResetRequestNotification;
+use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
 {
@@ -120,8 +124,6 @@ class AuthController extends Controller
         ]);
         $authUser = auth()->user();
         $agency = $authUser->agency;
-        // Check if the user is a socialite user
-        $oauthProvider = OAuthProvider::where('user_id', $authUser->id)->first();
 
         if ($authUser->getUserType() != UserType::TRAVELADMIN->value) {
             return ApiResponse::error([], 'Unauthorized Action.', 403);
@@ -129,25 +131,32 @@ class AuthController extends Controller
         DB::beginTransaction();
         try {
             if (strtolower($request->security_key) === strtolower($agency->title)) {
-                //delete account
-                $agency->delete();
-                $oauthProvider ? $oauthProvider->delete() : '';
-                $user = User::findOrFail($authUser->id);
-                $user->delete();
-                $request->session()->flush();
-                /*
-                 * Send agency site deleted email to admin
-                 */
-                $feedBackUrl = config('travel-sass.feedback_url');
-                $user->notify(new AgencyDeletedNotification($feedBackUrl));
+            /*
+             * Delete agency and oAuth provider
+             */
+            $agency->delete();
 
-                DB::commit();
-                return ApiResponse::success([], 'Account deleted successfully.', 200);
+            /*
+             * Send agency site deleted email to admin
+             */
+            $feedBackUrl = config('travel-sass.feedback_url');
+            $admin = User::find($agency->user_id);
+            $admin->notify(new AgencyDeletedNotification($feedBackUrl));
+
+            /*
+            * Delete user
+            */
+            User::where('agency_id', $agency->id)->delete();
+            $request->session()->flush();
+
+            DB::commit();
+            return ApiResponse::success([], 'Account deleted successfully.', 200);
             }
             return ApiResponse::error([], 'Security text mismatch.', 422);
         } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();
-            return ApiResponse::error([], $exception->getMessage(), 200);
+            Log::error($exception->getMessage());
+            return ApiResponse::error([], "Error while deleting your account.", 500);
         }
     }
 
@@ -155,7 +164,8 @@ class AuthController extends Controller
     {
         try {
             $authUser = auth()->user();
-            $agencyData = $authUser->agency;
+//            load agency with user relation and select only id and email
+            $agencyData = $authUser->agency->load('user:id,first_name,last_name,email');
             if (!blank($agencyData)) {
                 $agency = new AgencyResource($agencyData);
                 return ApiResponse::successObject($agency, 'success', 200);
@@ -501,6 +511,27 @@ class AuthController extends Controller
         }
         catch (ModelNotFoundException|\Exception $exception){
             return ApiResponse::error([], $exception->getMessage(), 200);
+        }
+    }
+
+    public function forgetPassword(Request $request){
+        $request->validate([
+            'email' => 'required|email'
+        ]);
+
+        $user = User::where('email', $request->email)->first();
+        if ($user) {
+            $token = Password::getRepository()->create($user);
+            $url = route('password.reset', $token);
+            $reset = new PasswordReset();
+            $reset->email = $user->email;
+            $reset->token = $token;
+            $reset->save();
+            $user->notify(new PasswordResetRequestNotification('support@tripcart.com', $url));
+        }else {
+            $validator = Validator::make([], []);
+            $validator->errors()->add('email', "We can't find a user with that email address.");
+            return throw new ValidationException($validator);
         }
     }
 }

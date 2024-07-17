@@ -6,7 +6,6 @@ import Header from "@/components/Header.vue";
 import MultiDelete from "@/components/MultiDelete.vue";
 import Pagination from "@/components/Pagination.vue";
 import TableLoader from "@/components/TableLoader.vue";
-import EditorjsRender from "@/editorjs/EditorjsRender.vue";
 import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
@@ -32,17 +31,26 @@ import RankSvg from "@/svgs/RankSvg.vue";
 import SearchField from "@/components/SearchField.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import { getAllActivities } from "@/services/activity";
-import EyeSvg from "@/svgs/EyeSvg.vue";
+import PreviewSvg from "@/svgs/PreviewSvg.vue";
 
 const toast = createToaster();
-const activities = ref<Array<any>>([]);
 const router = useRouter();
+const accountStore = useAccountStore();
+const authStore = useAuthStore();
+
+const activities = ref<Array<any>>([]);
 const loading = ref(true);
 const fetchedSeoData = ref(false);
 const show_delete_modal = ref(false);
 const deleteSlug = ref("");
-const accountStore = useAccountStore();
-const authStore = useAuthStore();
+const isAllSelected = ref(false);
+const checkedActivities = ref([]);
+let seoSocialType = ref(null);
+const selectedImage = ref(null);
+const activitySeo = ref(false);
+let seoSelectedImage = ref({ facebook: null, twitter: null });
+const showActivitySetting = ref(false);
+const seoImage = ref(null);
 
 onMounted(() => {
   fetchSeo();
@@ -137,10 +145,6 @@ function paginationData(pagination_param, page_no) {
 /*
     Bulk Delete Action
  */
-const isAllSelected = ref(false);
-
-const checkedActivities = ref([]);
-
 const toggleDeleteModal = (slug: string): void => {
     show_delete_modal.value = !show_delete_modal.value;
     deleteSlug.value = slug;
@@ -244,11 +248,6 @@ const galleryFormData = ref<galleryFormDataInterface>({
     created_at: "",
 });
 
-let seoSocialType = ref(null);
-const selectedImage = ref(null);
-const activitySeo = ref(false);
-let seoSelectedImage = ref({ facebook: null, twitter: null });
-
 function toggleSeoModal() {
     activitySeo.value = !activitySeo.value;
 }
@@ -258,8 +257,6 @@ function closeSeoModal() {
     activitySeo.value = false;
     seoSocialType = null;
 }
-
-const seoImage = ref(null);
 
 function toggleSeoImageDialog(socialType) {
     seoImage.value.openDialog(socialType);
@@ -278,8 +275,6 @@ function selectThisImage(image: Image, socialType = null) {
         galleryFormData.value = <Image>{};
     }
 }
-
-const showActivitySetting = ref(false);
 
 interface ValidationErrorsInterface {
     title: Array<string>;
@@ -312,10 +307,6 @@ function saveSetting() {
             validationErrors.value = error.response.data.errors;
         });
 }
-
-const saveNote = (note) => {
-    seoData.value.detail_description = note;
-};
 </script>
 
 <template>
@@ -412,12 +403,12 @@ const saveNote = (note) => {
                                             Description
                                         </th>
 
-                                      
+
 
                                         <th
                                             class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
                                         >
-                                            Trip
+                                            Tours
                                         </th>
                                         <th
                                             class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
@@ -509,24 +500,11 @@ const saveNote = (note) => {
 
                                             <td class="px-6 py-4 text-sm text-base-70 w-[200px] md:w-[400px]" >
                                                 <span class="line-clamp-2">
-                                                    <editorjs-render
-                                                        v-if="
-                                                            activity.description &&
-                                                            activity.description
-                                                                .blocks &&
-                                                            activity.description
-                                                                .blocks.length >
-                                                                0
-                                                        "
-                                                        :blocks="[
-                                                            activity.description
-                                                                .blocks[0],
-                                                        ]"
-                                                    />
+                                                    {{ activity.description }}
                                                 </span>
                                             </td>
 
-                                           
+
 
                                             <td
                                                 class="px-6 py-4 text-sm text-center w-[100px]"
@@ -542,11 +520,11 @@ const saveNote = (note) => {
                                             >
                                                 <span class="space-x-4">
                                                     <a
-                                                    :href="`${authStore.user.agency_domain}/${seoData.activity ?? ''}/${activity.slug}`"
+                                                    :href="`${authStore.user.agency_domain}/${seoData.activity ?? ''}/${activity.slug}/`"
                                                     target="_blank"
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
                                                   >
-                                                        <EyeSvg />
+                                                        <PreviewSvg />
                                                         <span
                                                           class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                         >
