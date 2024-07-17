@@ -75,6 +75,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
 
 const destinationFormData = ref<createDestinationInterface>({
     name: "",
+    slug: "",
     parent_id: "",
 });
 
@@ -84,6 +85,7 @@ const destinationValidationErrors = ref<destinationValidationErrorsInterface>({
 
 const activityFormData = ref<createActivityInterface>({
     name: "",
+    slug: "",
 });
 
 const activityValidationErrors = ref<activityValidationErrorsInterface>({
@@ -126,6 +128,7 @@ onMounted(async () => {
 
 interface createDestinationInterface {
     name?: string;
+    slug?: string;
     parent_id?: string | number | null;
 }
 
@@ -135,6 +138,7 @@ interface destinationValidationErrorsInterface {
 
 interface createActivityInterface {
     name?: string;
+    slug?: string;
 }
 
 interface activityValidationErrorsInterface {
@@ -356,6 +360,7 @@ const debouncedSlugGenerator = useDebounceFn(
         if (tripStore.isInitialTrip) {
             generalTrip.value.slug = generateSlug(generalTrip.value.name);
         }
+        destinationFormData.value.slug = generateSlug(destinationFormData.value.name);
         activityFormData.value.slug = generateSlug(activityFormData.value.name);
     },
     500,
@@ -410,8 +415,8 @@ const createDestination = async (): void => {
     try{
         const form = new FormData();
         form.append("name", destinationFormData.value.name);
-        form.append("parent_id", destinationFormData.value.parent_id.label ?? "");
-
+        form.append("parent_id", destinationFormData.value.parent_id?.id ?? "");
+        form.append("slug", destinationFormData.value.slug ?? "");
         const response = await saveDestination(form);
         newDestinationModal.value = false;
         destinationFormData.value = {

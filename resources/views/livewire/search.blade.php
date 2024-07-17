@@ -124,7 +124,7 @@
                                         </div>
                                         <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold  slider-info  ">
                                             <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
-                                            <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
+{{--                                            <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>--}}
                                         </div>
                                     </div>
                                 </div>
@@ -145,7 +145,8 @@
                                     <div class="pr-[18px] pl-[7px]">
                                         <div class="priceSlider" wire:ignore></div>
                                     </div>
-                                    <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold   ">
+                                    <?php $minPrice = $minPrice ?? 0;  $maxPrice = $maxPrice ?? 0;?>
+                                    <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold">
                                         <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[0] : $minPrice }}</span>
                                         <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterPrices ? (int)$filterPrices[1] : $maxPrice }}</span>
 
@@ -364,7 +365,7 @@
                                     <span>
                                         <x-svgs.FilterSvg />
                                     </span>
-                                    <span class="hidden sm:block">Filter</span> 
+                                    <span class="hidden sm:block">Filter</span>
                                 </button>
                                 <div
                                     class="pointer-events-none fixed mobile-filter-content inset-y-0 right-0 flex max-w-full z-[99999] transition-all ease-in-out duration-300 translate-x-full ">
