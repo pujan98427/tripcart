@@ -15,7 +15,7 @@ use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 
 if (!function_exists('encode')) {
-    function encode($data='')
+    function encode($data = '')
     {
         $key = config('travel-sass.encryption.key'); // Replace with your actual secret key
         $iv = config('travel-sass.encryption.iv'); // Replace with a fixed IV (16 bytes for AES-256-CBC)
@@ -30,7 +30,7 @@ if (!function_exists('encode')) {
 }
 
 if (!function_exists('decode')) {
-    function decode($data='')
+    function decode($data = '')
     {
         $data = str_replace('_', '/', $data);
         $data = str_replace('-', '+', $data);
@@ -77,26 +77,29 @@ if (!function_exists('storageOrigin')) {
 if (!function_exists('layoutSettings')) {
     function layoutSettings()
     {
-        $results = collect(DB::select("
-            SELECT 
-                JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings
-            FROM 
-                swe_user_page_blocks
-            WHERE 
-                
-                JSON_SEARCH(settings, 'one', 'site_logo') IS NOT NULL
-                OR JSON_SEARCH(settings, 'one', 'site_favicon') IS NOT NULL
-                OR JSON_SEARCH(settings, 'one', 'site_title') IS NOT NULL
-                OR JSON_SEARCH(settings, 'one', 'site_phone') IS NOT NULL
-                OR JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL
-                limit 1
-        "))->first();
-        if (!$results || !$results->layout_settings) {
+        $results = DB::table('user_page_blocks')
+            ->where('agency_id', agency('id'))
+            ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
+            ->where(function ($query) {
+                $query->whereRaw("JSON_SEARCH(settings, 'one', 'site_logo') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_favicon') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_title') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_phone') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL");
+            })
+            ->first();
+
+        // Checking if results exist and contain layout settings
+        if (!$results || empty($results->layout_settings)) {
             return [];
         }
+
+        // Parsing and filtering relevant layout settings
         $layoutSettings = collect(json_decode($results->layout_settings)[0])
             ->whereIn('name', ['site_logo', 'site_favicon', 'site_title', 'site_phone', 'header_social_network']);
-        $layoutSettingMapper =  new layoutSettingMapper($layoutSettings);
+
+        // Mapping layout settings using a mapper class
+        $layoutSettingMapper = new LayoutSettingMapper($layoutSettings);
         return $layoutSettingMapper->toArray();
     }
 }
