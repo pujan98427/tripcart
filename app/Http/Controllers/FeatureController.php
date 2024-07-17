@@ -6,6 +6,7 @@ use App\Http\Requests\FeatureRequest;
 use App\Http\Resources\FeatureResource;
 use App\Models\Agency;
 use App\Models\Feature;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Crypt;
 use App\Response\ApiResponse;
 use Illuminate\Http\Request;
@@ -118,6 +119,8 @@ class FeatureController extends Controller
             ]);
         }
 
+        Cache::forget('customHeaders_'.$agency->id);
+
         return ApiResponse::success([], "Saved Successfully");
     }
 
@@ -150,6 +153,7 @@ class FeatureController extends Controller
         } else{
             return ApiResponse::error([], "Section not found");
         }
+        Cache::forget('customHeaders_'.$agency->id);
 
         return ApiResponse::success([], "Status updated successfully");
     }
