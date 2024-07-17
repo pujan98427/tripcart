@@ -33,14 +33,14 @@ const defaultLayoutSettings = ref([
         type: "text",
         name: "title",
         text: "Title",
-        value: null,
+        value: "Our Tour Packages",
         classes: "my-2",
     },
     {
         type: "description",
         name: "description",
         text: "Description",
-        value: null,
+        value: "Keep calm and travel",
         classes: "border-b my-4",
     },
     {
@@ -64,7 +64,7 @@ const defaultLayoutSettings = ref([
         type: "text",
         name: "button_label",
         text: "Button Label",
-        value: null,
+        value: "View All Packages",
         classes: "my-2",
     },
     {
