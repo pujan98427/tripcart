@@ -350,4 +350,10 @@ const computeIcon = (label): void => {
 .slide-up-move {
     transition: transform 0.5s ease-out;
 }
+
+ #app {
+     min-height: 100%;
+     height: 100%;
+ }
+
 </style>
