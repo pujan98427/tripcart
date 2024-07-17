@@ -9,15 +9,17 @@ import ValidationError from "@/components/ValidationError.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { createToaster } from "@/toast";
-import { onMounted, ref } from "vue";
+import { onMounted, ref,onBeforeUnmount } from "vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+
 import {
     deleteTripInformation,
     getTripInfo,
     saveTripInfo,
 } from "@/services/trip";
+
 
 const toast = createToaster();
 const tripinfos = ref<TripInfoInterface>({});
@@ -38,6 +40,7 @@ interface TripInfoInterface {
 }
 onMounted(() => {
     fetchTripInfos();
+   
 });
 
 const fetchTripInfos = async (): void => {
@@ -263,4 +266,9 @@ function errorMessage(index: number, field: string): Array<string | null> {
         </section>
     </main>
 </template>
-
+<style >
+ #app {
+     min-height: 100%;
+     height: 100%;
+ }
+</style>
