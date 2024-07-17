@@ -218,14 +218,6 @@ onMounted(() => {
     getSetting();
 });
 
-const emits = defineEmits(["updateButtonSettings"]);
-
-watch(buttonSettings, (updatedData) => {
-    if (updatedData) {
-        emits("updateButtonSettings", buttonSettings.value);
-    }
-});
-
 async function getSetting() {
     try {
         const response = await fetchGlobalSettings();

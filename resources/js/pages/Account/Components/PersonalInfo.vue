@@ -259,7 +259,7 @@ onMounted(() => {
                         <ValidationError v-if="validationErrors.facebook_link" :errors="validationErrors.facebook_link" />
                     </div>
                     <div class="">
-                        <label for="trip" class="text-sm font-medium text-base-90">Linkedin</label>
+                        <label for="trip" class="text-sm font-medium text-base-90">LinkedIn</label>
                         <Input v-model="profile.linkedin_link" type="url" class="mt-1.5" placeholder="Paste link here..." />
                         <ValidationError v-if="validationErrors.linkedin_link" :errors="validationErrors.linkedin_link" />
                     </div>
