@@ -1,11 +1,14 @@
 <?php
 
 use App\Http\Resources\AgencySubscriptionResource;
+use App\Http\Resources\layoutSettingMapper;
 use App\Models\Agency;
 use App\Models\AgencySubscription;
 use App\Models\GatewayMethod;
 use App\Models\User;
+use App\Models\UserPageBlock;
 use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Laravel\Cashier\Cashier;
@@ -68,6 +71,36 @@ if (!function_exists('storageOrigin')) {
         }
     }
 }
+
+
+
+if (!function_exists('layoutSettings')) {
+    function layoutSettings()
+    {
+        $results = collect(DB::select("
+            SELECT 
+                JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings
+            FROM 
+                swe_user_page_blocks
+            WHERE 
+                
+                JSON_SEARCH(settings, 'one', 'site_logo') IS NOT NULL
+                OR JSON_SEARCH(settings, 'one', 'site_favicon') IS NOT NULL
+                OR JSON_SEARCH(settings, 'one', 'site_title') IS NOT NULL
+                OR JSON_SEARCH(settings, 'one', 'site_phone') IS NOT NULL
+                OR JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL
+                limit 1
+        "))->first();
+        if (!$results || !$results->layout_settings) {
+            return [];
+        }
+        $layoutSettings = collect(json_decode($results->layout_settings)[0])
+            ->whereIn('name', ['site_logo', 'site_favicon', 'site_title', 'site_phone', 'header_social_network']);
+        $layoutSettingMapper =  new layoutSettingMapper($layoutSettings);
+        return $layoutSettingMapper->toArray();
+    }
+}
+
 
 if (!function_exists('userAgencyUsages')) {
     function userAgencyUsages($userID = '')
