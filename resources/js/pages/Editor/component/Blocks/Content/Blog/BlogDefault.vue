@@ -36,10 +36,10 @@ const defaultLayoutSettings = ref([
         classes: "my-2",
     },
     {
-        type: "url",
+        type: "text",
         name: "button_label",
         text: "Button Label",
-        value: null,
+        value: "View All Articles",
         classes: "my-2",
     },
     {
