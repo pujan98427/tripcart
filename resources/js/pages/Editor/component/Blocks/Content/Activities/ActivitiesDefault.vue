@@ -146,12 +146,18 @@ const getActivitiesData = async () => {
         >
             <template v-if="showDummyData">
                 <div
-                    v-for="index in 6"
+                    v-for="(item,index) in 6"
                     :key="index"
-                    class="text-center basis-[200px] shrink-0"
+                    class="text-center basis-[196px] shrink-0"
                 >
                     <figure class="pt-[139%] relative">
-                        <div class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  w-full h-full fallback-img"></div>
+                        <!-- <div class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  w-full h-full fallback-img"></div> -->
+
+                        <img
+                            :src="`/images/blocks/activities/activities-${index}.jpg`"
+                            alt="activity fallback image"
+                            class="absolute top-0 left-0 rounded-[150px]"
+                        />
                     </figure>
                     <div class="pt-6">
                         <h3 class="text-2xl act-title">
@@ -181,7 +187,12 @@ const getActivitiesData = async () => {
                             class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
 
                         />
-                        <div v-else class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  w-full h-full fallback-img"></div>
+                        <img v-else
+                            :src="`/images/blocks/activities/activities-${index}.jpg`"
+                            alt="destination fallback image"
+                            class="absolute top-0 left-0 rounded-[150px]"
+                        />
+                        <!-- <div v-else class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  w-full h-full fallback-img"></div> -->
                     </figure>
                     <div class="pt-6">
                         <h3 class="text-2xl act-title">

@@ -63,9 +63,12 @@
                         alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
                     />
                 @else
-                    <div
-                        class="bg-[rgba(var(--primary-color-100),0.2)] md:h-[450px] w-full object-cover rounded-3xl primary-fallback-img"
-                    ></div>
+                   
+                    <img 
+                    src="/images/blocks/about/about-3.jpg"
+                    alt="about fallback image"
+                    class="rounded-3xl fallback-img "
+                />
                 @endif
             </figure>
         </div>

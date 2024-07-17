@@ -229,9 +229,12 @@ function showMoreDestinations(index) {
                             class="bg-white shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out"
                         >
                             <figure class="relative">
-                                <div
-                                    class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video fallback-img"
-                                ></div>
+                                <img 
+                                    src="/images/blocks/blog/blog-0.jpg"
+                                    alt="tour fallback image"
+                                    class="rounded-t-lg "
+                                   
+                                />
                                 <div
                                     class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:[border-image-slice:5!important] after:[border-image-slice:5!important]  before:-top-0.5 before:right-[5px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-[5px] after:border-b-transparent after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)] before:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)] tour-badge"
                                 >
@@ -380,10 +383,12 @@ function showMoreDestinations(index) {
                                     srcset=""
                                     v-if="trip.default_image"
                                 />
-                                <div
-                                    class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video fallback-img"
-                                    v-else
-                                ></div>
+                                <img  v-else
+                                    src="/images/blocks/blog/blog-0.jpg"
+                                    alt="tour fallback image"
+                                    class="rounded-t-lg "
+                                   
+                                />
                                 <div
                                     class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:[border-image-slice:5!important] after:[border-image-slice:5!important]  before:-top-0.5 before:right-[5px] before:border-b-transparent before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-[5px] after:border-b-transparent after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)] before:[border-image:linear-gradient(to_right,_rgba(0,0,0,0.6)_-169%,var(--batchBackgroundColor)_100%)] tour-badge"
                                     v-if="

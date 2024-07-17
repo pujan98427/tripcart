@@ -28,7 +28,7 @@
 
 <div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative about-section" alignment="{{$style_settings && $style_settings[0] && $style_settings[0]->value ? $style_settings[0]->value : 'left'}}">
     <div
-        class="container-1320 mx-auto flex   gap-10 md:gap-24 about-alignment"
+        class="container-1320 mx-auto flex  items-center  gap-10 md:gap-24 about-alignment"
     >
         <figure class="md:basis-[572px] thumbnail-wrapper">
             @if($layout_settings && $layout_settings[0] && $layout_settings[0]->options->image->value)
@@ -38,7 +38,11 @@
                     alt="{{$layout_settings[0]->options->image->value->alt_text}}"
                 />
             @else
-                <div class="bg-[rgba(var(--primary-color-100),0.2)] h-[300px] md:h-[672px] w-full  object-cover rounded-3xl primary-fallback-img"></div>
+                <img 
+                src="/images/blocks/about/about-0.jpg"
+                alt="about fallback image"
+                class="rounded-3xl fallback-img"
+            />
             @endif
         </figure>
         <div class="flex-1">

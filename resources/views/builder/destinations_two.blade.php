@@ -28,9 +28,9 @@
         <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description"> {{ $layout_settings[2]->value }}</p>
     @endif
     <div
-        class="container-1320 mx-auto  destination-two flex flex-wrap items-start gap-5 md:gap-[22px] mt-8 md:mt-14 md:[&>*:not(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[35%] md:[&>*:is(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[63%]"
-    >
-        @foreach ($destinations as $destination)
+            class="container-1320 mx-auto  destination-two flex flex-wrap  gap-5 md:gap-[22px] mt-8 md:mt-14 md:[&>*:not(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[32%] md:[&>*:is(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[66%]"
+        >
+        @foreach ($destinations as $index=>$destination)
             @php
                 $parent_destination_slug = optional($destination->parentDestination)->slug;
                 $destination_slug = $destination->slug;
@@ -53,7 +53,11 @@
                         />
                         </a>
                     @else
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-[250px] w-full md:h-auto aspect-video md:aspect-square fallback-img"></div>
+                        <img
+                         src="{{'/images/blocks/destination-2/destination-'.strval($index).'.jpg'}}"
+                        alt="destination fallback image"
+                        class="rounded-lg"
+                    />
                     @endif
                 </figure>
                 <div class="absolute bottom-0  left-0 right-0">

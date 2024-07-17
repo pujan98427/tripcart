@@ -94,6 +94,11 @@ watch(props, () => {
                     class="bg-[rgba(var(--primary-color-100),0.2)] md:h-[672px] object-cover rounded-3xl primary-fallback-img"
                     v-else
                 ></div>
+                <img v-else
+                            src="/images/blocks/about/about-0.jpg"
+                            alt="about fallback image"
+                            class="rounded-3xl fallback-img"
+                        />
             </figure>
             <div class="flex-1">
                 <h2 class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] about-title" v-if="props.layout_settings &&

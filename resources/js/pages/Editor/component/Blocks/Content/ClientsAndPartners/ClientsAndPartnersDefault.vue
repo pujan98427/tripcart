@@ -51,16 +51,24 @@ watch( props, () => {
                                     class=" " :alt="brand[1].value" srcset="">
                             </a>
                         </figure>
-                        <figure class="w-full h-full min-h-[187px]" v-else>
-                            <div class="rounded-lg w-full bg-[rgba(var(--primary-color-100),0.2)] h-full md:aspect-square fallback-img"></div>
+                        <figure class="fallback-img" v-else>
+                            <img
+                            :src="`/images/blocks/activities/activities-${index}.jpg`"
+                            alt="associated  fallback image"
+                           class=" rounded-lg w-[200px] h-[200px]"
+                        />
                         </figure>
                     </div>
             </div>
             <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 md:gap-[22px] mt-8 " v-else>
-                    <div v-for="i in 6" class=" "  :key="i"
+                    <div v-for="(i,index) in 6" class=" "  :key="i"
                         >
-                        <figure class="w-full h-full min-h-[187px] fallback-img" >
-                            <div class="rounded-lg w-full bg-[rgba(var(--primary-color-100),0.2)] h-full md:aspect-square"></div>
+                        <figure class="fallback-img" >
+                            <img
+                            :src="`/images/blocks/activities/activities-${index}.jpg`"
+                            alt="associated  fallback image"
+                           class=" rounded-lg w-[200px] h-[200px]"
+                        />
                         </figure>
                     </div>
             </div>

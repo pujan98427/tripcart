@@ -19,7 +19,7 @@
     <div
         class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
     >
-        @foreach ($destinations as $destination)
+        @foreach ($destinations as  $index=>$destination)
             @php
                 $parent_destination_slug = optional($destination->parentDestination)->slug;
                 $destination_slug = $destination->slug;
@@ -37,11 +37,15 @@
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
-                            class="rounded-lg md:aspect-square m-auto w-full h-full sm:w-auto sm:h-auto object-cover"
+                            class="rounded-lg md:aspect-square m-auto w-full h-full  object-cover"
                         />
                     </a>
                     @else
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-full w-full md:aspect-square fallback-img"></div>
+                    <img
+                    src="{{'/images/blocks/destination/destination-'.strval($index).'.jpg'}}"
+                    alt="destination fallback image"
+                    class="rounded-lg"
+                />
                     @endif
                 </figure>
                 <div class="absolute bottom-0 text-center left-0 right-0">
@@ -49,8 +53,7 @@
                         class="pb-8 rounded-b-lg pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]"
                     >
                         <div
-                            class="group-hover:translate-y-0  duration-300 transition-all ease-in-out"
-                              :class="$layout_settings && $layout_settings[4] && $layout_settings[4]->value?'translate-y-[64px]':''"
+                            class="group-hover:translate-y-0  duration-300 transition-all ease-in-out {{$layout_settings && $layout_settings[4] && $layout_settings[4]->value?'translate-y-[64px]':''}}"
                         >
                             <h3 class="text-2xl text-white dest-title">
                                 <a class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link" href="{{ $url }}"> {{ $destination->name }} </a>
