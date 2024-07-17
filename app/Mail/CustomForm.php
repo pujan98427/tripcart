@@ -40,7 +40,7 @@ class CustomForm extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'mail.custom_form',
+            markdown: 'mail.custom_form',
             with: [
                 'mailSetting' => $this->mailSetting,
                 'mailData'    => $this->mailData,

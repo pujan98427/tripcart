@@ -102,20 +102,20 @@
             $overlay = $layout_settings[0] && $layout_settings[0]->options->image && $layout_settings[0]->options->image->opacity ? $layout_settings[0]->options->image->opacity : "80";
             $imageOverlay = 0.8;
             if ($textAlignment === "left") {
-                $imageOverlay = "linear-gradient(90deg, rgba(0,0,0,calc($overlay/100)) 0%, rgba(0,0,0,0) 69.03%)";
+                $imageOverlay = "background-image:linear-gradient(90deg, rgba(0,0,0,calc($overlay / 100)) 0%, rgba(0,0,0,0) 69.03%)";
             } elseif ($textAlignment === "center") {
-                $imageOverlay = "rgba(0,0,0,calc($overlay/100))";
+                $imageOverlay = "background-color:rgba(0,0,0,calc($overlay/100))";
             } elseif ($textAlignment === "right") {
-                $imageOverlay = "linear-gradient(270deg, rgba(0,0,0,calc($overlay/100)) 0%, rgba(0,0,0,0) 69.03%)";
+                $imageOverlay = "background-image:linear-gradient(270deg, rgba(0,0,0,calc($overlay / 100)) 0%, rgba(0,0,0,0) 69.03%)";
             } else {
-                $imageOverlay = "linear-gradient(90deg, rgba(0,0,0,calc($overlay/100)) 0%, rgba(0,0,0,0) 69.03%)";
+                $imageOverlay = "background-image:linear-gradient(90deg, rgba(0,0,0,calc($overlay / 100)) 0%, rgba(0,0,0,0) 69.03%)";
             }
         @endphp
 
         <div
             class="relative bg-overlay"
             style="
-                background-color: {{ $layout_settings[0]->value == "image" ? $imageOverlay : "" }};
+                {{ $layout_settings[0]->value == "image" ? $imageOverlay : "" }}
             "
         >
             <div
@@ -135,6 +135,7 @@
                         <p
                             class="description text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white"
                         >
+                        
                             {{ $layout_settings[2]->value }}
                         </p>
                     @endif
