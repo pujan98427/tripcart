@@ -196,7 +196,7 @@ const overlayComputed = computed(() => {
                             class="text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white description"
                             v-if="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value"
                         >
-                        {{ props.layout_settings[0].options["image"].opacity }}
+                    
                             {{ props.layout_settings[2].value }}
                         </p>
                         <a

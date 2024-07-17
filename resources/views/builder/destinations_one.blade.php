@@ -16,7 +16,7 @@
     <div
         class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3  gap-[22px] mt-8 md:mt-14"
     >
-        @foreach ($destinations as $destination)
+        @foreach ($destinations as $index=>$destination)
             @php
                 $parent_destination_slug = optional($destination->parentDestination)->slug;
                 $destination_slug = $destination->slug;
@@ -40,7 +40,11 @@
 
                         </a>
                     @else
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] w-full h-full aspect-video md:aspect-square fallback-img"></div>
+                    <img
+                    src="{{'/images/blocks/destination/destination-'.strval($index).'.jpg'}}"
+                    alt="destination fallback image"
+                    class="rounded-lg"
+                />
                     @endif
                 </figure>
                 <div class="translate-y-0 md:group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out">

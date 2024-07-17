@@ -12,6 +12,7 @@ use App\Mail\CustomFormAdmin;
 use App\Models\Agency;
 use App\Models\BlogPage;
 use App\Models\CustomFormSetting;
+use App\Models\Feature;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
 use App\Models\Post;
@@ -21,6 +22,8 @@ use App\Services\UserPageBlock\UserPageBlockService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Crypt;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Redirect;
@@ -33,7 +36,7 @@ class PageController extends Controller
     public function __construct(private readonly UserPageBlockService $userPageBlockService)
     {
     }
-
+    
     public function index(Request $request): View|RedirectResponse
     {
         return $this->renderPage($request, PageType::HOME);
@@ -113,6 +116,14 @@ class PageController extends Controller
                 ];
             }
 
+            $customFormIds = [];
+            if(!empty($description = json_decode($page->description, true))){
+                $formIds =  collect($description["blocks"])->where("type", "customForm")->map(function ($block) {
+                    return $block["data"]["customFormId"];
+                });
+                $customFormIds = $formIds->toArray();
+            }
+
             $page->description    = json_encode(app(CustomFormService::class)->decodeDescription($page->description, \agency("id"), true));
             $page->featured_image = $page->galleries->count() ? GalleryService::getFullImagePathWithUser($page->galleries->first()->image, $agency->user_id) : null;
             $seoMataHeaders       = [];
@@ -127,6 +138,7 @@ class PageController extends Controller
                 'frontend.pages.show',
                 [
                     'page'                => new PageResource($page, true),
+                    'customFormIds'       => $customFormIds,
                     'breadcrumbs'         => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
                     'site_url'            => $site_url,
@@ -218,6 +230,16 @@ class PageController extends Controller
     {
         $customFormSetting = CustomFormSetting::query()->where("custom_form_id", $request->custom_form_id)->first();
         try {
+            $agency = agency();
+            $feature = Feature::where('agency_id', $agency->id)->first();
+            if($feature->is_reCaptcha_enabled) {
+                $secretKey = Crypt::decryptString($feature->reCaptcha_secret_key);
+                $response = Http::asForm()->post('https://www.google.com/recaptcha/api/siteverify', [
+                    'secret' => $secretKey,
+                    'response' => $request['g-recaptcha-response'],
+                ]);
+            }
+
             Mail::to($request["email"])->queue(new CustomForm($customFormSetting, $request->all()));
             Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting, $request->all()));
         } catch (\Exception $exception) {

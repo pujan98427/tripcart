@@ -22,7 +22,7 @@
     <div
         class="container-1320 mx-auto grid grid-cols-2 lg:grid-cols-4 gap-5 md:gap-[22px] mt-8 md:mt-14"
     >
-        @foreach ($activities as $activity)
+        @foreach ($activities as $index=>$activity)
             <div
                 class="border border-base-30 rounded-[32px] p-6 shadow-[0_0_0_0px_#00000000] hover:shadow-[16px_32px_40px_0px_#00000014] transition-all duration-300 ease-in-out">
                 <figure class="act-thumbnail">
@@ -37,7 +37,12 @@
 
                     </a>
                     @else
-                    <div   class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] w-[72px] h-[72px] object-cover fallback-img "></div>
+                    {{-- <div   class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] w-[72px] h-[72px] object-cover fallback-img "></div> --}}
+                        <img
+                        src="{{'/images/blocks/activities/activities-'.strval($index).'.jpg'}}"
+                        alt="activity fallback image"
+                        class="w-[72px] h-[72px] rounded-2xl "
+                    />
                     @endif
                 </figure>
                 <div class="pt-6">

@@ -145,13 +145,17 @@ const getActivitiesData = async () => {
         >
             <template v-if="showDummyData">
                 <div
-                    v-for="index in 8"
+                    v-for="(item,index) in 8"
                     :key="index"
                     class="border border-base-30 rounded-[32px] p-6 shadow-[0_0_0_0px_#00000000] hover:shadow-[16px_32px_40px_0px_#00000014] transition-all duration-300 ease-in-out"
                 >
                     <figure>
 
-                        <div  class="rounded-2xl  bg-[rgba(var(--primary-color-100),0.2)] w-[72px] h-[72px] fallback-img"></div>
+                        <img
+                            :src="`/images/blocks/blog/blog-${index}.jpg`"
+                            alt="activity fallback image"
+                            class="w-[72px] h-[72px] rounded-2xl"
+                        />
                     </figure>
                     <div class="pt-6">
                         <h3 class="text-xl act-title">
@@ -181,7 +185,11 @@ const getActivitiesData = async () => {
                             class="rounded-2xl object-cover w-[72px] h-[72px]"
                             srcset=""
                         />
-                        <div v-else  class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] w-[72px] h-[72px] fallback-img"></div>
+                        <img v-else
+                            :src="`/images/blocks/activities/activities-${index}.jpg`"
+                            alt="activity fallback image"
+                            class="w-[72px] h-[72px] rounded-2xl"
+                        />
                     </figure>
                     <div class="pt-6">
                         <h3 class="text-xl act-title">

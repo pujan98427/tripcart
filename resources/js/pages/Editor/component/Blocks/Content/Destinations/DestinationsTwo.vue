@@ -145,15 +145,19 @@ const getDestinationsData = async () => {
             {{ props.layout_settings[2].value }}
         </p>
         <div
-            class="container-1320 mx-auto  destination-two flex flex-wrap items-start gap-5 md:gap-[22px] mt-8 md:mt-14 md:[&>*:not(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[35%] md:[&>*:is(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[63%]"
+            class="container-1320 mx-auto  destination-two flex flex-wrap  gap-5 md:gap-[22px] mt-8 md:mt-14 md:[&>*:not(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[32%] md:[&>*:is(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[66%]"
         >
             <template v-if="showDummyData">
                 <div
-                    v-for="item in 4"
-                    class="relative group overflow-hidden grid-item max-h-[450px] rounded-3xl"
+                    v-for="(item,index) in 4"
+                    class="relative group overflow-hidden grid-item rounded-3xl"
                 >
-                    <figure class="w-full h-full ">
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)]  aspect-video md:aspect-square fallback-img"></div>
+                    <figure class="">
+                        <img
+                            :src="`/images/blocks/destination-2/destination-${index}.jpg`"
+                            alt="destination fallback image"
+                            class="rounded-lg"
+                        />
                     </figure>
                     <div class="absolute bottom-0  left-0 right-0">
                         <div
@@ -187,7 +191,7 @@ const getDestinationsData = async () => {
             <template v-else>
                 <div
                     v-for="(destination,index) in destinationsData" :key="index"
-                    class="relative group overflow-hidden grid-item max-h-[450px] h-full rounded-3xl"
+                    class="relative group overflow-hidden grid-item  rounded-3xl"
                 >
                     <figure class="w-full h-full thumbnail">
                         <img
@@ -196,7 +200,12 @@ const getDestinationsData = async () => {
                             v-if="destination.image"
                             class="rounded-lg aspect-video md:aspect-square object-cover w-full h-full"
                         />
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)]  aspect-video md:aspect-square fallback-img" v-else></div>
+                        <img
+                        v-else
+                            :src="`/images/blocks/destination-2/destination-${index}.jpg`"
+                            alt="destination fallback image"
+                            class="rounded-lg"
+                        />
                     </figure>
                     <div class="absolute bottom-0  left-0 right-0">
                         <div
