@@ -63,7 +63,7 @@ if (!function_exists('storageOrigin')) {
                 } else {
                     $agencyID = agency('id');
                 }
-                return encode("agency-$agencyID");
+                return encode("agency$agencyID");
             });
         }
     }
