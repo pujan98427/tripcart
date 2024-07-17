@@ -1,6 +1,5 @@
 <script setup>
 import GoBackButton from "@/pages/Trips/nav/GoBackButton.vue";
-import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
 import { useRoute, useRouter } from "vue-router";
 import { onMounted, shallowRef } from "vue";

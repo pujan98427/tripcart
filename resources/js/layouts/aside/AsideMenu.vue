@@ -1,12 +1,8 @@
 <script setup>
 import { ref, getCurrentInstance, watch, shallowRef, onBeforeMount } from "vue";
 import { useRoute } from "vue-router";
-import ActivitiesSvg from "@/svgs/ActivitiesSvg.vue";
-import AppearanceSvg from "@/svgs/AppearanceSvg.vue";
 import BookingSvg from "@/svgs/BookingSvg.vue";
 import DashboardSvg from "@/svgs/DashboardSvg.vue";
-import NavigationSvg from "@/svgs/NavigationSvg.vue";
-import DestinationSvg from "@/svgs/DestinationSvg.vue";
 import IntegrationSvg from "@/svgs/IntegrationSvg.vue";
 import MediaSvg from "@/svgs/MediaSvg.vue";
 import BuilderSvg from "@/svgs/BuilderSvg.vue";
@@ -14,9 +10,7 @@ import SettingSvg from "@/svgs/SettingSvg.vue";
 import TripSvg from "@/svgs/TripSvg.vue";
 import PinSvg from "@/svgs/PinSvg.vue";
 import FileCheckSvg from "@/svgs/FileCheckSvg.vue";
-import PuzzlePieceSvg from "@/svgs/PuzzlePieceSvg.vue";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
-import EmailSvg from "@/svgs/EmailSvg.vue";
 import EmailOutlineSvg from "@/svgs/EmailOutlineSvg.vue";
 const { proxy } = getCurrentInstance();
 
@@ -40,7 +34,6 @@ const allMenuItems = [
             { label: "Add-ons Services", icon: false, to: "/trip/settings/extra-services/index" },
         ],
     },
-
     {
         type: "LEVEL_2",
         label: "Tour Settings",
