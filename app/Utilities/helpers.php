@@ -77,6 +77,9 @@ if (!function_exists('storageOrigin')) {
 if (!function_exists('layoutSettings')) {
     function layoutSettings()
     {
+        if (Cache::has("meta_layout_settings_" . slug(agency('title')))) {
+            return Cache::get("meta_layout_settings_" . slug(agency('title')));
+        }
         $results = DB::table('user_page_blocks')
             ->where('agency_id', agency('id'))
             ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
@@ -100,7 +103,9 @@ if (!function_exists('layoutSettings')) {
 
         // Mapping layout settings using a mapper class
         $layoutSettingMapper = new LayoutSettingMapper($layoutSettings);
-        return $layoutSettingMapper->toArray();
+        $settings =  $layoutSettingMapper->toArray();
+        Cache::put("meta_layout_settings_" . slug(agency('title')), $settings);
+        return $settings;
     }
 }
 
