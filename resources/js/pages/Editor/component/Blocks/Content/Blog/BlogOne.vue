@@ -8,14 +8,14 @@ const defaultLayoutSettings = ref([
         type: "text",
         name: "title",
         text: "Title",
-        value: null,
+        value: "Travelling With Our Thoughts",
         classes: "my-2",
     },
     {
         type: "description",
         name: "description",
         text: "Description",
-        value: null,
+        value: "Recent Articles",
         classes: "border-b my-4",
     },
     {
@@ -31,11 +31,11 @@ const defaultLayoutSettings = ref([
         type: "text",
         name: "read_more_label",
         text: "Read More Label",
-        value: null,
+        value: "Read More",
         classes: "my-2",
     },
     {
-        type: "text",
+        type: "url",
         name: "button_label",
         text: "Button Label",
         value: null,
@@ -68,11 +68,11 @@ const defaultStyleSettings = ref([
         classes: "border-b my-4",
     },
     {
-        name: "custom_css",
-        type: "custom_css",
-        text: "Custom CSS",
-        value: null,
-        classes: "",
+        "name": "custom_css",
+        "type": "custom_css",
+        "text": "Custom CSS",
+        "value": null,
+        "classes": "",
     },
 ]);
 interface PropsInterface {
