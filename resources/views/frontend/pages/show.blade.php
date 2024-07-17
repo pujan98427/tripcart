@@ -124,11 +124,13 @@
     </div>
 @endsection
 @push('scripts')
-    <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+    <script src="https://www.google.com/recaptcha/api.js" defer></script>
     <script>
-        function onSubmit(token) {
-            document.getElementById("demo-form").submit();
-        }
+        @foreach($customFormIds as $customFormId)
+            function onSubmitCustomForm{{ $customFormId }}(token) {
+                document.getElementById("CustomForm{{ $customFormId }}").submit();
+            }
+        @endforeach
     </script>
 @endpush
 @vite("resources/js/editor.js")

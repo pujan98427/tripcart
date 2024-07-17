@@ -25,13 +25,14 @@ class CustomFormRequest extends FormRequest
      */
     public function rules(): array
     {
-        dd(request()->all());
         $feature = Feature::where('agency_id', agency("id"))->first();
         $rules   = [];
-        if ($feature->reCaptcha_version === 'v3') {
-            $rules['g-recaptcha-response'] = ['required', new ReCaptchaV3(action: 'custom_form', minScore: 0.5, feature: $feature)];
-        } else {
-            $rules['g-recaptcha-response'] = ['required', new ReCaptchaV2(feature: $feature)];
+        if ($feature->is_reCaptcha_enabled){
+            if ($feature->reCaptcha_version === 'v3') {
+                $rules['g-recaptcha-response'] = ['required', new ReCaptchaV3(action: 'custom_form', minScore: 0.5, feature: $feature)];
+            } else {
+                $rules['g-recaptcha-response'] = ['required', new ReCaptchaV2(feature: $feature)];
+            }
         }
 
         $customFormFields = CustomFormField::query()
