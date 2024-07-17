@@ -88,7 +88,7 @@ function changeToDefaut() {
 
 <template>
     <header
-        class="bg-white px-6 py-4 border-b border-base-30 flex sticky top-0 items-center justify-between z-[9999]"
+        class="bg-white px-6 py-4 border-b border-base-30 flex sticky top-0 items-center justify-between z-[99999]"
     >
         <div class="flex items-center gap-4">
             <button
@@ -134,7 +134,7 @@ function changeToDefaut() {
                     <PreviewSvg />
                 </span>
                 <span
-                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                    class="invisible z-[9999] absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                 >
                     <span
                         class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
