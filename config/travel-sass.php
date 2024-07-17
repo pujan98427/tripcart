@@ -73,4 +73,11 @@ return [
         ]
     ],
     'default_password' => 'J3V1@gB&!Sf4h2hjMwzYK',
+    /**
+     * Encryption
+     */
+    'encryption' => [
+        'key' => env('ENCRYPTION_KEY','my_secret_key'),
+        'iv' => env('ENCRYPTION_IV','1234567890123456'),
+    ],
 ];
