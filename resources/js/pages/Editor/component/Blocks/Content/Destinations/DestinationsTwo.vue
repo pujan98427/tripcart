@@ -149,7 +149,7 @@ const getDestinationsData = async () => {
         >
             <template v-if="showDummyData">
                 <div
-                    v-for="item in 4"
+                    v-for="(item,index) in 4"
                     class="relative group overflow-hidden grid-item rounded-3xl"
                 >
                     <figure class="">

@@ -24,7 +24,7 @@
     >
         @foreach ($activities as $index=>$activity)
             <div
-                class="text-center basis-[200px] shrink-0">
+                class="text-center basis-[196px] shrink-0">
                 <figure class="pt-[139%] relative act-thumbnail">
                     @if ($activity->defaultImage)
                         <a href="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}" aria-label="link">

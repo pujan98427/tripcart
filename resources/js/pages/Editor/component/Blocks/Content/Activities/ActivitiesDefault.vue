@@ -148,7 +148,7 @@ const getActivitiesData = async () => {
                 <div
                     v-for="(item,index) in 6"
                     :key="index"
-                    class="text-center basis-[200px] shrink-0"
+                    class="text-center basis-[196px] shrink-0"
                 >
                     <figure class="pt-[139%] relative">
                         <!-- <div class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  w-full h-full fallback-img"></div> -->

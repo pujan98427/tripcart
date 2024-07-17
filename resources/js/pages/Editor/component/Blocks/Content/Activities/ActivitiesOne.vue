@@ -151,9 +151,8 @@ const getActivitiesData = async () => {
                 >
                     <figure>
 
-                        <div  class="rounded-2xl  bg-[rgba(var(--primary-color-100),0.2)] w-[72px] h-[72px] fallback-img"></div>
                         <img
-                            :src="`/images/blocks/activities/activities-${index}.jpg`"
+                            :src="`/images/blocks/blog/blog-${index}.jpg`"
                             alt="activity fallback image"
                             class="w-[72px] h-[72px] rounded-2xl"
                         />
