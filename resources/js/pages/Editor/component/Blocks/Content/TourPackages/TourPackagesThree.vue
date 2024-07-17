@@ -193,10 +193,11 @@ function showMoreDestinations(index) {
                     >
                         <figure class="relative rounded-3xl z-[2]">
                             <div class="relative overflow-hidden">
-                                <div class="rounded-t-3xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video fallback-img"></div>
-                                <div
-                                class="absolute rotate-45 right-[-3px] bottom-[23px] bg-transparent w-[90px] h-[71px] rounded-full shadow-[27px_0px_0px_-10px_#fff]"
-                            ></div>
+                                <img  
+                                    src="/images/blocks/blog/blog-3.jpg"
+                                    alt="tour fallback-image"
+                                    class="rounded-t-3xl"
+                                />
                             </div>
                             <span
                                 class="bg-[var(--batchBackgroundColor)] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center  inline-block max-w-[79px] w-full px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[linear-gradient(to_right,_rgba(0,0,0,0.6)_0%,var(--batchBackgroundColor)_100%)] tour-badge"
@@ -326,7 +327,11 @@ function showMoreDestinations(index) {
                                 :src="trip.default_image"
                                 class="rounded-t-2xl aspect-video object-cover" alt="" srcset=""
                                 v-if="trip.default_image">
-                                <div class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video" v-else></div>
+                                <img   v-else
+                                    src="/images/blocks/blog/blog-3.jpg"
+                                    alt="tour fallback-image"
+                                    class="rounded-t-2xl "
+                                />
                                 <div
                                 class="absolute rotate-45 right-[-3px] bottom-[23px] bg-transparent w-[90px] h-[71px] rounded-full shadow-[27px_0px_0px_-10px_#fff] fallback-img"
                             ></div>

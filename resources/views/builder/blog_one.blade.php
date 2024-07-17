@@ -27,9 +27,12 @@
                                 alt="{{ $posts->first()->title }}"
                             />
                         @else
-                            <div
-                                class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video fallback-img"
-                            ></div>
+                         
+                            <img 
+                            src="{{'/images/blocks/blog/blog-l-3.jpg'}}"
+                            alt="blog fallback image"
+                            class="rounded-2xl fallback-img "
+                        />
                         @endif
                         <div class="absolute top-6 left-6">
                             <div class="flex items-center flex-wrap gap-2 category-list">
@@ -75,9 +78,12 @@
                                     alt="{{ $post->title }}"
                                 />
                             @else
-                                <div
-                                    class="w-full rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] h-full"
-                                ></div>
+                               
+                                <img
+                                src="{{'/images/blocks/blog/blog-'.strval($index).'.jpg'}}"
+                                alt="blog fallback image"
+                                class="rounded-2xl"
+                            />
                             @endif
                         </figure>
                         <div class="px-6 flex-1">

@@ -44,9 +44,12 @@ alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value
                     alt="{{ $layout_settings[0]->options->image->value->alt_text }}"
                 />
             @else
-                <div
-                    class=" bg-[rgba(var(--primary-color-100),0.2)] w-full h-[350px] md:h-[672px] md:w-[426px]  object-cover rounded-full primary-fallback-img"
-                ></div>
+                
+                <img 
+                src="/images/blocks/about/about-1.jpg"
+                alt="about fallback image"
+                class="rounded-full primary-fallback-img "
+            />
             @endif
             <div
                 class="hidden md:block border-8 border-white max-w-[256px] relative rounded-full h-[354px] -mt-[50%] ml-auto"
@@ -58,9 +61,12 @@ alignment="{{ $style_settings && $style_settings[0] && $style_settings[0]->value
                         alt="{{ $layout_settings[1]->options->image->value->alt_text }}"
                     />
                 @else
-                    <div
-                        class=" bg-[rgba(var(--primary-color-100),0.2)] w-full h-full object-cover rounded-full secondary-fallback-img"
-                    ></div>
+                
+                    <img 
+                    src="/images/blocks/about/about-2.jpg"
+                    alt="about fallback image"
+                    class="rounded-full secondary-fallback-img "
+                />
                 @endif
             </div>
         </figure>

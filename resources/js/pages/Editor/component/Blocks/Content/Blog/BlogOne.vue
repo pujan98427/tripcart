@@ -157,9 +157,11 @@ const getPostsData = async () => {
             <div class="">
                     <div class=" " >
                         <figure class="relative">
-                            <div
-                                class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video fallback-img"
-                            ></div>
+                            <img 
+                            src="/images/blocks/blog/blog-l-3.jpg"
+                            alt="blog fallback-image"
+                            class="rounded-2xl "
+                        />
                                 <div class="absolute top-6 left-6">
                                     <span class=" inline-flex items-center gap-2 category-list">
                                         <a href="" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--white-color),0.8)] text-[rgb(var(--text-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Lifestyle</a>
@@ -177,11 +179,14 @@ const getPostsData = async () => {
                     </div>
             </div>
             <div class="space-y-8" >
-                    <div class="flex items-center " v-for="i in 4" :key="i">
+                    <div class="flex items-center " v-for="(i,index) in 4" :key="i">
                         <figure class="max-w-[202px] h-[135px] overflow-hidden w-full">
-                            <div
-                                class="w-full rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] h-full fallback-img"
-                            ></div>
+                           
+                            <img 
+                            :src="`/images/blocks/blog/blog-${index}.jpg`"
+                            alt="blog fallback-image"
+                            class="rounded-2xl "
+                        />
                         </figure>
                         <div class="px-6 flex-1">
                             <div class=" inline-flex items-center gap-6 category-list">
@@ -200,10 +205,11 @@ const getPostsData = async () => {
                     <div class=" " >
                         <figure class="relative blog-thumbnail">
                             <img :src="postsData[0].featured_image" v-if="postsData[0].featured_image" class="rounded-2xl" alt="" srcset="">
-                            <div
-                                v-else
-                                class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video fallback-img"
-                            ></div>
+                            <img  v-else
+                            src="/images/blocks/blog/blog-l-3.jpg"
+                            alt="blog fallback-image"
+                            class="rounded-2xl "
+                        />
                                 <div class="absolute top-6 left-6">
                                     <div class=" flex items-center flex-wrap gap-2 category-list">
                                         <a href="" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--white-color),0.8)] text-[rgb(var(--text-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
@@ -226,10 +232,11 @@ const getPostsData = async () => {
                     <div class="flex items-center "  v-if="index!==0">
                         <figure class="max-w-[202px] h-[135px] rounded-2xl overflow-hidden blog-thumbnail" :class="post.featured_image ? '':'w-full  '" >
                             <img  :src="post.featured_image" class="rounded-2xl object-cover" alt="" srcset="" v-if="post.featured_image">
-                            <div
-                                class="w-full rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] h-full fallback-img"
-                                v-else
-                            ></div>
+                            <img  v-else
+                            :src="`/images/blocks/blog/blog-${index}.jpg`"
+                            alt="blog fallback-image"
+                            class="rounded-2xl "
+                        />
                         </figure>
                         <div class="px-6">
                             <div class=" inline-flex items-center gap-6">

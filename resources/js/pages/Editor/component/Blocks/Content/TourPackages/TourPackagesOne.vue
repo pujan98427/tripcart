@@ -245,9 +245,12 @@ function showMoreDestinations(index) {
                     :key="item"
                 >
                     <figure>
-                        <div
-                            class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video fallback-img"
-                        ></div>
+                        <img  
+                                    src="/images/blocks/blog/blog-1.jpg"
+                                    alt="tour fallback image"
+                                    class="rounded-t-lg "
+                                   
+                                />
                     </figure>
                     <div
                         class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
@@ -385,10 +388,12 @@ function showMoreDestinations(index) {
                             alt=""
                             v-if="trip.default_image"
                         />
-                        <div
-                            class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video fallback-img"
-                            v-else
-                        ></div>
+                        <img  v-else
+                                    src="/images/blocks/blog/blog-1.jpg"
+                                    alt="tour fallback image"
+                                    class="rounded-t-lg "
+                                   
+                                />
                     </figure>
                     <div
                         class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
