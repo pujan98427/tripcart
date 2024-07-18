@@ -21,7 +21,7 @@ const activeSubmenus = ref({});
 
 const allMenuItems = [
     { type: "LEVEL_1", label: "Dashboard", icon: DashboardSvg, to: "/dashboard" },
-    { type: "HEADER", label: "" },
+    { type: "DIVIDER", label: "" },
     {
         type: "LEVEL_2",
         label: "Tour",
@@ -48,11 +48,20 @@ const allMenuItems = [
         ],
     },
     { type: "LEVEL_1", label: "Booking", icon: BookingSvg, to: "/bookings" },
-    { type: "HEADER", label: "" },
-    { type: "LEVEL_1", label: "Posts", icon: PinSvg, to: "/post", permission: "manage_posts | travel_admin", },
+    { type: "DIVIDER", label: "" },
+    {
+        type: "LEVEL_2",
+        label: "Posts",
+        icon: PinSvg,
+        permission: "manage_posts | travel_admin",
+        submenu: [
+            { label: "All Posts", icon: false, to: "/post" },
+            { label: "Categories", icon: false, to: "/post-category" },
+        ],
+    },
     { type: "LEVEL_1", label: "Pages", icon: FileCheckSvg, to: "/blog-page", permission: "manage_pages | travel_admin", },
     { type: "LEVEL_1", label: "Media", icon: MediaSvg, to: "/media" },
-    { type: "HEADER", label: "" },
+    { type: "DIVIDER", label: "" },
     {
         type: "LEVEL_2",
         label: "Website Settings",
@@ -77,7 +86,7 @@ const allMenuItems = [
         ],
     },
     { type: "LEVEL_1", label: "Email Notifications", icon: EmailOutlineSvg, to: "/trip/settings/notifications", },
-    { type: "HEADER", label: "" },
+    { type: "DIVIDER", label: "" },
     { type: "LEVEL_1", label: "Account Settings", icon: UserCircleSvg, to: "/account/personal-info", },
 ];
 
@@ -99,7 +108,7 @@ const setActiveSubmenus = () => {
 
 const initializeMenuItems = async () => {
     menuItems.value = allMenuItems.filter((item) => {
-        if (item.type !== "HEADER" && item.permission) {
+        if (item.type !== "DIVIDER" && item.permission) {
             return proxy.can(item.permission.toString());
         }
         return true;
@@ -127,8 +136,8 @@ onBeforeMount(() => {
         <div class="h-screen overflow-y-auto small-scroll">
             <ul class="py-28 pb-10 d-menu-list text-sm mx-4 space-y-[2px]">
                 <template v-for="(item, index) in menuItems" :key="index">
-                    <!-- HEADER -->
-                    <li v-if="item.type === 'HEADER'" class="menu-separator">
+                    <!-- DIVIDER -->
+                    <li v-if="item.type === 'DIVIDER'" class="menu-separator">
                         <div
                             class="layout-menuitem-root-text separator block border-t border-light my-4 "
                         >
