@@ -509,7 +509,7 @@ async function handleDateFilter(date, type) {
                                         >
                                             <h3 class="text-3xl">
                                                 The chart will show data once
-                                                you have booking data.
+                                                you have revenue data.
                                             </h3>
                                         </div>
                                     </div>
