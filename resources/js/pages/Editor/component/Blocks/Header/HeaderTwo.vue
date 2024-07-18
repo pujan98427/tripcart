@@ -147,7 +147,7 @@ watch( props, () => {
         <div class="bg-[rgb(var(--mainHeaderBackgroundColor))]">
             <div class="container-1320 mx-auto">
                 <div class="hidden lg:flex lg:items-center lg:justify-between lg:gap-x-8"
-                :class="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1] && props.layout_settings[11].fields[1].value)? '':'py-3'"
+                :class="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0] && props.layout_settings[11].fields[0].value)? '':'py-3'"
                 >
                     <Navigation
                         :navigation_id="props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id?props.layout_settings[7].menu_id.slug:'default'"
