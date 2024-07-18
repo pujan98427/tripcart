@@ -41,7 +41,7 @@
                     @endphp
 
                     <div id="tripNav"
-                         class=" mb-8 sticky top-0 bg-[rgb(var(--white-color))] overflow-hidden scroll-mt-14 z-[9998] trip-nav">
+                         class=" mb-8 sticky pt-2 top-0 bg-[rgb(var(--white-color))] overflow-hidden scroll-mt-14 z-[9998] trip-nav">
                         <livewire:trip-detail-nav :trip="[
                             'overview' => $hasTripDescription,
                             'itinerary' => $itineraries && count($itineraries) > 0 ? true : false,
