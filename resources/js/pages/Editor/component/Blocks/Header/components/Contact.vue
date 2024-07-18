@@ -15,9 +15,6 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 });
 </script>
 <template>
-    <component :is="'style'">
-       
-    </component>
     <div class="trip_cart_Title contact"  v-if="props.email_text || props.contact_text">
         <div
             class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-10 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
