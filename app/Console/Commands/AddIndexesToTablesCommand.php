@@ -252,19 +252,20 @@ class AddIndexesToTablesCommand extends Command
             $columns = $index['columns'];
 
             try {
-                $this->info(" ********************************** Indexing begins to Table: {$table_original_name}");
+                $this->info(" ********************************** Indexing begins to Table: {$table_original_name} ********************************** ");
                 $tableName =  "swe_$table_original_name";
                 Schema::table($table_original_name, function (Blueprint $table) use ($columns, $table_original_name, $tableName) {
                     foreach ($columns as $column) {
                         $indexName = Str::snake("idx_{$tableName}_{$column}");
                         if (!Schema::hasIndex($table_original_name, $indexName)) {
                             $table->index($column, $indexName);
+                            $this->info("Indexed on table: {$table_original_name} for column: {$column}");
                         } else {
                             $this->error("Index already exists on table: {$table_original_name} for column: {$column}");
                         }
                     }
                 });
-                $this->info(" ********************************** Indexes completed for table: {$table_original_name}");
+                $this->info(" ********************************** Indexes completed for table: {$table_original_name} ********************************** ");
             } catch (Exception $e) {
                 $errorMessage = "Failed to add indexes to table: {$table_original_name}. Error: " . $e->getMessage();
                 $this->error($errorMessage);
