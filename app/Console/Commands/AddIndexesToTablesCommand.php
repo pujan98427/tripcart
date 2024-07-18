@@ -52,7 +52,7 @@ class AddIndexesToTablesCommand extends Command
                 'columns' => ['title', 'slug', 'status']
             ], [
                 'table' => 'bookings',
-                'columns' => ['session_id', 'subtotal', 'discount', 'amount', 'starts_at', 'ends_at']
+                'columns' => ['booking_id', 'session_id', 'subtotal', 'discount', 'amount', 'paid_amount', 'starts_at', 'ends_at', 'is_payment_settled']
             ], [
                 'table' => 'booking_travellers',
                 'columns' => ['honorific', 'full_name', 'email', 'phone', 'dob', 'nationality']
@@ -60,14 +60,17 @@ class AddIndexesToTablesCommand extends Command
                 'table' => 'bookkeepings',
                 'columns' => ['quantity', 'base_price', 'discount_amount']
             ], [
+                'table' => 'brevos',
+                'columns' => ['api_key', 'list_id']
+            ], [
                 'table' => 'countries',
-                'columns' => ['name', 'iso3', 'iso2', 'numeric_code', 'phone_code', 'capital', 'status']
+                'columns' => ['name', 'iso3', 'iso2', 'numeric_code', 'phone_code', 'capital', 'flag_image', 'status']
             ], [
                 'table' => 'custom_forms',
                 'columns' => ['title', 'is_active']
             ], [
                 'table' => 'custom_form_fields',
-                'columns' => ['label', 'slug', 'type', 'placeholder', 'required', 'is_active']
+                'columns' => ['label', 'slug', 'type', 'placeholder', 'hint', 'is_required', 'is_active']
             ], [
                 'table' => 'custom_form_settings',
                 'columns' => ['admin_notification_to_address', 'from_name', 'from_address', 'reply_to', 'email_subject']
@@ -85,7 +88,7 @@ class AddIndexesToTablesCommand extends Command
                 'columns' => ['integration_type', 'sender_name', 'sender_email']
             ], [
                 'table' => 'email_sequence_emails',
-                'columns' => ['type', 'name', 'subject', 'is_scheduled', 'trigger', 'trigger_timing', 'trigger_duration', 'trigger_unit', 'is_active', 'is_default']
+                'columns' => ['user_id', 'type', 'name', 'subject', 'is_scheduled', 'trigger', 'trigger_timing', 'trigger_duration', 'trigger_unit', 'is_active', 'is_default']
             ], [
                 'table' => 'email_sequence_globals',
                 'columns' => ['header_image']
@@ -100,10 +103,10 @@ class AddIndexesToTablesCommand extends Command
                 'columns' => ['title', 'type']
             ], [
                 'table' => 'faq_groups',
-                'columns' => ['title', 'slug']
+                'columns' => ['title']
             ], [
                 'table' => 'features',
-                'columns' => ['is_redirection_enabled', 'is_reCaptcha_enabled', 'reCaptcha_version', 'reCaptcha_site_key', 'reCaptcha_secret_key', 'reCaptcha_callback']
+                'columns' => ['is_redirection_enabled', 'is_custom_script_enabled', 'is_custom_css_enabled', 'is_reCaptcha_enabled', 'reCaptcha_version']
             ], [
                 'table' => 'feature_redirections',
                 'columns' => ['from', 'to', 'type']
@@ -118,13 +121,13 @@ class AddIndexesToTablesCommand extends Command
                 'columns' => ['name', 'slug', 'icon', 'is_active', 'sort_order']
             ], [
                 'table' => 'gateway_method_consets',
-                'columns' => ['gateway_methods', 'privacy_consent', 'is_default']
+                'columns' => ['is_default']
             ], [
                 'table' => 'global_trip_metas',
                 'columns' => ['name']
             ], [
                 'table' => 'notifications',
-                'columns' => ['type']
+                'columns' => ['type', 'read_at']
             ], [
                 'table' => 'pages',
                 'columns' => ['name', 'identifier']
@@ -142,13 +145,13 @@ class AddIndexesToTablesCommand extends Command
                 'columns' => ['name', 'icon', 'type', 'is_active', 'sort_order']
             ], [
                 'table' => 'payment_gateway_credential_fields',
-                'columns' => ['label', 'field_name', 'key_type', 'is_active', 'sort_order']
+                'columns' => ['label', 'field_name', 'key_type']
             ], [
                 'table' => 'payment_plans',
                 'columns' => ['title', 'currency', 'monthly_stripe_string', 'monthly_charge', 'monthly_price_key', 'annual_stripe_string', 'annual_charge', 'annual_price_key', 'storage_space', 'email_size', 'plan_order']
             ], [
                 'table' => 'payments',
-                'columns' => ['status']
+                'columns' => ['status', 'session_id']
             ], [
                 'table' => 'posts',
                 'columns' => ['title', 'slug', 'status', 'published', 'published_on']
@@ -166,13 +169,13 @@ class AddIndexesToTablesCommand extends Command
                 'columns' => ['title']
             ], [
                 'table' => 'seo_page_types',
-                'columns' => ['title', 'identifier', 'status']
+                'columns' => ['title', 'status']
             ], [
                 'table' => 'sequence_entries',
-                'columns' => ['user_id', 'resourceable_type', 'resourceable_id', 'sequence_email_id', 'is_pending', 'is_executed']
+                'columns' => ['user_id', 'resourceable_type', 'resourceable_id', 'sequence_email_id', 'is_pending', 'is_executed', 'execute_at']
             ], [
                 'table' => 'smtps',
-                'columns' => ['host', 'port', 'resourceable_id', 'username', 'password']
+                'columns' => ['host', 'port', 'username', 'password']
             ], [
                 'table' => 'social_media_types',
                 'columns' => ['title', 'identifier', 'icon', 'status']
@@ -235,7 +238,7 @@ class AddIndexesToTablesCommand extends Command
                 'columns' => ['label', 'localized', 'is_default', 'is_system_populated', 'status']
             ], [
                 'table' => 'users',
-                'columns' => ['first_name', 'last_name', 'phone', 'email_verified_at', 'user_type']
+                'columns' => ['first_name', 'last_name', 'phone', 'email_verified_at', 'user_type', 'is_active', 'trial_ends_at', 'last_login_at']
             ], [
                 'table' => 'user_trip_infos',
                 'columns' => ['order', 'value', 'infoable_id', 'infoable_type']
