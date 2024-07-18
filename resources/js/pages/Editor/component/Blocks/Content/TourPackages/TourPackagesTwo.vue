@@ -189,7 +189,7 @@ function showMoreDestinations(index) {
                 {{ props.layout_settings[1].value }}
             </p>
             <div
-                class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-x-[22px] md:gap-y-16 mt-8 md:mt-14"
+                class="container-1320 mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-x-[22px] sm:gap-y-16 mt-8 sm:mt-14"
             >
                 <template v-if="showDummyData">
                     <div
