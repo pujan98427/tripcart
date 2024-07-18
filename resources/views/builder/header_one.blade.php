@@ -28,25 +28,27 @@
             {{ $customcss->value }}
         </style>
     @endif
-    <div class="hidden lg:block header-section bg-[rgb(var(--topHeaderBackgroundColor))]">
-        <div class="container-1320 mx-auto">
-            <div class="flex items-center justify-between flex-wrap gap-4 py-6">
-                @if ($contact_email || $contact_phone)
-                    <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
-                @endif
-                @if ($siteLogo || $siteTitle || $siteTagline)
-                    <livewire:site-branding :centered="true"  :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
-                @endif
-              
-                <div class="flex items-center gap-8">
-                    <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
-                    @if ($button_label && $button_url)
-                        <livewire:header.button :radius="true" :button_label="$button_label" :button_url="$button_url" />
+    @if ($contact_email || $contact_phone || $siteLogo || $siteTitle || $siteTagline || $button_label || $button_url || $social_icons)
+        <div class="hidden lg:block header-section bg-[rgb(var(--topHeaderBackgroundColor))]">
+            <div class="container-1320 mx-auto">
+                <div class="flex items-center justify-between flex-wrap gap-4 py-6">
+                    @if ($contact_email || $contact_phone)
+                        <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
                     @endif
+                    @if ($siteLogo || $siteTitle || $siteTagline)
+                        <livewire:site-branding :centered="true"  :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
+                    @endif
+                
+                    <div class="flex items-center gap-8">
+                        <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
+                        @if ($button_label && $button_url)
+                            <livewire:header.button :radius="true" :button_label="$button_label" :button_url="$button_url" />
+                        @endif
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+    @endif
     <div class="bg-[rgb(var(--mainHeaderBackgroundColor))] border-t border-[rgb(var(--base-color-30))] py-6">
         <div class="container-1320 mx-auto">
             <nav
