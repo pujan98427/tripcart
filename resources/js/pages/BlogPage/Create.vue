@@ -365,7 +365,7 @@ function closeSeoModal() {
 }
 
 function selectThisImage(image, socialType = null) {
-    seoSocialType.value = socialType;
+    seoSocialType = socialType;
 
     if (seoSocialType && socialType != "image") {
         seoSelectedImage.value[socialType] = image;
