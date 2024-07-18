@@ -47,17 +47,14 @@
                         >
                                
                                     <template x-if="date.hasGroupDiscount">
-                                        <div class="absolute group -top-2.5 group-discount">
+                                        <div class="absolute  -top-2.5 group-discount">
                                             <button
-                                                class="font-semibold capitalize px-3 py-1.5 rounded-2xl whitespace-nowrap inline-block text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)] text-xs"
-                                                x-on:mouseover="showConfirmationBox = true"
-                                                x-on:mouseleave="showConfirmationBox = false"
+                                                class="font-semibold capitalize peer px-3 py-1.5 rounded-2xl whitespace-nowrap inline-block text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)] text-xs"
                                             >
                                                 <span>Get Instant Confirmation</span>
                                             </button>
                                             <div
-                                                x-bind:class="{ 'invisible': !showConfirmationBox, 'opacity-100': showConfirmationBox }"
-                                                class="absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 md:left-2/4 top-[calc(100%_+_10px)] md:-translate-x-2/4 z-10 mt-2 w-[300px] sm:w-96 rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                class="absolute opacity-0 origin-[50%_0] peer-hover:visible peer-hover:opacity-100 peer-hover:auto group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 md:left-2/4 top-[calc(100%_+_10px)] md:-translate-x-2/4 z-10 mt-2 w-[300px] sm:w-96 rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 ring-1 ring-base-20 ring-opacity-5 focus:outline-none transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                 style="transition: all 0.2s cubic-bezier(0.5, 0, 0, 1.25), opacity 0.15s ease-out;"
                                             >
                                                 <span class="border-[12px] -top-6 inline-block drop-shadow-1 absolute left-10 sm:left-2/4 -translate-x-2/4 border-transparent border-b-white"></span>

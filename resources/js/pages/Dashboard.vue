@@ -152,19 +152,18 @@ async function handleDateFilter(date, type) {
                                         />
                                     </svg>
                                 </span>
-                                Your Free Trial Ends in
+                                Your free trial will expire in
                                 {{ authStore.user?.trial_remaining_days }} Days
                             </h2>
                             <p class="ml-10">
-                                When your trial expires, you'll revert to our
-                                Free plan. To keep using our paid features,
-                                upgrade to our paid plan.
+                                To continue using TripCart, please
                                 <router-link
                                     :to="{ name: 'plans' }"
                                     class="text-primary-100 font-semibold underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
                                 >
                                     Upgrade your plan
                                 </router-link>
+                                before the trial ends.
                             </p>
                         </div>
                     </div>

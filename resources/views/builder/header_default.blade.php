@@ -29,22 +29,24 @@
             {{ $customcss->value }}
         </style>
     @endif
-    <div class="bg-[rgb(var(--topHeaderBackgroundColor))] header-section hidden md:block {{ $button_url?'':'py-3' }}">
-        <div class="container-1320 mx-auto">
-            <div class="flex items-center justify-between flex-wrap gap-4">
-                @if ($contact_email || $contact_phone)
-                    <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
-                @endif
-                <div class="flex items-center gap-8">
-                    <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
-                    @if ($button_label && $button_url)
-                        <livewire:header.button :button_label="$button_label" :button_url="$button_url" />
+    @if ($contact_email || $contact_phone || $social_icons || $button_label || $button_url)
+        <div class="bg-[rgb(var(--topHeaderBackgroundColor))] header-section hidden md:block {{ $button_url?'':'py-3' }}">
+            <div class="container-1320 mx-auto">
+                <div class="flex items-center justify-between flex-wrap gap-4">
+                    @if ($contact_email || $contact_phone)
+                        <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
                     @endif
-                </div>
+                    <div class="flex items-center gap-8">
+                        <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
+                        @if ($button_label && $button_url)
+                            <livewire:header.button :button_label="$button_label" :button_url="$button_url" />
+                        @endif
+                    </div>
 
+                </div>
             </div>
         </div>
-    </div>
+    @endif
     <div class="bg-[rgb(var(--mainHeaderBackgroundColor))] py-4">
         <div class="container-1320 mx-auto">
             <nav class="hidden lg:flex items-center justify-between navigation" aria-label="Global">

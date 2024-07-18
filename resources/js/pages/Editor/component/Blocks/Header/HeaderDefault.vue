@@ -115,7 +115,10 @@ watch( props, () => {
     </component>
     <header id="userBlockLayout-{{index }}" class="relative site-header" >
         <div class="bg-[rgb(var(--topHeaderBackgroundColor))] header-section hidden md:block "
-        :class="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1] && props.layout_settings[11].fields[1].value)? '':'py-3'"
+            :class="(props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1] && props.layout_settings[11].fields[1].value)? '':'py-3'"
+            v-if="(props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && (props.layout_settings[9].fields[0].value||props.layout_settings[9].fields[1].value))
+            || (props.layout_settings && props.layout_settings[10] && props.layout_settings[10].value.length)
+            || (props.layout_settings && props.layout_settings[11] && (props.layout_settings[11].fields && (props.layout_settings[11].fields[0].value||props.layout_settings[11].fields[1].value)))"
         >
             <div class="container-1320 mx-auto">
                 <div class="flex items-center justify-between flex-wrap gap-4">
