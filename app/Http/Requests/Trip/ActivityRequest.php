@@ -25,4 +25,11 @@ class ActivityRequest extends FormRequest
             'gallery_id'  => ['nullable'],
         ];
     }
+
+    public function attributes(): array
+    {
+        return [
+            'slug' => 'link',
+        ];
+    }
 }
