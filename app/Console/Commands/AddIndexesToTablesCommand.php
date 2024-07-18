@@ -38,7 +38,7 @@ class AddIndexesToTablesCommand extends Command
                 'table' => 'agency_navigations',
                 'columns' => ['title', 'preview_items']
             ], [
-                'table' => 'navigation_menus',
+                'table' => 'agency_navigation_menus',
                 'columns' => ['name', 'general_id', 'initial_slug', 'custom_link', 'has_children', 'is_collection', 'resource_type', 'resource_id']
             ], [
                 'table' => 'agency_subscriptions',
@@ -248,20 +248,25 @@ class AddIndexesToTablesCommand extends Command
         ];
 
         foreach ($indexes as $index) {
-            $table = $index['table'];
+            $table_original_name = $index['table'];
             $columns = $index['columns'];
 
             try {
-                $tableName=  "swe_$table";
-                Schema::table($table, function (Blueprint $table) use ($columns, $tableName) {
+                $this->info(" ********************************** Indexing begins to Table: {$table_original_name}");
+                $tableName =  "swe_$table_original_name";
+                Schema::table($table_original_name, function (Blueprint $table) use ($columns, $table_original_name, $tableName) {
                     foreach ($columns as $column) {
                         $indexName = Str::snake("idx_{$tableName}_{$column}");
-                        $table->index($column, $indexName);
+                        if (!Schema::hasIndex($table_original_name, $indexName)) {
+                            $table->index($column, $indexName);
+                        } else {
+                            $this->error("Index already exists on table: {$table_original_name} for column: {$column}");
+                        }
                     }
                 });
-                $this->info("Indexes added successfully to table: {$table}");
+                $this->info(" ********************************** Indexes completed for table: {$table_original_name}");
             } catch (Exception $e) {
-                $errorMessage = "Failed to add indexes to table: {$table}. Error: " . $e->getMessage();
+                $errorMessage = "Failed to add indexes to table: {$table_original_name}. Error: " . $e->getMessage();
                 $this->error($errorMessage);
                 Log::error($errorMessage);
             }
