@@ -27,7 +27,7 @@ const authStore = useAuthStore();
 const router = useRouter();
 let passwordTypePassword = ref(true);
 let submitting = ref(false);
-let btnLabel = ref("Login");
+let btnLabel = ref("Log In");
 
 interface credentialInterface {
     email: string;
@@ -126,7 +126,7 @@ const passwordType = computed(() => {
             <div class="space-y-6 mt-10">
                 <SocialButton
                     @clicked="authLogin('google')"
-                    label="Continue with Google"
+                    label="Sign in with Google"
                 >
                     <GoogleSvg />
                 </SocialButton>

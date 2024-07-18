@@ -64,7 +64,7 @@ export const useTripStore = defineStore("useTripStore", () => {
         other_info: "",
         bufferTime: {
             time: "",
-            duration: "",
+            duration: "day",
         },
     });
 
@@ -234,7 +234,7 @@ export const useTripStore = defineStore("useTripStore", () => {
             other_info: "",
             bufferTime: {
                 time: "",
-                duration: "",
+                duration: "day",
             },
         };
         itinerariesList.value = [

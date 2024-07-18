@@ -31,18 +31,18 @@ const router = useRouter();
 const currency = ref([]);
 
 const bufferTime = ref([
-    {
-        title: "Select a time duration",
-        slug: "",
-    },
+    // {
+    //     title: "Select a time duration",
+    //     slug: "",
+    // },
     {
         title: "Day(s)",
         slug: "day",
     },
-    {
-        title: "Hour(s)",
-        slug: "hour",
-    },
+    // {
+    //     title: "Hour(s)",
+    //     slug: "hour",
+    // },
 ]);
 
 const emits = defineEmits<{
@@ -551,7 +551,9 @@ function priceChange(
                             :lists="bufferTime"
                             valueKey="slug"
                             nameKey="title"
+                            selected="day"
                             class="max-w-[205px] w-full"
+                            disabled="true"
                             v-model="generalTrip.bufferTime.duration"
                         />
                     </div>

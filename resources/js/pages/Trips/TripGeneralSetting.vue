@@ -602,13 +602,16 @@ function updateAgeRange(count: string, index: number): void {
                                 </div>
 
                                 <div class="">
-                                    <SelectField
+                                   
+                                      <SelectField
                                         v-model="generalTrip.duration_type"
                                         :lists="duration"
                                         class="min-w-[100px] w-full"
                                         nameKey="title"
                                         valueKey="slug"
-                                    />
+                                          disabled="true"
+                                    /> 
+                                  
                                     <ValidationError
                                         :errors="validationErrors.duration_type"
                                     />

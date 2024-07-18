@@ -276,7 +276,7 @@ onMounted(async () => {
                     >By creating an account, you agree to our
                         <a
                             class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100"
-                            href=""
+                            href="https://tripcart.com/terms-and-conditions/"
                             target="_blank"
                             rel="noopener noreferrer"
                         >Terms and Conditions</a
@@ -284,7 +284,7 @@ onMounted(async () => {
                         and
                         <a
                             class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100"
-                            href=""
+                            href="https://tripcart.com/privacy-policy/"
                             target="_blank"
                             rel="noopener noreferrer"
                         >Privacy Policy</a
