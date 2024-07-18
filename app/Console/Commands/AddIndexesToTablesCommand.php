@@ -6,6 +6,8 @@ use Illuminate\Console\Command;
 use Illuminate\Support\Facades\Schema;
 use Illuminate\Database\Schema\Blueprint;
 use Illuminate\Support\Str;
+use Exception;
+use Illuminate\Support\Facades\Log;
 
 class AddIndexesToTablesCommand extends Command
 {
@@ -79,7 +81,7 @@ class AddIndexesToTablesCommand extends Command
                 'columns' => ['slug', 'name', 'order', 'icon', 'type', 'placeholder', 'status']
             ], [
                 'table' => 'custom_trip_metas',
-                'columns' => ['name', 'icon']
+                'columns' => ['name']
             ], [
                 'table' => 'difficulty_levels',
                 'columns' => ['title', 'slug', 'icon']
@@ -88,7 +90,7 @@ class AddIndexesToTablesCommand extends Command
                 'columns' => ['integration_type', 'sender_name', 'sender_email']
             ], [
                 'table' => 'email_sequence_emails',
-                'columns' => ['user_id', 'type', 'name', 'subject', 'is_scheduled', 'trigger', 'trigger_timing', 'trigger_duration', 'trigger_unit', 'is_active', 'is_default']
+                'columns' => ['user_id', 'type', 'name', 'is_scheduled', 'trigger', 'trigger_timing', 'trigger_duration', 'trigger_unit', 'is_active', 'is_default']
             ], [
                 'table' => 'email_sequence_globals',
                 'columns' => ['header_image']
@@ -112,7 +114,7 @@ class AddIndexesToTablesCommand extends Command
                 'columns' => ['from', 'to', 'type']
             ], [
                 'table' => 'galleries',
-                'columns' => ['image', 'title', 'caption', 'alt_text', 'width', 'height', 'size', 'full_path']
+                'columns' => ['image', 'title', 'alt_text', 'width', 'height', 'size', 'full_path']
             ], [
                 'table' => 'galleryables',
                 'columns' => ['galleryable_id', 'galleryable_type']
@@ -244,5 +246,27 @@ class AddIndexesToTablesCommand extends Command
                 'columns' => ['order', 'value', 'infoable_id', 'infoable_type']
             ]
         ];
+
+        foreach ($indexes as $index) {
+            $table = $index['table'];
+            $columns = $index['columns'];
+
+            try {
+                $tableName=  "swe_$table";
+                Schema::table($table, function (Blueprint $table) use ($columns, $tableName) {
+                    foreach ($columns as $column) {
+                        $indexName = Str::snake("idx_{$tableName}_{$column}");
+                        $table->index($column, $indexName);
+                    }
+                });
+                $this->info("Indexes added successfully to table: {$table}");
+            } catch (Exception $e) {
+                $errorMessage = "Failed to add indexes to table: {$table}. Error: " . $e->getMessage();
+                $this->error($errorMessage);
+                Log::error($errorMessage);
+            }
+        }
+
+        $this->info('Indexing process completed.');
     }
 }
