@@ -18,6 +18,11 @@ const currencies = ref([]);
 const savedCurrency = ref([]);
 const showSelect = ref(false);
 const loading = ref(false);
+
+onMounted(() => {
+    getCurrencies();
+});
+
 const getSavedCurrency = async () => {
     try{
         const response = await getSavedCurrencyData();
@@ -72,11 +77,11 @@ const saveCurrency = async () => {
 
             <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>
 
-            <div class="mt-8" v-if="!showSelect">
+            <div v-if="!showSelect" class="mt-8" >
                 <TableLoader />
             </div>
 
-            <form @submit.prevent="saveCurrency" v-if="showSelect">
+            <form  v-else @submit.prevent="saveCurrency">
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[200px] inline-flex items-center gap-1.5">
                         <label for="currency" class="text-sm font-semibold text-base-100">
