@@ -130,9 +130,9 @@ onBeforeMount(() => {
                     <!-- HEADER -->
                     <li v-if="item.type === 'HEADER'" class="menu-separator">
                         <div
-                            class="layout-menuitem-root-text font-semibold px-3 py-2.5 text-primary-100 uppercase"
+                            class="layout-menuitem-root-text separator block border-t border-light my-4 "
                         >
-                            {{ item.label }}
+                          
                         </div>
                     </li>
 
