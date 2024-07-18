@@ -10,7 +10,7 @@ export default class GalleryImage {
         this.api = api;
         this.block = block;
         this.readOnly = config.readOnly;
-        this.onToggleImageModalPost = config.onToggleImageModalPost;
+        this.onToggleImageModal = config.onToggleImageModal;
         this.data = {
             url: data.url || "",
             caption: data.caption || "",
@@ -44,8 +44,8 @@ export default class GalleryImage {
             this._createImage(this.data.url, this.data.caption);
         }else{
             // emit toggleImageModalPost event to open the image modal
-            if (typeof this.onToggleImageModalPost === "function") {
-                this.onToggleImageModalPost({
+            if (typeof this.onToggleImageModal === "function") {
+                this.onToggleImageModal({
                     socialType: "image",
                     showImage: this._createImage.bind(this),
                 });

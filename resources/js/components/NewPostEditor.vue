@@ -28,7 +28,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 const emits = defineEmits([
   "saveNote",
   "showCustomFormModal",
-  "toggleImageModalPost"
+  "toggleImageModal"
 ]);
 
 const notes = ref(props.note);
@@ -98,7 +98,7 @@ const tools = {
   image: {
     class: GalleryImage,
     config: {
-      onToggleImageModalPost: (data) => emits("toggleImageModalPost", data)
+      onToggleImageModal: (data) => emits("toggleImageModal", data)
     },
     inlineToolbar: true
   },
