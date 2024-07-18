@@ -22,9 +22,9 @@
     <div
         class="container-1320 mx-auto flex items-center justify-center flex-wrap gap-5 md:gap-[22px] mt-8 md:mt-14"
     >
-        @foreach ($activities as $activity)
+        @foreach ($activities as $index=>$activity)
             <div
-                class="text-center basis-[200px] shrink-0">
+                class="text-center basis-[196px] shrink-0">
                 <figure class="pt-[139%] relative act-thumbnail">
                     @if ($activity->defaultImage)
                         <a href="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}" aria-label="link">
@@ -37,7 +37,12 @@
 
                         </a>
                     @else
-                    <div  class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  w-full h-full fallback-img"></div>
+                    
+                    <img
+                    src="{{'/images/blocks/activities/activities-'.strval($index).'.jpg'}}"
+                    alt="activity fallback image"
+                    class="absolute top-0 left-0 rounded-[150px]"
+                />
                     @endif
                 </figure>
                 <div class="pt-6">

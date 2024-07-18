@@ -33,7 +33,7 @@ watch(() => selectedFontFamily.value, (newValue) => {
                 <input
                     v-bind="attributes"
                     v-on="events"
-                    placeholder="Search font family"
+                    placeholder="Search  "
                     class="vs__search !bg-white"
 
                 />

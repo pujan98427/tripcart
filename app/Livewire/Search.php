@@ -85,8 +85,8 @@ class Search extends Component
             ->selectRaw('MAX(selling_price) AS maxPrice, MIN(selling_price) AS minPrice')
             ->where('is_default', true)
             ->first();
-            $this->minPrice = $minPrice = $prices->minPrice;
-            $this->maxPrice = $maxPrice = $prices->maxPrice;
+            $this->minPrice = $prices->minPrice;
+            $this->maxPrice = $prices->maxPrice;
         /*
          * Set values for filters
          */

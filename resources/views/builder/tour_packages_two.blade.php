@@ -39,11 +39,11 @@
                             class="rounded-t-2xl aspect-video object-cover" alt="" srcset="">
                         </a>
                             @else
-                            <div class="rounded-t-2xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video fallback-img">
-
-                            </div>
-
-
+                            <img  
+                            src="/images/blocks/blog/blog-1.jpg"
+                            alt="tour fallback-image"
+                            class="rounded-t-2xl "
+                        />
                             @endif
                         <!-- bg-[linear-gradient(30.59deg,_#E38415_20.8%,_#F59F18_84.66%)] -->
                         @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)

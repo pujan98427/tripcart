@@ -148,12 +148,16 @@ const getDestinationsData = async () => {
         >
             <template v-if="showDummyData">
                 <div
-                    v-for="item in 3"
+                    v-for="(item,index) in 3"
                     class="relative group "
                 >
                 <!-- group-hover:h-[calc(100%_-_50px)] h-full -->
                     <figure class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out">
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)]  aspect-video md:aspect-square fallback-img"></div>
+                        <img
+                            :src="`/images/blocks/destination/destination-${index}.jpg`"
+                            alt="destination fallback image"
+                            class="rounded-lg"
+                        />
                     </figure>
                     <div class="translate-y-0 group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out">
                         <div
@@ -201,7 +205,12 @@ const getDestinationsData = async () => {
                             v-if="destination.image"
                             class="rounded-lg aspect-video md:aspect-square object-cover "
                         />
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] w-full  aspect-video md:aspect-square fallback-img" v-else></div>
+                        <img
+                            v-else
+                            :src="`/images/blocks/destination/destination-${index}.jpg`"
+                            alt="destination fallback image"
+                            class="rounded-lg"
+                        />
                     </figure>
                     <div class="translate-y-0 group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out">
                         <div

@@ -1,4 +1,4 @@
-<div class="flex max-[767px]:justify-between text-sm dest-list"  x-data="{showMoreData: false}">
+<div class="flex max-[767px]:justify-between text-sm dest-list"  x-data="{showMoreData: false}"  [x-cloak]>
     @if ($showLabel)
         <strong class="font-semibold flex-[0_0_110px] ">Destinations:</strong>
     @endif
@@ -26,7 +26,6 @@
             @foreach ($destinations as $destination)
             <a href="{{ '/'.$seoDestinationSlug.'/'.$destination->slug }}" class="hover:text-[rgb(var(--primary-color-90))]">
                     {{ $destination->name }}</a>{{$loop->last ? '' : ', '}}
-
         @endforeach
             <button
                 class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-90))] font-normal"
@@ -34,5 +33,5 @@
                 show less
             </button>
     </span>
-
 </div>
+

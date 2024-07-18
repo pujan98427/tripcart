@@ -62,6 +62,14 @@ let routes = [
         },
     },
     {
+        path: "/account/custom-domain",
+        name: "custom-domain",
+        component: () => import("../pages/DomainSetting/Index.vue"),
+        meta: {
+            title: "Custom Domain",
+        },
+    },
+    {
         path: "/dashboard",
         name: "dashboard",
         component: importPage("Dashboard"),

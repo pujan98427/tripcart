@@ -1,6 +1,5 @@
 <script setup>
 import GoBackButton from "@/pages/Trips/nav/GoBackButton.vue";
-import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
 import { useRoute, useRouter } from "vue-router";
 import { onMounted, shallowRef } from "vue";
@@ -25,7 +24,6 @@ const menuItems = shallowRef([
     { type: "ITEM", label: "Plans", to: "/account/plans", },
     { type: "ITEM", label: "Payment History", to: "/account/payment-history", },
     { type: "Header", label: "Misc Settings", icon: AccountSettingSvg },
-    { type: "ITEM", label: "Custom Domain", to: "/account/custom-domain", },
     { type: "ITEM", label: "Usage", to: "/account/usage", },
     { type: "ITEM", label: "Cache Settings", to: "/account/cache-settings", },
 ]);

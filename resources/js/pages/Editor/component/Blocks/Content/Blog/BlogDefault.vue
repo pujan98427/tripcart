@@ -9,14 +9,14 @@ const defaultLayoutSettings = ref([
         type: "text",
         name: "title",
         text: "Title",
-        value: null,
+        value: "Travelling With Our Thoughts",
         classes: "my-2",
     },
     {
         type: "description",
         name: "description",
         text: "Description",
-        value: null,
+        value: "Recent Articles",
         classes: "border-b my-4",
     },
     {
@@ -32,14 +32,14 @@ const defaultLayoutSettings = ref([
         type: "text",
         name: "read_more_label",
         text: "Read More Label",
-        value: null,
+        value: "Read More",
         classes: "my-2",
     },
     {
         type: "text",
         name: "button_label",
         text: "Button Label",
-        value: null,
+        value: "View All Articles",
         classes: "my-2",
     },
     {
@@ -69,11 +69,11 @@ const defaultStyleSettings = ref([
         classes: "border-b my-4",
     },
     {
-        name: "custom_css",
-        type: "custom_css",
-        text: "Custom CSS",
-        value: null,
-        classes: "",
+        "name": "custom_css",
+        "type": "custom_css",
+        "text": "Custom CSS",
+        "value": null,
+        "classes": "",
     },
 ]);
 interface PropsInterface {
@@ -156,11 +156,14 @@ const getPostsData = async () => {
     <div class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
         <template v-if="showDummyData">
             <div class=" "
-            v-for="item in 3" >
+            v-for="(item,index) in 3" >
                 <figure>
-                    <div
-                        class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] max-h-[280px] min-h-[280px] aspect-video fallback-img"
-                    ></div>
+                    
+                    <img 
+                            :src="`/images/blocks/blog/blog-${index}.jpg`"
+                            alt="blog fallback image"
+                            class="rounded-t-lg "
+                        />
                 </figure>
                 <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
                     <div class=" flex items-center flex-wrap gap-2 category-list">
@@ -192,10 +195,12 @@ const getPostsData = async () => {
                         v-if="post.featured_image"
                         :src="post.featured_image"
                         class="rounded-t-2xl" alt="" srcset="">
-                    <div
-                        v-else
-                        class="rounded-t-lg bg-[rgba(var(--primary-color-100),0.2)] aspect-video w-full max-h-[280px] min-h-[280px] fallback-img"
-                    ></div>
+                   
+                    <img 
+                            :src="`/images/blocks/blog/blog-${index}.jpg`"
+                            alt="blog fallback image"
+                            class="rounded-t-lg "
+                        />
                 </figure>
                 <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
                     <div class="flex items-center flex-wrap gap-2 category-list">

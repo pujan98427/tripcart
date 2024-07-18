@@ -40,9 +40,11 @@
                             class="rounded-t-2xl aspect-video object-cover" alt="" srcset="">
                         </a>
                             @else
-                            <div class="rounded-t-3xl bg-[rgba(var(--primary-color-100),0.2)] aspect-video fallback-img">
-
-                            </div>
+                            <img  
+                            src="/images/blocks/blog/blog-2.jpg"
+                            alt="tour fallback-image"
+                            class="rounded-t-2xl "
+                        />
 
 
                             @endif
