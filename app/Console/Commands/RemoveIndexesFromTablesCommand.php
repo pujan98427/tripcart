@@ -256,7 +256,7 @@ class RemoveIndexesFromTablesCommand extends Command
                 $tableName = "swe_$tableOriginalName";
                 Schema::table($tableOriginalName, function (Blueprint $table) use ($columns, $tableOriginalName, $tableName) {
                     foreach ($columns as $column) {
-                        $indexName = Str::snake("idx_{$tableName}_{$column}");
+                        $indexName = Str::snake("{$tableName}_{$column}_index");
                         if (Schema::hasIndex($tableOriginalName, $indexName)) {
                             $table->dropIndex($indexName);
                             $this->info("Index removed on table: {$tableOriginalName} for column: {$column}");
