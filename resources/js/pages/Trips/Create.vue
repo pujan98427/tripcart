@@ -118,9 +118,9 @@ onMounted(() => {
                 class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"
             ></div>
             <aside
-                class="w-[265px] fixed top-0 bg-white bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
+                class="w-[265px] fixed top-0 bg-[#EEF4F9] bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
             >
-                <div class="pt-[104px] h-screen overflow-y-auto small-scroll">
+                <div class="pt-[104px]">
                     <TripAside
                         :active="currentSection"
                         @click="selectedMenu"
@@ -128,6 +128,7 @@ onMounted(() => {
                     />
                 </div>
             </aside>
+           
             <section class="pl-[298px]">
                 <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div

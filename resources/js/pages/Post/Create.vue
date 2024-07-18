@@ -470,7 +470,7 @@ function PostTitle(text) {
                                 :note="formData.description"
                                 @save-note="saveNote"
                                 :selectedImage="selectedImage"
-                                @toggleImageModalPost="toggleImageModalPost"
+                                @toggleImageModal="toggleImageModalPost"
                             />
 
                         </div>

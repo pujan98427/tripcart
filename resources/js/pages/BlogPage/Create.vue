@@ -406,7 +406,7 @@ function fileSelected(file) {
     </div>
 
     <div v-else class="bg-white min-h-full">
-        <select-file ref="pageCover" title="Featured Image" @file-selected="selectThisImage" />
+        <select-file ref="pageCover" title="Select Image" @file-selected="selectThisImage" />
         <Header
             @image-selected="fileSelected"
             :selectedImage="selectedImage"
@@ -502,7 +502,7 @@ function fileSelected(file) {
                 :customForm="true"
                 @save-note="saveNote"
                 :selectedImage="selectedImage"
-                @toggleImageModalPost="toggleImageModalPost"
+                @toggleImageModal="toggleImageModalPost"
                 @showCustomFormModal="addForm"
               />
             </div>

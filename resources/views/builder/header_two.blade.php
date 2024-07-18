@@ -27,27 +27,29 @@
             {{ $customcss->value }}
         </style>
     @endif
-    <div class="hidden lg:block header-section bg-[rgb(var(--topHeaderBackgroundColor))]">
-        <div class="container-1320 mx-auto">
-            <div
-                class="flex items-center justify-between flex-wrap gap-4 py-5"
-            >
-                <!-- logo -->
-                @if ($siteLogo || $siteTitle || $siteTagline)
-                    <livewire:site-branding :site_logo="$siteLogo"  :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
-                @endif
-                <!-- contact & social icon -->
+    @if ($siteLogo || $siteTitle || $siteTagline || $contact_email || $contact_phone || $social_icons)
+        <div class="hidden lg:block header-section bg-[rgb(var(--topHeaderBackgroundColor))]">
+            <div class="container-1320 mx-auto">
                 <div
-                    class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
+                    class="flex items-center justify-between flex-wrap gap-4 py-5"
                 >
-                    @if ($contact_email || $contact_phone)
-                        <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
+                    <!-- logo -->
+                    @if ($siteLogo || $siteTitle || $siteTagline)
+                        <livewire:site-branding :site_logo="$siteLogo"  :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
                     @endif
-                    <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
+                    <!-- contact & social icon -->
+                    <div
+                        class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3"
+                    >
+                        @if ($contact_email || $contact_phone)
+                            <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
+                        @endif
+                        <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
+                    </div>
                 </div>
             </div>
         </div>
-    </div>
+    @endif
     <div class="bg-[rgb(var(--mainHeaderBackgroundColor))] py-4 lg:py-0">
         <div class="container-1320 mx-auto">
             <div class=" {{ $button_url?'':'py-3' }}">

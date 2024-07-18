@@ -12,7 +12,6 @@ import Input from "@/components/Input.vue";
 import EyeOffSvg from "@/svgs/EyeOffSvg.vue";
 import EyeSvg from "@/svgs/EyeSvg.vue";
 import TableLoader from "@/components/TableLoader.vue";
-import SearchField from "@/components/SearchField.vue";
 import Settings from "./Settings.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import {
@@ -25,12 +24,13 @@ import SwitchToggle from "@/components/SwitchToggle.vue";
 import { useGatewayStore } from "@/store/paymentGateway";
 import Editor from "@/components/Editor.vue";
 import List from "@editorjs/list";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
+
 const useGateway = useGatewayStore();
 const { gateway, gatewayModal } = storeToRefs(useGateway);
 
 const toast = createToaster();
 const paymentGateways = ref<Array<any>>([]);
-const router = useRouter();
 const loading = ref(true);
 const currentIntegration = ref({
     label: "Payment Gateways",
@@ -156,7 +156,28 @@ const saveGateway = async () => {
 
 const emits = defineEmits<{
     (event: "saved", menu: string);
+    (event: "toggleImageModal", data: object);
 }>();
+const emitterFunction = () => {
+  alert('sdf')
+};
+
+let editorImage = ref(null);
+const pageCover = ref(null);
+const tools = {
+  unorderedList: {class: List,inlineToolbar: true},
+  paragraph: false,
+};
+
+const toggleImageModalCart = (args = null): void => {
+    editorImage = args;
+    validationErrors.value.images = [];
+    pageCover.value.openDialog();
+};
+
+function selectThisImage(image, socialType = null) {
+      editorImage.showImage(image.path, image.caption);
+}
 </script>
 
 <template>
@@ -225,7 +246,7 @@ const emits = defineEmits<{
                                         "
                                     />
 
-                                    <Button 
+                                    <Button
                                         v-if="paymentGateway?.credential_fields?.length"
                                         class="py-[11px] px-6"
                                         @click.prevent="
@@ -251,7 +272,7 @@ const emits = defineEmits<{
                                             Can’t find the payment gateway you are
                                             looking for?
                                         </h3>
-                                     
+
                                         <Button
                                             class="py-[11px] px-6 "
                                             @click="requestPaymentGateway = true"
@@ -370,10 +391,11 @@ const emits = defineEmits<{
                 <form class="space-y-6" @submit.prevent="saveGateway">
                     <!-- field -->
                     <template v-if="gateway.name =='Bank Transfer'">
-                    
+
                         <!-- <textarea v-model="gateway.credential_fields[0].credential" v-autoResize rows="2" class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded-lg shadow-1 py-2.5 px-4" placeholder="Your bank details here..."></textarea> -->
                         <div class="bank-payment">
                             <Editor
+                                :gallery-image-tool="true"
                                 :note="gateway.credential_fields[0].credential"
                                 @saveNote="
                                     (data) =>
@@ -382,7 +404,8 @@ const emits = defineEmits<{
                                 "
                                 :autofocus="true"
                                 default-block="unorderedList"
-                                :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
+                                :tools="tools"
+                                @toggleImageModal="toggleImageModalCart"
                             />
 
                         </div>
@@ -434,7 +457,7 @@ const emits = defineEmits<{
                             </div>
                             <ValidationError :errors="validationErrors?.credential" />
                         </div>
-                    </div>                    
+                    </div>
                     <div class="border-b border-base-30 "></div>
                     <div class="flex gap-4 pt-2">
                         <Button class="px-6 py-[11px]" type="submit">
@@ -444,6 +467,7 @@ const emits = defineEmits<{
                 </form>
             </Modal>
             <!-- // end of payment gateways configuration modal -->
+          <select-file ref="pageCover" title="Select Image" @file-selected="selectThisImage" />
         </main>
     </Layout>
 </template>
