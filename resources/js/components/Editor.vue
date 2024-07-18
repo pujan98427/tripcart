@@ -3,6 +3,7 @@ import EditorJS, { OutputData } from "@editorjs/editorjs";
 import Header from "@editorjs/header";
 import List from "@editorjs/list";
 import { onMounted, ref } from "vue";
+import Marker from "@editorjs/marker";
 import GalleryImage from "../editorjs/GalleryImage";
 
 interface PropsInterface {
@@ -24,6 +25,10 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     list: {
       class: List,
       inlineToolbar: true,
+    },
+    Marker: {
+        class: Marker,
+        shortcut: "CMD+SHIFT+M",
     },
   },
   defaultBlock: 'paragraph',
@@ -72,7 +77,9 @@ const getTrimmedText = (text) => {
   if (typeof text !== 'string') {
     return text;
   }
-  text = text.replace(/&nbsp;/g, "");
+  // replace all &nbsp; with empty string only at start of string
+  text = text.replace(/^&nbsp;/g, "");
+  // text = text.replace(/&nbsp;/g, "");
   return text.trim();
 };
 

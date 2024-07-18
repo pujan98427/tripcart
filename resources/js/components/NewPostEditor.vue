@@ -10,6 +10,7 @@ import Checklist from "@editorjs/checklist";
 import NestedList from "@editorjs/nested-list";
 import Embed from "@editorjs/embed";
 import { ref } from "vue";
+import Marker from "@editorjs/marker";
 import GalleryImage from "../editorjs/GalleryImage";
 import CustomForm from "../editorjs/CustomForm";
 
@@ -102,6 +103,10 @@ const tools = {
     },
     inlineToolbar: true
   },
+  Marker: {
+        class: Marker,
+        shortcut: "CMD+SHIFT+M",
+    },
 
 };
 
