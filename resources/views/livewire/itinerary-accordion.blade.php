@@ -1,11 +1,11 @@
 <div class="" x-data="{ open: @entangle('activeAccordion') }">
     @if ($title)
         <div
-            class="flex justify-between items-center itinerary-accordion-toggle gap-4 cursor-pointer"
+            class="flex justify-between items-center itinerary-accordion-toggle gap-4 cursor-pointer transition-all duration-300 ease-in-out"
             @click="open = !open"
         >
             <h3
-                class="relative {{ $index === 0 || $index === $total_itineraries - 1 ? "location-icon" : " before:h-[12px] before:w-[12px] before:rounded-full before:bg-base-30 before:-left-[46px] before:absolute before:top-[6px]" }}"
+                class="relative transition-all duration-300 ease-in-out {{ $index === 0 || $index === $total_itineraries - 1 ? "location-icon" : " before:h-[12px] before:w-[12px] before:rounded-full before:transition-all before:duration-300 before:ease-in-out before:bg-base-30 before:-left-[46px] before:absolute before:top-[6px]" }}"
             >
                 {{ $day ? $durationType . " " . $day . " : " : "" }}
                 {{ $title }}
@@ -18,7 +18,12 @@
             </span>
         </div>
 
-        <div class="transition-all duration-300 ease-in-out itinerary-accordion-content" x-show="open" >
+        <div class="transition-all duration-300 ease-in-out itinerary-accordion-content" x-show="open" x-transition:enter="transition ease-out duration-300 transform opacity-0 scale-95" 
+        x-transition:enter-start="opacity-0 scale-95" 
+        x-transition:enter-end="opacity-100 scale-100" 
+        x-transition:leave="transition ease-in duration-300 transform opacity-100 scale-100" 
+        x-transition:leave-start="opacity-100 scale-100" 
+        x-transition:leave-end="opacity-0 scale-95" >
             <div class="mt-6 md:pr-8">
                 <div class="space-y-6">
                     <div class="editor-content">
