@@ -26,7 +26,7 @@ const editTitle = ref(false);
 const slug = ref(null);
 const route = useRoute();
 const btnText = ref("Publish");
-const fileUploadUrl = ref("");
+// const fileUploadUrl = ref("");
 const createMode = ref(true);
 const loaded = ref(false);
 const submitting = ref(false);
@@ -317,7 +317,7 @@ const fetchParentData = (slug = null) => {
         .post("blog-page/get-parent-data", { slug: slug })
         .then((response: AxiosResponse) => {
             pages.value = response.data.data.pages;
-            fileUploadUrl.value = response.data.data.fileUploadUrl;
+            // fileUploadUrl.value = response.data.data.fileUploadUrl;
             customForms.value = response.data.data.customForms;
         })
         .catch((error: AxiosError) => {
