@@ -29,6 +29,7 @@ const btnText = ref("Publish");
 const fileUploadUrl = ref("");
 const createMode = ref(true);
 const loaded = ref(false);
+const submitting = ref(false);
 const parentSlug = ref(null);
 const router = useRouter();
 const toast = createToaster();
@@ -92,7 +93,7 @@ const pageUrl = computed(() => {
         }{
             return `${agency_domain}/  `;
         }
-       
+
     }
 });
 
@@ -217,6 +218,7 @@ const fetchBlogPage = (slug: string): void => {
 };
 
 const createPage = (): void => {
+    submitting.value = true;
     // JSON.stringify the description object if it is not a string
     if (typeof formData.value.description !== "string") {
         formData.value.description = JSON.stringify(formData.value.description);
@@ -248,10 +250,15 @@ const createPage = (): void => {
         // @ts-expect-error
         validationErrors.value = error.response.data.errors;
       }
-    });
+    }).finally(() => {
+      submitting.value = false;
+    })
 };
 
 const updatePage = (): void => {
+    if (formData.value.published){
+        submitting.value = true;
+    }
   if (typeof formData.value.description !== "string") {
     formData.value.description = JSON.stringify(formData.value.description);
   }
@@ -265,12 +272,12 @@ const updatePage = (): void => {
   Api()
     .put(`/blog-pages/${slug.value}`, { ...formData.value })
     .then((response: AxiosResponse) => {
-      router.push({
-        name: "update-blog-page",
-        params: { slug: formData.value.slug }
-      });
-      slug.value = formData.value.slug;
-      fetchBlogPage(slug.value);
+      // router.push({
+      //   name: "update-blog-page",
+      //   params: { slug: formData.value.slug }
+      // });
+      // slug.value = formData.value.slug;
+      // fetchBlogPage(slug.value);
       showTempPreviewLink.value = true;
       tempPreviewMessage.value = "Page updated successfully";
       setTimeout(() => {
@@ -281,6 +288,8 @@ const updatePage = (): void => {
     .catch((error: AxiosError) => {
       // @ts-expect-error
       validationErrors.value = error.response.data.errors;
+    }).finally(() => {
+      submitting.value = false;
     });
 };
 
@@ -421,6 +430,7 @@ function fileSelected(file) {
             @toggleSeoModal="toggleSeoModal"
             @toggleImageModalPost="toggleImageModalPost"
             @removeImageFromGallery="removeImageFromGallery"
+            :loading="submitting"
         />
         <main>
 
@@ -506,7 +516,7 @@ function fileSelected(file) {
                 @showCustomFormModal="addForm"
               />
             </div>
-           
+
 
           </div>
         </div>

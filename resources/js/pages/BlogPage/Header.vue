@@ -54,11 +54,11 @@ const cancelDelete = (): void => {
 const confirmDelete = async() => {
     showDeleteModal.value = false;
     try {
-      const response = await store.dispatchDeletePage(deleteSlug.value);;
-      toast.success("Deleted successfully");
-      await router.push({ name: "blog-page" });
+        const response = await store.dispatchDeletePage(deleteSlug.value);;
+        toast.success("Deleted successfully");
+        await router.push({ name: "blog-page" });
     }catch (error) {
-      toast.error(error.response.data.message);
+        toast.error(error.response.data.message);
     }
 };
 
@@ -98,6 +98,7 @@ const props = defineProps<{
     createMode?: boolean;
     pageUrl?: string;
     pages?:[];
+    loading: false;
 }>();
 
 const emitAfterClickOutside = (event) => {
@@ -170,13 +171,11 @@ function fileSelected(file: Image) {
                 SEO
             </button>
             <Button :primaryOutline="true"
-                classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                :disabled="!formData.published && !createMode"
-                @click="submit(false)"
-            >
-                Draft
-            </Button>
+                    classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
+                    :disabled="!formData.published && !createMode"
+                    @click="submit(false)">Draft</Button>
             <Button
+                :loading="loading"
                 classes="py-[11px]  inline-flex   px-6  text-sm"
                 @click="submit(true)"
             >
