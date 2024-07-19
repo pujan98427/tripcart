@@ -198,7 +198,7 @@ function showMoreDestinations(index) {
                     >
                         <figure class="relative px-4 rounded-2xl -mt-6">
                             <img   
-                                    src="/images/blocks/blog/blog-2.jpg"
+                                    src="/images/blocks/blog/blog-3.jpg"
                                     alt="tour fallback-image"
                                     class="rounded-t-2xl "
                                 />
@@ -339,7 +339,7 @@ function showMoreDestinations(index) {
                                 :src="trip.default_image"
                                 class="rounded-t-2xl aspect-video object-cover" alt="" srcset="">
                                 <img   
-                                    src="/images/blocks/blog/blog-1.jpg"
+                                    src="/images/blocks/blog/blog-3.jpg"
                                     alt="tour fallback-image"
                                     class="rounded-t-2xl "
                                 />

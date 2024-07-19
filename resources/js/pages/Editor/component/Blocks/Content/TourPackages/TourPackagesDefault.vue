@@ -230,7 +230,7 @@ function showMoreDestinations(index) {
                         >
                             <figure class="relative">
                                 <img 
-                                    src="/images/blocks/blog/blog-0.jpg"
+                                    src="/images/blocks/blog/blog-1.jpg"
                                     alt="tour fallback image"
                                     class="rounded-t-lg "
                                    
@@ -384,7 +384,7 @@ function showMoreDestinations(index) {
                                     v-if="trip.default_image"
                                 />
                                 <img  v-else
-                                    src="/images/blocks/blog/blog-0.jpg"
+                                    src="/images/blocks/blog/blog-1.jpg"
                                     alt="tour fallback image"
                                     class="rounded-t-lg "
                                    

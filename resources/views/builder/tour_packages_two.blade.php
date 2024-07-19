@@ -40,7 +40,7 @@
                         </a>
                             @else
                             <img  
-                            src="/images/blocks/blog/blog-1.jpg"
+                            src="/images/blocks/blog/blog-3.jpg"
                             alt="tour fallback-image"
                             class="rounded-t-2xl "
                         />

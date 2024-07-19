@@ -26,7 +26,7 @@
             </p>
         @endif
         <div
-            class="container-1320 mx-auto grid md:grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-x-[22px] smd:gap-y-16 mt-8 sm:mt-14"
+            class="container-1320 mx-auto grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-x-[22px] smd:gap-y-16 mt-8 sm:mt-14"
         >
         @foreach ($trips as $trip)
             <div
@@ -41,7 +41,7 @@
                         </a>
                             @else
                             <img  
-                            src="/images/blocks/blog/blog-2.jpg"
+                            src="/images/blocks/blog/blog-4.jpg"
                             alt="tour fallback-image"
                             class="rounded-t-2xl "
                         />
