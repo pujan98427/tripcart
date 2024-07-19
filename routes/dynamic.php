@@ -11,9 +11,7 @@ use Illuminate\Support\Facades\Route;
 */
 
 Route::group(['middleware' => ['domain-validator', 'redirection']], function () {
-    if (agency()) {
-        if (!app()->runningInConsole()) {
-            Route::get('/{slug}', [PageController::class, 'show'])->name('page.show');
-        }
+    if (agency() && !app()->runningInConsole()) {
+        Route::get('/{slug}', [PageController::class, 'show'])->name('page.show');
     }
 });

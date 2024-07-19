@@ -36,33 +36,24 @@ Route::group(['middleware' => ['domain-validator', 'redirection']], function () 
         Route::get('fail', [PaymentController::class, 'fail'])->name('payments.fail');
     });
     Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
-    if ($agency = agency()) {
-        if (!app()->runningInConsole()) {
-            $seo = Seo::filterByAgency()->first();
-            $seoTrip = data_get($seo, 'trip');
-            $seoDestination = data_get($seo, 'destination');
-            $seoActivity = data_get($seo, 'activity');
-            $seoCategory = data_get($seo, 'post_category');
-            $seoPost = data_get($seo, 'post');
+    if (agency() && !app()->runningInConsole()) {
+        $seo = Seo::filterByAgency()->first();
+        $seoTrip = data_get($seo, 'trip');
+        $seoDestination = data_get($seo, 'destination');
+        $seoActivity = data_get($seo, 'activity');
+        $seoCategory = data_get($seo, 'post_category');
+        $seoPost = data_get($seo, 'post');
 
-            $searchClass = "App\Livewire\Search";
+        $searchClass = "App\Livewire\Search";
 
-            Route::get("/$seoTrip", $searchClass);
-            Route::get("/$seoTrip/{slug}", [TripFrontController::class, 'tripDetail'])->name('trip.detail');
-            Route::get("/$seoActivity", [ActivityController::class, 'index']);
-            Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
-            Route::get("/$seoActivity/{activitySlug}", $searchClass);
-            Route::get("/$seoDestination/{destinationSlug}", $searchClass);
-            Route::get("/$seoDestination/{destinationSlug}/{destinationChildSlug}", $searchClass);
-            Route::get("/$seoCategory/{slug}", [PostCategoryController::class, 'index'])->name('category.index');
-            Route::get("/$seoPost", [PostController::class, 'blog'])->name('agency.blog');
-        }
-    } else {
-        if (!app()->runningInConsole()) {
-            $agency = agency();
-            if (!$agency) {
-                return redirect(env('APP_URL'));
-            }
-        }
+        Route::get("/$seoTrip", $searchClass);
+        Route::get("/$seoTrip/{slug}", [TripFrontController::class, 'tripDetail'])->name('trip.detail');
+        Route::get("/$seoActivity", [ActivityController::class, 'index']);
+        Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
+        Route::get("/$seoActivity/{activitySlug}", $searchClass);
+        Route::get("/$seoDestination/{destinationSlug}", $searchClass);
+        Route::get("/$seoDestination/{destinationSlug}/{destinationChildSlug}", $searchClass);
+        Route::get("/$seoCategory/{slug}", [PostCategoryController::class, 'index'])->name('category.index');
+        Route::get("/$seoPost", [PostController::class, 'blog'])->name('agency.blog');
     }
 });
