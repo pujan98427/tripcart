@@ -41,4 +41,11 @@ class PostCategoryRequest extends FormRequest
             }],
         ];
     }
+
+    public function attributes(): array
+    {
+        return [
+            'slug' => 'link',
+        ];
+    }
 }

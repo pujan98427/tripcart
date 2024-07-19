@@ -41,7 +41,7 @@ class GlobalInfoRequest extends FormRequest
     {
         return [
             'infos.*.name' => 'name',
-            'infos.*.slug' => 'slug',
+            'infos.*.slug' => 'link',
             'infos.*.icon' => 'icon',
             'infos.*.status' => 'status',
         ];

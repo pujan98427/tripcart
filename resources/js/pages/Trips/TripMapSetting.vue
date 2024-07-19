@@ -188,7 +188,7 @@ function selectThisImage(image) {
 
                     <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
-                        :class="map.map_type == 'image' ? 'opacity-40 ' : ''"
+                      
                     >
                         <div
                             class="basis-[248px] inline-flex items-center gap-1.5"
@@ -201,7 +201,7 @@ function selectThisImage(image) {
                                 label="Map iframe"
                             ></RadioToggle>
                         </div>
-                        <div class="flex-1">
+                        <div class="flex-1"   :class="map.map_type == 'image' ? 'opacity-30  pointer-events-none' : ''">
                             <textarea
                                 v-model="map.iframe"
                                 :class="
@@ -218,7 +218,7 @@ function selectThisImage(image) {
                     <!-- v-else -->
                     <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
-                        :class="map.map_type == 'iframe' ? 'opacity-40 ' : ''"
+                       
                     >
                         <div
                             class="basis-[248px] inline-flex items-center gap-1.5"
@@ -233,7 +233,7 @@ function selectThisImage(image) {
                             </RadioToggle>
                         </div>
 
-                        <div class="flex-1">
+                        <div class="flex-1"  :class="map.map_type == 'iframe' ? 'opacity-30 pointer-events-none' : ''">
                            <div class="flex-1">
                                 <!-- field  -->
                                 <div class="">

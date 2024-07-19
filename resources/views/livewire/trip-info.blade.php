@@ -4,7 +4,7 @@
     @foreach($tripInfos as $tripInfo)
     @if ($tripInfo['value'])
     <div class="flex gap-3 tripInfo-item flex-[1_0_30%]">
-        <div class="text-[rgb(var(--base-color-40))]">
+        <div class="text-[rgb(var(--base-color-60))]">
             @if ($tripInfo['name']=='Difficulty')
             @switch($tripInfo['icon'])
             @case('Easy')
@@ -26,9 +26,9 @@
             @endif
         </div>
         <div class="">
-            <p class="text-[rgb(var(--base-color-50))] text-sm title">{{$tripInfo['name']}}</p>
+            <strong class="text-[rgb(var(--base-color-100))]  text-sm title">{{$tripInfo['name']}}</strong>
             @if (is_array($tripInfo['value']))
-            <span class="text-[rgb(var(--base-color-100))] block font-semibold mt-0.5 value">
+            <span class="text-[rgb(var(--base-color-80))] block  mt-0.5 value">
                 @foreach ($tripInfo['value'] as $index=>$item)
                 @if ($tripInfo['name']=='Destination' || $tripInfo['name']=='Activities')
                     <a class="hover:text-[rgb(var(--primary-color-100))] inline-block outline-none" href="{{ $tripInfo['link'][$index] }}">{{$item}}</a>
@@ -46,7 +46,7 @@
                
             </span>
             @else
-            <p class="text-[rgb(var(--base-color-100))] font-semibold mt-0.5 value {{$tripInfo['name']=='Difficulty' ? 'inline-flex gap-1 items-center' : ''}}">{{$tripInfo['value']}}
+            <p class="text-[rgb(var(--base-color-80))]  mt-0.5 value {{$tripInfo['name']=='Difficulty' ? 'flex gap-1 items-center' : ''}}">{{$tripInfo['value']}}
                   @if ($tripInfo['name']=='Difficulty' && $tripInfo['tooltip'])
                 <span class="cursor-pointer text-[rgb(var(--base-color-50))] group relative">
                     <x-svgs.TooltipSvg />

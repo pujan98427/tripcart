@@ -35,7 +35,7 @@
             <div
                 class="w-[min(calc(100%_-_32px),_1098px)] mx-auto pt-8 pb-16 md:pt-14 md:pb-24"
             >
-                <div class="flex flex-col md:flex-row gap-4 md:gap-8 w-full">
+                <div class="flex flex-col md:flex-row gap-4 md:gap-8 w-full {{ !$author->bio ? 'md:items-center' : ''}}">
                     <figure
                         class="max-w-[200px] max-h-[200px] w-full mx-auto overflow-hidden author-avatar"
                     >
@@ -54,13 +54,16 @@
                         @endif
 
                     </figure>
-                    <div class="flex-1 text-center md:text-left">
+                    <div class="flex-1 text-center md:text-left ">
                         <h1 class="text-48 md:text-[48px] author-username">
                             {{ $author->full_name ?? $author->username }}
                         </h1>
+                        @if($author->bio)
                         <p class="mt-4 author-bio">
                             {{ $author->bio }}
                         </p>
+                        @endif
+                        @if($author->facebook_link || $author->twitter_link || $author->linkedin_link || $author->youtube_link || $author->instagram_link)
                         <div
                             class="flex items-center justify-center md:justify-start gap-2 mt-6 social-links"
                         >
@@ -115,6 +118,7 @@
                             @endif
 
                         </div>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -141,17 +145,18 @@
                                     />
                                 </a>
                             @else
-                                <div
-                                    class="rounded-t-2xl bg-[rgba(var(--primary-color-100),0.2)]"
-                                    style="aspect-ratio: 13.5 / 9"
-                                ></div>
+                            <img
+                            src="/images/blocks/destination/destination-0.jpg"
+                            alt="destination fallback image"
+                            class="rounded-lg"
+                        />
                             @endif
                         </figure>
                         <div
                             class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl"
                         >
                              <div class="">
-                             <span class="inline-flex items-center gap-2">
+                             <span class="inline-flex items-center flex-wrap gap-2">
                              @foreach ($post->postCategories as $postCategory)
                              <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
                              @endforeach

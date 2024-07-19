@@ -52,13 +52,13 @@
     @endif
     <div class="bg-[rgb(var(--mainHeaderBackgroundColor))] py-4 lg:py-0">
         <div class="container-1320 mx-auto">
-            <div class=" {{ $button_url?'':'py-3' }}">
+            <div class="">
                 <div
-                    class="hidden lg:flex lg:items-center lg:justify-between lg:gap-x-8"
+                    class="hidden lg:flex lg:items-center lg:justify-between lg:gap-x-8 {{$button_label ? '' : 'py-3'}}"
                 >
                     <livewire:header.navigation :navigations="$navigations" :layout="$render_page"/>
-                    @if ($button_label && $button_url)
-                        <livewire:header.button :button_label="$button_label" :button_url="$button_url" />
+                    @if ($button_label)
+                        <livewire:header.button :button_label="$button_label" :button_url="$button_url ?? '#'" />
                     @endif
                 </div>
             </div>

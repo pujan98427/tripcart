@@ -26,7 +26,7 @@ const settingClick = (block) => {
                 v-if="blockLayout.block_type === 'header'"
                 class="flex items-center justify-between text-sm px-2 rounded-lg hover:bg-[#F1F1F1] group relative"
             >
-                <a class="pl-6 w-full py-2" :href="`#userBlockLayout-${blockLayout.id}`" @click="settingClick(blockLayout)">
+                <a class="pl-6 w-full py-2" :href="`#userBlockLayout-${index}`" @click="settingClick(blockLayout)">
                     {{ blockLayout.block_name }}
                 </a>
                 <span class="absolute left-1.5">
