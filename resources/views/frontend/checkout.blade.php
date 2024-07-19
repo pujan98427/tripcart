@@ -106,6 +106,7 @@
                             :extra-services="$extraServices"
                             type="mobile"
                             :currency="$currency"
+                            :oldData="old()"
                         />
                     </div>
 
@@ -296,6 +297,7 @@
                         :extra-services="$extraServices"
                         type="desktop"
                         :currency="$currency"
+                        :oldData="old()"
                     />
                 </div>
             </div>

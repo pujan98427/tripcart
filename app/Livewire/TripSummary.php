@@ -37,8 +37,9 @@ class TripSummary extends Component
     public $extraServices = [];
     public int $extraServiceSubtotal = 0;
     public $currency = '';
+    public $oldData = [];
 
-    public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date, $extraServices, string $type, $currency): void
+    public function mount(Trip $trip, Collection $tripDates, Collection $categories, TripDate $date, $extraServices, string $type, $currency, $oldData): void
     {
         $this->trip = $trip;
         $this->tripDates = $tripDates;
@@ -49,7 +50,15 @@ class TripSummary extends Component
         $this->type = $type;
         $this->currency = $currency;
         $this->generateInitialPrice();
-        $this->updateTravelerCount($categories[0]['id']);
+        if ($oldData && $oldData['category']) {
+            foreach ($oldData['category'] as $category) {
+                for ($i=0; $i < $category['quantity']; $i++) {
+                    $this->updateTravelerCount($category['category']);
+                }
+            }
+        }else{
+            $this->updateTravelerCount($categories[0]['id']);
+        }
     }
 
     #[On('update-traveller-count')]

@@ -2,7 +2,6 @@
 
 namespace App\Livewire;
 
-use Illuminate\Support\Facades\Log;
 use Livewire\Component;
 use Livewire\Attributes\On;
 
@@ -30,7 +29,7 @@ class TravellerCount extends Component
         $this->tripPrices = $tripPrices;
         $this->currency = $currency;
         $this->showCategory = $showCategory;
-        if ($oldData && $oldData['category'][$loopIndex]['quantity']) {
+        if ($oldData && array_key_exists($loopIndex, $oldData['category']) && $oldData['category'][$loopIndex]['quantity']) {
             $this->oldData = $oldData['category'][$loopIndex]['quantity'];
         }else{
             $this->oldData = 0;

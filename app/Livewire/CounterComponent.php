@@ -34,7 +34,10 @@ class CounterComponent extends Component
         }
         if ($oldCount && $oldCount > 0) {
             $this->travellerCount = $oldCount;
-            $this->dispatch('update-traveller-count-component', $this->title);
+            if ($oldCount==1 && $isInitialCategory) {
+            }else{
+                $this->dispatch('update-traveller-count-component', $this->title);
+            }
         }
     }
 
