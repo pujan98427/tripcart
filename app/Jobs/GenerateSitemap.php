@@ -1,4 +1,5 @@
 <?php
+
 namespace App\Jobs;
 
 use App\Models\Agency;
@@ -35,8 +36,8 @@ class GenerateSitemap implements ShouldQueue
             $sitemap = Sitemap::create();
             $routes = Route::getRoutes();
 
-            $this->addStaticRoutesToSitemap($sitemap, $routes, $domain);
             $this->addDynamicRoutesToSitemap($sitemap, $agency, $domain);
+            $this->addStaticRoutesToSitemap($sitemap, $routes, $domain);
 
             $sitemap->writeToFile(public_path("sitemap/{$agency->domain}/sitemap.xml"));
         }
@@ -45,10 +46,12 @@ class GenerateSitemap implements ShouldQueue
     private function getDomain(Agency $agency): string
     {
         if ($agency->has_custom_domain && $agency->custom_domain) {
-            return "https://{$agency->custom_domain}";
+            $customDomain = preg_replace("/^http(s)?:\/\//", "", $agency->custom_domain);
+            return "https://{$customDomain}";
         }
         return "https://{$agency->domain}." . env('HOSTING_DOMAIN_URL');
     }
+
 
     private function createSitemapDirectory(string $domain): void
     {
@@ -106,14 +109,14 @@ class GenerateSitemap implements ShouldQueue
         $seoCategory = data_get($seo, 'post_category');
         $seoPost = data_get($seo, 'post');
 
-        $this->addPostsToSitemap($sitemap, $agency, $domain);
-        $this->addUsersToSitemap($sitemap, $agency, $domain);
         $this->addSeoRoutesToSitemap($sitemap, $seoTrip, $seoDestination, $seoActivity, $seoCategory, $seoPost, $domain);
-        $this->addActivitiesToSitemap($sitemap, $agency, $seoActivity, $domain);
-        $this->addDestinationsToSitemap($sitemap, $agency, $seoDestination, $domain);
-        $this->addPostCategoriesToSitemap($sitemap, $agency, $seoCategory, $domain);
-        $this->addBlogPagesToSitemap($sitemap, $agency, $domain);
         $this->addTripsToSitemap($sitemap, $agency, $seoTrip, $domain);
+        $this->addDestinationsToSitemap($sitemap, $agency, $seoDestination, $domain);
+        $this->addActivitiesToSitemap($sitemap, $agency, $seoActivity, $domain);
+        $this->addPostCategoriesToSitemap($sitemap, $agency, $seoCategory, $domain);
+        $this->addPostsToSitemap($sitemap, $agency, $domain);   
+        $this->addBlogPagesToSitemap($sitemap, $agency, $domain);
+        $this->addUsersToSitemap($sitemap, $agency, $domain);
     }
 
     private function addPostsToSitemap(Sitemap $sitemap, Agency $agency, string $domain): void
