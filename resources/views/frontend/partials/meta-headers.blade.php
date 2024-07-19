@@ -88,6 +88,10 @@
 <meta property="description" content="{{ $description }}" />
 <meta name="keywords" content="{{ $keywords }}" />
 <meta property="keywords" content="{{ $keywords }}" />
+
+@if ($agency = agency())
+    <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ url("sitemap/{$agency->domain}/sitemap.xml") }}">
+@endif
 <!-- Meta Author -->
 @if ($author)
     <meta name="author" content="{{ $author }}" />
