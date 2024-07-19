@@ -33,8 +33,8 @@ const allMenuItems = [
             { label: "Destinations", icon: false, to: "/tours/destinations", activeRoutes: ["update-destination", "create-destination"]},
             { label: "Activities", icon: false, to: "/tours/activities", activeRoutes: ["update-activity", "create-activity"] },
             { label: "Tour Info", icon: false, to: "/tour/settings/info" },
-            { label: "Difficulty Level", icon: false, to: "/trip/settings/difficulties" },
-            { label: "Add-ons Services", icon: false, to: "/trip/settings/extra-services/index" },
+            { label: "Difficulty Level", icon: false, to: "/tours/settings/difficulties" },
+            { label: "Add-ons Services", icon: false, to: "/tours/settings/extra-services/index" },
         ],
     },
     {
@@ -43,9 +43,9 @@ const allMenuItems = [
         icon: SettingSvg,
         permission: "travel_admin | manage_tours",
         submenu: [
-            { label: "Pricing Category", icon: false, to: "/trip/settings/price-categories" },
+            { label: "Pricing Category", icon: false, to: "/tours/settings/price-categories" },
             { label: "Currency", icon: false, to: "/tour/currency" },
-            { label: "Miscellaneous", icon: false, to: "/trip/settings/miscellaneous" },
+            { label: "Miscellaneous", icon: false, to: "/tours/settings/miscellaneous" },
         ],
     },
     { type: "LEVEL_1", label: "Booking", icon: BookingSvg, to: "/bookings", activeRoutes: ["single-booking-report"] },
@@ -74,7 +74,7 @@ const allMenuItems = [
             { label: "Website Builder", icon: false, to: "/editor" },
             { label: "Menu", icon: false, to: "/navigations", activeRoutes: ["navigation-create", "navigation-update"] },
             { label: "Custom Domain", icon: false, to: "/account/custom-domain" },
-            { label: "SEO", icon: false, to: "/trip/settings/seo" },
+            { label: "SEO", icon: false, to: "/tours/settings/seo" },
         ],
     },
     {
@@ -88,7 +88,7 @@ const allMenuItems = [
             { label: "Form Builder", icon: false, to: "/form/index" },
         ],
     },
-    { type: "LEVEL_1", label: "Email Notifications", icon: EmailOutlineSvg, to: "/trip/settings/notifications", },
+    { type: "LEVEL_1", label: "Email Notifications", icon: EmailOutlineSvg, to: "/tours/settings/notifications", },
     { type: "DIVIDER", label: "" },
     { type: "LEVEL_1", label: "Account Settings", icon: UserCircleSvg, to: "/account/personal-info", },
 ];
