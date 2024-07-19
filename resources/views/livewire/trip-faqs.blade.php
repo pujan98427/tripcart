@@ -1,9 +1,20 @@
 <div class="faq-wrapper">
     <div class="flex items-center justify-between mb-10">
         <h2 class="text-5xl faq-title">{{ $sectionTitle }}</h2>
-        <div class="flex items-center gap-2">
+        <div class="flex items-center gap-2" x-data="{enable_faq_switch: true}">
             <span class="[rgb(var(--base-color-80))] text-sm font-medium whitespace-nowrap expand-btn">Expand all</span>
-            <livewire:switch-toggle :component="'faq'"/>
+{{--            <livewire:switch-toggle :component="'faq'"/>--}}
+            <button type="button"
+                    @click=" = !enable_faq_switch; $dispatch('state-show-all-faqs', enable_faq_switch)"
+                    class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none  "
+                    :class="{'bg-[rgb(var(--primary-color-100))]': enable_faq_switch, 'bg-primary-10': !enable_faq_switch}"
+                    role="switch"
+                    :aria-checked="{enable_faq_switch}">
+                <span class="sr-only">Use setting</span>
+                <span aria-hidden="true"
+                      :class="{ 'translate-x-5':enable_faq_switch, 'translate-x-0': !enable_faq_switch}"
+                      class="pointer-events-none inline-block h-5 w-5 transform rounded-full bg-[rgb(var(--white-color))] shadow ring-0 transition duration-200 ease-in-out"></span>
+            </button>
         </div>
     </div>
 
