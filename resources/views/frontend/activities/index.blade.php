@@ -81,9 +81,11 @@
                     427px" src="{{ $activity['image'] }}"
                                 alt="{{ $activity['image_title'] }}" />
                         @else
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-[550px] w-full  aspect-video fallback-img">
-
-                        </div>
+                        <img
+                                src="/images/blocks/destination/destination-0.jpg"
+                                alt="destination fallback image"
+                                class="rounded-lg"
+                            />
                         @endif
                     </figure>
                     <div class="absolute bottom-0 text-center left-0 right-0  ">
@@ -115,7 +117,7 @@
         <div class=" block md:hidden [&>*:not(:first-child)]:z-[1] transition-all ease-in-out">
             @foreach ($activities as $activity)
                 <div
-                    class="relative  group overflow-hidden border-t-2 border-white h-[150px] transition-all ease-in-out hover:h-full rounded-lg [&:not(:hover)+div]:-mt-4">
+                    class="relative  group overflow-hidden border-t-2 border-white h-[150px] max-h-[426px] transition-all ease-in-out hover:h-full rounded-lg [&:not(:hover)+div]:-mt-4">
                     <figure class="w-full h-full act-thumbnail">
                         @if ($activity['image'])
                             <img class="rounded-lg w-full object-cover h-full group-hover:object-center object-top transition-all ease-in-out"
@@ -124,9 +126,11 @@
                     427px" src="{{ $activity['image'] }}"
                                 alt="{{ $activity['image_title'] }}" />
                         @else
-                        <div class="rounded-lg bg-[rgba(var(--primary-color-100),0.2)] h-[550px] w-full  aspect-video fallbakc-img">
-
-                        </div>
+                        <img
+                        src="/images/blocks/destination/destination-0.jpg"
+                        alt="destination fallback image"
+                        class="rounded-lg w-full h-full object-cover"
+                    />
                         @endif
                     </figure>
                     <div class="group-hover:opacity-0  absolute top-6 z-10 left-6 duration-300 transition-all ease-in-out">

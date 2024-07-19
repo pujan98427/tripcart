@@ -230,10 +230,11 @@
                                         srcset=""
                                     />
                                 @else
-                                    <div
-                                        class="rounded-t-2xl bg-[rgba(var(--primary-color-100),0.2)] post-fallback-img"
-                                        style="aspect-ratio: 13.5 / 9"
-                                    ></div>
+                                <img 
+                                src="/images/blocks/blog/blog-2.jpg"
+                                alt="blog fallback image"
+                                class="rounded-t-2xl fallback-img "
+                            />
                                 @endif
                             </a>
                         </figure>
@@ -241,7 +242,7 @@
                             class="p-6  border border-[rgb(var(--base-color-30))] rounded-b-2xl"
                         >
                             <div class="">
-                            <span class="inline-flex items-center gap-2 post-category-list">
+                            <span class="inline-flex items-center flex-wrap gap-2 post-category-list">
                                  @foreach ($post->postCategories as $postCategory)
                                     <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
                                        class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
