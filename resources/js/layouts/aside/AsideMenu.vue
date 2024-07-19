@@ -29,9 +29,9 @@ const allMenuItems = [
         permission: "travel_admin | manage_tours",
         activeRoutes: ["update-destination", "create-destination", "update-activity", "create-activity"],
         submenu: [
-            { label: "All Tours", icon: false, to: "/tours" },
-            { label: "Destinations", icon: false, to: "/destinations", activeRoutes: ["update-destination", "create-destination"]},
-            { label: "Activities", icon: false, to: "/activities", activeRoutes: ["update-activity", "create-activity"] },
+            { label: "All Tours", icon: false, to: "/tours/all" },
+            { label: "Destinations", icon: false, to: "/tours/destinations", activeRoutes: ["update-destination", "create-destination"]},
+            { label: "Activities", icon: false, to: "/tours/activities", activeRoutes: ["update-activity", "create-activity"] },
             { label: "Tour Info", icon: false, to: "/tour/settings/info" },
             { label: "Difficulty Level", icon: false, to: "/trip/settings/difficulties" },
             { label: "Add-ons Services", icon: false, to: "/trip/settings/extra-services/index" },

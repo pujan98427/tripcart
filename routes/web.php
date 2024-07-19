@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Route;
 | Web Routes
 |--------------------------------------------------------------------------
 */
+
 Route::get('/trip/cart/reset-password/{token}', [\App\Http\Controllers\Auth\AuthController::class, 'getResetPassword'])->name('password.reset')->middleware('guest');
 Route::post('/reset-password', [\App\Http\Controllers\Auth\AuthController::class, 'resetPassword'])->name('password.reset');
 
@@ -19,3 +20,5 @@ Route::middleware('auth')->group(function () {
 Route::get('/{capture_route?}', function () {
     return view('app');
 })->where('capture_route', '(.*)');
+
+require base_path('routes/dynamic.php');

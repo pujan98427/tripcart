@@ -8,13 +8,12 @@ use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\PaymentController;
 use App\Http\Controllers\Frontend\PostCategoryController;
 use App\Http\Controllers\Frontend\PostController;
-use App\Http\Controllers\Frontend\TripFrontController;
 use App\Models\Seo;
 use Illuminate\Support\Facades\Route;
 
 /*
 |--------------------------------------------------------------------------
-| Web Routes
+| General Web Routes
 |--------------------------------------------------------------------------
 */
 
@@ -37,7 +36,6 @@ Route::group(['middleware' => ['sub-domain', 'redirection']], function () {
     });
     Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
     if ($agency = agency()) {
-//        Route::get('/archive/{slug}', [PostCategoryController::class, 'customDomainShow'])->name('archive.show');
         if (!app()->runningInConsole()) {
             $seo = Seo::filterByAgency()->first();
             $seoTrip = data_get($seo, 'trip');
@@ -57,10 +55,8 @@ Route::group(['middleware' => ['sub-domain', 'redirection']], function () {
             Route::get("/$seoDestination/{destinationSlug}/{destinationChildSlug}", $searchClass);
             Route::get("/$seoCategory/{slug}", [PostCategoryController::class, 'index'])->name('category.index');
             Route::get("/$seoPost", [PostController::class, 'blog'])->name('agency.blog');
-            Route::get('/{slug}', [PageController::class, 'show'])->name('page.show');
         }
-        Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name('trip.detail');
-    }else{
+    } else {
         if (!app()->runningInConsole()) {
             $agency = agency();
             if (!$agency) {

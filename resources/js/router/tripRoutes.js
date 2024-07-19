@@ -26,7 +26,7 @@ export default [
         },
     },
     {
-        path: "/activities",
+        path: "/tours/activities",
         name: "activity",
         component: importFromTripsDir("Activity", "Index"),
         meta: {
@@ -34,7 +34,7 @@ export default [
         },
     },
     {
-        path: "/activities/create",
+        path: "/tours/activities/create",
         name: "create-activity",
         component: importFromTripsDir("Activity", "Create"),
         meta: {
@@ -42,7 +42,7 @@ export default [
         },
     },
     {
-        path: "/activities/edit/:slug",
+        path: "/tours/activities/edit/:slug",
         name: "update-activity",
         component: importFromTripsDir("Activity", "Create"),
         meta: {
@@ -50,7 +50,7 @@ export default [
         },
     },
     {
-        path: "/destinations",
+        path: "/tours/destinations",
         name: "destination",
         component: importFromTripsDir("Destination", "Index"),
         meta: {
@@ -58,7 +58,7 @@ export default [
         },
     },
     {
-        path: "/destinations/create",
+        path: "/tours/destinations/create",
         name: "create-destination",
         component: importFromTripsDir("Destination", "Create"),
         meta: {
@@ -66,7 +66,7 @@ export default [
         },
     },
     {
-        path: "/destinations/edit/:slug",
+        path: "/tours/destinations/edit/:slug",
         name: "update-destination",
         component: importFromTripsDir("Destination", "Update"),
         meta: {
@@ -82,7 +82,7 @@ export default [
         },
     },
     {
-        path: "/tours",
+        path: "/tours/all",
         name: "trips-list",
         component: importFromTrips("TripsList"),
         meta: {
