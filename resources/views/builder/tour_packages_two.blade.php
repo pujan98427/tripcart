@@ -47,7 +47,7 @@
                             @endif
                         <!-- bg-[linear-gradient(30.59deg,_#E38415_20.8%,_#F59F18_84.66%)] -->
                         @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)
-                            <div class="absolute -top-4 right-10">
+                            <div class="absolute -top-4 right-[40px] z-[1] h-[90px] w-[90px] overflow-hidden before:-top-0.5 before:right-[5px]  before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-[5px]  after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:border-[var(--batchBackgroundColor)] before:border-[var(--batchBackgroundColor)] after:[filter:brightness(0.8)] before:[filter:brightness(0.8)] tour-badge">
                                 <p class="pointed-clip rounded-t-lg text-[12px] font-medium text-center w-[64px]   text-[rgb(var(--white-color))] py-[8px]
                                 bg-[linear-gradient(rgba(0,0,0,0.2),_var(--batchBackgroundColor)),linear-gradient(var(--batchBackgroundColor),_var(--batchBackgroundColor))]
                                 ">{{ ceil (($trip->defaultPrice->crossed_price-$trip->defaultPrice->selling_price)*100 /$trip->defaultPrice->crossed_price)}}% OFF</p>
