@@ -1,6 +1,4 @@
-<div class=""
-     x-data="{ open: false }"
->
+<div class="" x-data="{ open: @entangle('activeAccordion') }">
     @if ($title)
         <div
             class="flex justify-between items-center itinerary-accordion-toggle gap-4 cursor-pointer"
@@ -13,14 +11,14 @@
                 {{ $title }}
             </h3>
             <span
-                class="text-[rgb(var(--base-color-50))] transition-all duration-300 ease-in-out {{ $activeAccordion ? "rotate-0" : "rotate-180" }}"
+                class="text-[rgb(var(--base-color-50))] transition-all duration-300 ease-in-out"
                 :class="{ 'rotate-0': open, 'rotate-180': !open }"
             >
                 <x-svgs.ChevronDownSvg />
             </span>
         </div>
 
-        <div class="transition-all duration-300 ease-in-out itinerary-accordion-content {{ $activeAccordion?:"hidden" }}" x-show="open" >
+        <div class="transition-all duration-300 ease-in-out itinerary-accordion-content" x-show="open" >
             <div class="mt-6 md:pr-8">
                 <div class="space-y-6">
                     <div class="editor-content">
@@ -215,21 +213,3 @@
 {{--        });--}}
 {{--    </script>--}}
 {{--@endpush--}}
-@push("scripts")
-    <script>
-        function openItinerary(){
-            if(expand_all_itinerary == true && open == false) {
-                open = false;
-            }else if(expand_all_itinerary == false && open == true){
-                open = true;
-            }else if(expand_all_itinerary == false && open == false){
-                open = false;
-            }else{
-                open = true;
-            }
-            return {
-                return open;
-            }
-        }
-    </script>
-@endpush

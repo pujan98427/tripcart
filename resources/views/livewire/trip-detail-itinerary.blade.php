@@ -1,9 +1,9 @@
-<div x-data="{ expand_all_itinerary: true }">
+<div>
     <div class="flex items-center justify-between mb-10">
         <h2 class="text-5xl itinerary-title ">{{ $tripItineraryTitle }}</h2>
         <div class="flex items-center gap-2 itinerary-btn">
-            <span class="[rgb(var(--base-color-80))] expand-btn text-sm font-medium whitespace-nowrap" @click="expand_all_itinerary = !expand_all_itinerary">Expand all</span>
-{{--            <livewire:switch-toggle :component="'itinerary'"/>--}}
+            <span class="[rgb(var(--base-color-80))] expand-btn text-sm font-medium whitespace-nowrap">Expand all</span>
+            <livewire:switch-toggle :component="'itinerary'"/>
         </div>
     </div>
 
