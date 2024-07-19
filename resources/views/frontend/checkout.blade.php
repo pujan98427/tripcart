@@ -34,7 +34,7 @@
                         <div
                             class="[&>*:not(:first-child)]:border-t md:[&>*:not(:first-child)]:border-0 border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pt-4 [&>*:not(:first-child)]:mt-4 lg:[&>*:not(:first-child)]:pt-0 lg:[&>*:not(:first-child)]:mt-6"
                         >
-                            @foreach ($priceCategories as $category)
+                            @foreach ($priceCategories as $index=>$category)
                                 <livewire:traveller-count
                                     :prices="$date->prices"
                                     :category="$category"
@@ -42,6 +42,8 @@
                                     :currency="$currency"
                                     :show-category="count($priceCategories) > 1"
                                     :is-first-category="$loop->first"
+                                    :loopIndex="$index"
+                                    :oldData="old()"
                                 />
                             @endforeach
                         </div>
@@ -89,6 +91,8 @@
                             :primary_category="$priceCategories->first()->label"
                             :_nationalities="$_nationalities"
                             :show_category="count($priceCategories) > 1"
+                            :errors="$errors->any()?$errors->all():null"
+                            :oldData="old()"
                         />
                     </div>
                     <div
