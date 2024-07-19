@@ -17,8 +17,9 @@ Route::middleware('auth')->group(function () {
     Route::get('/trip/cart/checkout-success', [StripeCheckoutController::class, 'success'])->name('stripe-checkout-success');
     Route::get('/trip/cart/checkout-error', [StripeCheckoutController::class, 'error'])->name('stripe-checkout-error');
 });
+
+require base_path('routes/dynamic.php');
+
 Route::get('/{capture_route?}', function () {
     return view('app');
 })->where('capture_route', '(.*)');
-
-require base_path('routes/dynamic.php');

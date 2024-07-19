@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::group(['middleware' => ['domain-validator', 'redirection']], function () {
+Route::group(['middleware' => ['domain-validator', 'redirection', 'exclude_vue_routes']], function () {
     if (agency() && !app()->runningInConsole()) {
         Route::get('/{slug}', [PageController::class, 'show'])->name('page.show');
     }
