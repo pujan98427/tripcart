@@ -63,7 +63,7 @@
                             </h3>
 
                             <p class="[rgb(var(--base-color-80))] mt-2 text-lg dest-description">
-                                {{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }} tours
+                                {{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }} tour{{$destination->parentTripsCount + $destination->childDestinations->sum('trips_count') > 1 ? 's' : ''}}
                             </p>
                         </div>
                         <div
