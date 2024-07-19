@@ -268,7 +268,7 @@ watch(
                                                 </span>
                                     <div class="flex  gap-3 items-center pl-8">
                                         <figure class="w-10 h-10  rounded-full  align-middle">
-                                            <img :alt="image.alt_text" v-lazy="{ src: image.path}" class=" object-cover aspect-[1] object-center rounded-full"  />
+                                            <img :alt="image.alt_text" v-lazy="{ src: image.path}" class="object-cover aspect-[1] object-center rounded-md"  />
                                         </figure>
                                         <span class="align-middle inline-block overflow-hidden flex-1">
                                                         <span @click="toggleModalGallery(image)" class="line-clamp-2 hover:text-primary-100 cursor-pointer">
