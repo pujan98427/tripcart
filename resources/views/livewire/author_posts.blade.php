@@ -35,7 +35,7 @@
             <div
                 class="w-[min(calc(100%_-_32px),_1098px)] mx-auto pt-8 pb-16 md:pt-14 md:pb-24"
             >
-                <div class="flex flex-col md:flex-row gap-4 md:gap-8 w-full">
+                <div class="flex flex-col md:flex-row gap-4 md:gap-8 w-full {{ !$author->bio ? 'md:items-center' : ''}}">
                     <figure
                         class="max-w-[200px] max-h-[200px] w-full mx-auto overflow-hidden author-avatar"
                     >
@@ -54,13 +54,16 @@
                         @endif
 
                     </figure>
-                    <div class="flex-1 text-center md:text-left">
+                    <div class="flex-1 text-center md:text-left ">
                         <h1 class="text-48 md:text-[48px] author-username">
                             {{ $author->full_name ?? $author->username }}
                         </h1>
+                        @if($author->bio)
                         <p class="mt-4 author-bio">
                             {{ $author->bio }}
                         </p>
+                        @endif
+                        @if($author->facebook_link || $author->twitter_link || $author->linkedin_link || $author->youtube_link || $author->instagram_link)
                         <div
                             class="flex items-center justify-center md:justify-start gap-2 mt-6 social-links"
                         >
@@ -115,6 +118,7 @@
                             @endif
 
                         </div>
+                        @endif
                     </div>
                 </div>
             </div>
