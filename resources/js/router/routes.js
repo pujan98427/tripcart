@@ -154,7 +154,7 @@ let routes = [
         },
     },
     {
-        path: "/app/integration",
+        path: "/app/payment-gateways",
         name: "payment-gateways",
         component: importPageFromDir("PaymentGateway", "Index"),
         meta: {
@@ -190,7 +190,7 @@ let routes = [
         },
     },
     {
-        path: "/app/integration/configure/:paymentGatewayType",
+        path: "/app/payment-gateways/configure/:paymentGatewayType",
         name: "payment-gateways-configure",
         component: importPageFromDir("PaymentGateway", "Configure"),
         meta: {
@@ -313,14 +313,14 @@ let routes = [
         },
     },
     {
-        path: "/form/create",
+        path: "/app/form/builder/create",
         name: "form-create",
         component: importPageFromDir("Form", "Create"),
         meta: {
             title: "Form Create",
         },
     },{
-        path: "/form/:slug/edit",
+        path: "/app/form/builder/:slug/edit",
         name: "form-edit",
         component: importPageFromDir("Form", "Create"),
         meta: {

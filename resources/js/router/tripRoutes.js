@@ -18,7 +18,7 @@ function importFromTrips(pageName) {
 
 export default [
     {
-        path: "/tours/settings/info",
+        path: "/tours/info/settings",
         name: "tripinfo",
         component: importFromTripsDir("TripInfo", "Index"),
         meta: {
@@ -74,7 +74,7 @@ export default [
         },
     },
     {
-        path: "/tours/settings/difficulties",
+        path: "/tours/difficulties/settings",
         name: "difficulty-level",
         component: importFromTripsDir("Setting", "DifficultyLevel"),
         meta: {
@@ -130,7 +130,7 @@ export default [
         },
     },
     {
-        path: "/site/settings/seo",
+        path: "/site/seo/settings",
         name: "seo",
         component: importFromTripsDir("Setting", "Seo"),
         meta: {
@@ -138,7 +138,7 @@ export default [
         },
     },
     {
-        path: "/tours/settings/notifications",
+        path: "/notifications/settings",
         name: "notifications",
         component: importFromTripsSettingDir("Email", "Index"),
         meta: {
@@ -178,7 +178,7 @@ export default [
         },
     },
     {
-        path: "/tours/currency",
+        path: "/tours/settings/currency",
         name: "currency-setting",
         component: importFromTrips("CurrencySetting"),
         meta: {
@@ -203,7 +203,7 @@ export default [
         },
     },
     {
-        path: "/tours/settings/extra-services/index",
+        path: "/tours/extra-services/settings",
         name: "trip-extra-services",
         component: importFromTripsSettingDir("ExtraServices", "Index"),
         meta: {
@@ -212,7 +212,7 @@ export default [
         },
     },
     {
-        path: "/tours/settings/extra-services/create",
+        path: "/tours/extra-services/create",
         name: "trip-extra-services-create",
         component: importFromTripsSettingDir("ExtraServices", "Create"),
         meta: {
@@ -221,7 +221,7 @@ export default [
         },
     },
     {
-        path: "/tours/settings/extra-services/edit/:slug",
+        path: "/tours/extra-services/edit/:slug",
         name: "trip-extra-services-edit",
         component: importFromTripsSettingDir("ExtraServices", "Update"),
         meta: {

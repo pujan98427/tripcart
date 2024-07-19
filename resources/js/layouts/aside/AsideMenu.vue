@@ -32,9 +32,9 @@ const allMenuItems = [
             { label: "All Tours", icon: false, to: "/tours/all" },
             { label: "Destinations", icon: false, to: "/tours/destinations", activeRoutes: ["update-destination", "create-destination"]},
             { label: "Activities", icon: false, to: "/tours/activities", activeRoutes: ["update-activity", "create-activity"] },
-            { label: "Tour Info", icon: false, to: "/tours/settings/info" },
-            { label: "Difficulty Level", icon: false, to: "/tours/settings/difficulties" },
-            { label: "Add-ons Services", icon: false, to: "/tours/settings/extra-services/index" },
+            { label: "Tour Info", icon: false, to: "/tours/info/settings" },
+            { label: "Difficulty Level", icon: false, to: "/tours/difficulties/settings" },
+            { label: "Add-ons Services", icon: false, to: "/tours/extra-services/settings" },
         ],
     },
     {
@@ -44,7 +44,7 @@ const allMenuItems = [
         permission: "travel_admin | manage_tours",
         submenu: [
             { label: "Pricing Category", icon: false, to: "/tours/settings/price-categories" },
-            { label: "Currency", icon: false, to: "/tours/currency" },
+            { label: "Currency", icon: false, to: "/tours/settings/currency" },
             { label: "Miscellaneous", icon: false, to: "/tours/settings/miscellaneous" },
         ],
     },
@@ -74,7 +74,7 @@ const allMenuItems = [
             { label: "Website Builder", icon: false, to: "/site/builder" },
             { label: "Menu", icon: false, to: "/site/navigations", activeRoutes: ["navigation-create", "navigation-update"] },
             { label: "Custom Domain", icon: false, to: "/account/custom-domain" },
-            { label: "SEO", icon: false, to: "/site/settings/seo" },
+            { label: "SEO", icon: false, to: "/site/seo/settings" },
         ],
     },
     {
@@ -83,12 +83,12 @@ const allMenuItems = [
         icon: IntegrationSvg,
         permission: "",
         submenu: [
-            { label: "Payment Gateways", icon: false, to: "/app/integration" },
+            { label: "Payment Gateways", icon: false, to: "/app/payment-gateways" },
             { label: "Tools", icon: false, to: "/app/tools" },
             { label: "Form Builder", icon: false, to: "/app/form/builder" },
         ],
     },
-    { type: "LEVEL_1", label: "Email Notifications", icon: EmailOutlineSvg, to: "/tours/settings/notifications", },
+    { type: "LEVEL_1", label: "Email Notifications", icon: EmailOutlineSvg, to: "/notifications/settings", },
     { type: "DIVIDER", label: "" },
     { type: "LEVEL_1", label: "Account Settings", icon: UserCircleSvg, to: "/account/personal-info", },
 ];
