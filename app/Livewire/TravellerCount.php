@@ -20,14 +20,21 @@ class TravellerCount extends Component
     public $groupDiscounts = [];
     public $currency = '';
     public $showCategory = false;
+    public $loopIndex =0;
+    public $oldData = [];
 
-    public function mount($category, $prices, $tripPrices, $currency, $showCategory, $isFirstCategory): void
+    public function mount($category, $prices, $tripPrices, $currency, $showCategory, $isFirstCategory,$loopIndex,$oldData): void
     {
         $this->category = $category;
         $this->prices = $prices;
         $this->tripPrices = $tripPrices;
         $this->currency = $currency;
         $this->showCategory = $showCategory;
+        if ($oldData && $oldData['category'][$loopIndex]['quantity']) {
+            $this->oldData = $oldData['category'][$loopIndex]['quantity'];
+        }else{
+            $this->oldData = 0;
+        }
         $this->obtainGroupDiscounts();
         $this->isFirstCategory = $isFirstCategory;
             $this->updateTravelerCountComponent($category['label']);
