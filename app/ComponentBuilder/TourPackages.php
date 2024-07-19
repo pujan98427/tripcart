@@ -32,11 +32,14 @@ class TourPackages extends ComponentBuilder
             $count = $layout_settings[2]->value;
         }
         if ($layout_settings && $layout_settings[3]) {
+            $trips = [];
             if ($layout_settings[3]->value=='based_on_discount') {
                 $trips = $this->tripRepository->getTrips($this->userId,$count);
             } else {
-                $trip_ids = Arr::pluck($layout_settings[3]->trips_id, 'id');
-                $trips = $this->tripRepository->getTrips($this->userId,$count,'custom',$trip_ids);
+                if($layout_settings[3]->trips_id && count($layout_settings[3]->trips_id) > 0){
+                    $trip_ids = Arr::pluck($layout_settings[3]->trips_id, 'id');
+                    $trips = $this->tripRepository->getTrips($this->userId,$count,'custom',$trip_ids);
+                }
             }
         }
         else {
