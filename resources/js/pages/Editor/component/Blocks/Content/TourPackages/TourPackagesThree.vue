@@ -194,7 +194,7 @@ function showMoreDestinations(index) {
                         <figure class="relative rounded-3xl z-[2]">
                             <div class="relative overflow-hidden">
                                 <img  
-                                    src="/images/blocks/blog/blog-4.jpg"
+                                    src="/images/blocks/blog/blog-5.jpg"
                                     alt="tour fallback-image"
                                     class="rounded-t-3xl"
                                 />
@@ -328,7 +328,7 @@ function showMoreDestinations(index) {
                                 class="rounded-t-2xl aspect-video object-cover" alt="" srcset=""
                                 v-if="trip.default_image">
                                 <img   v-else
-                                    src="/images/blocks/blog/blog-4.jpg"
+                                    src="/images/blocks/blog/blog-5.jpg"
                                     alt="tour fallback-image"
                                     class="rounded-t-2xl "
                                 />
