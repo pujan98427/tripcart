@@ -58,8 +58,9 @@ class GenerateSitemap implements ShouldQueue
                     strpos($uri, '_ignition') === false &&
                     strpos($uri, '_debugbar') === false
                 ) {
+                    $url = rtrim(url($uri), '/') . '/';
                     $sitemap->add(
-                        Url::create(url($uri))
+                        Url::create($url)
                             ->setPriority(0.8)
                             ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
                     );
@@ -69,8 +70,9 @@ class GenerateSitemap implements ShouldQueue
             // Add dynamic routes based on your script
             $posts = Post::where('agency_id', $agency->id)->get(['slug']);
             foreach ($posts as $post) {
+                $url = rtrim(url("/blog/{$post->slug}"), '/') . '/';
                 $sitemap->add(
-                    Url::create(url("/blog/$post->slug"))
+                    Url::create($url)
                         ->setPriority(0.8)
                         ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
                 );
@@ -78,8 +80,9 @@ class GenerateSitemap implements ShouldQueue
 
             $users = User::where('agency_id', $agency->id)->get(['slug']);
             foreach ($users as $user) {
+                $url = rtrim(url("/author/{$user->slug}"), '/') . '/';
                 $sitemap->add(
-                    Url::create(url("/author/$user->slug"))
+                    Url::create($url)
                         ->setPriority(0.8)
                         ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
                 );
@@ -92,16 +95,18 @@ class GenerateSitemap implements ShouldQueue
             $seoCategory = data_get($seo, 'post_category');
             $seoPost = data_get($seo, 'post');
 
+            $url = rtrim(url("/{$seoTrip}"), '/') . '/';
             $sitemap->add(
-                Url::create(url("/$seoTrip"))
+                Url::create($url)
                     ->setPriority(0.8)
                     ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
             );
 
             $activities = TripActivity::where('agency_id', $agency->id)->get(['slug']);
             foreach ($activities as $activity) {
+                $url = rtrim(url("/{$seoActivity}/{$activity->slug}"), '/') . '/';
                 $sitemap->add(
-                    Url::create(url("/$seoActivity/$activity->slug"))
+                    Url::create($url)
                         ->setPriority(0.8)
                         ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
                 );
@@ -109,8 +114,9 @@ class GenerateSitemap implements ShouldQueue
 
             $destinations = TripDestination::where('agency_id', $agency->id)->get(['slug']);
             foreach ($destinations as $destination) {
+                $url = rtrim(url("/{$seoDestination}/{$destination->slug}"), '/') . '/';
                 $sitemap->add(
-                    Url::create(url("/$seoDestination/$destination->slug"))
+                    Url::create($url)
                         ->setPriority(0.8)
                         ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
                 );
@@ -118,28 +124,32 @@ class GenerateSitemap implements ShouldQueue
 
             $postCategories = PostCategory::where('agency_id', $agency->id)->get(['slug']);
             foreach ($postCategories as $postCategory) {
+                $url = rtrim(url("/category/{$postCategory->slug}"), '/') . '/';
                 $sitemap->add(
-                    Url::create(url("/category/$postCategory->slug"))
+                    Url::create($url)
                         ->setPriority(0.8)
                         ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
                 );
+                $url = rtrim(url("/{$seoCategory}/{$postCategory->slug}"), '/') . '/';
                 $sitemap->add(
-                    Url::create(url("/$seoCategory/$postCategory->slug"))
+                    Url::create($url)
                         ->setPriority(0.8)
                         ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
                 );
             }
 
+            $url = rtrim(url("/{$seoPost}"), '/') . '/';
             $sitemap->add(
-                Url::create(url("/$seoPost"))
+                Url::create($url)
                     ->setPriority(0.8)
                     ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
             );
 
             $pages = BlogPage::where('agency_id', $agency->id)->get(['slug']);
             foreach ($pages as $page) {
+                $url = rtrim(url("/{$page->slug}"), '/') . '/';
                 $sitemap->add(
-                    Url::create(url("/$page->slug"))
+                    Url::create($url)
                         ->setPriority(0.8)
                         ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
                 );
@@ -147,8 +157,9 @@ class GenerateSitemap implements ShouldQueue
 
             $trips = Trip::where('agency_id', $agency->id)->where('is_active', true)->get(['slug']);
             foreach ($trips as $trip) {
+                $url = rtrim(url("/{$seoTrip}/{$trip->slug}"), '/') . '/';
                 $sitemap->add(
-                    Url::create(url("/$seoTrip/$trip->slug"))
+                    Url::create($url)
                         ->setPriority(0.8)
                         ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
                 );
