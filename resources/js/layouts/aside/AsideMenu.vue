@@ -27,10 +27,11 @@ const allMenuItems = [
         label: "Tour",
         icon: TripSvg,
         permission: "travel_admin | manage_tours",
+        activeRoutes: ["update-destination", "create-destination", "update-activity", "create-activity"],
         submenu: [
             { label: "All Tours", icon: false, to: "/tours" },
-            { label: "Destinations", icon: false, to: "/destinations" },
-            { label: "Activities", icon: false, to: "/activities" },
+            { label: "Destinations", icon: false, to: "/destinations", activeRoutes: ["update-destination", "create-destination"]},
+            { label: "Activities", icon: false, to: "/activities", activeRoutes: ["update-activity", "create-activity"] },
             { label: "Tour Info", icon: false, to: "/tour/settings/info" },
             { label: "Difficulty Level", icon: false, to: "/trip/settings/difficulties" },
             { label: "Add-ons Services", icon: false, to: "/trip/settings/extra-services/index" },
@@ -47,16 +48,17 @@ const allMenuItems = [
             { label: "Miscellaneous", icon: false, to: "/trip/settings/miscellaneous" },
         ],
     },
-    { type: "LEVEL_1", label: "Booking", icon: BookingSvg, to: "/bookings" },
+    { type: "LEVEL_1", label: "Booking", icon: BookingSvg, to: "/bookings", activeRoutes: ["single-booking-report"] },
     { type: "DIVIDER", label: "" },
     {
         type: "LEVEL_2",
         label: "Posts",
         icon: PinSvg,
         permission: "manage_posts | travel_admin",
+        activeRoutes: ["post-category-create",  "update-post-category"],
         submenu: [
             { label: "All Posts", icon: false, to: "/post" },
-            { label: "Categories", icon: false, to: "/post-category" },
+            { label: "Categories", icon: false, to: "/post-category", activeRoutes: ["post-category-create", "update-post-category"], },
         ],
     },
     { type: "LEVEL_1", label: "Pages", icon: FileCheckSvg, to: "/blog-page", permission: "manage_pages | travel_admin", },
@@ -67,9 +69,10 @@ const allMenuItems = [
         label: "Website Settings",
         icon: BuilderSvg,
         permission: "manage_posts | travel_admin",
+        activeRoutes: ["navigation-create", "navigation-update"],
         submenu: [
             { label: "Website Builder", icon: false, to: "/editor" },
-            { label: "Menu", icon: false, to: "/navigations" },
+            { label: "Menu", icon: false, to: "/navigations", activeRoutes: ["navigation-create", "navigation-update"] },
             { label: "Custom Domain", icon: false, to: "/account/custom-domain" },
             { label: "SEO", icon: false, to: "/trip/settings/seo" },
         ],
@@ -95,8 +98,10 @@ const toggleMenu = (item) => {
 };
 
 const checkActiveRoute = (item) =>
-    route.path === item.to ||
-    item.submenu?.some((submenu) => route.path === submenu.to);
+{
+    let activeRoutes = item.activeRoutes ?? [];
+    return route.path === item.to || item.submenu?.some((submenu) => route.path === submenu.to) || activeRoutes.includes(route.name);
+};
 
 const setActiveSubmenus = () => {
     menuItems.value.forEach((item) => {
@@ -141,7 +146,7 @@ onBeforeMount(() => {
                         <div
                             class="layout-menuitem-root-text separator block border-t border-light my-4 "
                         >
-                          
+
                         </div>
                     </li>
 
