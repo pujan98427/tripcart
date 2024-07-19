@@ -34,4 +34,11 @@ class DestinationRequest extends FormRequest
             'image'       => ['nullable'],
         ];
     }
+
+    public function attributes(): array
+    {
+        return [
+            'slug' => 'link',
+        ];
+    }
 }

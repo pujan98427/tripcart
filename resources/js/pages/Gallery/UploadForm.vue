@@ -154,7 +154,7 @@ const previewImages = () => {
                     <template v-for="(url, index) in imageUrls" :key="url">
                         <li  class="relative flex items-center gap-9" :class="cancelArray[index] == null ? 'hidden':''" >
                             <figure class="w-12 h-12">
-                                <img v-lazy="{ src: url}" alt="Preview" class="rounded-full aspect-[1] object-cover text-sm"/>
+                                <img v-lazy="{ src: url}" alt="Preview" class="rounded-md aspect-[1] object-cover text-sm"/>
                             </figure>
                             <div class="flex-1">
                                 <div class="flex mb-2">

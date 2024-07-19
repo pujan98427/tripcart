@@ -82,7 +82,7 @@
     @if ($sticky_menu)
         <div class="hidden lg:block">
             <ul
-                class="lg:flex desktop-menu {{ $layout }} {{ $layout == "header_four" ? " " : "lg:gap-x-8" }}"
+                class="lg:flex desktop-menu lg:gap-x-8 {{ $layout }}"
             >
                 @foreach ($navigations as $navigation)
                     <li

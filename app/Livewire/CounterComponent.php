@@ -15,7 +15,9 @@ class CounterComponent extends Component
 
     public bool $isInitialCategory = false;
 
-    public function mount(int $categoryId, string $title, bool $isInitialCategory, Collection $tripPrices): void
+    public $oldCount=0;
+
+    public function mount(int $categoryId, string $title, bool $isInitialCategory, Collection $tripPrices, $oldCount=0): void
     {
         $this->max_pax = null;
         $this->categoryId = $categoryId;
@@ -29,6 +31,13 @@ class CounterComponent extends Component
         if($isInitialCategory){
             $this->travellerCount++;
             $this->dispatch('update-traveller-count-component', $this->title);
+        }
+        if ($oldCount && $oldCount > 0) {
+            $this->travellerCount = $oldCount;
+            if ($oldCount==1 && $isInitialCategory) {
+            }else{
+                $this->dispatch('update-traveller-count-component', $this->title);
+            }
         }
     }
 

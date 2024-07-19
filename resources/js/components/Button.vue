@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import { computed } from "@vue/reactivity";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 interface ButtonProps {
     buttonType?: "button" | "submit" | "reset";
@@ -9,6 +10,7 @@ interface ButtonProps {
     outline?: boolean;
     disabled?: boolean;
     primaryOutline?: boolean,
+    loading?: boolean,
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), {
@@ -19,6 +21,7 @@ const props = withDefaults(defineProps<ButtonProps>(), {
     outline: false,
     primaryOutline: false,
     disabled: false,
+    loading: false,
 });
 
 const classes = computed<string>(() => {
@@ -65,6 +68,6 @@ const emitElseSubmit = (): void => {
         @click="emitElseSubmit"
         :disabled="props.disabled"
     >
-        <slot></slot>
+        <SpinnerSvg1 v-if="loading" class="mt-0.5 mr-1"/><slot></slot>
     </button>
 </template>

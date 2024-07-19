@@ -51,10 +51,11 @@
                                          class="rounded-t-2xl  object-cover" alt="" srcset="">
                                         </a>
                                 @else
-                                    <div
-                                        class="rounded-t-2xl bg-[rgba(var(--primary-color-100),0.2)]"
-                                        style="aspect-ratio: 13.5 / 9"
-                                    ></div>
+                                    <img 
+                                    src="/images/blocks/blog/blog-2.jpg"
+                                    alt="blog fallback image"
+                                    class="rounded-t-2xl fallback-img "
+                                />
                                 @endif
                             </figure>
                             <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">

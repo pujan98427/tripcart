@@ -33,4 +33,11 @@ class PageRequest extends FormRequest
             'parent_id'   => ['nullable'],
         ];
     }
+
+    public function attributes(): array
+    {
+        return [
+            'slug' => 'link',
+        ];
+    }
 }

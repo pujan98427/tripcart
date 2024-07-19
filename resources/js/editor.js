@@ -10,6 +10,7 @@ import NestedList from "@editorjs/nested-list";
 import Embed from "@editorjs/embed";
 import GalleryImage from "./editorjs/GalleryImage";
 import CustomForm from "./editorjs/CustomForm";
+import Marker from "@editorjs/marker";
 
 window.addEventListener("DOMContentLoaded", (event) => {
     const data = JSON.parse(document.getElementById("blocks").value.replace("&quot;", "") || "{}");
@@ -46,6 +47,10 @@ window.addEventListener("DOMContentLoaded", (event) => {
             },
             embed: Embed,
             customForm: { class: CustomForm, config: { readOnly: true } },
+            Marker: {
+                class: Marker,
+                shortcut: 'CMD+SHIFT+M',
+            },
 
         },
         // onReady: () => {

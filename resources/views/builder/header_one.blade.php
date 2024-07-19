@@ -41,8 +41,8 @@
                 
                     <div class="flex items-center gap-8">
                         <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
-                        @if ($button_label && $button_url)
-                            <livewire:header.button :radius="true" :button_label="$button_label" :button_url="$button_url" />
+                        @if ($button_label)
+                            <livewire:header.button :radius="true" :button_label="$button_label" :button_url="$button_url ?? '#'" />
                         @endif
                     </div>
                 </div>

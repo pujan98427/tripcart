@@ -34,6 +34,7 @@ class DifficultyRequest extends FormRequest
         return [
             'difficulty_levels.*.title' => 'title',
             'difficulty_levels.*.icon' => 'icon',
+            'difficulty_levels.*.slug' => 'link',
             'difficulty_levels.*.description' => 'description',
         ];
     }

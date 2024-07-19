@@ -40,8 +40,8 @@
                             <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
                         @endif
                         <div class="">
-                            @if ($button_label && $button_url)
-                                <livewire:header.button radius="true" :button_label="$button_label" :button_url="$button_url" />
+                            @if ($button_label)
+                                <livewire:header.button radius="true" :button_label="$button_label" :button_url="$button_url ?? '#'" />
                             @endif
                         </div>
                     </div>

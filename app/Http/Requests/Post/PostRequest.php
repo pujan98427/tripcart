@@ -40,4 +40,11 @@ class PostRequest extends FormRequest
             "post_category_id.required" => "Please select post category"
         ];
     }
+
+    public function attributes(): array
+    {
+        return [
+            'slug' => 'link',
+        ];
+    }
 }

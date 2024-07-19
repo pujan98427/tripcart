@@ -53,21 +53,20 @@ if (!function_exists('decode')) {
 
 
 if (!function_exists('storageOrigin')) {
-    function storageOrigin($origin = 'default', $userID = '')
+    function storageOrigin($origin = 'gallery', $userID = '')
     {
-        $userID    = $userID ?: auth()->id();
-        $cacheName = "storageOrigin-$origin";
-        if (Cache::has($cacheName)) {
-            return Cache::get($cacheName);
-        } else {
-            return Cache::remember($cacheName, 60 * 60 * 24, function () use ($userID, $origin) {
-                if ($userID) {
-                    $agencyID = User::find($userID)->agency_id;
-                } else {
-                    $agencyID = agency('id');
-                }
-                return encode("agency$agencyID");
-            });
+        $userID = $userID ?: auth()->id();
+        if (Cache::has("storage_location_$userID")) {
+            return Cache::get("storage_location_$userID");
+        }
+        if ($userID) {
+            $agencyID = User::find($userID)->agency_id;
+            $storage_location = encode("agency-$agencyID-$origin");
+            Cache::put("storage_location_$userID", $storage_location);
+            return $storage_location;
+        }
+        if ($agencyID = agency('id')) {
+            return encode("agency-$agencyID-$origin");
         }
     }
 }

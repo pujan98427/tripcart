@@ -35,8 +35,8 @@
                     <livewire:header.contact :contact_email="$contact_email" :contact_phone="$contact_phone" />
                 @endif
                 <div class="">
-                    @if ($button_label && $button_url)
-                        <livewire:header.button :button_label="$button_label" :button_url="$button_url" />
+                    @if ($button_label)
+                        <livewire:header.button :button_label="$button_label" :button_url="$button_url ?? '#'" />
                     @endif
                 </div>
             </div>
@@ -52,7 +52,9 @@
                     <livewire:site-branding :site_logo="$siteLogo" :site_title="$siteTitle" :site_tagline="$siteTagline" :show_site_title="$showSiteTitle" :show_site_tagline="$showSiteTagline" :site_logo_width="$siteLogoWidth" />
                 @endif
                 <livewire:header.navigation :navigations="$navigations" :layout="$render_page"/>
-                <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
+                @if($social_icons)
+                    <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
+                @endif
             </div>
             <livewire:header.mobile-navigation
                 :mobileNavigations="$navigations"

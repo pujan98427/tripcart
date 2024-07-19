@@ -34,4 +34,11 @@ class TripRequest extends FormRequest
             'images' => ['nullable'],
         ];
     }
+
+    public function attributes(): array
+    {
+        return [
+            'slug' => 'link',
+        ];
+    }
 }
