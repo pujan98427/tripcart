@@ -8,6 +8,7 @@ use App\Http\Controllers\Frontend\PageController;
 use App\Http\Controllers\Frontend\PaymentController;
 use App\Http\Controllers\Frontend\PostCategoryController;
 use App\Http\Controllers\Frontend\PostController;
+use App\Http\Controllers\Frontend\TripFrontController;
 use App\Models\Seo;
 use Illuminate\Support\Facades\Route;
 
@@ -47,7 +48,7 @@ Route::group(['middleware' => ['domain-validator', 'redirection']], function () 
             $searchClass = "App\Livewire\Search";
 
             Route::get("/$seoTrip", $searchClass);
-
+            Route::get("/$seoTrip/{slug}", [TripFrontController::class, 'tripDetail'])->name('trip.detail');
             Route::get("/$seoActivity", [ActivityController::class, 'index']);
             Route::get("/$seoDestination", [DestinationFrontController::class, 'index']);
             Route::get("/$seoActivity/{activitySlug}", $searchClass);

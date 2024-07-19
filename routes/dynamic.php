@@ -15,6 +15,5 @@ Route::group(['middleware' => ['domain-validator', 'redirection']], function () 
         if (!app()->runningInConsole()) {
             Route::get('/{slug}', [PageController::class, 'show'])->name('page.show');
         }
-        Route::get('/{trip}/{slug}', [TripFrontController::class, 'tripDetail'])->name('trip.detail');
     }
 });
