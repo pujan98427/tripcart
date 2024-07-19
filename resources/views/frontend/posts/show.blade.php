@@ -85,7 +85,7 @@
     </div>
     <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-11">
         @if($post->description)
-            <div class="editor-content text-lg description">
+            <div class="editor-content  description">
                 <div id="editorjs"></div>
                 <textarea type="hidden" id="blocks" class="hidden" name="blocks"
                         hidden>{{ old('blocks', $post->description ?? '') }}</textarea>
