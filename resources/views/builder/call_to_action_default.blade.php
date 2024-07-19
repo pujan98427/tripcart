@@ -42,7 +42,8 @@
             style="{{ $layout_settings[0]->options->image->value && $layout_settings[0]->options->image->value->path ? "background-image: url(" . $layout_settings[0]->options->image->value->path . ");" : "background-image:url(/images/static/hero_bg.jpg)" }}"
         >
             <div
-                class="relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_69.03%)] rounded-[32px] bg-gradient"
+                class="relative rounded-[32px] bg-gradient"
+                style="background:rgba(0,0,0,calc({{ $layout_settings && $layout_settings[0] &&  $layout_settings[0]->options &&  $layout_settings[0]->options->image &&  $layout_settings[0]->options->image->opacity ? $layout_settings[0]->options->image->opacity : 80 }}%));"
             >
                 <div class="relative container-1320 mx-auto py-32 text-center">
                     <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
