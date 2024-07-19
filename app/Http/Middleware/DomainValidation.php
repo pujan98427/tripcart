@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Redirect;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Route;
 
-class SubdomainValidation
+class DomainValidation
 {
     /**
      * Handle an incoming request.

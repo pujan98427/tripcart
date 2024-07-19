@@ -17,7 +17,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::group(['middleware' => ['sub-domain', 'redirection']], function () {
+Route::group(['middleware' => ['domain-validator', 'redirection']], function () {
     Route::get('/', [PageController::class, 'index'])->name('agency.home');
     Route::get('/blog', [PostController::class, 'blog'])->name('agency.blog');
     Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
