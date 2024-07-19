@@ -37,7 +37,7 @@
        height: 20px;
        content: '';
        position: absolute;
-       top:4px;
+       top:8px;
        left: 0;
 
    }
@@ -69,7 +69,7 @@
         </div>
     @endif
 
-    <ul class="list-none  price-highlight space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }} ">
+    <ul class="list-none  price-highlights space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }} ">
 
         @if(!blank($highlight))
             <div class="price-highlights-wrapper">
@@ -103,8 +103,8 @@
         {{-- @endfor --}}
 </ul>
     @if ($isChooseDateButtonEnabled)
-        <x-button link="true" href="#availability" class=" py-3 w-full choose-date-btn px-4 mt-6 lg:uppercase inline-block text-center capitalize whitespace-nowrap max-[1024px]:mt-5">
-            Choose your date
+        <x-button link="true" href="#availability" class=" py-3 w-full choose-date-btn px-4 mt-6 lg:uppercase inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
+            Choose Your Date
         </x-button>
     @endif
     {{-- <x-button type="button"  outline="true"   class="py-3 inquire-btn w-full px-4 mt-4 lg:uppercase capitalize">

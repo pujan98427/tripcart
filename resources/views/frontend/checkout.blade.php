@@ -125,7 +125,7 @@
                             class="border-b border-[rgb(var(--base-color-30))] my-4"
                         ></div>
                         <div
-                            class="text-alert-green bg-alert-green/5 max-w-[656px] flex py-4 px-6 gap-4 border border-alert-green rounded-xl"
+                            class="text-alert-green bg-alert-green/5   flex py-4 px-6 gap-4 border border-alert-green rounded-xl"
                         >
                             <span class="">
                                 <svg
