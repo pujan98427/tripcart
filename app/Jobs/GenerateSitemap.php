@@ -1,5 +1,4 @@
 <?php
-
 namespace App\Jobs;
 
 use App\Models\Agency;
@@ -27,19 +26,28 @@ class GenerateSitemap implements ShouldQueue
 
     public function handle()
     {
-        $agencies = Agency::select('id', 'domain')->get();
+        $agencies = Agency::select('id', 'domain', 'has_custom_domain', 'custom_domain')->get();
 
         foreach ($agencies as $agency) {
+            $domain = $this->getDomain($agency);
             $this->createSitemapDirectory($agency->domain);
 
             $sitemap = Sitemap::create();
             $routes = Route::getRoutes();
 
-            $this->addStaticRoutesToSitemap($sitemap, $routes);
-            $this->addDynamicRoutesToSitemap($sitemap, $agency);
+            $this->addStaticRoutesToSitemap($sitemap, $routes, $domain);
+            $this->addDynamicRoutesToSitemap($sitemap, $agency, $domain);
 
             $sitemap->writeToFile(public_path("sitemap/{$agency->domain}/sitemap.xml"));
         }
+    }
+
+    private function getDomain(Agency $agency): string
+    {
+        if ($agency->has_custom_domain && $agency->custom_domain) {
+            return "https://{$agency->custom_domain}";
+        }
+        return "https://{$agency->domain}." . env('HOSTING_DOMAIN_URL');
     }
 
     private function createSitemapDirectory(string $domain): void
@@ -51,14 +59,14 @@ class GenerateSitemap implements ShouldQueue
         }
     }
 
-    private function addStaticRoutesToSitemap(Sitemap $sitemap, $routes): void
+    private function addStaticRoutesToSitemap(Sitemap $sitemap, $routes, string $domain): void
     {
         foreach ($routes as $route) {
             $uri = $route->uri();
             $methods = $route->methods();
 
             if ($this->shouldAddRouteToSitemap($uri, $methods)) {
-                $url = $this->formatUrl(url($uri));
+                $url = $this->formatUrl($domain, $uri);
                 $sitemap->add(
                     Url::create($url)
                         ->setPriority(0.8)
@@ -71,7 +79,7 @@ class GenerateSitemap implements ShouldQueue
     private function shouldAddRouteToSitemap(string $uri, array $methods): bool
     {
         $excludedKeywords = [
-            '{', 'admin', 'api', 'user', 'checkout', 'payments', 'password', 'livewire', 
+            '{', 'admin', 'api', 'user', 'checkout', 'payments', 'password', 'livewire',
             'sanctum', 'sitemap', '_ignition', '_debugbar'
         ];
 
@@ -88,7 +96,7 @@ class GenerateSitemap implements ShouldQueue
         return true;
     }
 
-    private function addDynamicRoutesToSitemap(Sitemap $sitemap, Agency $agency): void
+    private function addDynamicRoutesToSitemap(Sitemap $sitemap, Agency $agency, string $domain): void
     {
         $seo = Seo::where('agency_id', $agency->id)->first();
 
@@ -98,22 +106,22 @@ class GenerateSitemap implements ShouldQueue
         $seoCategory = data_get($seo, 'post_category');
         $seoPost = data_get($seo, 'post');
 
-        $this->addPostsToSitemap($sitemap, $agency);
-        $this->addUsersToSitemap($sitemap, $agency);
-        $this->addSeoRoutesToSitemap($sitemap, $seoTrip, $seoDestination, $seoActivity, $seoCategory, $seoPost);
-        $this->addActivitiesToSitemap($sitemap, $agency, $seoActivity);
-        $this->addDestinationsToSitemap($sitemap, $agency, $seoDestination);
-        $this->addPostCategoriesToSitemap($sitemap, $agency, $seoCategory);
-        $this->addBlogPagesToSitemap($sitemap, $agency);
-        $this->addTripsToSitemap($sitemap, $agency, $seoTrip);
+        $this->addPostsToSitemap($sitemap, $agency, $domain);
+        $this->addUsersToSitemap($sitemap, $agency, $domain);
+        $this->addSeoRoutesToSitemap($sitemap, $seoTrip, $seoDestination, $seoActivity, $seoCategory, $seoPost, $domain);
+        $this->addActivitiesToSitemap($sitemap, $agency, $seoActivity, $domain);
+        $this->addDestinationsToSitemap($sitemap, $agency, $seoDestination, $domain);
+        $this->addPostCategoriesToSitemap($sitemap, $agency, $seoCategory, $domain);
+        $this->addBlogPagesToSitemap($sitemap, $agency, $domain);
+        $this->addTripsToSitemap($sitemap, $agency, $seoTrip, $domain);
     }
 
-    private function addPostsToSitemap(Sitemap $sitemap, Agency $agency): void
+    private function addPostsToSitemap(Sitemap $sitemap, Agency $agency, string $domain): void
     {
         $posts = Post::where('agency_id', $agency->id)->get(['slug']);
 
         foreach ($posts as $post) {
-            $url = $this->formatUrl(url("/blog/{$post->slug}"));
+            $url = $this->formatUrl($domain, "/blog/{$post->slug}");
             $sitemap->add(
                 Url::create($url)
                     ->setPriority(0.8)
@@ -122,12 +130,12 @@ class GenerateSitemap implements ShouldQueue
         }
     }
 
-    private function addUsersToSitemap(Sitemap $sitemap, Agency $agency): void
+    private function addUsersToSitemap(Sitemap $sitemap, Agency $agency, string $domain): void
     {
         $users = User::where('agency_id', $agency->id)->get(['slug']);
 
         foreach ($users as $user) {
-            $url = $this->formatUrl(url("/author/{$user->slug}"));
+            $url = $this->formatUrl($domain, "/author/{$user->slug}");
             $sitemap->add(
                 Url::create($url)
                     ->setPriority(0.8)
@@ -136,16 +144,16 @@ class GenerateSitemap implements ShouldQueue
         }
     }
 
-    private function addSeoRoutesToSitemap(Sitemap $sitemap, $seoTrip, $seoDestination, $seoActivity, $seoCategory, $seoPost): void
+    private function addSeoRoutesToSitemap(Sitemap $sitemap, $seoTrip, $seoDestination, $seoActivity, $seoCategory, $seoPost, string $domain): void
     {
-        $tripUrl = $this->formatUrl(url("/{$seoTrip}"));
+        $tripUrl = $this->formatUrl($domain, "/{$seoTrip}");
         $sitemap->add(
             Url::create($tripUrl)
                 ->setPriority(0.8)
                 ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
         );
 
-        $postUrl = $this->formatUrl(url("/{$seoPost}"));
+        $postUrl = $this->formatUrl($domain, "/{$seoPost}");
         $sitemap->add(
             Url::create($postUrl)
                 ->setPriority(0.8)
@@ -153,12 +161,12 @@ class GenerateSitemap implements ShouldQueue
         );
     }
 
-    private function addActivitiesToSitemap(Sitemap $sitemap, Agency $agency, $seoActivity): void
+    private function addActivitiesToSitemap(Sitemap $sitemap, Agency $agency, $seoActivity, string $domain): void
     {
         $activities = TripActivity::where('agency_id', $agency->id)->get(['slug']);
 
         foreach ($activities as $activity) {
-            $url = $this->formatUrl(url("/{$seoActivity}/{$activity->slug}"));
+            $url = $this->formatUrl($domain, "/{$seoActivity}/{$activity->slug}");
             $sitemap->add(
                 Url::create($url)
                     ->setPriority(0.8)
@@ -167,12 +175,12 @@ class GenerateSitemap implements ShouldQueue
         }
     }
 
-    private function addDestinationsToSitemap(Sitemap $sitemap, Agency $agency, $seoDestination): void
+    private function addDestinationsToSitemap(Sitemap $sitemap, Agency $agency, $seoDestination, string $domain): void
     {
         $destinations = TripDestination::where('agency_id', $agency->id)->get(['slug']);
 
         foreach ($destinations as $destination) {
-            $url = $this->formatUrl(url("/{$seoDestination}/{$destination->slug}"));
+            $url = $this->formatUrl($domain, "/{$seoDestination}/{$destination->slug}");
             $sitemap->add(
                 Url::create($url)
                     ->setPriority(0.8)
@@ -181,19 +189,19 @@ class GenerateSitemap implements ShouldQueue
         }
     }
 
-    private function addPostCategoriesToSitemap(Sitemap $sitemap, Agency $agency, $seoCategory): void
+    private function addPostCategoriesToSitemap(Sitemap $sitemap, Agency $agency, $seoCategory, string $domain): void
     {
         $postCategories = PostCategory::where('agency_id', $agency->id)->get(['slug']);
 
         foreach ($postCategories as $postCategory) {
-            $categoryUrl = $this->formatUrl(url("/category/{$postCategory->slug}"));
+            $categoryUrl = $this->formatUrl($domain, "/category/{$postCategory->slug}");
             $sitemap->add(
                 Url::create($categoryUrl)
                     ->setPriority(0.8)
                     ->setChangeFrequency(Url::CHANGE_FREQUENCY_MONTHLY)
             );
 
-            $seoCategoryUrl = $this->formatUrl(url("/{$seoCategory}/{$postCategory->slug}"));
+            $seoCategoryUrl = $this->formatUrl($domain, "/{$seoCategory}/{$postCategory->slug}");
             $sitemap->add(
                 Url::create($seoCategoryUrl)
                     ->setPriority(0.8)
@@ -202,12 +210,12 @@ class GenerateSitemap implements ShouldQueue
         }
     }
 
-    private function addBlogPagesToSitemap(Sitemap $sitemap, Agency $agency): void
+    private function addBlogPagesToSitemap(Sitemap $sitemap, Agency $agency, string $domain): void
     {
         $pages = BlogPage::where('agency_id', $agency->id)->get(['slug']);
 
         foreach ($pages as $page) {
-            $url = $this->formatUrl(url("/{$page->slug}"));
+            $url = $this->formatUrl($domain, "/{$page->slug}");
             $sitemap->add(
                 Url::create($url)
                     ->setPriority(0.8)
@@ -216,12 +224,12 @@ class GenerateSitemap implements ShouldQueue
         }
     }
 
-    private function addTripsToSitemap(Sitemap $sitemap, Agency $agency, $seoTrip): void
+    private function addTripsToSitemap(Sitemap $sitemap, Agency $agency, $seoTrip, string $domain): void
     {
         $trips = Trip::where('agency_id', $agency->id)->where('is_active', true)->get(['slug']);
 
         foreach ($trips as $trip) {
-            $url = $this->formatUrl(url("/{$seoTrip}/{$trip->slug}"));
+            $url = $this->formatUrl($domain, "/{$seoTrip}/{$trip->slug}");
             $sitemap->add(
                 Url::create($url)
                     ->setPriority(0.8)
@@ -230,8 +238,8 @@ class GenerateSitemap implements ShouldQueue
         }
     }
 
-    private function formatUrl(string $url): string
+    private function formatUrl(string $domain, string $path): string
     {
-        return rtrim($url, '/') . '/';
+        return rtrim($domain . '/' . ltrim($path, '/'), '/') . '/';
     }
 }
