@@ -23,6 +23,7 @@
     "livewire/livewire": "^3.4",
     "spatie/eloquent-sortable": "^4.2",
     "spatie/laravel-permission": "^6.7",
+    "spatie/laravel-sitemap": "^7.2",
     "srmklive/paypal": "~3.0"
   },
   "require-dev": {
