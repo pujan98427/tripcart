@@ -27,14 +27,14 @@ const allMenuItems = [
         label: "Tour",
         icon: TripSvg,
         permission: "travel_admin | manage_tours",
-        activeRoutes: ["update-destination", "create-destination", "update-activity", "create-activity"],
+        activeRoutes: ["update-destination", "create-destination", "update-activity", "create-activity", "trip-extra-services-edit", "trip-extra-services-create"],
         submenu: [
             { label: "All Tours", icon: false, to: "/tours/all" },
             { label: "Destinations", icon: false, to: "/tours/destinations", activeRoutes: ["update-destination", "create-destination"]},
             { label: "Activities", icon: false, to: "/tours/activities", activeRoutes: ["update-activity", "create-activity"] },
             { label: "Tour Info", icon: false, to: "/tours/info/settings" },
             { label: "Difficulty Level", icon: false, to: "/tours/difficulties/settings" },
-            { label: "Add-ons Services", icon: false, to: "/tours/extra-services/settings" },
+            { label: "Add-ons Services", icon: false, to: "/tours/extra-services/settings", activeRoutes: ["trip-extra-services-edit", "trip-extra-services-create"] },
         ],
     },
     {
