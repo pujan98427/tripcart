@@ -18,7 +18,7 @@ function importFromTrips(pageName) {
 
 export default [
     {
-        path: "/tour/settings/info",
+        path: "/tours/settings/info",
         name: "tripinfo",
         component: importFromTripsDir("TripInfo", "Index"),
         meta: {
@@ -130,7 +130,7 @@ export default [
         },
     },
     {
-        path: "/tours/settings/seo",
+        path: "/site/settings/seo",
         name: "seo",
         component: importFromTripsDir("Setting", "Seo"),
         meta: {
@@ -162,7 +162,7 @@ export default [
         },
     },
     {
-        path: "/tour/list",
+        path: "/tours/list",
         name: "trip-list",
         component: importFromTrips("TripListing"),
         meta: {
@@ -178,7 +178,7 @@ export default [
         },
     },
     {
-        path: "/tour/currency",
+        path: "/tours/currency",
         name: "currency-setting",
         component: importFromTrips("CurrencySetting"),
         meta: {
@@ -230,7 +230,7 @@ export default [
         },
     },
     {
-        path: "/media",
+        path: "/media/all",
         name: "media",
         component: () => import("../pages/Gallery/Index.vue"),
         meta: {
