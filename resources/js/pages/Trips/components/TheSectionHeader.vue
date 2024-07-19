@@ -233,7 +233,7 @@ function toggleContentEditable() {
             </button>
             <Button :primaryOutline="true"
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                :disabled="tripCheckerStack.is_published == 0"
+                :disabled="useTrip.isTripSaved && (!tripCheckerStack.is_published)"
                 @button-clicked="savedAsDraft"
             >
                 Draft
@@ -242,7 +242,7 @@ function toggleContentEditable() {
                 classes="py-[11px] inline-flex px-6 text-sm"
                 @button-clicked="savedAsPublished"
             >
-                {{ tripCheckerStack.is_published == 1 ? "Update" : "Publish" }}
+                {{ tripCheckerStack.is_published ? "Update" : "Publish" }}
             </Button>
             <span
                 class="border-l border-base-30 pl-4 relative"
