@@ -81,7 +81,7 @@
             @endphp
 
                 <div class="relative group overflow-hidden">
-                    <figure class="w-full h-full min-h-[250px] dest-thumbnail">
+                    <figure class="w-full h-full min-h-[250px] max-h-[400px] dest-thumbnail">
                         @if ($destination['image'])
                             <img class="rounded-lg w-full object-cover h-full" srcset="{{ $destination['image'] }} 428w"
                                  sizes="(max-width: 767px) 428px,
@@ -130,17 +130,17 @@
                 $url .= "/$destination_slug/";
             @endphp
                 <div
-                        class="relative  group overflow-hidden border-t-2 border-white h-[150px]  hover:h-full max-h-[426px] rounded-lg transition-all ease-in-out [&:not(:hover)+div]:-mt-4">
+                        class="relative  group overflow-hidden border-t-2 border-white h-[150px]  hover:h-full max-h-[426px] rounded-lg transition-all duration-300 ease-in-out [&:not(:hover)+div]:-mt-4">
                     <figure class="w-full h-full dest-thumbnail">
                         @if ($destination['image'])
-                            <img class="rounded-lg w-full group-hover:object-center object-top min-h-[150px] group-hover:min-h-[250px] transition-all ease-in-out object-cover h-full"
+                            <img class="rounded-lg w-full group-hover:object-center object-top min-h-[150px] group-hover:min-h-[250px] transition-all duration-300 ease-in-out object-cover h-full"
                              
                                  src="{{ $destination['image'] }}" alt="{{ $destination['image_title'] }}" />
                         @else
                         <img
                         src="/images/blocks/destination/destination-0.jpg"
                         alt="destination fallback image"
-                        class="rounded-lg w-full h-full object-cover"
+                        class="rounded-lg w-full h-full transition-all  duration-300 ease-in-out object-cover"
                     />
                         @endif
                     </figure>
