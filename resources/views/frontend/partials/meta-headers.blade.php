@@ -4,26 +4,27 @@
     // Determine robots meta tag
     $robots = "";
     if (isset($seoMataHeaders)) {
-        $robots .= issetVal($seoMataHeaders,'index')==true ? "index" : "";
-        $robots .= issetVal($seoMataHeaders,'no_index')==true ? "noindex" : "";
-        $robots .= issetVal($seoMataHeaders,'no_follow')==true ? "nofollow" : "";
-        $robots .= issetVal($seoMataHeaders,'no_image_index')==true ? "noimageindex" : "";
-        $robots .= issetVal($seoMataHeaders,'no_snippet')==true ? "nosnippet" : "";
-        $robots .= issetVal($seoMataHeaders,'no_archive')==true ? "noarchive" : "";
+        $robots .= issetVal($seoMataHeaders, "index") == true ? "index" : "";
+        $robots .= issetVal($seoMataHeaders, "no_index") == true ? "noindex" : "";
+        $robots .= issetVal($seoMataHeaders, "no_follow") == true ? "nofollow" : "";
+        $robots .= issetVal($seoMataHeaders, "no_image_index") == true ? "noimageindex" : "";
+        $robots .= issetVal($seoMataHeaders, "no_snippet") == true ? "nosnippet" : "";
+        $robots .= issetVal($seoMataHeaders, "no_archive") == true ? "noarchive" : "";
     } else {
         $robots = "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large";
     }
     // SEO meta tags
     $type = issetVal($seoMataHeaders["type"] ?? "");
-    $title = issetVal($seoMataHeaders["title"] ?? "");
+    $section_title = $section_title ?? '';
+    $title = issetVal($seoMataHeaders["title"] ?? $section_title);
     $nitroVerify = issetVal($seoMataHeaders["nitro_verify"] ?? "");
     $description = issetVal($seoMataHeaders["description"] ?? "");
     $keywords = issetVal($seoMataHeaders["keywords"] ?? $title);
-    $canonical_url = issetVal($seoMataHeaders["canonical_url"] ?? url()->current()).'/';
+    $canonical_url = issetVal($seoMataHeaders["canonical_url"] ?? url()->current()) . "/";
     $published_time = issetVal($seoMataHeaders["published_time"] ?? "");
     $updated_time = issetVal($seoMataHeaders["updated_time"] ?? "");
     $modified_time = issetVal($seoMataHeaders["modified_time"] ?? "");
-    
+
     // Facebook Open Graph meta tags
     $ogTitle = "";
     $ogDescription = "";
@@ -52,8 +53,8 @@
                 $ogDescription = $social["description"];
                 if (issetVal($social["galleries"]) && count($social["galleries"]) > 0) {
                     $ogImage = $social["galleries"][0]["image"];
-                    $ogImageTitle = ucwords(str_replace(["-","_"]," ", $social["galleries"][0]["title"]));
-                    $ogImageAlt = ucwords(str_replace(["-","_"]," ", $social["galleries"][0]["alt_text"]));
+                    $ogImageTitle = ucwords(str_replace(["-", "_"], " ", $social["galleries"][0]["title"]));
+                    $ogImageAlt = ucwords(str_replace(["-", "_"], " ", $social["galleries"][0]["alt_text"]));
                     $ogImageType = pathinfo($ogImage, PATHINFO_EXTENSION);
                     $ogImageWidth = $social["galleries"][0]["width"];
                     $ogImageHeight = $social["galleries"][0]["height"];
@@ -63,8 +64,8 @@
                 $twitterDescription = $social["description"];
                 if (issetVal($social["galleries"]) && count($social["galleries"]) > 0) {
                     $twitterImage = $social["galleries"][0]["image"];
-                    $twitterImageTitle = ucwords(str_replace(["-","_"]," ", $social["galleries"][0]["title"]));
-                    $twitterImageAlt = ucwords(str_replace(["-","_"]," ", $social["galleries"][0]["alt_text"]));
+                    $twitterImageTitle = ucwords(str_replace(["-", "_"], " ", $social["galleries"][0]["title"]));
+                    $twitterImageAlt = ucwords(str_replace(["-", "_"], " ", $social["galleries"][0]["alt_text"]));
                     $twitterImageType = pathinfo($twitterImage, PATHINFO_EXTENSION);
                     $twitterImageWidth = $social["galleries"][0]["width"];
                     $twitterImageHeight = $social["galleries"][0]["height"];
@@ -72,17 +73,27 @@
             }
         }
     }
+    $ogTitle = $ogTitle ? $ogTitle : $title;
+    $ogDescription = $ogDescription ? $ogDescription : $description;
+    $twitterTitle = $twitterTitle ? $twitterTitle : $title;
+    $twitterDescription = $twitterDescription ? $twitterDescription : $description;
     $layoutSettings = layoutSettings();
     $icon = "";
-    if($layoutSettings){
-        if($siteFavicon = collect($layoutSettings)->where('slug','site_favicon')->first()){
-            $icon  = $siteFavicon['options']['path'];
+    if ($layoutSettings) {
+        if (
+            $siteFavicon = collect($layoutSettings)
+                ->where("slug", "site_favicon")
+                ->first()
+        ) {
+            $icon = $siteFavicon["options"]["path"];
         }
     }
 @endphp
 
 <!-- Title and Description Meta Tags -->
-<meta name="title" content="{{ $title }}" />
+@section("title") {{ $title }}
+    {{-- | {{ config("app.name") }}  --}}
+@endsection
 <meta property="title" content="{{ $title }}" />
 <meta name="description" content="{{ $description }}" />
 <meta property="description" content="{{ $description }}" />
@@ -90,8 +101,14 @@
 <meta property="keywords" content="{{ $keywords }}" />
 
 @if ($agency = agency())
-    <link rel="sitemap" type="application/xml" title="Sitemap" href="{{ url("sitemap/{$agency->domain}/sitemap.xml") }}">
+    <link
+        rel="sitemap"
+        type="application/xml"
+        title="Sitemap"
+        href="{{ url("sitemap/{$agency->domain}/sitemap.xml") }}"
+    />
 @endif
+
 <!-- Meta Author -->
 @if ($author)
     <meta name="author" content="{{ $author }}" />
@@ -194,13 +211,19 @@
     <meta name="twitter:image:width" content="{{ $twitterImageWidth }}" />
     <meta property="twitter:image:width" content="{{ $twitterImageWidth }}" />
     <meta name="twitter:image:height" content="{{ $twitterImageHeight }}" />
-    <meta property="twitter:image:height" content="{{ $twitterImageHeight }}" />
+    <meta
+        property="twitter:image:height"
+        content="{{ $twitterImageHeight }}"
+    />
     <meta name="twitter:image:title" content="{{ $twitterImageTitle }}" />
     <meta property="twitter:image:title" content="{{ $twitterImageTitle }}" />
     <meta name="twitter:image:alt" content="{{ $twitterImageAlt }}" />
     <meta property="twitter:image:alt" content="{{ $twitterImageAlt }}" />
     <meta name="twitter:image:type" content="image/{{ $twitterImageType }}" />
-    <meta property="twitter:image:type" content="image/{{ $twitterImageType }}" />
+    <meta
+        property="twitter:image:type"
+        content="image/{{ $twitterImageType }}"
+    />
 @endif
 
 <!-- Additional Meta Tags -->
