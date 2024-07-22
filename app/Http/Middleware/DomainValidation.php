@@ -10,7 +10,7 @@ use Illuminate\Support\Facades\Redirect;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Route;
 
-class SubdomainValidation
+class DomainValidation
 {
     /**
      * Handle an incoming request.
@@ -20,10 +20,6 @@ class SubdomainValidation
     public function handle(Request $request, Closure $next): Response
     {
         $domain = domainName();
-        $routeParameters = Route::current()->parameters();
-        if (isset($routeParameters['slug']) && in_array($routeParameters['slug'], ['login', 'dashboard'])) {
-            return Redirect::to('/trip/cart/'.$routeParameters['slug']);
-        }
         if (isDevEnv()) {
             return agency()?$next($request):Redirect::to(env('APP_URL'));
         }

@@ -55,7 +55,7 @@ class RouteServiceProvider extends ServiceProvider
                 ->prefix('api/v1')
                 ->group(base_path('routes/api_v1.php'));
 
-            Route::middleware('web')->group(base_path('routes/subdomain.php'));
+            Route::middleware('web')->group(base_path('routes/general.php'));
 
             Route::middleware('web')
                 ->group(base_path('routes/web.php'));

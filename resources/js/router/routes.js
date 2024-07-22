@@ -90,7 +90,7 @@ let routes = [
         },
     },
     {
-        path: "/features",
+        path: "/app/tools",
         name: "features",
         component: importPageFromDir("Features", "Index"),
         meta: {
@@ -99,7 +99,7 @@ let routes = [
         },
     },
     {
-        path: "/features/redirection",
+        path: "/app/tools/redirection",
         name: "redirection",
         component: importPageFromDir("Features", "ReDirection"),
         meta: {
@@ -108,7 +108,7 @@ let routes = [
         },
     },
     {
-        path: "/features/custom-scripts",
+        path: "/app/tools/custom-scripts",
         name: "custom-scripts",
         component: importPageFromDir("Features", "CustomScript"),
         meta: {
@@ -117,7 +117,7 @@ let routes = [
         },
     },
     {
-        path: "/features/custom-css",
+        path: "/app/tools/custom-css",
         name: "custom-css",
         component: importPageFromDir("Features", "CustomCss"),
         meta: {
@@ -126,7 +126,7 @@ let routes = [
         },
     },
     {
-        path: "/features/recaptcha",
+        path: "/app/tools/recaptcha",
         name: "recaptcha",
         component: importPageFromDir("Features", "ReCaptcha"),
         meta: {
@@ -145,16 +145,7 @@ let routes = [
         },
     },
     {
-        path: "/integration",
-        name: "payment-gateways",
-        component: importPageFromDir("PaymentGateway", "Index"),
-        meta: {
-            title: "Integration",
-            auth: true,
-        },
-    },
-    {
-        path: "/editor",
+        path: "/site/builder",
         name: "editor",
         component: importPageFromDir("Editor", "Index"),
         meta: {
@@ -163,7 +154,7 @@ let routes = [
         },
     },
     {
-        path: "/integration",
+        path: "/app/payment-gateways",
         name: "payment-gateways",
         component: importPageFromDir("PaymentGateway", "Index"),
         meta: {
@@ -172,7 +163,7 @@ let routes = [
         },
     },
     {
-        path: "/navigations",
+        path: "/site/navigations",
         name: "navigation",
         component: importPageFromDir("Navigation", "Index"),
         meta: {
@@ -181,7 +172,7 @@ let routes = [
         },
     },
     {
-        path: "/navigations/create",
+        path: "/site/navigations/create",
         name: "navigation-create",
         component: importPageFromDir("Navigation", "Create"),
         meta: {
@@ -190,7 +181,7 @@ let routes = [
         },
     },
     {
-        path: "/navigations/edit/:slug",
+        path: "/site/navigations/edit/:slug",
         name: "navigation-update",
         component: importPageFromDir("Navigation", "Edit"),
         meta: {
@@ -199,7 +190,7 @@ let routes = [
         },
     },
     {
-        path: "/integration/configure/:paymentGatewayType",
+        path: "/app/payment-gateways/configure/:paymentGatewayType",
         name: "payment-gateways-configure",
         component: importPageFromDir("PaymentGateway", "Configure"),
         meta: {
@@ -208,7 +199,7 @@ let routes = [
         },
     },
     {
-        path: "/bookings",
+        path: "/bookings/all",
         name: "booking-report",
         component: importPageFromDir("Booking", "Index"),
         meta: {
@@ -242,7 +233,7 @@ let routes = [
         },
     },
     {
-        path: "/blog-page",
+        path: "/pages/all",
         name: "blog-page",
         component: importPageFromDir("BlogPage", "Index"),
         meta: {
@@ -250,7 +241,7 @@ let routes = [
         },
     },
     {
-        path: "/blog-page/create",
+        path: "/pages/create",
         name: "blog-page-create",
         component: importPageFromDir("BlogPage", "Create"),
         meta: {
@@ -258,7 +249,7 @@ let routes = [
         },
     },
     {
-        path: "/blog-page/edit/:slug",
+        path: "/pages/edit/:slug",
         name: "update-blog-page",
         component: importPageFromDir("BlogPage", "Create"),
         meta: {
@@ -266,7 +257,7 @@ let routes = [
         },
     },
     {
-        path: "/post",
+        path: "/posts/all",
         name: "post",
         component: importPageFromDir("Post", "Index"),
         meta: {
@@ -274,7 +265,7 @@ let routes = [
         },
     },
     {
-        path: "/post/create",
+        path: "/posts/create",
         name: "post-create",
         component: importPageFromDir("Post", "Create"),
         meta: {
@@ -282,7 +273,7 @@ let routes = [
         },
     },
     {
-        path: "/post/edit/:slug",
+        path: "/posts/edit/:slug",
         name: "update-post",
         component: importPageFromDir("Post", "Create"),
         meta: {
@@ -290,7 +281,7 @@ let routes = [
         },
     },
     {
-        path: "/post-category",
+        path: "/posts/categories",
         name: "post-category",
         component: importPageFromDir("PostCategory", "Index"),
         meta: {
@@ -298,7 +289,7 @@ let routes = [
         },
     },
     {
-        path: "/post-category/create",
+        path: "/posts/categories/create",
         name: "post-category-create",
         component: importPageFromDir("PostCategory", "Create"),
         meta: {
@@ -306,7 +297,7 @@ let routes = [
         },
     },
     {
-        path: "/post-category/edit/:slug",
+        path: "/posts/categories/edit/:slug",
         name: "update-post-category",
         component: importPageFromDir("PostCategory", "Update"),
         meta: {
@@ -314,7 +305,7 @@ let routes = [
         },
     },
     {
-        path: "/form/index",
+        path: "/app/form/builder",
         name: "form",
         component: importPageFromDir("Form", "Index"),
         meta: {
@@ -322,14 +313,14 @@ let routes = [
         },
     },
     {
-        path: "/form/create",
+        path: "/app/form/builder/create",
         name: "form-create",
         component: importPageFromDir("Form", "Create"),
         meta: {
             title: "Form Create",
         },
     },{
-        path: "/form/:slug/edit",
+        path: "/app/form/builder/:slug/edit",
         name: "form-edit",
         component: importPageFromDir("Form", "Create"),
         meta: {
