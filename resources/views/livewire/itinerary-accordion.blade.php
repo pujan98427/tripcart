@@ -1,4 +1,4 @@
-<div class="" x-data="{ open: @entangle('activeAccordion') }">
+<div class="" x-data="{ open: true }" @state-show-all-itineraries.window="open = $event.detail">
     @if ($title)
         <div
             class="flex justify-between items-center itinerary-accordion-toggle gap-4 cursor-pointer transition-all duration-300 ease-in-out"
@@ -18,7 +18,7 @@
             </span>
         </div>
 
-        <div class="transition-all duration-300 ease-in-out itinerary-accordion-content" x-show="open" x-transition:enter="transition ease-out duration-300 transform opacity-0 scale-95" 
+        <div class="transition-all ease-in-out itinerary-accordion-content" x-show="open" x-transition:enter="transition ease-out duration-300 transform opacity-0 scale-95"
         x-transition:enter-start="opacity-0 scale-95" 
         x-transition:enter-end="opacity-100 scale-100" 
         x-transition:leave="transition ease-in duration-300 transform opacity-100 scale-100" 

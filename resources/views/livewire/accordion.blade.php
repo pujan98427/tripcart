@@ -1,4 +1,4 @@
-<div class="accordion" x-data="{ open: @entangle("activeAccordion") }">
+<div class="accordion" x-data="{ open: true }" @state-show-all-faqs.window="open = $event.detail">
     <div
         class="flex justify-between items-center gap-4 cursor-pointer accordion-title"
         @click="open = !open"

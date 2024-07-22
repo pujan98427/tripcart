@@ -26,7 +26,7 @@
             </p>
         @endif
         <div
-            class="container-1320 mx-auto grid md:grid-cols-2 sm:grid-cols-3 gap-5 sm:gap-x-[22px] smd:gap-y-16 mt-8 sm:mt-14"
+            class="container-1320 mx-auto grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-x-[22px] smd:gap-y-16 mt-8 sm:mt-14"
         >
         @foreach ($trips as $trip)
             <div
@@ -41,7 +41,7 @@
                         </a>
                             @else
                             <img  
-                            src="/images/blocks/blog/blog-2.jpg"
+                            src="/images/blocks/blog/blog-5.jpg"
                             alt="tour fallback-image"
                             class="rounded-t-2xl "
                         />
@@ -54,7 +54,7 @@
                     </div>
                     @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)
                         <span
-                            class="bg-[var(--batchBackgroundColor)] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center  inline-block max-w-[79px] w-full px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[linear-gradient(to_right,_rgba(0,0,0,0.6)_0%,var(--batchBackgroundColor)_100%)] tour-badge"
+                            class="bg-[var(--batchBackgroundColor)] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center  inline-block max-w-[79px] w-full px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[var(--batchBackgroundColor)] before:[filter:brightness(0.8)] tour-badge"
                         >
                             <span>{{ ceil (($trip->defaultPrice->crossed_price-$trip->defaultPrice->selling_price)*100 /$trip->defaultPrice->crossed_price)}} </span>% OFF
                         </span>

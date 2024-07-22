@@ -2,7 +2,8 @@
 
 namespace App\Http;
 
-use App\Http\Middleware\SubdomainValidation;
+use App\Http\Middleware\DomainValidation;
+use App\Http\Middleware\ExcludeVueRoutes;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
 
 class Kernel extends HttpKernel
@@ -66,7 +67,8 @@ class Kernel extends HttpKernel
         'signed' => \App\Http\Middleware\ValidateSignature::class,
         'throttle' => \Illuminate\Routing\Middleware\ThrottleRequests::class,
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
-        'sub-domain'=>SubdomainValidation::class,
+        'domain-validator'=>DomainValidation::class,
         'redirection'=>\App\Http\Middleware\Redirection::class,
+        'exclude_vue_routes'=>ExcludeVueRoutes::class
     ];
 }

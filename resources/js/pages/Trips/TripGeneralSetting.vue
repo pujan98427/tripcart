@@ -94,7 +94,7 @@ const activityValidationErrors = ref<activityValidationErrorsInterface>({
 
 
 onMounted(async () => {
-    if (route.name === "trips-edit") {     
+    if (route.name === "trips-edit") {
         try{
             await checkTripExists(route.params.slug);
         }catch(error){
@@ -334,11 +334,11 @@ const updateTrip = async (payload:any): void => {
                 checkIfTripExists(generalTrip.value.slug);
             }
         }
-        
+
         if (showToast) {
             // toast.success(message);
             emitEvent('tripSavedEventHandler');
-        }        
+        }
     }catch (error) {
         apiResource.keepHit('tour-general-update',{timeout:0,state:false})
         if (error.response.status === 422) {
@@ -410,6 +410,20 @@ const fetchSeo = async (): void => {
         console.log(error)
     }
 };
+
+const setDestinationParent = (parent, child) => {
+    if (!generalTrip.value.destinations.includes(parent.name)){
+        generalTrip.value.destinations.push(parent.name);
+    }
+    if (!generalTrip.value.destinations.includes(child.name)) {
+        generalTrip.value.destinations.push(child.name);
+    }else{
+        let index = generalTrip.value.destinations.indexOf(child.name);
+        if (index > -1) {
+            generalTrip.value.destinations.splice(index, 1);
+        }
+    }
+}
 
 const createDestination = async (): void => {
     try{
@@ -602,7 +616,7 @@ function updateAgeRange(count: string, index: number): void {
                                 </div>
 
                                 <div class="">
-                                   
+
                                       <SelectField
                                         v-model="generalTrip.duration_type"
                                         :lists="duration"
@@ -610,8 +624,8 @@ function updateAgeRange(count: string, index: number): void {
                                         nameKey="title"
                                         valueKey="slug"
                                           disabled="true"
-                                    /> 
-                                  
+                                    />
+
                                     <ValidationError
                                         :errors="validationErrors.duration_type"
                                     />
@@ -665,24 +679,16 @@ function updateAgeRange(count: string, index: number): void {
                     </div>
 
                     <!-- field  -->
-                    <div
-                        class="flex flex-col items-center tablet-md:flex-row gap-4"
-                    >
-                        <div
-                            class="basis-[200px] inline-flex items-center gap-1.5"
-                        >
-                            <label
-                                class="text-sm font-semibold text-base-100"
-                                for="email_address"
-                            >Destination</label
-                            >
+                    <div class="flex flex-col items-center tablet-md:flex-row gap-4">
+                        <div class="basis-[200px] inline-flex items-center gap-1.5">
+                            <label class="text-sm font-semibold text-base-100" for="email_address">Destination</label>
                         </div>
                         <div class="flex-1 relative">
                             <button
                                 :class="
                                     generalTrip.destinations.length <= 0
                                         ? 'px-3 py-[11px]'
-                                        : 'px-1 py-[3px] '
+                                        : 'px-1 py-[3px]'
                                 "
                                 class="w-full border border-base-30 destinationInput rounded-lg text-left customFocus pr-6"
                                 type="button"
@@ -782,6 +788,7 @@ function updateAgeRange(count: string, index: number): void {
                                                         generalTrip.destinations
                                                     "
                                                     :value="child.name"
+                                                    @click="setDestinationParent(destination, child)"
                                                     class="hidden simple-checkbox2"
                                                     type="checkbox"
                                                 />

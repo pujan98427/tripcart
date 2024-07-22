@@ -63,7 +63,7 @@ const customizeField = computed(() => {
 const selectedMenu = (menu: string) => {
     currentSection.value = menu;
 };
-let seoSocialType = ref(null);
+// let seoSocialType = ref(null);
 let seoSelectedImage = ref({
     facebook: null,
     twitter: null,
@@ -124,11 +124,11 @@ onMounted(() => {
 
 const seoImage = ref(null);
 const toggleImageModalGeneral = (socialType = null): void => {
-    seoSocialType = socialType;
+    // seoSocialType = socialType;
     seoImage.value.openDialog(socialType);
 };
 const updateSelectedImages = (image, socialType = null): void => {
-    seoSocialType.value = socialType;
+    // seoSocialType = socialType;
     seoSelectedImage.value[socialType] = image;
 };
 </script>

@@ -19,8 +19,9 @@ class TripFrontController extends Controller
 {
     use AgencyHomePage;
 
-    public function tripDetail(Request $request, $trip_url, $slug)
+    public function tripDetail(Request $request, $slug)
     {
+        $trip_url = explode('/', $request->path())[0];
         if (BlogPage::whereSlug($slug)->where('agency_id', agency('id'))->first()) {
             return app(PageController::class)->show($slug);
 //            return redirect()->action([PageController::class, "show"], ["slug" => $slug, "account" => $domain]);

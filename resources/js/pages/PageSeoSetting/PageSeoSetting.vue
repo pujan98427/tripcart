@@ -800,21 +800,21 @@ const generalDescriptionPercentage = computed(() =>
                         </p>
                       </div>
                     </div>
-                    <div class="bg-[#FFF5EB] border border-[#E3B98E] font-medium py-3 px-4 rounded-md mt-2">
-                      <div class="space-y-1  text-[#F79009]">
-                        <label>
-                          Customize the title,
-                          description and images of
-                          your post used while sharing
-                          on Facebook and Twitter.
-                        </label>
-                        <router-link
-                          class=" underline-offset-4 hover:underline-offset-[6px]  underline"
-                          to="/"
-                        >Read More
-                        </router-link>
-                      </div>
-                    </div>
+<!--                    <div class="bg-[#FFF5EB] border border-[#E3B98E] font-medium py-3 px-4 rounded-md mt-2">-->
+<!--                      <div class="space-y-1  text-[#F79009]">-->
+<!--                        <label>-->
+<!--                          Customize the title,-->
+<!--                          description and images of-->
+<!--                          your post used while sharing-->
+<!--                          on Facebook and Twitter.-->
+<!--                        </label>-->
+<!--                        <router-link-->
+<!--                          class=" underline-offset-4 hover:underline-offset-[6px]  underline"-->
+<!--                          to="/"-->
+<!--                        >Read More-->
+<!--                        </router-link>-->
+<!--                      </div>-->
+<!--                    </div>-->
                     <div class="mt-2" v-if="!props.seoSelectedImage.facebook">
                       <div class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
                            @click.prevent="openSeoGallery">
