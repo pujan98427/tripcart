@@ -122,7 +122,7 @@ class TripFrontController extends Controller
                 }
                 $trip = (new TripResource($trip))->resolve();
 
-                return view('frontend.trip_detail2', [
+                return view('frontend.trip_detail', [
                     'seo'                    => $seo,
                     'faq_schemas'            => $faq_schemas,
                     'itineraries'            => $trip['itineraries'],
