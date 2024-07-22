@@ -9,7 +9,7 @@ class InitialResourceCreatorService
 {
     public static function initialResourceCreate($user, $agency): void
     {
-        static::userTrialEnds($user);
+        static::agencyTrialEnds($agency);
         static::createDestination($user, $agency);
         static::createActivity($user, $agency);
         static::createSeo($user, $agency);
@@ -37,9 +37,9 @@ class InitialResourceCreatorService
     /*
      * Trials period setting for user
      */
-    public static function userTrialEnds($user): void
+    public static function agencyTrialEnds($agency): void
     {
-        $user->update([
+        $agency->update([
             'trial_ends_at' => now()->addDays(config('travel-sass.trip_cart_user_expired_days'))
         ]);
         return;
