@@ -12,7 +12,7 @@ import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
 import { onMounted,onUnmounted, ref } from "vue";
 import { useRouter } from "vue-router";
-import { checkTripExists, createTripInfo } from "@/services/trip";
+import { checkTripExists, createTripInfo, getTripInfo } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
 const apiResource = apiResourceStatus();
@@ -35,6 +35,7 @@ const { generalTrip,tripCheckerStack } = storeToRefs(useTrip);
 const newTripInfoModal = ref(false);
 onMounted(() => {
     useTrip.fetchInfos();
+    getGlobaltripInfos();
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripInfoSetting'){
             save({...data,is_toster:true});
@@ -89,6 +90,39 @@ const checkIfTripExists = async (slug = "") => {
         console.log(error);
     }
 };
+
+const getGlobaltripInfos = async () => {
+    try {
+        const response = await getTripInfo();
+        // checking if any custom trip infos are added globally, if yes then pushing it to the infos as per required
+        response.data.data.forEach((globalInfo) => {
+            const existingInfo = infos.value.find((userTripInfo) => globalInfo.slug === userTripInfo.slug);
+            if (!existingInfo) {
+                // Add the extra info that is not in infos.value
+                const newInfo = {
+                    id: globalInfo.id,
+                    name: globalInfo.name,
+                    type: null,
+                    value: null,
+                    order: infos.value.length + 1,
+                    slug: globalInfo.slug,
+                    trip_info: {
+                        id: globalInfo.id,
+                        slug: globalInfo.slug,
+                        name: globalInfo.name,
+                        placeholder: null,
+                        type: null,
+                        icon: globalInfo.icon,
+                    },
+                };
+                infos.value.push(newInfo);
+            }
+        });
+    } catch (error) {
+        console.log(error);
+    }
+};
+
 function save(payload:any): void {
     if(apiResource.hitStatus('tour-info-update')){        
         return;
