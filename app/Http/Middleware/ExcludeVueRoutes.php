@@ -27,7 +27,7 @@ class ExcludeVueRoutes
             'dashboard',
         ];
         if (in_array($path, $vueRoutes)) {
-            if(isDomain()){
+            if(isDomain() || isDevEnv()){
                 return response()->view('app');
             }
             return Redirect::to('/');
