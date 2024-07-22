@@ -139,7 +139,7 @@ function fileSelected(file: Image) {
 
         <div class="flex items-center justify-end gap-4">
             <a
-                :href="pageUrl"
+                :href="pageUrl.trim()"
                 class="text-base-100 hover:text-primary-100"
                 v-if="!createMode"
                 target="_blank"

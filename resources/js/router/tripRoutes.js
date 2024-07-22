@@ -18,7 +18,7 @@ function importFromTrips(pageName) {
 
 export default [
     {
-        path: "/tour/settings/info",
+        path: "/tours/info/settings",
         name: "tripinfo",
         component: importFromTripsDir("TripInfo", "Index"),
         meta: {
@@ -26,7 +26,7 @@ export default [
         },
     },
     {
-        path: "/activities",
+        path: "/tours/activities",
         name: "activity",
         component: importFromTripsDir("Activity", "Index"),
         meta: {
@@ -34,7 +34,7 @@ export default [
         },
     },
     {
-        path: "/activities/create",
+        path: "/tours/activities/create",
         name: "create-activity",
         component: importFromTripsDir("Activity", "Create"),
         meta: {
@@ -42,7 +42,7 @@ export default [
         },
     },
     {
-        path: "/activities/edit/:slug",
+        path: "/tours/activities/edit/:slug",
         name: "update-activity",
         component: importFromTripsDir("Activity", "Create"),
         meta: {
@@ -50,7 +50,7 @@ export default [
         },
     },
     {
-        path: "/destinations",
+        path: "/tours/destinations",
         name: "destination",
         component: importFromTripsDir("Destination", "Index"),
         meta: {
@@ -58,7 +58,7 @@ export default [
         },
     },
     {
-        path: "/destinations/create",
+        path: "/tours/destinations/create",
         name: "create-destination",
         component: importFromTripsDir("Destination", "Create"),
         meta: {
@@ -66,7 +66,7 @@ export default [
         },
     },
     {
-        path: "/destinations/edit/:slug",
+        path: "/tours/destinations/edit/:slug",
         name: "update-destination",
         component: importFromTripsDir("Destination", "Update"),
         meta: {
@@ -74,7 +74,7 @@ export default [
         },
     },
     {
-        path: "/trip/settings/difficulties",
+        path: "/tours/difficulties/settings",
         name: "difficulty-level",
         component: importFromTripsDir("Setting", "DifficultyLevel"),
         meta: {
@@ -82,7 +82,7 @@ export default [
         },
     },
     {
-        path: "/tours",
+        path: "/tours/all",
         name: "trips-list",
         component: importFromTrips("TripsList"),
         meta: {
@@ -106,7 +106,7 @@ export default [
         },
     },
     {
-        path: "/trip/trip-itinerary",
+        path: "/tours/trip-itinerary",
         name: "trip-itinerary",
         component: importFromTrips("TripItinerarySetting"),
         meta: {
@@ -114,7 +114,7 @@ export default [
         },
     },
     {
-        path: "/trip/trip-include-exclude",
+        path: "/tours/trip-include-exclude",
         name: "trip-include-exclude",
         component: importFromTrips("TripIncludesSetting"),
         meta: {
@@ -122,7 +122,7 @@ export default [
         },
     },
     {
-        path: "/trip/trip-map",
+        path: "/tours/trip-map",
         name: "trip-map",
         component: importFromTrips("TripMapSetting"),
         meta: {
@@ -130,7 +130,7 @@ export default [
         },
     },
     {
-        path: "/trip/settings/seo",
+        path: "/site/seo/settings",
         name: "seo",
         component: importFromTripsDir("Setting", "Seo"),
         meta: {
@@ -138,7 +138,7 @@ export default [
         },
     },
     {
-        path: "/trip/settings/notifications",
+        path: "/notifications/settings",
         name: "notifications",
         component: importFromTripsSettingDir("Email", "Index"),
         meta: {
@@ -146,7 +146,7 @@ export default [
         },
     },
     {
-        path: "/trip/settings/miscellaneous",
+        path: "/tours/settings/miscellaneous",
         name: "miscellaneouss",
         component: importFromTripsDir("Setting", "Miscellaneous"),
         meta: {
@@ -154,7 +154,7 @@ export default [
         },
     },
     {
-        path: "/trip/trip-name",
+        path: "/tours/trip-name",
         name: "trip-name",
         component: importFromTrips("TripDetail"),
         meta: {
@@ -162,7 +162,7 @@ export default [
         },
     },
     {
-        path: "/tour/list",
+        path: "/tours/list",
         name: "trip-list",
         component: importFromTrips("TripListing"),
         meta: {
@@ -170,7 +170,7 @@ export default [
         },
     },
     {
-        path: "/trip/destination",
+        path: "/tours/destination",
         name: "destination-view",
         component: importFromTrips("Destination"),
         meta: {
@@ -178,7 +178,7 @@ export default [
         },
     },
     {
-        path: "/tour/currency",
+        path: "/tours/settings/currency",
         name: "currency-setting",
         component: importFromTrips("CurrencySetting"),
         meta: {
@@ -194,7 +194,7 @@ export default [
     //     },
     // },
     {
-        path: "/trip/settings/price-categories",
+        path: "/tours/settings/price-categories",
         name: "trip-pricing-category",
         component: importFromTripsDir("Setting", "PriceCategory"),
         meta: {
@@ -203,7 +203,7 @@ export default [
         },
     },
     {
-        path: "/trip/settings/extra-services/index",
+        path: "/tours/extra-services/settings",
         name: "trip-extra-services",
         component: importFromTripsSettingDir("ExtraServices", "Index"),
         meta: {
@@ -212,7 +212,7 @@ export default [
         },
     },
     {
-        path: "/trip/settings/extra-services/create",
+        path: "/tours/extra-services/create",
         name: "trip-extra-services-create",
         component: importFromTripsSettingDir("ExtraServices", "Create"),
         meta: {
@@ -221,7 +221,7 @@ export default [
         },
     },
     {
-        path: "/trip/settings/extra-services/edit/:slug",
+        path: "/tours/extra-services/edit/:slug",
         name: "trip-extra-services-edit",
         component: importFromTripsSettingDir("ExtraServices", "Update"),
         meta: {
@@ -230,7 +230,7 @@ export default [
         },
     },
     {
-        path: "/media",
+        path: "/media/all",
         name: "media",
         component: () => import("../pages/Gallery/Index.vue"),
         meta: {
