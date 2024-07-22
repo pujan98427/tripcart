@@ -250,7 +250,6 @@ const showHideRepeater = (feature_block) => {
 
 const addField = (block_name,blockindex=null,fieldindex=null) => {
     if(fieldindex && blockindex){
-        console.log(builderStore.activeTab.layout_settings[blockindex].fields[fieldindex]);
         builderStore.activeTab.layout_settings[blockindex].fields[fieldindex].features.push(
         [
             {
