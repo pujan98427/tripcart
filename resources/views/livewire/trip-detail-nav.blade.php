@@ -30,15 +30,15 @@
         let scrollY = window.pageYOffset;
         sections.forEach(current => {
             const sectionHeight = current.offsetHeight;
-            const sectionTop = (current.getBoundingClientRect().top + window.pageYOffset) - 50;
+            const sectionTop = (current.getBoundingClientRect().top + window.pageYOffset) - 100;
             sectionId = current.getAttribute("id");
             if (
                 scrollY > sectionTop &&
                 scrollY <= sectionTop + sectionHeight
             ) {
-                document.querySelector(".one-page-nav a[href*=" + sectionId + "]").classList.add("active");
+                document.querySelector(".one-page-nav a[href*=" + sectionId + "]")?.classList.add("active");
             } else {
-                document.querySelector(".one-page-nav a[href*=" + sectionId + "]").classList.remove("active");
+                document.querySelector(".one-page-nav a[href*=" + sectionId + "]")?.classList.remove("active");
             }
         });
     }

@@ -1,4 +1,4 @@
-<div class="" x-data="{ open: true }" @state-show-all-itineraries.window="open = $event.detail">
+<div class="" x-data="{ open: false }" @state-show-all-itineraries.window="open = $event.detail">
     @if ($title)
         <div
             class="flex justify-between items-center itinerary-accordion-toggle gap-4 cursor-pointer transition-all duration-300 ease-in-out"
