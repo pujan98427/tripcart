@@ -5,6 +5,7 @@ namespace App\Http\Middleware;
 use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
+use Illuminate\Support\Facades\Redirect;
 
 class ExcludeVueRoutes
 {
@@ -26,7 +27,10 @@ class ExcludeVueRoutes
             'dashboard',
         ];
         if (in_array($path, $vueRoutes)) {
-            return response()->view('app');
+            if(isDomain()){
+                return response()->view('app');
+            }
+            return Redirect::to('/');
         }
         return $next($request);
     }
