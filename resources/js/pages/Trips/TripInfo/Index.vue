@@ -114,7 +114,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
 <template>
     <Header />
     <AsideMenu />
-    <main class="pl-[298px] bg-white min-h-full overflow-hidden">
+    <main class="pl-[298px] bg-white   overflow-hidden">
         <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
             <h2 class="text-3xl">Tour Info</h2>
             <div
@@ -266,9 +266,3 @@ function errorMessage(index: number, field: string): Array<string | null> {
         </section>
     </main>
 </template>
-<style >
- #app {
-     min-height: 100%;
-     height: 100%;
- }
-</style>

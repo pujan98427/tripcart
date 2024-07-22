@@ -70,7 +70,7 @@ const saveCurrency = async () => {
     <Header />
 
     <AsideMenu />
-    <main class="pl-[282px] bg-white min-h-full overflow-hidden">
+    <main class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden">
         <section class="max-w-[1139px] p-8 bg-white mx-auto ">
 
             <h2 class="text-3xl text-base-90" > Currency Setting Page </h2>
@@ -115,9 +115,4 @@ const saveCurrency = async () => {
     </main>
 
 </template>
-<style scoped>
- #app{
-  min-height: 100%;
-  height: 100%;
-}
-</style>
+
