@@ -25,6 +25,7 @@ const toast = createToaster();
 const tripinfos = ref<TripInfoInterface>({});
 const loading = ref(true);
 const globalInfos = ref([
+    "duration",
     "age-range",
     "destination",
     "group-size",
