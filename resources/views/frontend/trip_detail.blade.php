@@ -1,9 +1,6 @@
 @extends('layouts.master')
-@section('title')
-    {{ ucwords($tripTitle) }} | Trip Details
-@endsection
 @section('meta')
-    @include('frontend.partials.meta-headers')
+    @include('frontend.partials.meta-headers', ['section_title' => ucwords($tripTitle)])
 @endsection
 @section('content')
     @livewire('header', ['navigations' => $navigations])
