@@ -1,7 +1,7 @@
 <div class="faq-wrapper">
     <div class="flex items-center justify-between mb-10">
         <h2 class="text-5xl faq-title">{{ $sectionTitle }}</h2>
-        <div class="flex items-center gap-2" x-data="{enable_faq_switch: true}">
+        <div class="flex items-center gap-2" x-data="{enable_faq_switch: false}">
             <span class="[rgb(var(--base-color-80))] text-sm font-medium whitespace-nowrap expand-btn">Expand all</span>
 {{--            <livewire:switch-toggle :component="'faq'"/>--}}
             <button type="button"
