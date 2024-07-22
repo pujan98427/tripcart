@@ -28,7 +28,8 @@ class Agency extends Model
         'has_custom_domain',
         'domain', // ! the domain is not unique in database level
         'currency',
-        'custom_domain'
+        'custom_domain',
+        'trial_ends_at',
     ];
 
     public function seo(): HasOne
