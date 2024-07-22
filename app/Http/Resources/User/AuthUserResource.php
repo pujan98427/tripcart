@@ -30,12 +30,12 @@ class AuthUserResource extends JsonResource
         $permissionsArray->permissions[] = auth()->user()->getUserType();
 
         $isDefaultPassword = Hash::check(config('travel-sass.default_password'), $this->password);
-      
-        if ($this->trial_ends_at) {
-            $trial_remaining_days = Carbon::parse($this->trial_ends_at)->isPast() ? 0 : (Carbon::now()->diffInDays(Carbon::parse($this->trial_ends_at)) + 1);
+
+        if ($agency->trial_ends_at) {
+            $trial_remaining_days = Carbon::parse($agency->trial_ends_at)->isPast() ? 0 : (Carbon::now()->diffInDays(Carbon::parse($agency->trial_ends_at)) + 1);
         } else {
             $trial_remaining_days = config('travel-sass.trip_cart_user_expired_days');
-            $this->update([
+            $agency->update([
                 'trial_ends_at' => now()->addDays($trial_remaining_days)
             ]);
         }

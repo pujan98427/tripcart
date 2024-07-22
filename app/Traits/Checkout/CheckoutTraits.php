@@ -108,12 +108,12 @@ trait CheckoutTraits
                                     $this->initialPriceForReference[$index]['selling_price'] = $discount->price;
                                 }
                             }
-                        } else {
-                            foreach ($this->initialPriceForReference as $index => $value) {
-                                if ($value['category'] === $id) {
-                                    $this->initialPriceForReference[$index]['selling_price'] = $price->selling_price;
-                                }
-                            }
+                        }
+                    }
+                }else {
+                    foreach ($this->initialPriceForReference as $index => $value) {
+                        if ($value['category'] === $id) {
+                            $this->initialPriceForReference[$index]['selling_price'] = $price->selling_price;
                         }
                     }
                 }
@@ -144,12 +144,12 @@ trait CheckoutTraits
                                     $this->initialPriceForReference[$index]['selling_price'] = $discount->price;
                                 }
                             }
-                        } else {
-                            foreach ($this->initialPriceForReference as $index => $value) {
-                                if ($value['category'] === $id) {
-                                    $this->initialPriceForReference[$index]['selling_price'] = $price->selling_price;
-                                }
-                            }
+                        }
+                    }
+                }else {
+                    foreach ($this->initialPriceForReference as $index => $value) {
+                        if ($value['category'] === $id) {
+                            $this->initialPriceForReference[$index]['selling_price'] = $price->selling_price;
                         }
                     }
                 }
