@@ -146,7 +146,7 @@ const computeIcon = (label): void => {
 <template>
         <Header />
         <AsideMenu />
-        <main class="pl-[282px] bg-white min-h-full overflow-hidden">
+        <main class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden">
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
                 <div class="">
                     <h2 class="text-3xl">Difficulty Level</h2>
@@ -351,9 +351,6 @@ const computeIcon = (label): void => {
     transition: transform 0.5s ease-out;
 }
 
- #app {
-     min-height: 100%;
-     height: 100%;
- }
+
 
 </style>
