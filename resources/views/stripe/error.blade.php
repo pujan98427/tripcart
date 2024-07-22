@@ -38,7 +38,7 @@
                     <p class="text-base-200 text-sm font-medium">Try Again Now</p>
                 </div>
             </div>
-            <a href="{{ url('trip/cart/account/plans') }}" class="text-base-500 hover:text-primary-500">
+            <a href="{{ url('account/plans') }}" class="text-base-500 hover:text-primary-500">
                 <svg width="12" height="22" viewBox="0 0 12 22" fill="none" xmlns="http://www.w3.org/2000/svg">
                     <path d="M1 21L11 11L1 1" stroke="currentcolor" stroke-width="2" stroke-linecap="round"
                         stroke-linejoin="round" />
@@ -47,7 +47,7 @@
         </div>
     </div>
     <div class="max-w-[603px] w-full text-center mt-8 mx-auto">
-        <a href="{{ url('trip/cart/dashboard') }}"
+        <a href="{{ url('dashboard') }}"
             class="rounded-lg border  shadow-1 inline-block max-w-[400px] align-middle border-primary-500 bg-primary-500 cursor-pointer text-white hover:bg-transparent hover:text-primary-500 w-full py-[15px] px-4 font-semibold">
             Return to Home
         </a>
