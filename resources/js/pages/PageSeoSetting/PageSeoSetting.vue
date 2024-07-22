@@ -209,8 +209,8 @@ const fetchSocialSeoSetting = async (): void => {
         });
       }
 
-      socialFormData.value[socialType].description = pageDescription?pageDescription:formData.value.description;
-      socialFormData.value[socialType].title = props.title?props.title:formData.value.title;
+      socialFormData.value[socialType].description = pageDescription;
+      socialFormData.value[socialType].title = props.title;
     } else {
       socialFormData.value[socialType] = response.data.data;
       if (socialFormData.value[socialType].image) {
@@ -223,8 +223,6 @@ const fetchSocialSeoSetting = async (): void => {
         );
       }
     }
-
-
   } catch (error) {
     toast.error(error.response.data.message);
   }
