@@ -190,7 +190,7 @@
                                         --}}
                                     </div>
                                 </div>
-
+                                
                                 @if ($paymentGateways && count($paymentGateways) > 0)
                                     <div class="mt-8">
                                         <label class="font-semibold">
