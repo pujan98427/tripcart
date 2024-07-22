@@ -15,8 +15,8 @@
     }
     // SEO meta tags
     $type = issetVal($seoMataHeaders["type"] ?? "");
-    $title = issetVal($seoMataHeaders["title"] ?? "");
-    $title = $title ? ucwords($title) : issetVal($section_title);
+    $section_title = $section_title ?? '';
+    $title = issetVal($seoMataHeaders["title"] ?? $section_title);
     $nitroVerify = issetVal($seoMataHeaders["nitro_verify"] ?? "");
     $description = issetVal($seoMataHeaders["description"] ?? "");
     $keywords = issetVal($seoMataHeaders["keywords"] ?? $title);
@@ -73,6 +73,10 @@
             }
         }
     }
+    $ogTitle = $ogTitle ? $ogTitle : $title;
+    $ogDescription = $ogDescription ? $ogDescription : $description;
+    $twitterTitle = $twitterTitle ? $twitterTitle : $title;
+    $twitterDescription = $twitterDescription ? $twitterDescription : $description;
     $layoutSettings = layoutSettings();
     $icon = "";
     if ($layoutSettings) {
