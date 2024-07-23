@@ -13,7 +13,7 @@
 
 <div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative tour-package-section">
     <div
-        class=" bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
+        class=" bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-8 md:py-24 relative"
     >
         @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
             <h2 class="text-center text-6xl section-title">
@@ -26,7 +26,7 @@
             </p>
         @endif
         <div
-            class="container-1320 mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-x-[22px] sm:gap-y-16 mt-8 sm:mt-14"
+            class="container-1320 mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-14 sm:gap-x-[22px] sm:gap-y-16  mt-14"
         >
             @foreach ($trips as $trip)
                 <div
@@ -42,12 +42,12 @@
                             <img  
                             src="/images/blocks/blog/blog-3.jpg"
                             alt="tour fallback-image"
-                            class="rounded-t-2xl "
+                            class="rounded-t-2xl aspect-video object-cover"
                         />
                             @endif
-                        <!-- bg-[linear-gradient(30.59deg,_#E38415_20.8%,_#F59F18_84.66%)] -->
+                      
                         @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)
-                            <div class="absolute -top-4 right-[40px] z-[1] h-[90px] w-[90px] overflow-hidden before:-top-0.5 before:right-[5px]  before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-[5px]  after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:border-[var(--batchBackgroundColor)] before:border-[var(--batchBackgroundColor)] after:[filter:brightness(0.8)] before:[filter:brightness(0.8)] tour-badge">
+                            <div class="absolute -top-4 right-10 tour-badge">
                                 <p class="pointed-clip rounded-t-lg text-[12px] font-medium text-center w-[64px]   text-[rgb(var(--white-color))] py-[8px]
                                 bg-[linear-gradient(rgba(0,0,0,0.2),_var(--batchBackgroundColor)),linear-gradient(var(--batchBackgroundColor),_var(--batchBackgroundColor))]
                                 ">{{ ceil (($trip->defaultPrice->crossed_price-$trip->defaultPrice->selling_price)*100 /$trip->defaultPrice->crossed_price)}}% OFF</p>
@@ -181,9 +181,9 @@
                 </div>
             @endforeach
         </div>
-        <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
+        <div class="mt-8 px-4 md:mt-14 text-center max-w-[326px] w-full mx-auto">
             @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
-                <x-button link="true" href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class=" py-3.5 px-6 mt-6 inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all section-btn">
+                <x-button link="true" href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class=" py-3.5 px-6  inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all section-btn">
                     {{ $layout_settings[4]->value }}
                 </x-button>
             @endif

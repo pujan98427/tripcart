@@ -39,7 +39,7 @@
         }
     }
 </style>
-<div class="{{$showInclude || $showExclude ? 'lg:mb-16 mb-8 scroll-mt-10' : 'hidden'}}">
+<div>
     <div class="space-y-8">
         @if($showInclude)
             <div class="">

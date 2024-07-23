@@ -221,8 +221,8 @@ const fetchSocialSeoSetting = async (): void => {
                 });
             }
 
-            socialFormData.value[socialType].description = pageDescription;
-            socialFormData.value[socialType].title = props.title;
+            socialFormData.value[socialType].description = pageDescription?pageDescription:formData.value.description;;
+            socialFormData.value[socialType].title = props.title?props.title:formData.value.title;
         } else {
             socialFormData.value[socialType] = response.data.data;
             if (socialFormData.value[socialType].image) {

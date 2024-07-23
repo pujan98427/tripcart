@@ -215,13 +215,14 @@ if (!function_exists('domainName')) {
     function domainName()
     {
         $domaineExploded = explode('.', domain());
-        return count($domaineExploded) === 3 ? $domaineExploded[0] : domain();
+        return isDomain() ? $domaineExploded[0] : domain();
     }
 }
 if (!function_exists('isDomain')) {
     function isDomain()
     {
-        return count(explode('.', domain())) === 3;
+        $HOSTING_DOMAIN_URL = env('HOSTING_DOMAIN_URL');
+        return str_contains(domain(), explode('.', $HOSTING_DOMAIN_URL)[0]);
     }
 }
 

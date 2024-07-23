@@ -26,7 +26,7 @@ const editTitle = ref(false);
 const slug = ref(null);
 const route = useRoute();
 const btnText = ref("Publish");
-const fileUploadUrl = ref("");
+// const fileUploadUrl = ref("");
 const createMode = ref(true);
 const loaded = ref(false);
 const toast = createToaster();
@@ -90,7 +90,7 @@ const fetchParentData = async () => {
         postCategories.value = response.data.data.postCategories;
         authors.value = response.data.data.authors;
         formData.value.author_id = response.data.data.author_id;
-        fileUploadUrl.value = response.data.data.fileUploadUrl;
+        // fileUploadUrl.value = response.data.data.fileUploadUrl;
     } catch (error) {
         toast.error(error.response.data.message);
     }
@@ -469,10 +469,8 @@ function PostTitle(text) {
                                 v-if="loaded"
                                 :note="formData.description"
                                 @save-note="saveNote"
-                                :selectedImage="selectedImage"
                                 @toggleImageModal="toggleImageModalPost"
                             />
-
                         </div>
 
                         <transition

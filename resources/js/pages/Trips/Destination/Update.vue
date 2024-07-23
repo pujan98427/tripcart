@@ -364,7 +364,7 @@ const updateSlug = (slug: string) => {
                         :seoSelectedImage="seoSelectedImage"
                         :slug="formData.slug"
                         :title="formData.name"
-                        :url="`${authStore.user.agency_domain}/${formData.slug}/`"
+                        :url="`${authStore.user.agency_domain}/${parentSlug ? `${parentSlug}/` : ''}${formData.slug}/`"
                         page-type="destination"
                         style="z-index: 9999"
                         @closeModal="closeSeoModal"

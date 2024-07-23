@@ -33,10 +33,10 @@ class TripResource extends JsonResource
             });
         }
         return [
-            'title'             => $title,
-            'description'       => $this->description,
-            'itinerary_title'   => $this->itinerary_title,
-            'itineraries'       => $this->itineraries->load("meals")->map(function ($item) {
+            'title'              => $title,
+            'description'        => $this->description,
+            'itinerary_title'    => $this->itinerary_title,
+            'itineraries'        => $this->itineraries->load("meals")->map(function ($item) {
                 return [
                     'id'            => $item->id,
                     'title'         => $item->title,
@@ -55,29 +55,30 @@ class TripResource extends JsonResource
                     'meals'         => $item->meals ? $item->meals->pluck('name') : null
                 ];
             }),
-            'pricing'           => [
+            'pricing'            => [
                 'starting_price'      => $pricing ? $pricing->crossed_price : null,
                 'discount_price'      => $pricing ? $pricing->selling_price : null,
                 'discount_percentage' => $pricing && $pricing->crossed_price && $pricing->selling_price ? ceil(($pricing->crossed_price - $pricing->selling_price) / $pricing->crossed_price * 100) : 0
             ],
-            'includeExcludes'   => $this->include_excludes ?
+            'hasIncludeExcludes' => $this->include_excludes ? true : false,
+            'includeExcludes'    => $this->include_excludes ?
                 ['includes_title' => $this->include_excludes->includes_title, 'includes_list' => $this->include_excludes->includes_list, 'excludes_list' => $this->include_excludes->excludes_list, 'excludes_title' => $this->include_excludes->excludes_title]
                 : null,
-            'faq_section_title' => $this->faq_section_title,
-            'faqs'              => $this->faqFormat($this->faqs),
-            'map'               => $this->map ? [
+            'faq_section_title'  => $this->faq_section_title,
+            'faqs'               => $this->faqFormat($this->faqs),
+            'map'                => $this->map ? [
                 'title'     => $this->map->title,
                 'map_type'  => $this->map->map_type,
                 'iframe'    => $this->map->iframe,
                 'map_image' => optional($this->map->galleries())->first() ? GalleryService::getFullImagePathWithUser($this->map->galleries()->first()->image, $this->user_id) : null
             ] : null,
-            'other_info'        => $this->other_info,
-            'galleries'         => $galleries,
-            'slide_galleries'   => $galleries->slice(0, 5),
-            'duration_type'     => $this->duration_type,
-            'groupDiscounts'    => $groupDiscounts,
-            'cutOfDetail'       => $this->cutOfDetail,
-            'dates'             => $pricing ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
+            'other_info'         => $this->other_info,
+            'galleries'          => $galleries,
+            'slide_galleries'    => $galleries->slice(0, 5),
+            'duration_type'      => $this->duration_type,
+            'groupDiscounts'     => $groupDiscounts,
+            'cutOfDetail'        => $this->cutOfDetail,
+            'dates'              => $pricing ? TripDateService::setDuration($this->duration_value_day, $this->duration_type)
                 ->setBufferTime($this->buffer_time)
                 ->setTripSlug($this->slug)
                 ->queryDomain($this->agency_id)

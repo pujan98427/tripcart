@@ -1,5 +1,5 @@
 @section("meta")
-    @include("frontend.partials.meta-headers")
+    @include('frontend.partials.meta-headers', ['section_title' => ucwords($title)])
 @endsection
 
 @assets
@@ -80,11 +80,6 @@
     </style>
     @stack("styles")
 @endassets
-
-{{-- @extends('layouts.master') --}}
-@section("title")
-    {{ $title }}
-@endsection
 
 <div>
     <div class="border-b border-[rgb(var(--base-color-30))]">

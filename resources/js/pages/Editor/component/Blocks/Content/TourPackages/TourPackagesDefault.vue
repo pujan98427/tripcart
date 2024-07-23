@@ -615,7 +615,7 @@ function showMoreDestinations(index) {
                     </template>
                 </div>
             </div>
-            <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
+            <div class="mt-8 md:mt-14 px-4 text-center max-w-[326px] w-full mx-auto">
                 <a
                     v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
                     class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 tour-btn"

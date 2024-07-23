@@ -13,7 +13,7 @@
                 moved. Try searching our site:
             </p>
             <a
-                href="/trip/cart/dashboard"
+                href="/dashboard"
                 class="rounded-lg border mt-8 shadow-1 inline-block max-w-[400px] align-middle border-primary-500 bg-primary-500 cursor-pointer text-white hover:bg-transparent hover:text-primary-500 w-full py-[15px] px-4 font-semibold"
             >
                 Back to Home

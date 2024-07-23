@@ -17,8 +17,6 @@ import CustomForm from "../editorjs/CustomForm";
 interface PropsInterface {
   note?: object;
   placeholder?: string;
-  fileUploadUrl?: string;
-  selectedImage?: object;
   customForm?: boolean;
 }
 

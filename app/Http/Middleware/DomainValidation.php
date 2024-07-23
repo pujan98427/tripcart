@@ -45,7 +45,7 @@ class DomainValidation
                 return $next($request);
             }
             if(str_replace(array("http://", "https://"), "", hostOrigin()) == str_replace(array("http://", "https://"), "", env('APP_URL'))){
-                return Redirect::to('/trip/cart/login');
+                return Redirect::to('/login');
             }
             return Redirect::to(env('APP_URL'));
         }

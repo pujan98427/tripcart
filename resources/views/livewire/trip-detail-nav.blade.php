@@ -12,7 +12,7 @@
 
     @foreach ($finalMenu as $menuName)
     <li>
-        <a href="#{{ $menuName['id'] }}" class="tripNav-item border-b-2 px-1 max-[767px]:pt-2 pb-2 inline-block font-semibold text-[rgb(var(--base-color-50))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] border-white  {{ $menuName['id'] === $currentSection ? 'active' : '' }}"
+        <a href="#{{ $menuName['id'] }}" class="tripNav-item border-b-2 whitespace-nowrap px-1 max-[767px]:pt-2 pb-2 inline-block font-semibold text-[rgb(var(--base-color-50))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] border-white  {{ $menuName['id'] === $currentSection ? 'active' : '' }}"
          aria-label="{{ $menuName['name'] }}"
         
         >
@@ -30,15 +30,15 @@
         let scrollY = window.pageYOffset;
         sections.forEach(current => {
             const sectionHeight = current.offsetHeight;
-            const sectionTop = (current.getBoundingClientRect().top + window.pageYOffset) - 50;
+            const sectionTop = (current.getBoundingClientRect().top + window.pageYOffset) - 100;
             sectionId = current.getAttribute("id");
             if (
                 scrollY > sectionTop &&
                 scrollY <= sectionTop + sectionHeight
             ) {
-                document.querySelector(".one-page-nav a[href*=" + sectionId + "]").classList.add("active");
+                document.querySelector(".one-page-nav a[href*=" + sectionId + "]")?.classList.add("active");
             } else {
-                document.querySelector(".one-page-nav a[href*=" + sectionId + "]").classList.remove("active");
+                document.querySelector(".one-page-nav a[href*=" + sectionId + "]")?.classList.remove("active");
             }
         });
     }
