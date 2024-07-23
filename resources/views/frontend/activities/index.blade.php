@@ -48,6 +48,29 @@
         .header-bg{
             background:  url(/images/background.png) lightgray 50% / cover no-repeat;
         }
+        .m-activitiy-item figure {
+        animation: heightFullToZero 300ms ease-in-out forwards;
+    }
+    .m-activitiy-item:hover figure {
+        animation: heightZeroToFull 300ms ease-in-out forwards;
+    }
+    @keyframes heightFullToZero {
+        from {
+            padding-top: 100%;
+        }
+        to {
+            padding-top: 36%;
+        }
+    }
+
+    @keyframes heightZeroToFull {
+        from {
+            padding-top: 36%;
+        }
+        to {
+            padding-top: 100%;
+        }
+    }
     </style>
 @section('content')
     <div class="shadow-11">
@@ -117,10 +140,10 @@
         <div class=" block md:hidden [&>*:not(:first-child)]:z-[1] transition-all ease-in-out">
             @foreach ($activities as $activity)
                 <div
-                    class="relative  group overflow-hidden border-t-2 border-white h-[150px] max-h-[426px] transition-all ease-in-out hover:h-full rounded-lg [&:not(:hover)+div]:-mt-4">
-                    <figure class="w-full h-full act-thumbnail">
+                    class="relative group overflow-hidden border-t-2 m-activitiy-item border-white rounded-lg transition-all duration-300 ease-in-out [&:not(:hover)+div]:-mt-4">
+                    <figure class="pt-[38%] group-hover:pt-[100%] relative rounded-lg dest-thumbnai">
                         @if ($activity['image'])
-                            <img class="rounded-lg w-full object-cover h-full group-hover:object-center object-top transition-all ease-in-out"
+                            <img class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover transition-all duration-300 ease-in-out"
                                 srcset="{{ $activity['image'] }} 428w"
                                 sizes="(max-width: 767px) 428px,
                     427px" src="{{ $activity['image'] }}"
@@ -129,7 +152,7 @@
                         <img
                         src="/images/blocks/destination/destination-0.jpg"
                         alt="destination fallback image"
-                        class="rounded-lg w-full h-full object-cover"
+                        class="absolute top-0 left-0 right-0 bottom-0 rounded-lg w-full h-full object-cover transition-all duration-300 ease-in-out"
                     />
                         @endif
                     </figure>
@@ -154,10 +177,13 @@
                                         {{ $activity['trips_count'] }} tours
                                     </p>
                                 @endif
-                           
-                                    <a href="{{ $site_url . '/' . $activity['slug'] . '/' }}"
-                                    class="inline-block rounded-lg py-[7px] px-6  group text-[rgb(var(--button-font-color))] bg-[rgb(var(--button-bg-color))] border-[rgb(var(--button-border-color))] hover:bg-[rgb(var(--button-hover-bg-color))] hover:text-[rgb(var(--button-hover-font-color))] hover:border-[rgb(var(--button-hover-border-color))] border-2 font-medium transition-all act-btn">View
-                                    All Tours</a>
+                                    <x-button
+                                    class="inline-block py-[7px] px-6 mt-4 dest-btn"
+                                    link="true"
+                                    href="{{ $site_url . '/' . $activity['slug'] . '/' }}"
+                                >
+                                    View All Tours
+                                </x-button>
                             </div>
                         </div>
                     </div>
