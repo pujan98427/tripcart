@@ -1,6 +1,7 @@
 @php
-    $siteName = $creator = agency("title");
-    $generator = $author = $articleAuthor = env("APP_NAME", "Trip Cart");
+    $agency = agency();
+    $siteName = $creator = $author = $articleAuthor = $agency ? $agency->title : env("APP_NAME", "Trip Cart");
+    $generator = env("APP_NAME", "Trip Cart");
     // Determine robots meta tag
     $robots = "";
     if (isset($seoMataHeaders)) {
@@ -15,7 +16,7 @@
     }
     // SEO meta tags
     $type = issetVal($seoMataHeaders["type"] ?? "");
-    $section_title = $section_title ?? '';
+    $section_title = $section_title ?? "";
     $title = issetVal($seoMataHeaders["title"] ?? $section_title);
     $nitroVerify = issetVal($seoMataHeaders["nitro_verify"] ?? "");
     $description = issetVal($seoMataHeaders["description"] ?? "");
@@ -91,16 +92,18 @@
 @endphp
 
 <!-- Title and Description Meta Tags -->
-@section("title") {{ $title }}
-    {{-- | {{ config("app.name") }}  --}}
+@section("title")
+    {{ $title }}
+    {{-- | {{ config("app.name") }} --}}
 @endsection
+
 <meta property="title" content="{{ $title }}" />
 <meta name="description" content="{{ $description }}" />
 <meta property="description" content="{{ $description }}" />
 <meta name="keywords" content="{{ $keywords }}" />
 <meta property="keywords" content="{{ $keywords }}" />
 
-@if ($agency = agency())
+@if ($agency)
     <link
         rel="sitemap"
         type="application/xml"
