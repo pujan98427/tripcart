@@ -11,7 +11,7 @@
         {{ config('app.name') }}
     </title>
     @if($customHeaders && $customHeaders->custom_scripts_header)
-        <script>{!! json_decode($customHeaders->custom_scripts_header) !!}</script>
+        {!! json_decode($customHeaders->custom_scripts_header) !!}
     @endif
     @livewire("show-master")
     @livewireStyles
@@ -25,7 +25,7 @@
 
 <body class="antialiased ">
     @if($customHeaders && $customHeaders->custom_scripts_body)
-        <script>{!! json_decode($customHeaders->custom_scripts_body) !!}</script>
+        {!! json_decode($customHeaders->custom_scripts_body) !!}
     @endif
     <div class=" min-h-full  relative ">
         <div id="main ">
@@ -42,7 +42,7 @@
 
 @stack('scripts')
 @if($customHeaders && $customHeaders->custom_scripts_footer)
-    <script>{!! json_decode($customHeaders->custom_scripts_footer) !!}</script>
+    {!! json_decode($customHeaders->custom_scripts_footer) !!}
 @endif
 </body>
 </html>

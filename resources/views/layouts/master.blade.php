@@ -9,7 +9,7 @@
         <link rel="preconnect" href="https://fonts.googleapis.com">
         <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
         @if($customHeaders && $customHeaders->custom_scripts_header)
-            <script>{!! json_decode($customHeaders->custom_scripts_header) !!}</script>
+            {!! json_decode($customHeaders->custom_scripts_header) !!}
         @endif
         @livewire("show-master")
         @livewireStyles
@@ -20,7 +20,7 @@
     </head>
     <body class="antialiased {{$class??""}}" >
         @if($customHeaders && $customHeaders->custom_scripts_body)
-            <script>{!! json_decode($customHeaders->custom_scripts_body) !!}</script>
+            {!! json_decode($customHeaders->custom_scripts_body) !!}
         @endif
         <div class=" min-h-full  relative ">
             <div id="main ">
@@ -35,7 +35,7 @@
         @livewireScripts
         @stack("scripts")
         @if($customHeaders && $customHeaders->custom_scripts_footer)
-            <script>{!! json_decode($customHeaders->custom_scripts_footer) !!}</script>
+            {!! json_decode($customHeaders->custom_scripts_footer) !!}
         @endif
     </body>
 </html>
