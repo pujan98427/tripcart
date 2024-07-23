@@ -94,23 +94,28 @@ const debounceFn = useDebounceFn(() => {
     fetchDestinations();
 }, 500);
 const fetchDestinations = async () => {
+    // try {
+    //     const response = await getDestination();
+    //     if (response.data.data.length < 1 && filters.value.page > 1) {
+    //         filters.value.page = filters.value.page - 1;
+    //     } else {
+    //         destinations.value = response.data;
+    //         totalDestinations.value = response.data.meta.total;
+    //     }
+    // } catch (error) {
+    //     toast.error(error.response.data.message);
+    // } finally {
+    //     loading.value = false;
+    // }
+
     try {
-        const response = await getDestination();
+        const response = await getDestination({ ...filters.value });
         if (response.data.data.length < 1 && filters.value.page > 1) {
             filters.value.page = filters.value.page - 1;
         } else {
             destinations.value = response.data;
             totalDestinations.value = response.data.meta.total;
         }
-    } catch (error) {
-        toast.error(error.response.data.message);
-    } finally {
-        loading.value = false;
-    }
-
-    try {
-        const response = await getDestination({ params: filters.value });
-        destinations.value = response.data;
 
         if (
             filters.value.page != 1 &&
