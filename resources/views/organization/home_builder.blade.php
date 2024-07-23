@@ -1,6 +1,6 @@
 @extends('layouts.master')
 @section('meta')
-    @include('frontend.partials.meta-headers')
+    @include('frontend.partials.meta-headers', ['section_title' => "Home"])
 @endsection
 <style>
     :root {
@@ -45,10 +45,6 @@
         /* Smooth transition duration and easing */
     }
 </style>
-@section('title')
-Home
-@endsection
-
 
 @section('content')
 @livewire('header', ['navigations' => $navigations])

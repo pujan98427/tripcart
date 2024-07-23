@@ -9,13 +9,13 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/trip/cart/reset-password/{token}', [\App\Http\Controllers\Auth\AuthController::class, 'getResetPassword'])->name('password.reset')->middleware('guest');
+Route::get('/reset-password/{token}', [\App\Http\Controllers\Auth\AuthController::class, 'getResetPassword'])->name('password.reset')->middleware('guest');
 Route::post('/reset-password', [\App\Http\Controllers\Auth\AuthController::class, 'resetPassword'])->name('password.reset');
 
 Route::middleware('auth')->group(function () {
     Route::get('/{planString}/stripe/checkout', [StripeCheckoutController::class, 'create'])->middleware('auth');
-    Route::get('/trip/cart/checkout-success', [StripeCheckoutController::class, 'success'])->name('stripe-checkout-success');
-    Route::get('/trip/cart/checkout-error', [StripeCheckoutController::class, 'error'])->name('stripe-checkout-error');
+    Route::get('/checkout-success', [StripeCheckoutController::class, 'success'])->name('stripe-checkout-success');
+    Route::get('/checkout-error', [StripeCheckoutController::class, 'error'])->name('stripe-checkout-error');
 });
 
 require base_path('routes/dynamic.php');
