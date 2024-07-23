@@ -338,7 +338,7 @@ function showMoreDestinations(index) {
                                 v-if="trip.default_image"
                                 :src="trip.default_image"
                                 class="rounded-t-2xl aspect-video object-cover" alt="" srcset="">
-                                <img   
+                                <img v-else
                                     src="/images/blocks/blog/blog-3.jpg"
                                     alt="tour fallback-image"
                                     class="rounded-t-2xl "
