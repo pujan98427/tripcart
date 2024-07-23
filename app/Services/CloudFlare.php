@@ -8,6 +8,7 @@ use Illuminate\Support\Facades\Log;
 
 class CloudFlare
 {
+    private $zoneId;
     private $email;
     private $accountId;
     private $bearerToken;
@@ -27,7 +28,7 @@ class CloudFlare
             "addZone" => "https://api.cloudflare.com/client/v4/zones",
             "addDns" => "https://api.cloudflare.com/client/v4/zones/{zoneId}/dns_records",
             "listZone" => "https://api.cloudflare.com/client/v4/zones",
-            "purgeCache" => "https://api.cloudflare.com/client/v4/zones/{accountId}/purge_cache",
+            "purgeCache" => "https://api.cloudflare.com/client/v4/zones/{zoneId}/purge_cache",
         ];
 
         $this->setHeader();
@@ -45,13 +46,19 @@ class CloudFlare
 
     public function addDnsRecord($domain, $content)
     {
+        $domain = $this->cleanDomain($domain);
         $zoneResponse = $this->addZone($domain);
+        $zoneId = null;
         if ($zoneResponse->success) {
             $zoneId = $zoneResponse->result->id;
         }else{
-            $response = $this->getZoneByDomainName($domain);
-            $zoneId = $response->id;
+            $domainZoneResponse = $this->getZoneByDomainName($domain);
+            if (!blank($domainZoneResponse)){
+                $zoneId = $domainZoneResponse->id;
+            }
         }
+
+        if (!$zoneId) return false;
 
         return $this->addDnsToZone($zoneId, $content);
     }
@@ -59,11 +66,19 @@ class CloudFlare
     public function getZoneByDomainName($domain)
     {
         $listZoneUrl = $this->URL['listZone'] . "?name=$domain";
+        try{
+            $zoneResponse = Http::withHeaders($this->headers)->get($listZoneUrl);
+            $response = json_decode($zoneResponse->body());
 
-        $zoneResponse = Http::withHeaders($this->headers)->get($listZoneUrl);
-        $response = collect(json_decode($zoneResponse->body()));
-
-        return data_get($response, 'result.0');
+            if ($response->success) {
+                $result =  data_get($response, 'result.0');
+                $this->zoneId = data_get($result, 'id');
+                return $result;
+            }
+            return false;
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+        }
     }
 
     public function addZone($domain, $type = 'full')
@@ -75,9 +90,12 @@ class CloudFlare
             "type" => $type,
             "jump_start" => true,
         ];
-        $zoneResponse = Http::withHeaders($this->headers)->post($addZoneUrl, $zonePayload);
-
-        return json_decode($zoneResponse->body());
+        try{
+            $zoneResponse = Http::withHeaders($this->headers)->post($addZoneUrl, $zonePayload);
+            return json_decode($zoneResponse->body());
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+        }
     }
 
     public function addDnsToZone($zoneId, $content, $name="@", $type = 'A', $ttl = 3600, $comment = null)
@@ -93,26 +111,40 @@ class CloudFlare
             "id" => $zoneId,
             "ttl" => $ttl
         ];
-
-        $dnsResponse = Http::withHeaders($this->headers)->post($addDnsUrl, $dnsPayload);
-
-        return json_decode($dnsResponse->body());
+        try {
+            $dnsResponse = Http::withHeaders($this->headers)->post($addDnsUrl, $dnsPayload);
+            $response = json_decode($dnsResponse->body());
+            if ($response->success) {
+                return $response->result;
+            } else {
+                return $response->errors;
+            }
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+        }
     }
 
-    public function purgeCache()
+    public function purgeCache($domain)
     {
-        $url = str_replace("{accountId}", $this->accountId, $this->URL['purgeCache']);
+        $domain = $this->cleanDomain($domain);
+        $this->getZoneByDomainName($domain);
+        $url = str_replace("{zoneId}", $this->zoneId, $this->URL['purgeCache']);
+
         $payload = [
-            'json' => ['purge_everything' => true]
+            'purge_everything' => true
         ];
         try {
             $response = Http::withHeaders($this->headers)->post($url, $payload);
-
             return json_decode($response->body());
         } catch (\Exception $e) {
             Log::error($e->getMessage());
-            return ApiResponse::error([], "Failed to purge Cloudflare cache.", 500);
         }
+    }
+
+    public function cleanDomain($domain)
+    {
+        $domain = parse_url($domain, PHP_URL_HOST);
+        return str_replace('www.','',$domain);
     }
 
 }

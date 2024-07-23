@@ -65,13 +65,6 @@ return [
      * Cloudflare Credentials
      */
     'cloudflare' => [
-        'purge'=>[
-            'url' => env('CLOUDFLARE_PURGE_URL',''),
-            'email' => env('CLOUDFLARE_PURGE_EMAIL',''),
-            'key' => env('CLOUDFLARE_PURGE_KEY',''),
-            'token' => env('CLOUDFLARE_PURGE_TOKEN','')
-        ],
-
         "email" => env('CLOUDFLARE_EMAIL',''),
         "account_id" => env('CLOUDFLARE_ACCOUNT_ID',''),
         "auth_token" => env('CLOUDFLARE_AUTH_TOKEN',''),
