@@ -179,10 +179,7 @@ class PostController extends Controller
 
             'authors'       => User::query()
                 ->selectRaw('id, CONCAT(first_name, " ", last_name) as label, slug')
-                    ->where(function($q) use($agency){
-                        $q->where('agency_id', $agency->id)
-                            ->orWhere('agency_id', null);
-                    })
+                ->where('agency_id', $agency->id)
                 ->where("is_active", true)
                 ->latest()
                 ->get(),
