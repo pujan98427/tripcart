@@ -2,45 +2,30 @@
 
 namespace App\Http\Controllers;
 
-use App\Response\ApiResponse;
-use Illuminate\Http\Request;
-use Illuminate\Support\Facades\Http;
-use GuzzleHttp\Client;
-use Illuminate\Support\Facades\Log;
-
+use App\Services\CloudFlare;
 
 class CacheController extends Controller
 {
+
+    public function __construct()
+    {
+
+    }
     public function purgeCache()
     {
-        return $this->purgeCloudflareCache();
+        $cloudFlare = new CloudFlare();
+        $response = $cloudFlare->purgeCache();
+        $response->getBody()->getContents();
+        return response()->json(['success' => 'Cloudflare cache purged successfully.'], 200);
     }
-    public function purgeCloudflareCache()
+
+    public function addCloudflareRecord()
     {
-        $url = config('travel-sass.cloudflare.purge.url');
-        $email = config('travel-sass.cloudflare.purge.email');
-        $key = config('travel-sass.cloudflare.purge.key');
-        $token = config('travel-sass.cloudflare.purge.token');
-        $client = new Client();
-
-        try {
-            $response = $client->post($url, [
-                'headers' => [
-                    'Authorization' => "Bearer $token",
-                    'X-Auth-Email' => $email,
-                    'X-Auth-Key' => $key,
-                    'Content-Type' => 'application/json',
-                ],
-                'json' => [
-                    'purge_everything' => true,
-                ],
-            ]);
-
-            $response->getBody()->getContents();
-            return response()->json(['success' => 'Cloudflare cache purged successfully.'], 200);
-        } catch (\Exception $e) {
-            Log::error($e->getMessage());
-            return ApiResponse::error([], "Failed to purge Cloudflare cache.", 500);
-        }
+//        $domain = "aecg.edu.np";
+        $domain = "kharelorg.com.np";
+        $content = "5.78.87.127";
+        $cloudFlare = new CloudFlare();
+        $res = $cloudFlare->addDnsRecord($domain, $content);
+        dd($res);
     }
 }

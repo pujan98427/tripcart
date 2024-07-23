@@ -69,6 +69,7 @@ Route::get('/fetch-url', [FileController::class, 'authUser']);
 Route::post('/forgot-password', [AuthController::class, 'forgetPassword'])->name('user-forgot-password')->middleware('throttle:1,1');
 
 Route::middleware('auth:sanctum')->group(function () {
+    Route::get('/add-record', [CacheController::class, 'addDnsRecord']);
     Route::post('/purge-cache', [CacheController::class, 'purgeCache'])->middleware('throttle:1,60');
     Route::get('/user', [AuthController::class, 'authUser']);
     Route::get('/get-dashboard-records', [DashboardController::class, 'getRecords']);
