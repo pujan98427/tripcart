@@ -986,14 +986,14 @@
                                                 class="flex md:flex-row flex-col gap-6"
                                             >
                                                 <div
-                                                    class="relative md:max-w-[321px] w-full z-[1]"
+                                                    class="relative md:max-w-[321px] w-full "
                                                 >
                                                     @if ($trip->galleries->count() > 1)
                                                         <div
                                                             id="carouselExampleCaptions{{ $trip->id }}"
-                                                            class="relative slider-wrapper"
+                                                            class="relative slider-wrapper group z-[1]"
                                                             data-te-carousel-init
-                                                            data-te-ride="carousel"
+                                                            data-te-ride="false"
                                                         >
                                                             <!--Carousel indicators-->
                                                             <div
@@ -1019,12 +1019,10 @@
                                                             >
                                                                 @foreach ($trip->galleries as $image)
                                                                     <div
-                                                                        class="relative rounded-2xl float-left -mr-[100%] {{ $loop->index > 0 ? "hidden" : "" }} w-full transition-transform duration-[600ms] ease-in-out motion-reduce:transition-none"
+                                                                        class="relative rounded-2xl float-left -mr-[100%]  w-full !transform-none {{ $loop->index > 0 ? "opacity-0" : "" }}  transition-opacity duration-[600ms] ease-in-out motion-reduce:transition-none"
                                                                         {{ $loop->index < 1 ? "data-te-carousel-active" : "" }}
+                                                                        data-te-carousel-fade
                                                                         data-te-carousel-item
-                                                                        style="
-                                                                            backface-visibility: hidden;
-                                                                        "
                                                                     >
                                                                         <figure
                                                                             class="overflow-hidden rounded-2xl pt-[75%] w-full h-full"
@@ -1042,7 +1040,7 @@
                                                             @if ($trip->galleries->count() > 1)
                                                                 <!--Carousel controls - prev item-->
                                                                 <button
-                                                                    class="absolute bottom-0 btn-prev left-0 top-0 z-[1] flex w-[15%] text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:outline-none focus:no-underline focus:outline-none motion-reduce:transition-none"
+                                                                    class="absolute bottom-0 btn-prev opacity-0 -translate-x-14 group-hover:opacity-100 group-hover:translate-x-0  left-0 top-0 z-[1] flex w-[15%] text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:outline-none focus:no-underline focus:outline-none motion-reduce:transition-none"
                                                                     type="button"
                                                                     data-te-target="#carouselExampleCaptions{{ $trip->id }}"
                                                                     data-te-slide="prev"
@@ -1073,7 +1071,7 @@
                                                                 </button>
                                                                 <!--Carousel controls - next item-->
                                                                 <button
-                                                                    class="absolute bottom-0 btn-next right-0 text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center !bg-transparent transition-opacity duration-150 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:opacity-90 hover:outline-none focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
+                                                                    class="absolute bottom-0 btn-next opacity-0 translate-x-14 group-hover:opacity-100 group-hover:translate-x-0 right-0 text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center !bg-transparent transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:opacity-90 hover:outline-none focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
                                                                     type="button"
                                                                     data-te-target="#carouselExampleCaptions{{ $trip->id }}"
                                                                     data-te-slide="next"
@@ -1115,17 +1113,18 @@
 
                                                     @if ($trip->defaultPrice !== null)
                                                         <span
-                                                            class="bg-[#FF754C] absolute top-[20px] price-badge font-semibold -left-[4px] text-[rgb(var(--white-color))] text-center text-[14px] inline-block max-w-[79px] px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] before:content-[''] before:-top-[7px] before:left-0 before:absolute before:-z-[1] before:block before:border-[5px] before:rounded-full before:border-[#B44828] before:box-content"
+                                                            class="  z-[2] absolute top-[20px] price-badge font-semibold -left-[9px] text-[rgb(var(--white-color))] text-center text-[14px] inline-block  rounded-bl-[8px] "
                                                         >
-                                                            <span
-                                                                x-text="
-                                                                    calculateSavingPercentage(
-                                                                        {{ $trip->defaultPrice->crossed_price }},
-                                                                        {{ $trip->defaultPrice->selling_price }},
-                                                                    )
-                                                                "
-                                                            ></span>
-                                                            % OFF
+                                                        <span class=" -top-[7px] left-0 absolute -z-[1] block border-[5px] rounded-full border-[#B44828] before:box-content"></span>
+                                                            <span class="bg-[#FF754C] max-w-[79px] w-full px-[8px] py-[4px] rounded-r-[8px] rounded-bl-[8px] inline-block"
+                                                               
+                                                            >
+                                                            <span  x-text="
+                                                            calculateSavingPercentage(
+                                                                {{ $trip->defaultPrice->crossed_price }},
+                                                                {{ $trip->defaultPrice->selling_price }},
+                                                            ) " ></span>% Off
+                                                        </span>
                                                         </span>
                                                     @endif
                                                 </div>
@@ -1183,15 +1182,26 @@
 
                                                         @if ($trip->difficultyLevel)
                                                             <div
-                                                                class="flex max-[767px]:justify-between text-sm"
+                                                                class="flex max-[767px]:justify-between "
                                                             >
                                                                 <strong
-                                                                    class="font-semibold flex-[0_0_110px]"
+                                                                    class="font-semibold flex-[0_0_110px] text-sm"
                                                                 >
                                                                     Difficulty:
                                                                 </strong>
-                                                                <span>
+                                                               
+                                                                <span class="inline-flex gap-2 text-sm">
                                                                     {{ $trip->difficultyLevel->title }}
+                                                                    @if($trip->difficultyLevel->description )
+                                                                    <span class="cursor-pointer text-[rgb(var(--base-color-50))] group relative">
+                                                                        <x-svgs.TooltipSvg />
+                                                                        <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2  w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5  text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))]  text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
+                                                                            <span class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-1/2 -translate-x-1/2 border-transparent border-t-base-90 "></span><span>
+                                                                                {{ $trip->difficultyLevel->description }}
+                                                                            </span>
+                                                                        </span>
+                                                                    </span>
+                                                                    @endif
                                                                 </span>
                                                             </div>
                                                         @endif
@@ -1206,7 +1216,7 @@
                                                                     Age Range:
                                                                 </strong>
                                                                 <span>
-                                                                    {{ implode(" - ", $trip->age_range) }}
+                                                                    {{ implode("-", $trip->age_range) }}
                                                                     years
                                                                 </span>
                                                             </div>
@@ -1230,8 +1240,7 @@
                                                                     class=" "
                                                                 >
                                                                     @if ($trip->defaultPrice !== null && $trip->duration_value_day)
-                                                                        {{ $currency }}
-                                                                        {{ ceil($trip->defaultPrice->selling_price / $trip->duration_value_day) }}
+                                                                        {{$currency}}{{ceil($trip->defaultPrice->selling_price / $trip->duration_value_day)}}
                                                                     @endif
                                                                 </strong>
                                                                 <p
@@ -1256,8 +1265,7 @@
                                                                         class="text-[#DE2D2D]"
                                                                     >
                                                                         @if ($trip->defaultPrice !== null)
-                                                                            {{ $currency }}
-                                                                            {{ $trip->defaultPrice->crossed_price }}
+                                                                            {{$currency}}{{$trip->defaultPrice->crossed_price}}
                                                                         @endif
                                                                     </del>
                                                                 </p>
@@ -1265,8 +1273,7 @@
                                                                     class="text-2xl"
                                                                 >
                                                                     @if ($trip->defaultPrice !== null)
-                                                                        {{ $currency }}
-                                                                        {{ $trip->defaultPrice->selling_price }}
+                                                                        {{$currency}}{{$trip->defaultPrice->selling_price}}
                                                                     @endif
                                                                 </strong>
                                                                 <p
@@ -1274,8 +1281,7 @@
                                                                 >
                                                                     You save
                                                                     @if ($trip->defaultPrice !== null)
-                                                                        {{ $currency }}
-                                                                        {{ $trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price }}
+                                                                        {{$currency}}{{$trip->defaultPrice->crossed_price - $trip->defaultPrice->selling_price}}
                                                                     @endif
                                                                 </p>
                                                             </div>

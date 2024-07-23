@@ -41,7 +41,7 @@ const emits = defineEmits(["cancelDelete", "confirmDelete"]);
                         </button>
                     </div>
                     <p class="mt-2 text-sm">
-                        This action <b class="font-semibold">CANNOT</b> be undone. This will
+                        This action <b class="font-semibold">CANNOT</b> be undone. It will
                         permanently delete this from your site.
                     </p>
                     <div class="flex items-center justify-end mt-6 space-x-4">
