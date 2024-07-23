@@ -1,6 +1,6 @@
  <div class=" text-sm   block breadcrumb">
     @foreach($breadcrumbs as $breadcrumb)
-        @if($breadcrumb['url'])
+        @if($breadcrumb['url'] && $breadcrumb['url'] != '#')
             <span class="inline-block align-middle">
                 <a class="hover:text-[rgb(var(--primary-color-100))] label" href="{{ $breadcrumb['url'] }}" aria-label="{{ $breadcrumb['label'] }}">
                     {{ $breadcrumb['label'] }}
