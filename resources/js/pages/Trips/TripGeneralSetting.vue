@@ -34,6 +34,9 @@ import {
 import { getSeoData } from "@/services/seo";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types.ts";
+import CrossSvg from "@/svgs/CrossSvg.vue";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import CheckedSvg from "@/svgs/CheckedSvg.vue";
 
 const authStore = useAuthStore();
 const tripStore = useTripStore();
@@ -72,6 +75,10 @@ const validationErrors = ref<ValidationErrorsInterface>({
     video_url: [],
     images: [],
 });
+
+const checkingSlugAvailability = ref(false);
+const slugAvailable = ref(false);
+const slugAvailableMessage = ref(null);
 
 const destinationFormData = ref<createDestinationInterface>({
     name: "",
@@ -271,6 +278,7 @@ const resetValidationErrors = () => {
 };
 
 const updateTrip = async (payload:any): void => {
+    slugAvailableMessage.value = null;
     if(apiResource.hitStatus('tour-general-update')){
         return;
     }
@@ -367,6 +375,26 @@ const debouncedSlugGenerator = useDebounceFn(
     { maxWait: 1000 },
 );
 
+const debounceCheckSlugAvailability = useDebounceFn(
+    async () => {
+      checkingSlugAvailability.value = true;
+          try{
+            let response = await checkTripExists(generalTrip.value.slug);
+            if(response.data.status == "success"){
+              slugAvailable.value = false;
+              slugAvailableMessage.value = "Url is not available";
+            }
+          }catch (error) {
+            slugAvailable.value = true;
+            slugAvailableMessage.value = "Url is available";
+          }
+      checkingSlugAvailability.value = false;
+    },
+    500,
+    { maxWait: 1000 },
+);
+
+watch(() => generalTrip.value.slug, debounceCheckSlugAvailability);
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
 watch(() => destinationFormData.value.name, debouncedSlugGenerator);
 watch(() => activityFormData.value.name, debouncedSlugGenerator);
@@ -589,6 +617,9 @@ function updateAgeRange(count: string, index: number): void {
                         />
                     </div>
                     <ValidationError :errors="validationErrors.slug" />
+                  <small v-if="checkingSlugAvailability" class="flex mt-1"><spinner-svg1 class="mr-1 mt-0.5"/>Checking...</small>
+                  <small v-if="!checkingSlugAvailability && slugAvailable" class="flex text-green-700 mt-1"><span><checked-svg class="mr-1 mt-0.5 h-5"/></span>{{slugAvailableMessage }}</small>
+                  <small v-if="!checkingSlugAvailability && !slugAvailable && slugAvailableMessage" class="flex text-red-500 mt-1"><span><cross-svg class="mr-1 mt-0.5 h-5"/></span>{{ slugAvailableMessage }}</small>
                 </div>
             </div>
             <div class="flex gap-8 mt-6">

@@ -19,6 +19,7 @@ import { onMounted, ref } from "vue";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { getDifficultyLevel, removeDifficultyLevel, saveDifficultyLevel } from "@/services/trip";
+import DeleteModal from "@/components/DeleteModal.vue";
 const toast = createToaster();
 const loading = ref(true);
 interface difficultyLevelDataInterface {
@@ -67,6 +68,8 @@ const fetchDifficulyLevels = async (): void => {
         loading.value = false;
     }
 };
+
+
 
 const deleteDifficultyLevel = async (index, slug = null): void => {
     difficultyLevelDatas.value.splice(index, 1);
@@ -141,6 +144,24 @@ const computeIcon = (label): void => {
             return EasyIconSvg;
             break;
     }
+};
+const show_delete_modal = ref(false);
+const difficultyLevelIndex = ref("");
+const deleteSlug = ref("");
+
+const toggleDeleteModal = (index, slug: string): void => {
+  show_delete_modal.value = !show_delete_modal.value;
+  deleteSlug.value = slug;
+  difficultyLevelIndex.value = index;
+};
+
+const confirmDelete = (): void => {
+  show_delete_modal.value = false;
+  deleteDifficultyLevel(difficultyLevelIndex.value, deleteSlug.value);
+};
+
+const cancelDelete = (): void => {
+  show_delete_modal.value = false;
 };
 </script>
 <template>
@@ -288,7 +309,7 @@ const computeIcon = (label): void => {
                                                 <span
                                                     class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                     @click="
-                                                        deleteDifficultyLevel(
+                                                        toggleDeleteModal(
                                                             index,
                                                             difficultyLevel.slug,
                                                         )
@@ -309,6 +330,20 @@ const computeIcon = (label): void => {
                                     </tr>
                                 </transition-group>
                             </tbody>
+                          <transition
+                            enter-active-class="transition ease-out duration-100"
+                            enter-from-class="transform opacity-0 scale-95"
+                            enter-to-class="transform opacity-100 scale-100"
+                            leave-active-class="transition ease-in duration-75"
+                            leave-from-class="transform opacity-100 scale-100"
+                            leave-to-class="transform opacity-0 scale-95"
+                          >
+                            <DeleteModal
+                              v-if="show_delete_modal"
+                              @confirmDelete="confirmDelete"
+                              @cancelDelete="cancelDelete"
+                            />
+                          </transition>
                         </table>
                     </div>
                     <ButtonOutline
