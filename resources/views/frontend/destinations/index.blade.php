@@ -1,6 +1,8 @@
+
 @extends("layouts.master")
 @section("meta")
-    @include("frontend.partials.meta-headers", ["section_title" => "Destinations"])
+ @include("frontend.partials.meta-headers", ["section_title" => "Destinations"])
+
 @endsection
 
 <style>

@@ -1,9 +1,6 @@
 @extends('layouts.master', ['class' => 'single-post'])
-@section('title')
-    Posts
-@endsection
 @section('meta')
-    @include('frontend.partials.meta-headers')
+    @include('frontend.partials.meta-headers', ['section_title' => 'Posts'])
 @endsection
 <style>
     :root {

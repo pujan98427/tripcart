@@ -1,9 +1,6 @@
 @extends("layouts.master", ['class' => 'pages'])
-@section("title")
-    Page
-@endsection
 @section('meta')
-    @include('frontend.partials.meta-headers')
+    @include('frontend.partials.meta-headers', ['section_title' => "Pages"])
 @endsection
 <style>
     :root {

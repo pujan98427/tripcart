@@ -3,9 +3,9 @@
     "content" => "",
     "page" => "",
 ])
-<style>
-</style>
+@if($title)
 <h2 class="text-5xl mb-4 overview-title">{{ $title }}</h2>
+@endif
 <div class="space-y-4 overview editor-content">
 
    <div id="editorJsOverview{{$page}}"></div>

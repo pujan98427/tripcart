@@ -1,9 +1,6 @@
 @extends('layouts.master')
-@section('title')
-    Activities
-@endsection
 @section('meta')
-    @include('frontend.partials.meta-headers')
+    @include('frontend.partials.meta-headers', ['section_title' => 'Activities'])
 @endsection
     <style>
         .loader {
