@@ -29,7 +29,7 @@ const emits = defineEmits(["cancelDelete", "confirmDelete"]);
                 <div class="my-6">
                    
                     <p class="text-base-80 mt-2">
-                        This will permanently delete your website. Please type
+                        It will permanently delete your website. Please type
                         DELETE in the box to confirm.
                     </p>
                 </div>
