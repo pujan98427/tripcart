@@ -21,6 +21,9 @@
         width: 100%;
         height: 100%;
     }
+    .hero-section  video{
+        width:100%;
+    }
 </style>
 @if ($style_settings && $style_settings[2] && $style_settings[2]->value)
     <style>
@@ -319,6 +322,7 @@
                 generateUrl();
             }
         });
+        document.querySelector('.hero-section video')?.play();
     });
 
     function generateUrl() {
@@ -345,4 +349,5 @@
 
         document.getElementById('searchButton').href = baseUrl;
     }
+   
 </script>

@@ -178,7 +178,7 @@ function showMoreDestinations(index) {
     </component>
     <div  class="m-[var(--section-spacing)] relative tour-package-section">
         <div
-            class=" bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
+            class=" bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-8 md:py-24 relative"
         >
             <h2 class="text-center text-6xl section-title" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
                 {{ props.layout_settings[0].value }}
@@ -189,7 +189,7 @@ function showMoreDestinations(index) {
                 {{ props.layout_settings[1].value }}
             </p>
             <div
-                class="container-1320 mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-x-[22px] sm:gap-y-16 mt-8 sm:mt-14"
+                class="container-1320 mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-14 sm:gap-x-[22px] sm:gap-y-16  mt-14"
             >
                 <template v-if="showDummyData">
                     <div
@@ -504,7 +504,7 @@ function showMoreDestinations(index) {
                     </div>
                 </template>
             </div>
-            <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
+            <div class="mt-8 px-4 md:mt-14 text-center max-w-[326px] w-full mx-auto">
                 <a
                     v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
                     class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
