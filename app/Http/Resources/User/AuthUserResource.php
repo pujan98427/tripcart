@@ -31,14 +31,26 @@ class AuthUserResource extends JsonResource
 
         $isDefaultPassword = Hash::check(config('travel-sass.default_password'), $this->password);
 
-        if ($agency->trial_ends_at) {
-            $trial_remaining_days = Carbon::parse($agency->trial_ends_at)->isPast() ? 0 : (Carbon::now()->diffInDays(Carbon::parse($agency->trial_ends_at)) + 1);
+        if ($agency) {
+            if ($agency->trial_ends_at) {
+                $trial_remaining_days = Carbon::parse($agency->trial_ends_at)->isPast() ? 0 : (Carbon::now()->diffInDays(Carbon::parse($agency->trial_ends_at)) + 1);
+            } else {
+                $trial_remaining_days = config('travel-sass.trip_cart_user_expired_days');
+                $agency->update([
+                    'trial_ends_at' => now()->addDays($trial_remaining_days)
+                ]);
+            }
         } else {
-            $trial_remaining_days = config('travel-sass.trip_cart_user_expired_days');
-            $agency->update([
-                'trial_ends_at' => now()->addDays($trial_remaining_days)
-            ]);
+            if ($this->trial_ends_at) {
+                $trial_remaining_days = Carbon::parse($this->trial_ends_at)->isPast() ? 0 : (Carbon::now()->diffInDays(Carbon::parse($this->trial_ends_at)) + 1);
+            } else {
+                $trial_remaining_days = config('travel-sass.trip_cart_user_expired_days');
+                $this->update([
+                    'trial_ends_at' => now()->addDays($trial_remaining_days)
+                ]);
+            }
         }
+
 
         return [
             'id' => $this->id,
