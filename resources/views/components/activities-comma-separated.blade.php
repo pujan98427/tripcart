@@ -2,7 +2,7 @@
     <strong class="font-semibold flex-[0_0_110px] ">Activities:</strong>
     <span id="activities-show-less-{{$tripId}}">
             @foreach ($activities->slice(0,3) as $activity)
-            <a href="{{ '/'.$seoActivitySlug.'/'.$activity->slug }}" class="hover:text-[rgb(var(--primary-color-100))]/90">
+            <a href="{{ '/'.$seoActivitySlug.'/'.$activity->slug }}" class="hover:text-[rgba(var(--primary-color-100),0.9)]">
                     {{ $activity->name }}</a>{{$loop->last ? '' : ', '}}
         @endforeach
 
@@ -11,7 +11,7 @@
                 $remainingCount = $activities->count()-3;
             @endphp
             <button
-                class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90 font-normal"
+                class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] font-normal"
                 onclick="showMoreActivities({{$tripId}})">
                     +{{ $remainingCount }} more
                 </button>
@@ -20,11 +20,11 @@
 
     <span id="activities-show-more-{{$tripId}}" style="display: none;">
             @foreach ($activities as $activity)
-            <a href="{{ '/'.$seoActivitySlug.'/'.$activity->slug }}" class="hover:text-[rgb(var(--primary-color-100))]/90">
+            <a href="{{ '/'.$seoActivitySlug.'/'.$activity->slug }}" class="hover:text-[rgba(var(--primary-color-100),0.9)]">
                     {{ $activity->name }}</a>{{$loop->last ? '' : ', '}}
         @endforeach
             <button
-                class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-100))]/90 font-normal"
+                class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] font-normal"
                 onclick="showLessActivities({{$tripId}})">
                 show less
             </button>
