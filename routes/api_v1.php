@@ -69,7 +69,7 @@ Route::get('/fetch-url', [FileController::class, 'authUser']);
 Route::post('/forgot-password', [AuthController::class, 'forgetPassword'])->name('user-forgot-password')->middleware('throttle:1,1');
 
 Route::middleware('auth:sanctum')->group(function () {
-    Route::post('/purge-cache', [CacheController::class, 'purgeCache'])->middleware('throttle:100,60');
+    Route::post('/purge-cache', [CacheController::class, 'purgeCache'])->middleware('throttle:1,60');
     Route::get('/user', [AuthController::class, 'authUser']);
     Route::get('/get-dashboard-records', [DashboardController::class, 'getRecords']);
     Route::get('/get-dashboard-bookings/{period}', [DashboardController::class, 'getDashboardBookingsRevenues']);
@@ -129,7 +129,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('seo/detail', [SeoController::class, 'updateDetail']);
     Route::get('domain', [AgencyController::class, 'getDomain']);
     Route::post('check-connection', [AgencyController::class, 'checkConnection']);
-    Route::put('domain', [AgencyController::class, 'updateDomain']);
+    Route::put('domain', [AgencyController::class, 'updateDomain'])->middleware('throttle:5,60');
     Route::get('get-difficulty-level', [DifficultyController::class, 'getDifficultyLevel']);
     Route::post('difficulty-levels/store', [DifficultyController::class, 'storeDifficulty']);
     Route::apiResource('difficulty-levels', DifficultyController::class)->except(['create', 'show', 'edit']);
