@@ -129,13 +129,6 @@ class AgencyNavigationLinksService
 
     public function postCategories(string | null $category): array
     {
-        $links = [
-            [
-                'label' => 'Post Category List',
-                'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $category),
-                'gid' => ':id/category'
-            ]
-        ];
         $postCategories = PostCategory::query()
             ->where('agency_id', userAgency('id'))
             ->where('status', 1)
@@ -157,7 +150,7 @@ class AgencyNavigationLinksService
     {
        $links = [
            [
-               'label' => 'Post List',
+               'label' => 'Blog',
                'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $post),
                'gid' => ':id/post'
            ]
