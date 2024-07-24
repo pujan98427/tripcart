@@ -32,11 +32,16 @@ class CounterComponent extends Component
             $this->travellerCount++;
             $this->dispatch('update-traveller-count-component', $this->title);
         }
-        if ($oldCount && $oldCount > 0) {
+        if ($oldCount && $oldCount > 1) {
             $this->travellerCount = $oldCount;
-            if ($oldCount==1 && $isInitialCategory) {
+            if($isInitialCategory){
+                for ($i=0; $i < ($oldCount-1); $i++) {
+                    $this->dispatch('update-traveller-count-component', $this->title);
+                }
             }else{
-                $this->dispatch('update-traveller-count-component', $this->title);
+                for ($i=0; $i < $oldCount; $i++) {
+                    $this->dispatch('update-traveller-count-component', $this->title);
+                }
             }
         }
     }

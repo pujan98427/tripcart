@@ -435,7 +435,7 @@ function fileSelected(file) {
         <main>
 
             <section class="">
-                <div class="max-w-[1127px] px-8 bg-white ml-auto 2xl:mx-auto">
+                <div class="max-w-[1127px] px-8 bg-white mx-auto">
 
                     <div class="mt-14">
                         <h2
@@ -534,6 +534,7 @@ function fileSelected(file) {
           @openSeoGallery="toggleImageModalPost"
           @removeSeoSelectedImage="removeSeoSelectedImage"
           @selectSeoImage="selectThisImage"
+          class="!z-[999999]"
         />
         <Modal
           @addForm="addForm"
