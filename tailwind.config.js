@@ -58,6 +58,18 @@ module.exports = {
                 "6xl": ["clamp(1.75em, 0.7896em + 2.0033vw, 2.5em)", "1.4"],
                 "48": ["clamp(2rem, 0.5rem + 3.125vw, 3rem)", "1.4"],
                 "60": ["clamp(3em, 2.5em + 1.0416666666666665vw, 3.75em)", "1.4"],
+                tc_xxs: ["0.67em", "1.5"],//12
+                tc_xs: ["0.78em", "1.42"],//14
+                tc_sm: ["0.89em", "1.75"],//16
+                tc_base: ["1em", "1.75"],//18
+                tc_xl: ["1.12em", "1.6"],// 20
+                "tc_lg": ["clamp(1.111rem, 1vw + 0.75rem, 1.222rem), 1.223em)", "1.2"],// 22
+                "tc_2xl": ["clamp(1.222rem, 1vw + 0.75rem, 1.333rem)", "1.2"],//24
+                "tc_3xl": ["clamp(1.333rem, 1vw + 1rem, 1.556rem)", "1.21"],//28
+                "tc_4xl": ["clamp(1.556rem, 1vw + 1.25rem, 1.778rem)", "1.21"],//32
+                "tc_5xl": ["clamp(1.778rem, 2vw + 1rem, 2.222rem)", "1.4"],//40
+                "tc_6xl": ["clamp(2.222rem, 3vw + 1rem, 2.667rem)", "1.4"],//48
+                "tc_60": ["clamp(2.667rem, 4vw + 1rem, 3.333rem)", "1.4"],//
                
             },
 
