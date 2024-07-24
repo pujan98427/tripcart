@@ -23,7 +23,7 @@ Route::group(['middleware' => ['domain-validator', 'redirection']], function () 
     Route::get('/blog', [PostController::class, 'blog'])->name('agency.blog');
     Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
     Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
-    Route::get('/category/{slug}', [PostCategoryController::class, 'index'])->name('category.index');
+//    Route::get('/category/{slug}', [PostCategoryController::class, 'index'])->name('category.index');
     Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
