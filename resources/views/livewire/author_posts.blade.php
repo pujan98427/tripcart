@@ -47,11 +47,7 @@
                             />
                         @else
                             <div class="rounded-full bg-[rgba(var(--primary-color-100),0.2)] w-[200px] h-[200px] object-cover fallback-avatar"></div>
-{{--                            <img--}}
-{{--                                class="w-full h-full object-cover rounded-full fallback-avatar"--}}
-{{--                                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"--}}
-{{--                                alt=""--}}
-{{--                            />--}}
+
                         @endif
 
                     </figure>
@@ -66,15 +62,15 @@
                         @endif
                         @if($author->facebook_link || $author->twitter_link || $author->linkedin_link || $author->youtube_link || $author->instagram_link)
                         <div
-                            class="flex items-center justify-center md:justify-start gap-2 mt-6 social-links"
+                            class="flex items-center justify-center md:justify-start gap-4 mt-6 social-links"
                         >
                             @if ($author->facebook_link)
                             <a
                                 href="{{$author->facebook_link}}"
                                 target="_blank"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] facebook"
+                                class="    text-[#1877F2] social-icon"
                             >
-                                <x-svgs.FacebookSvg />
+                                <x-svgs.FacebookBrandSvg />
                             </a>
                             @endif
 
@@ -82,9 +78,9 @@
                             <a
                                 href="{{$author->twitter_link}}"
                                 target="_blank"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] twitter"
+                                class="  text-[#1877F2] social-icon"
                             >
-                                <x-svgs.TwitterSvg />
+                                <x-svgs.TwitterBrandSvg />
                             </a>
                             @endif
 
@@ -92,9 +88,9 @@
                             <a
                                 href="{{$author->linkedin_link}}"
                                 target="_blank"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] linkedin"
+                                class=" text-[#1877F2] hover:opacity-90  social-icon"
                             >
-                                <x-svgs.LinkedInSvg />
+                                <x-svgs.LinkedInBrandSvg />
                             </a>
                             @endif
 
@@ -102,9 +98,9 @@
                             <a
                                 href="{{$author->youtube_link}}"
                                 target="_blank"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] youtube"
+                                class=" text-[#1877F2] hover:opacity-90 hover:brightness-75  social-icon"
                             >
-                                <x-svgs.YoutubeSvg />
+                                <x-svgs.YoutubeBrandSvg />
                             </a>
                             @endif
 
@@ -112,9 +108,9 @@
                             <a
                                 href="{{$author->instagram_link}}"
                                 target="_blank"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-50))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] instagram"
+                                class="   text-[#1877F2] hover:opacity-90 hover:brightness-75  social-icon"
                             >
-                                <x-svgs.InstagramSvg />
+                                <x-svgs.InstagramBrandSvg />
                             </a>
                             @endif
 
@@ -178,27 +174,13 @@
                             </p>
                             <a
                                 href="{{ route("page.show", ["slug" => $post->slug]) }}/"
-                                class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group"
+                                class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)]  group"
                             >
                                 Read more
                                 <span
                                     class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1"
                                 >
-                                    <svg
-                                        width="14"
-                                        height="10"
-                                        viewBox="0 0 14 10"
-                                        fill="none"
-                                        xmlns="http://www.w3.org/2000/svg"
-                                    >
-                                        <path
-                                            d="M1.66732 5.06641H12.334M12.334 5.06641L8.33399 9.06641M12.334 5.06641L8.33399 1.06641"
-                                            stroke="#2A85FF"
-                                            stroke-width="1.67"
-                                            stroke-linecap="round"
-                                            stroke-linejoin="round"
-                                        />
-                                    </svg>
+                                    <x-svgs.ArrowRightSvg />
                                 </span>
                             </a>
                         </div>
