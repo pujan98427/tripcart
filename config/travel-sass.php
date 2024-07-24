@@ -2,6 +2,10 @@
 
 return [
     /**
+     * Application name
+     */
+    'server_ip' => env('SERVER_IP', ''),
+    /**
      * Application security code or signature to encrypt the data
      */
     'signature' => env('VITE_TRAVEL_SASS_SIGNATURE', 'hsYhHvdHHbd'),
