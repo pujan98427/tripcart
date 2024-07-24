@@ -6,6 +6,7 @@ use Closure;
 use Illuminate\Http\Request;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Redirect;
+use Illuminate\Support\Facades\File;
 
 class ExcludeVueRoutes
 {
@@ -17,17 +18,23 @@ class ExcludeVueRoutes
     public function handle(Request $request, Closure $next): Response
     {
         $path = $request->path();
-        $vueRoutes = [
-            'login',
-            'register',
-            'forget-password',
-            'password-notification',
-            'verify-email',
-            'agency-info',
-            'dashboard',
+        $routeFiles = [
+            'resources/js/router/routes.js',
+            'resources/js/router/accountRoutes.js',
+            'resources/js/router/tripRoutes.js',
         ];
+        $vueRoutes = [];
+
+        foreach ($routeFiles as $file) {
+            $fileContent = File::get(base_path($file));
+            preg_match_all('/path: ["\']([^"\']+)["\']/', $fileContent, $matches);
+            $routes = array_map(function ($route) {
+                return ltrim($route, '/');
+            }, $matches[1]);
+            $vueRoutes = array_merge($vueRoutes, $routes);
+        }
         if (in_array($path, $vueRoutes)) {
-            if(isDomain() || isDevEnv()){
+            if (isDomain() || isDevEnv()) {
                 return response()->view('app');
             }
             return Redirect::to('/');
