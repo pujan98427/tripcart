@@ -134,10 +134,10 @@
         {{-- show author section if bio is available--}}
         @if($post->author && $post->author->bio)
             <div
-                class="bg-[rgba(var(--primary-color-100),0.1)] mt-12 rounded-2xl p-6  md:p-12  flex flex-col md:flex-row gap-4 md:gap-8 w-full author-detail">
-                <figure class='max-w-[120px] max-h-[120px] overflow-hidden mx-auto avatar'>
+                class="bg-[rgba(var(--primary-color-100),0.1)] mt-12 rounded-2xl p-6  md:p-12  flex flex-col md:flex-row gap-4 md:items-center md:gap-8 w-full author-detail">
+                <figure class='overflow-hidden mx-auto avatar'>
                     @if($post->author->avatar)
-                        <img width="120px" height="120px" class="rounded-full h-full border-5 border-[rgb(var(--white-color))]  object-cover"
+                        <img  class="rounded-full w-[120px] h-[120px]  object-center  border-5 border-[rgb(var(--white-color))]  object-cover"
                              src="{{ $post->author->avatar }}" alt="">
                     @else
                         <div class="rounded-full bg-[rgba(var(--primary-color-100),0.2)] w-[120px] h-[120px] object-cover fallback-avatar"></div>
@@ -146,10 +146,11 @@
                 <div class="flex-1 text-center md:text-left">
                     <h2 class="text-3xl usename"> {{ $post->author->full_name ?? $post->author->username }} </h2>
                     <p class="mt-2 text-lg bio">{{ $post->author->bio }}</p>
+                    @if($post->author->facebook_link || $post->author->twitter_link || $post->author->linkedin_link || $post->author->youtube_link || $post->author->instagram_link )
                     <div
                         class="flex items-center justify-center md:justify-start gap-2 mt-6 socials"
                     >
-                        @if ($post->author->facebook_link)
+                        @if ($post->author->facebook_link )
                             <a
                                 target="_blank"
                                 href="{{ $post->author->facebook_link }}"
@@ -200,6 +201,7 @@
                         @endif
 
                     </div>
+                    @endif
                 </div>
             </div>
         @endif
