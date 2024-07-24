@@ -179,7 +179,7 @@ const overlayComputed = computed(() => {
             -->
             <div
                 :class="'relative '"
-                :style="props.layout_settings[0].value=='image' ? overlayComputed : '' "
+                :style="(props.layout_settings[0].value=='image' || props.layout_settings[0].value=='video') ? overlayComputed : '' "
             >
                 <div
                     class="relative container-1320 mx-auto py-[100px] md:pt-[170px] md:pb-[276px]"

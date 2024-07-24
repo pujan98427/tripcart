@@ -102,7 +102,7 @@
                             Previous
                         </a>
 
-                            <a class="font-semibold text-[rgb(var(--base-color-100))] text-xl max-w-[356px] mt-6 block title" href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
+                            <a class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-xl max-w-[356px] mt-6 block title" href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $previous_post->title }}
                             </a>
@@ -120,7 +120,7 @@
                         </a>
 
 
-                            <a class="font-semibold text-[rgb(var(--base-color-100))] text-xl  max-w-[356px] mt-6 ml-auto block title" href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
+                            <a class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-xl  max-w-[356px] mt-6 ml-auto block title" href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $next_post->title}}
                             </a>
@@ -135,9 +135,9 @@
         @if($post->author && $post->author->bio)
             <div
                 class="bg-[rgba(var(--primary-color-100),0.1)] mt-12 rounded-2xl p-6  md:p-12  flex flex-col md:flex-row gap-4 md:gap-8 w-full author-detail">
-                <figure class='max-h-[284px] overflow-hidden mx-auto avatar'>
+                <figure class='max-w-[120px] max-h-[120px] overflow-hidden mx-auto avatar'>
                     @if($post->author->avatar)
-                        <img class="rounded-full border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px] object-cover"
+                        <img width="120px" height="120px" class="rounded-full h-full border-5 border-[rgb(var(--white-color))]  object-cover"
                              src="{{ $post->author->avatar }}" alt="">
                     @else
                         <div class="rounded-full bg-[rgba(var(--primary-color-100),0.2)] w-[120px] h-[120px] object-cover fallback-avatar"></div>
