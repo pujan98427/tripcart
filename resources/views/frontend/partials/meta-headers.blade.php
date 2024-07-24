@@ -108,7 +108,7 @@
         rel="sitemap"
         type="application/xml"
         title="Sitemap"
-        href="{{ url("sitemap/{$agency->domain}/sitemap.xml") }}"
+        href="{{ secureURL("sitemap/{$agency->domain}/sitemap.xml") }}"
     />
 @endif
 
@@ -140,8 +140,8 @@
 @endif
 
 @if ($canonical_url)
-    <meta name="og:url" content="{{ $canonical_url }}" />
-    <meta property="og:url" content="{{ $canonical_url }}" />
+    <meta name="og:url" content="{{ secureURL($canonical_url) }}" />
+    <meta property="og:url" content="{{ secureURL($canonical_url) }}" />
 @endif
 
 @if ($siteName)
@@ -167,8 +167,8 @@
 @if ($ogImage)
     <meta name="og:image" content="{{ $ogImage }}" />
     <meta property="og:image" content="{{ $ogImage }}" />
-    <meta name="og:image:secure_url" content="{{ $ogImage }}" />
-    <meta property="og:image:secure_url" content="{{ $ogImage }}" />
+    <meta name="og:image:secure_url" content="{{ secureURL($ogImage) }}" />
+    <meta property="og:image:secure_url" content="{{ secureURL($ogImage) }}" />
     <meta name="og:image:width" content="{{ $ogImageWidth }}" />
     <meta property="og:image:width" content="{{ $ogImageWidth }}" />
     <meta name="og:image:height" content="{{ $ogImageHeight }}" />
@@ -182,8 +182,8 @@
 @endif
 
 <!-- Twitter Card Meta Tags -->
-<meta name="twitter:url" content="{{ $canonical_url }}" />
-<meta property="twitter:url" content="{{ $canonical_url }}" />
+<meta name="twitter:url" content="{{ secureURL($canonical_url) }}" />
+<meta property="twitter:url" content="{{ secureURL($canonical_url) }}" />
 @if ($twitterCard)
     <meta name="twitter:card" content="{{ $twitterCard }}" />
     <meta property="twitter:card" content="{{ $twitterCard }}" />
@@ -209,8 +209,8 @@
 @if ($twitterImage)
     <meta name="twitter:image" content="{{ $twitterImage }}" />
     <meta property="twitter:image" content="{{ $twitterImage }}" />
-    <meta name="twitter:image:secure_url" content="{{ $twitterImage }}" />
-    <meta property="twitter:image:secure_url" content="{{ $twitterImage }}" />
+    <meta name="twitter:image:secure_url" content="{{ secureURL($twitterImage) }}" />
+    <meta property="twitter:image:secure_url" content="{{ secureURL($twitterImage) }}" />
     <meta name="twitter:image:width" content="{{ $twitterImageWidth }}" />
     <meta property="twitter:image:width" content="{{ $twitterImageWidth }}" />
     <meta name="twitter:image:height" content="{{ $twitterImageHeight }}" />
@@ -261,8 +261,8 @@
 
 <!-- Canonical Link Tag -->
 @if ($canonical_url)
-    <link rel="canonical" href="{{ $canonical_url }}" />
-    <link rel="alternate" hreflang="x-default" href="{{ $canonical_url }}" />
+    <link rel="canonical" href="{{ secureURL($canonical_url) }}" />
+    <link rel="alternate" hreflang="x-default" href="{{ secureURL($canonical_url) }}" />
 @endif
 
 <!-- Favicon and Apple Touch Icon -->
