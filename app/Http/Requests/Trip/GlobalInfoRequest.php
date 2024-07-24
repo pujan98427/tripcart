@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Trip;
 
+use App\Models\TripInfo;
 use Illuminate\Foundation\Http\FormRequest;
 use Illuminate\Validation\Rule;
 class GlobalInfoRequest extends FormRequest
@@ -21,6 +22,8 @@ class GlobalInfoRequest extends FormRequest
      */
     public function rules(): array
     {
+        $globalTripInfos = TripInfo::pluck('name')->toArray();
+
         return [
             'infos.*.name' => [
             'required',
@@ -30,6 +33,11 @@ class GlobalInfoRequest extends FormRequest
             Rule::unique('custom_trip_infos')->where(function ($query) {
                     $query->whereNull('slug')->where('user_id', auth()->id());
                 }),
+            function ($attribute, $value, $fail) use ($globalTripInfos) {
+                if (in_array($value, $globalTripInfos)) {
+                    $fail('This info already exists');
+                }
+            }
             ],
         'infos.*.slug' => ['nullable', 'string', 'max:255', 'min:2'],
             'infos.*.icon' => ['nullable', 'string', 'max:255', 'min:1'],
