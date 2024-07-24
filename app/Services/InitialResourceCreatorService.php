@@ -15,6 +15,7 @@ class InitialResourceCreatorService
     public static function initialResourceCreate($user, $agency): void
     {
         static::agencyTrialEnds($agency);
+        static::createTermsConditionPage($agency);
         static::createDestination($user, $agency);
         static::createActivity($user, $agency);
         static::createSeo($user, $agency);
@@ -235,14 +236,28 @@ class InitialResourceCreatorService
         return;
     }
 
+    public static function createTermsConditionPage($agency)
+    {
+        BlogPage::create([
+            "title" => "Terms & conditions",
+            "slug" => "terms-and-conditions",
+            "status" => true,
+            "published" => true,
+            "description" => "",
+            "agency_id" => $agency->id,
+            "user_id" => auth()->id(),
+            "author_id" => auth()->id(),
+            "published_on" => now()
+        ]);
+    }
+
     public static function createDefaultPaymentGateway($agency): void
     {
         $paymentGateway = PaymentGateway::where('type', PaymentGatewayType::BOOK_NOW_AND_PAY_LATER)->first();
 
         if ($paymentGateway) {
-            $page = BlogPage::where('slug', 'LIKE', 'terms-%')->first();
+            $page = BlogPage::where('slug', 'LIKE', "%terms-%")->first();
             $pageId = $page ? $page->id : null;
-
             GatewayMethodConset::updateOrCreate(
                 [
                     'agency_id' => $agency->id,
