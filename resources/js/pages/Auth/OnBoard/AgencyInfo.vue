@@ -10,6 +10,8 @@ import { TravelCategoryInterface } from '@/types/CategoryTypes.ts';
 import { ref } from 'vue';
 import { storeUserAgency, getCategories } from '@/services/auth';
 import useAuthHelper from "@/composables/useAuthHelper";
+import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
+import CrossSvg from "@/svgs/CrossSvg.vue";
 
 const { redirectIfAuthenticated } = useAuthHelper();
 /**
@@ -70,50 +72,47 @@ onMounted(async () => {
 </script>
 
 <template>
-    <form class="mt-10" @submit.prevent="storeAgency">
-        <div class="">
-            <label class="text-base-100 text-sm font-medium">Company Name
-                <span class="text-alert-red">*</span>
-            </label>
-            <Input
-                type="text"
-                class="mt-1.5"
-                placeholder="eg: Explore Himalaya"
-                v-model="agency.name"
-            />
-            <ValidationError :errors="agencyError.title ?? []" />
-        </div>
-        <div class=" mt-4">
-            <label class="text-base-100 text-sm font-medium">Subdomain Name
-                <span class="text-alert-red">*</span>
-            </label>
-            <Input
-                type="text"
-                class="mt-1.5"
-                placeholder="eg: Explore Himalaya"
-                v-model="agency.subdomain"
-            />
-            <ValidationError :errors="agencyError.subdomain ?? []" />
-        </div>
-        <div class=" mt-4">
-            <label class="text-base-100 text-sm font-medium"
-            >Travel Category
-                <span class="text-alert-red">*</span></label
-            >
-            <SelectField
-                :lists="categories"
-                valueKey="slug"
-                nameKey="title"
-                v-model="agency.category"
-                class="mt-1.5"
-            />
-            <ValidationError :errors="agencyError.category ?? []" />
-        </div>
+    <div>
+        <h2>Website Information</h2>
+        <form class="mt-10" @submit.prevent="storeAgency">
+            <div class="">
+                <label class="text-base-100 text-sm font-medium">Company Name
+                    <span class="text-alert-red">*</span>
+                </label>
+                <Input
+                    type="text"
+                    class="mt-1.5"
+                    placeholder="eg: Explore Himalaya"
+                    v-model="agency.name"
+                />
+                <ValidationError :errors="agencyError.title ?? []" />
+            </div>
+            <div class=" mt-4">
+                <label class="text-base-100 text-sm font-medium">Subdomain Name
+                    <span class="text-alert-red">*</span>
+                </label>
+                <Input
+                    type="text"
+                    class="mt-1.5"
+                    placeholder=""
+                    v-model="agency.subdomain"
+                /> .tripcart.site
+                <br>
+                <span class="flex"><CheckedCircleSvg class="text-green-700"/> Website available</span>
+                <span class="flex"><CrossSvg class="text-gray-500"/>This subdomain is already taken</span>
+                <ValidationError :errors="agencyError.subdomain ?? []" />
+            </div>
 
-        <div class=" text-right mt-14">
-            <Button button-type="submit" classes="py-[11px] px-6">
-                Next
-            </Button>
-        </div>
-    </form>
+            <p>
+                This is the URL to live preview your website. You can use
+                your custom domain like yourwebsite.com and connect it to
+                this website
+            </p>
+            <div class=" text-center mt-14">
+                <Button button-type="submit" classes="">
+                    Create My Website
+                </Button>
+            </div>
+        </form>
+    </div>
 </template>

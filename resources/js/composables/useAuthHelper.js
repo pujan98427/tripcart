@@ -29,7 +29,7 @@ export default function useAuthHelper() {
         * user is authenticated, email is verified and agency is not configured
         */
         if (isAuthenticated && isVerified && !isAgencyConfigured) {
-            await router.push({ name: "agency-info", });
+            await router.push({ path: "/agency/agency-info", });
         }
     };
 

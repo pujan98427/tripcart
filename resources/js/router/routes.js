@@ -352,6 +352,6 @@ let routes = [
     },
 ];
 
-routes = [...routes, ...tripRoutes, ...accountRoutes];
+routes = [...routes, ...tripRoutes, ...accountRoutes, ...onBoardRoutes];
 
 export default routes;
