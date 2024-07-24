@@ -67,7 +67,7 @@ class DestinationController extends Controller
         $destination = TripDestination::whereSlug($slug)->where('agency_id', $agency->id)->first();
 
         if ($request->has('previous_image_id')) {
-            Galleryable::where(['galleryable_id'=> $destination->id, 'galleryable_type' => TripDestination::class])->delete();
+            GalleryService::removeAllGalleryAssociations($destination->id, TripDestination::class);
         }
 
         if ($request->filled('gallery_id')) {

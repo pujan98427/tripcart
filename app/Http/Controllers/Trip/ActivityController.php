@@ -95,7 +95,7 @@ class ActivityController extends Controller
         $activity->update($validatedData);
 
         if ($request->filled('previous_image_id')) {
-            Galleryable::where(['galleryable_id'=> $activity->id, 'galleryable_type' => TripActivity::class])->delete();
+            GalleryService::removeAllGalleryAssociations($activity->id, TripActivity::class);
         }
         if ($request->filled('gallery_id')) {
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $activity->id, 'galleryable_type' => TripActivity::class]);
