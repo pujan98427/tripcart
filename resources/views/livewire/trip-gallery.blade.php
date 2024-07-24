@@ -18,8 +18,8 @@
                         sizes="(max-width: 600px) 480px,
                             800px"
                         src="{{ $gallery["image"] }}"
-                        alt="{{ $gallery["image_title"] }}"
-                        title="{{ $gallery["image_caption"] }}"
+                        alt="{{ ucwords(str_replace('-', ' ', $gallery['image_title']??$gallery['image_caption'])) }}"
+                        title="{{ ucwords(str_replace('-', ' ', $gallery['image_caption']??$gallery['image_title'])) }}"
                     />
 
                     <span
