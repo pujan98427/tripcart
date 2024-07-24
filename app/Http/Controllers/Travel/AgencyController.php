@@ -80,7 +80,7 @@ class AgencyController extends Controller
     {
         BlogPage::create([
             "title" => "Terms & conditions",
-            "slug" => "terms-conditions",
+            "slug" => "terms-and-conditions",
             "status" => true,
             "published" => true,
             "description" => "",

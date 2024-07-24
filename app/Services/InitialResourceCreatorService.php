@@ -2,6 +2,11 @@
 
 namespace App\Services;
 
+use App\Enums\PaymentGatewayType;
+use App\Models\BlogPage;
+use App\Models\GatewayMethodConset;
+use App\Models\Payment;
+use App\Models\PaymentGateway;
 use App\Models\TripInfo;
 use Illuminate\Support\Str;
 
@@ -10,12 +15,13 @@ class InitialResourceCreatorService
     public static function initialResourceCreate($user, $agency): void
     {
         static::agencyTrialEnds($agency);
-        // static::createDestination($user, $agency);
-        // static::createActivity($user, $agency);
+        static::createDestination($user, $agency);
+        static::createActivity($user, $agency);
         static::createSeo($user, $agency);
         static::createTripInfo($user, $agency);
         static::createDifficultyLevel($user, $agency);
         static::createDefaultEmailTemplate($user, $agency);
+        static::createDefaultPaymentGateway($agency);
     }
 
     /*
@@ -31,7 +37,7 @@ class InitialResourceCreatorService
                 'is_active' => 1
             ],
         ];
-        array_walk($globalDestinations, fn($destination) => $user->destinations()->create($destination));
+        array_walk($globalDestinations, fn ($destination) => $user->destinations()->create($destination));
         return;
     }
     /*
@@ -55,7 +61,7 @@ class InitialResourceCreatorService
                 'is_active' => 1
             ],
         ];
-        array_walk($globalActivities, fn($activity) => $user->activities()->create($activity));
+        array_walk($globalActivities, fn ($activity) => $user->activities()->create($activity));
         return;
     }
 
@@ -119,7 +125,7 @@ class InitialResourceCreatorService
                 'description' => "Physical training before the tour should begin no later than 2 months before, as you will have a height of 3,000 meters above sea level and more. Hiking is from 6 km daily with an average pace that can be maintained for hours. It is important to have physical fitness & endurance. You will also need the right gear and clothes according to the weather."
             ],
         ];
-        array_walk($globalDifficultyLevels, fn($difficulty) => $user->difficulty_levels()->create($difficulty));
+        array_walk($globalDifficultyLevels, fn ($difficulty) => $user->difficulty_levels()->create($difficulty));
         return;
     }
 
@@ -225,7 +231,30 @@ class InitialResourceCreatorService
                 'is_default'       => false,
             ],
         ];
-        array_walk($globalEmailTemplates, fn($email_template) => $user->emailSequenceEmails()->create($email_template));
+        array_walk($globalEmailTemplates, fn ($email_template) => $user->emailSequenceEmails()->create($email_template));
         return;
+    }
+
+    public static function createDefaultPaymentGateway($agency): void
+    {
+        $paymentGateway = PaymentGateway::where('type', PaymentGatewayType::BOOK_NOW_AND_PAY_LATER)->first();
+
+        if ($paymentGateway) {
+            $page = BlogPage::where('slug', 'LIKE', 'terms-%')->first();
+            $pageId = $page ? $page->id : null;
+
+            GatewayMethodConset::updateOrCreate(
+                [
+                    'agency_id' => $agency->id,
+                    'default_payment_gateway_id' => $paymentGateway->id,
+                ],
+                [
+                    'privacy_consent' => 'I agree to ',
+                    'gateway_methods' => [],
+                    'is_default' => true,
+                    'terms_condition_page_id' => $pageId,
+                ]
+            );
+        }
     }
 }
