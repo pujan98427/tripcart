@@ -28,6 +28,7 @@ class PostCategoryResource extends JsonResource
             'posts_count' => $this->posts_count,
             'description' => $this->description,
             'created_at'  => $this->created_at,
+            'parent_slug' => $this->parentPostCategory->slug ?? "",
             'children'    => PostCategoryResource::collection($this->childPostCategories),
         ];
     }
