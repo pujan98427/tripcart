@@ -80,7 +80,7 @@
         @endif
 
     </div>
-    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-11">
+    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-12">
         @if($post->description)
             <div class="editor-content  description">
                 <div id="editorjs"></div>
@@ -147,60 +147,62 @@
                     <h2 class="text-3xl usename"> {{ $post->author->full_name ?? $post->author->username }} </h2>
                     <p class="mt-2 text-lg bio">{{ $post->author->bio }}</p>
                     @if($post->author->facebook_link || $post->author->twitter_link || $post->author->linkedin_link || $post->author->youtube_link || $post->author->instagram_link )
+                    
+                    
                     <div
-                        class="flex items-center justify-center md:justify-start gap-2 mt-6 socials"
-                    >
-                        @if ($post->author->facebook_link )
+                            class="flex items-center justify-center md:justify-start gap-4 mt-6 social-links"
+                        >
+                            @if ($post->author->facebook_link)
                             <a
+                                href="{{$post->author->facebook_link}}"
                                 target="_blank"
-                                href="{{ $post->author->facebook_link }}"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))]  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] facebook"
+                                class="    text-[#1877F2] social-icon"
                             >
-                                <x-svgs.FacebookSvg />
+                                <x-svgs.FacebookBrandSvg />
                             </a>
-                        @endif
+                            @endif
 
-                        @if ($post->author->twitter_link)
+                            @if ($post->author->twitter_link)
                             <a
+                                href="{{$post->author->twitter_link}}"
                                 target="_blank"
-                                href="{{ $post->author->twitter_link }}"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))]  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] twitter"
+                                class="  text-[#1877F2] social-icon"
                             >
-                                <x-svgs.TwitterSvg />
+                                <x-svgs.TwitterBrandSvg />
                             </a>
-                        @endif
+                            @endif
 
-                        @if ($post->author->linkedin_link)
+                            @if ($post->author->linkedin_link)
                             <a
+                                href="{{$post->author->linkedin_link}}"
                                 target="_blank"
-                                href="{{ $post->author->linkedin_link }}"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))]  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] linkedin"
+                                class=" text-[#1877F2] hover:opacity-90  social-icon"
                             >
-                                <x-svgs.LinkedInSvg />
+                                <x-svgs.LinkedInBrandSvg />
                             </a>
-                        @endif
+                            @endif
 
-                        @if ($post->author->youtube_link)
+                            @if ($post->author->youtube_link)
                             <a
+                                href="{{$post->author->youtube_link}}"
                                 target="_blank"
-                                href="{{ $post->author->youtube_link }}"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))]  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] youtube"
+                                class=" text-[#1877F2] hover:opacity-90 hover:brightness-75  social-icon"
                             >
-                                <x-svgs.YoutubeSvg />
+                                <x-svgs.YoutubeBrandSvg />
                             </a>
-                        @endif
+                            @endif
 
-                        @if ($post->author->instagram_link)
+                            @if ($post->author->instagram_link)
                             <a
+                                href="{{$post->author->instagram_link}}"
                                 target="_blank"
-                                href="{{ $post->author->instagram_link }}"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))]  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] instagram"
+                                class="   text-[#1877F2] hover:opacity-90 hover:brightness-75  social-icon"
                             >
-                                <x-svgs.InstagramSvg />
+                                <x-svgs.InstagramBrandSvg />
                             </a>
-                        @endif
+                            @endif
 
-                    </div>
+                        </div>
                     @endif
                 </div>
             </div>
@@ -259,7 +261,7 @@
 
                             <a
                                 href="{{ route("page.show", ["slug" => $post->slug]) }}/"
-                                class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group post-btn"
+                                class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] group post-btn"
                             >
                                 Read more
                                 <span

@@ -111,9 +111,8 @@
 @endif
 
     <div
-        class="w-[min(calc(100%_-_32px),_873px)] mx-auto mt-8 md:mt-16 editor-content "
+        class="w-[min(calc(100%_-_32px),_873px)] mx-auto mt-8 md:mt-12 editor-content "
     >
-
         <div id="editorjs"></div>
         <textarea type="hidden" id="blocks" name="blocks" hidden>
         {{ old("blocks", $page->description ?? "") }}</textarea

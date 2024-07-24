@@ -78,7 +78,7 @@
                                     @endif
                                 </p>
                                 <a href="{{ route("page.show", ["slug" => $post->slug]) }}/"
-                                    class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group">
+                                    class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)]  group">
                                     Read more <span
                                         class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
                                         <x-svgs.ArrowRightSvg />
