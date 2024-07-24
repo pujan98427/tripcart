@@ -12,7 +12,7 @@
 body {
     &:not(.trip-cart-backend) {
         @apply  text-[rgb(var(--base-color-80))];
-        font-size: var(--text-base, 16px);
+        font-size: var(--text-base, 18px);
     }
     @apply  bg-[rgb(var(--white-color))] font-normal ;
     word-break: break-word;

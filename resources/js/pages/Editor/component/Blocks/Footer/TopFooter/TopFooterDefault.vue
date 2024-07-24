@@ -23,7 +23,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
    
     <div class=" footer m-[var(--section-spacing)] top-footer-img" v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true)"
     >
-       <img src="/images/footer/TopFooterDefault.png" alt="" srcset="">
+       <img src="/images/footer/TopFooterDefault.png" alt="footer travel image" srcset="">
     </div>
     <div class="m-[var(--section-spacing)]" v-else></div>
 </template>
