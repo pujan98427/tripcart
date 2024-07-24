@@ -14,7 +14,7 @@
         @endphp
         @if ($svgComponent)
             <a
-                class="{{$mobile_button?'':'text-[rgb(var(--socialIconColor))]'}} hover:text-[rgb(var(--primary-color-100))] text-sm"
+                class="{{$mobile_button?'':'text-[rgb(var(--socialIconColor))]'}} hover:opacity-90 text-sm"
                 target="_blank"
                 href="{{ $social_icon_urls->$social_icon->value }}"
                 aria-label="{{ $social_icon }}"
