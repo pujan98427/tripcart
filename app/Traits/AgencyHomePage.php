@@ -4,6 +4,7 @@ namespace App\Traits;
 
 use App\Models\Agency;
 use Illuminate\Support\Facades\App;
+use Illuminate\Support\Facades\Log;
 
 trait AgencyHomePage
 {
@@ -17,19 +18,36 @@ trait AgencyHomePage
      */
     public function useAgencyHomePage(?Agency $agency = null): string
     {
-        if (!$agency) {
-            $agency = agency();
-        }
+        try {
+            // If no agency is passed, retrieve the default agency
+            $agency = $agency ?? agency();
 
-        if (!$agency) {
-            return '';
-        }
+            // If still no agency found, return an empty string
+            if (!$agency) {
+                return '';
+            }
 
-        if ($agency->has_custom_domain) {
-            return $agency->custom_domain;
+            // Return custom domain if agency has one
+            if ($agency->has_custom_domain) {
+                return $agency->custom_domain;
+            }
+
+            // Parse the subdomain hosting URL from configuration
+            $subdomainHostingUrl = config('travel-sass.subdomain_hosting_url');
+            $parsedUrl = parse_url($subdomainHostingUrl);
+
+            // Validate that both 'scheme' and 'host' keys exist
+            if (!isset($parsedUrl['scheme'], $parsedUrl['host'])) {
+                Log::info("Invalid subdomain hosting URL: $subdomainHostingUrl");
+                return '';
+            }
+
+            // Construct and return the full agency domain URL
+            return sprintf('%s://%s.%s', $parsedUrl['scheme'], $agency->domain, $parsedUrl['host']);
+        } catch (\Exception $e) {
+            Log::info($e->getMessage());
+            return ''; // Return an empty string in case of an exception
         }
-        $parseURL = parse_url(config('travel-sass.subdomain_hosting_url'));
-        return $parseURL['scheme'] . '://' . $agency->domain . '.' . $parseURL['host'];
     }
 
     /**
