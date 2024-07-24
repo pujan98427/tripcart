@@ -40,7 +40,7 @@ onMounted(() => {
 });
 function updateFromDropDown(option: MenuItemType): void {
     if (props.name.trim() === "") {
-        emits("update:name", option.label);
+        emits("update:name", option.label.replace('-  ', ''));
     }
     emits("update:gid", option.gid);
     emits("update:link", option.link);
