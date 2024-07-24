@@ -20,6 +20,7 @@ import {
     UploadSvg,
 } from "../../helpers/editorAsideSvgImporter";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
+import { useAuthStore } from "@/store/useAuthStore.ts";
 import Slider from "@vueform/slider";
 import "@vueform/slider/themes/default.css";
 import Input from "@/components/Input.vue";
@@ -48,6 +49,7 @@ const imageIndex = ref(0);
 const repeatorImage = ref(false);
 const repeatorIndex = ref(0);
 const builderStore = useBuilderStore();
+const authStore = useAuthStore();
 const showColorPicker = ref(false);
 
 const defaultColors = [
@@ -558,14 +560,14 @@ function removeImage(block) {
                                             >Select Image</span
                                             >
                                             <span
+                                                v-if="block.options.image.show_tooltip"
                                                 class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                             >
                                                 <HelpToolSvg />
                                                 <ToolTip
                                                     class="max-w-[200px!important] !z-[99999]"
                                                     :centerMode="true"
-                                                >Recommended image size
-                                                    1920px x 750px</ToolTip
+                                                >{{block.options.image.tooltip}}</ToolTip
                                                 >
                                             </span>
                                         </span>

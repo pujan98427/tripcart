@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import ListLoader from "@/components/ListLoader.vue";
-import { FooterSvg, SettingSvg } from "../../helpers/editorAsideSvgImporter";
+import { FooterSvg } from "../../helpers/editorAsideSvgImporter";
+import ChevronRightSvg from "@/svgs/ChevronRightSvg.vue";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 
 const builderStore = useBuilderStore();
@@ -13,9 +14,6 @@ const settingClick = (block) => {
     <div class="pt-6">
         <div class="flex items-center justify-between text-sm px-6">
             <span class="font-semibold"> Footer </span>
-            <span class="text-base-50">
-                <SettingSvg />
-            </span>
         </div>
         <ul class="space-y-2 px-4 py-6">
             <ListLoader  v-if="builderStore.loader" :single="true" />
@@ -40,7 +38,7 @@ const settingClick = (block) => {
                 <span
                     class="text-base-50 group-hover:text-base-100 inline-flex items-center gap-2 cursor-pointer absolute right-1.5"
                 >
-                <SettingSvg class="hover:text-primary-100" @click="settingClick(blockLayout)" />
+                <ChevronRightSvg class="hover:text-primary-100" @click="settingClick(blockLayout)" />
                 </span>
                 </li>
 

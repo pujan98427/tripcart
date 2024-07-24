@@ -24,7 +24,7 @@ class BlockSeeder extends Seeder
                             "text" => "Site Logo",
                             "name"=>"site_logo",
                             "options" => [
-                                "image" => ["text" => "Image", "value" => null, "allow_opacity"=>false],
+                                "image" => ["text" => "Image", "value" => null, "allow_opacity"=>false,"show_tooltip"=>true, "tooltip"=>"Recommended image size: 512px x 512px"],
                             ],
                             "value"=>'image',
                             "classes"=>'my-4',
@@ -32,7 +32,7 @@ class BlockSeeder extends Seeder
                         [
                             "type"=>"slider",
                             "name"=>"image_width",
-                            "text" => "Image Width",
+                            "text" => "Logo Width",
                             "value"=>120,
                             "default"=>120,
                             "max"=>300,
@@ -56,7 +56,7 @@ class BlockSeeder extends Seeder
                             "type"=>"switch_toggle",
                             "name"=>"show_site_title",
                             "text" => "Show Site Title",
-                            "value" => false,
+                            "value" => true,
                             "description" => "Enable this option to show the site title",
                             "classes"=>'border-b my-4',
                         ],
@@ -73,7 +73,7 @@ class BlockSeeder extends Seeder
                             "text" => "Site Favicon",
                             "name"=>"site_favicon",
                             "options" => [
-                                "image" => ["text" => "Image", "value" => null, "allow_opacity"=>false]
+                                "image" => ["text" => "Image", "value" => null, "allow_opacity"=>false,"show_tooltip"=>true, "tooltip"=>"Recommended image size: 16px x 16px or 32px x 32px"]
                             ],
                             "value"=>'image',
                             "classes"=>'border-b my-4',
@@ -323,7 +323,7 @@ class BlockSeeder extends Seeder
             ],
 
             [
-                'name' => 'Footer',
+                'name' => 'Bottom Footer',
                 'type' => 'footer',
                 'identifier' => 'footer',
                 'layout_settings'=>json_encode(
@@ -384,7 +384,7 @@ class BlockSeeder extends Seeder
                         "text" => "Banner Type",
                         "name"=>"banner_type",
                         "options" => [
-                            "image" => ["text" => "Image", "value" => null,"opacity"=>'0.8',"allow_opacity"=>true],
+                            "image" => ["text" => "Image", "value" => null,"opacity"=>'0.8',"allow_opacity"=>true,"show_tooltip"=>true, "tooltip"=>"Recommended image size: 1920px x 750px"],
                             "video" => ["text" => "Video", "value" => null]
                         ],
                         "value"=>'image',       //url or image based on condition above
@@ -878,7 +878,7 @@ class BlockSeeder extends Seeder
                             "text" => "Banner Image",
                             "name"=>"banner_image",
                             "options" => [
-                                "image" => ["text" => "Image", "value" => null, "opacity"=>'0.8',"allow_opacity"=>true],
+                                "image" => ["text" => "Image", "value" => null, "opacity"=>'0.8',"allow_opacity"=>true,"show_tooltip"=>true, "tooltip"=>"Recommended image size:  1400px x 562px"],
                             ],
                             "value"=>'image',
                             "classes"=>'border-b my-4',
@@ -1047,7 +1047,7 @@ class BlockSeeder extends Seeder
                             "text" => "Primary Image",
                             "name"=>"primary_banner",
                             "options" => [
-                                "image" => ["text" => "Image", "value" => null]
+                                "image" => ["text" => "Image", "value" => null,"show_tooltip"=>true, "tooltip"=>"Recommended image size:  572px x 672px"]
                             ],
                             "value"=>'image',
                             "classes"=>'border-b my-4',
@@ -1057,7 +1057,7 @@ class BlockSeeder extends Seeder
                             "text" => "Secondary Image",
                             "name"=>"secondary_banner",
                             "options" => [
-                                "image" => ["text" => "Image", "value" => null]
+                                "image" => ["text" => "Image", "value" => null,"show_tooltip"=>true, "tooltip"=>"Recommended image size:  256px x 354px"]
                             ],
                             "value"=>'image',
                             "classes"=>'border-b my-4',
@@ -1228,6 +1228,16 @@ class BlockSeeder extends Seeder
                             "description" => "Enable this option to show image at Footer section",
                             "classes"=>'my-2',
                         ],
+                        [
+                            "type"=>"selection_option",
+                            "text" => "Footer Image",
+                            "name"=>"footer_image",
+                            "options" => [
+                                "image" => ["text" => "Image", "value" => null, "allow_opacity"=>false,"show_tooltip"=>true, "tooltip"=>"Recommended image size:  1920px x 470px"],
+                            ],
+                            "value"=>'image',
+                            "classes"=>'my-2',
+                        ],
                     ]
                 ),
                 'style_settings'=>json_encode(
@@ -1261,7 +1271,7 @@ class BlockSeeder extends Seeder
                             "text" => "Footer Logo",
                             "name"=>"footer_logo",
                             "options" => [
-                                "image" => ["text" => "Image", "value" => null, "allow_opacity"=>false],
+                                "image" => ["text" => "Image", "value" => null, "allow_opacity"=>false,"show_tooltip"=>true, "tooltip"=>"Recommended image size:  512px x 512px"],
                             ],
                             "value"=>'image',
                             "classes"=>'my-2',
