@@ -1131,7 +1131,7 @@
                                                         class="text-3xl tour-title"
                                                     >
                                                         <a
-                                                            href="{{ "/" . $seoTripSlug . "/" . $trip->slug }}"
+                                                            href='{{ "/$seoTripSlug/$trip->slug/" }}'
                                                             class="hover:text-[rgb(var(--primary-color-100))]"
                                                         >
                                                             {{ $trip->name }}
@@ -1286,7 +1286,7 @@
                                                     <x-button
                                                         class="mt-4 block py-2.5 tour-btn text-center"
                                                         link="true"
-                                                        href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
+                                                        href='{{ "/$seoTripSlug/$trip->slug/" }}'
                                                     >
                                                         View Details
                                                     </x-button>
