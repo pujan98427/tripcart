@@ -165,8 +165,8 @@
 @endif
 
 @if ($ogImage)
-    <meta name="og:image" content="{{ $ogImage }}" />
-    <meta property="og:image" content="{{ $ogImage }}" />
+    <meta name="og:image" content="{{ secureURL($ogImage) }}" />
+    <meta property="og:image" content="{{ secureURL($ogImage) }}" />
     <meta name="og:image:secure_url" content="{{ secureURL($ogImage) }}" />
     <meta property="og:image:secure_url" content="{{ secureURL($ogImage) }}" />
     <meta name="og:image:width" content="{{ $ogImageWidth }}" />
@@ -207,8 +207,8 @@
 @endif
 
 @if ($twitterImage)
-    <meta name="twitter:image" content="{{ $twitterImage }}" />
-    <meta property="twitter:image" content="{{ $twitterImage }}" />
+    <meta name="twitter:image" content="{{ secureURL($twitterImage) }}" />
+    <meta property="twitter:image" content="{{ secureURL($twitterImage) }}" />
     <meta name="twitter:image:secure_url" content="{{ secureURL($twitterImage) }}" />
     <meta property="twitter:image:secure_url" content="{{ secureURL($twitterImage) }}" />
     <meta name="twitter:image:width" content="{{ $twitterImageWidth }}" />
