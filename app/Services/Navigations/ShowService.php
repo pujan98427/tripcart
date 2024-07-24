@@ -348,6 +348,9 @@ class ShowService
         if (str_contains($path, 'null')) {
             $splittedURI = explode('/', $uriToFeed);
 
+            if (count($splittedURI) === 4) {
+                return str_replace('null', $splittedURI[count($splittedURI)-2].'/'.$splittedURI[count($splittedURI) - 1], $path);
+            }
             return str_replace('null', $splittedURI[count($splittedURI) - 1], $path);
         }
 
