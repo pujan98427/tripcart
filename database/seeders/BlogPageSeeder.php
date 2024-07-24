@@ -20,7 +20,7 @@ class BlogPageSeeder extends Seeder
         foreach ($agencies as $key => $agency) {
             array_push($pages, [
                 "title" => "Terms & conditions",
-                "slug" => "terms-conditions",
+                "slug" => "terms-and-conditions",
                 "status" => true,
                 "published" => true,
                 "description" => "",

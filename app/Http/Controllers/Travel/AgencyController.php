@@ -67,29 +67,13 @@ class AgencyController extends Controller
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {
                 ProcessTripPriceCategoryJob::dispatch($authUser->id, $agency->id);
             }
-            $this->createTermsConditionPage($agency);
             DB::commit();
         } catch(Exception $e){
             DB::rollBack();
             return ApiResponse::error([], $e->getMessage());
         }
         return ApiResponse::noContent();
-    }
-
-    public function createTermsConditionPage($agency)
-    {
-        BlogPage::create([
-            "title" => "Terms & conditions",
-            "slug" => "terms-conditions",
-            "status" => true,
-            "published" => true,
-            "description" => "",
-            "agency_id" => $agency->id,
-            "user_id" => auth()->id(),
-            "author_id" => auth()->id(),
-            "published_on" => now()
-        ]);
-    }
+    }    
 
     public function getCurrencyList()
     {
