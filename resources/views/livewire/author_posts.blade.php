@@ -35,14 +35,13 @@
             <div
                 class="w-[min(calc(100%_-_32px),_1098px)] mx-auto pt-8 pb-16 md:pt-14 md:pb-24"
             >
-                <div class="flex flex-col md:flex-row gap-4 md:gap-8 w-full {{ !$author->bio ? 'md:items-center' : ''}}">
+                <div class="flex flex-col md:flex-row gap-4 md:gap-8 w-full md:items-center ">
                     <figure
-                        class="max-w-[200px] max-h-[200px] w-full mx-auto overflow-hidden author-avatar"
+                        class="max-w-[200px]   mx-auto overflow-hidden author-avatar"
                     >
-
                         @if($author->avatar)
-                            <img
-                                class="w-full h-full object-cover rounded-full"
+                            <img  width="200px" height="200px"
+                                class="w-[200px] h-[200px] object-cover rounded-full"
                                 src="{{ $author->avatar }}"
                                 alt=""
                             />
