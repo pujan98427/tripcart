@@ -426,6 +426,7 @@ function PostTitle(text) {
                                     class="inline-flex gap-4 ml-2"
                                 >
                                     <input
+                                        @keyup.enter="editTitle = !editTitle"
                                         class="border border-base-30 shadow-1 py-2 rounded px-4 min-w-[212px] inline-block"
                                         v-model="formData.slug"
                                         type="text"

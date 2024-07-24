@@ -21,9 +21,7 @@ use Illuminate\Support\Facades\Route;
 Route::group(['middleware' => ['domain-validator', 'redirection']], function () {
     Route::get('/', [PageController::class, 'index'])->name('agency.home');
     Route::get('/blog', [PostController::class, 'blog'])->name('agency.blog');
-    Route::get('/posts', [PostController::class, 'index'])->name('posts.index');
     Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
-//    Route::get('/category/{slug}', [PostCategoryController::class, 'index'])->name('category.index');
     Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
@@ -54,6 +52,7 @@ Route::group(['middleware' => ['domain-validator', 'redirection']], function () 
         Route::get("/$seoDestination/{destinationSlug}", $searchClass);
         Route::get("/$seoDestination/{destinationSlug}/{destinationChildSlug}", $searchClass);
         Route::get("/$seoCategory/{slug}", [PostCategoryController::class, 'index'])->name('category.index');
+        Route::get("/$seoCategory/{parentSlug}/{slug}", [PostCategoryController::class, 'index']);
         Route::get("/$seoPost", [PostController::class, 'blog'])->name('agency.blog');
     }
 });
