@@ -10,8 +10,8 @@ class InitialResourceCreatorService
     public static function initialResourceCreate($user, $agency): void
     {
         static::agencyTrialEnds($agency);
-        static::createDestination($user, $agency);
-        static::createActivity($user, $agency);
+        // static::createDestination($user, $agency);
+        // static::createActivity($user, $agency);
         static::createSeo($user, $agency);
         static::createTripInfo($user, $agency);
         static::createDifficultyLevel($user, $agency);
