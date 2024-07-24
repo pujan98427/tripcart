@@ -105,7 +105,9 @@ const emitAfterClickOutside = (event) => {
     if (
         !event.target.closest(".postSetting") &&
         !event.target.closest(".postSettingIcon") &&
-        !event.target.closest(".post-image-modal")
+        !event.target.closest(".post-image-modal") &&
+      !event.target.closest(".image-delete-button") &&
+      !event.target.closest(".image-selector-modal")
     ) {
         expandDropdown.value = false;
     }
@@ -234,7 +236,7 @@ function fileSelected(file: Image) {
                                         </Button>
 
                                         <button
-                                            class="text-sm group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6"
+                                            class="image-delete-button text-sm group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6"
                                             type="button"
                                             @click="
                                                 removeImageFromGallery(

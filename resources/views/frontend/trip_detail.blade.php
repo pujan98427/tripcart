@@ -118,7 +118,7 @@
                     @endif
 
                     @if ($hasIncludeExcludes)
-                        <section id="includeExclude" class="include-exclude">
+                        <section id="includeExclude" class="include-exclude lg:mb-16 mb-8 scroll-mt-16" >
                             <livewire:trip-include-exclude
                                 :includeExcludes="$includeExcludes"
                             />

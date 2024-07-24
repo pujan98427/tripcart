@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests\Post;
 
+use App\Models\Post;
 use App\Models\PostCategory;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
 
 class PostCategoryRequest extends FormRequest
@@ -23,6 +25,11 @@ class PostCategoryRequest extends FormRequest
      */
     public function rules(): array
     {
+//        check if request does not have slug then generate slug
+        if (!request()->has("slug")) {
+            $this->merge(["slug" => Str::slugify(Post::class, $this->title)]);
+        }
+
         return [
             'title'       => ['required', 'string', 'max:255'],
 //            'slug'        => ['sometimes', 'string', 'max:255'],

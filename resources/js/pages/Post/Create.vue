@@ -276,6 +276,7 @@ const updatePost = async () => {
         slug.value = formData.value.slug;
         fetchPost(slug.value);
         showTempPreviewLink.value = true;
+        tempPreviewMessage.value = "Post updated.";
         setTimeout(() => {
             showTempPreviewLink.value = false;
         }, 10000);
@@ -397,7 +398,7 @@ function PostTitle(text) {
         />
         <main>
             <section class="">
-                <div class="max-w-[1127px] px-8 bg-white ml-auto 2xl:mx-auto">
+                <div class="max-w-[1127px] px-8 bg-white mx-auto">
                     <div class="mt-14">
                         <h2
                             class="text-48 openInput postTitle"
@@ -483,9 +484,10 @@ function PostTitle(text) {
                         >
                             <Modal
                                 v-if="newPostCategoryModal"
+                                class="category-create-modal"
                                 :max-height="'max-height-auto'"
                                 :overflow-true="'overflow-y-hidden'"
-                                title="Add New Post Category"
+                                title="Add Category"
                                 @closeModal="closePostCategoryModal"
                             >
                                 <form @submit.prevent="createPostCategory">
@@ -536,6 +538,7 @@ function PostTitle(text) {
                     @openSeoGallery="toggleImageModalPost"
                     @removeSeoSelectedImage="removeSeoSelectedImage"
                     @selectSeoImage="selectThisImage"
+                    class="!z-[999999]"
                     />
                 <div
                 class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6"
