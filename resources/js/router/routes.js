@@ -5,6 +5,7 @@ import {
 
 import tripRoutes from "./tripRoutes.js";
 import accountRoutes from "./accountRoutes.js";
+import onBoardRoutes from "@/router/onBoardRoutes.js";
 
 let routes = [
     {
@@ -52,15 +53,15 @@ let routes = [
             auth: true,
         },
     },
-    {
-        path: "/agency-info",
-        name: "agency-details",
-        component: importPageFromDir("Auth", "LoginAgency"),
-        meta: {
-            title: "Agency Information",
-            auth: true,
-        },
-    },
+    // {
+    //     path: "/agency-info",
+    //     name: "agency-details",
+    //     component: importPageFromDir("Auth", "LoginAgency"),
+    //     meta: {
+    //         title: "Agency Information",
+    //         auth: true,
+    //     },
+    // },
     {
         path: "/account/custom-domain",
         name: "custom-domain",

@@ -17,16 +17,19 @@ const { redirectIfAuthenticated } = useAuthHelper();
  */
 interface AgencyInterface {
     name: string;
+    subdomain: string;
     category: string;
 }
 
 const agency = ref<AgencyInterface>({
     name: '',
+    subdomain: '',
     category: '',
 });
 
 interface AgencyErrorInterface {
     title?: Array<string>;
+    subdomain?: Array<string>;
     category?: Array<string>;
 }
 
@@ -35,13 +38,8 @@ async function storeAgency(){
     try{
         const response = await storeUserAgency(agency.value);
         window.location.href='/dashboard';
-        // useAuth.fetchUser();
-        // router.push({
-        //     name: 'dashboard',
-        // });
     }catch (error){
         if (error.response.status === 422) {
-            // @ts-expect-error
             agencyError.value = error.response.data.errors;
         }
     }
@@ -79,10 +77,9 @@ onMounted(async () => {
         >
             <form class="mt-10" @submit.prevent="storeAgency">
                 <div class="">
-                    <label class="text-base-100 text-sm font-medium"
-                        >Your Agency Name
-                        <span class="text-alert-red">*</span></label
-                    >
+                    <label class="text-base-100 text-sm font-medium">Company Name
+                        <span class="text-alert-red">*</span>
+                    </label>
                     <Input
                         type="text"
                         class="mt-1.5"
@@ -90,6 +87,18 @@ onMounted(async () => {
                         v-model="agency.name"
                     />
                     <ValidationError :errors="agencyError.title ?? []" />
+                </div>
+                <div class=" mt-4">
+                    <label class="text-base-100 text-sm font-medium">Subdomain Name
+                        <span class="text-alert-red">*</span>
+                    </label>
+                    <Input
+                        type="text"
+                        class="mt-1.5"
+                        placeholder="eg: Explore Himalaya"
+                        v-model="agency.subdomain"
+                    />
+                    <ValidationError :errors="agencyError.subdomain ?? []" />
                 </div>
                 <div class=" mt-4">
                     <label class="text-base-100 text-sm font-medium"

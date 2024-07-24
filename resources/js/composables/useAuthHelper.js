@@ -13,7 +13,7 @@ export default function useAuthHelper() {
          * user is authenticated, email is verified, agency is configured
          */
         if (isAuthenticated && isVerified && isAgencyConfigured) {
-            router.push({ name: "dashboard", });
+            await router.push({ name: "dashboard", });
         }
 
         /*
@@ -21,7 +21,7 @@ export default function useAuthHelper() {
          * user is authenticated, email is not verified
          */
         if (isAuthenticated && !isVerified) {
-            router.push({ name: "verify-email", });
+            await router.push({ name: "verify-email", });
         }
 
         /*
@@ -29,7 +29,7 @@ export default function useAuthHelper() {
         * user is authenticated, email is verified and agency is not configured
         */
         if (isAuthenticated && isVerified && !isAgencyConfigured) {
-            router.push({ name: "agency-details", });
+            await router.push({ name: "agency-info", });
         }
     };
 

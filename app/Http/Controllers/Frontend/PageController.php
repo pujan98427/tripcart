@@ -33,7 +33,7 @@ class PageController extends Controller
     public function __construct(private readonly UserPageBlockService $userPageBlockService)
     {
     }
-    
+
     public function index(Request $request): View|RedirectResponse
     {
         return $this->renderPage($request, PageType::HOME);
@@ -79,7 +79,7 @@ class PageController extends Controller
     {
         $agency              = agency();
         $domain              = $agency->domain;
-        $seo                 = $agency->user->seo;
+        $seo                 = data_get($agency, "user.seo");
         $agencyDomainURL     = agencyDomainURL();
         $site_url            = "$agencyDomainURL/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
