@@ -40,7 +40,7 @@
                                 @foreach ($images as $index => $image)
                                     <a
                                             class="relative group max-h-[150px] max-[640px]:min-w-[207px]"
-                                            onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '{{ json_encode($image) }}')"
+                                            onclick="openGallery('{{ json_encode($images->pluck('image')->toArray()) }}', '{{ json_encode($image) }}')"
                                     >
                                         <img
                                                 class="w-full h-full object-cover cursor-pointer rounded-2xl"
@@ -79,7 +79,8 @@
                             @if ($images_count > 3)
                                 <button
                                         class="absolute bottom-4 right-4 shadow-1 bg-[rgb(var(--white-color))] inline-flex text-[rgb(var(--base-color-100))] items-center gap-1 text-sm rounded-2xl px-3 py-2 hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))]"
-                                        wire:click="toggleGallery"
+                                        onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '{{ json_encode($slide_images->first()) }}')"
+{{--                                        wire:click="toggleGallery"--}}
                                 >
                                     <span>+ {{ $images_count - 3 }}</span>
                                     photos

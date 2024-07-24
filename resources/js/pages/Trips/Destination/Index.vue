@@ -94,23 +94,28 @@ const debounceFn = useDebounceFn(() => {
     fetchDestinations();
 }, 500);
 const fetchDestinations = async () => {
+    // try {
+    //     const response = await getDestination();
+    //     if (response.data.data.length < 1 && filters.value.page > 1) {
+    //         filters.value.page = filters.value.page - 1;
+    //     } else {
+    //         destinations.value = response.data;
+    //         totalDestinations.value = response.data.meta.total;
+    //     }
+    // } catch (error) {
+    //     toast.error(error.response.data.message);
+    // } finally {
+    //     loading.value = false;
+    // }
+
     try {
-        const response = await getDestination();
+        const response = await getDestination({ ...filters.value });
         if (response.data.data.length < 1 && filters.value.page > 1) {
             filters.value.page = filters.value.page - 1;
         } else {
             destinations.value = response.data;
             totalDestinations.value = response.data.meta.total;
         }
-    } catch (error) {
-        toast.error(error.response.data.message);
-    } finally {
-        loading.value = false;
-    }
-
-    try {
-        const response = await getDestination({ params: filters.value });
-        destinations.value = response.data;
 
         if (
             filters.value.page != 1 &&
@@ -325,7 +330,7 @@ function saveSetting() {
             <section class="pl-[282px]">
                 <div class="max-w-[1139px] p-8 bg-white mx-auto ">
                     <div
-                        class="flex items-center justify-between"
+                        class="flex items-center justify-between gap-4"
                         v-if="destinations && fetchedSeoData"
                     >
                         <div class="flex items-center gap-4 flex-1">

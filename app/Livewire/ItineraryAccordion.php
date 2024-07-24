@@ -18,26 +18,31 @@ class ItineraryAccordion extends Component
     public $activeAccordion = false;
     public $durationType = '';
     public $galleries = [];
-    public function mount($index, $total_itineraries, $title, $description, $day, $images, $images_count, $meals, $accommodation, $activeAccordion, $durationType,$galleries): void
-    {
-        $this->index = $index;
-        $this->total_itineraries = $total_itineraries;
-        $this->title = $title;
-        $this->description = $description;
-        $this->day = $day;
-        $this->images = $images;
-        $this->images_count = $images_count;
-        $this->meals = $meals;
-        $this->accommodation = $accommodation;
-        $this->activeAccordion = true;
-        $this->durationType = $durationType;
-        $this->galleries = $galleries;
-    }
     protected $listeners = ['toggleSwitchUpdatedItinerary' => 'updateExpandItinerary'];
+    public $slide_images;
+
+    public function mount($index, $total_itineraries, $title, $description, $day, $images, $images_count, $meals, $accommodation, $activeAccordion, $durationType, $galleries): void
+    {
+        $this->index             = $index;
+        $this->total_itineraries = $total_itineraries;
+        $this->title             = $title;
+        $this->description       = $description;
+        $this->day               = $day;
+        $this->images            = $images ? $images->slice(0,3) : null;
+        $this->slide_images      = $images;
+        $this->images_count      = $images_count;
+        $this->meals             = $meals;
+        $this->accommodation     = $accommodation;
+        $this->activeAccordion   = true;
+        $this->durationType      = $durationType;
+        $this->galleries         = $galleries;
+    }
+
     public function updateExpandItinerary($data): void
     {
         $this->activeAccordion = $data;
     }
+
     public function render()
     {
         return view('livewire.itinerary-accordion');

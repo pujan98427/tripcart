@@ -13,7 +13,7 @@
                 $remainingCount = $destinations->count()-3;
             @endphp
             <button
-                class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-90))] font-normal"
+                class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] font-normal"
                 x-on:click="showMoreData = !showMoreData">
                     +{{ $remainingCount }} more
                 </button>
@@ -24,11 +24,11 @@
 
     >
             @foreach ($destinations as $destination)
-            <a href="{{ '/'.$seoDestinationSlug.'/'.$destination->slug }}" class="hover:text-[rgb(var(--primary-color-90))]">
+            <a href="{{ '/'.$seoDestinationSlug.'/'.$destination->slug }}" class="hover:text-[rgba(var(--primary-color-100),0.9)]">
                     {{ $destination->name }}</a>{{$loop->last ? '' : ', '}}
         @endforeach
             <button
-                class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--primary-color-90))] font-normal"
+                class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] font-normal"
                 x-on:click="showMoreData = !showMoreData">
                 show less
             </button>

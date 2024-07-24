@@ -35,9 +35,14 @@ class TripDestination extends Model
 
     public static function getFilteredDestinationList()
     {
+        $search_destination = request()->has('search_destination') ? request()->input('search_destination') : '';
         $destinations = TripDestination::query()
             ->select(['id', 'name', 'slug', 'description', 'is_active','created_at','parent_id'])
-            ->with('galleries', 'childDestinations', 'childDestinations.galleries','parentDestination')
+            ->with(['galleries', 'childDestinations'=>function($query) use($search_destination){
+                $query->where(function($query) use($search_destination){
+                    $query->orWhere('name', 'like', "%$search_destination%");
+                });
+            }, 'childDestinations.galleries','parentDestination'])
             ->withCount('trips')
             ->where('agency_id', userAgency('id'))
             ->where('parent_id', null)

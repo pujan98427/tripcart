@@ -350,7 +350,10 @@ class FormatService
         if (str_contains($path, 'null')) {
             $splittedURI = explode('/', $uriToFeed);
 
-            return str_replace('null', $splittedURI[count($splittedURI) - 1], $path);
+            if (count($splittedURI) === 4) {
+                return str_replace('null', $splittedURI[count($splittedURI)-2].'/'.$splittedURI[count($splittedURI) - 1], $path).'/';
+            }
+            return str_replace('null', $splittedURI[count($splittedURI) - 1], $path).'/';
         }
 
         return $path;

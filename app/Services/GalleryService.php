@@ -99,11 +99,12 @@ class GalleryService
 
     public static function removeGalleryAssociations($galleryId, $galleryableId, $model): void
     {
-        Galleryable::where([
-            ['gallery_id', '=', $galleryId],
-            ['galleryable_id', '=', $galleryableId],
-            ['galleryable_type', '=', $model],
-        ])?->first()->delete();
+        Galleryable::where(['gallery_id' => $galleryId, 'galleryable_id'=> $galleryableId, 'galleryable_type'=> $model])->delete();
+    }
+
+    public static function removeAllGalleryAssociations($galleryableId, $model): void
+    {
+        Galleryable::where(['galleryable_id'=> $galleryableId, 'galleryable_type'=> $model])->delete();
     }
 
     public static function updateOrCreateGalleryAssociations($attributes): void

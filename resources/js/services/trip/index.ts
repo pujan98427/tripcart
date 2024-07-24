@@ -158,8 +158,10 @@ export async function getParentDestination() {
     return await Api().get("/trip/get-parent-destinations");
 }
 
-export async function getDestination() {
-    return await Api().get("/trip/destinations");
+export async function getDestination(params={}) {
+    console.log(params);
+    
+    return await Api().get("/trip/destinations",{params:params});
 }
 
 export async function getDestinationBySlug(slug) {

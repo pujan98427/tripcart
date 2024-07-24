@@ -136,7 +136,7 @@ onMounted(() => {
                             This action <span class="font-medium">CANNOT</span>  be undone!
                         </div>
                         <p class="mt-6 ">
-                            This will permanently delete your website. Please type <strong class="font-medium uppercase">{{ store.companyProfile.title }}</strong> in the box to confirm.
+                            It will permanently delete your website. Please type <strong class="font-medium uppercase">{{ store.companyProfile.title }}</strong> in the box to confirm.
                         </p>
                         <Input type="text" class="mt-6 min-h-[56px]" :placeholder="store.companyProfile.title ?? 'Type here...'" v-model="securityKey"/>
 

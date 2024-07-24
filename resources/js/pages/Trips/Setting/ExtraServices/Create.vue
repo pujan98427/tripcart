@@ -340,16 +340,6 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                 Save
                             </Button>
 
-                            <router-link
-                                class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
-                                :to="{
-                                    name: 'trip-extra-services',
-                                }"
-                            >
-                                <ButtonOutline class="py-2.5 px-6">
-                                    Cancel
-                                </ButtonOutline>
-                            </router-link>
                         </div>
                     </form>
                 </div>
