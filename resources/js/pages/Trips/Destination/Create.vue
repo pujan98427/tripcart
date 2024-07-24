@@ -223,7 +223,7 @@ const updateSlug = (slug) => {
                                                     <UploadSvg />
                                                 </span>
                                                 <p class="text-sm">
-                                                    <span class="font-semibold text-primary-100">Open Imag Gallery</span>
+                                                    <span class="font-semibold text-primary-100">Open Image Gallery</span>
                                                 </p>
                                             </div>
                                         </div>

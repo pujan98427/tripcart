@@ -35,22 +35,23 @@
             <div
                 class="w-[min(calc(100%_-_32px),_1098px)] mx-auto pt-8 pb-16 md:pt-14 md:pb-24"
             >
-                <div class="flex flex-col md:flex-row gap-4 md:gap-8 w-full {{ !$author->bio ? 'md:items-center' : ''}}">
+                <div class="flex flex-col md:flex-row gap-4 md:gap-8 w-full md:items-center ">
                     <figure
-                        class="max-w-[200px] max-h-[200px] w-full mx-auto overflow-hidden author-avatar"
+                        class="max-w-[200px]   mx-auto overflow-hidden author-avatar"
                     >
                         @if($author->avatar)
-                            <img
-                                class="w-full h-full object-cover rounded-full"
+                            <img  width="200px" height="200px"
+                                class="w-[200px] h-[200px] object-cover rounded-full"
                                 src="{{ $author->avatar }}"
                                 alt=""
                             />
                         @else
-                            <img
-                                class="w-full h-full object-cover rounded-full fallback-avatar"
-                                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"
-                                alt=""
-                            />
+                            <div class="rounded-full bg-[rgba(var(--primary-color-100),0.2)] w-[200px] h-[200px] object-cover fallback-avatar"></div>
+{{--                            <img--}}
+{{--                                class="w-full h-full object-cover rounded-full fallback-avatar"--}}
+{{--                                src="https://images.unsplash.com/photo-1494790108377-be9c29b29330?ixlib=rb-1.2.1&ixid=eyJhcHBfaWQiOjEyMDd9&auto=format&fit=facearea&facepad=2&w=256&h=256&q=80"--}}
+{{--                                alt=""--}}
+{{--                            />--}}
                         @endif
 
                     </figure>
