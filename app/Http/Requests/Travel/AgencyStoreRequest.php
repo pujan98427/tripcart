@@ -3,6 +3,7 @@
 namespace App\Http\Requests\Travel;
 
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class AgencyStoreRequest extends FormRequest
 {
@@ -22,8 +23,9 @@ class AgencyStoreRequest extends FormRequest
     public function rules(): array
     {
         return [
-            'title' => ['required', 'string', 'min:4', 'max:75'],
-            'category' => ['required', 'string', 'min:4', 'max:95']
+            'name' => ['required', 'string', 'min:4', 'max:75'],
+            'subdomain' => ['required', 'string', 'min:4', 'max:75', Rule::unique('agencies', 'domain')],
+//            'category' => ['required', 'string', 'min:4', 'max:95']
         ];
     }
 }

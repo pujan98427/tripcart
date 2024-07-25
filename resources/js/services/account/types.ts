@@ -2,6 +2,7 @@ export type Profile = {
     id: number|null;
     slug: string | null;
     name: string | null;
+    username: string | null;
     first_name: string | null;
     last_name: string | null;
     email: string | null;

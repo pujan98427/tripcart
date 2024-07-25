@@ -1,57 +1,62 @@
 <script setup lang="ts">
 import Button from '@/components/Button.vue';
 import Input from '@/components/Input.vue';
-import SelectField from '@/components/SelectField.vue';
-import AuthContainer from '@/components/auth/AuthContainer.vue';
-import Card from '@/components/auth/Card.vue';
 import ValidationError from '@/components/ValidationError.vue';
 import { onMounted } from 'vue';
 import { TravelCategoryInterface } from '@/types/CategoryTypes.ts';
 import { ref } from 'vue';
 import { storeUserAgency, getCategories } from '@/services/auth';
-import useAuthHelper from "@/composables/useAuthHelper";
 import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
-
-const { redirectIfAuthenticated } = useAuthHelper();
-/**
- * Agency
- */
+import { useRouter } from "vue-router";
+import { useDebounceFn } from "@vueuse/core";
+import { createToaster } from "@/toast";
+import { useAccountStore } from "@/store/account.store.ts";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import { useEventBus } from "@/eventBus";
+const { emitEvent } = useEventBus();
 interface AgencyInterface {
     name: string;
     subdomain: string;
-    category: string;
 }
-
+interface AgencyErrorInterface {
+    name?: Array<string>;
+    subdomain?: Array<string>;
+}
 const agency = ref<AgencyInterface>({
     name: '',
     subdomain: '',
-    category: '',
 });
-
-interface AgencyErrorInterface {
-    title?: Array<string>;
-    subdomain?: Array<string>;
-    category?: Array<string>;
-}
-
 const agencyError = ref<AgencyErrorInterface>({});
+const router = useRouter();
+const categories = ref<Array<TravelCategoryInterface>>([]);
+const toast = createToaster();
+const subdomainResponseMessage = ref('');
+const subdomainAvailable = ref(false);
+const subdomainLoading = ref(false);
+const store = useAccountStore();
+const submitting = ref(false);
+
 async function storeAgency(){
+    submitting.value = true;
     try{
-        const response = await storeUserAgency(agency.value);
-        window.location.href='/dashboard';
+        const formData = {
+            name: agency.value.name,
+            subdomain: agency.value.subdomain
+        };
+        const response = await storeUserAgency(formData);
+        if(response.data.status === 'success'){
+            emitEvent('enableLink');
+            await router.push({name: 'website-info'});
+        }
     }catch (error){
         if (error.response.status === 422) {
             agencyError.value = error.response.data.errors;
         }
+    } finally {
+        submitting.value = false;
     }
 }
-
-/**
- * Fetch categories
- */
-
-const categories = ref<Array<TravelCategoryInterface>>([]);
 
 async function fetchCategories() {
     try {
@@ -65,15 +70,58 @@ async function fetchCategories() {
     }
 }
 
+function slugify(str) {
+    return String(str)
+        .normalize('NFKD') // split accented characters into their base characters and diacritical marks
+        .replace(/[\u0300-\u036f]/g, '') // remove all the accents, which happen to be all in the \u03xx UNICODE block.
+        .trim() // trim leading or trailing whitespace
+        .toLowerCase() // convert to lowercase
+        .replace(/[^a-z0-9 -]/g, '') // remove non-alphanumeric characters
+        .replace(/\s+/g, '-') // replace spaces with hyphens
+        .replace(/-+/g, '-'); // remove consecutive hyphens
+}
+
+const generateSlug = useDebounceFn(() => {
+    agency.value.subdomain = slugify(agency.value.name);
+    checkSubdomain();
+}, 500);
+
+const checkSubdomainDf = useDebounceFn(() => {
+    checkSubdomain();
+}, 500)
+
+const checkSubdomain = async () => {
+    if(!agency.value.subdomain) {
+        subdomainResponseMessage.value = null;
+        subdomainAvailable.value = false;
+        return;
+    }
+    subdomainLoading.value = true;
+    subdomainResponseMessage.value = null;
+    try {
+        const response = await store.dispatchCheckSubdomainAvailability({subdomain: agency.value.subdomain});
+        if(response.data.status === 'success'){
+            subdomainResponseMessage.value = response.data.message;
+            subdomainAvailable.value = true;
+        }else{
+            subdomainResponseMessage.value = response.data.message;
+            subdomainAvailable.value = false;
+        }
+    } catch (error) {
+        toast.error("Something went wrong.");
+    } finally {
+        subdomainLoading.value = false;
+    }
+};
+
 onMounted(async () => {
-    await redirectIfAuthenticated();
     await fetchCategories();
 });
 </script>
 
 <template>
     <div>
-        <h2>Website Information</h2>
+        <h2>Setup Your Website</h2>
         <form class="mt-10" @submit.prevent="storeAgency">
             <div class="">
                 <label class="text-base-100 text-sm font-medium">Company Name
@@ -84,8 +132,9 @@ onMounted(async () => {
                     class="mt-1.5"
                     placeholder="eg: Explore Himalaya"
                     v-model="agency.name"
+                    @input="generateSlug"
                 />
-                <ValidationError :errors="agencyError.title ?? []" />
+                <ValidationError :errors="agencyError.name ?? []" />
             </div>
             <div class=" mt-4">
                 <label class="text-base-100 text-sm font-medium">Subdomain Name
@@ -96,20 +145,22 @@ onMounted(async () => {
                     class="mt-1.5"
                     placeholder=""
                     v-model="agency.subdomain"
-                /> .tripcart.site
+                    @input="checkSubdomainDf"
+                />.tripcart.site
                 <br>
-                <span class="flex"><CheckedCircleSvg class="text-green-700"/> Website available</span>
-                <span class="flex"><CrossSvg class="text-gray-500"/>This subdomain is already taken</span>
+                <span v-if="subdomainLoading"><SpinnerSvg1/>Checking</span>
+                <span class="flex text-green-700" v-else-if="subdomainAvailable && subdomainResponseMessage"><CheckedCircleSvg class=""/> {{ subdomainResponseMessage }}</span>
+                <span class="flex text-danger" v-else-if="!subdomainAvailable && subdomainResponseMessage"><CrossSvg class=""/>{{ subdomainResponseMessage }}</span>
                 <ValidationError :errors="agencyError.subdomain ?? []" />
             </div>
 
             <p>
                 This is the URL to live preview your website. You can use
                 your custom domain like yourwebsite.com and connect it to
-                this website
+                this website.
             </p>
             <div class=" text-center mt-14">
-                <Button button-type="submit" classes="">
+                <Button button-type="submit" classes="flex" :disabled="!subdomainAvailable" :loading="submitting">
                     Create My Website
                 </Button>
             </div>

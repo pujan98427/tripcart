@@ -28,34 +28,34 @@ class AgencyController extends Controller
 {
     public function store(AgencyStoreRequest $request): JsonResponse
     {
-        $category = TravelCategory::where('slug', $request->category)->first();
+//        $category = TravelCategory::where('slug', $request->category)->first();
+//
+//        if (!$category) {
+//            return ApiResponse::error([], 'Category not found');
+//        }
 
-        if (!$category) {
-            return ApiResponse::error([], 'Category not found');
-        }
+//        $domain = Str::slug($request->title);
+//        $domainConfigured = true;
+//        $loopCount = 1;
 
-        $domain = Str::slug($request->title);
-        $domainConfigured = true;
-        $loopCount = 1;
-
-        while ($domainConfigured) {
-            $domainCount = Agency::where('domain', $domain)->count();
-            if ($domainCount === 0) {
-                $domainConfigured = false;
-            } else {
-                $domain .= '-' . $loopCount;
-                $loopCount++;
-            }
-        }
+//        while ($domainConfigured) {
+//            $domainCount = Agency::where('domain', $domain)->count();
+//            if ($domainCount === 0) {
+//                $domainConfigured = false;
+//            } else {
+//                $domain .= '-' . $loopCount;
+//                $loopCount++;
+//            }
+//        }
 
         $authUser = auth()->user();
         try{
             DB::beginTransaction();
             $agency = Agency::create([
                 'user_id' => $authUser->id,
-                'title' => $request->title,
-                'travel_category_id' => $category->id,
-                'domain' => $domain,
+                'title' => $request->name,
+//                'travel_category_id' => $category->id,
+                'domain' => $request->subdomain,
                 'currency' => '$' // saving currency as USD in default
             ]);
 
@@ -70,11 +70,38 @@ class AgencyController extends Controller
             }
             $this->createTermsConditionPage($agency);
             DB::commit();
+
+            return ApiResponse::created('Agency created successfully');
         } catch(Exception $e){
             DB::rollBack();
             return ApiResponse::error([], $e->getMessage());
         }
         return ApiResponse::noContent();
+    }
+
+    public function storeWebsiteInfo(Request $request)
+    {
+        $request->validate([
+            "stage" => "nullable|string",
+            "customDomain" => "nullable|string",
+            "tourType" => "nullable|string",
+            "categories" => "required|array",
+            "bookingNumber" => "nullable|string",
+        ]);
+
+        return ApiResponse::created('Website info saved successfully');
+    }
+    public function storeAgencyAddress(Request $request)
+    {
+        $request->validate([
+            "address" => "nullable|string",
+            "city" => "nullable|string",
+            "state" => "nullable|string",
+            "zip" => "nullable|string",
+            "country" => "required",
+        ]);
+
+        return ApiResponse::created('Agency address saved successfully');
     }
 
     public function createTermsConditionPage($agency)

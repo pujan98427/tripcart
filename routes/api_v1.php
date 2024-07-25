@@ -77,6 +77,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('auth')->group(function () {
         Route::post('password-change', [AuthController::class, 'changePassword']);
         Route::post('check-username', [AuthController::class, 'checkUsername']);
+        Route::post('check-subdomain', [AuthController::class, 'checkSubdomain']);
         Route::post('update-profile', [AuthController::class, 'updateProfile']);
         Route::get('get-agency-profile', [AuthController::class, 'getAgencyProfile']);
         Route::post('update-agency-profile', [AuthController::class, 'updateAgencyProfile']);
@@ -91,6 +92,8 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::prefix('travel')->group(function () {
         Route::get('categories', CategoryController::class);
         Route::post('agency', [AgencyController::class, 'store']);
+        Route::post('agency-website', [AgencyController::class, 'storeWebsiteInfo']);
+        Route::post('agency-address', [AgencyController::class, 'storeAgencyAddress']);
         Route::get('swift/price-categories', [PriceCategoryController::class, 'pricing']);
         Route::apiResource('price-categories', PriceCategoryController::class);
     });
