@@ -159,8 +159,6 @@ export async function getParentDestination() {
 }
 
 export async function getDestination(params={}) {
-    console.log(params);
-    
     return await Api().get("/trip/destinations",{params:params});
 }
 

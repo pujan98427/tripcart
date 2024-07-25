@@ -15,6 +15,8 @@ import { ref, onMounted,onUnmounted } from "vue";
 import messages from "@/lang/tripFaq.json";
 import useLocalization from "@/composables/useLocalization";
 import Editor from "@/components/Editor.vue";
+import Header from "@editorjs/header";
+import List from "@editorjs/list";
 import { useRoute, useRouter } from "vue-router";
 import { getTripFaqs, checkTripExists } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
@@ -210,6 +212,16 @@ onUnmounted(() => {
 function deleteFaq(index: number | string): void {
     faqs.value = faqs.value.filter((faq, __index) => __index !== index);
 }
+const editorTools = {
+  header: {
+    class: Header,
+    inlineToolbar: ["link"],
+  },
+  list: {
+    class: List,
+    inlineToolbar: true,
+  },
+};
 </script>
 <template>
     <div>
@@ -321,6 +333,7 @@ function deleteFaq(index: number | string): void {
                                                                         data,
                                                                     )
                                                             "
+                                                            :tools="editorTools"
                                                         />
                                                         <ValidationError
                                                             :errors="

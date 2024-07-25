@@ -17,20 +17,7 @@ interface PropsInterface {
 
 const props = withDefaults(defineProps<PropsInterface>(), {
   placeholder: "Type text or paste a link",
-  tools: {
-    header: {
-      class: Header,
-      inlineToolbar: ["link"],
-    },
-    list: {
-      class: List,
-      inlineToolbar: true,
-    },
-    Marker: {
-        class: Marker,
-        shortcut: "CMD+SHIFT+M",
-    },
-  },
+  tools: {},
   defaultBlock: 'paragraph',
   autofocus: false,
   galleryImageTool: false
@@ -46,6 +33,10 @@ onMounted(() => {
       inlineToolbar: true
     };
   }
+  props.tools["Marker"] = {
+    class: Marker,
+    shortcut: "CMD+SHIFT+M"
+  };
 });
 
 const notes = ref(props.note);

@@ -2,6 +2,8 @@
 import Button from "@/components/Button.vue";
 import DifficultyCreateModal from "@/components/Difficulty/CreateModal.vue";
 import Editor from "@/components/Editor.vue";
+import Header from "@editorjs/header";
+import List from "@editorjs/list";
 import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
 import SelectField from "@/components/SelectField.vue";
@@ -564,6 +566,17 @@ function updateAgeRange(count: string, index: number): void {
         generalTrip.value.age_range[index] = newValue;
     }
 }
+
+const editorTools = {
+  header: {
+    class: Header,
+    inlineToolbar: ["link"],
+  },
+  list: {
+    class: List,
+    inlineToolbar: true,
+  },
+};
 </script>
 
 <template>
@@ -1035,6 +1048,7 @@ function updateAgeRange(count: string, index: number): void {
                 :note="generalTrip.description"
                 class=""
                 @save-note="saveNote"
+                :tools="editorTools"
             />
         </div>
         <ValidationError :errors="validationErrors.description" />

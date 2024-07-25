@@ -17,6 +17,7 @@ import { getSeoData } from "@/services/seo";
 import { Image } from "@/services/gallery/types.ts";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import Editor from "@/components/Editor.vue";
 
 const toast = createToaster();
 const router = useRouter();
@@ -90,7 +91,7 @@ const createDestination = async () => {
         const form = new FormData();
         form.append("name", formData.value.name);
         form.append("slug", formData.value.slug);
-        form.append("description", formData.value.description ?? "");
+        form.append("description", JSON.stringify(formData.value.description));
         form.append("is_active", isDestinationDraft.value ? "0" : "1");
         form.append("parent_id", formData.value.parent_id ?? "");
         form.append("gallery_id", selectedImage.value?.id ?? "");
@@ -133,6 +134,10 @@ const removeSelectedImage = () => {
 
 const updateSlug = (slug) => {
     formData.value.slug = generateSlug(slug);
+};
+
+const saveNote = (note) => {
+  formData.value.description = note;
 };
 
 </script>
@@ -200,7 +205,12 @@ const updateSlug = (slug) => {
                                                 Description
                                             </label>
                                         </div>
-                                        <textarea v-model="formData.description" class="mt-1.5 w-full h-32 border mt-4 border-base-30 rounded-lg p-4 min-h-[164px]" placeholder="Add  description here..."></textarea>
+                                      <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
+                                        <Editor
+                                          :note="formData.description"
+                                          @save-note="saveNote"
+                                        />
+                                      </div>
                                     </div>
 
                                     <div class="border-b border-base-20"></div>
