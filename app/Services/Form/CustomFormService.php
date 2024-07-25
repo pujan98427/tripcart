@@ -63,7 +63,7 @@ class CustomFormService
                 }
                 $mappedData = CustomFormResource::collection([$form])->resolve();
                 $formData = view('custom-form.fields')->with('id',$form->id)->with('formData',$mappedData[0])->with('siteKey',$siteKey)->with('recaptchaVersion',$recaptchaVersion)->render();
-                return ['siteKey'=>$siteKey, 'recaptchaVersion'=>$recaptchaVersion, 'form'=>$formData];
+                return ['siteKey'=>$siteKey, 'recaptchaVersion'=>$recaptchaVersion, 'title'=>$form->title, 'form'=>$formData];
             }            
         } catch (\Exception $e) {
             DB::rollBack();
