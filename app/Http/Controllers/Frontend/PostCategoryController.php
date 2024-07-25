@@ -27,10 +27,12 @@ class PostCategoryController extends Controller
         $slug       = $request->route('slug');
         $parentSlug = $request->route('parentSlug');
         $category   = PostCategory::query()
+            ->with("parentPostCategory")
             ->whereSlug($slug)
             ->where('agency_id', $agency->id)
             ->first();
-        if (!$category) {
+
+        if (!$category || (($category->parentPostCategory->slug ?? null) !== $parentSlug)) {
             abort(404);
         }
         $category->description    = json_decode($category->description, true);
@@ -49,14 +51,9 @@ class PostCategoryController extends Controller
         ];
 
         if ($parentSlug) {
-            $parentCategory = PostCategory::query()
-                ->whereSlug($parentSlug)
-                ->where('agency_id', $agency->id)
-                ->first();
-
             $breadcrumbs[] = [
                 'url'   => route("category.index", ["slug" => $parentSlug]),
-                'label' => $parentCategory->title,
+                'label' => $category->parentPostCategory->title,
             ];
         }
         $breadcrumbs[] = [

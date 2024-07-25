@@ -87,7 +87,7 @@ class PostController extends Controller
         }
 
         if ($request->filled('previous_image_id')) {
-            GalleryService::removeGalleryAssociations($request->previous_image_id, $post->id, Post::class);
+            GalleryService::removeAllGalleryAssociations($post->id, Post::class);
         }
         if ($request->filled('gallery_id')) {
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $post->id, 'galleryable_type' => Post::class]);

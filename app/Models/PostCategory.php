@@ -18,7 +18,7 @@ class PostCategory extends Model
 
     public static function filteredPostCategoryList()
     {
-        $posts = $posts = PostCategory::query()
+        $posts = PostCategory::query()
             ->select(['id', 'title', 'slug', 'description', 'status', 'created_at', 'parent_id'])
             ->with(['galleries', 'parentPostCategory',
                 'childPostCategories' => function ($query) {
