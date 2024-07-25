@@ -558,14 +558,14 @@ function removeImage(block) {
                                             >Select Image</span
                                             >
                                             <span
+                                                v-if="block.options.image.show_tooltip"
                                                 class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                             >
                                                 <HelpToolSvg />
                                                 <ToolTip
                                                     class="max-w-[200px!important] !z-[99999]"
                                                     :centerMode="true"
-                                                >Recommended image size
-                                                    1920px x 750px</ToolTip
+                                                >{{block.options.image.tooltip}}</ToolTip
                                                 >
                                             </span>
                                         </span>
@@ -715,9 +715,23 @@ function removeImage(block) {
                                 class="px-6"
                                 v-if="block.type == 'description'"
                             >
-                                <label class="text-sm inline-block font-medium">
-                                    {{ block.text }}
-                                </label>
+                                <div class="inline-flex items-center gap-1">
+                                    <span
+                                        class="text-sm inline-block font-medium"
+                                    >{{ block.text }}
+                                    </span>
+                                    <span
+                                        v-if="block.show_tooltip"
+                                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                    >
+                                        <HelpToolSvg />
+                                        <ToolTip
+                                            class="max-w-[200px!important] !z-[99999]"
+                                            :centerMode="true"
+                                        >{{ block.tooltip }}</ToolTip
+                                        >
+                                    </span>
+                                </div>
                                 <fieldset class="mt-1.5">
                                     <textarea
                                         class="w-full border border-base-30 text-sm placeholder:text-base-40 rounded-lg shadow-1 py-2.5 px-4 resize-none min-h-[68px]"

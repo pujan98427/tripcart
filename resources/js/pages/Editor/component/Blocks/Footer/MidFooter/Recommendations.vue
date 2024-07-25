@@ -15,7 +15,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 </script>
 <template>
 
-        <div class="flex items-center gap-4 recommendations " v-if="props.recommendations">
+        <div class="flex items-center flex-wrap gap-4 recommendations " v-if="props.recommendations">
             <figure :class="props.imageSize" v-for="(recommendation, recommendationindex) in props.recommendations" :key="recommendationindex">
                 <a :href="recommendation[2].value?recommendation[2].value:'#'" target="_blank">
                     <img :src="recommendation[0].value?recommendation[0].value.path:null" :alt="recommendation[1].value">

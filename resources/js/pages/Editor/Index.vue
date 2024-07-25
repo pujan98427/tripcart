@@ -851,7 +851,7 @@ const settingToggler=(blockLayout,index)=>{
                             <transition name="slide-up" appear>
                                 <editor-selection
                                     v-if="
-                                        userBlockLayout.block_name !== 'Footer'
+                                        userBlockLayout.block_name !== 'Bottom Footer'
                                     "
                                     :block-layout-count="
                                         userBlockLayout.block_layout_count
