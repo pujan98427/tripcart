@@ -243,6 +243,8 @@
     @endphp
 
     @push("scripts")
+        <script src="https://www.google.com/recaptcha/api.js" defer></script>
+
         <script type="application/ld+json">
             {
                 "@context": "http://schema.org",
