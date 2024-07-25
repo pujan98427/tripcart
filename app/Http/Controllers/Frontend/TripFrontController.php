@@ -108,6 +108,7 @@ class TripFrontController extends Controller
                     $savedInfos = CustomTripInfo::where('agency_id', $agency->id)->whereStatus(true)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
                         return [
                             'name'        => $item->name,
+                            'slug'        => $item->slug,
                             'placeholder' => $item->placeholder,
                             'type'        => $item->type,
                             'tooltip'     => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
