@@ -168,6 +168,8 @@ function toggleTripInfoModal() {
 
 function closeModal() {
     document.body.classList.remove("overflow-hidden");
+    infoValidationErrors.value = [];
+    newInfo.value = {};
     newTripInfoModal.value = false;
 }
 
