@@ -22,7 +22,6 @@ class GlobalInfoRequest extends FormRequest
      */
     public function rules(): array
     {
-        $globalTripInfos = TripInfo::pluck('name')->toArray();
 
         return [
             'infos.*.name' => [
@@ -33,11 +32,14 @@ class GlobalInfoRequest extends FormRequest
             Rule::unique('custom_trip_infos')->where(function ($query) {
                     $query->whereNull('slug')->where('user_id', auth()->id());
                 }),
-            function ($attribute, $value, $fail) use ($globalTripInfos) {
-                if (in_array($value, $globalTripInfos)) {
-                    $fail('This info already exists');
+            function($attribute, $value, $fail){
+                static $requestedNames = [];
+                if(in_array($value, $requestedNames)){
+                    $fail('The name already exists.');
+                } else{
+                    array_push($requestedNames, $value);
                 }
-            }
+            },
             ],
         'infos.*.slug' => ['nullable', 'string', 'max:255', 'min:2'],
             'infos.*.icon' => ['nullable', 'string', 'max:255', 'min:1'],

@@ -5,7 +5,7 @@
     @if ($tripInfo['value'])
     <div class="flex gap-3 tripInfo-item flex-[1_0_30%]">
         <div class="text-[rgb(var(--base-color-60))]">
-            @if ($tripInfo['name']=='Difficulty')
+            @if ($tripInfo['slug']=='difficulty')
             @switch($tripInfo['icon'])
             @case('Easy')
             <x-svgs.EasyIcon />
@@ -30,13 +30,13 @@
             @if (is_array($tripInfo['value']))
             <span class="text-[rgb(var(--base-color-80))] block  mt-0.5 value">
                 @foreach ($tripInfo['value'] as $index=>$item)
-                @if ($tripInfo['name']=='Destination' || $tripInfo['name']=='Activities')
+                @if ($tripInfo['slug']=='destination' || $tripInfo['slug']=='activities')
                     <a class="hover:text-[rgb(var(--primary-color-100))] inline-block outline-none" href="{{ $tripInfo['link'][$index] }}">{{$item}}</a>
                 @else
                     {{ $item }}
                 @endif
                 @if (!$loop->last)
-                @if ($tripInfo['name']=='Age Range' || $tripInfo['name']=='Group Size')
+                @if ($tripInfo['slug']=='age-range' || $tripInfo['slug']=='group-size')
                 -
                 @else
                 ,
@@ -46,8 +46,8 @@
                
             </span>
             @else
-            <p class="text-[rgb(var(--base-color-80))]  mt-0.5 value {{$tripInfo['name']=='Difficulty' ? 'flex gap-1 items-center' : ''}}">{{$tripInfo['value']}}
-                  @if ($tripInfo['name']=='Difficulty' && $tripInfo['tooltip'])
+            <p class="text-[rgb(var(--base-color-80))]  mt-0.5 value {{$tripInfo['slug']=='difficulty' ? 'flex gap-1 items-center' : ''}}">{{$tripInfo['value']}}
+                  @if ($tripInfo['slug']=='difficulty' && $tripInfo['tooltip'])
                 <span class="cursor-pointer text-[rgb(var(--base-color-50))] group relative">
                     <x-svgs.TooltipSvg />
                     <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2  w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5  text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))]  text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">

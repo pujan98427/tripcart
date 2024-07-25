@@ -99,6 +99,7 @@ class TripFrontController extends Controller
                 $savedInfos = UserTripInfo::with("infoable")->where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
                     return [
                         'name'        => $item->infoable->name,
+                        'slug'        => $item->infoable->slug,
                         'placeholder' => $item->infoable->placeholder,
                         'type'        => $item->infoable->type,
                         'tooltip'     => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
