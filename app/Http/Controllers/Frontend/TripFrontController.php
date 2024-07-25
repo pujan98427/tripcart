@@ -123,13 +123,14 @@ class TripFrontController extends Controller
                     });
                 }
                 $trip = (new TripResource($trip))->resolve();
-                $inquiryFormInfo = [];
-                if($inquiryForm = TripInquiryForm::filterByAgency()->first()){
-                    $inquiryFormInfo['button_label'] = $inquiryForm->button_label;
-                    $cusomForm = $this->formService->showClient($inquiryForm->custom_form_id);
-                    if($cusomForm){
-                        $inquiryFormInfo = $inquiryFormInfo + $cusomForm;
+                $inquiryFormInfo = [];    
+                if ($inquiryForm = TripInquiryForm::filterByAgency()->first()) {
+                    $customForm = $this->formService->showClient($inquiryForm->custom_form_id);                    
+                    if ($customForm) {
+                        $inquiryFormInfo = $customForm;
                     }
+                    
+                    $inquiryFormInfo['button_label'] = $inquiryForm->button_label;
                 }
                 return view('frontend.trip_detail', [
                     'seo'                    => $seo,

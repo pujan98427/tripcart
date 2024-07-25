@@ -62,8 +62,8 @@ class CustomFormService
                     $recaptchaVersion = $feature->is_reCaptcha_enabled ? json_decode($feature->reCaptcha_version)->value : null;
                 }
                 $mappedData = CustomFormResource::collection([$form])->resolve();
-                $formData = view('custom-form.fields')->with('id',$form->id)->with('formData',$mappedData[0])->render();
-                return ['siteKey'=>$siteKey,'recaptchaVersion'=>$recaptchaVersion,'form'=>$formData];
+                $formData = view('custom-form.fields')->with('id',$form->id)->with('formData',$mappedData[0])->with('siteKey',$siteKey)->with('recaptchaVersion',$recaptchaVersion)->render();
+                return ['siteKey'=>$siteKey, 'recaptchaVersion'=>$recaptchaVersion, 'form'=>$formData];
             }            
         } catch (\Exception $e) {
             DB::rollBack();
