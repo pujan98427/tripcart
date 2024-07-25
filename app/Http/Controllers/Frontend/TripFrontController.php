@@ -128,7 +128,7 @@ class TripFrontController extends Controller
                     $inquiryFormInfo['button_label'] = $inquiryForm->button_label;
                     $cusomForm = $this->formService->showClient($inquiryForm->custom_form_id);
                     if($cusomForm){
-                        $inquiryFormInfo['form'] = $cusomForm;
+                        $inquiryFormInfo = $inquiryFormInfo + $cusomForm;
                     }
                 }
                 return view('frontend.trip_detail', [

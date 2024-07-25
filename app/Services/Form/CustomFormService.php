@@ -54,8 +54,16 @@ class CustomFormService
         try {
             $form = CustomForm::with('fields')->find($id);
             if ($form) {
+                $siteKey          = null;
+                $recaptchaVersion = null;
+                $feature          = Feature::where('agency_id', agency('id'))->first();
+                if ($feature){
+                    $siteKey          = $feature->is_reCaptcha_enabled ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
+                    $recaptchaVersion = $feature->is_reCaptcha_enabled ? json_decode($feature->reCaptcha_version)->value : null;
+                }
                 $mappedData = CustomFormResource::collection([$form])->resolve();
-                return view('custom-form.fields')->with('id',$form->id)->with('formData',$mappedData[0])->render();
+                $formData = view('custom-form.fields')->with('id',$form->id)->with('formData',$mappedData[0])->render();
+                return ['siteKey'=>$siteKey,'recaptchaVersion'=>$recaptchaVersion,'form'=>$formData];
             }            
         } catch (\Exception $e) {
             DB::rollBack();
