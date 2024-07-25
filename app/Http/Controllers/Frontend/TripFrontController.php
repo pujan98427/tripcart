@@ -10,7 +10,9 @@ use App\Models\BlogPage;
 use App\Models\CustomTripInfo;
 use App\Models\Trip;
 use App\Models\TripHighlight;
+use App\Models\TripInquiryForm;
 use App\Models\UserTripInfo;
+use App\Services\Form\CustomFormService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -19,6 +21,10 @@ class TripFrontController extends Controller
 {
     use AgencyHomePage;
 
+    public function __construct(private readonly CustomFormService $formService)
+    {
+
+    }
     public function tripDetail(Request $request, $slug)
     {
         $trip_url = explode('/', $request->path())[0];
@@ -118,7 +124,15 @@ class TripFrontController extends Controller
                     });
                 }
                 $trip = (new TripResource($trip))->resolve();
-
+                $inquiryFormInfo = [];    
+                if ($inquiryForm = TripInquiryForm::filterByAgency()->first()) {
+                    $customForm = $this->formService->showClient($inquiryForm->custom_form_id);                    
+                    if ($customForm) {
+                        $inquiryFormInfo = $customForm;
+                    }
+                    
+                    $inquiryFormInfo['button_label'] = optional($inquiryForm)->button_label;
+                }
                 return view('frontend.trip_detail', [
                     'seo'                    => $seo,
                     'faq_schemas'            => $faq_schemas,
@@ -146,7 +160,8 @@ class TripFrontController extends Controller
                     'currency'               => $currency,
                     'highlight'              => $highlight,
                     'navigations'            => $agency->navigationMenuProvider(),
-                    "seoMataHeaders"         => $seoMataHeaders
+                    "seoMataHeaders"         => $seoMataHeaders,
+                    "inquiryFormInfo"         => $inquiryFormInfo,
                 ]);
             } else {
                 abort(404);

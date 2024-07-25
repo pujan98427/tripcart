@@ -3,7 +3,9 @@
 namespace App\Services;
 
 use App\Enums\PaymentGatewayType;
+use App\Mail\CustomForm;
 use App\Models\BlogPage;
+use App\Models\CustomForm as ModelsCustomForm;
 use App\Models\GatewayMethodConset;
 use App\Models\Payment;
 use App\Models\PaymentGateway;
@@ -23,6 +25,7 @@ class InitialResourceCreatorService
         static::createDifficultyLevel($user, $agency);
         static::createDefaultEmailTemplate($user, $agency);
         static::createDefaultPaymentGateway($agency);
+        static::createInquiryForm($agency);
     }
 
     /*
@@ -270,6 +273,51 @@ class InitialResourceCreatorService
                     'terms_condition_page_id' => $pageId,
                 ]
             );
+        }
+    }
+    public static function createInquiryForm($agency): void
+    {
+        $inquiryForm = ModelsCustomForm::updateOrCreate(
+            [
+                'agency_id' => $agency->id,
+                'slug' => 'inquiry-form',
+            ],
+            [
+                'title' => 'Inquiry Form',
+                'is_active' => true,
+            ]
+        );
+        if ($inquiryForm) {
+            $inquiryForm->Fields()->createMany([
+                [
+                    'label' => 'Name',
+                    'slug' => 'name',
+                    'type' => 'text',
+                    'is_required' => true,
+                    'is_active' => true,
+                ],
+                [
+                    'label' => 'Email',
+                    'slug' => 'email',
+                    'type' => 'email',
+                    'is_required' => true,
+                    'is_active' => true,
+                ],
+                [
+                    'label' => 'Subject',
+                    'slug' => 'subject',
+                    'type' => 'text',
+                    'is_required' => true,
+                    'is_active' => true,
+                ],
+                [
+                    'label' => 'Message',
+                    'slug' => 'message',
+                    'type' => 'textarea',
+                    'is_required' => true,
+                    'is_active' => true,
+                ],
+            ]);
         }
     }
 }

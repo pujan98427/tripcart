@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Travel;
 use App\Enums\UserType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Travel\AgencyStoreRequest;
+use App\Http\Resources\InquiryFormResource;
 use App\Jobs\ProcessTripPriceCategoryJob;
 use App\Models\Agency;
 use App\Models\BlogPage;
+use App\Models\CustomForm;
 use App\Models\Seo;
 use App\Models\TravelCategory;
 use App\Notifications\CustomDomainRequestMail;
@@ -20,6 +22,7 @@ use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Cache;
 use App\Models\TripHighlight;
+use App\Models\TripInquiryForm;
 use App\Services\InitialResourceCreatorService;
 use Exception;
 use Illuminate\Support\Facades\DB;
@@ -215,6 +218,14 @@ class AgencyController extends Controller
         $highlight = TripHighlight::where('agency_id', $agency->id)->first();
         return ApiResponse::successObject($highlight, 'Tour highlight fetched successfully');
     }
+    
+    public function getInquiryForm()
+    {
+        $inquiryForm = TripInquiryForm::with("CustomForm")->where('agency_id', userAgency('id'))->first();
+        $inquiryForm = $inquiryForm?InquiryFormResource::collection([$inquiryForm])->resolve()[0]:null;
+        $customForms = CustomForm::select('title','slug')->where(['agency_id'=> userAgency('id'), 'is_active'=>true])->get();
+        return ApiResponse::successObject(['inquiryForm'=>$inquiryForm, 'customForms'=>$customForms], 'Tour inquiry form fetched successfully');
+    }
 
     public function storeTripHighlight(Request $request): JsonResponse
     {
@@ -225,7 +236,6 @@ class AgencyController extends Controller
             /*
              * Auth user Agency
              */
-            $authUser = auth()->user();
             $agency = userAgency();
 
             $highlight = TripHighlight::where('agency_id', $agency->id)->first();
@@ -236,11 +246,25 @@ class AgencyController extends Controller
             $highlight->description = $request->description;
             $highlight->save();
 
+            $inquiryForm=[];
+            if($request->has('inquiryForm') && $customForm = CustomForm::where(['agency_id'=> $agency->id, 'slug'=>$request->inquiryForm['slug']])->first()){
+                $inquiryForm = TripInquiryForm::updateOrCreate(
+                    ['agency_id'=> $agency->id],
+                    ['custom_form_id'=> $customForm->id, 'button_label'=> $request->button_label??'Inquire Now']
+                );
+            }
             /*
              * Cache the trip highlight
              */
-            $activity_cache_name = "trip_highlight_" . slug($agency->title);
+            $agency_slug = slug($agency->title);
+            $activity_cache_name = "trip_highlight_$agency_slug";
             Cache::put($activity_cache_name, $highlight);
+            $inquiry_form_cache_name = "trip_inquiry_form_$agency_slug";
+            if($inquiryForm){
+                Cache::put($inquiry_form_cache_name, $inquiryForm);
+            }else{
+                Cache::forget($inquiry_form_cache_name);
+            }
 
             return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
         } catch (\Exception $e) {
