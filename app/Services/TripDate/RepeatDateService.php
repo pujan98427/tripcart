@@ -6,6 +6,7 @@ use App\Enums\DateRepeatInEnum;
 use App\Models\Agency;
 use App\Models\TripDate;
 use App\Models\TripDatePrice;
+use App\Models\TripPriceCategory;
 use App\Services\RRule\Recurrence;
 use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
@@ -26,6 +27,8 @@ class RepeatDateService
     public static int $defaultPriceCategoryId = 0;
 
     public static array $datePrice = [];
+
+    public static array $dateGroupDiscounts = [];
 
     public static string $tripSlug = '';
 
@@ -54,6 +57,7 @@ class RepeatDateService
             ],
             'end' => static::endDateGenerator(clone $startingDate),
             'price' => static::$datePrice,
+            'datePriceDiscount' => static::$dateGroupDiscounts,
             'available' => $availability,
             'booking' => static::checkoutURIUsingStatic(
                 static::useStaticAgencyHomePage(static::$agency),
@@ -155,6 +159,31 @@ class RepeatDateService
             ->where('trip_price_category_id', static::$defaultPriceCategoryId)
             ->first();
 
+        // Getting the trip date with prices and group discounts
+        $tripDate = TripDate::where('id',$tripPrice->trip_date_id)->with(['prices' => fn ($query) => $query->with('groupDiscounts')])->first();
+
+        // Getting the default price category
+        $priceCategory = TripPriceCategory::where('agency_id', agency('id'))->where('is_default', 1)->first();
+
+        // Added the date group discounts in a single variable
+        $groupDiscounts = $tripDate->prices->flatMap(function ($price) use ($priceCategory) {
+            $groupDiscountData = [];
+            if ($price->trip_price_category_id == $priceCategory->id) {
+                foreach($price->groupDiscounts as $discount){
+                    $tempData = [
+                        'id' => $discount->discountable_id,
+                        'min_person' => $discount->min_person,
+                        'max_person' => $discount->max_person,
+                        'price' => $discount->price,
+                    ];
+                    $groupDiscountData[] = $tempData;
+                }
+            }
+            return $groupDiscountData;
+        })->toArray();
+
+        // now implement where its, needed
+        static::$dateGroupDiscounts = $groupDiscounts;
         $sellingPrice = (int)$tripPrice->selling_price;
         $crossedPrice = (int)$tripPrice->crossed_price;
 
