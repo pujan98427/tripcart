@@ -45,7 +45,7 @@ class CustomFormService
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error($e->getMessage());
-            return ApiResponse::error([], 'An error occurred while fetching form data.');
+            return ApiResponse::error([], 'An error occurred while fetching form data.',Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
 
