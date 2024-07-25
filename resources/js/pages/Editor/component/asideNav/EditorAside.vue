@@ -49,6 +49,8 @@ const repeatorImage = ref(false);
 const repeatorIndex = ref(0);
 const builderStore = useBuilderStore();
 const showColorPicker = ref(false);
+const initialSiteEmailAlter = ref(false);
+const initialSitePhoneAlter = ref(false);
 
 const defaultColors = [
     "#96c7fd",
@@ -432,6 +434,21 @@ const updateScrollToTopSettings = (colorSetting) =>{
 
 function removeImage(block) {
     block.options.image.value = null;
+}
+
+function checkAndUpdateContact(formValue,formField){
+    if(builderStore.activeTab.block_type=="header"){
+        const blockLength = builderStore.userBlockLayouts.length;
+        if (formField=='site_email' && (builderStore.userBlockLayouts[blockLength-2].layout_settings[4].features[1][1].value=='email@company.com' || initialSiteEmailAlter.value)) {
+            initialSiteEmailAlter.value = true;
+            builderStore.userBlockLayouts[blockLength-2].layout_settings[4].features[1][1].value = formValue;
+            builderStore.userBlockLayouts[blockLength-2].layout_settings[4].features[1][2].value = 'mailto:'+formValue;
+        }else if(formField=='site_phone' && (builderStore.userBlockLayouts[blockLength-2].layout_settings[4].features[0][1].value=='(+12) 123 456 7890' || initialSitePhoneAlter.value)){
+            initialSitePhoneAlter.value = true;
+            builderStore.userBlockLayouts[blockLength-2].layout_settings[4].features[0][1].value = formValue;
+            builderStore.userBlockLayouts[blockLength-2].layout_settings[4].features[0][2].value = 'tel:'+formValue;
+        }
+    }
 }
 </script>
 
@@ -1709,6 +1726,7 @@ function removeImage(block) {
                                                     v-model="field.value"
                                                     placeholder="Enter text here"
                                                     type="text"
+                                                    @change="checkAndUpdateContact(field.value,field.name)"
                                                     :name="field.name"
                                                 />
                                             </fieldset>
