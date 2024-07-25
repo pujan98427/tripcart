@@ -23,7 +23,7 @@
                         @endif
                         <livewire:footer.recommendations
                             :recommendations="$layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1]?$layout_settings[11]->fields[1]->features:null"
-                            :imageSize="'basis-[130px] mt-10'"
+                            :imageSize="'max-w-[130px] mt-10'"
                             :classes="'justify-center tablet-md:gap-20 flex-wrap'"
                         />
                     </div>
@@ -107,7 +107,7 @@
                                 @endif
                                 <livewire:footer.affiliations
                                     :affiliations="$layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1]?$layout_settings[10]->fields[1]->features:null"
-                                    :imageSize="'max-w-[28px]'"
+                                    :imageSize="'max-w-[110px]'"
                                     class="flex-1"
                                 />
                             </div>

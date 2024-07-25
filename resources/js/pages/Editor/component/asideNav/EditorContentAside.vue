@@ -4,10 +4,10 @@ import {
     BodySvg,
     DeleteSvg,
     DragSvg,
-    SettingSvg,
 } from "../../helpers/editorAsideSvgImporter";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 import draggable from "vuedraggable";
+import ChevronRightSvg from "@/svgs/ChevronRightSvg.vue";
 import ListLoader from "@/components/ListLoader.vue";
 
 const builderStore = useBuilderStore();
@@ -31,9 +31,6 @@ const deleteHandler = (index, id) => {
 <template>
     <div class="flex items-center justify-between text-sm px-6">
         <span class="font-semibold"> Content </span>
-        <span class="text-base-50">
-            <SettingSvg class="hover:text-primary-100" />
-        </span>
     </div>
     <transition-group
         name="slide-up"
@@ -101,7 +98,7 @@ const deleteHandler = (index, id) => {
                             :href="`#userBlockLayout-${index}`"
                             @click="settingClick(blockLayout)"
                         >
-                            <SettingSvg class="hover:text-primary-100" />
+                            <ChevronRightSvg class="hover:text-primary-100" />
                         </a>
                     </span>
                 </li>
@@ -121,7 +118,7 @@ const deleteHandler = (index, id) => {
             <span
                 class="text-base-50 group-hover:text-base-100 inline-flex items-center gap-2"
             >
-                <SettingSvg class="hover:text-primary-100" />
+                <ChevronRightSvg class="hover:text-primary-100" />
             </span>
         </li>
     </transition-group>

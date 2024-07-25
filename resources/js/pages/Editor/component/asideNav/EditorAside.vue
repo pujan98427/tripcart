@@ -49,6 +49,8 @@ const repeatorImage = ref(false);
 const repeatorIndex = ref(0);
 const builderStore = useBuilderStore();
 const showColorPicker = ref(false);
+const initialSiteEmailAlter = ref(false);
+const initialSitePhoneAlter = ref(false);
 
 const defaultColors = [
     "#96c7fd",
@@ -433,6 +435,21 @@ const updateScrollToTopSettings = (colorSetting) =>{
 function removeImage(block) {
     block.options.image.value = null;
 }
+
+function checkAndUpdateContact(formValue,formField){
+    if(builderStore.activeTab.block_type=="header"){
+        const blockLength = builderStore.userBlockLayouts.length;
+        if (formField=='site_email' && (builderStore.userBlockLayouts[blockLength-2].layout_settings[4].features[1][1].value=='email@company.com' || initialSiteEmailAlter.value)) {
+            initialSiteEmailAlter.value = true;
+            builderStore.userBlockLayouts[blockLength-2].layout_settings[4].features[1][1].value = formValue;
+            builderStore.userBlockLayouts[blockLength-2].layout_settings[4].features[1][2].value = 'mailto:'+formValue;
+        }else if(formField=='site_phone' && (builderStore.userBlockLayouts[blockLength-2].layout_settings[4].features[0][1].value=='(+12) 123 456 7890' || initialSitePhoneAlter.value)){
+            initialSitePhoneAlter.value = true;
+            builderStore.userBlockLayouts[blockLength-2].layout_settings[4].features[0][1].value = formValue;
+            builderStore.userBlockLayouts[blockLength-2].layout_settings[4].features[0][2].value = 'tel:'+formValue;
+        }
+    }
+}
 </script>
 
 <template>
@@ -558,14 +575,14 @@ function removeImage(block) {
                                             >Select Image</span
                                             >
                                             <span
+                                                v-if="block.options.image.show_tooltip"
                                                 class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                             >
                                                 <HelpToolSvg />
                                                 <ToolTip
                                                     class="max-w-[200px!important] !z-[99999]"
                                                     :centerMode="true"
-                                                >Recommended image size
-                                                    1920px x 750px</ToolTip
+                                                >{{block.options.image.tooltip}}</ToolTip
                                                 >
                                             </span>
                                         </span>
@@ -715,9 +732,23 @@ function removeImage(block) {
                                 class="px-6"
                                 v-if="block.type == 'description'"
                             >
-                                <label class="text-sm inline-block font-medium">
-                                    {{ block.text }}
-                                </label>
+                                <div class="inline-flex items-center gap-1">
+                                    <span
+                                        class="text-sm inline-block font-medium"
+                                    >{{ block.text }}
+                                    </span>
+                                    <span
+                                        v-if="block.show_tooltip"
+                                        class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                    >
+                                        <HelpToolSvg />
+                                        <ToolTip
+                                            class="max-w-[200px!important] !z-[99999]"
+                                            :centerMode="true"
+                                        >{{ block.tooltip }}</ToolTip
+                                        >
+                                    </span>
+                                </div>
                                 <fieldset class="mt-1.5">
                                     <textarea
                                         class="w-full border border-base-30 text-sm placeholder:text-base-40 rounded-lg shadow-1 py-2.5 px-4 resize-none min-h-[68px]"
@@ -1695,6 +1726,7 @@ function removeImage(block) {
                                                     v-model="field.value"
                                                     placeholder="Enter text here"
                                                     type="text"
+                                                    @change="checkAndUpdateContact(field.value,field.name)"
                                                     :name="field.name"
                                                 />
                                             </fieldset>
@@ -1926,7 +1958,7 @@ function removeImage(block) {
                 <SeoSettingAside @toggleSeoModal="toggleSeoModal"/>
             </div>
             <div v-if="builderStore.showPageSettingTab">
-                <div class="pt-6">
+                <div class="">
                     <EditorHeaderAside />
                 </div>
                 <div class="border-b border-base-30"></div>
@@ -1934,7 +1966,7 @@ function removeImage(block) {
                     <EditorContentAside />
                 </div>
                 <div class="border-b border-base-30"></div>
-                <div class="pt-6">
+                <div class="">
                     <EditorFooterAside />
                 </div>
             </div>

@@ -1,6 +1,6 @@
 <div>
     @if ($affiliations)
-        <div class="flex items-center gap-4 affiliations">
+        <div class="flex items-center flex-wrap gap-4 affiliations">
             @foreach ($affiliations as $affiliation)
                 <figure class="{{ $imageSize }}">
                     <a class="inline-block" href="{{ $affiliation[2]->value?$affiliation[2]->value:'#' }}" target="_blank"  aria-label="{{ $affiliation[1]->value }}">
