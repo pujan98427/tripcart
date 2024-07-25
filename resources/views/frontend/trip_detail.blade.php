@@ -218,9 +218,7 @@
                 <div class=" w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]" >
                     <div class="bg-white relative rounded-2xl p-8 min-h-[440px]"
                         >
-                        <h3 class="text-xl" >
-                        Inquery Form
-                        </h3>
+                        <h3 class="text-xl" > Inquery Form </h3>
                         <button class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]" 
                         x-on:click="modal = !modal"  >
                             <x-svgs.CrossSvg />
