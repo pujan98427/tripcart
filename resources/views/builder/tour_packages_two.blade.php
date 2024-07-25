@@ -16,12 +16,12 @@
         class=" bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-8 md:py-24 relative"
     >
         @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
-            <h2 class="text-center text-6xl section-title">
+            <h2 class="text-center text-tc_5xl section-title">
                 {{ $layout_settings[0]->value }}
             </h2>
         @endif
         @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-            <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description">
+            <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description">
                 {{ $layout_settings[1]->value }}
             </p>
         @endif
