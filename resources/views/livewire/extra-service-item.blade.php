@@ -23,7 +23,9 @@
                 @endif --}}
                 <div class="flex flex-wrap gap-6 group relative">
                     <figure class="addon-image max-w-[120px]">
-                        <img class="rounded-2xl" src="https://images.unsplash.com/photo-1614350292382-c448d0110dfa" alt="addon image">
+                        @if ($this->item->defaultImage)
+                            <img class="rounded-2xl" src="{{$this->item->defaultImage}}" alt="addon image">
+                        @endif
                     </figure>
                     <div class="flex-1">
                         @if(count($extra_service_items) > 1)
@@ -37,7 +39,7 @@
                         <p class="mt-2 text-sm addon-description line-clamp-2 leading-[1.73] ">{{ $this->item->description }}
                             {{-- <x-tooltip>{{ $this->item->description }}</x-tooltip> --}}
                         </p>
-                        <button class="underline-offset-4 text-tc_sm mt-4 font-medium hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">Read More</button>
+                        <button class="underline-offset-4 text-tc_sm mt-3 font-medium hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90">Read More</button>
 
                     </div>
                 </div>

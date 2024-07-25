@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreBookingRequest;
+use App\Http\Resources\Frontend\ExtraServiceResource;
 use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\ExtraService;
@@ -66,7 +67,7 @@ class CheckoutController extends Controller
 
         if(count($tripExtraServiceIds) > 0){
             $extraServices = ExtraService::query()
-                ->with('extra_service_items')
+                ->with('extra_service_items','extra_service_items.defaultImage')
                 ->where('agency_id', $agency->id)
                 ->has('extra_service_items', '>', '0')
                 ->where('status',1)
