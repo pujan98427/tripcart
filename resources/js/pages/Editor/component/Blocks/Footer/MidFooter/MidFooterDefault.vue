@@ -95,13 +95,15 @@ watch( props, () => {
                                     :src="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value ?props.layout_settings[1].options.image.value.path:null"
                                 />
                             </a>
-                            <a href="#" class="inline-block no-underline max-w-[var(--logoMaxWidth)]" v-if="builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[0] && builderStore.userBlockLayouts[0].layout_settings[0].options && builderStore.userBlockLayouts[0].layout_settings[0].options.image && builderStore.userBlockLayouts[0].layout_settings[0].options.image.value">
-                                <img
-                                    alt=" Logo"
-                                    class="mx-auto "
-                                    :src="builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[0] && builderStore.userBlockLayouts[0].layout_settings[0].options && builderStore.userBlockLayouts[0].layout_settings[0].options.image && builderStore.userBlockLayouts[0].layout_settings[0].options.image.value ?builderStore.userBlockLayouts[0].layout_settings[0].options.image.value.path:null"
-                                />
-                            </a>
+                            <template v-else>
+                                <a href="#" class="inline-block no-underline max-w-[var(--logoMaxWidth)]" v-if="builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[0] && builderStore.userBlockLayouts[0].layout_settings[0].options && builderStore.userBlockLayouts[0].layout_settings[0].options.image && builderStore.userBlockLayouts[0].layout_settings[0].options.image.value">
+                                    <img
+                                        alt=" Logo"
+                                        class="mx-auto "
+                                        :src="builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[0] && builderStore.userBlockLayouts[0].layout_settings[0].options && builderStore.userBlockLayouts[0].layout_settings[0].options.image && builderStore.userBlockLayouts[0].layout_settings[0].options.image.value ?builderStore.userBlockLayouts[0].layout_settings[0].options.image.value.path:null"
+                                    />
+                                </a>
+                            </template>
                         </figure>
                         <p class="mt-2 logo-description" v-if="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value">{{ props.layout_settings[3].value }}</p>
 

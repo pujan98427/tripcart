@@ -20,7 +20,7 @@ import {
     UploadSvg,
 } from "../../helpers/editorAsideSvgImporter";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
-import { useAuthStore } from "@/store/useAuthStore.ts";
+import { useAuthStore } from "@/store/useAuthStore";
 import Slider from "@vueform/slider";
 import "@vueform/slider/themes/default.css";
 import Input from "@/components/Input.vue";
