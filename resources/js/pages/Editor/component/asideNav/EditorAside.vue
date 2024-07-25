@@ -187,6 +187,8 @@ const collapseSetting = () => {
     builderStore.openSettingTab = false;
     builderStore.settingTitle = "";
     builderStore.settings = "";
+     emits("scrollAside")
+  
 };
 
 const emitAfterClickOutside = (event) => {
@@ -414,6 +416,7 @@ const emits = defineEmits([
     "updateScrollToTopSettings",
     "openImageGallery",
     "toggleSeoModal",
+    "scrollAside"
 ]);
 
 const updateColorSettings = (colorSetting) =>{

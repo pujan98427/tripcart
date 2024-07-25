@@ -27,7 +27,7 @@ onMounted(() => {
 </script>
 
 <template>
-    <router-view v-if="!loading" />
+    <router-view  v-if="!loading"/>
     <Preloader v-else/>
 </template>
 <style lang="scss" scoped>

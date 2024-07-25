@@ -4,9 +4,13 @@ import routes from "./routes";
 const router = createRouter({
     history: createWebHistory(),
     routes,
-    scrollBehavior() {
-        return { x: 0, y: 0 };
-    },
+    scrollBehavior(to, from, savedPosition) {
+        if (savedPosition) {
+            return savedPosition;
+        }  else {
+            return { top: 0 };
+        }
+    }
 });
 
 router.beforeEach(async (to, from, next) => {
@@ -20,5 +24,6 @@ router.beforeEach(async (to, from, next) => {
     }
     next();
 });
+
 
 export default router;
