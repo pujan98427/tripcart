@@ -63,7 +63,7 @@ module.exports = {
                 tc_sm: ["0.89em", "1.75"],//16
                 tc_base: ["1em", "1.75"],//18
                 tc_xl: ["1.12em", "1.6"],// 20
-                "tc_lg": ["clamp(1.111rem, 1vw + 0.75rem, 1.222rem), 1.223em)", "1.2"],// 22
+                "tc_lg": ["clamp(1.12rem, 1vw + 0.75rem,  1.223em)", "1.2"],// 22
                 "tc_2xl": ["clamp(1.222rem, 1vw + 0.75rem, 1.333rem)", "1.2"],//24
                 "tc_3xl": ["clamp(1.333rem, 1vw + 1rem, 1.556rem)", "1.21"],//28
                 "tc_4xl": ["clamp(1.556rem, 1vw + 1.25rem, 1.778rem)", "1.21"],//32
