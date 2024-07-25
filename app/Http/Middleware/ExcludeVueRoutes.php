@@ -18,19 +18,21 @@ class ExcludeVueRoutes
     public function handle(Request $request, Closure $next): Response
     {
         $path = $request->path();
-        $routeFiles = [
-            'resources/js/router/routes.js',
-            'resources/js/router/accountRoutes.js',
-            'resources/js/router/tripRoutes.js',
-        ];
+        $routerDir = base_path('resources/js/router');
+        $routeFiles = File::allFiles($routerDir);
         $vueRoutes = [];
 
         foreach ($routeFiles as $file) {
-            $fileContent = File::get(base_path($file));
+            $filePath = $file->getRealPath();
+            $fileContent = File::get($filePath);
             preg_match_all('/path: ["\']([^"\']+)["\']/', $fileContent, $matches);
             $routes = array_map(function ($route) {
                 return ltrim($route, '/');
             }, $matches[1]);
+            // Filter out routes containing ":"
+            $routes = array_filter($routes, function ($route) {
+                return strpos($route, ':') === false;
+            });
             $vueRoutes = array_merge($vueRoutes, $routes);
         }
         if (in_array($path, $vueRoutes)) {
@@ -39,6 +41,7 @@ class ExcludeVueRoutes
             }
             return Redirect::to('/');
         }
+
         return $next($request);
     }
 }
