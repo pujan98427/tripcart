@@ -28,19 +28,24 @@
         <div class="">
             <strong class="text-[rgb(var(--base-color-100))]  text-sm title">{{$tripInfo['name']}}</strong>
             @if (is_array($tripInfo['value']))
-            <span class="text-[rgb(var(--base-color-80))] block  mt-0.5 value">
+            <span class="text-[rgb(var(--base-color-80))] flex flex-wrap mt-0.5 value">
                 @foreach ($tripInfo['value'] as $index=>$item)
                 @if ($tripInfo['slug']=='destination' || $tripInfo['slug']=='activities')
                     <a class="hover:text-[rgb(var(--primary-color-100))] inline-block outline-none" href="{{ $tripInfo['link'][$index] }}">{{$item}}</a>
                 @else
+                <span class="inline-block">
                     {{ $item }}
+                </span>
                 @endif
                 @if (!$loop->last)
                 @if ($tripInfo['slug']=='age-range' || $tripInfo['slug']=='group-size')
                 -
                 @else
-                ,
+                ,&nbsp;
                 @endif
+                @endif
+                @if($loop->last && $tripInfo['name']=='Age Range')
+                &nbsp;years
                 @endif
                 @endforeach
                
