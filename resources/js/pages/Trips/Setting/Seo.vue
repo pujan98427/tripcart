@@ -33,9 +33,6 @@ interface seoDataInterface {
     is_breadcrumb_enabled: boolean;
     breadcrumb_separator: string;
     homepage_label: string;
-    is_trip_schema_enabled: boolean;
-    is_post_schema_enabled: boolean;
-    is_faq_schema_enabled: boolean;
 }
 
 interface validationErrorInterface {
@@ -48,9 +45,6 @@ interface validationErrorInterface {
     is_breadcrumb_enabled: Array<string>;
     breadcrumb_separator: Array<string>;
     homepage_label: Array<string>;
-    is_trip_schema_enabled: Array<string>;
-    is_post_schema_enabled: Array<string>;
-    is_faq_schema_enabled: Array<string>;
 }
 
 const seoData = ref<seoDataInterface>({
@@ -63,9 +57,6 @@ const seoData = ref<seoDataInterface>({
     is_breadcrumb_enabled: true,
     breadcrumb_separator: "",
     homepage_label: "",
-    is_trip_schema_enabled: true,
-    is_post_schema_enabled: true,
-    is_faq_schema_enabled: true,
 });
 
 const validationErrors = ref<validationErrorInterface>({
@@ -78,9 +69,6 @@ const validationErrors = ref<validationErrorInterface>({
     is_breadcrumb_enabled: [],
     breadcrumb_separator: [],
     homepage_label: [],
-    is_trip_schema_enabled: [],
-    is_post_schema_enabled: [],
-    is_faq_schema_enabled: [],
 });
 
 const fetchSeo = async (): void => {
@@ -552,76 +540,6 @@ const finalUrl = computed<string>(() => {
                                     </div>
                                 </div>
                             </div>
-                            <div class="border-t border-base-20"></div>
-                            <div class="">
-                                <h3 class="text-base-90">Schema Settings</h3>
-                                <p class="text-base-70 text-sm mt-2">
-                                    Structured data markup, ensuring rich and
-                                    informative snippets in search results for
-                                    improved user engagement.
-                                </p>
-                            </div>
-
-                            <!--    field -->
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
-                                <div
-                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                >
-                                    <label
-                                        for="enable_breadcrumb"
-                                        class="text-sm font-semibold text-base-100"
-                                    >
-                                        Enable Tour Schema</label
-                                    >
-                                  
-                                </div>
-                                <div class="flex-1">
-                                    <SwitchToggle
-                                        v-model="seoData.is_trip_schema_enabled"
-                                    />
-                                </div>
-                            </div>
-
-                            <!--    field -->
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
-                                <div
-                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                >
-                                    <label
-                                        for="enable_breadcrumb"
-                                        class="text-sm font-semibold text-base-100"
-                                    >
-                                        Enable Post Schema</label
-                                    >
-                                   
-                                </div>
-                                <div class="flex-1">
-                                    <SwitchToggle
-                                        v-model="seoData.is_post_schema_enabled"
-                                    />
-                                </div>
-                            </div>
-
-                            <!--    field -->
-                            <div class="flex flex-col tablet-md:flex-row gap-4">
-                                <div
-                                    class="basis-[248px] inline-flex items-center gap-1.5"
-                                >
-                                    <label
-                                        for="enable_breadcrumb"
-                                        class="text-sm font-semibold text-base-100"
-                                    >
-                                        Enable FAQ's Schema</label
-                                    >
-                                    
-                                </div>
-                                <div class="flex-1">
-                                    <SwitchToggle
-                                        v-model="seoData.is_faq_schema_enabled"
-                                    />
-                                </div>
-                            </div>
-
                             <div class="border-t border-base-20 pb-2"></div>
 
                             <Button type="submit" classes="py-[11px] px-6 ">
