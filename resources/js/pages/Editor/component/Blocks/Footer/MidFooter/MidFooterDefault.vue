@@ -67,6 +67,8 @@ const styles = reactive<Styles>({
 
 watch( props, () => {
     styles.footerMenuFontSize = props.style_settings && props.style_settings[2] && props.style_settings[2].options?props.style_settings[2].options['menu'].value+'px':'16px';
+    styles.backgroundColor = props.style_settings && props.style_settings[0] && props.style_settings[0].value ? hexToRgb(props.style_settings[0].value) : "rgb(16,31,55)";
+    styles.textColor = props.style_settings && props.style_settings[1] && props.style_settings[1].value ? hexToRgb(props.style_settings[1].value) : "rgb(255,255,255)";
 });
 </script>
 <template>
@@ -153,7 +155,7 @@ watch( props, () => {
             <div class=" container-1320 mx-auto ">
                 <div class="flex gap-7 item-center justify-between flex-wrap tablet-md:flex-nowrap">
                     <!-- //recommended -->
-                    <div class="space-y-6 md:max-w-[429px]">
+                    <div class="space-y-6 md:flex-1">
                         <label for="" class="text-2xl font-semibold" v-if="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]">{{ props.layout_settings[11].fields[0].value?props.layout_settings[11].fields[0].value+':':null }}</label>
                         <Recommendations 
                             :recommendation_label="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]?props.layout_settings[11].fields[0].value:null"
@@ -162,12 +164,12 @@ watch( props, () => {
                         />
                     </div>
                      <!-- Affiliated With: -->
-                     <div class="space-y-6 md:max-w-[223px]">
+                     <div class="space-y-6 md:flex-1">
                         <label for="" class="text-2xl font-semibold" v-if="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]">{{ props.layout_settings[10].fields[0].value?props.layout_settings[10].fields[0].value+':':null }}</label>
                         <Affiliations 
                             
                             :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
-                            :imageSize="'max-w-[28px]'"
+                            :imageSize="''"
                         />
                     </div>
                     <!-- Follow Us: -->

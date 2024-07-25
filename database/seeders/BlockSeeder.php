@@ -334,6 +334,8 @@ class BlockSeeder extends Seeder
                             "name"=>"footer_copyright",
                             "value"=>'Copyright © 2015-{current_year}',
                             "classes"=>'border-b my-4',
+                            "show_tooltip"=>true,
+                            "tooltip"=>"Use {current_year} to automatically display the current year",
                         ],
                         [
                             "type"=>"switch_toggle",

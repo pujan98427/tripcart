@@ -224,4 +224,8 @@ class Agency extends Model
         return $this->hasOne(EmailSequenceGlobal::class);
     }
 
+    public function countryDetails():BelongsTo
+    {
+        return $this->belongsTo(Country::class, 'country_id');
+    }
 }
