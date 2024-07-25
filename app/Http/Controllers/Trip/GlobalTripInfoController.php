@@ -71,12 +71,11 @@ class GlobalTripInfoController extends Controller
             ->first();
 
         if ($customTripInfo) {
+            $customTripInfo->delete();
             if ($customTripInfo->tripinfo) {
-                return ApiResponse::error([], 'Cannot delete because TripInfo exists.', Response::HTTP_UNPROCESSABLE_ENTITY);
-            } else {
-                $customTripInfo->delete();
-                return ApiResponse::created('Deleted successfully', Response::HTTP_OK);
+                $customTripInfo->tripinfo->delete();
             }
+            return ApiResponse::created('Deleted successfully', Response::HTTP_OK);
         }
 
         return ApiResponse::error([], 'Info Not Found', Response::HTTP_NOT_FOUND);
