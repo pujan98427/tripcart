@@ -104,7 +104,7 @@
         </x-button>
     @endif
     @if($inquiryFormInfo)
-    <x-button type="button"  outline="true"   class="py-3 inquire-btn w-full px-4 mt-4 lg:uppercase capitalize">
+    <x-button type="button"  x-on:click="modal = !modal"  outline="true" class="py-3 inquire-btn w-full px-4 mt-4 lg:uppercase capitalize">
         {{$inquiryFormInfo['button_label']??'Inquire Now'}}
     </x-button>
     @endif
@@ -112,12 +112,12 @@
 @if(!blank($highlight))
 @push("scripts")
     <script>
-        {{--        push to window.editors if window.editors is defined and is array--}}
-            window.editors = window.editors || [];
-            window.editors.push({
-                editorId: "editorJsBookingWidget{{$index}}",
-                blocksId: "blocksBookingWidget{{$index}}"
-            });
+        
+        window.editors = window.editors || [];
+        window.editors.push({
+            editorId: "editorJsBookingWidget{{$index}}",
+            blocksId: "blocksBookingWidget{{$index}}"
+        });        
     </script>
 @endpush
 @endif
