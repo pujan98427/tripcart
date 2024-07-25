@@ -176,8 +176,8 @@ const previewImages = () => {
                                     </div>
                                 </div>
                                 <p class="text-sm text-gray-500 font-semibold flex-1 mt-2">
-                                    <span v-if="canceledIndex.includes(index)" class="text-red-500">Canceled</span>
-                                    <span v-else-if="uploadErrors[index]" class="text-red-500">{{ uploadErrors[index] }}</span>
+<!--                                    <span v-if="canceledIndex.includes(index)" class="text-red-500">Canceled</span>-->
+                                    <span v-if="uploadErrors[index]" class="text-red-500">{{ uploadErrors[index] }}</span>
                                     <span v-else class="inline-flex">{{ progressArray[index] ?? 0 }}% done</span>
                                 </p>
                             </div>

@@ -15,7 +15,7 @@ class SeoController extends Controller
 {
     public function index()
     {
-        $seo = Seo::select(['id', 'trip', 'destination', 'activity', 'post_category', 'post', 'blog_page', 'is_breadcrumb_enabled', 'breadcrumb_separator', 'homepage_label', 'is_trip_schema_enabled', 'is_post_schema_enabled', 'is_faq_schema_enabled'])
+        $seo = Seo::select(['id', 'trip', 'destination', 'activity', 'post_category', 'post', 'blog_page', 'is_breadcrumb_enabled', 'breadcrumb_separator', 'homepage_label'])
             ->where("agency_id", userAgency('id'))
             ->first();
         if ($seo) {
@@ -44,9 +44,6 @@ class SeoController extends Controller
             'is_breadcrumb_enabled'  => $request->is_breadcrumb_enabled ? 1 : 0,
             'breadcrumb_separator'   => $request->breadcrumb_separator,
             'homepage_label'         => $request->homepage_label,
-            'is_trip_schema_enabled' => $request->is_trip_schema_enabled ? 1 : 0,
-            'is_post_schema_enabled' => $request->is_post_schema_enabled ? 1 : 0,
-            'is_faq_schema_enabled'  => $request->is_faq_schema_enabled ? 1 : 0,
         ]);
 
         $domain = auth()->user()->agency->domain;

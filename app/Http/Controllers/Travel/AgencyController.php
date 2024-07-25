@@ -13,6 +13,7 @@ use App\Models\CustomForm;
 use App\Models\Seo;
 use App\Models\TravelCategory;
 use App\Notifications\CustomDomainRequestMail;
+use App\Services\CloudFlare;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use App\Response\ApiResponse;
@@ -60,12 +61,12 @@ class AgencyController extends Controller
                 'domain' => $domain,
                 'currency' => '$' // saving currency as USD in default
             ]);
-            
+
             // add agencyId to user
             $authUser->agency_id = $agency->id;
             $authUser->save();
             InitialResourceCreatorService::initialResourceCreate($authUser,$agency);
-            
+
             // Adding default price categories
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {
                 ProcessTripPriceCategoryJob::dispatch($authUser->id, $agency->id);
@@ -157,6 +158,14 @@ class AgencyController extends Controller
                         $request->custom_domain
                     )
                 );
+        }
+
+        /*
+         * Add DNS record to Cloudflare
+         */
+        if (!blank($request->custom_domain)){
+            $cloudFlare = new CloudFlare();
+            $cloudFlare->addDnsRecord($request->custom_domain, config('travel-sass.server_ip'), 'A');
         }
 
         Cache::forget($agency->domain . '__default_navigation');

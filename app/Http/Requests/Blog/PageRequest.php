@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests\Blog;
 
+use App\Models\BlogPage;
 use App\Rules\UniqueSlug;
 use Illuminate\Foundation\Http\FormRequest;
 
@@ -30,7 +31,15 @@ class PageRequest extends FormRequest
             'published'   => ['required', 'boolean'],
             'description' => ['nullable', 'string'],
             'gallery_id'  => ['nullable'],
-            'parent_id'   => ['nullable'],
+            'parent_id'   => ['nullable', function ($attr, $val, $fail) {
+                $page = BlogPage::find($val);
+                if (!$page) {
+                    $fail('Parent page not found');
+                }
+                if (!is_null($page->parent_id)) {
+                    $fail('Parent page cannot have parent');
+                }
+            }],
         ];
     }
 
