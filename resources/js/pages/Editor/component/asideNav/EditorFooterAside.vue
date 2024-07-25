@@ -15,7 +15,7 @@ const settingClick = (block) => {
         <div class="flex items-center justify-between text-sm px-6">
             <span class="font-semibold"> Footer </span>
         </div>
-        <ul class="space-y-2 px-4 py-6">
+        <ul class=" px-4 py-6">
             <ListLoader  v-if="builderStore.loader" :single="true" />
             <template  v-for="(blockLayout,index) in builderStore.userBlockLayouts" v-else :key="blockLayout.id">
                 <li

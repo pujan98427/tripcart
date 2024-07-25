@@ -1940,7 +1940,7 @@ function removeImage(block) {
                 <SeoSettingAside @toggleSeoModal="toggleSeoModal"/>
             </div>
             <div v-if="builderStore.showPageSettingTab">
-                <div class="pt-6">
+                <div class="">
                     <EditorHeaderAside />
                 </div>
                 <div class="border-b border-base-30"></div>
@@ -1948,7 +1948,7 @@ function removeImage(block) {
                     <EditorContentAside />
                 </div>
                 <div class="border-b border-base-30"></div>
-                <div class="pt-6">
+                <div class="">
                     <EditorFooterAside />
                 </div>
             </div>
