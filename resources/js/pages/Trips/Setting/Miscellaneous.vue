@@ -5,15 +5,20 @@ import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Button from "@/components/Button.vue";
 import Editor from "@/components/Editor.vue";
-import { getTourHighlight, saveTourHighlight } from "@/services/trip";
+import { getTourHighlight, saveTourHighlight, getInquiryForm } from "@/services/trip";
 import List from "@editorjs/list";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { OutputData } from "@editorjs/editorjs";
+import VSelect from "vue-select";
+import "vue-select/dist/vue-select.css";
+
 
 const toast = createToaster();
 const submitting = ref(false);
 const description = ref<OutputData>(null);
 const loadEditor = ref(false);
+const customForms = ref([]);
+const inquiryForm = ref({});
 
 async function getTripHighlight() {
     try {
@@ -26,12 +31,25 @@ async function getTripHighlight() {
         toast.error("Error submitting form");
     }
 }
+async function fetchInquiryForm() {
+    try {
+        const response = await getInquiryForm();
+        if (response) {
+            console.log(response.data.data);            
+            customForms.value = response.data.data?.customForms;
+            loadEditor.value = true;
+        }
+    } catch (e) {
+        toast.error("Error submitting form");
+    }
+}
 
 async function submitForm() {
     try {
         submitting.value = true;
         const response = await saveTourHighlight({
-            description: description.value
+            description: description.value,
+            inquiryForm: inquiryForm.value,
         });
         if (response) {
             toast.success(response.data.message);
@@ -49,6 +67,7 @@ async function updateValue(value) {
 
 onBeforeMount(async() => {
     await getTripHighlight();
+    await fetchInquiryForm();
 });
 </script>
 
@@ -82,8 +101,27 @@ onBeforeMount(async() => {
                             </div>
                         </div>
 
+                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                            <div class="basis-[248px]">
+                                <label class="text-sm font-semibold text-base-100 block" for="email_address">
+                                    Inquiry Form
+                                </label>
+                            </div>
+                            <div v-if="loadEditor" class="relative z-[100] w-full">
+                                <v-select
+                                    v-model="inquiryForm"
+                                    :options="customForms"
+                                    label="title"
+                                    class="w-full  text-sm"
+                                    placeholder="Select Filter"
+                                >
+                                    <template #no-options>
+                                        <span></span>
+                                    </template>
+                                </v-select>
+                            </div>
+                        </div>
                         <div class="border-t border-base-30 pb-2"></div>
-
                         <Button type="submit" classes="py-[11px] px-6 ">
                             <spinner-svg1 v-if="submitting" class="inline-block mr-2 mb-1"/>Save
                         </Button>
