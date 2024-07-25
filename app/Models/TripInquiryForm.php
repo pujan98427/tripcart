@@ -9,4 +9,9 @@ class TripInquiryForm extends Model
 {
     use HasFactory;
     protected $fillable = ['agency_id', 'custom_form_id', 'button_label'];
+
+    public function CustomForm()
+    {
+        return $this->belongsTo(CustomForm::class);
+    }
 }

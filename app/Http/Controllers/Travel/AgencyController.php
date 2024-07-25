@@ -5,6 +5,7 @@ namespace App\Http\Controllers\Travel;
 use App\Enums\UserType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Travel\AgencyStoreRequest;
+use App\Http\Resources\InquiryFormResource;
 use App\Jobs\ProcessTripPriceCategoryJob;
 use App\Models\Agency;
 use App\Models\BlogPage;
@@ -211,8 +212,10 @@ class AgencyController extends Controller
     
     public function getInquiryForm()
     {
+        $inquiryForm = TripInquiryForm::with("CustomForm")->where('agency_id', userAgency('id'))->first();
+        $inquiryForm = $inquiryForm?InquiryFormResource::collection([$inquiryForm])->resolve()[0]:null;
         $customForms = CustomForm::select('title','slug')->where(['agency_id'=> userAgency('id'), 'is_active'=>true])->get();
-        return ApiResponse::successObject(['customForms'=>$customForms], 'Tour inquiry form fetched successfully');
+        return ApiResponse::successObject(['inquiryForm'=>$inquiryForm, 'customForms'=>$customForms], 'Tour inquiry form fetched successfully');
     }
 
     public function storeTripHighlight(Request $request): JsonResponse

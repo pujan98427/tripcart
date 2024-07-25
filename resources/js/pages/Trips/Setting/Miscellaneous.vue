@@ -37,6 +37,12 @@ async function fetchInquiryForm() {
         if (response) {
             console.log(response.data.data);            
             customForms.value = response.data.data?.customForms;
+            if(response.data.data?.inquiryForm){
+                inquiryForm.value = {
+                    title: response.data.data?.inquiryForm.title,
+                    slug: response.data.data?.inquiryForm.slug,
+                };
+            }
             loadEditor.value = true;
         }
     } catch (e) {
