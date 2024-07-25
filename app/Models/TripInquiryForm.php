@@ -14,4 +14,9 @@ class TripInquiryForm extends Model
     {
         return $this->belongsTo(CustomForm::class);
     }
+
+    public function scopeFilterByAgency($query)
+    {
+        return $query->where('agency_id', agency('id'));     
+    }
 }

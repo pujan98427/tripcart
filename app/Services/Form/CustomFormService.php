@@ -48,6 +48,21 @@ class CustomFormService
             return ApiResponse::error([], 'An error occurred while fetching form data.',Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
+    
+    public function showClient($id)
+    {
+        try {
+            $form = CustomForm::with('fields')->find($id);
+            if ($form) {
+                $mappedData = CustomFormResource::collection([$form])->resolve();
+                return view('custom-form.fields')->with('id',$form->id)->with('formData',$mappedData[0])->render();
+            }            
+        } catch (\Exception $e) {
+            DB::rollBack();
+            Log::error($e->getMessage());
+            return ApiResponse::error([], 'An error occurred while fetching form data.',Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
+    }
 
     public function store(array $data): JsonResponse
     {

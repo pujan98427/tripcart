@@ -103,9 +103,11 @@
             Choose your date
         </x-button>
     @endif
-    {{-- <x-button type="button"  outline="true"   class="py-3 inquire-btn w-full px-4 mt-4 lg:uppercase capitalize">
-        Inquire Now
-    </x-button> --}}
+    @if($inquiryFormInfo)
+    <x-button type="button"  outline="true"   class="py-3 inquire-btn w-full px-4 mt-4 lg:uppercase capitalize">
+        {{$inquiryFormInfo['button_label']??'Inquire Now'}}
+    </x-button>
+    @endif
 </div>
 @if(!blank($highlight))
 @push("scripts")

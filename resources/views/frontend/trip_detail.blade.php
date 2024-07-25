@@ -37,6 +37,7 @@
                                 :pricing="$pricing"
                                 :currency="$currency"
                                 :highlight="$highlight"
+                                :inquiryFormInfo="$inquiryFormInfo"
                                 :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
                                 :index="1"
                             />
@@ -175,6 +176,7 @@
                             :pricing="$pricing"
                             :currency="$currency"
                             :highlight="$highlight"
+                            :inquiryFormInfo="$inquiryFormInfo"
                             :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
                             :index="2"
                         />
