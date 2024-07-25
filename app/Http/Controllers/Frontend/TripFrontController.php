@@ -131,7 +131,7 @@ class TripFrontController extends Controller
                         $inquiryFormInfo = $customForm;
                     }
                     
-                    $inquiryFormInfo['button_label'] = $inquiryForm->button_label;
+                    $inquiryFormInfo['button_label'] = optional($inquiryForm)->button_label;
                 }
                 return view('frontend.trip_detail', [
                     'seo'                    => $seo,
