@@ -186,9 +186,16 @@
             </div>
         </div>
     @if($inquiryFormInfo)    
-        <div class="fixed z-[99999] top-0 left-0 bottom-0 right-0"  x-cloak x-init="modal" x-show="modal">
+        <div class="fixed z-[99999] top-0 left-0 bottom-0 right-0"
+        x-transition:enter="transition ease-out duration-100"
+        x-transition:enter-start="transform opacity-0 scale-95"
+        x-transition:enter-end="transform opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-75"
+        x-transition:leave-start="transform opacity-100 scale-100"
+        x-transition:leave-end="transform opacity-0 scale-95"
+        x-cloak x-init="modal" x-show="modal">
             <div class="flex justify-center relative z-1 items-center h-full w-full p-4">
-                <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-300 ease-in-out h-full"
+                <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
                             x-on:click="modal = !modal"></div>
 
                 <div class=" w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]" >
@@ -199,6 +206,10 @@
                         x-on:click="modal = !modal"  >
                             <x-svgs.CrossSvg />
                         </button>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-6">
+
+                        </div>
+                        
                         {!! $inquiryFormInfo['form'] !!}
                     </div>
                 </div>

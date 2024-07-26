@@ -18,7 +18,7 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::group(['middleware' => ['domain-validator', 'redirection']], function () {
+Route::group(['middleware' => ['add-trailing-slash', 'domain-validator', 'redirection']], function () {
     Route::get('/', [PageController::class, 'index'])->name('agency.home');
     Route::get('/sitemap.xml', [PageController::class, 'sitemap'])->name('agency.sitemap');
     Route::get('/blog', [PostController::class, 'blog'])->name('agency.blog');

@@ -4,7 +4,7 @@
     <input type="hidden" name="custom_form_id"
            value="{{ $customFormFields->first()?$customFormFields->first()->id:null }}" />
     <div class="flex gap-4">
-        <div class="flex-1 px-6 py-4 space-y-6">
+        <div class="flex-1  py-4 space-y-6">
             @foreach($customFormFields as $field)
                 <div>
                     <div class="">

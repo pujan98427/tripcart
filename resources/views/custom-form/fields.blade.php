@@ -2,7 +2,7 @@
     @csrf
     <input type="hidden" name="custom_form_id" value="{{ $id }}" />
     <div class="flex gap-4">
-        <div class="flex-1 px-6 py-4 space-y-6">
+        <div class="flex-1   space-y-6">
             @foreach ($formData["form_fields"] as $field)
                 <div>
                     <div class="">

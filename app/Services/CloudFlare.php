@@ -60,7 +60,12 @@ class CloudFlare
 
         if (!$zoneId) return false;
 
-        return $this->addDnsToZone($zoneId, $content);
+        $dns =  $this->addDnsToZone($zoneId, $content);
+        $zone = $domainZoneResponse ? $domainZoneResponse : $zoneResponse->result;
+        return [
+            'zone' => $zone,
+            'dns' => $dns
+        ];
     }
 
     public function getZoneByDomainName($domain)

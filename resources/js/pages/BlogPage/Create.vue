@@ -15,7 +15,7 @@ import TableLoader from "@/components/TableLoader.vue";
 import { useSeoStore } from "@/store/seo.store.ts";
 import Api from "@/services/Api.ts";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
-import NewPostEditor from "@/components/NewPostEditor.vue";
+import PageEditor from "@/components/PageEditor.vue";
 import { useAccountStore } from "@/store/account.store.ts";
 import Modal from "@/components/Modal.vue";
 import RadioToggle from "@/components/RadioToggle.vue";
@@ -414,7 +414,7 @@ function fileSelected(file) {
     </div>
 
     <div v-else class="bg-white min-h-full">
-        <select-file ref="pageCover" title="Select Image" @file-selected="selectThisImage" />
+        <select-file ref="pageCover" title="Select Image" @file-selected="selectThisImage" class="!z-[9999999]"/>
         <Header
             @image-selected="fileSelected"
             :selectedImage="selectedImage"
@@ -506,7 +506,7 @@ function fileSelected(file) {
             <p class="text-base-50 mt-6 font-medium"><strong>{{ authStore.user.name }}</strong> published
               this on <strong>{{ formData.published_on }}.</strong></p>
             <div class="py-14">
-              <NewPostEditor
+              <PageEditor
                 v-if="loaded"
                 :note="formData.description"
                 :customForm="true"
@@ -516,7 +516,6 @@ function fileSelected(file) {
                 @showCustomFormModal="addForm"
               />
             </div>
-
 
           </div>
         </div>
