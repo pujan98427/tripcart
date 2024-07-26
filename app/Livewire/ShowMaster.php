@@ -32,7 +32,7 @@ class ShowMaster extends Component
     // Typography setting variables
 
     public $bodyFontFamily = "Inter, sans-serif";
-    public $bodyTextSize = '16px';
+    public $bodyTextSize = '18px';
     public $headingFontFamily = "Inter, sans-serif";
     public $h1Size = '56px';
     public $h2Size = '48px';
@@ -59,7 +59,7 @@ class ShowMaster extends Component
         $buttonSetting = $globalSetting ? json_decode($globalSetting->button_setting) : null;
         $colorSetting = $globalSetting ? json_decode($globalSetting->color_setting) : null;
         $scrollToTopSetting = $globalSetting ? json_decode($globalSetting->scroll_to_top_setting) : null;
-        $this->bodyTextSize = $globalSetting && $typographySetting && $typographySetting->base_font && $typographySetting->base_font->font_size? $typographySetting->base_font->font_size->value . $typographySetting->base_font->font_size->unit : '16px';
+        $this->bodyTextSize = $globalSetting && $typographySetting && $typographySetting->base_font && $typographySetting->base_font->font_size? $typographySetting->base_font->font_size->value . $typographySetting->base_font->font_size->unit : '18px';
         $this->bodyFontFamily = $globalSetting && $typographySetting && $typographySetting->base_font && $typographySetting->base_font->font_family ? $typographySetting->base_font->font_family->value : 'Inter, sans-serif';
         $this->headingFontFamily = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->font_family ? $typographySetting->heading_font->font_family->value : 'Inter, sans-serif';
         $this->h1Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h1 ? $typographySetting->heading_font->heading_type->h1->font_size->value . $typographySetting->heading_font->font->unit : '56px';

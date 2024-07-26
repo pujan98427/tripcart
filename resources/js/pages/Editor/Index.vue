@@ -384,7 +384,7 @@ const styles = reactive<Styles>({
                 type: "",
                 text: "",
                 unit: "px",
-                value: 16,
+                value: 18,
             },
         },
         heading_font: {
@@ -578,7 +578,7 @@ watch(globalSettings, (newData) => {
                 ?.value ?? "Inter, sans-serif";
         styles.typographySetting.base_font.font_size.value =
             globalSettings?.typography_setting?.base_font?.font_size
-                ?.value ?? 16;
+                ?.value ?? 18;
         styles.typographySetting.base_font.font_size.unit =
             globalSettings?.typography_setting?.base_font?.font_size
                 ?.unit ?? "px";
