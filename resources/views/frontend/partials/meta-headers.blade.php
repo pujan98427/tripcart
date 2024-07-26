@@ -13,7 +13,10 @@
         $robots .= issetVal($seoMataHeaders, "no_snippet") == true ? "nosnippet" : "";
         $robots = rtrim($robots, ", ");
     } else {
-        $robots = "index, follow";
+        $robots = "follow, index";
+    }
+    if($robots=='index' || $robots=='noindex'){
+        $robots = "follow, $robots";
     }
     // SEO meta tags
     $type = issetVal($seoMataHeaders["type"] ?? "");
