@@ -17,7 +17,7 @@
                 </svg>
             </span>
             <h2 class="text-6xl mt-6">Payment Canceled!</h2>
-            <p class="text-lg mt-2">{{ $message }}</p>
+            <p class="  mt-2">{{ $message }}</p>
 
             @if (isset($checkout))
                 <a href="{{ $checkout }}"

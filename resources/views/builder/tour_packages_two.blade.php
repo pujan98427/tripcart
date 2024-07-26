@@ -64,7 +64,7 @@
                                 :showMore="false"
                                 :key="'destinations-' . $trip->destinations" />
                         </div>
-                        <h3 class="text-xl mt-2 tour-title">
+                        <h3 class="text-tc_lg mt-2 tour-title">
                             <a class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
                             >{{ $trip->name }}</a
                             >
@@ -75,7 +75,7 @@
                             >
                                 @if ($trip->duration_value_day)
                                     <li
-                                        class="inline-flex items-center flex-nowrap">
+                                        class="inline-flex text-tc_sm items-center flex-nowrap">
                                         <span
                                             class="inline-flex items-center gap-2 duration"
                                         >
@@ -117,7 +117,7 @@
                                 @endif
                                 @if($trip->defaultPrice)
                                     <li
-                                        class="inline-flex items-center flex-nowrap">
+                                        class="inline-flex text-tc_sm items-center flex-nowrap">
                                         <span
                                             class="inline-flex items-center gap-2 total-pax"
                                         >
@@ -145,7 +145,7 @@
                                 @endif
                                 @if ($trip->difficultyLevel)
                                     <li
-                                        class="inline-flex items-center flex-nowrap">
+                                        class="inline-flex text-tc_sm items-center flex-nowrap">
                                         <span
                                             class="inline-flex items-center gap-2 difficulty-level"
                                         >

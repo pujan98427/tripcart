@@ -113,7 +113,7 @@
                                     @if ($trip->duration_value_day)
                                         <li class="inline-flex items-center flex-nowrap">
                                             <span
-                                                class="inline-flex items-center gap-2 text-lg"
+                                                class="inline-flex items-center gap-2  "
                                             >
                                                 <span class="icon">
                                                     <svg
@@ -133,7 +133,7 @@
                                                 </span>
                                                 <span class="duration">
                                                     <span
-                                                        class="text-[rgba(var(--base-color-50),1)] text-tc_xxs block"
+                                                        class="text-[rgba(var(--base-color-50),1)] text-tc_xs block"
                                                     >
                                                         Duration
                                                     </span>
@@ -145,7 +145,7 @@
                                     @if ($trip->difficultyLevel)
                                         <li class="inline-flex items-center flex-nowrap">
                                             <span
-                                                class="inline-flex items-center gap-2 text-lg"
+                                                class="inline-flex items-center gap-2  "
                                             >
                                                 <span class="icon">
                                                     <svg
@@ -165,7 +165,7 @@
                                                 </span>
                                                 <span class="difficulty-level">
                                                     <span
-                                                        class="text-[rgba(var(--base-color-50),1)] text-tc_xxs block"
+                                                        class="text-[rgba(var(--base-color-50),1)] text-tc_xs block"
                                                     >
                                                         Grade
                                                     </span>

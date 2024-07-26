@@ -3,7 +3,7 @@
 ])
 
 
-<div class="space-y-4 ">
+<div class=" ">
     @if ($content !== "" && $content !== '""' && $content !== null && $content !=='null')
         @php
             if (gettype($content) === 'object') {

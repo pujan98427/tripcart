@@ -3,7 +3,7 @@
         class="flex justify-between items-center gap-4 cursor-pointer accordion-title"
         @click="open = !open"
     >
-        <h3 class="text-xl font-medium text-base-90">{{ $title }}</h3>
+        <h3 class="text-tc_lg font-medium text-base-90">{{ $title }}</h3>
         <span
             class="text-[rgb(var(--base-color-50))] transition-all duration-300 ease-in-out"
             :class="{ 'rotate-0': open, 'rotate-180': !open }"

@@ -9,7 +9,7 @@
         @endif
         @foreach ($travellers as $traveller_index=>$traveller)
             <div class="space-y-4 md:space-y-6">
-                <h4 class="text-2xl inline-flex items-center gap-4">
+                <h4 class="text-tc_xl inline-flex items-center gap-4">
                     Traveller {{ $loop->iteration }}
                         <span>
                     @if($loop->index === 0)
@@ -25,7 +25,7 @@
                     <label class="font-semibold ">Full Name <span class="text-alert-red">*</span></label>
                     <div class="flex gap-4 items-center mt-3">
                         <select
-                                class=" max-w-[120px] sass-ui text-sm border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl"
+                                class=" max-w-[120px] sass-ui text-tc_xs border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl"
                                 name="person[{{ $loop->index }}][honorific]" form="checkout-form" />
                         <option value=''>Title</option>
                         <option {{ isset($oldData['person'][$loop->index]['honorific']) && $oldData['person'][$loop->index]['honorific'] == 'Mr.' ? 'selected' : '' }}>Mr.</option>
@@ -36,12 +36,12 @@
                                name="person[{{ $loop->index }}][firstName]"
                                form="checkout-form"
                                value="{{ $oldData['person'][$loop->index]['firstName'] ?? '' }}"
-                               class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-sm pl-4" />
+                               class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_xs pl-4" />
                         <input placeholder="Last Name" type="text"
                                name="person[{{ $loop->index }}][lastName]"
                                form="checkout-form"
                                value="{{ $oldData['person'][$loop->index]['lastName'] ?? '' }}"
-                               class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-sm pl-4" />
+                               class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_xs pl-4" />
                     </div>
                     @if($errors)
                         @foreach($errors as $error)
@@ -64,7 +64,7 @@
                                    name="person[{{ $loop->index }}][email]"
                                    form="checkout-form"
                                    value="{{ $oldData['person'][$loop->index]['email'] ?? '' }}"
-                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
+                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_xs text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                             @if ($errors)
                                 @foreach($errors as $error)
                                     @if (str_contains($error, "person.$traveller_index.email"))
@@ -79,7 +79,7 @@
                                    name="person[{{ $loop->index }}][phone]"
                                    form="checkout-form"
                                    value="{{ $oldData['person'][$loop->index]['phone'] ?? '' }}"
-                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
+                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_xs text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                             @if ($errors)
                                 @foreach($errors as $error)
                                     @if (str_contains($error, "person.$traveller_index.phone"))
@@ -99,18 +99,18 @@
                                    form="checkout-form"
                                    max="31"
                                    value="{{ $oldData['person'][$loop->index]['dob_day'] ?? '' }}"
-                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
+                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_xs text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                             <input placeholder="MM" type="number"
                                    name="person[{{ $loop->index }}][dob_month]"
                                    form="checkout-form"
                                    max="12"
                                    value="{{ $oldData['person'][$loop->index]['dob_month'] ?? '' }}"
-                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
+                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_xs text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                             <input placeholder="YYYY" type="number"
                                    name="person[{{ $loop->index }}][dob_year]"
                                    form="checkout-form"
                                    value="{{ $oldData['person'][$loop->index]['dob_year'] ?? '' }}"
-                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
+                                   class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_xs text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                         </div>
                         @if ($errors)
                             @foreach($errors as $error)
@@ -128,7 +128,7 @@
                     <div class="space-y-3 flex-1">
                         <label class="font-semibold ">Nationality <span class="text-alert-red">*</span></label>
 
-                        <select class=" sass-ui text-sm border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl"
+                        <select class=" sass-ui text-tc_xs border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl"
                                 name='person[{{ $loop->index }}][nationality]' form="checkout-form">
                             <option value=''>Select Nationality</option>
                             @foreach($_nationalities as $nationality)

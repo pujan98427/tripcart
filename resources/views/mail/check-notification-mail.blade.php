@@ -78,14 +78,14 @@
             max-width: 470px;
         }
 
-        .text-xs {
+        .text-tc_xxs {
             font-size: 0.75em
                 /* 12px */
             ;
             line-height: 1.5;
         }
 
-        .text-sm {
+        .text-tc_xs {
             font-size: 0.875em
                 /* 14px */
             ;
@@ -150,7 +150,7 @@
 
                                             </header>
 
-                                            <div class="p-8 text-sm bg-white border-base-30 rounded-lg mt-4 space-y-4">
+                                            <div class="p-8 text-tc_xs bg-white border-base-30 rounded-lg mt-4 space-y-4">
                                                 <p>Dear Admin,</p>
                                                 <p>
                                                     A new tour booking has been made on your website. The booking
@@ -159,7 +159,7 @@
                                                 <p>Please <a href="" class="text-primary-100">click here</a> to view the
                                                     booking details on your dashboard.</p>
                                             </div>
-                                            <footer class=" text-xs max-w-[470px] mx-auto [rgb(var(--base-color-80))] mt-4 text-center">
+                                            <footer class=" text-tc_xxs max-w-[470px] mx-auto [rgb(var(--base-color-80))] mt-4 text-center">
                                                 <p class="text-center">
                                                     This is an automated email. You are receiving this email because you
                                                     booked a tour on our website.

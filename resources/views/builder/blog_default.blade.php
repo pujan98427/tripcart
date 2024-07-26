@@ -10,7 +10,7 @@
         </h2>
     @endif
     @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-        <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description">{{ $layout_settings[1]->value }}</p>
+        <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description">{{ $layout_settings[1]->value }}</p>
     @endif
     <div class="container-1320 mx-auto  mt-8 md:mt-14">
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px]">
@@ -35,16 +35,16 @@
                         <div class="flex items-center flex-wrap gap-2 category-list">
                           
                                 @foreach ($post->postCategories as $category)
-                                    <a href="{{ route("category.index", ["slug" => $category->slug]) }}/" class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" aria-label="link">
+                                    <a href="{{ route("category.index", ["slug" => $category->slug]) }}/" class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" aria-label="link">
                                         {{ $category->title }}
                                     </a>
                                 @endforeach
                            
                         </div>
-                        <h2 class="text-xl mt-4 blog-title">
+                        <h2 class="text-tc_lg mt-4 blog-title">
                             <a href="{{ route("page.show", ["slug" => $post->slug]) }}/" class="hover:text-[rgb(var(--primary-color-100))]">{{ $post->title }}</a>
                         </h2>
-                        <p class="mt-2 text-lg blog-description">
+                        <p class="mt-2   blog-description">
                             {{ $post->short_description }}
                         </p>
                         @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)

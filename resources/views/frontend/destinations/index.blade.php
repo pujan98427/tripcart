@@ -97,7 +97,7 @@
         <div
             class="w-[min(calc(100%_-_32px),_873px)] mx-auto pt-8 pb-16 md:pt-14 md:pb-24"
         >
-            <h1 class="text-48 text-center page-title">
+            <h1 class="text-tc_6xl text-center page-title">
                 {{ $page_title ?? "Destinations" }}
             </h1>
             @if ($page_description)
@@ -153,7 +153,7 @@
                                 class="group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out"
                             >
                                 <h2
-                                    class="text-2xl text-[rgb(var(--white-color))] dest-title"
+                                    class="text-tc_xl text-[rgb(var(--white-color))] dest-title"
                                 >
                                     <a
                                         href="{{ $url }}"
@@ -165,7 +165,7 @@
                                 </h2>
                                 @if ($destination["trips_count"] > 0)
                                     <p
-                                        class="text-[rgb(var(--white-color))] mt-2 text-lg tour-count-btn"
+                                        class="text-[rgb(var(--white-color))] mt-2   tour-count-btn"
                                     >
                                         {{ $destination["trips_count"] }} tours
                                     </p>
@@ -225,7 +225,7 @@
                         class="group-hover:opacity-0 absolute top-6 z-10 left-6 duration-200 transition-all ease-in-out"
                     >
                         <h2
-                            class="text-xl text-[rgb(var(--white-color))] dest-title"
+                            class="text-tc_lg text-[rgb(var(--white-color))] dest-title"
                         >
                             <a
                                 href="{{ $url }}"
@@ -236,7 +236,7 @@
                         </h2>
                         @if ($destination["trips_count"] > 0)
                             <p
-                                class="text-[rgb(var(--white-color))] mt-2 text-lg tour-count-btn"
+                                class="text-[rgb(var(--white-color))] mt-2   tour-count-btn"
                             >
                                 {{ $destination["trips_count"] }} tours
                             </p>
@@ -250,7 +250,7 @@
                                 class="group-hover:translate-y-0 opacity-0 group-hover:opacity-100 translate-y-full duration-300 transition-all ease-in-out"
                             >
                                 <h2
-                                    class="text-xl text-[rgb(var(--white-color))] dest-title"
+                                    class="text-tc_lg text-[rgb(var(--white-color))] dest-title"
                                 >
                                     <a
                                         href="{{ $url }}"
@@ -261,7 +261,7 @@
                                 </h2>
                                 @if ($destination["trips_count"] > 0)
                                     <p
-                                        class="text-[rgb(var(--white-color))] mt-2 text-lg tour-count-btn"
+                                        class="text-[rgb(var(--white-color))] mt-2   tour-count-btn"
                                     >
                                         {{ $destination["trips_count"] }} tours
                                     </p>

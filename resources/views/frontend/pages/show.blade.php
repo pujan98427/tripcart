@@ -46,7 +46,7 @@
             @endif
         </div>
         <div class="w-[min(calc(100%_-_32px),_873px)] mx-auto pt-5 pb-16">
-            <h1 class="text-48 text-center title">{{ $page->title }}</h1>
+            <h1 class="text-tc_6xl text-center title">{{ $page->title }}</h1>
         </div>
     </div>
 
@@ -96,7 +96,7 @@
     --}}
     @if(session('message'))
     <div id="toast-body" class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out" style="display: block;">
-       <div class="rounded py-4 px-6 font-medium text-sm bg-[#F6FEF9] border border-[#12B76A]">
+       <div class="rounded py-4 px-6 font-medium text-tc_xs bg-[#F6FEF9] border border-[#12B76A]">
            <p>{{ session('message') }}</p>
        </div>
     </div>

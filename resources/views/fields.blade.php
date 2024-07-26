@@ -4,26 +4,26 @@
     <input type="hidden" name="custom_form_id"
            value="{{ $customFormFields->first()?$customFormFields->first()->id:null }}" />
     <div class="flex gap-4">
-        <div class="flex-1 px-6 py-4 space-y-6">
+        <div class="flex-1  py-4 space-y-6">
             @foreach($customFormFields as $field)
                 <div>
                     <div class="">
-                        <label class="text-sm font-semibold text-base-100"> {{ $field->label }} </label>
+                        <label class="text-tc_xs font-semibold text-base-100"> {{ $field->label }} </label>
                         @if ($field->is_required)
                             {{--                            <span class="ml-1.5 text-[12px] text-base-80 font-medium bg-base-20 inline-block py-0.5 px-2 rounded-2xl">Required</span>--}}
-                            <span class="text-alert-red ml-0.5 text-sm"> * </span>
+                            <span class="text-alert-red ml-0.5 text-tc_xs"> * </span>
                         @endif
                     </div>
                     @if(in_array($field->type, ['text', 'email', 'number', 'phone']))
                         <input type="{{ $field->type }}"
                                value="{{ old($field->slug) }}"
                                placeholder="{{ $field->placeholder }}"
-                               class="w-full mt-2 rounded-lg  shadow-1 h-11 border border-base-30 text-base-100 placeholder-base-40 text-sm py-2.5 px-4"
+                               class="w-full mt-2 rounded-lg  shadow-1 h-11 border border-base-30 text-base-100 placeholder-base-40 text-tc_xs py-2.5 px-4"
                                name="{{ $field->slug }}" />
                     @endif
                     @if($field->type === 'textarea')
                         <textarea
-                                class="w-full mt-2 border text-sm placeholder:text-base-40 border-base-30 rounded-lg small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]"
+                                class="w-full mt-2 border text-tc_xs placeholder:text-base-40 border-base-30 rounded-lg small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]"
                                 placeholder="{{ $field->placeholder}}"
                                 name="{{ $field->slug }}">{{ old($field->slug) }}</textarea>
                     @endif
@@ -41,7 +41,7 @@
                                 />
                                 <label
                                         for="{{$field->slug}}"
-                                        class="inline-block cursor-pointer text-sm font-medium text-base-100"
+                                        class="inline-block cursor-pointer text-tc_xs font-medium text-base-100"
                                 >
                                     {{ $option->label }}
                                 </label>
@@ -70,7 +70,7 @@
                             </span>
                                     <label
                                             for="{{ $option->label }}"
-                                            class="text-base-100 ml-3 font-medium text-sm cursor-pointer"
+                                            class="text-base-100 ml-3 font-medium text-tc_xs cursor-pointer"
                                     >
                                         {{ $option->label }}
                                     </label>
@@ -81,7 +81,7 @@
 
                     @if ($field->type == 'select')
                         <select
-                                class="sass-ui mt-2 text-sm border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
+                                class="sass-ui mt-2 text-tc_xs border border-base-30 pl-4 py-[7px] pr-8 w-full rounded-lg"
                                 name="{{ $field->slug }}">
                             <option value="">Select {{ $field->label }}</option>
                             @foreach($field->options as $option)
@@ -103,7 +103,7 @@
                             data-callback='onSubmit{{$formId}}'
                         @endif
                         @click='spinner=true'
-                        class="g-recaptcha bg-primary-100 p-5 inline-flex items-center gap-2 text-white text-sm font-semibold py-3 rounded-lg">
+                        class="g-recaptcha bg-primary-100 p-5 inline-flex items-center gap-2 text-white text-tc_xs font-semibold py-3 rounded-lg">
                     Submit
                     <span x-show="spinner">
                             <x-svgs.SpinnerSvg />

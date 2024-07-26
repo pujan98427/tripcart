@@ -13,7 +13,7 @@
         @endif
         @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
             <p
-                class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description"
+                class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description"
             >
                 {{ $layout_settings[2]->value }}
             </p>
@@ -46,14 +46,14 @@
                     @endif
                 </figure>
                 <div class="pt-6">
-                    <h3 class="text-2xl act-title">
+                    <h3 class="text-tc_xl act-title">
                         <a
                             class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link"
                             href="{{ '/' . $seoActivitySlug . '/' . $activity->slug }}"
                         >{{ $activity->name }}
                         </a>
                     </h3>
-                    <p class=" text-lg mt-1 act-description">
+                    <p class="   mt-1 act-description">
                         {{ $activity->trips_count }} {{ $activity->trips_count>1?'tours':'tour' }}
                     </p>
                 </div>

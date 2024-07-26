@@ -11,7 +11,7 @@
         </h2>
     @endif
     @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-        <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))] section-description">{{ $layout_settings[1]->value }}</p>
+        <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium text-[rgb(var(--base-color-60))] section-description">{{ $layout_settings[1]->value }}</p>
     @endif
     <div
         class="container-1320 mx-auto grid md:grid-cols-2 gap-5 md:gap-8 lg:gap-14 mt-8 md:mt-14"
@@ -39,7 +39,7 @@
                                 @foreach ($posts->first()->postCategories as $category)
                                     <a
                                         href="{{ route("category.index", ["slug" => $category->slug]) }}/"  aria-label="link"
-                                        class="rounded-[30px] px-4 inline-block bg-[rgba(var(--white-color),0.8)] text-[rgb(var(--text-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
+                                        class="rounded-[30px] px-4 inline-block bg-[rgba(var(--white-color),0.8)] text-[rgb(var(--text-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                     >
                                         {{ $category->title }}
                                     </a>
@@ -48,7 +48,7 @@
                         </div>
                     </figure>
                     <div class="pt-6 px-6">
-                        <h2 class="text-3xl">
+                        <h2 class="text-tc_2xl">
                             <a
                                 href="{{ route("page.show", ["slug" => $posts->first()->slug]) }}/"   aria-label="link"
                                 class="hover:text-[rgb(var(--primary-color-100))]"
@@ -56,7 +56,7 @@
                                 {{ $posts->first()->title }}
                             </a>
                         </h2>
-                        <p class="mt-2 text-lg">
+                        <p class="mt-2  ">
                             {{ $posts->first()->short_description }}
                         </p>
                     </div>
@@ -92,14 +92,14 @@
                                     @foreach ($post->postCategories as $category)
                                         <a
                                             href="{{ route("category.index", ["slug" => $category->slug]) }}/"   aria-label="link"
-                                            class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
+                                            class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                         >
                                             {{ $category->title }}
                                         </a>
                                     @endforeach
                                 </div>
                             </div>
-                            <h2 class="text-xl mt-3 blog-title">
+                            <h2 class="text-tc_lg mt-3 blog-title">
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug]) }}/"   aria-label="link"
                                     class="hover:text-[rgb(var(--primary-color-100))]"

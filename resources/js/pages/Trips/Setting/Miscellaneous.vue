@@ -11,6 +11,7 @@ import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { OutputData } from "@editorjs/editorjs";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
+import Input from "@/components/Input.vue";
 
 
 const toast = createToaster();
@@ -19,6 +20,7 @@ const description = ref<OutputData>(null);
 const loadEditor = ref(false);
 const customForms = ref([]);
 const inquiryForm = ref({});
+const buttonLabel = ref('Inquire Now');
 
 async function getTripHighlight() {
     try {
@@ -42,6 +44,7 @@ async function fetchInquiryForm() {
                     title: response.data.data?.inquiryForm.title,
                     slug: response.data.data?.inquiryForm.slug,
                 };
+                buttonLabel.value = response.data.data?.inquiryForm.button_label;
             }
             loadEditor.value = true;
         }
@@ -56,6 +59,7 @@ async function submitForm() {
         const response = await saveTourHighlight({
             description: description.value,
             inquiryForm: inquiryForm.value,
+            button_label: buttonLabel.value,
         });
         if (response) {
             toast.success(response.data.message);
@@ -107,7 +111,7 @@ onBeforeMount(async() => {
                             </div>
                         </div>
 
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div class="flex flex-col items-center tablet-md:flex-row gap-4">
                             <div class="basis-[248px]">
                                 <label class="text-sm font-semibold text-base-100 block" for="email_address">
                                     Inquiry Form
@@ -125,6 +129,16 @@ onBeforeMount(async() => {
                                         <span></span>
                                     </template>
                                 </v-select>
+                            </div>
+                        </div>
+                        <div class="flex flex-col items-center tablet-md:flex-row gap-4">
+                            <div class="basis-[248px]">
+                                <label class="text-sm font-semibold text-base-100 block" for="email_address">
+                                    Button Label
+                                </label>
+                            </div>
+                            <div  class="relative z-[100] w-full">
+                                <Input type="text" placeholder="Enter Button Label" v-model="buttonLabel"  />
                             </div>
                         </div>
                         <div class="border-t border-base-30 pb-2"></div>
