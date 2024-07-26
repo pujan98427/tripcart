@@ -1,6 +1,6 @@
 <div>
     <div class="flex items-center justify-between mb-10">
-        <h2 class="text-5xl itinerary-title ">{{ $tripItineraryTitle }}</h2>
+        <h2 class="text-tc_4xl itinerary-title ">{{ $tripItineraryTitle }}</h2>
         <div class="flex items-center gap-2 itinerary-btn" x-data="{enable_switch: false}">
             <span class="[rgb(var(--base-color-80))] expand-btn text-sm font-medium whitespace-nowrap">Expand all</span>
             <button type="button"

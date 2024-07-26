@@ -9,7 +9,7 @@
         @endif
         @foreach ($travellers as $traveller_index=>$traveller)
             <div class="space-y-4 md:space-y-6">
-                <h4 class="text-2xl inline-flex items-center gap-4">
+                <h4 class="text-tc_xl inline-flex items-center gap-4">
                     Traveller {{ $loop->iteration }}
                         <span>
                     @if($loop->index === 0)

@@ -60,9 +60,9 @@
     @endif
     @if($pricing['starting_price'])
         <div class="trip-price">
-            <span class="text-xl font-semibold mb-1"> From <del
+            <span class="text-tc_lg font-semibold mb-1"> From <del
                     class="text-[rgba(var(--base-color-70),0.4)] crossed-price">{{$currency}}{{$pricing['starting_price']}}</del></span>
-                <strong class="text-5xl block discount-price">{{$currency}}{{$pricing['discount_price']}}</strong>
+                <strong class="text-tc_4xl block discount-price">{{$currency}}{{$pricing['discount_price']}}</strong>
         </div>
     @endif
         @if(!blank($highlight))

@@ -56,7 +56,7 @@
                             :showMore="false"
                             :key="'destinations-' . $trip->destinations" />
                     </div>
-                    <h3 class="text-3xl mt-2 tour-title">
+                    <h3 class="text-tc_2xl mt-2 tour-title">
                         <a class="hover:text-[rgba(var(--primary-color-100),1)]" aria-label="link" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
                         >{{ $trip->name }}</a
                         >
@@ -167,7 +167,7 @@
                             <del class="text-alert-red crossed-price"> {{ $currency }}{{ $trip->defaultPrice->crossed_price }}</del>
                             @endif
                             @if ($trip->defaultPrice !== null)
-                                <strong class="text-5xl selling-price">{{ $currency }}{{ $trip->defaultPrice->selling_price }}</strong>
+                                <strong class="text-tc_4xl selling-price">{{ $currency }}{{ $trip->defaultPrice->selling_price }}</strong>
                             @endif
                         </span>
                         <x-button link="true" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}" outline="true"  class="px-6 py-3.5 inline-block group md:whitespace-nowrap relative text-center overflow-hidden rounded-lg font-medium transition-all tour-btn">

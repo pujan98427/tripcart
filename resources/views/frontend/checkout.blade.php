@@ -14,15 +14,15 @@
         @livewire("header", ["navigations" => $navigations])
 
         <div class="container-1200 pb-16 mx-auto mt-8">
-            <h2 class="text-5xl">Confirm & Pay</h2>
+            <h2 class="text-tc_4xl">Confirm & Pay</h2>
             <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
                 <div class="flex-1 space-y-8">
                     <div
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
                     >
-                        <h3 class="text-2xl inline-flex items-center gap-4">
+                        <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
-                                class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                                class="bg-[rgb(var(--primary-color-100))]   text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
                             >
                                 1
                             </span>
@@ -53,9 +53,9 @@
                         <div
                             class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
                         >
-                            <h3 class="text-2xl inline-flex items-center gap-4">
+                            <h3 class="text-tc_xl inline-flex items-center gap-4">
                                 <span
-                                    class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                                    class="bg-[rgb(var(--primary-color-100))]   text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
                                 >
                                     2
                                 </span>
@@ -75,9 +75,9 @@
                     <div
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
                     >
-                        <h3 class="text-2xl inline-flex items-center gap-4">
+                        <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
-                                class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                                class="bg-[rgb(var(--primary-color-100))]   text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
                             >
                                 {{ count($extraServices) > 0 ? "3" : "2" }}
                             </span>
@@ -113,9 +113,9 @@
                     <div
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
                     >
-                        <h3 class="text-2xl inline-flex items-center gap-4">
+                        <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
-                                class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                                class="bg-[rgb(var(--primary-color-100))]   text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
                             >
                                 {{ count($extraServices) > 0 ? "4" : "3" }}
                             </span>

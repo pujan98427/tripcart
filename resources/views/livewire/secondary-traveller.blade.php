@@ -1,5 +1,5 @@
 <div>
-    <h4 class="text-2xl inline-flex items-center gap-4">Traveller 2 ({{$type}})
+    <h4 class="text-tc_xl inline-flex items-center gap-4">Traveller 2 ({{$type}})
     </h4>
     <form class="mt-6 space-y-6">
         <div class="">

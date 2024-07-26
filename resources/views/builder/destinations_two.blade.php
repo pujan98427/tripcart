@@ -67,7 +67,7 @@
                         <div
                             class=" "
                         >
-                            <h3 class="text-lg text-white dest-title">
+                            <h3 class="  text-white dest-title">
                                 <a
                                     class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link"
                                     href="{{ $url }}"

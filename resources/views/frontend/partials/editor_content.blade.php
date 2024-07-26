@@ -21,7 +21,7 @@
 
                 @case('quote')
                 <blockquote class="editorjs-quote border-l-4 border-gray-300 pl-4 mb-4">
-                    <p class="text-lg italic mb-2">{{ $block['data']['text'] }}</p>
+                    <p class="  italic mb-2">{{ $block['data']['text'] }}</p>
                     <cite class="text-sm font-semibold">{{ $block['data']['caption'] }}</cite>
                 </blockquote>
                 @break

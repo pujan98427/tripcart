@@ -259,7 +259,7 @@
                 line-height: 1.4;
             }
 
-            .text-2xl {
+            .text-tc_xl {
                 font-size: clamp(
                     1.25em,
                     calc(1.25em+ ((1vw - 7.68px) * 0.1736)),
@@ -268,12 +268,12 @@
                 line-height: 1.2;
             }
 
-            .text-lg {
+            .  {
                 font-size: 1.125em;
                 line-height: 1.6;
             }
 
-            .text-xl {
+            .text-tc_lg {
                 font-size: 1.25em;
                 line-height: 1.6;
             }

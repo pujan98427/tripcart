@@ -48,7 +48,7 @@
         </div>
         <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div>
         <div class="space-y-4  ">
-            <h4 class="text-xl">Price Details</h4>
+            <h4 class="text-tc_lg">Price Details</h4>
             <div class="flex r justify-between gap-4 ">
                 <label class="max-w-[210px] w-full leading-[1.5]" for="">
                     Base Price
@@ -122,17 +122,17 @@
         </div>
         <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div>
         <div class="flex r justify-between gap-4 ">
-            <label class="font-semibold  text-lg" for="">
+            <label class="font-semibold   " for="">
                 Total Price
             </label>
-            <span class=" font-semibold text-xl">
+            <span class=" font-semibold text-tc_lg">
                 {{ $currency }}{{ $this->travellerTotalPrice }}
             </span>
             <input type="hidden" name="amount" value="{{ $this->travellerTotalPrice }}" form="checkout-form" />
         </div>
         {{--        <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div> --}}
         {{--        <div class="flex r justify-between gap-4 "> --}}
-        {{--            <label class="font-semibold  text-lg" for=""> --}}
+        {{--            <label class="font-semibold   " for=""> --}}
         {{--                Deposit Today: --}}
         {{--            </label> --}}
         {{--            <span class=" font-semibold ">{{$currency}} 1,200</span> --}}

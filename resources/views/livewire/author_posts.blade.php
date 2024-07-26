@@ -52,7 +52,7 @@
 
                     </figure>
                     <div class="flex-1 text-center md:text-left ">
-                        <h1 class="text-48 md:text-[48px] author-username">
+                        <h1 class="text-tc_6xl md:text-[48px] author-username">
                             {{ $author->full_name ?? $author->username }}
                         </h1>
                         @if($author->bio)
@@ -159,7 +159,7 @@
                              @endforeach
                              </span>
                              </div>
-                            <h2 class="text-xl mt-4">
+                            <h2 class="text-tc_lg mt-4">
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug]) }}/"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
@@ -167,7 +167,7 @@
                                     {{ $post->title }}
                                 </a>
                             </h2>
-                            <p class="mt-2 text-lg">
+                            <p class="mt-2  ">
                                 @if ($post->short_description)
                                     {!! $post->short_description !!}...
                                 @endif

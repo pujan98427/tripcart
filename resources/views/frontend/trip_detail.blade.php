@@ -29,7 +29,7 @@
             </div>
             <div class="mt-2 md:mt-4 flex flex-col lg:flex-row gap-10">
                 <div class="flex-1">
-                    <h1 class="text-48 trip-title">{{ $tripTitle }}</h1>
+                    <h1 class="text-tc_6xl trip-title">{{ $tripTitle }}</h1>
 
                     {{-- Trip Info Section --}}
 
@@ -171,7 +171,7 @@
                             {{ $pricing["starting_price"] }}
                         </del>
                     </span>
-                    <strong class="text-xl block">
+                    <strong class="text-tc_lg block">
                         {{ $pricing["discount_price"] }}
                     </strong>
                 </div>
@@ -194,7 +194,7 @@
                 <div class=" w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]" >
                     <div class="bg-white relative rounded-2xl p-8 min-h-[440px]"
                         >
-                        <h3 class="text-xl" >{{$inquiryFormInfo['title']}} </h3>
+                        <h3 class="text-tc_lg" >{{$inquiryFormInfo['title']}} </h3>
                         <button class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]" 
                         x-on:click="modal = !modal"  >
                             <x-svgs.CrossSvg />

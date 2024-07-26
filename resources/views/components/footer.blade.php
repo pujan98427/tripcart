@@ -9,7 +9,7 @@
             <div class="grid md:grid-cols-2 lg:grid-cols-4 gap-10">
                 <div class="space-y-6">
                     <livewire:site-branding />
-                    <div class="flex items-center gap-2 text-lg">
+                    <div class="flex items-center gap-2  ">
                         <span class="inline-block align-middle"><svg width="18" height="19" viewBox="0 0 18 19"
                                 fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path
@@ -55,7 +55,7 @@
                         </span>
                         <p>G.P.O. Box:12589, Chandol Marg 2, </p>
                     </div>
-                    <div class="flex items-center gap-2.5 text-lg">
+                    <div class="flex items-center gap-2.5  ">
                         <a href=""
                             class="w-11 h-11 rounded-full border border-white/60 text-[rgb(var(--white-color))]/60 flex items-center justify-center hover:border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">
                             <x-svgs.FacebookSvg />
@@ -80,7 +80,7 @@
                     </div>
                 </div>
                 <div class="">
-                    <h2 class="text-2xl text-[rgb(var(--white-color))]">Top Destinations</h2>
+                    <h2 class="text-tc_xl text-[rgb(var(--white-color))]">Top Destinations</h2>
                     <ul class="mt-6 space-y-5">
                         @for ($i = 0; $i < 5; $i++) 
                             <li>
@@ -90,7 +90,7 @@
                     </ul>
                 </div>
                 <div class="">
-                    <h2 class="text-2xl text-[rgb(var(--white-color))]">Quick Links</h2>
+                    <h2 class="text-tc_xl text-[rgb(var(--white-color))]">Quick Links</h2>
                     <ul class="mt-6 space-y-5">
                         @for ($i = 0; $i < 5; $i++) <li>
                             <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Terms & Condition Policy</a>
@@ -99,7 +99,7 @@
                     </ul>
                 </div>
                 <div class="">
-                    <h2 class="text-2xl text-[rgb(var(--white-color))]">Newsletter</h2>
+                    <h2 class="text-tc_xl text-[rgb(var(--white-color))]">Newsletter</h2>
                     <div>
                         <input type="email" name="" id="" placeholder="Enter your email"
                             class="w-full border border-white/60 px-4 py-3 rounded-full mt-6">

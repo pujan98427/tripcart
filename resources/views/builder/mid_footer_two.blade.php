@@ -19,7 +19,7 @@
                 <div class="container-1320 mx-auto">
                     <div class="text-center ">
                         @if ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0])
-                            <div for="" class="text-2xl font-semibold">{{ $layout_settings[11]->fields[0]->value? $layout_settings[11]->fields[0]->value.':':null }}</div>
+                            <div for="" class="text-tc_xl font-semibold">{{ $layout_settings[11]->fields[0]->value? $layout_settings[11]->fields[0]->value.':':null }}</div>
                         @endif
                         <livewire:footer.recommendations
                             :recommendations="$layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1]?$layout_settings[11]->fields[1]->features:null"
@@ -103,7 +103,7 @@
                         @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features && count($layout_settings[10]->fields[1]->features) >0)
                             <div class="flex items-center flex-wrap  gap-6 tablet-md:flex-1 ">
                                 @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0])
-                                    <div for="" class="text-xl  shrink-0">{{ $layout_settings[10]->fields[0]->value ?$layout_settings[10]->fields[0]->value.':':null }}</div>
+                                    <div for="" class="text-tc_lg  shrink-0">{{ $layout_settings[10]->fields[0]->value ?$layout_settings[10]->fields[0]->value.':':null }}</div>
                                 @endif
                                 <livewire:footer.affiliations
                                     :affiliations="$layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1]?$layout_settings[10]->fields[1]->features:null"
@@ -115,7 +115,7 @@
                         @if ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[0] && $layout_settings[9]->fields[0]->value==true)
                             <div class="flex items-center flex-wrap tablet-md:flex-nowrap gap-6 tablet-md:justify-end tablet-md:flex-1">
                                 @if ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[1])
-                                    <div for="" class="text-xl shrink-0">{{ $layout_settings[9]->fields[1]->value ? $layout_settings[9]->fields[1]->value.':' :null }}</div>
+                                    <div for="" class="text-tc_lg shrink-0">{{ $layout_settings[9]->fields[1]->value ? $layout_settings[9]->fields[1]->value.':' :null }}</div>
                                 @endif
                                 <livewire:footer.followus
                                     :social_icons="$social_icons"

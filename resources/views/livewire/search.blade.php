@@ -101,7 +101,7 @@
                         class="rounded-[32px] px-6 py-8 border border-[rgb(var(--base-color-20))] shadow-6 sticky top-3"
                     >
                         <div class="flex justify-between items-center">
-                            <h2 class="text-2xl filter-title">Sort & Filter</h2>
+                            <h2 class="text-tc_xl filter-title">Sort & Filter</h2>
                             <div>
                                 <button
                                     onclick="clearFilters()"
@@ -122,7 +122,7 @@
                                 class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDuration = !activeDuration"
                             >
-                                <h3 class="text-lg filter-item__title">
+                                <h3 class="  filter-item__title">
                                     Duration
                                 </h3>
                                 <span
@@ -162,7 +162,7 @@
                                 class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activePrice = !activePrice"
                             >
-                                <h3 class="text-lg filter-item__title">
+                                <h3 class="  filter-item__title">
                                     Price
                                 </h3>
                                 <span
@@ -214,7 +214,7 @@
                                 class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDestination = !activeDestination"
                             >
-                                <h3 class="text-lg filter-item__title">
+                                <h3 class="  filter-item__title">
                                     Destination
                                 </h3>
                                 <span
@@ -321,7 +321,7 @@
                                 class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeActivities = !activeActivities"
                             >
-                                <h3 class="text-lg filter-item__title">
+                                <h3 class="  filter-item__title">
                                     Activities
                                 </h3>
                                 <span
@@ -444,7 +444,7 @@
                                 class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDifficulty = !activeDifficulty"
                             >
-                                <h3 class="text-lg filter-item__title">
+                                <h3 class="  filter-item__title">
                                     Difficulty Level
                                 </h3>
                                 <span
@@ -502,7 +502,7 @@
                 <div class="w-full mb-8 md:mb-12">
                     <div class="max-[1024px]:px-4">
                         <div class="flex items-center justify-between">
-                            <h2 class="text-5xl page-title">{{ $title }}</h2>
+                            <h2 class="text-tc_4xl page-title">{{ $title }}</h2>
                             @if ($trips->total() > 0)
                                 <select
                                     wire:change="setSorting($event.target.value)"
@@ -567,7 +567,7 @@
                                                     <x-svgs.CrossSvg />
                                                 </button>
                                                 <h2
-                                                    class="text-lg font-medium filter-title"
+                                                    class="  font-medium filter-title"
                                                 >
                                                     Sort & Filter
                                                 </h2>
@@ -590,7 +590,7 @@
                                                     x-on:click="activeDuration = !activeDuration"
                                                 >
                                                     <h3
-                                                        class="text-lg filter-item__title"
+                                                        class="  filter-item__title"
                                                     >
                                                         Duration
                                                     </h3>
@@ -644,7 +644,7 @@
                                                     x-on:click="activePrice = !activePrice"
                                                 >
                                                     <h3
-                                                        class="text-lg filter-item__title"
+                                                        class="  filter-item__title"
                                                     >
                                                         Price
                                                     </h3>
@@ -696,7 +696,7 @@
                                                     x-on:click="activeDestination = !activeDestination"
                                                 >
                                                     <h3
-                                                        class="text-lg filter-item__title"
+                                                        class="  filter-item__title"
                                                     >
                                                         Destination
                                                     </h3>
@@ -806,7 +806,7 @@
                                                     x-on:click="activeActivities = !activeActivities"
                                                 >
                                                     <h3
-                                                        class="text-lg filter-item__title"
+                                                        class="  filter-item__title"
                                                     >
                                                         Activities
                                                     </h3>
@@ -872,7 +872,7 @@
                                                     x-on:click="activeDifficulty = !activeDifficulty"
                                                 >
                                                     <h3
-                                                        class="text-lg filter-item__title"
+                                                        class="  filter-item__title"
                                                     >
                                                         Difficulty Level
                                                     </h3>
@@ -1128,7 +1128,7 @@
                                                     class="md:max-w-[340px] flex-1"
                                                 >
                                                     <h3
-                                                        class="text-3xl tour-title"
+                                                        class="text-tc_2xl tour-title"
                                                     >
                                                         <a
                                                             href='{{ "/$seoTripSlug/$trip->slug/" }}'
@@ -1139,7 +1139,7 @@
                                                     </h3>
                                                     {{--
                                                         <div class="flex gap-2 items-center mt-2">
-                                                        <strong class="text-lg font-semibold">4.9</strong>
+                                                        <strong class="  font-semibold">4.9</strong>
                                                         <span class="inline-block text-[#FBB040]">
                                                         <StarSvg />
                                                         </span>
@@ -1265,7 +1265,7 @@
                                                                     </del>
                                                                 </p>
                                                                 <strong
-                                                                    class="text-2xl"
+                                                                    class="text-tc_xl"
                                                                 >
                                                                     @if ($trip->defaultPrice !== null)
                                                                         {{$currency}}{{$trip->defaultPrice->selling_price}}

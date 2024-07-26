@@ -84,7 +84,7 @@
                     </div>
                 </div>
                 <div class="flex items-center gap-8">
-                    <div class="flex items-center gap-8 text-lg">
+                    <div class="flex items-center gap-8  ">
                         <a href=" "
                             class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] text-sm">
                             <x-svgs.FacebookSvg />

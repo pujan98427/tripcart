@@ -1,5 +1,5 @@
 <div>
-    <h4 class="text-2xl inline-flex items-center gap-4">Traveller 1 (Lead Traveller)
+    <h4 class="text-tc_xl inline-flex items-center gap-4">Traveller 1 (Lead Traveller)
     </h4>
     <p class="mt-2 text-base-90 text-sm">This traveler will serve as the contact person for this
         booking.</p>

@@ -19,8 +19,8 @@
                 <div class="flex gap-4 mt-3 justify-between">
                     <div class="flex gap-4">
                         <div class="site-name">
-                            <h2 class="text-5xl font-bold">INVOICE</h2>
-                            <h3 class="text-2xl mt-8">
+                            <h2 class="text-tc_4xl font-bold">INVOICE</h2>
+                            <h3 class="text-tc_xl mt-8">
                                 {{ $agency->title }}
                             </h3>
                             <p class="text-base-70 mt-1">{{ $agency->address1}}{{ $agency->address2?','.$agency->address2:'' }}</p>
@@ -41,7 +41,7 @@
                                 alt=""
                             />
                         </figure>
-                        <h2 class="text-xl text-base-100 mt-8">Tripcart</h2>
+                        <h2 class="text-tc_lg text-base-100 mt-8">Tripcart</h2>
                         <p class="text-base-70">789 Oak Avenue, Suite 5A</p>
                         <p class="text-base-70">San Francisco, CA 94103</p>
                         <p class="text-base-70">United States</p>

@@ -22,7 +22,7 @@
                     stroke-opacity="0.08" stroke-width="8.28571" />
             </svg>
         </div>
-        <span class='text-lg block mt-6 font-medium text-center'>You have already subscribed to the
+        <span class='  block mt-6 font-medium text-center'>You have already subscribed to the
             {{ $subscribedPlan->title }}
             Plan.</span>
     </div>

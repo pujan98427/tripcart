@@ -46,7 +46,7 @@
             @endif
         </div>
         <div class="w-[min(calc(100%_-_32px),_873px)] mx-auto pt-5 pb-16">
-            <h1 class="text-48 text-center title">{{ $page->title }}</h1>
+            <h1 class="text-tc_6xl text-center title">{{ $page->title }}</h1>
         </div>
     </div>
 

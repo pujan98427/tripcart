@@ -22,10 +22,10 @@
                     stroke-opacity="0.08" stroke-width="8.28571" />
             </svg>
         </div>
-        <span class='text-lg block mt-6 font-medium text-center'>Payment Success!</span>
+        <span class='  block mt-6 font-medium text-center'>Payment Success!</span>
         <h1 class="text-4xl mt-2 text-center">{{ $session['amount'] }}</h1>
         <div class="block border-t border-base-30 mt-6 mb-8"></div>
-        <h3 class="text-lg mb-6">Payment Details</h3>
+        <h3 class="  mb-6">Payment Details</h3>
         <div class="space-y-4">
             <div class="flex items-center justify-between">
                 <p class="text-base-200 text-sm font-medium">Payment Status</p>
@@ -39,7 +39,7 @@
         <div class="block border-t border-dashed border-base-30 mt-6 mb-8"></div>
         <div class="flex items-center justify-between">
             <p class="text-base-200 text-sm font-medium">Total Payment</p>
-            <p class="text-lg font-semibold text-alert-green">{{ $session['amount'] }}</p>
+            <p class="  font-semibold text-alert-green">{{ $session['amount'] }}</p>
         </div>
     </div>
     <div class="max-w-[603px] w-full mt-4 mx-auto border shadow-4  bg-white border-base-30 py-4 px-8 rounded-xl ">
@@ -52,7 +52,7 @@
                         stroke="#748494" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
                 <div class="">
-                    <h2 class="text-lg font-medium">Want To View Invoice?</h2>
+                    <h2 class="  font-medium">Want To View Invoice?</h2>
                     <p class="text-base-200 text-sm font-medium">Download The PDF</p>
                 </div>
             </div>

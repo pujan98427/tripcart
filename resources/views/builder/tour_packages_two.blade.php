@@ -64,7 +64,7 @@
                                 :showMore="false"
                                 :key="'destinations-' . $trip->destinations" />
                         </div>
-                        <h3 class="text-xl mt-2 tour-title">
+                        <h3 class="text-tc_lg mt-2 tour-title">
                             <a class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
                             >{{ $trip->name }}</a
                             >

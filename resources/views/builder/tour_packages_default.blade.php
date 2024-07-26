@@ -113,7 +113,7 @@
                                     @if ($trip->duration_value_day)
                                         <li class="inline-flex items-center flex-nowrap">
                                             <span
-                                                class="inline-flex items-center gap-2 text-lg"
+                                                class="inline-flex items-center gap-2  "
                                             >
                                                 <span class="icon">
                                                     <svg
@@ -145,7 +145,7 @@
                                     @if ($trip->difficultyLevel)
                                         <li class="inline-flex items-center flex-nowrap">
                                             <span
-                                                class="inline-flex items-center gap-2 text-lg"
+                                                class="inline-flex items-center gap-2  "
                                             >
                                                 <span class="icon">
                                                     <svg

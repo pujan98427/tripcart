@@ -15,7 +15,7 @@
     <div class="flex justify-center items-center h-screen">
         <div class=" max-w-[610px] w-full bg-white py-10 px-6  md:px-10 rounded-lg my-10 mx-4">
             <div class="" v-once>
-                <h1 class="inline-flex text-5xl">
+                <h1 class="inline-flex text-tc_4xl">
                     <a href="props.location" class="inline-block">
                         <img width="246" height="56" class="mx-auto w-full" src="/images/TravelSassLogoMain.svg" alt="Logo" />
                     </a>
@@ -67,7 +67,7 @@
 {{--<div class="md:flex justify-center items-center min-h-screen">--}}
 
 {{--    <div class="max-w-[525px]">--}}
-{{--        <h2 class="text-3xl mb-6">--}}
+{{--        <h2 class="text-tc_2xl mb-6">--}}
 {{--            Reset Password--}}
 {{--        </h2>--}}
 {{--        <form  action="/reset-password" method="post">--}}

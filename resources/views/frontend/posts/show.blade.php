@@ -49,7 +49,7 @@
                 $postCategory->title }}</a>
             @endforeach
         </span>
-            <h1 class="text-48 title ">{{ $post->title }}</h1>
+            <h1 class="text-tc_6xl title ">{{ $post->title }}</h1>
             
         
             <div
@@ -102,7 +102,7 @@
                             Previous
                         </a>
 
-                            <a class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-xl max-w-[356px] mt-6 block title" href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
+                            <a class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-tc_lg max-w-[356px] mt-6 block title" href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $previous_post->title }}
                             </a>
@@ -120,7 +120,7 @@
                         </a>
 
 
-                            <a class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-xl  max-w-[356px] mt-6 ml-auto block title" href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
+                            <a class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-tc_lg  max-w-[356px] mt-6 ml-auto block title" href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $next_post->title}}
                             </a>
@@ -144,8 +144,8 @@
                     @endif
                 </figure>
                 <div class="flex-1 text-center md:text-left">
-                    <h2 class="text-3xl usename"> {{ $post->author->full_name ?? $post->author->username }} </h2>
-                    <p class="mt-2 text-lg bio">{{ $post->author->bio }}</p>
+                    <h2 class="text-tc_2xl usename"> {{ $post->author->full_name ?? $post->author->username }} </h2>
+                    <p class="mt-2   bio">{{ $post->author->bio }}</p>
                     @if($post->author->facebook_link || $post->author->twitter_link || $post->author->linkedin_link || $post->author->youtube_link || $post->author->instagram_link )
                     
                     
@@ -250,7 +250,7 @@
                                 @endforeach
                             </span>
                             </div>
-                            <h3 class="text-xl mt-4 break-words post-title">
+                            <h3 class="text-tc_lg mt-4 break-words post-title">
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug])}}/"
                                     class="hover:text-[rgb(var(--primary-color-100))]"

@@ -73,11 +73,11 @@
                         </svg>
                     </span>
                     <h2 class="text-6xl mt-6">Thank You!</h2>
-                    <p class=" text-lg mt-2">Your trip has been booked! 🎉</p>
+                    <p class="   mt-2">Your trip has been booked! 🎉</p>
 
                 </div>
                 <div class="max-w-[603px] mt-6 md:mt-10 w-full mx-auto   bg-[#F5F6F7]  p-8 rounded-xl ">
-                    <h3 class="text-lg mb-6">Payment Summary:</h3>
+                    <h3 class="  mb-6">Payment Summary:</h3>
                     <div class="space-y-4">
                         <div class="flex  justify-between">
                             <p class=" ">
@@ -109,12 +109,12 @@
                         </div>
                     </div>
                     <div class="block border-t  border-[rgb(var(--base-color-30))] mt-6 mb-8"></div>
-                    <div class="flex items-center text-lg font-semibold justify-between">
+                    <div class="flex items-center   font-semibold justify-between">
                         <p>Total Price</p>
                         <p>{{$currency}}{{ $booking->amount }}</p>
                     </div>
                     {{--                    <div class="block border-t  border-[rgb(var(--base-color-30))] mt-6 mb-8"></div>--}}
-                    {{--                    <div class="flex items-center text-lg font-semibold justify-between">--}}
+                    {{--                    <div class="flex items-center   font-semibold justify-between">--}}
                     {{--                        <p class="  ">Deposit Today:</p>--}}
                     {{--                        <p class=" ">US$ 1,200</p>--}}
                     {{--                    </div>--}}
@@ -122,7 +122,7 @@
                 </div>
                 <div class="max-w-[603px] mt-6 md:mt-10 w-full mx-auto   bg-[#F5F6F7]  p-8 rounded-xl ">
 
-                    <h3 class="text-lg mb-6">Booking Details:</h3>
+                    <h3 class="  mb-6">Booking Details:</h3>
                     <div class="space-y-6">
 
                         <div class="flex  justify-between">
@@ -138,7 +138,7 @@
                                 </span>
                                 Date of Booking:
                             </p>
-                            <p class="text-lg">{{ $booking->created_at->format('d M, Y') }}</p>
+                            <p class=" ">{{ $booking->created_at->format('d M, Y') }}</p>
                         </div>
                         <div class="flex  justify-between">
                             <p class=" inline-flex items-center gap-3">
@@ -154,7 +154,7 @@
                                 </span>
                                 Total:
                             </p>
-                            <p class="text-lg">{{$currency}}{{ $booking->amount }}</p>
+                            <p class=" ">{{$currency}}{{ $booking->amount }}</p>
                         </div>
                         <div class="flex  justify-between">
                             <p class=" inline-flex items-center gap-3">
@@ -165,13 +165,13 @@
                                 </span>
                                 Payment Method:
                             </p>
-                            <p class="text-lg">{{ $paymentProcessor }}</p>
+                            <p class=" ">{{ $paymentProcessor }}</p>
                         </div>
                     </div>
 
                 </div>
                 <div class="max-w-[603px] mx-auto mt-6 md:mt-14">
-                    <h3 class="text-3xl leading-[1.5]">
+                    <h3 class="text-tc_2xl leading-[1.5]">
                         {{ $trip->name }}
                     </h3>
                     <div class="flex items-center justify-between mt-6">
@@ -193,7 +193,7 @@
                 @foreach($booking->travellers as $traveller)
                     <div class="max-w-[603px] mx-auto ">
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6 md:my-10"></div>
-                        <h2 class="text-3xl  mb-4">
+                        <h2 class="text-tc_2xl  mb-4">
                             Traveller {{ $loop->iteration }}:
                             @if($traveller->email || $loop->index === 0)
                                 The leader
@@ -236,7 +236,7 @@
                 @if ($bankDetails)
                     <div class="max-w-[603px] mt-6 md:mt-10 w-full mx-auto   bg-[#F5F6F7]  p-8 rounded-xl ">
 
-                        <h3 class="text-lg mb-2">Bank Details:</h3>
+                        <h3 class="  mb-2">Bank Details:</h3>
                         <div class="custom-account">
                             {{-- @dd($bankDetails) --}}
                             <div id="editorJsBankDetail"></div>

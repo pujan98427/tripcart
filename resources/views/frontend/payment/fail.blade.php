@@ -29,9 +29,9 @@
             </span>
             <h2 class="text-6xl mt-6">Payment Failed!</h2>
             @if (isset($error))
-                <p class="text-lg mt-2">{{ $error }}</p>
+                <p class="  mt-2">{{ $error }}</p>
             @else
-                <p class="text-lg mt-2">Booking unsuccessful.</p>
+                <p class="  mt-2">Booking unsuccessful.</p>
             @endif
 
             @if (isset($checkout))
