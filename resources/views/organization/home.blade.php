@@ -343,7 +343,7 @@
                                         </svg>
                                     </span>
                                     <span>
-                                        <span class="text-[rgb(var(--base-color-50))] text-xs block">
+                                        <span class="text-[rgb(var(--base-color-50))] text-tc_xxs block">
                                             Duration
                                            
                                         </span>
@@ -360,7 +360,7 @@
                                             
                                     </span>
                                     <span>
-                                        <span class="text-[rgb(var(--base-color-50))] text-xs block">
+                                        <span class="text-[rgb(var(--base-color-50))] text-tc_xxs block">
                                             Grade
                                            
                                         </span>
@@ -491,8 +491,8 @@
                             </span> Travel_Engine
                         </span>
                         <span class="inline-flex items-center gap-2           ">
-                            <a href="" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Lifestyle</a>
-                            <a href="" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Hiking</a>
+                            <a href="" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Lifestyle</a>
+                            <a href="" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Hiking</a>
                         </span>
                     </div>
                     <h2 class="text-tc_2xl mt-4 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Maximizing Your Wanderlust: How We Enhances Exploration</a></h2>

@@ -10,7 +10,7 @@
 
         <div class="max-[575px]:flex-[100%] max-[575px]:order-3 relative inline-block text-left">
             <div class="relative group">
-                <button class="admin font-normal hover:text-[rgb(var(--primary-color-100))]/90 text-[rgb(var(--primary-color-100))] text-sm flex gap-1 items-center">
+                <button class="admin font-normal hover:text-[rgb(var(--primary-color-100))]/90 text-[rgb(var(--primary-color-100))] text-tc_xs flex gap-1 items-center">
                     @if(count($groupDiscounts) > 0)
                         <x-svgs.GroupDiscountSvg />
                             <span>Group Discount</span>

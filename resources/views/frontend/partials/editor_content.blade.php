@@ -22,7 +22,7 @@
                 @case('quote')
                 <blockquote class="editorjs-quote border-l-4 border-gray-300 pl-4 mb-4">
                     <p class="  italic mb-2">{{ $block['data']['text'] }}</p>
-                    <cite class="text-sm font-semibold">{{ $block['data']['caption'] }}</cite>
+                    <cite class="text-tc_xs font-semibold">{{ $block['data']['caption'] }}</cite>
                 </blockquote>
                 @break
 
@@ -45,7 +45,7 @@
                     <div class="editorjs-image mb-4">
                         <img class="max-w-full h-auto" src="{{ $block['data']['file']['url'] }}" alt="{{ $block['data']['caption'] }}">
                         @if($block['data']['caption'])
-                            <p class="text-sm text-gray-600 mt-2">{{ $block['data']['caption'] }}</p>
+                            <p class="text-tc_xs text-gray-600 mt-2">{{ $block['data']['caption'] }}</p>
                         @endif
                     </div>
                     @break

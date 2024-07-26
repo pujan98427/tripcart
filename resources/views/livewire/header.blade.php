@@ -57,7 +57,7 @@
         <div class="container-1320 mx-auto">
             <div class="flex items-center justify-between flex-wrap gap-4">
                 <div class="flex items-center [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-base-10 [&>*:not(:first-child)]:pl-3 [&>*:not(:first-child)]:ml-3">
-                    <div class="inline-flex items-center gap-2 text-sm text-[rgb(var(--white-color))]">
+                    <div class="inline-flex items-center gap-2 text-tc_xs text-[rgb(var(--white-color))]">
                         <span class="inline-block align-middle">
                             <svg width="18" height="19" viewBox="0 0 18 19" fill="none" xmlns="http://www.w3.org/2000/svg">
                             <mask id="mask0_2229_9007" style="mask-type:alpha" maskUnits="userSpaceOnUse" x="0" y="0" width="18" height="19">
@@ -72,7 +72,7 @@
                         <p>email@domain.com</p>
                     </div>
                     
-                    <div class="inline-flex items-center gap-2 text-sm  text-[rgb(var(--white-color))]">
+                    <div class="inline-flex items-center gap-2 text-tc_xs  text-[rgb(var(--white-color))]">
                         <span class="inline-block align-middle"><svg width="18" height="19" viewBox="0 0 18 19"
                                 fill="none" xmlns="http://www.w3.org/2000/svg">
                                 <path
@@ -86,11 +86,11 @@
                 <div class="flex items-center gap-8">
                     <div class="flex items-center gap-8  ">
                         <a href=" "
-                            class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] text-sm">
+                            class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] text-tc_xs">
                             <x-svgs.FacebookSvg />
                         </a>
                         <a href=""
-                            class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] text-sm">
+                            class="text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] text-tc_xs">
                             <x-svgs.TwitterSvg />
                         </a>
                       

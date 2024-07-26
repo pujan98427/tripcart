@@ -165,7 +165,7 @@
         >
             <div class="flex py-4 px-5 items-center justify-between">
                 <div class="">
-                    <span class="text-sm font-semibold mb-1">
+                    <span class="text-tc_xs font-semibold mb-1">
                         From
                         <del class="text-[rgb(var(--base-color-40))]">
                             {{ $pricing["starting_price"] }}

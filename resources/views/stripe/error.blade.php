@@ -35,7 +35,7 @@
                 </svg>
                 <div class="">
                     <h2 class="  font-medium">Your Payment Has Failed</h2>
-                    <p class="text-base-200 text-sm font-medium">Try Again Now</p>
+                    <p class="text-base-200 text-tc_xs font-medium">Try Again Now</p>
                 </div>
             </div>
             <a href="{{ url('account/plans') }}" class="text-base-500 hover:text-primary-500">
