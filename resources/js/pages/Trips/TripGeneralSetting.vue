@@ -1049,6 +1049,7 @@ const editorTools = {
                 class=""
                 @save-note="saveNote"
                 :tools="editorTools"
+                :galleryImageTool="true"
             />
         </div>
         <ValidationError :errors="validationErrors.description" />

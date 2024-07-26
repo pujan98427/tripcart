@@ -1,10 +1,10 @@
 <script setup lang="ts">
 import EditorJS, { OutputData } from "@editorjs/editorjs";
-import Header from "@editorjs/header";
-import List from "@editorjs/list";
 import { onMounted, ref } from "vue";
 import Marker from "@editorjs/marker";
 import GalleryImage from "../editorjs/GalleryImage";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import { Image } from "@/services/gallery/types.ts";
 
 interface PropsInterface {
   note?: OutputData;
@@ -28,7 +28,7 @@ onMounted(() => {
     props.tools["image"] = {
       class: GalleryImage,
       config: {
-        onToggleImageModal: (data) => emit("toggleImageModal", data)
+        onToggleImageModal: (data) => toggleImageModal(data),
       },
       inlineToolbar: true
     };
@@ -96,12 +96,26 @@ function autoSave(): void {
   });
 }
 
+let editorImage = ref(null);
+const imageModal = ref(null);
+
+const toggleImageModal = (args = null): void => {
+  editorImage = args;
+  imageModal.value.openDialog();
+};
+
+function selectThisImage(image: Image, socialType = null) {
+  editorImage.showImage(image.path, image.caption);
+}
 </script>
 
 <template>
   <div v-if="editorId" class="editorx_body">
     <div :id="'editorjs' + editorId" class />
   </div>
+  <Teleport to="body">
+    <select-file ref="imageModal" @file-selected="selectThisImage" />
+  </Teleport>
   <!--    <editorjs-render v-if="notes" :blocks="notes.blocks" />-->
 </template>
 <style scoped>
