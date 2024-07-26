@@ -192,7 +192,8 @@ const fetchSeoSetting = async (): void => {
                     }
                 });
             }
-            formData.value.description = pageDescription;
+            formData.value.description = takeDescription(pageDescription);
+            
             formData.value.title = props.title;
         } else {
             formData.value = response.data.data;
@@ -202,6 +203,21 @@ const fetchSeoSetting = async (): void => {
         toast.error(error.response.data.message);
     }
 };
+
+const takeDescription = (newDescription) => {
+      // Limit the description to 160 characters
+      let truncatedDescription = newDescription.substring(0, 160);
+
+      // Check for the last full stop within the truncated description
+      const lastFullStopIndex = truncatedDescription.lastIndexOf('.');
+
+      // If a full stop exists within the truncated text, truncate at the full stop
+      if (lastFullStopIndex !== -1 && lastFullStopIndex < 160) {
+        truncatedDescription = truncatedDescription.substring(0, lastFullStopIndex + 1);
+      }
+
+      return truncatedDescription;
+    }
 
 const fetchSocialSeoSetting = async (): void => {
     try {
@@ -221,7 +237,7 @@ const fetchSocialSeoSetting = async (): void => {
                 });
             }
 
-            socialFormData.value[socialType].description = pageDescription?pageDescription:formData.value.description;;
+            socialFormData.value[socialType].description = pageDescription?takeDescription(pageDescription):takeDescription(formData.value.description);
             socialFormData.value[socialType].title = props.title?props.title:formData.value.title;
         } else {
             socialFormData.value[socialType] = response.data.data;

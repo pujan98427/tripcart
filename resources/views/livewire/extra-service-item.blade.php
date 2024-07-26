@@ -12,7 +12,7 @@
     @endif
         <div class=" flex sm:items-center flex-col sm:flex-row gap-y-4 gap-x-8 md:gap-x-16 sm:justify-between  ">
             <div class="space-y-2 flex-1">
-                <div class="flex flex-wrap gap-6 group relative">
+                <div class="flex flex-wrap gap-6 group relative {{ !$activeItem->description?'items-center':'' }}">
                     @if ($activeItem->image)
                         <figure class="addon-image max-w-[120px]">
                             <img class="rounded-2xl  object-cover" src="{{$activeItem->image}}" alt="addon image">
@@ -39,7 +39,7 @@
                     </div>
                 </div>
             </div>
-            <div class="flex item-center justify-between gap-4 sm:block sm:flex-[0_1_200px]">
+            <div class="flex item-center justify-between gap-4 sm:block sm:flex-[0_1_128px]">
                 <strong class="font-semibold self-center  sm:block   text-tc_lg sm:text-right">{{$currency}}{{ $activeItem->price }}</strong>
                 <input value="0" wire:model="quantity" type="number" class=" max-w-32 sm:max-w-none rounded-xl sm:mt-4 shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] sm:w-full text-sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] py-2.5 px-4  " wire:change='updateQuantity' min="0">
             </div>

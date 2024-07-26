@@ -16,7 +16,7 @@
 @endsection
 
 @section('content')
-    @livewire('header', ['navigations' => $navigations])
+    @livewire("checkout-header")
     <div
         class="mt-16 md:mt-32 flex items-center justify-center flex-column min-h-[calc(_100vh_-_(var(--checkoutHeaderHeight)_+_(var(--checkoutFooterHeight))))] ">
         <div class="text-center max-w-[332px] m-auto">
