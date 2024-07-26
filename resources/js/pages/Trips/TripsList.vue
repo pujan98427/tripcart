@@ -262,20 +262,16 @@ const isAllChecked = computed(() => {
                                             <span
                                                 class="inline-flex items-center gap-1"
                                                 >Title
-                                                <!--                                                <span-->
-                                                <!--                                                    class="inline-block transition-all"-->
-                                                <!--                                                >-->
-                                                <!--                                                    <ArrowDownSvg />-->
-                                                <!--                                                </span>-->
+                                               
                                             </span>
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-center border-base-20 text-base-70 font-medium text-sm"
+                                            class="px-6 py-3 border-b  text-center border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Status
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                            class="px-6 py-3 border-b  text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Date Added
                                         </th>
@@ -299,7 +295,7 @@ const isAllChecked = computed(() => {
                                                 class="rounded-2xl border-b border-base-20 last:border-b-0"
                                             >
                                                 <td
-                                                    class="px-6 py-4 w-[300px]  tablet-md:w-[600px]  relative font-medium text-sm text-base-100 text-left align-middle"
+                                                    class="px-6 py-4 w-[300px] max-[1024px]:whitespace-nowrap  tablet-md:w-[600px]  relative font-medium text-sm text-base-100 text-left align-middle"
                                                 >
                                                     <span
                                                         class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
@@ -363,18 +359,18 @@ const isAllChecked = computed(() => {
 
                                                     </div>
                                                 </td>
-                                                <td class="px-6 py-4   text-center" >
+                                                <td class="px-6 py-4   text-center whitespace-nowrap" >
                                                     <span v-if="trip.status === 'Published'"
-                                                        class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-green-100"
+                                                        class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
                                                         >Published</span
                                                     >
                                                     <span v-else
-                                                        class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-danger-500 bg-red-100"
+                                                        class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-danger-500 bg-red-100"
                                                         >Draft</span
                                                     >
                                                 </td>
                                               
-                                                <td class="px-6 py-4 text-sm">
+                                                <td class="px-6 py-4 text-sm whitespace-nowrap">
                                                     <span class="line-clamp-2 [&_*]:inline [&_*]:px-1">
                                                         {{ trip.created_at }}
                                                     </span>
