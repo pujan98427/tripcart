@@ -13,13 +13,13 @@
         <div class=" flex sm:items-center flex-col sm:flex-row gap-y-4 gap-x-8 md:gap-x-16 sm:justify-between  ">
             <div class="space-y-2 flex-1">
                 <div class="flex flex-wrap gap-6 group relative">
-                    <figure class="addon-image max-w-[120px]">
-                        @if ($activeItem->image)
-                            <img class="rounded-2xl" src="{{$activeItem->image}}" alt="addon image">
-                        @endif
-                    </figure>
+                    @if ($activeItem->image)
+                        <figure class="addon-image max-w-[120px]">
+                            <img class="rounded-2xl  object-cover" src="{{$activeItem->image}}" alt="addon image">
+                        </figure>
+                    @endif
                     <div class="flex-1">
-                        <h4>
+                        <h4 class="text-tc_lg"> 
                             {{$activeItem->title}}  </h4>
                         @if (strlen($activeItem->description) > 125 && !$showFullDescription)
                             <p class="mt-2 text-sm addon-description leading-[1.73] ">

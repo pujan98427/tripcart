@@ -464,7 +464,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
 
         <form @submit.prevent="createTripExtraService">
             <v-select
-                class="w-full max-w-[448px] text-[12px]"
+                class="w-full max-w-[448px] font-medium text-[12px]"
                 :options="extraService"
                 clearable
                 select-on-tab

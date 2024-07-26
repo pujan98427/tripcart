@@ -55,10 +55,8 @@
 
                     <p class="text-base-50 text-sm max-w-[360px] mx-auto font-medium text-center">
                         By clicking either button, you agree to our
-                        <a class="hover:text-primary-100" href="javascript:;" rel="noopener noreferrer" target="_blank">Terms</a>,
-                        <a class="hover:text-primary-100" href="javascript:;" rel="noopener noreferrer" target="_blank">Privacy Policy</a>
-                        and
-                        <a class="hover:text-primary-100" href="javascript:;" rel="noopener noreferrer" target="_blank">Security Policy.</a>
+                        <a class="hover:text-primary-100" href="https://tripcart.com/terms-and-conditions" rel="noopener noreferrer" target="_blank">Terms</a> and
+                        <a class="hover:text-primary-100" href="https://tripcart.com/privacy-policy" rel="noopener noreferrer" target="_blank">Privacy Policy</a>
                     </p>
                 </div>
             </form>
