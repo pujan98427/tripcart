@@ -3,6 +3,7 @@ import EditorJS, { OutputData } from "@editorjs/editorjs";
 import { onMounted, ref } from "vue";
 import Marker from "@editorjs/marker";
 import GalleryImage from "../editorjs/GalleryImage";
+import CustomForm from "../editorjs/CustomForm";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types.ts";
 
@@ -13,6 +14,7 @@ interface PropsInterface {
   defaultBlock?: string;
   autofocus?: boolean;
   galleryImageTool?: boolean;
+  customForm?: boolean;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
@@ -20,7 +22,8 @@ const props = withDefaults(defineProps<PropsInterface>(), {
   tools: {},
   defaultBlock: 'paragraph',
   autofocus: false,
-  galleryImageTool: false
+  galleryImageTool: false,
+  customForm: false
 });
 
 onMounted(() => {
@@ -32,6 +35,14 @@ onMounted(() => {
       },
       inlineToolbar: true
     };
+  }
+  if(props.customForm) {
+    props.tools["customForm"] = {
+      class: CustomForm,
+      config: {
+        showCustomFormModal: (data) => emits("showCustomFormModal", data)
+      }
+    }
   }
   props.tools["Marker"] = {
     class: Marker,

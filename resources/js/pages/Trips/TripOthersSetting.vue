@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import Editor from "@/components/Editor.vue";
-import Header from "@editorjs/header";
-import List from "@editorjs/list";
+
 import { useTripStore } from "@/store/useTripStore";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
@@ -10,6 +9,7 @@ import { checkTripExists, updateTripOtherInfo } from "@/services/trip";
 import { onMounted, onUnmounted } from "vue";
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
+import { getAllTools } from "@/editorjs/editorTools.ts";
 const apiResource = apiResourceStatus();
 
 const toast = createToaster();
@@ -88,16 +88,7 @@ const updateOtherInfo = async (payload:any) => {
     }
 };
 
-const editorTools = {
-  header: {
-    class: Header,
-    inlineToolbar: ["link"],
-  },
-  list: {
-    class: List,
-    inlineToolbar: true,
-  },
-};
+const selectedEditorTools = getAllTools();
 </script>
 <template>
     <div>
@@ -105,7 +96,7 @@ const editorTools = {
           :note="generalTrip.other_info"
           class=""
           @save-note="saveNote"
-          :tools="editorTools"
+          :tools="selectedEditorTools"
           :galleryImageTool="true"
         />
 

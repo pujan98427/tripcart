@@ -21,6 +21,7 @@ import { useRoute, useRouter } from "vue-router";
 import { getTripFaqs, checkTripExists } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
+import { getSelectedTools } from "@/editorjs/editorTools.ts";
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -212,16 +213,8 @@ onUnmounted(() => {
 function deleteFaq(index: number | string): void {
     faqs.value = faqs.value.filter((faq, __index) => __index !== index);
 }
-const editorTools = {
-  header: {
-    class: Header,
-    inlineToolbar: ["link"],
-  },
-  list: {
-    class: List,
-    inlineToolbar: true,
-  },
-};
+
+const selectedEditorTools = getSelectedTools(["header", "list"]);
 </script>
 <template>
     <div>
@@ -333,7 +326,7 @@ const editorTools = {
                                                                         data,
                                                                     )
                                                             "
-                                                            :tools="editorTools"
+                                                            :tools="selectedEditorTools"
                                                         />
                                                         <ValidationError
                                                             :errors="
