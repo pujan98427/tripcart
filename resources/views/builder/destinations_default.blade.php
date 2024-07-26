@@ -7,7 +7,7 @@
 
 <div class="m-[var(--section-spacing)] relative destination-section">
     @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-        <h2 class="text-center text-6xl section-title">
+        <h2 class="text-center text-tc_5xl section-title">
             {{ $layout_settings[1]->value }}
         </h2>
     @endif
