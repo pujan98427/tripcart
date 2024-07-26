@@ -165,7 +165,6 @@ const getDestinationsData = async () => {
         >
             {{ props.layout_settings[1].value }}
         </h2>
-        <!-- 22, 18, 16 -->
         <p
             class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description"
             v-if="
