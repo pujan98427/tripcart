@@ -99,12 +99,12 @@
         {{-- @endfor --}}
 </ul>
     @if ($isChooseDateButtonEnabled)
-        <x-button link="true" href="#availability" class=" py-3 w-full choose-date-btn px-4 mt-6 lg:uppercase inline-block text-center capitalize whitespace-nowrap max-[1024px]:mt-5">
+        <x-button link="true" href="#availability" class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
             Choose your date
         </x-button>
     @endif
     @if($inquiryFormInfo)
-    <x-button type="button"  x-on:click="modal = !modal"  outline="true" class="py-3 inquire-btn w-full px-4 mt-4 lg:uppercase capitalize">
+    <x-button type="button"  x-on:click="modal = !modal"  outline="true" class="py-3 inquire-btn w-full px-4 mt-4  ">
         {{$inquiryFormInfo['button_label']??'Inquire Now'}}
     </x-button>
     @endif
