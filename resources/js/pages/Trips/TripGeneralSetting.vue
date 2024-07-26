@@ -2,6 +2,7 @@
 import Button from "@/components/Button.vue";
 import DifficultyCreateModal from "@/components/Difficulty/CreateModal.vue";
 import Editor from "@/components/Editor.vue";
+import {getAllTools} from "@/editorjs/editorTools.ts"
 import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
 import SelectField from "@/components/SelectField.vue";
@@ -20,7 +21,7 @@ import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { useDebounceFn } from "@vueuse/core";
 import { storeToRefs } from "pinia";
-import { onMounted, onUnmounted, ref, watch, watchEffect, reactive } from "vue";
+import { onMounted, onUnmounted, ref, watch, watchEffect, reactive, computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useEventBus } from '@/eventBus';
 import {
@@ -564,6 +565,8 @@ function updateAgeRange(count: string, index: number): void {
         generalTrip.value.age_range[index] = newValue;
     }
 }
+
+const selectedEditorTools = getAllTools();
 </script>
 
 <template>
@@ -1035,6 +1038,8 @@ function updateAgeRange(count: string, index: number): void {
                 :note="generalTrip.description"
                 class=""
                 @save-note="saveNote"
+                :tools="selectedEditorTools"
+                :galleryImageTool="true"
             />
         </div>
         <ValidationError :errors="validationErrors.description" />

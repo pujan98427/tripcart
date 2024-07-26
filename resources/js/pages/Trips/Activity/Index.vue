@@ -32,6 +32,8 @@ import SearchField from "@/components/SearchField.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import { getAllActivities } from "@/services/activity";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
+import EditorjsRender from "@/editorjs/EditorjsRender.vue";
+import Editor from "@/components/Editor.vue";
 
 const toast = createToaster();
 const router = useRouter();
@@ -293,7 +295,7 @@ function toggleActivitySetting() {
 function saveSetting() {
     const data = {
         title: seoData.value.detail_title,
-        description: seoData.value.detail_description,
+        description: JSON.stringify(seoData.value.detail_description),
         seo_page_type_identifier: "activity",
     };
     axios
@@ -307,6 +309,9 @@ function saveSetting() {
             validationErrors.value = error.response.data.errors;
         });
 }
+const saveNote = (note) => {
+  seoData.value.detail_description = note;
+};
 </script>
 
 <template>
@@ -500,7 +505,20 @@ function saveSetting() {
 
                                             <td class="px-6 py-4 text-sm text-base-70 w-[200px] md:w-[400px]" >
                                                 <span class="line-clamp-2">
-                                                    {{ activity.description }}
+                                                    <editorjs-render
+                                                      v-if="
+                                                            activity.description &&
+                                                            activity.description
+                                                                .blocks &&
+                                                            activity.description
+                                                                .blocks.length >
+                                                                0
+                                                        "
+                                                      :blocks="[
+                                                            activity.description
+                                                                .blocks[0],
+                                                        ]"
+                                                    />
                                                 </span>
                                             </td>
 
@@ -664,14 +682,19 @@ function saveSetting() {
                         class="text-sm font-medium text-base-90"
                         >Activity</label
                     >
-                    <textarea
-                        v-model="seoData.detail_description"
-                        v-autoResize
-                        rows="2"
-                        class="mt-1.5 w-full border min-h-[92px] border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"
-                        placeholder="Enter Description"
-                    ></textarea>
-                    <!--          <Editor :note="seoData.detail_description" @save-note="saveNote" />-->
+<!--                    <textarea-->
+<!--                        v-model="seoData.detail_description"-->
+<!--                        v-autoResize-->
+<!--                        rows="2"-->
+<!--                        class="mt-1.5 w-full border min-h-[92px] border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"-->
+<!--                        placeholder="Enter Description"-->
+<!--                    ></textarea>-->
+                  <Editor
+                    class="w-full border-t border-base-20 mt-4 pt-6 min-h-[220] activity-setting"
+                    placeholder="Enter Description"
+                    :note="seoData.detail_description"
+                    @save-note="saveNote"
+                  />
                     <ValidationError :errors="validationErrors.description" />
                 </div>
                 <Button
@@ -688,3 +711,9 @@ function saveSetting() {
         />
     </Layout>
 </template>
+<style>
+.activity-setting .ce-toolbar__settings-btn,
+.activity-setting .ce-toolbar__plus{
+  display: none;
+}
+</style>
