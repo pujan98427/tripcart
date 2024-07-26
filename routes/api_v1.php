@@ -129,7 +129,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('seo/detail', [SeoController::class, 'updateDetail']);
     Route::get('domain', [AgencyController::class, 'getDomain']);
     Route::post('check-connection', [AgencyController::class, 'checkConnection']);
-    Route::put('domain', [AgencyController::class, 'updateDomain']);
+    Route::put('domain', [AgencyController::class, 'updateDomain'])->middleware('throttle:10,60');
     Route::get('get-difficulty-level', [DifficultyController::class, 'getDifficultyLevel']);
     Route::post('difficulty-levels/store', [DifficultyController::class, 'storeDifficulty']);
     Route::apiResource('difficulty-levels', DifficultyController::class)->except(['create', 'show', 'edit']);

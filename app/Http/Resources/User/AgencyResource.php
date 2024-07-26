@@ -17,7 +17,7 @@ class AgencyResource extends JsonResource
         return [
             "id"                 => $this->id,
             "user_id"            => $this->user_id,
-            "user"               => $this->user,
+            "user"               => new PublicUserResource($this->user),
             "title"              => $this->title,
             "description"        => $this->description,
             "travel_category_id" => $this->travel_category_id,
@@ -33,6 +33,8 @@ class AgencyResource extends JsonResource
             "zipcode"            => $this->zipcode,
             "phone_code"         => $this->phone_code,
             "phone_number"       => $this->phone_number,
+            "cloudflare_nameserver_1" => $this->cloudflare_nameserver_1,
+            "cloudflare_nameserver_2" => $this->cloudflare_nameserver_2,
         ];
     }
 }
