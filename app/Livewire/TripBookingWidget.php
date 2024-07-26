@@ -6,6 +6,7 @@ use Livewire\Component;
 
 class TripBookingWidget extends Component
 {
+    public $inquiryFormInfo = [];
     public $pricing = [];
     public $currency = '';
     public $highlight = '';
@@ -13,13 +14,14 @@ class TripBookingWidget extends Component
 
     public $isChooseDateButtonEnabled = false;
 
-    public function mount($pricing, $currency, $highlight, $isChooseDateButtonEnabled, $index): void
+    public function mount($pricing, $currency, $highlight, $inquiryFormInfo, $isChooseDateButtonEnabled, $index): void
     {
         $this->isChooseDateButtonEnabled = $isChooseDateButtonEnabled;
         $this->pricing                   = $pricing;
         $this->currency                  = $currency;
         $this->highlight                 = $highlight;
         $this->index                     = $index;
+        $this->inquiryFormInfo                     = $inquiryFormInfo;
     }
 
     public function render()

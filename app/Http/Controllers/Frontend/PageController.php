@@ -75,8 +75,10 @@ class PageController extends Controller
         return $seoMataHeaders;
     }
 
-    public function show($slug)
+    public function show(Request $request, $slug)
     {
+        $slug       = $request->route('slug');
+        $parentSlug = $request->route('parentSlug');
         $agency              = agency();
         $domain              = $agency->domain;
         $seo                 = $agency->user->seo;
@@ -93,8 +95,7 @@ class PageController extends Controller
 
         if ($page) {
             if ($page->parent) {
-                //check if url has parent slug/child slug format
-                if (!\request()->route("trip")) {
+                if ($parentSlug !== $page->parent->slug) {
                     abort(404);
                 }
                 $breadcrumbs = [
@@ -103,10 +104,6 @@ class PageController extends Controller
                     ['url' => '#', 'label' => $page->title],
                 ];
             } else {
-                //check if url has is correct
-                if (\request()->route("trip")) {
-                    abort(404);
-                }
                 $breadcrumbs = [
                     ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
                     ['url' => '#', 'label' => $page->title],

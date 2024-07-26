@@ -272,18 +272,17 @@ const updatePage = (): void => {
   Api()
     .put(`/blog-pages/${slug.value}`, { ...formData.value })
     .then((response: AxiosResponse) => {
-      // router.push({
-      //   name: "update-blog-page",
-      //   params: { slug: formData.value.slug }
-      // });
-      // slug.value = formData.value.slug;
-      // fetchBlogPage(slug.value);
+      router.push({
+        name: "update-blog-page",
+        params: { slug: formData.value.slug }
+      });
+      slug.value = formData.value.slug;
+      parentSlug.value = response.data.data.page.parentSlug;
       showTempPreviewLink.value = true;
       tempPreviewMessage.value = "Page updated successfully";
       setTimeout(() => {
         showTempPreviewLink.value = false;
       }, 10000);
-      // toast.success("Updated successfully");
     })
     .catch((error: AxiosError) => {
       // @ts-expect-error
@@ -465,6 +464,7 @@ function fileSelected(file) {
                                     class="inline-flex gap-4 ml-2"
                                 >
                                     <input
+                                        @keyup.enter="editTitle = !editTitle"
                                         class="border border-base-30 shadow-1 py-2 rounded px-4 min-w-[212px] inline-block"
                                         v-model="formData.slug"
                                         type="text"

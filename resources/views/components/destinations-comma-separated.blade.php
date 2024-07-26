@@ -4,7 +4,7 @@
     @endif
     <span id="destinations-show-less-{{$tripId}}" :class="showMoreData ? 'hidden' : ''">
             @foreach ($destinations->slice(0,3) as $destination)
-            <a href="{{ '/'.$seoDestinationSlug.'/'.$destination->slug }}" aria-label="link" class="hover:text-[rgb(var(--primary-color-100))]">
+            <a href='{{ "/$seoDestinationSlug/$destination->slug/" }}' aria-label="link" class="text-tc_sm hover:text-[rgb(var(--primary-color-100))]">
                     {{ $destination->name }}</a>{{$loop->last ? '' : ', '}}
         @endforeach
 
@@ -24,11 +24,11 @@
 
     >
             @foreach ($destinations as $destination)
-            <a href="{{ '/'.$seoDestinationSlug.'/'.$destination->slug }}" class="hover:text-[rgba(var(--primary-color-100),0.9)]">
+            <a href='{{ "/$seoDestinationSlug/$destination->slug/" }}' class="text-tc_sm hover:text-[rgba(var(--primary-color-100),0.9)]">
                     {{ $destination->name }}</a>{{$loop->last ? '' : ', '}}
         @endforeach
             <button
-                class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] font-normal"
+                class="admin text-tc_sm text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] font-normal"
                 x-on:click="showMoreData = !showMoreData">
                 show less
             </button>

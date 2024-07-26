@@ -2,6 +2,10 @@
 
 return [
     /**
+     * Application name
+     */
+    'server_ip' => env('SERVER_IP', ''),
+    /**
      * Application security code or signature to encrypt the data
      */
     'signature' => env('VITE_TRAVEL_SASS_SIGNATURE', 'hsYhHvdHHbd'),
@@ -50,7 +54,7 @@ return [
      * Trip cart user list id
      */
     'trip_cart_user_list_id' => env('TRIP_CART_USER_LIST_ID'),
-    
+
     /**
      * Trip cart user expired days
      */
@@ -65,12 +69,10 @@ return [
      * Cloudflare Credentials
      */
     'cloudflare' => [
-        'purge'=>[
-            'url' => env('CLOUDFLARE_PURGE_URL',''),
-            'email' => env('CLOUDFLARE_PURGE_EMAIL',''),
-            'key' => env('CLOUDFLARE_PURGE_KEY',''),
-            'token' => env('CLOUDFLARE_PURGE_TOKEN','')
-        ]
+        "email" => env('CLOUDFLARE_EMAIL',''),
+        "account_id" => env('CLOUDFLARE_ACCOUNT_ID',''),
+        "auth_token" => env('CLOUDFLARE_AUTH_TOKEN',''),
+        "global_api_key" => env('CLOUDFLARE_GLOBAL_API_KEY',''),
     ],
     'default_password' => 'J3V1@gB&!Sf4h2hjMwzYK',
     /**

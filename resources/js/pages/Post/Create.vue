@@ -251,7 +251,7 @@ const createPost = async (): void => {
         if (error.response?.status === 422) {
         validationErrors.value = error.response.data.errors;
         }
-    };
+    }
 };
 
 const updatePost = async () => {
@@ -274,7 +274,6 @@ const updatePost = async () => {
             params: { slug: formData.value.slug }
         });
         slug.value = formData.value.slug;
-        fetchPost(slug.value);
         showTempPreviewLink.value = true;
         tempPreviewMessage.value = "Post updated.";
         setTimeout(() => {
@@ -402,7 +401,6 @@ function PostTitle(text) {
                     <div class="mt-14">
                         <h2
                             class="text-48 openInput postTitle"
-                            placeholder="Add title"
                             contenteditable="true"
                             @input="PostTitle($event.target.innerText)"
                             autofocus
@@ -426,6 +424,7 @@ function PostTitle(text) {
                                     class="inline-flex gap-4 ml-2"
                                 >
                                     <input
+                                        @keyup.enter="editTitle = !editTitle"
                                         class="border border-base-30 shadow-1 py-2 rounded px-4 min-w-[212px] inline-block"
                                         v-model="formData.slug"
                                         type="text"

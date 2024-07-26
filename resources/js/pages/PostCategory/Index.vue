@@ -25,6 +25,7 @@ import { useRouter } from "vue-router";
 
 import { deleteMultiplePostCategory, deletePostCategory, getPostCategory } from "@/services/post";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
+import { useSeoStore } from "@/store/seo.store.ts";
 
 
 const toast = createToaster();
@@ -33,11 +34,13 @@ const loading = ref(true);
 const showDeleteModal = ref(false);
 const deleteSlug = ref("");
 const authStore = useAuthStore();
+const seoStore = useSeoStore();
 const router = useRouter();
 const domain = authStore.user.domain;
 
 onMounted(() => {
-    fetchPostCategories();
+  seoStore.dispatchGetSeoData();
+  fetchPostCategories();
 });
 const debounceFn = useDebounceFn(() => {
     fetchPostCategories();
@@ -323,7 +326,7 @@ function paginationData(pagination_param, page_no) {
                                                 <a
                                                     target="_blank"
                                                     class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
-                                                    :href="`${authStore.user.agency_domain}/category/${postCategory.slug}/`"
+                                                    :href="`${authStore.user.agency_domain}/${seoStore.seoData?.post_category}/${postCategory.slug}/`"
                                                 >
                                                     <PreviewSvg />
                                                     <span
@@ -444,7 +447,7 @@ function paginationData(pagination_param, page_no) {
                                                 <a
                                                     target="_blank"
                                                     class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
-                                                    :href="`${authStore.user.agency_domain}/category/${child.slug}/`"
+                                                    :href="`${authStore.user.agency_domain}/${seoStore.seoData?.post_category}/${child.parent_slug ? child.parent_slug+'/' : ''}${child.slug}/`"
                                                 >
                                                     <PreviewSvg />
                                                     <span

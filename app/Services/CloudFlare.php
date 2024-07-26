@@ -1,0 +1,150 @@
+<?php
+
+namespace App\Services;
+
+use App\Response\ApiResponse;
+use Illuminate\Support\Facades\Http;
+use Illuminate\Support\Facades\Log;
+
+class CloudFlare
+{
+    private $zoneId;
+    private $email;
+    private $accountId;
+    private $bearerToken;
+    private $globalApiKey;
+
+    public array $URL;
+    private array $headers;
+
+    public function __construct()
+    {
+        $this->email = config("travel-sass.cloudflare.email");
+        $this->accountId = config("travel-sass.cloudflare.account_id");
+        $this->bearerToken = config("travel-sass.cloudflare.auth_token");
+        $this->globalApiKey = config("travel-sass.cloudflare.global_api_key");
+
+        $this->URL = [
+            "addZone" => "https://api.cloudflare.com/client/v4/zones",
+            "addDns" => "https://api.cloudflare.com/client/v4/zones/{zoneId}/dns_records",
+            "listZone" => "https://api.cloudflare.com/client/v4/zones",
+            "purgeCache" => "https://api.cloudflare.com/client/v4/zones/{zoneId}/purge_cache",
+        ];
+
+        $this->setHeader();
+    }
+
+    private function setHeader(): void
+    {
+        $this->headers =  [
+            'Content-Type' => 'application/json',
+            'Authorization' => "Bearer $this->bearerToken",
+            'X-Auth-Email' => $this->email,
+            'X-Auth-Key' => $this->globalApiKey,
+        ];
+    }
+
+    public function addDnsRecord($domain, $content)
+    {
+        $domain = $this->cleanDomain($domain);
+        $zoneResponse = $this->addZone($domain);
+        $zoneId = null;
+        if ($zoneResponse->success) {
+            $zoneId = $zoneResponse->result->id;
+        }else{
+            $domainZoneResponse = $this->getZoneByDomainName($domain);
+            if (!blank($domainZoneResponse)){
+                $zoneId = $domainZoneResponse->id;
+            }
+        }
+
+        if (!$zoneId) return false;
+
+        return $this->addDnsToZone($zoneId, $content);
+    }
+
+    public function getZoneByDomainName($domain)
+    {
+        $listZoneUrl = $this->URL['listZone'] . "?name=$domain";
+        try{
+            $zoneResponse = Http::withHeaders($this->headers)->get($listZoneUrl);
+            $response = json_decode($zoneResponse->body());
+
+            if ($response->success) {
+                $result =  data_get($response, 'result.0');
+                $this->zoneId = data_get($result, 'id');
+                return $result;
+            }
+            return false;
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+        }
+    }
+
+    public function addZone($domain, $type = 'full')
+    {
+        $addZoneUrl = $this->URL['addZone'];
+        $zonePayload = [
+            "name" => $domain,
+            "account" => ["id" => $this->accountId],
+            "type" => $type,
+            "jump_start" => true,
+        ];
+        try{
+            $zoneResponse = Http::withHeaders($this->headers)->post($addZoneUrl, $zonePayload);
+            return json_decode($zoneResponse->body());
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+        }
+    }
+
+    public function addDnsToZone($zoneId, $content, $name="@", $type = 'A', $ttl = 3600, $comment = null)
+    {
+        $addDnsUrl = str_replace("{zoneId}", $zoneId, $this->URL['addDns']);
+
+        $dnsPayload = [
+            "content" => $content,
+            "name" => $name,
+            "proxied" => true,
+            "type" => $type,
+            "comment" => $comment,
+            "id" => $zoneId,
+            "ttl" => $ttl
+        ];
+        try {
+            $dnsResponse = Http::withHeaders($this->headers)->post($addDnsUrl, $dnsPayload);
+            $response = json_decode($dnsResponse->body());
+            if ($response->success) {
+                return $response->result;
+            } else {
+                return $response->errors;
+            }
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+        }
+    }
+
+    public function purgeCache($domain)
+    {
+        $domain = $this->cleanDomain($domain);
+        $this->getZoneByDomainName($domain);
+        $url = str_replace("{zoneId}", $this->zoneId, $this->URL['purgeCache']);
+
+        $payload = [
+            'purge_everything' => true
+        ];
+        try {
+            $response = Http::withHeaders($this->headers)->post($url, $payload);
+            return json_decode($response->body());
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+        }
+    }
+
+    public function cleanDomain($domain)
+    {
+        $domain = parse_url($domain, PHP_URL_HOST);
+        return str_replace('www.','',$domain);
+    }
+
+}
