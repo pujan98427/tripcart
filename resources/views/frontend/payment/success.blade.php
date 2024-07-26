@@ -61,7 +61,7 @@
 @section('content')
     <div class="min-h-full relative pb-16">
         <div class=" ">
-            @livewire('header', ['navigations' => $navigations])
+            @livewire("checkout-header")
             <!-- flex items-center justify-center -->
             <div class="  min-h-[calc(_100vh_-_(var(--checkoutHeaderHeight)_+_(var(--checkoutFooterHeight))))] pt-14 px-4 pb-[calc(56px_+__(var(--checkoutFooterHeight)))]">
                 <div class="text-center max-w-[332px] m-auto">
