@@ -74,7 +74,7 @@ class AgencyController extends Controller
             return ApiResponse::error([], $e->getMessage());
         }
         return ApiResponse::noContent();
-    }    
+    }
 
     public function getCurrencyList()
     {
@@ -162,7 +162,18 @@ class AgencyController extends Controller
          */
         if (!blank($request->custom_domain)){
             $cloudFlare = new CloudFlare();
-            $cloudFlare->addDnsRecord($request->custom_domain, config('travel-sass.server_ip'), 'A');
+            $cloudFlareResponse = $cloudFlare->addDnsRecord($request->custom_domain, config('travel-sass.server_ip'), 'A');
+            /*
+             * Get zone id and nameservers from Cloudflare
+             * and save to agency
+             */
+            $zone = $cloudFlareResponse['zone'];
+            if (isset($zone->id)) {
+                $agency->cloudflare_zone_id = $zone->id;
+                $agency->cloudflare_nameserver_1 = $zone->name_servers[0];
+                $agency->cloudflare_nameserver_2 = $zone->name_servers[1];
+                $agency->save();
+            }
         }
 
         Cache::forget($agency->domain . '__default_navigation');

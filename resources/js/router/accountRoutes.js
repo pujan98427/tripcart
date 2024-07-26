@@ -82,22 +82,6 @@ export default [
                     title: "Payment History",
                 },
             },
-            // {
-            //     path: "/account/custom-domain",
-            //     name: "custom-domain",
-            //     component: () => import("../pages/DomainSetting/Index.vue"),
-            //     meta: {
-            //         title: "Custom Domain",
-            //     },
-            // },
-            {
-                path: "/account/translation",
-                name: "translation",
-                component: importFromComponentDir("Components", "Translation"),
-                meta: {
-                    title: "Translation",
-                },
-            },
             {
                 path: "/account/usage",
                 name: "translation",
