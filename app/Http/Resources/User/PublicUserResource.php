@@ -4,6 +4,7 @@ namespace App\Http\Resources\User;
 
 use App\Enums\UserType;
 use App\Http\Resources\TimezoneResource;
+use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 use Illuminate\Support\Facades\Storage;
@@ -33,7 +34,7 @@ class PublicUserResource extends JsonResource
             'twitter_link' => $this->twitter_link,
             'linkedin_link' => $this->linkedin_link,
             'youtube_link' => $this->youtube_link,
-            'created_at' => $this->created_at->format('d M Y'),
+            'created_at' => Carbon::parse($this->created_at)->format('d M Y'),
         ];
     }
 }
