@@ -77,7 +77,7 @@ class AgencyController extends Controller
             return ApiResponse::error([], $e->getMessage());
         }
         return ApiResponse::noContent();
-    }    
+    }
 
     public function getCurrencyList()
     {
@@ -133,45 +133,63 @@ class AgencyController extends Controller
             'subdomain' => $agency->domain,
             'has_custom_domain' => boolval($agency->has_custom_domain),
             'custom_domain' => $agency->custom_domain,
+            'nameserver_1' => $agency->cloudflare_nameserver_1,
+            'nameserver_2' => $agency->cloudflare_nameserver_2,
         ], 'Domain information fetched');
     }
 
     public function updateDomain(Request $request)
     {
-        $agency = userAgency();
+        try{
+            $agency = userAgency();
 
-        $this->validate($request, [
-            'subdomain' => "required|unique:agencies,domain,{$agency->id}",
-            'custom_domain' => 'nullable|url|not_regex:/\b(?:https?:\/\/)?(?:www\.)?[^.\s]*\.codewingproducts\.com(?:\/[^\s]*)?\b/'
-        ]);
+            $this->validate($request, [
+                'subdomain' => "required|unique:agencies,domain,{$agency->id}",
+                'custom_domain' => 'nullable|url|not_regex:/\b(?:https?:\/\/)?(?:www\.)?[^.\s]*\.codewingproducts\.com(?:\/[^\s]*)?\b/'
+            ]);
 
-        $agency->update([
-            'domain' => $request->subdomain ? $request->subdomain : $agency->domain,
-            'has_custom_domain' => $request->custom_domain && $request->custom_domain !== null ? true : false,
-            'custom_domain' => $request->custom_domain ? $request->custom_domain : null
-        ]);
+            $agency->update([
+                'domain' => $request->subdomain ? $request->subdomain : $agency->domain,
+                'has_custom_domain' => $request->custom_domain && $request->custom_domain !== null ? true : false,
+                'custom_domain' => $request->custom_domain ? $request->custom_domain : null
+            ]);
 
-        if ($request->custom_domain && ($request->custom_domain !== $agency->custom_domain)) {
-            Notification::route('mail', config('mail.admin_email'))
-                ->notify(
-                    new CustomDomainRequestMail(
-                        $request->custom_domain
-                    )
-                );
+            if ($request->custom_domain && ($request->custom_domain !== $agency->custom_domain)) {
+                Notification::route('mail', config('mail.admin_email'))
+                    ->notify(
+                        new CustomDomainRequestMail(
+                            $request->custom_domain
+                        )
+                    );
+            }
+
+            /*
+             * Add DNS record to Cloudflare
+             */
+            if (!blank($request->custom_domain)){
+                $cloudFlare = new CloudFlare();
+                $cloudFlareResponse = $cloudFlare->addDnsRecord($request->custom_domain, config('travel-sass.server_ip'), 'A');
+                /*
+                 * Get zone id and nameservers from Cloudflare
+                 * and save to agency
+                 */
+                $zone = $cloudFlareResponse['zone'];
+                if (isset($zone->id)) {
+                    $agency->cloudflare_zone_id = $zone->id;
+                    $agency->cloudflare_nameserver_1 = $zone->name_servers[0];
+                    $agency->cloudflare_nameserver_2 = $zone->name_servers[1];
+                    $agency->save();
+                }
+            }
+
+            Cache::forget($agency->domain . '__default_navigation');
+            Cache::forget($agency->domain . '__default_of_many_menu');
+
+            return ApiResponse::created('Updated successfully');
         }
-
-        /*
-         * Add DNS record to Cloudflare
-         */
-        if (!blank($request->custom_domain)){
-            $cloudFlare = new CloudFlare();
-            $cloudFlare->addDnsRecord($request->custom_domain, config('travel-sass.server_ip'), 'A');
+        catch (\Exception $e){
+            return ApiResponse::error([], $e->getMessage());
         }
-
-        Cache::forget($agency->domain . '__default_navigation');
-        Cache::forget($agency->domain . '__default_of_many_menu');
-
-        return ApiResponse::created('Updated successfully');
     }
 
     function checkConnection(Request $request)
@@ -218,7 +236,7 @@ class AgencyController extends Controller
         $highlight = TripHighlight::where('agency_id', $agency->id)->first();
         return ApiResponse::successObject($highlight, 'Tour highlight fetched successfully');
     }
-    
+
     public function getInquiryForm()
     {
         $inquiryForm = TripInquiryForm::with("CustomForm")->where('agency_id', userAgency('id'))->first();

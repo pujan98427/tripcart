@@ -16,17 +16,17 @@ import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import Api from "@/services/Api.ts";
 import { deletePostImage, getParent, getPost, modifyPost, savePost, savePostCategory } from "@/services/post";
-import NewPostEditor from "@/components/NewPostEditor.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types.ts";
 import { useAccountStore } from "@/store/account.store.ts";
+import Editor from "@/components/Editor.vue";
+import { getAllTools } from "@/editorjs/editorTools.ts";
 
 const router = useRouter();
 const editTitle = ref(false);
 const slug = ref(null);
 const route = useRoute();
 const btnText = ref("Publish");
-// const fileUploadUrl = ref("");
 const createMode = ref(true);
 const loaded = ref(false);
 const toast = createToaster();
@@ -90,7 +90,6 @@ const fetchParentData = async () => {
         postCategories.value = response.data.data.postCategories;
         authors.value = response.data.data.authors;
         formData.value.author_id = response.data.data.author_id;
-        // fileUploadUrl.value = response.data.data.fileUploadUrl;
     } catch (error) {
         toast.error(error.response.data.message);
     }
@@ -297,6 +296,9 @@ const saveNote = (note) => {
     formData.value.description = note;
 };
 
+const selectedEditorTools = getAllTools();
+
+
 const submitForm = (publishedVal) => {
     formData.value.published = publishedVal;
     validationErrors.value = [];
@@ -326,19 +328,9 @@ const removeImageFromGallery = async (id): void => {
 
 };
 
-const insertImageToEditor = ref(false);
-let editorImage = ref(null);
-
 const blogFeature = ref(null);
 const toggleImageModalPost = (args = null): void => {
-    //check if socialType is object
-    if (typeof args == "object" && args != null) {
-        seoSocialType = args.socialType;
-        editorImage = args;
-        insertImageToEditor.value = true;
-    } else {
-        seoSocialType = args;
-    }
+    seoSocialType = args;
     validationErrors.value.images = [];
     blogFeature.value.openDialog(seoSocialType);
 };
@@ -353,13 +345,7 @@ function selectThisImage(image: Image, socialType = null) {
     if (seoSocialType && socialType != "image") {
         seoSelectedImage.value[seoSocialType] = image;
     } else {
-        // check if image is being inserted to editor
-        if (insertImageToEditor.value) {
-            editorImage.showImage(image.path, image.caption);
-            insertImageToEditor.value = false;
-        } else {
-            selectedImage.value = image;
-        }
+      selectedImage.value = image;
     }
 }
 
@@ -369,7 +355,6 @@ const removeSeoSelectedImage = (socialType) => {
 
 function PostTitle(text) {
     formData.value.title = text;
-
 }
 </script>
 <template>
@@ -378,7 +363,7 @@ function PostTitle(text) {
         <TableLoader />
     </div>
     <div v-else class="bg-white min-h-full">
-        <select-file ref="blogFeature" @file-selected="selectThisImage" />
+        <select-file ref="blogFeature" @file-selected="selectThisImage" class="!z-[9999999]"/>
         <Header
             :selectedImage="selectedImage"
             :formData="formData"
@@ -465,12 +450,13 @@ function PostTitle(text) {
                         <p class="text-base-50 mt-6 font-medium"><strong>{{ authStore.user.name }}</strong> published
                             this on <strong>{{ formData.published_on }}.</strong></p>
                         <div class="py-14">
-                            <NewPostEditor
-                                v-if="loaded"
-                                :note="formData.description"
-                                @save-note="saveNote"
-                                @toggleImageModal="toggleImageModalPost"
-                            />
+                          <Editor
+                            v-if="loaded"
+                            :note="formData.description"
+                            @save-note="saveNote"
+                            :tools="selectedEditorTools"
+                            :galleryImageTool="true"
+                          />
                         </div>
 
                         <transition
