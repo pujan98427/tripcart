@@ -25,7 +25,8 @@ use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
-
+use Illuminate\Support\Facades\File;
+use App\Jobs\GenerateSitemap;
 class PageController extends Controller
 {
     use AgencyHomePage;
@@ -37,6 +38,25 @@ class PageController extends Controller
     public function index(Request $request): View|RedirectResponse
     {
         return $this->renderPage($request, PageType::HOME);
+    }
+
+    public function sitemap()
+    {
+        $agency = agency();
+        // Define the path to the sitemap file inside the public folder
+        $path = public_path("sitemap/{$agency->domain}/sitemap.xml");
+
+        // Check if the file exists
+        if (!File::exists($path)) {
+            GenerateSitemap::dispatch($agency->domain);
+        }
+
+        // Get the sitemap file content
+        $sitemapContent = File::get($path);
+
+        // Return the sitemap content as an XML response
+        return response($sitemapContent, 200)
+            ->header('Content-Type', 'application/xml');
     }
 
     private function renderPage(Request $request, PageType $pageType): View|RedirectResponse

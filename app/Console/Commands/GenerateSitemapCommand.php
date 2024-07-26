@@ -12,7 +12,7 @@ class GenerateSitemapCommand extends Command
      *
      * @var string
      */
-    protected $signature = 'app:generate-sitemap-command';
+    protected $signature = 'app:generate-sitemap';
 
     /**
      * The console command description.
