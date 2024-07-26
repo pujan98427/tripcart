@@ -60,13 +60,13 @@
     @endif
     @if($pricing['starting_price'])
         <div class="trip-price">
-            <span class="text-tc_lg font-semibold mb-1"> From <del
+            <span class="text-tc_sm font-semibold mb-1"> From <del
                     class="text-[rgba(var(--base-color-70),0.4)] crossed-price">{{$currency}}{{$pricing['starting_price']}}</del></span>
-                <strong class="text-tc_4xl block discount-price">{{$currency}}{{$pricing['discount_price']}}</strong>
+                <strong class="text-tc_2xl block discount-price">{{$currency}}{{$pricing['discount_price']}}</strong>
         </div>
     @endif
         @if(!blank($highlight))
-            <div class="list-none  price-highlights space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }}">
+            <div class="list-none  price-highlights text-tc_xs font-medium space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }}">
 {{--                <x-editor-description :content="json_encode($highlight)" />--}}
                 <div id="editorJsBookingWidget{{$index}}"></div>
                 <textarea type="hidden" id="blocksBookingWidget{{$index}}" class="hidden" name="blocks"

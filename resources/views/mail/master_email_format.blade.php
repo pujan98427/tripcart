@@ -89,7 +89,7 @@
                 max-width: 470px;
             }
 
-            .text-xs {
+            .text-tc_xxs {
                 font-size: 0.75em;
                 line-height: 1.5;
             }

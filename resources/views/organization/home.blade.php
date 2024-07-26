@@ -343,7 +343,7 @@
                                         </svg>
                                     </span>
                                     <span>
-                                        <span class="text-[rgb(var(--base-color-50))] text-xs block">
+                                        <span class="text-[rgb(var(--base-color-50))] text-tc_xxs block">
                                             Duration
                                            
                                         </span>
@@ -360,7 +360,7 @@
                                             
                                     </span>
                                     <span>
-                                        <span class="text-[rgb(var(--base-color-50))] text-xs block">
+                                        <span class="text-[rgb(var(--base-color-50))] text-tc_xxs block">
                                             Grade
                                            
                                         </span>

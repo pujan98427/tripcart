@@ -78,7 +78,7 @@
             max-width: 470px;
         }
 
-        .text-xs {
+        .text-tc_xxs {
             font-size: 0.75em
                 /* 12px */
             ;
@@ -159,7 +159,7 @@
                                                 <p>Please <a href="" class="text-primary-100">click here</a> to view the
                                                     booking details on your dashboard.</p>
                                             </div>
-                                            <footer class=" text-xs max-w-[470px] mx-auto [rgb(var(--base-color-80))] mt-4 text-center">
+                                            <footer class=" text-tc_xxs max-w-[470px] mx-auto [rgb(var(--base-color-80))] mt-4 text-center">
                                                 <p class="text-center">
                                                     This is an automated email. You are receiving this email because you
                                                     booked a tour on our website.

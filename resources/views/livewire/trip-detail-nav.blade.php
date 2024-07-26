@@ -8,7 +8,7 @@
         color:rgb(var(--primary-color-100));
     }
 </style>
-<ul class="one-page-nav flex flex-wrap items-center gap-9  border-b border-[rgb(var(--base-color-20))] max-[1024px]:snap-x max-[1024px]:snap-mandatory max-[1024px]:flex-nowrap overflow-auto ">
+<ul class="one-page-nav flex flex-wrap text-tc_sm items-center gap-9  border-b border-[rgb(var(--base-color-20))] max-[1024px]:snap-x max-[1024px]:snap-mandatory max-[1024px]:flex-nowrap overflow-auto ">
 
     @foreach ($finalMenu as $menuName)
     <li>

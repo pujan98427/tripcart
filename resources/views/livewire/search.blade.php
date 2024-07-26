@@ -143,7 +143,7 @@
                                                 wire:ignore
                                             ></div>
                                         </div>
-                                        <div class=" flex gap-1 items-center justify-between mt-4 text-xs font-semibold  slider-info  ">
+                                        <div class=" flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold  slider-info  ">
                                             <span class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[0] : 0 }}</span>
                                             <span class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">{{ $filterDurations ? (int)$filterDurations[1] : $durations->last() }}</span>
                                         </div>
@@ -187,7 +187,7 @@
                                     $maxPrice = $maxPrice ?? 0; ?>
 
                                     <div
-                                        class="flex gap-1 items-center justify-between mt-4 text-xs font-semibold"
+                                        class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold"
                                     >
                                         <span
                                             class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
@@ -615,7 +615,7 @@
                                                                 ></div>
                                                             </div>
                                                             <div
-                                                                class="flex gap-1 items-center justify-between mt-4 text-xs font-semibold slider-info"
+                                                                class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold slider-info"
                                                             >
                                                                 <span
                                                                     class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
@@ -668,7 +668,7 @@
                                                             ></div>
                                                         </div>
                                                         <div
-                                                            class="flex gap-1 items-center justify-between mt-4 text-xs font-semibold slider-info"
+                                                            class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold slider-info"
                                                         >
                                                             <span
                                                                 class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
@@ -1272,7 +1272,7 @@
                                                                     @endif
                                                                 </strong>
                                                                 <p
-                                                                    class="text-xs"
+                                                                    class="text-tc_xxs"
                                                                 >
                                                                     You save
                                                                     @if ($trip->defaultPrice !== null)
