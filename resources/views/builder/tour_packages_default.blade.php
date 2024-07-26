@@ -133,7 +133,7 @@
                                                 </span>
                                                 <span class="duration">
                                                     <span
-                                                        class="text-[rgba(var(--base-color-50),1)] text-tc_xxs block"
+                                                        class="text-[rgba(var(--base-color-50),1)] text-tc_xs block"
                                                     >
                                                         Duration
                                                     </span>
@@ -165,7 +165,7 @@
                                                 </span>
                                                 <span class="difficulty-level">
                                                     <span
-                                                        class="text-[rgba(var(--base-color-50),1)] text-tc_xxs block"
+                                                        class="text-[rgba(var(--base-color-50),1)] text-tc_xs block"
                                                     >
                                                         Grade
                                                     </span>

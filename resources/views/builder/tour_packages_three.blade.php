@@ -82,7 +82,7 @@
                             class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
                         >
                             @if ($trip->duration_value_day)
-                                <li class="inline-flex items-center flex-nowrap">
+                                <li class="inline-flex text-tc_sm items-center flex-nowrap">
                                     <span class="inline-flex items-center gap-2 duration">
                                         <span class="icon"
                                             ><svg
@@ -117,7 +117,7 @@
                                 </li>
                             @endif
                             @if($trip->defaultPrice)
-                                <li class="inline-flex items-center flex-nowrap">
+                                <li class="inline-flex text-tc_sm items-center flex-nowrap">
                                     <span class="inline-flex items-center gap-2 total-pax">
                                         <span class="icon">
                                             <svg
@@ -142,7 +142,7 @@
                                 </li>
                             @endif
                             @if ($trip->difficultyLevel)
-                                <li class="inline-flex items-center flex-nowrap">
+                                <li class="inline-flex text-tc_sm items-center flex-nowrap">
                                     <span class="inline-flex items-center gap-2 difficulty-level">
                                         <span class="icon">
                                             <svg
@@ -170,7 +170,7 @@
                     <div class="flex items-center justify-between gap-4">
                         <span class="inline-flex items-start gap-2">
                             @if ($trip->defaultPrice !== null)
-                                <del class="text-alert-red crossed-price"> {{ $currency }}{{ $trip->defaultPrice->crossed_price }}</del>
+                                <del class="text-tc_sm text-alert-red crossed-price"> {{ $currency }}{{ $trip->defaultPrice->crossed_price }}</del>
                             @endif
                             @if ($trip->defaultPrice !== null)
                                 <strong class="text-tc_4xl selling-price">{{ $currency }}{{ $trip->defaultPrice->selling_price }}</strong>

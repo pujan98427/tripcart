@@ -75,7 +75,7 @@
                             >
                                 @if ($trip->duration_value_day)
                                     <li
-                                        class="inline-flex items-center flex-nowrap">
+                                        class="inline-flex text-tc_sm items-center flex-nowrap">
                                         <span
                                             class="inline-flex items-center gap-2 duration"
                                         >
@@ -117,7 +117,7 @@
                                 @endif
                                 @if($trip->defaultPrice)
                                     <li
-                                        class="inline-flex items-center flex-nowrap">
+                                        class="inline-flex text-tc_sm items-center flex-nowrap">
                                         <span
                                             class="inline-flex items-center gap-2 total-pax"
                                         >
@@ -145,7 +145,7 @@
                                 @endif
                                 @if ($trip->difficultyLevel)
                                     <li
-                                        class="inline-flex items-center flex-nowrap">
+                                        class="inline-flex text-tc_sm items-center flex-nowrap">
                                         <span
                                             class="inline-flex items-center gap-2 difficulty-level"
                                         >

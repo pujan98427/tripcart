@@ -180,11 +180,11 @@ function showMoreDestinations(index) {
         <div
             class=" bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-8 md:py-24 relative"
         >
-            <h2 class="text-center text-6xl section-title" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
+            <h2 class="text-center text-tc_5xl section-title" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
                 {{ props.layout_settings[0].value }}
             </h2>
             <p
-                class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description"
+                class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description"
                 v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
                 {{ props.layout_settings[1].value }}
             </p>
@@ -226,7 +226,7 @@ function showMoreDestinations(index) {
                                     class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
                                 >
                                     <li
-                                        class="inline-flex items-center flex-nowrap"
+                                        class="inline-flex text-tc_sm items-center flex-nowrap"
                                     >
                                         <span
                                             class="inline-flex items-center gap-2 duration"
@@ -267,7 +267,7 @@ function showMoreDestinations(index) {
                                         </span>
                                     </li>
                                     <li
-                                        class="inline-flex items-center flex-nowrap"
+                                        class="inline-flex text-tc_sm items-center flex-nowrap"
                                     >
                                         <span
                                             class="inline-flex items-center gap-2 total-pax"
@@ -293,7 +293,7 @@ function showMoreDestinations(index) {
                                         >
                                     </li>
                                     <li
-                                        class="inline-flex items-center flex-nowrap"
+                                        class="inline-flex text-tc_sm items-center flex-nowrap"
                                     >
                                         <span
                                             class="inline-flex items-center gap-2 difficulty-level"
@@ -387,7 +387,7 @@ function showMoreDestinations(index) {
                                     </transition>
 
                                 </div>
-                            <h3 class="text-xl mt-2 tour-title">
+                            <h3 class="text-tc_lg mt-2 tour-title">
                                 <a class="hover:text-[rgb(var(--primary-color-100))]" href=""
                                 >{{ trip.name }}</a
                                 >
@@ -397,7 +397,7 @@ function showMoreDestinations(index) {
                                     class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
                                 >
                                     <li
-                                        class="inline-flex items-center flex-nowrap"
+                                        class="inline-flex text-tc_sm items-center flex-nowrap"
                                         v-if="trip.duration_value_day"
                                     >
                                         <span
@@ -439,7 +439,7 @@ function showMoreDestinations(index) {
                                         </span>
                                     </li>
                                     <li
-                                        class="inline-flex items-center flex-nowrap"
+                                        class="inline-flex text-tc_sm items-center flex-nowrap"
                                         v-if="trip.default_price"
                                     >
                                         <span
@@ -467,7 +467,7 @@ function showMoreDestinations(index) {
                                         >
                                     </li>
                                     <li
-                                        class="inline-flex items-center flex-nowrap"
+                                        class="inline-flex text-tc_sm items-center flex-nowrap"
                                         v-if="trip.difficulty_level"
                                     >
                                         <span
@@ -496,7 +496,7 @@ function showMoreDestinations(index) {
                             </div>
                             <div class="border-t border-base-20 my-6 separator"></div>
                             <div class="">
-                                <a href="#" class="inline-block group rounded-lg  block w-full text-center font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] py-3.5 px-6 tour-btn">
+                                <a href="#" class="inline-block group rounded-lg text-tc_sm block w-full text-center font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] py-3.5 px-6 tour-btn">
                                     View Details
                                 </a>
                             </div>
@@ -507,7 +507,7 @@ function showMoreDestinations(index) {
             <div class="mt-8 px-4 md:mt-14 text-center max-w-[326px] w-full mx-auto">
                 <a
                     v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
-                    class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
+                    class="inline-block text-tc_sm group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
                     :class="props.style_settings && props.style_settings[0] && props.style_settings[0].value && props.style_settings[0].value=='filled'
                             ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
                             : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'"
