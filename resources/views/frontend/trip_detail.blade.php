@@ -1,8 +1,12 @@
-@extends('layouts.master')
+@extends('layouts.master', ['class' => 'trip-detail-page'])
 @section('meta')
     @include('frontend.partials.meta-headers', ['section_title' => ucwords($tripTitle)])
 @endsection
-
+<style>
+    .trip-detail-page .sticky-menu{
+        display: none;
+    }
+</style>
 @section("content")
     @livewire("header", ["navigations" => $navigations])
 
@@ -49,35 +53,7 @@
                     @endphp
 
                     <div
-                        x-data="{ topHeight: 0 }"
-                        x-init="function() {
-                            const updateTopHeight = () => {
-                                const stickyMenu = document.querySelector('.sticky-menu');
-                                topHeight = stickyMenu ? stickyMenu.offsetHeight : 0;
-                            };
-
-                            updateTopHeight(); 
-
-                            const observer = new MutationObserver((mutations) => {
-                                mutations.forEach((mutation) => {
-                                    if (mutation.type === 'childList' || mutation.type === 'attributes') {
-                                        updateTopHeight();
-                                    }
-                                });
-                            });
-
-                            const config = { attributes: true, childList: true, subtree: true };
-
-                            observer.observe(document.body, config);
-
-                            this.$watch('topHeight', () => {
-                                if (!document.body.contains(this.$el)) {
-                                    observer.disconnect();
-                                }
-                            });
-                            }"
-                        :class="{'mb-8 sticky pt-2  bg-[rgb(var(--white-color))] overflow-hidden scroll-mt-14 z-[9998] trip-nav': true}"
-                        :style="`top: ${topHeight}px`"
+                        class="mb-8 sticky pt-2 top-0 bg-[rgb(var(--white-color))] overflow-hidden scroll-mt-14 z-[9998] trip-nav"
                     >
                         <livewire:trip-detail-nav
                             :trip="[

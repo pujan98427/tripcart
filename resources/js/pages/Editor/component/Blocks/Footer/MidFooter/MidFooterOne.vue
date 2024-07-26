@@ -66,6 +66,8 @@ const styles = reactive<Styles>({
 
 watch( props, () => {
     styles.footerMenuFontSize = props.style_settings && props.style_settings[2] && props.style_settings[2].options?props.style_settings[2].options['menu'].value+'px':'16px';
+    styles.backgroundColor = props.style_settings && props.style_settings[0] && props.style_settings[0].value ? hexToRgb(props.style_settings[0].value) : "rgb(16,31,55)";
+    styles.textColor = props.style_settings && props.style_settings[1] && props.style_settings[1].value ? hexToRgb(props.style_settings[1].value) : "rgb(255,255,255)";
 });
 </script>
 <template>
@@ -93,8 +95,15 @@ watch( props, () => {
                                         :src="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value ?props.layout_settings[1].options.image.value.path:null"
                                     />
                                 </a>
-                                <!-- import image from header -->
-                                <!-- <img src="/images/TravelSassLogoPng.png" alt="" srcset="" v-else-if=""/> -->
+                                <template v-else>
+                                    <a href="#" class="inline-block no-underline max-w-[var(--logoMaxWidth)]" v-if="builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[0] && builderStore.userBlockLayouts[0].layout_settings[0].options && builderStore.userBlockLayouts[0].layout_settings[0].options.image && builderStore.userBlockLayouts[0].layout_settings[0].options.image.value">
+                                        <img
+                                            alt=" Logo"
+                                            class="mx-auto "
+                                            :src="builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[0] && builderStore.userBlockLayouts[0].layout_settings[0].options && builderStore.userBlockLayouts[0].layout_settings[0].options.image && builderStore.userBlockLayouts[0].layout_settings[0].options.image.value ?builderStore.userBlockLayouts[0].layout_settings[0].options.image.value.path:null"
+                                        />
+                                    </a>
+                                </template>
                             </figure>
                             <p class="mt-2 logo-description" v-if="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value">{{ props.layout_settings[3].value }}</p>
 
@@ -162,7 +171,7 @@ watch( props, () => {
                             <Affiliations 
                                 :affiliation_label="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null"
                                 :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
-                                 :imageSize="'max-w-[28px]'"
+                                 :imageSize="'max-w-[110px]'"
                                 />
                         </div>
                     

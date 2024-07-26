@@ -1,16 +1,16 @@
 <div class="{{ $type == 'desktop' ? 'flex-[0_0_380px]  sticky top-8 hidden lg:block' : '' }}">
     <div class="bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
         <div class="flex gap-4">
-            <figure class="max-w-[120px]">
+            <figure class="w-[120px] h-[120px]">
                 @if ($trip->defaultImage)
-                    <img class="rounded-2xl "
+                    <img class="rounded-2xl w-full h-full object-cover"
                         src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
-                        height="100" width="120" alt="{{ $trip->defaultImage->image->title }}">
+                        height="120px" width="120px" alt="{{ $trip->defaultImage->image->title }}">
                 @else
-                    <img class="rounded-2xl " src="https://placehold.co/120x100" alt="">
+                <div class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] w-[120px] h-[120px]  fallback-avatar"></div>
                 @endif
             </figure>
-            <h3 class="">{{ $trip->name }}</h3>
+            <h3 class="flex-1">{{ $trip->name }}</h3>
         </div>
         <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div>
         <div class="space-y-4">

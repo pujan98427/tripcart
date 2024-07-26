@@ -17,6 +17,8 @@ import ValidationError from "@/components/ValidationError.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
+import ToolTip from "@/components/ToolTip.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 
 const authStore = useAuthStore();
 const store = useAccountStore();
@@ -162,7 +164,20 @@ onMounted(() => {
         <form class="space-y-6" @submit.prevent="updateProfile">
             <div class="flex flex-col md:flex-row gap-4">
                 <div class="basis-[248px]">
-                    <label for="trip" class="text-sm font-semibold text-base-100">Profile Picture</label>
+                    <label for="trip" class="text-sm  font-semibold text-base-100">Profile Picture
+                        <span
+                                                class="align-middle inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                                            >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="max-w-[200px!important] !z-[99999]"
+                                                    :centerMode="true"
+                                                >Recommended image size
+                                                    200px x 200px</ToolTip
+                                                >
+                                            </span>
+
+                    </label>
                 </div>
                 <div class="flex-1">
                     <div class="flex items-center gap-4">

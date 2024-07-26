@@ -19,7 +19,7 @@ const props = defineProps<PropsInterface>();
         <h2 class="font-medium" v-if="props.title">
             {{ props.title }}
         </h2>
-        <span class="text-base-50 inline-block mt-3 leading-[1.21]" for="">{{
+        <span class="text-base-60 inline-block mt-3 leading-[1.21]" for="">{{
             props.subTitle
         }}</span>
         <slot></slot>

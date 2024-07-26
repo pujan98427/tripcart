@@ -19,7 +19,7 @@ class BlockLayoutSeeder extends Seeder
                 'identifier' => 'header_default'
             ],
             [
-                'name' => 'Footer Default',
+                'name' => 'Bottom Footer Default',
                 'block_id' => 2,
                 'identifier' => 'footer_default'
             ],

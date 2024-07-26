@@ -174,7 +174,7 @@ const requireSeo = ref(false);
             <select-file ref="categoryImage" title="Featured Image" @file-selected="selectThisImage"/>
             <AsideMenu />
             <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+                <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <div class="text-left">
                         <form @submit.prevent="createPostCategory">
                             <div>

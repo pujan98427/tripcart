@@ -314,22 +314,25 @@ function SaveCustomDomain() {
                                     Instructions
                                 </label>
                                 <p class="text-base-80 pl-9">
-                                    Set the following DNS records to activate
-                                    your domain.
+                                    Change your nameservers to the following:
                                 </p>
                                 <div class="flex gap-6 mt-4 pl-9">
                                     <div class="basis-[120px]">
                                         <span for="" class="font-semibold"
                                         >Type</span
                                         >
-                                        <p class="mt-3 text-base-80">CNAME</p>
+                                        <p class="mt-3 text-base-80">NS</p>
+                                        <p class="mt-3 text-base-80">NS</p>
                                     </div>
                                     <div class="">
                                         <span for="" class="font-semibold"
-                                        >Answer</span
+                                        >Value</span
                                         >
                                         <p class="mt-3 text-base-80">
-                                            Your domain name here
+                                            ignat.ns.cloudflare.com
+                                        </p>
+                                        <p class="mt-3 text-base-80">
+                                            walk.ns.cloudflare.com
                                         </p>
                                     </div>
                                 </div>
