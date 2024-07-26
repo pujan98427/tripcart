@@ -12,7 +12,7 @@
     @endif
         <div class=" flex sm:items-center flex-col sm:flex-row gap-y-4 gap-x-8 md:gap-x-16 sm:justify-between  ">
             <div class="space-y-2 flex-1">
-                <div class="flex flex-wrap gap-6 group relative">
+                <div class="flex flex-wrap gap-6 group relative {{ !$activeItem->description?'items-center':'' }}">
                     @if ($activeItem->image)
                         <figure class="addon-image max-w-[120px]">
                             <img class="rounded-2xl  object-cover" src="{{$activeItem->image}}" alt="addon image">

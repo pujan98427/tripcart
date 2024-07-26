@@ -39,7 +39,7 @@ const typographySettings = ref({
             type: "slider",
             text: "Font Size",
             unit: "px",
-            value: 16,
+            value: 18,
         },
     },
     heading_font: {

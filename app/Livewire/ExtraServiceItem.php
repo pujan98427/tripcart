@@ -55,12 +55,46 @@ class ExtraServiceItem extends Component
 
     public function updateQuantity()
     {
+        if (gettype($this->item) == 'array') {
+            $this->activeItem = ModelsExtraServiceItem::where('id',$this->item['id'])->first();
+            if ($this->activeItem->defaultImage) {
+                $image = optional(optional($this->activeItem->defaultImage)->image)->image;
+                $this->activeItem->image = GalleryService::getFullImagePathWithUser($image,$this->activeItem->user_id);
+            }else{
+                $this->activeItem->image = null;
+            }
+        }else{
+            $this->activeItem = ModelsExtraServiceItem::where('id',$this->item->id)->first();
+            if ($this->activeItem->defaultImage) {
+                $image = optional(optional($this->activeItem->defaultImage)->image)->image;
+                $this->activeItem->image = GalleryService::getFullImagePathWithUser($image,$this->activeItem->user_id);
+            }else{
+                $this->activeItem->image = null;
+            }
+        }
         isset($this->quantity)?
         $this->dispatch('update-extra-service', $this->item, $this->quantity):$this->dispatch('update-extra-service', $this->item, 0);
     }
 
     public function showHideDescription()
     {
+        if (gettype($this->item) == 'array') {
+            $this->activeItem = ModelsExtraServiceItem::where('id',$this->item['id'])->first();
+            if ($this->activeItem->defaultImage) {
+                $image = optional(optional($this->activeItem->defaultImage)->image)->image;
+                $this->activeItem->image = GalleryService::getFullImagePathWithUser($image,$this->activeItem->user_id);
+            }else{
+                $this->activeItem->image = null;
+            }
+        }else{
+            $this->activeItem = ModelsExtraServiceItem::where('id',$this->item->id)->first();
+            if ($this->activeItem->defaultImage) {
+                $image = optional(optional($this->activeItem->defaultImage)->image)->image;
+                $this->activeItem->image = GalleryService::getFullImagePathWithUser($image,$this->activeItem->user_id);
+            }else{
+                $this->activeItem->image = null;
+            }
+        }
         $this->showFullDescription = !$this->showFullDescription;
     }
 }

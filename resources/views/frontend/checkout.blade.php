@@ -11,7 +11,7 @@
     @endphp
 
     <div class="bg-base-20 min-h-full">
-        @livewire("header", ["navigations" => $navigations])
+        @livewire("checkout-header")
 
         <div class="container-1200 pb-16 mx-auto mt-8">
             <h2 class="text-tc_4xl">Confirm & Pay</h2>
