@@ -20,6 +20,7 @@ const description = ref<OutputData>(null);
 const loadEditor = ref(false);
 const customForms = ref([]);
 const inquiryForm = ref({});
+const buttonLabel = ref('Inquire Now');
 
 async function getTripHighlight() {
     try {
@@ -43,6 +44,7 @@ async function fetchInquiryForm() {
                     title: response.data.data?.inquiryForm.title,
                     slug: response.data.data?.inquiryForm.slug,
                 };
+                buttonLabel.value = response.data.data?.inquiryForm.button_label;
             }
             loadEditor.value = true;
         }
@@ -57,6 +59,7 @@ async function submitForm() {
         const response = await saveTourHighlight({
             description: description.value,
             inquiryForm: inquiryForm.value,
+            button_label: buttonLabel.value,
         });
         if (response) {
             toast.success(response.data.message);
@@ -135,7 +138,7 @@ onBeforeMount(async() => {
                                 </label>
                             </div>
                             <div  class="relative z-[100] w-full">
-                                <Input type="text" placeholder="Enter Button Label" class=""  />
+                                <Input type="text" placeholder="Enter Button Label" v-model="buttonLabel"  />
                             </div>
                         </div>
                         <div class="border-t border-base-30 pb-2"></div>
