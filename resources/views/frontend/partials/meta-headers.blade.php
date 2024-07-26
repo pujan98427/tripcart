@@ -9,10 +9,11 @@
         $robots .= issetVal($seoMataHeaders, "no_index") == true ? "noindex, " : "";
         $robots .= issetVal($seoMataHeaders, "no_follow") == true ? "nofollow, " : "";
         $robots .= issetVal($seoMataHeaders, "no_image_index") == true ? "noimageindex, " : "";
-        $robots .= issetVal($seoMataHeaders, "no_snippet") == true ? "nosnippet, " : "";
         $robots .= issetVal($seoMataHeaders, "no_archive") == true ? "noarchive, " : "";
+        $robots .= issetVal($seoMataHeaders, "no_snippet") == true ? "nosnippet" : "";
+        $robots = rtrim($robots, ", ");
     } else {
-        $robots = "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large";
+        $robots = "index, follow";
     }
     // SEO meta tags
     $type = issetVal($seoMataHeaders["type"] ?? "");
@@ -209,8 +210,14 @@
 @if ($twitterImage)
     <meta name="twitter:image" content="{{ secureURL($twitterImage) }}" />
     <meta property="twitter:image" content="{{ secureURL($twitterImage) }}" />
-    <meta name="twitter:image:secure_url" content="{{ secureURL($twitterImage) }}" />
-    <meta property="twitter:image:secure_url" content="{{ secureURL($twitterImage) }}" />
+    <meta
+        name="twitter:image:secure_url"
+        content="{{ secureURL($twitterImage) }}"
+    />
+    <meta
+        property="twitter:image:secure_url"
+        content="{{ secureURL($twitterImage) }}"
+    />
     <meta name="twitter:image:width" content="{{ $twitterImageWidth }}" />
     <meta property="twitter:image:width" content="{{ $twitterImageWidth }}" />
     <meta name="twitter:image:height" content="{{ $twitterImageHeight }}" />
@@ -262,7 +269,11 @@
 <!-- Canonical Link Tag -->
 @if ($canonical_url)
     <link rel="canonical" href="{{ secureURL($canonical_url) }}" />
-    <link rel="alternate" hreflang="x-default" href="{{ secureURL($canonical_url) }}" />
+    <link
+        rel="alternate"
+        hreflang="x-default"
+        href="{{ secureURL($canonical_url) }}"
+    />
 @endif
 
 <!-- Favicon and Apple Touch Icon -->

@@ -20,6 +20,7 @@ use Illuminate\Support\Facades\Route;
 
 Route::group(['middleware' => ['domain-validator', 'redirection']], function () {
     Route::get('/', [PageController::class, 'index'])->name('agency.home');
+    Route::get('/sitemap.xml', [PageController::class, 'sitemap'])->name('agency.sitemap');
     Route::get('/blog', [PostController::class, 'blog'])->name('agency.blog');
     Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
     Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');

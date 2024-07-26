@@ -58,7 +58,7 @@ class GenerateSitemap implements ShouldQueue
         $directory = public_path("sitemap/{$domain}");
 
         if (!File::exists($directory)) {
-            File::makeDirectory($directory, 0777, true, true);
+            File::makeDirectory($directory, 0755, true, true);
         }
     }
 
