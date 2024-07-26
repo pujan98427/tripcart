@@ -66,7 +66,7 @@ class CheckoutController extends Controller
 
         if(count($tripExtraServiceIds) > 0){
             $extraServices = ExtraService::query()
-                ->with('extra_service_items')
+                ->with('extra_service_items','extra_service_items.defaultImage')
                 ->where('agency_id', $agency->id)
                 ->has('extra_service_items', '>', '0')
                 ->where('status',1)
