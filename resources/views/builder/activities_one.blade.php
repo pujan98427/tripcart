@@ -7,7 +7,7 @@
 <div class="m-[var(--section-spacing)] relative activity-section">
     <div class="container-1320 mx-auto">
         @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-            <h2 class="text-center text-6xl section-title">
+            <h2 class="text-center text-tc_5xl section-title">
                 {{ $layout_settings[1]->value }}
             </h2>
         @endif
@@ -54,7 +54,7 @@
                         >{{ $activity->name }}
                         </a>
                     </h3>
-                    <p class="  mt-1 act-description">
+                    <p class="text-tc_sm  mt-1 act-description">
                         {{ $activity->trips_count }} {{ $activity->trips_count>1?'tours':'tour' }}
                     </p>
                 </div>
