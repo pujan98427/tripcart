@@ -6,7 +6,7 @@
 
 <div id="userBlockLayout-{{ $componentIndex }}" class="mt-10 md:mt-24 blog-section">
     @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
-        <h2 class="text-center text-6xl section-title">
+        <h2 class="text-center text-tc_5xl section-title">
             {{ $layout_settings[0]->value }}
         </h2>
     @endif
