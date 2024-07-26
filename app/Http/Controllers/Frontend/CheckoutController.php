@@ -4,7 +4,6 @@ namespace App\Http\Controllers\Frontend;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\StoreBookingRequest;
-use App\Http\Resources\Frontend\ExtraServiceResource;
 use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\ExtraService;
