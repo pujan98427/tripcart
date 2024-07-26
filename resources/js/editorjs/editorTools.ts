@@ -14,12 +14,13 @@ export const editorTools = {
         class: Header,
         inlineToolbar: ["link"]
     },
+    nestedList: NestedList,
     list: {
         class: NestedList,
         inlineToolbar: true,
         config: {
-            defaultStyle: "unordered"
-        }
+            defaultStyle: "unordered",
+        },
     },
     LinkTool: {
         class: LinkTool,
