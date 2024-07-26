@@ -134,6 +134,7 @@ class AgencyNavigationLinksService
             ->where('status', 1)
             ->get(['title', 'slug', 'id', 'parent_id']);
 
+        $links =[];
         $postCategories->each(function ($d) use (&$links, $category) {
             $links[] = [
                 'label' => $d->title,
