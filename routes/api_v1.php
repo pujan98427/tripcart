@@ -134,6 +134,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('difficulty-levels/store', [DifficultyController::class, 'storeDifficulty']);
     Route::apiResource('difficulty-levels', DifficultyController::class)->except(['create', 'show', 'edit']);
     Route::get('get-trip-highlight', [AgencyController::class, 'getTripHighlight']);
+    Route::get('get-inquiry-form', [AgencyController::class, 'getInquiryForm']);
     Route::post('save-trip-highlight', [AgencyController::class, 'storeTripHighlight']);
 
     Route::prefix('gallery')->group(function () {

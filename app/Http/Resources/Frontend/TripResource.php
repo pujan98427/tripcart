@@ -25,6 +25,7 @@ class TripResource extends JsonResource
             $groupDiscounts = $this->prices->flatMap(function ($price) {
                 return $price->groupDiscounts->map(function ($groupDiscount) {
                     return [
+                        'id' => $groupDiscount->discountable_id,
                         'min_person' => $groupDiscount->min_person,
                         'max_person' => $groupDiscount->max_person,
                         'price'      => $groupDiscount->price,

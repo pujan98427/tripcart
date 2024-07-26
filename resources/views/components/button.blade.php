@@ -8,7 +8,7 @@
 ])
 
 @php
-    $baseClasses = "group rounded-lg border-2 font-medium transition-all";
+    $baseClasses = "group rounded-lg border-2 font-medium transition-all text-tc_sm";
     $filledClasses = "text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] ";
     $goshClasses = "text-[rgb(var(--primary-color-100))] bg-[rgb(var(--white-color))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]";
     $finalClasses = $outline ? $goshClasses : $filledClasses;
