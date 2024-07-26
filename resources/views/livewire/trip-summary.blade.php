@@ -55,7 +55,7 @@
                     <span>{{ $this->totalTraveller }}</span>
                     @foreach ($initialPriceForReference as $price)
                         @if($travellerDetail[$price['category']] > 0)
-                            <div class="text-sm" wire:key="{{ strtolower($price['label']) }}">
+                            <div class="text-tc_xs" wire:key="{{ strtolower($price['label']) }}">
                                 <div>
                                     <span>
                                         {{ $travellerDetail[$price['category']]}}
@@ -91,7 +91,7 @@
                         <div class="flex justify-between gap-4 last:mt-4">
                             <div class="">
                                 <label class="max-w-[210px] w-full leading-[1.5]" for="">{{ $service['title'] }}</label>
-                                <div class="[rgb(var(--base-color-80))] text-sm">
+                                <div class="[rgb(var(--base-color-80))] text-tc_xs">
                                     {{ $service['service_title'] }}
                                     <span class="[rgb(var(--base-color-80))] pt-1">{{ $service['quantity'] }} x
                                         {{ $currency }}{{ $service['price'] }}</span>

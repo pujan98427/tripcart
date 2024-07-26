@@ -1,4 +1,4 @@
-<div class="flex max-[767px]:justify-between text-sm dest-list"  x-data="{showMoreData: false}"  [x-cloak]>
+<div class="flex max-[767px]:justify-between text-tc_xs dest-list"  x-data="{showMoreData: false}"  [x-cloak]>
     @if ($showLabel)
         <strong class="font-semibold flex-[0_0_110px] ">Destinations:</strong>
     @endif

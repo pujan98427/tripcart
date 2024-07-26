@@ -61,14 +61,14 @@
                 <div class="text-left bg-white border-t border-base-30 shadow-1 mt-8 rounded-2xl ">
                     <table class=" rounded-lg w-full">
                         <thead>
-                            <tr class="bg-base-150 text-base-500 border-b font-medium border-base-30 text-sm">
+                            <tr class="bg-base-150 text-base-500 border-b font-medium border-base-30 text-tc_xs">
                                 <th class="px-6 py-3">Plan</th>
                                 <th class="px-6 py-3 border-b">Price</th>
                             </tr>
                         </thead>
                         <tbody>
                             <tr
-                                class="even:bg-base-150 border-b text-sm text-base-500 border-base-30 last:border-b-0 rounded-2xl">
+                                class="even:bg-base-150 border-b text-tc_xs text-base-500 border-base-30 last:border-b-0 rounded-2xl">
                                 <td class="px-6 py-3">
                                     <span class="line-clamp-1">{{ $invoice['plan']['title'] }}</span>
                                 </td>

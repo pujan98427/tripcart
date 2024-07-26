@@ -1,4 +1,4 @@
-<div class="flex max-[767px]:justify-between text-sm">
+<div class="flex max-[767px]:justify-between text-tc_xs">
     <strong class="font-semibold flex-[0_0_110px] ">Activities:</strong>
     <span id="activities-show-less-{{$tripId}}">
             @foreach ($activities->slice(0,3) as $activity)

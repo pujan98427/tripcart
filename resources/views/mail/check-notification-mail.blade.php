@@ -85,7 +85,7 @@
             line-height: 1.5;
         }
 
-        .text-sm {
+        .text-tc_xs {
             font-size: 0.875em
                 /* 14px */
             ;
@@ -150,7 +150,7 @@
 
                                             </header>
 
-                                            <div class="p-8 text-sm bg-white border-base-30 rounded-lg mt-4 space-y-4">
+                                            <div class="p-8 text-tc_xs bg-white border-base-30 rounded-lg mt-4 space-y-4">
                                                 <p>Dear Admin,</p>
                                                 <p>
                                                     A new tour booking has been made on your website. The booking

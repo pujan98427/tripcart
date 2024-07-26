@@ -29,31 +29,31 @@
                     @csrf
                     <input type="hidden" name="token"  value="{{ request()->route('token') }}">
                     <div class="mb-4 pw-hide relative">
-                        <input readonly disabled class="py-2.5 px-4 rounded-lg  shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40"
+                        <input readonly disabled class="py-2.5 px-4 rounded-lg  shadow-1 h-11 border border-base-30 w-full text-tc_xs text-base-100 placeholder-base-40"
                                type="email" name="email"  value="{{ $reset->email }}" placeholder="Email Address" />
                         @error('email')
                         <small class="text-danger">{{ $message }}</small>
                         @enderror
                     </div>
                     <div class="mb-4 pw-hide relative">
-                        <input class="py-2.5 px-4 rounded-lg  shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40"
+                        <input class="py-2.5 px-4 rounded-lg  shadow-1 h-11 border border-base-30 w-full text-tc_xs text-base-100 placeholder-base-40"
                                name="password" placeholder="New Password" type="password" />
                         @error('password')
                         <small class="text-danger">{{ $message }}</small>
                         @enderror
                     </div>
                     <div class="mb-4 pw-hide relative">
-                        <input class="py-2.5 px-4 rounded-lg  shadow-1 h-11 border border-base-30 w-full text-sm text-base-100 placeholder-base-40"
+                        <input class="py-2.5 px-4 rounded-lg  shadow-1 h-11 border border-base-30 w-full text-tc_xs text-base-100 placeholder-base-40"
                                name="password_confirmation" placeholder="Confirm Password" type="password" />
                         @error('password_confirmation')
                         <small class="text-danger">{{ $message }}</small>
                         @enderror
                     </div>
-                    <Button class="py-[11px] w-full px-4 text-sm rounded border font-semibold text-white border-primary-100 bg-primary-100 hover:bg-white  hover:text-primary-100">
+                    <Button class="py-[11px] w-full px-4 text-tc_xs rounded border font-semibold text-white border-primary-100 bg-primary-100 hover:bg-white  hover:text-primary-100">
                         Change Password
                     </Button>
 
-                    <p class="text-base-50 text-sm max-w-[360px] mx-auto font-medium text-center">
+                    <p class="text-base-50 text-tc_xs max-w-[360px] mx-auto font-medium text-center">
                         By clicking either button, you agree to our
                         <a class="hover:text-primary-100" href="https://tripcart.com/terms-and-conditions" rel="noopener noreferrer" target="_blank">Terms</a> and
                         <a class="hover:text-primary-100" href="https://tripcart.com/privacy-policy" rel="noopener noreferrer" target="_blank">Privacy Policy</a>
@@ -75,12 +75,12 @@
 {{--            <input type="hidden" name="email"  value="{{ $reset->email }}">--}}
 {{--            <input type="hidden" name="token"  value="{{ request()->route('token') }}">--}}
 {{--            <div class=" mb-4">--}}
-{{--                <label class="font-medium text-sm mb-2 inline-block" for="">New Password</label>--}}
-{{--                <input  type="password" name="password" class="rounded-xl shadow-1 h-14 border-2 border-base-color-30 w-full text-sm text-base-color-70 placeholder-base-color-70 py-2.5 px-4  " >--}}
+{{--                <label class="font-medium text-tc_xs mb-2 inline-block" for="">New Password</label>--}}
+{{--                <input  type="password" name="password" class="rounded-xl shadow-1 h-14 border-2 border-base-color-30 w-full text-tc_xs text-base-color-70 placeholder-base-color-70 py-2.5 px-4  " >--}}
 {{--            </div>--}}
 {{--            <div class=" mb-4">--}}
-{{--                <label class="font-medium text-sm mb-2 inline-block" for="">Confirm Password</label>--}}
-{{--                <input  type="password" name="password_confirmation" class="rounded-xl shadow-1 h-14 border-2 border-base-color-30 w-full text-sm text-base-color-70 placeholder-base-color-70 py-2.5 px-4  " >--}}
+{{--                <label class="font-medium text-tc_xs mb-2 inline-block" for="">Confirm Password</label>--}}
+{{--                <input  type="password" name="password_confirmation" class="rounded-xl shadow-1 h-14 border-2 border-base-color-30 w-full text-tc_xs text-base-color-70 placeholder-base-color-70 py-2.5 px-4  " >--}}
 {{--            </div>--}}
 
 {{--            <div class="">--}}

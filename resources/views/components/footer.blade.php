@@ -110,7 +110,7 @@
                                 <label for=""
                                     class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] w-5 h-5 cursor-pointer"></label>
                             </span>
-                            <label for="" class="text-[rgb(var(--white-color))] ml-3 font-medium text-sm cursor-pointer">
+                            <label for="" class="text-[rgb(var(--white-color))] ml-3 font-medium text-tc_xs cursor-pointer">
                                 I accept the terms & conditions
                             </label>
                         </div>

@@ -35,7 +35,7 @@ Error Page
                 <form  class="relative w-full" >
                     <div class="">
                         <input
-                            class="h-[60px] text-sm shadow-1 rounded-lg py-3 border-2 border-[rgb(var(--base-color-30))] w-full pr-3.5 pl-[38px] inline-block placeholder-base-50"
+                            class="h-[60px] text-tc_xs shadow-1 rounded-lg py-3 border-2 border-[rgb(var(--base-color-30))] w-full pr-3.5 pl-[38px] inline-block placeholder-base-50"
                             type="search"
                             name="search"
                             placeholder="Search keywords"

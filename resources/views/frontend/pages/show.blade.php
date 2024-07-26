@@ -96,7 +96,7 @@
     --}}
     @if(session('message'))
     <div id="toast-body" class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out" style="display: block;">
-       <div class="rounded py-4 px-6 font-medium text-sm bg-[#F6FEF9] border border-[#12B76A]">
+       <div class="rounded py-4 px-6 font-medium text-tc_xs bg-[#F6FEF9] border border-[#12B76A]">
            <p>{{ session('message') }}</p>
        </div>
     </div>

@@ -44,7 +44,7 @@
         <span class="flex items-center flex-wrap justify-center gap-2 mb-2 category-list">
             @foreach ($post->postCategories as $postCategory)
                 <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
-                   class="rounded-[30px] px-4 min-w-fit inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm
+                   class="rounded-[30px] px-4 min-w-fit inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs
                 font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{
                 $postCategory->title }}</a>
             @endforeach
@@ -97,7 +97,7 @@
                     <div class=" flex-1 prev-post">
 
                         <a href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
-                           class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 btn">
+                           class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 btn">
                             <x-svgs.ArrowLeftSvg />
                             Previous
                         </a>
@@ -112,7 +112,7 @@
                 @if($next_post)
                     <div class="text-right flex-1 next-post">
                         <a href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
-                           class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ml-auto btn">
+                           class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ml-auto btn">
                             Next
                             <span class="rotate-180">
                                 <x-svgs.ArrowLeftSvg />
@@ -246,7 +246,7 @@
                             <span class="inline-flex items-center flex-wrap gap-2 post-category-list">
                                  @foreach ($post->postCategories as $postCategory)
                                     <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
-                                       class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
+                                       class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
                                 @endforeach
                             </span>
                             </div>

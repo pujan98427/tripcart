@@ -253,13 +253,13 @@
                                                     </span>
                                                     <label
                                                         for="{{ $destination->slug }}"
-                                                        class="ml-3 font-medium text-sm cursor-pointer"
+                                                        class="ml-3 font-medium text-tc_xs cursor-pointer"
                                                     >
                                                         {{ $destination->name }}
                                                     </label>
                                                 </div>
                                                 <span
-                                                    class="text-sm text-[rgb(var(--base-color-50))]"
+                                                    class="text-tc_xs text-[rgb(var(--base-color-50))]"
                                                 >
                                                     {{ $destination->trips_count }}
                                                     {{-- {{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }} --}}
@@ -291,13 +291,13 @@
                                                                 </span>
                                                                 <label
                                                                     for="{{ $childDestination->slug }}"
-                                                                    class="ml-3 font-medium text-sm cursor-pointer"
+                                                                    class="ml-3 font-medium text-tc_xs cursor-pointer"
                                                                 >
                                                                     {{ $childDestination->name }}
                                                                 </label>
                                                             </div>
                                                             <span
-                                                                class="text-sm text-[rgb(var(--base-color-50))]"
+                                                                class="text-tc_xs text-[rgb(var(--base-color-50))]"
                                                             >
                                                                 {{ $childDestination->trips_count }}
                                                             </span>
@@ -370,13 +370,13 @@
                                                 </span>
                                                 <label
                                                     for="{{ $activity->slug }}"
-                                                    class="ml-3 font-medium text-sm cursor-pointer"
+                                                    class="ml-3 font-medium text-tc_xs cursor-pointer"
                                                 >
                                                     {{ $activity->name }}
                                                 </label>
                                             </div>
                                             <span
-                                                class="text-sm text-[rgb(var(--base-color-50))]"
+                                                class="text-tc_xs text-[rgb(var(--base-color-50))]"
                                             >
                                                 {{ $activity->trips_count }}
                                             </span>
@@ -408,13 +408,13 @@
                                                     </span>
                                                     <label
                                                         for="{{ $activity->slug }}"
-                                                        class="ml-3 font-medium text-sm cursor-pointer"
+                                                        class="ml-3 font-medium text-tc_xs cursor-pointer"
                                                     >
                                                         {{ $activity->name }}
                                                     </label>
                                                 </div>
                                                 <span
-                                                    class="text-sm text-[rgb(var(--base-color-50))]"
+                                                    class="text-tc_xs text-[rgb(var(--base-color-50))]"
                                                 >
                                                     {{ $activity->trips_count }}
                                                 </span>
@@ -482,13 +482,13 @@
                                                 </span>
                                                 <label
                                                     for="{{ $difficultyLevel->slug }}"
-                                                    class="ml-3 font-medium text-sm cursor-pointer"
+                                                    class="ml-3 font-medium text-tc_xs cursor-pointer"
                                                 >
                                                     {{ $difficultyLevel->title }}
                                                 </label>
                                             </div>
                                             <span
-                                                class="text-sm text-[rgb(var(--base-color-50))]"
+                                                class="text-tc_xs text-[rgb(var(--base-color-50))]"
                                             >
                                                 {{ $difficultyLevel->trips_count }}
                                             </span>
@@ -507,7 +507,7 @@
                                 <select
                                     wire:change="setSorting($event.target.value)"
                                     aria-label="trip sorting"
-                                    class="sass-ui text-sm border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl hidden lg:block max-w-[260px]"
+                                    class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-xl hidden lg:block max-w-[260px]"
                                 >
                                     <option
                                         value="created_at,desc"
@@ -542,7 +542,7 @@
                         >
                             <div class="">
                                 <button
-                                    class="py-[11px] mobile-filter-toggle hover:border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] rounded-lg border border-[rgb(var(--base-color-30))] gap-2 inline-flex px-6 text-sm"
+                                    class="py-[11px] mobile-filter-toggle hover:border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] rounded-lg border border-[rgb(var(--base-color-30))] gap-2 inline-flex px-6 text-tc_xs"
                                 >
                                     <span>
                                         <x-svgs.FilterSvg />
@@ -736,13 +736,13 @@
                                                                         </span>
                                                                         <label
                                                                             for="{{ $destination->slug }}-mobile"
-                                                                            class="ml-3 font-medium text-sm cursor-pointer"
+                                                                            class="ml-3 font-medium text-tc_xs cursor-pointer"
                                                                         >
                                                                             {{ $destination->name }}
                                                                         </label>
                                                                     </div>
                                                                     <span
-                                                                        class="text-sm text-[rgb(var(--base-color-50))]"
+                                                                        class="text-tc_xs text-[rgb(var(--base-color-50))]"
                                                                     >
                                                                         {{ $destination->parentTripsCount + $destination->childDestinations->sum("trips_count") }}
                                                                     </span>
@@ -775,13 +775,13 @@
                                                                                     </span>
                                                                                     <label
                                                                                         for="{{ $childDestination->slug }}-mobile"
-                                                                                        class="ml-3 font-medium text-sm cursor-pointer"
+                                                                                        class="ml-3 font-medium text-tc_xs cursor-pointer"
                                                                                     >
                                                                                         {{ $childDestination->name }}
                                                                                     </label>
                                                                                 </div>
                                                                                 <span
-                                                                                    class="text-sm text-[rgb(var(--base-color-50))]"
+                                                                                    class="text-tc_xs text-[rgb(var(--base-color-50))]"
                                                                                 >
                                                                                     {{ $childDestination->trips_count }}
                                                                                 </span>
@@ -845,13 +845,13 @@
                                                                     </span>
                                                                     <label
                                                                         for="{{ $activity->slug }}-mobile"
-                                                                        class="ml-3 font-medium text-sm cursor-pointer"
+                                                                        class="ml-3 font-medium text-tc_xs cursor-pointer"
                                                                     >
                                                                         {{ $activity->name }}
                                                                     </label>
                                                                 </div>
                                                                 <span
-                                                                    class="text-sm text-[rgb(var(--base-color-50))]"
+                                                                    class="text-tc_xs text-[rgb(var(--base-color-50))]"
                                                                 >
                                                                     {{ $activity->trips_count }}
                                                                 </span>
@@ -911,13 +911,13 @@
                                                                     </span>
                                                                     <label
                                                                         for="{{ $difficultyLevel->slug }}-mobile"
-                                                                        class="ml-3 font-medium text-sm cursor-pointer"
+                                                                        class="ml-3 font-medium text-tc_xs cursor-pointer"
                                                                     >
                                                                         {{ $difficultyLevel->title }}
                                                                     </label>
                                                                 </div>
                                                                 <span
-                                                                    class="text-sm text-[rgb(var(--base-color-50))]"
+                                                                    class="text-tc_xs text-[rgb(var(--base-color-50))]"
                                                                 >
                                                                     {{ $difficultyLevel->trips_count }}
                                                                 </span>
@@ -935,7 +935,7 @@
                                 <select
                                     wire:change="setSorting($event.target.value)"
                                     aria-label="trip sorting"
-                                    class="sass-ui text-sm border border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl block lg:hidden max-w-[260px]"
+                                    class="sass-ui text-tc_xs border border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl block lg:hidden max-w-[260px]"
                                 >
                                     <option
                                         value="created_at,desc"
@@ -1180,17 +1180,17 @@
                                                                 class="flex max-[767px]:justify-between "
                                                             >
                                                                 <strong
-                                                                    class="font-semibold flex-[0_0_110px] text-sm"
+                                                                    class="font-semibold flex-[0_0_110px] text-tc_xs"
                                                                 >
                                                                     Difficulty:
                                                                 </strong>
                                                                
-                                                                <span class="inline-flex gap-2 text-sm">
+                                                                <span class="inline-flex gap-2 text-tc_xs">
                                                                     {{ $trip->difficultyLevel->title }}
                                                                     @if($trip->difficultyLevel->description )
                                                                     <span class="cursor-pointer text-[rgb(var(--base-color-50))] group relative">
                                                                         <x-svgs.TooltipSvg />
-                                                                        <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2  w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5  text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))]  text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
+                                                                        <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2  w-max max-w-[250px] sm:max-w-[300px] shadow-9 p-5  text-[rgb(var(--white-color))] bg-[rgb(var(--base-color-90))]  text-tc_xs font-normal bottom-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
                                                                             <span class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-1/2 -translate-x-1/2 border-transparent border-t-base-90 "></span><span>
                                                                                 {{ $trip->difficultyLevel->description }}
                                                                             </span>
@@ -1203,7 +1203,7 @@
 
                                                         @if ($trip->age_range)
                                                             <div
-                                                                class="flex max-[767px]:justify-between text-sm"
+                                                                class="flex max-[767px]:justify-between text-tc_xs"
                                                             >
                                                                 <strong
                                                                     class="font-semibold flex-[0_0_110px]"
@@ -1227,7 +1227,7 @@
                                                         >
                                                             <div class="flex-1">
                                                                 <p
-                                                                    class="text-sm"
+                                                                    class="text-tc_xs"
                                                                 >
                                                                     Price/day
                                                                 </p>
@@ -1239,7 +1239,7 @@
                                                                     @endif
                                                                 </strong>
                                                                 <p
-                                                                    class="mt-2 text-sm"
+                                                                    class="mt-2 text-tc_xs"
                                                                 >
                                                                     {{ $trip->duration_type }}{{ $trip->duration_value_day > 1 ? "s" : "" }}
                                                                 </p>
@@ -1253,7 +1253,7 @@
                                                                 class="md:max-w-[116px] md:w-full md:text-right"
                                                             >
                                                                 <p
-                                                                    class="text-sm"
+                                                                    class="text-tc_xs"
                                                                 >
                                                                     From
                                                                     <del

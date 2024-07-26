@@ -74,22 +74,22 @@
             </div>
         @else
         <ul class="list-none  price-highlight space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }} ">
-            <li class="flex items-start gap-3 text-sm font-medium">
+            <li class="flex items-start gap-3 text-tc_xs font-medium">
             <span class="text-[#58C27D]">
                 <x-svgs.CheckCicleBrokenSvg />
             </span>Best Price Guaranteed
             </li>
-            <li class="flex items-start gap-3 text-sm font-medium">
+            <li class="flex items-start gap-3 text-tc_xs font-medium">
             <span class="text-[#58C27D]">
                 <x-svgs.CheckCicleBrokenSvg />
             </span>No Booking or Credit Card Fee
             </li>
-            <li class="flex items-start gap-3 text-sm font-medium">
+            <li class="flex items-start gap-3 text-tc_xs font-medium">
             <span class="text-[#58C27D]">
                 <x-svgs.CheckCicleBrokenSvg />
             </span>Professional Local Guide
             </li>
-            <li class="flex items-start gap-3 text-sm font-medium">
+            <li class="flex items-start gap-3 text-tc_xs font-medium">
             <span class="text-[#58C27D]">
                 <x-svgs.CheckCicleBrokenSvg />
             </span>Your Happiness Guaranteed

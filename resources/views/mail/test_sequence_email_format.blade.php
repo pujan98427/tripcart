@@ -94,7 +94,7 @@
                 line-height: 1.5;
             }
 
-            .text-sm {
+            .text-tc_xs {
                 font-size: 0.875em;
                 line-height: 1.42;
             }
@@ -436,7 +436,7 @@
                                     <tr>
                                         <td class="content-cell">
                                             <div
-                                                class="p-8 text-sm bg-white border-base-30 rounded-lg space-y-4"
+                                                class="p-8 text-tc_xs bg-white border-base-30 rounded-lg space-y-4"
                                             >
                                                 {{ Illuminate\Mail\Markdown::parse($basic_info["body"]) }}
                                             </div>

@@ -28,17 +28,17 @@
         <h3 class="  mb-6">Payment Details</h3>
         <div class="space-y-4">
             <div class="flex items-center justify-between">
-                <p class="text-base-200 text-sm font-medium">Payment Status</p>
-                <p class="text-base-500 text-sm font-medium">Success</p>
+                <p class="text-base-200 text-tc_xs font-medium">Payment Status</p>
+                <p class="text-base-500 text-tc_xs font-medium">Success</p>
             </div>
             <div class="flex items-center justify-between">
-                <p class="text-base-200 text-sm font-medium">Payment Time</p>
-                <p class="text-base-500 text-sm font-medium">{{ $session['date'] }}</p>
+                <p class="text-base-200 text-tc_xs font-medium">Payment Time</p>
+                <p class="text-base-500 text-tc_xs font-medium">{{ $session['date'] }}</p>
             </div>
         </div>
         <div class="block border-t border-dashed border-base-30 mt-6 mb-8"></div>
         <div class="flex items-center justify-between">
-            <p class="text-base-200 text-sm font-medium">Total Payment</p>
+            <p class="text-base-200 text-tc_xs font-medium">Total Payment</p>
             <p class="  font-semibold text-alert-green">{{ $session['amount'] }}</p>
         </div>
     </div>
@@ -53,7 +53,7 @@
                 </svg>
                 <div class="">
                     <h2 class="  font-medium">Want To View Invoice?</h2>
-                    <p class="text-base-200 text-sm font-medium">Download The PDF</p>
+                    <p class="text-base-200 text-tc_xs font-medium">Download The PDF</p>
                 </div>
             </div>
             <a href="{{ url('account/payment-history') }}" class="text-base-500 hover:text-primary-100">
