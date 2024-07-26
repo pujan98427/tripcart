@@ -866,7 +866,7 @@ function updateAgeRange(count: string, index: number): void {
                             <v-select
                                 v-model="generalTrip.activities"
                                 :options="activitiesData"
-                                class="w-full text-[12px] "
+                                class="w-full text-[12px] font-medium"
                                 clearable
                                 multiple
                                 placeholder="Select Trip Activities"
