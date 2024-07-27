@@ -25,12 +25,12 @@ import { onMounted, onUnmounted, ref, watch, watchEffect, reactive, computed } f
 import { useRoute, useRouter } from "vue-router";
 import { useEventBus } from '@/eventBus';
 import {
-    checkTripExists, createTripActivity,
-    getDuration,
-    getParentChildDestination, getParentDestination,
-    getTripActivities,
-    getTripBySlug,
-    getTripDifficulties, saveDefaultTrip, saveDestination, updateTripData
+  checkTripExists, createTripActivity, generateTripSlug,
+  getDuration,
+  getParentChildDestination, getParentDestination,
+  getTripActivities,
+  getTripBySlug,
+  getTripDifficulties, saveDefaultTrip, saveDestination, updateTripData
 } from "@/services/trip";
 import { getSeoData } from "@/services/seo";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
@@ -365,9 +365,10 @@ function generateSlug(name: string): string {
 }
 
 const debouncedSlugGenerator = useDebounceFn(
-    () => {
+    async() => {
         if (tripStore.isInitialTrip) {
-            generalTrip.value.slug = generateSlug(generalTrip.value.name);
+            const resp = await generateTripSlug(generalTrip.value.name);
+            generalTrip.value.slug = resp.data.slug;
         }
         destinationFormData.value.slug = generateSlug(destinationFormData.value.name);
         activityFormData.value.slug = generateSlug(activityFormData.value.name);
@@ -395,10 +396,10 @@ const debounceCheckSlugAvailability = useDebounceFn(
     { maxWait: 1000 },
 );
 
-watch(() => generalTrip.value.slug, debounceCheckSlugAvailability);
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
 watch(() => destinationFormData.value.name, debouncedSlugGenerator);
 watch(() => activityFormData.value.name, debouncedSlugGenerator);
+watch(() => generalTrip.value.slug, debounceCheckSlugAvailability);
 
 /**
  * Trip image handling

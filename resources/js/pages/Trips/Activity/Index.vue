@@ -676,7 +676,7 @@ const saveNote = (note) => {
                     <ValidationError :errors="validationErrors.title" />
                 </div>
 
-                <div class="">
+                <div class="activity-setting">
                     <label
                         for="setting_description"
                         class="text-sm font-medium text-base-90"
@@ -690,7 +690,7 @@ const saveNote = (note) => {
 <!--                        placeholder="Enter Description"-->
 <!--                    ></textarea>-->
                   <Editor
-                    class="w-full border-t border-base-20 mt-4 pt-6 min-h-[220] activity-setting"
+                    class="w-full border-t border-base-20 mt-4 pt-6 min-h-[220"
                     placeholder="Enter Description"
                     :note="seoData.detail_description"
                     @save-note="saveNote"

@@ -627,7 +627,7 @@ const saveNote = (note) => {
                     <ValidationError :errors="validationErrors.title" />
                 </div>
 
-                <div class="">
+                <div class="destination-setting">
                     <label for="setting_description" class="text-sm font-medium text-base-90">Description</label>
 <!--                    <textarea-->
 <!--                        v-model="seoData.detail_description"-->
@@ -636,7 +636,7 @@ const saveNote = (note) => {
 <!--                        class="mt-1.5 w-full border min-h-[92px] border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"-->
 <!--                        placeholder="Enter Description"></textarea>-->
                     <Editor
-                        class="w-full border-t border-base-20 mt-4 pt-6 min-h-[220] destination-setting"
+                        class="w-full border-t border-base-20 mt-4 pt-6 min-h-[220]"
                         placeholder="Enter Description"
                         :note="seoData.detail_description"
                         @save-note="saveNote"

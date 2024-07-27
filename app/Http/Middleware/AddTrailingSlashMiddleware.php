@@ -15,10 +15,12 @@ class AddTrailingSlashMiddleware
      */
     public function handle(Request $request, Closure $next): Response
     {
-        $url = $request->getUri();
-        if (!str_ends_with($url, '/')) {
-            $redirectUrl = $url . '/';
-            return redirect($redirectUrl, 301);
+        if ($request->isMethod('get')) {
+            $url = $request->getUri();
+            if (!str_ends_with($url, '/')) {
+                $redirectUrl = $url . '/';
+                return redirect($redirectUrl, 301);
+            }
         }
         return $next($request);
     }
