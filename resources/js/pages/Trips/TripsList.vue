@@ -22,7 +22,12 @@ import { onMounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import SearchField from "@/components/SearchField.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
-import { cloneTripData, deleteMultipleTripData, deleteTripData, getTrips } from "@/services/trip";
+import {
+    cloneTripData,
+    deleteMultipleTripData,
+    deleteTripData,
+    getTrips,
+} from "@/services/trip";
 const authStore = useAuthStore();
 const toast = createToaster();
 const trips = ref<Array<any>>([]);
@@ -41,15 +46,15 @@ const emptyMessage = ref({
 });
 
 const fetchSeo = async (): void => {
-    try{
+    try {
         const response = await getSeoData();
         seoData.value = response.data.data;
-    }catch (error) {
-        console.log(error)
+    } catch (error) {
+        console.log(error);
     }
 };
 const fetchTripList = async () => {
-    try{
+    try {
         loading.value = true;
         const response = await getTrips({ params: filters.value });
         if (
@@ -64,9 +69,9 @@ const fetchTripList = async () => {
             trips.value = response.data;
             loading.value = false;
         }
-    }catch (error) {
+    } catch (error) {
         toast.error(error.response.data.message);
-    }finally {
+    } finally {
         loading.value = false;
         if (
             trips.value.data.length < 1 &&
@@ -119,21 +124,21 @@ function paginationData(pagination_param, page_no) {
 }
 
 const deleteTrip = async (tripSlug) => {
-    try{
+    try {
         const response = await deleteTripData(tripSlug);
         await fetchTripList();
         toast.success("Deleted Successfully !");
-    }catch (error) {
+    } catch (error) {
         toast.error(error.response.data.message);
     }
 };
 
 const cloneTrip = async (tripSlug) => {
-    try{
+    try {
         const response = await cloneTripData(tripSlug);
         await fetchTripList();
         toast.success("Cloned Successfully !");
-    }catch (error) {
+    } catch (error) {
         toast.error(error.response.data.message);
     }
 };
@@ -170,13 +175,13 @@ const cancelDelete = (): void => {
 };
 
 const deleteSelected = async () => {
-    try{
+    try {
         const response = await deleteMultipleTripData({
             trip_slugs: checkedTrips.value,
         });
         await fetchTripList();
         toast.success("Deleted successfully");
-    }catch (error) {
+    } catch (error) {
         toast.error("Unable to delete");
     }
 };
@@ -205,9 +210,7 @@ const isAllChecked = computed(() => {
                 <div class="max-w-[1200px] p-8 bg-white ml-auto 2xl:mx-auto">
                     <div>
                         <div class="flex items-center justify-between">
-                            <h2 class="text-3xl ">
-                                All Tours
-                            </h2>
+                            <h2 class="text-3xl">All Tours</h2>
                             <div class="flex justify-center items-center gap-3">
                                 <SearchField
                                     class="max-w-[320px]"
@@ -224,7 +227,8 @@ const isAllChecked = computed(() => {
                                 </Button>
                             </div>
                         </div>
-                        <div class="mt-8" v-if="loading">
+
+                        <div class="" v-if="loading">
                             <TableLoader />
                         </div>
                         <div
@@ -240,7 +244,7 @@ const isAllChecked = computed(() => {
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
                                         <th
-                                            class="px-6 py-3 flex  items-center gap-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
+                                            class="px-6 py-3 flex items-center gap-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
                                         >
                                             <span
                                                 class="inline-flex items-center"
@@ -262,16 +266,15 @@ const isAllChecked = computed(() => {
                                             <span
                                                 class="inline-flex items-center gap-1"
                                                 >Title
-                                               
                                             </span>
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b  text-center border-base-20 text-base-70 font-medium text-sm"
+                                            class="px-6 py-3 border-b text-center border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Status
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b  text-left border-base-20 text-base-70 font-medium text-sm"
+                                            class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
                                             Date Added
                                         </th>
@@ -295,7 +298,7 @@ const isAllChecked = computed(() => {
                                                 class="rounded-2xl border-b border-base-20 last:border-b-0"
                                             >
                                                 <td
-                                                    class="px-6 py-4 w-[300px] max-[1024px]:whitespace-nowrap  tablet-md:w-[600px]  relative font-medium text-sm text-base-100 text-left align-middle"
+                                                    class="px-6 py-4 w-[300px] max-[1024px]:whitespace-nowrap tablet-md:w-[600px] relative font-medium text-sm text-base-100 text-left align-middle"
                                                 >
                                                     <span
                                                         class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
@@ -320,32 +323,35 @@ const isAllChecked = computed(() => {
                                                             ></label>
                                                         </span>
                                                     </span>
-                                                    <div class="flex  items-center pl-8">
-                                                        
+                                                    <div
+                                                        class="flex items-center pl-8"
+                                                    >
                                                         <span
-                                                            class="align-middle  basis-10 inline-block mr-3"
+                                                            class="align-middle basis-10 inline-block mr-3"
                                                             v-if="trip.image"
                                                         >
                                                             <img
-                                                                :src="trip.image"
+                                                                :src="
+                                                                    trip.image
+                                                                "
                                                                 :alt="trip.name"
                                                                 class="w-10 h-10 rounded-lg"
                                                             />
                                                         </span>
                                                         <span
-                                                            class="align-middle basis-10  inline-block mr-3"
+                                                            class="align-middle basis-10 inline-block mr-3"
                                                             v-else
                                                         >
                                                             <PlaceholderSvg
                                                                 class="w-10 h-10 rounded-lg"
                                                             />
                                                         </span>
-    
+
                                                         <span
                                                             class="align-middle inline-block overflow-hidden flex-1"
                                                         >
                                                             <router-link
-                                                                class="line-clamp-2 hover:text-primary-100 "
+                                                                class="line-clamp-2 hover:text-primary-100"
                                                                 :to="{
                                                                     name: 'trips-edit',
                                                                     params: {
@@ -356,22 +362,32 @@ const isAllChecked = computed(() => {
                                                                 {{ trip.name }}
                                                             </router-link>
                                                         </span>
-
                                                     </div>
                                                 </td>
-                                                <td class="px-6 py-4   text-center whitespace-nowrap" >
-                                                    <span v-if="trip.status === 'Published'"
+                                                <td
+                                                    class="px-6 py-4 text-center whitespace-nowrap"
+                                                >
+                                                    <span
+                                                        v-if="
+                                                            trip.status ===
+                                                            'Published'
+                                                        "
                                                         class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-alert-green bg-green-100"
                                                         >Published</span
                                                     >
-                                                    <span v-else
+                                                    <span
+                                                        v-else
                                                         class="inline-block text-xs font-medium px-3 py-0.5 whitespace-nowrap rounded-2xl capitalize text-danger-500 bg-red-100"
                                                         >Draft</span
                                                     >
                                                 </td>
-                                              
-                                                <td class="px-6 py-4 text-sm whitespace-nowrap">
-                                                    <span class="line-clamp-2 [&_*]:inline [&_*]:px-1">
+
+                                                <td
+                                                    class="px-6 py-4 text-sm whitespace-nowrap"
+                                                >
+                                                    <span
+                                                        class="line-clamp-2 [&_*]:inline [&_*]:px-1"
+                                                    >
                                                         {{ trip.created_at }}
                                                     </span>
                                                 </td>
@@ -380,8 +396,11 @@ const isAllChecked = computed(() => {
                                                 >
                                                     <span class="space-x-4">
                                                         <a
-                                                            v-if="trip.status === 'Published'"
-                                                            :href="`${authStore.user.agency_domain}/${seoData.trip}/${trip.slug}/`"                                                            
+                                                            v-if="
+                                                                trip.status ===
+                                                                'Published'
+                                                            "
+                                                            :href="`${authStore.user.agency_domain}/${seoData.trip}/${trip.slug}/`"
                                                             target="_blank"
                                                             class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                         >
@@ -450,8 +469,6 @@ const isAllChecked = computed(() => {
                                                                 Delete
                                                             </span>
                                                         </span>
-
-                                                        
                                                     </span>
                                                 </td>
                                             </tr>
