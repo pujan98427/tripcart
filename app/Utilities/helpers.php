@@ -245,10 +245,11 @@ if (!function_exists('agency')) {
         if (!app()->runningInConsole()) {
             $agency = Cache::remember("agency_" . domainName(), null, function () use ($field) {
                 if (isDevEnv()) {
-                    $agency = Agency::first();
+                    $agency = Agency::with('countryDetails')->first();
                 } else {
-                    $agency = Agency::filterByDomain()->first();
+                    $agency = Agency::with('countryDetails')->filterByDomain()->first();
                 }
+                $agency->country = $agency->countryDetails?$agency->countryDetails->name:'';
                 return $agency;
             });
 
