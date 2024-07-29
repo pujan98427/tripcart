@@ -5,7 +5,7 @@ import ValidationError from '@/components/ValidationError.vue';
 import { onMounted } from 'vue';
 import { TravelCategoryInterface } from '@/types/CategoryTypes.ts';
 import { ref } from 'vue';
-import { storeUserAgency, getCategories } from '@/services/auth';
+import { getCategories } from '@/services/auth';
 import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import { useRouter } from "vue-router";
@@ -14,8 +14,10 @@ import { createToaster } from "@/toast";
 import { useAccountStore } from "@/store/account.store.ts";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { useEventBus } from "@/eventBus";
+import { storeUserAgency } from '@/services/account';
 const { emitEvent } = useEventBus();
 interface AgencyInterface {
+    agency_id: number | null;
     name: string;
     subdomain: string;
 }
@@ -24,6 +26,7 @@ interface AgencyErrorInterface {
     subdomain?: Array<string>;
 }
 const agency = ref<AgencyInterface>({
+    agency_id: null,
     name: '',
     subdomain: '',
 });
@@ -41,12 +44,14 @@ async function storeAgency(){
     submitting.value = true;
     try{
         const formData = {
-            name: agency.value.name,
-            subdomain: agency.value.subdomain
+            agency_id: store.companyProfile.id,
+            name: store.companyProfile.title,
+            subdomain: store.companyProfile.domain
         };
         const response = await storeUserAgency(formData);
         if(response.data.status === 'success'){
             emitEvent('enableLink');
+            await getAgency();
             await router.push({name: 'website-info'});
         }
     }catch (error){
@@ -99,7 +104,11 @@ const checkSubdomain = async () => {
     subdomainLoading.value = true;
     subdomainResponseMessage.value = null;
     try {
-        const response = await store.dispatchCheckSubdomainAvailability({subdomain: agency.value.subdomain});
+        const payload = {
+            agency_id: store.companyProfile.id,
+            subdomain: store.companyProfile.domain
+        };
+        const response = await store.dispatchCheckSubdomainAvailability(payload);
         if(response.data.status === 'success'){
             subdomainResponseMessage.value = response.data.message;
             subdomainAvailable.value = true;
@@ -114,8 +123,17 @@ const checkSubdomain = async () => {
     }
 };
 
+const getAgency = async() =>{
+    store.dispatchGetAgencyProfile();
+}
+
 onMounted(async () => {
     await fetchCategories();
+    // await getAgency(); 
+    agency.value.agency_id = store.companyProfile.id;
+    agency.value.name = store.companyProfile.title;
+    agency.value.subdomain = store.companyProfile.domain;
+
 });
 </script>
 
@@ -131,7 +149,7 @@ onMounted(async () => {
                     type="text"
                     class="mt-1.5"
                     placeholder="eg: Explore Himalaya"
-                    v-model="agency.name"
+                    v-model="store.companyProfile.title"
                     @input="generateSlug"
                 />
                 <ValidationError :errors="agencyError.name ?? []" />
@@ -144,7 +162,7 @@ onMounted(async () => {
                     type="text"
                     class="mt-1.5"
                     placeholder=""
-                    v-model="agency.subdomain"
+                    v-model="store.companyProfile.domain"
                     @input="checkSubdomainDf"
                 />.tripcart.site
                 <br>
@@ -160,8 +178,11 @@ onMounted(async () => {
                 this website.
             </p>
             <div class=" text-center mt-14">
-                <Button button-type="submit" classes="flex" :disabled="!subdomainAvailable" :loading="submitting">
-                    Create My Website
+                <Button v-if="store.companyProfile" button-type="submit" classes="flex" :loading="submitting">
+                    Update My Website
+                </Button>
+                <Button v-else button-type="submit" classes="flex" :disabled="!subdomainAvailable" :loading="submitting">
+                   Create My Website
                 </Button>
             </div>
         </form>

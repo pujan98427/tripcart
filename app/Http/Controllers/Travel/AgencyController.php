@@ -54,18 +54,25 @@ class AgencyController extends Controller
         $authUser = auth()->user();
         try{
             DB::beginTransaction();
-            $agency = Agency::create([
-                'user_id' => $authUser->id,
-                'title' => $request->name,
-//                'travel_category_id' => $category->id,
-                'domain' => $request->subdomain,
-                'currency' => '$' // saving currency as USD in default
-            ]);
+            if(!blank($request->agency_id)){
+                $agency = Agency::find($request->agency_id);
+            }
+            else{
+                $agency = new Agency();
+            }
+            $agency->user_id = $authUser->id;
+            $agency->title = $request->name;
+            $agency->domain = $request->subdomain;
+            $agency->currency = '$';
+            $agency->save();
 
             // add agencyId to user
             $authUser->agency_id = $agency->id;
             $authUser->save();
-            InitialResourceCreatorService::initialResourceCreate($authUser,$agency);
+
+            if(blank($request->agency_id)){
+                InitialResourceCreatorService::initialResourceCreate($authUser,$agency);
+            }
 
             // Adding default price categories
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {

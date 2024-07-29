@@ -12,7 +12,7 @@ import {
     deleteAgencyUser,
     fetchAgencyUsages,
     purgeCloudflareCache,
-    checkSubdomain, storeWebsiteInfo, storeAgencyAddress
+    checkSubdomain, storeWebsiteInfo, storeAgencyAddress, storeUserAgency
 } from "../services/account";
 import { getCountries, getTimezones } from "../services/other";
 import { Country, Timezone } from "../services/other/types";
@@ -100,5 +100,9 @@ export const useAccountStore = defineStore("account", {
         async dispatchStoreAgencyAddress(payload) {
             return await storeAgencyAddress(payload);
         },
+
+        async dispatchSaveAgency(formData){
+            return storeUserAgency(formData);
+        }
     },
 });

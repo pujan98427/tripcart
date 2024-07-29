@@ -10,10 +10,6 @@ export async function getCategories() {
     return await Api().get("/travel/categories");
 }
 
-export async function storeUserAgency(formData) {
-    return await Api().post("/travel/agency", formData);
-}
-
 export async function login(credentials) {
     await axios({
         method: "GET",

@@ -69,6 +69,10 @@ export async function checkSubdomain(formData)
     return await Api().post("/auth/check-subdomain", formData);
 }
 
+export async function storeUserAgency(formData) {
+    return await Api().post("/travel/agency", formData);
+}
+
 export async function storeWebsiteInfo(formData)
 {
     return await Api().post("/travel/agency-website", formData);
