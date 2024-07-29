@@ -5,7 +5,7 @@
 @endif
 <div id="userBlockLayout-{{$componentIndex}}" class="mt-10 md:mt-24 blog-section">
     @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
-        <h2 class=" text-center text-6xl section-title">
+        <h2 class=" text-center text-tc_5xl section-title">
             {{ $layout_settings[0]->value }}
         </h2>
     @endif
@@ -48,7 +48,7 @@
                             {{ $post->short_description }}
                         </p>
                         @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
-                            <a href="{{ route("page.show", ["slug" => $post->slug]) }}/" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group blog-btn" aria-label="link">
+                            <a href="{{ route("page.show", ["slug" => $post->slug]) }}/" class="mt-3 text-tc_sm inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group blog-btn" aria-label="link">
                                 {{$layout_settings[3]->value}}
                                 <span class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1 icon">
                                     <x-svgs.ArrowRightSvg />

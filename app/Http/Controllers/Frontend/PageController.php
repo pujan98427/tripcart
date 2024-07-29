@@ -41,6 +41,54 @@ class PageController extends Controller
         return $this->renderPage($request, PageType::HOME);
     }
 
+
+    public function sitemap()
+    {
+        $agency = agency();
+        // Define the path to the sitemap file inside the public folder
+        $path = public_path("sitemap/{$agency->domain}/sitemap.xml");
+
+        // Check if the file exists
+        if (!File::exists($path)) {
+            GenerateSitemap::dispatch($agency->domain);
+        }
+
+        // Get the sitemap file content
+        $sitemapContent = File::get($path);
+
+        // Return the sitemap content as an XML response
+        return response($sitemapContent, 200)
+            ->header('Content-Type', 'application/xml');
+    }
+
+    public function robots(){
+        $lines = [
+            'User-agent: *',
+        ];
+        $agency = agency();
+        $sitemap = "sitemap/{$agency->domain}/sitemap.xml";
+        if (app()->environment('production')) {
+            $lines[] = 'Disallow: /config/';
+            $lines[] = 'Disallow: /storage/';
+            $lines[] = 'Disallow: /login/';
+            $lines[] = 'Disallow: /register/';
+            $lines[] = 'Disallow: /forget-password/';
+            $lines[] = 'Disallow: /password-notification/';
+            $lines[] = 'Disallow: /verify-email/';
+            $lines[] = 'Disallow: /agency-info/';
+            $lines[] = 'Allow: /';
+            $lines[] = 'Sitemap: ' . secureURL($sitemap);
+        } else {
+            $lines[] = 'Disallow: /';
+        }
+
+        $content = implode("\n", $lines);
+
+        return response($content, 200)
+            ->header('Content-Type', 'text/plain');
+    }
+
+
     private function renderPage(Request $request, PageType $pageType): View|RedirectResponse
     {
         if (request()->has('redirect') && request('redirect') == '/verify-email') {

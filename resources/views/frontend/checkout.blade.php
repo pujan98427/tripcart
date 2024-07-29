@@ -22,7 +22,7 @@
                     >
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
-                                class="bg-[rgb(var(--primary-color-100))]   text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                                class="bg-[rgb(var(--primary-color-100))] text-tc_sm  text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
                             >
                                 1
                             </span>
@@ -125,7 +125,7 @@
                             class="border-b border-[rgb(var(--base-color-30))] my-4"
                         ></div>
                         <div
-                            class="text-alert-green bg-alert-green/5   flex py-4 px-6 gap-4 border border-alert-green rounded-xl"
+                            class="text-alert-green bg-alert-green/5 text-tc_sm  flex py-4 px-6 gap-4 border border-alert-green rounded-xl"
                         >
                             <span class="">
                                 <svg
@@ -193,7 +193,7 @@
                                 
                                 @if ($paymentGateways && count($paymentGateways) > 0)
                                     <div class="mt-8">
-                                        <label class="font-semibold">
+                                        <label class="font-semibold text-tc_lg">
                                             Select Your Payment Method
                                             <span class="text-alert-red">
                                                 *
@@ -203,7 +203,7 @@
                                             <div class="gap-4 space-y-4 mt-3">
                                                 <span
                                                     key="index"
-                                                    class="border flex items-center justify-between border-[rgb(var(--base-color-30))] shadow-10 rounded-xl py-5 px-4"
+                                                    class="border flex items-center justify-between border-[rgb(var(--base-color-30))] shadow-10 rounded-xl py-3 px-4"
                                                 >
                                                     <span
                                                         class="inline-flex gap-4 items-center"
@@ -222,13 +222,9 @@
                                                             class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput"
                                                             @if($paymentGateway['id']==$payment_gateway_id) checked @endif
                                                         />
+                                                        
                                                         <label
-                                                            class="inline-block cursor-pointer text-tc_xs font-medium text-[rgb(var(--base-color-100))]"
-                                                        >
-                                                            <slot></slot>
-                                                        </label>
-                                                        <label
-                                                            class="text-tc_xs font-semibold text-[rgb(var(--base-color-100))] cursor-pointer"
+                                                            class="  text-[rgb(var(--base-color-100))] cursor-pointer"
                                                             for="{{ $paymentGateway["type"] }}"
                                                         >
                                                             {{ $paymentGateway->name }}
@@ -263,7 +259,7 @@
                                                 ></label>
                                             </span>
                                             <label
-                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_xs "
+                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm "
                                             >
                                                 {{ $defaultConsent->privacy_consent }}
                                                 <a

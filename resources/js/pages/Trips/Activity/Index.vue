@@ -55,8 +55,8 @@ const showActivitySetting = ref(false);
 const seoImage = ref(null);
 
 onMounted(() => {
-  fetchSeo();
-  fetchActivities();
+    fetchSeo();
+    fetchActivities();
 });
 
 const emptyMessage = ref({
@@ -218,10 +218,10 @@ const fetchSeo = async (): void => {
                 seoData.value[key] = value;
             }
         }
-      fetchedSeoData.value = true;
+        fetchedSeoData.value = true;
         // seoData.value = response.data.data;
     } catch (error) {
-      fetchedSeoData.value = false;
+        fetchedSeoData.value = false;
         console.log(error);
     }
 };
@@ -310,7 +310,7 @@ function saveSetting() {
         });
 }
 const saveNote = (note) => {
-  seoData.value.detail_description = note;
+    seoData.value.detail_description = note;
 };
 </script>
 
@@ -362,7 +362,7 @@ const saveNote = (note) => {
                         </div>
                     </div>
 
-                    <div class="mt-8" v-if="loading">
+                    <div class="" v-if="loading">
                         <TableLoader />
                     </div>
                     <template v-else>
@@ -407,8 +407,6 @@ const saveNote = (note) => {
                                         >
                                             Description
                                         </th>
-
-
 
                                         <th
                                             class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
@@ -503,10 +501,12 @@ const saveNote = (note) => {
                                                 </div>
                                             </td>
 
-                                            <td class="px-6 py-4 text-sm text-base-70 w-[200px] md:w-[400px]" >
+                                            <td
+                                                class="px-6 py-4 text-sm text-base-70 w-[200px] md:w-[400px]"
+                                            >
                                                 <span class="line-clamp-2">
                                                     <editorjs-render
-                                                      v-if="
+                                                        v-if="
                                                             activity.description &&
                                                             activity.description
                                                                 .blocks &&
@@ -514,15 +514,13 @@ const saveNote = (note) => {
                                                                 .blocks.length >
                                                                 0
                                                         "
-                                                      :blocks="[
+                                                        :blocks="[
                                                             activity.description
                                                                 .blocks[0],
                                                         ]"
                                                     />
                                                 </span>
                                             </td>
-
-
 
                                             <td
                                                 class="px-6 py-4 text-sm text-center w-[100px]"
@@ -538,16 +536,16 @@ const saveNote = (note) => {
                                             >
                                                 <span class="space-x-4">
                                                     <a
-                                                    :href="`${authStore.user.agency_domain}/${seoData.activity ?? ''}/${activity.slug}/`"
-                                                    target="_blank"
-                                                    class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                                  >
+                                                        :href="`${authStore.user.agency_domain}/${seoData.activity ?? ''}/${activity.slug}/`"
+                                                        target="_blank"
+                                                        class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
+                                                    >
                                                         <PreviewSvg />
                                                         <span
-                                                          class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                         >
                                                             <span
-                                                              class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
                                                             ></span>
                                                             Preview
                                                         </span>
@@ -682,19 +680,19 @@ const saveNote = (note) => {
                         class="text-sm font-medium text-base-90"
                         >Activity</label
                     >
-<!--                    <textarea-->
-<!--                        v-model="seoData.detail_description"-->
-<!--                        v-autoResize-->
-<!--                        rows="2"-->
-<!--                        class="mt-1.5 w-full border min-h-[92px] border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"-->
-<!--                        placeholder="Enter Description"-->
-<!--                    ></textarea>-->
-                  <Editor
-                    class="w-full border-t border-base-20 mt-4 pt-6 min-h-[220"
-                    placeholder="Enter Description"
-                    :note="seoData.detail_description"
-                    @save-note="saveNote"
-                  />
+                    <!--                    <textarea-->
+                    <!--                        v-model="seoData.detail_description"-->
+                    <!--                        v-autoResize-->
+                    <!--                        rows="2"-->
+                    <!--                        class="mt-1.5 w-full border min-h-[92px] border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"-->
+                    <!--                        placeholder="Enter Description"-->
+                    <!--                    ></textarea>-->
+                    <Editor
+                        class="w-full border-t border-base-20 mt-4 pt-6 min-h-[220"
+                        placeholder="Enter Description"
+                        :note="seoData.detail_description"
+                        @save-note="saveNote"
+                    />
                     <ValidationError :errors="validationErrors.description" />
                 </div>
                 <Button
@@ -713,7 +711,7 @@ const saveNote = (note) => {
 </template>
 <style>
 .activity-setting .ce-toolbar__settings-btn,
-.activity-setting .ce-toolbar__plus{
-  display: none;
+.activity-setting .ce-toolbar__plus {
+    display: none;
 }
 </style>

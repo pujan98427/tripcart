@@ -35,7 +35,7 @@ class LayoutSettingMapper
     {
         $options = [];
 
-        if ($layoutSetting->value === "image" && isset($layoutSetting->options->image)) {
+        if (optional($layoutSetting)->value == "image" && isset($layoutSetting->options->image)) {
             $image = $layoutSetting->options->image->value;
 
             $options = [
@@ -47,7 +47,7 @@ class LayoutSettingMapper
                 'caption' => optional($image)->caption,
                 'alt_text' => optional($image)->alt_text,
             ];
-        } elseif ($layoutSetting->type === "social_network" && isset($layoutSetting->url)) {
+        } elseif (optional($layoutSetting)->type == "social_network" && isset($layoutSetting->url)) {
             $options = collect($layoutSetting->url)->map(function ($url) {
                 return [
                     'title' => $url->text,
@@ -55,6 +55,16 @@ class LayoutSettingMapper
                     'url' => $url->value,
                 ];
             })->toArray();
+        }elseif (optional($layoutSetting)->type == "field_group" && isset($layoutSetting->fields)) {
+            $options = collect($layoutSetting->fields)->map(function ($field) {
+                return [
+                    'title' => $field->text,
+                    'slug' => $field->name,
+                    'value' => $field->value,
+                ];
+            })->toArray();
+        }elseif (optional($layoutSetting)->type == "text") {
+            $options = $layoutSetting->value;
         }
 
         return [

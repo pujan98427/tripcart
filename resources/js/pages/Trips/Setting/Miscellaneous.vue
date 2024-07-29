@@ -5,27 +5,33 @@ import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Button from "@/components/Button.vue";
 import Editor from "@/components/Editor.vue";
-import { getTourHighlight, saveTourHighlight, getInquiryForm } from "@/services/trip";
+import {
+    getTourHighlight,
+    saveTourHighlight,
+    getInquiryForm,
+} from "@/services/trip";
 import List from "@editorjs/list";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { OutputData } from "@editorjs/editorjs";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import Input from "@/components/Input.vue";
-
+import ArticleLoader from "@/components/ArticleLoader.vue";
 
 const toast = createToaster();
 const submitting = ref(false);
+const loader = ref(true);
 const description = ref<OutputData>(null);
 const loadEditor = ref(false);
 const customForms = ref([]);
 const inquiryForm = ref({});
-const buttonLabel = ref('Inquire Now');
+const buttonLabel = ref("Inquire Now");
 
 async function getTripHighlight() {
     try {
         const response = await getTourHighlight();
         if (response) {
+            loader.value = false;
             description.value = response.data.data?.description;
             loadEditor.value = true;
         }
@@ -37,14 +43,14 @@ async function fetchInquiryForm() {
     try {
         const response = await getInquiryForm();
         if (response) {
-            console.log(response.data.data);            
             customForms.value = response.data.data?.customForms;
-            if(response.data.data?.inquiryForm){
+            if (response.data.data?.inquiryForm) {
                 inquiryForm.value = {
                     title: response.data.data?.inquiryForm.title,
                     slug: response.data.data?.inquiryForm.slug,
                 };
-                buttonLabel.value = response.data.data?.inquiryForm.button_label;
+                buttonLabel.value =
+                    response.data.data?.inquiryForm.button_label;
             }
             loadEditor.value = true;
         }
@@ -75,81 +81,109 @@ async function updateValue(value) {
     description.value = value;
 }
 
-onBeforeMount(async() => {
+onBeforeMount(async () => {
     await getTripHighlight();
     await fetchInquiryForm();
 });
 </script>
 
 <template>
- 
-        <Header />
-        <AsideMenu />
-        <main class="bg-white min-h-full overflow-hidden">
-            <section class="pl-[282px]">
-                <div class="max-w-[1139px] p-8 bg-white mx-auto">
-                    <h2 class="text-3xl text-base-90">
-                        Miscellaneous Settings
-                    </h2>
-                    <div class="border-t border-base-30  mx-[calc(50%_-_50vw)] w-screen my-6"></div>
-                    <form class="space-y-6" @submit.prevent="submitForm">
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
-                            <div class="basis-[248px]">
-                                <label class="text-sm font-semibold text-base-100 block" for="email_address">
-                                    Tour Highlights
-                                </label>
-                            </div>
-                            <div v-if="loadEditor" class="min-h-[230px] relative z-[100] rounded border w-full border-base-30">
-                                <Editor
-                                    :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
-                                    :note="description"
-                                    default-block="unorderedList"
-                                    class=""
-                                    :autofocus="true"
-                                    @save-note="updateValue"
-                                />
-                            </div>
+    <Header />
+    <AsideMenu />
+    <main class="bg-white min-h-full overflow-hidden">
+        <section class="pl-[282px]">
+            <div class="max-w-[1139px] p-8 bg-white mx-auto">
+                <h2 class="text-3xl text-base-90">Miscellaneous Settings</h2>
+                <div
+                    class="border-t border-base-30 mx-[calc(50%_-_50vw)] w-screen my-6"
+                ></div>
+                <form class="space-y-6" @submit.prevent="submitForm">
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div class="basis-[248px]">
+                            <label
+                                class="text-sm font-semibold text-base-100 block"
+                                for="email_address"
+                            >
+                                Tour Highlights
+                            </label>
                         </div>
+                        <ArticleLoader :editor="true" v-if="loader" />
+                        <div
+                            v-if="loadEditor"
+                            class="min-h-[230px] relative z-[100] rounded-lg border w-full border-base-30"
+                        >
+                            <Editor
+                                :tools="{
+                                    unorderedList: {
+                                        class: List,
+                                        inlineToolbar: true,
+                                    },
+                                    paragraph: false,
+                                }"
+                                :note="description"
+                                default-block="unorderedList"
+                                class=""
+                                :autofocus="true"
+                                @save-note="updateValue"
+                            />
+                        </div>
+                    </div>
 
-                        <div class="flex flex-col items-center tablet-md:flex-row gap-4">
-                            <div class="basis-[248px]">
-                                <label class="text-sm font-semibold text-base-100 block" for="email_address">
-                                    Inquiry Form
-                                </label>
-                            </div>
-                            <div v-if="loadEditor" class="relative z-[100] w-full">
-                                <v-select
-                                    v-model="inquiryForm"
-                                    :options="customForms"
-                                    label="title"
-                                    class="w-full  text-sm"
-                                    placeholder="Select Filter"
-                                >
-                                    <template #no-options>
-                                        <span></span>
-                                    </template>
-                                </v-select>
-                            </div>
+                    <div
+                        class="flex flex-col items-center tablet-md:flex-row gap-4"
+                    >
+                        <div class="basis-[248px]">
+                            <label
+                                class="text-sm font-semibold text-base-100 block"
+                                for="email_address"
+                            >
+                                Inquiry Form
+                            </label>
                         </div>
-                        <div class="flex flex-col items-center tablet-md:flex-row gap-4">
-                            <div class="basis-[248px]">
-                                <label class="text-sm font-semibold text-base-100 block" for="email_address">
-                                    Button Label
-                                </label>
-                            </div>
-                            <div  class="relative z-[100] w-full">
-                                <Input type="text" placeholder="Enter Button Label" v-model="buttonLabel"  />
-                            </div>
+                        <div v-if="loadEditor" class="relative z-[100] w-full">
+                            <v-select
+                                v-model="inquiryForm"
+                                :options="customForms"
+                                label="title"
+                                class="w-full text-sm"
+                                placeholder="Select Filter"
+                            >
+                                <template #no-options="{}">
+                                    This is the no options slot.
+                                </template>
+                            </v-select>
                         </div>
-                        <div class="border-t border-base-30 pb-2"></div>
-                        <Button type="submit" classes="py-[11px] px-6 ">
-                            <spinner-svg1 v-if="submitting" class="inline-block mr-2 mb-1"/>Save
-                        </Button>
-                    </form>
-                </div>
-            </section>
-        </main>
-  
+                    </div>
+                    <div
+                        class="flex flex-col items-center tablet-md:flex-row gap-4"
+                    >
+                        <div class="basis-[248px]">
+                            <label
+                                class="text-sm font-semibold text-base-100 block"
+                                for="email_address"
+                            >
+                                Button Label
+                            </label>
+                        </div>
+                        <div class="relative z-[100] w-full">
+                            <Input
+                                type="text"
+                                placeholder="Enter Button Label"
+                                v-model="buttonLabel"
+                            />
+                        </div>
+                    </div>
+                    <div class="border-t border-base-30 pb-2"></div>
+                    <Button type="submit" classes="py-[11px] px-6 ">
+                        <spinner-svg1
+                            v-if="submitting"
+                            class="inline-block mr-2 mb-1"
+                        />Save
+                    </Button>
+                </form>
+            </div>
+        </section>
+    </main>
 </template>
 <style>
 .ce-toolbar__plus {
