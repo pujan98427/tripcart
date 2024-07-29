@@ -25,7 +25,7 @@ class InitialResourceCreatorService
         static::createDifficultyLevel($user, $agency);
         static::createDefaultEmailTemplate($user, $agency);
         static::createDefaultPaymentGateway($agency);
-        static::createInquiryForm($agency);
+        static::createInquiryForm($user,$agency);
     }
 
     /*
@@ -275,7 +275,7 @@ class InitialResourceCreatorService
             );
         }
     }
-    public static function createInquiryForm($agency): void
+    public static function createInquiryForm($user,$agency): void
     {
         $inquiryForm = ModelsCustomForm::updateOrCreate(
             [
@@ -317,6 +317,19 @@ class InitialResourceCreatorService
                     'is_required' => true,
                     'is_active' => true,
                 ],
+            ]);
+            $inquiryForm->formSettings()->create([
+                "admin_notification_to_address"=> $user->email,
+                "reply_to"=> $user->email,
+                "from_name"=> $agency->title,
+                "from_address"=> config('travel-sass.notification_email'),
+                "email_subject"=> 'General Inquiry',
+                "confirmation_message"=> 'Thank you for submitting your Message. We will contact you soon.',
+                "email_message"=> '<p>Dear {first_name},</p><p>Thank you for reaching out to us. We have received your inquiry and appreciate your interest. Our team is currently reviewing your request and will get back to you as soon as possible.</p>',
+            ]);
+            $inquiryForm->inquiryForm()->create([
+                'agency_id' => $agency->id,
+                'button_label' => "Inquire Now",
             ]);
         }
     }
