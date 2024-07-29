@@ -7,9 +7,9 @@
         <p class="text-center mt-4">Cheers !</p>
         <hr class=" mt-5 mb-6">
         <strong class="text-6xl block text-center">Booking Confirmed!</strong>
-        <p class="text-lg mt-2 text-center">Order Number #{{ $booking->slug }}</p>
+        <p class="  mt-2 text-center">Order Number #{{ $booking->slug }}</p>
         <hr class="mt-6 mb-8">
-        <strong class="text-xl text-center block my-8">Payment Summary:</strong>
+        <strong class="text-tc_lg text-center block my-8">Payment Summary:</strong>
         <div class="space-y-4">
             <div class="flex ">
                 <p class="w-2/4 ">
@@ -39,13 +39,13 @@
                 </p>
                 <strong class=" text-base-90 w-2/4 text-right">{{$currency}}{{ $extraServiceSum }}</strong>
             </div>
-            <div class="flex text-lg bg-primary-10 rounded-lg p-4">
+            <div class="flex   bg-primary-10 rounded-lg p-4">
                 <strong class="w-2/4 ">Total Price</strong>
                 <strong class="w-2/4 text-right">{{$currency}}{{ $booking->amount }}</strong>
             </div>
         </div>
         <hr class="mt-6 mb-8">
-        <strong class="text-xl text-center block mb-6">Booking Details:</strong>
+        <strong class="text-tc_lg text-center block mb-6">Booking Details:</strong>
         <div class="space-y-4">
             <div class="flex  ">
                 <p class="[rgb(var(--base-color-80))] w-2/4 leading-[1.5] flex">
@@ -59,7 +59,7 @@
                     </span>
                     Date of Booking:
                 </p>
-                <p class="text-lg w-2/4 text-right">{{ $booking->created_at->format('d M, Y') }}</p>
+                <p class="  w-2/4 text-right">{{ $booking->created_at->format('d M, Y') }}</p>
             </div>
             <div class="flex  justify-between">
                 <p class="[rgb(var(--base-color-80))] w-2/4 leading-[1.5] flex">
@@ -73,7 +73,7 @@
                 </span>
                 Total:
             </p>
-            <p class="text-lg w-2/4 text-right">{{$currency}}{{ $booking->amount }}</p>
+            <p class="  w-2/4 text-right">{{$currency}}{{ $booking->amount }}</p>
         </div>
             <div class="flex  justify-between">
                 <p class="[rgb(var(--base-color-80))] w-2/4 leading-[1.5] ">
@@ -86,11 +86,11 @@
                     </span>
                     Payment Method:
                 </p>
-                <p class="text-lg w-2/4 text-right">{{ $paymentProcessor }}</p>
+                <p class="  w-2/4 text-right">{{ $paymentProcessor }}</p>
             </div>
         </div>
         <hr class="mt-6 mb-8">
-        <strong class="text-xl  leading-[1.5]">
+        <strong class="text-tc_lg  leading-[1.5]">
             {{ $trip->name }}
         </strong>
         <div class="flex  mt-6">
@@ -111,11 +111,11 @@
         <div class=" ">
             <hr class=" my-8 "></hr>
             @foreach($booking->travellers as $traveller)
-                <p><strong class="text-2xl">
+                <p><strong class="text-tc_xl">
                         Traveller {{ $loop->iteration }}:
                     </strong>
                     @if($traveller->email || $loop->index === 0)
-                        <span class="text-2xl">The leader</span>
+                        <span class="text-tc_xl">The leader</span>
                     @endif
                 </p>
                 <hr class="mt-4 mb-6"></hr>

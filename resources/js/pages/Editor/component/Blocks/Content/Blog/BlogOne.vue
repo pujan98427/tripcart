@@ -146,10 +146,10 @@ const getPostsData = async () => {
         {{ props.style_settings[1]?props.style_settings[1].value:'' }}
     </component>
     <div class="m-[var(--section-spacing)] relative blog-section">
-    <h2 class=" text-center text-6xl section-title" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
+    <h2 class=" text-center text-tc_5xl section-title" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
         {{props.layout_settings[0].value}}
     </h2>
-    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))] section-description" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
+    <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium text-[rgb(var(--base-color-60))] section-description" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
         {{ props.layout_settings[1].value }}
     </p>
     <div class="container-1320 mx-auto grid md:grid-cols-2  gap-5 md:gap-8 lg:gap-14 mt-8 md:mt-14">
@@ -171,8 +171,8 @@ const getPostsData = async () => {
                                 </div>
                         </figure>
                         <div class=" pt-6  px-6 ">
-                            <h2 class="text-3xl blog-title"><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Maximizing Your Wanderlust: How We Enhances Exploration</a></h2>
-                            <p class="mt-2 text-lg blog-description">
+                            <h2 class="text-tc_4xl blog-title"><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Maximizing Your Wanderlust: How We Enhances Exploration</a></h2>
+                            <p class="mt-2 blog-description">
                                 Learn how features like destination insights, local recommendations, and interactive maps empower travelers to make the most out of every journey.
                             </p>
                         </div>
@@ -212,7 +212,7 @@ const getPostsData = async () => {
                         />
                                 <div class="absolute top-6 left-6">
                                     <div class=" flex items-center flex-wrap gap-2 category-list">
-                                        <a href="" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--white-color),0.8)] text-[rgb(var(--text-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
+                                        <a href="" class="rounded-[30px] text-tc_xs px-4 inline-block bg-[rgba(var(--white-color),0.8)] text-[rgb(var(--text-color-100)) font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                             v-for="(category,category_index) in postsData[0].post_categories" :key="category_index"
                                         >{{ category.title }}</a>
                                     </div>
@@ -220,8 +220,8 @@ const getPostsData = async () => {
                                 </div>
                         </figure>
                         <div class=" pt-6  px-6 ">
-                            <h2 class="text-3xl blog-title"><a href="" class="hover:text-[rgb(var(--primary-color-100))]">{{ postsData[0].title }}</a></h2>
-                            <p class="mt-2 text-lg blog-description">
+                            <h2 class="text-tc_4xl blog-title"><a href="" class="hover:text-[rgb(var(--primary-color-100))]">{{ postsData[0].title }}</a></h2>
+                            <p class="mt-2 blog-description">
                                 {{ postsData[0].short_description }}
                             </p>
                         </div>
@@ -241,7 +241,7 @@ const getPostsData = async () => {
                         <div class="px-6">
                             <div class=" inline-flex items-center gap-6">
                                 <div class="flex items-center flex-wrap gap-2 category-list">
-                                    <a href="" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
+                                    <a href="" class="rounded-[30px] text-tc_xs px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                     v-for="(category,category_index) in postsData[0].post_categories" :key="category_index"
                                     >{{ category.title }}</a>
                                 </div>

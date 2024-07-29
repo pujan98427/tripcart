@@ -13,7 +13,10 @@
         $robots .= issetVal($seoMataHeaders, "no_snippet") == true ? "nosnippet" : "";
         $robots = rtrim($robots, ", ");
     } else {
-        $robots = "index, follow";
+        $robots = "follow, index";
+    }
+    if ($robots == "index" || $robots == "noindex") {
+        $robots = "follow, $robots";
     }
     // SEO meta tags
     $type = issetVal($seoMataHeaders["type"] ?? "");
@@ -81,6 +84,9 @@
     $twitterDescription = $twitterDescription ? $twitterDescription : $description;
     $layoutSettings = layoutSettings();
     $icon = "";
+    $logo = "";
+    $contact_telephone = $contact_email = "";
+    $siteTitle = $siteName;
     if ($layoutSettings) {
         if (
             $siteFavicon = collect($layoutSettings)
@@ -88,6 +94,36 @@
                 ->first()
         ) {
             $icon = $siteFavicon["options"]["path"];
+        }
+        if (
+            $siteLogo = collect($layoutSettings)
+                ->where("slug", "site_logo")
+                ->first()
+        ) {
+            $logo = $siteLogo["options"]["path"];
+        }
+        if (
+            $siteTitleLayout = collect($layoutSettings)
+                ->where("slug", "site_title")
+                ->first()
+        ) {
+            $siteTitle = $siteTitleLayout["options"];
+        }
+        if (
+            $contactInformation = collect($layoutSettings)
+                ->where("slug", "contact_information")
+                ->first()
+        ) {
+            if ($contactInformation["options"]) {
+                foreach ($contactInformation["options"] as $key => $contactInfo) {
+                    if ($contactInfo["slug"] == "site_phone") {
+                        $contact_telephone = $contactInfo["value"];
+                    }
+                    if ($contactInfo["slug"] == "site_email") {
+                        $contact_email = $contactInfo["value"];
+                    }
+                }
+            }
         }
     }
 @endphp
@@ -287,4 +323,76 @@
     <meta property="msapplication-logo" content="{{ $icon }}" />
     <meta name="msapplication-TileImage" content="{{ $icon }}" />
     <meta property="msapplication-TileImage" content="{{ $icon }}" />
+@endif
+
+@if (isset($seo) && isset($seo->is_trip_schema_enabled))
+    @push("scripts")
+        <script type="application/ld+json">
+            {
+                "@context": "http://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebSite",
+                        "name": "{{ $siteTitle }}",
+                        "url": "{{ secureURL(hostOrigin()) }}"
+                    },
+                    {
+                        "@type": "WebPage",
+                        "name": "{{ $title }}",
+                        "url": "{{ secureURL($canonical_url) }}",
+                        "description": "{{ $description }}",
+                        "image": "{{ secureURL($ogImage) }}"
+                    },
+                    {
+                        "@type": "Organization",
+                        "name": "{{ $siteName }}",
+                        "url": "{{ secureURL(hostOrigin()) }}",
+                        "logo": "{{ secureURL($logo) }}",
+                        "contactPoint": {
+                            "@type": "ContactPoint",
+                            "contactType": "Customer Service",
+                            "telephone": "{{ $contact_telephone }}",
+                            "email": "{{ $contact_email }}"
+                        }
+                    },
+                    {
+                        "@type": "{{ $type }}",
+                        "name": "{{ $title }}",
+                        "url": "{{ secureURL($canonical_url) }}",
+                        "description": "{{ $description }}",
+                        "provider": {
+                            "@type": "Organization",
+                            "name": "{{ $title }}"
+                        }
+                    },
+                    @if(isset($faq_schemas) && count($faq_schemas))
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": @json($faq_schemas)
+                    },
+                    @endif
+                    @if ($ogImage)
+                    {
+                        "@type": "ImageObject",
+                        "url": "{{ secureURL($ogImage) }}",
+                        "width": "{{ $ogImageWidth }}",
+                        "height": "{{ $ogImageHeight }}",
+                        "contentUrl": "{{ secureURL($ogImage) }}",
+                        "description": "{{ $ogImageAlt }}"
+                    },
+                    @endif
+                    @if ($twitterImage)
+                    {
+                        "@type": "ImageObject",
+                        "url": "{{ secureURL($twitterImage) }}",
+                        "width": "{{ $twitterImageWidth }}",
+                        "height": "{{ $twitterImageHeight }}",
+                        "contentUrl": "{{ secureURL($twitterImage) }}",
+                        "description": "{{ $twitterImageAlt }}"
+                    }
+                    @endif
+                ]
+            }
+        </script>
+    @endpush
 @endif

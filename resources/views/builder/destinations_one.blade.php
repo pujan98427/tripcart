@@ -54,7 +54,7 @@
                         <div
                             class="group-hover:translate-y-0  duration-300 transition-all ease-in-out"
                         >
-                            <h3 class="text-2xl text-base-100 dest-title">
+                            <h3 class="text-tc_xl text-base-100 dest-title">
                                 <a
                                     class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link"
                                     href="{{ $url }}"
@@ -62,7 +62,7 @@
                                 >
                             </h3>
 
-                            <p class="[rgb(var(--base-color-80))] mt-2 text-lg dest-description">
+                            <p class="[rgb(var(--base-color-80))] mt-2   dest-description">
                                 {{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }} tour{{$destination->parentTripsCount + $destination->childDestinations->sum('trips_count') > 1 ? 's' : ''}}
                             </p>
                         </div>

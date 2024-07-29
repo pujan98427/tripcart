@@ -131,11 +131,11 @@ const getActivitiesData = async () => {
     </component>
     <div  class="m-[var(--section-spacing)] relative activity-section">
         <div class="container-1320 mx-auto">
-            <h2 class="text-center text-6xl section-title" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
+            <h2 class="text-center text-tc_5xl section-title" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
                 {{ props.layout_settings[1].value }}
             </h2>
             <p
-                class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description"
+                class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description"
                 v-if="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value"
             >
                 {{ props.layout_settings[2].value }}
@@ -160,14 +160,14 @@ const getActivitiesData = async () => {
                         />
                     </figure>
                     <div class="pt-6">
-                        <h3 class="text-2xl act-title">
+                        <h3 class="text-tc_xl act-title">
                             <a
                                 class="hover:text-[rgb(var(--primary-color-100))]"
                                 href="javascript:void()"
                             >Adventure
                             </a>
                         </h3>
-                        <p class=" text-lg mt-1 act-description">
+                        <p class=" mt-1 act-description">
                             50 tours
                         </p>
                     </div>
@@ -195,14 +195,14 @@ const getActivitiesData = async () => {
                         <!-- <div v-else class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  w-full h-full fallback-img"></div> -->
                     </figure>
                     <div class="pt-6">
-                        <h3 class="text-2xl act-title">
+                        <h3 class="text-tc_xl act-title">
                             <a
                                 class="hover:text-[rgb(var(--primary-color-100))]"
                                 href="javascript:void()"
                             >{{ activity.name }}
                             </a>
                         </h3>
-                        <p class=" text-lg mt-1 act-description">
+                        <p class="mt-1 act-description">
                             {{ activity.trips_count }}{{ activity.trips_count>1?' tours':' tour'}}
                         </p>
                     </div>
@@ -212,7 +212,7 @@ const getActivitiesData = async () => {
         <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
             <a
                 v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
-                class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
+                class="inline-block text-tc_sm group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
                 :class="props.style_settings && props.style_settings[0] && props.style_settings[0].value && props.style_settings[0].value=='filled'
                             ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
                             : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'"

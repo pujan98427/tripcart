@@ -60,13 +60,13 @@
     @endif
     @if($pricing['starting_price'])
         <div class="trip-price">
-            <span class="text-xl font-semibold mb-1"> From <del
+            <span class="text-tc_sm font-semibold mb-1"> From <del
                     class="text-[rgba(var(--base-color-70),0.4)] crossed-price">{{$currency}}{{$pricing['starting_price']}}</del></span>
-                <strong class="text-5xl block discount-price">{{$currency}}{{$pricing['discount_price']}}</strong>
+                <strong class="text-tc_2xl block discount-price">{{$currency}}{{$pricing['discount_price']}}</strong>
         </div>
     @endif
         @if(!blank($highlight))
-            <div class="list-none  price-highlights space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }}">
+            <div class="list-none  price-highlights text-tc_xs font-medium space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }}">
 {{--                <x-editor-description :content="json_encode($highlight)" />--}}
                 <div id="editorJsBookingWidget{{$index}}"></div>
                 <textarea type="hidden" id="blocksBookingWidget{{$index}}" class="hidden" name="blocks"
@@ -74,22 +74,22 @@
             </div>
         @else
         <ul class="list-none  price-highlight space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }} ">
-            <li class="flex items-start gap-3 text-sm font-medium">
+            <li class="flex items-start gap-3 text-tc_xs font-medium">
             <span class="text-[#58C27D]">
                 <x-svgs.CheckCicleBrokenSvg />
             </span>Best Price Guaranteed
             </li>
-            <li class="flex items-start gap-3 text-sm font-medium">
+            <li class="flex items-start gap-3 text-tc_xs font-medium">
             <span class="text-[#58C27D]">
                 <x-svgs.CheckCicleBrokenSvg />
             </span>No Booking or Credit Card Fee
             </li>
-            <li class="flex items-start gap-3 text-sm font-medium">
+            <li class="flex items-start gap-3 text-tc_xs font-medium">
             <span class="text-[#58C27D]">
                 <x-svgs.CheckCicleBrokenSvg />
             </span>Professional Local Guide
             </li>
-            <li class="flex items-start gap-3 text-sm font-medium">
+            <li class="flex items-start gap-3 text-tc_xs font-medium">
             <span class="text-[#58C27D]">
                 <x-svgs.CheckCicleBrokenSvg />
             </span>Your Happiness Guaranteed
@@ -99,12 +99,12 @@
         {{-- @endfor --}}
 </ul>
     @if ($isChooseDateButtonEnabled)
-        <x-button link="true" href="#availability" class=" py-3 w-full choose-date-btn px-4 mt-6 lg:uppercase inline-block text-center capitalize whitespace-nowrap max-[1024px]:mt-5">
+        <x-button link="true" href="#availability" class=" py-3 w-full choose-date-btn px-4 mt-6  inline-block text-center  whitespace-nowrap max-[1024px]:mt-5">
             Choose your date
         </x-button>
     @endif
     @if($inquiryFormInfo)
-    <x-button type="button"  x-on:click="modal = !modal"  outline="true" class="py-3 inquire-btn w-full px-4 mt-4 lg:uppercase capitalize">
+    <x-button type="button"  x-on:click="modal = !modal"  outline="true" class="py-3 inquire-btn w-full px-4 mt-4  ">
         {{$inquiryFormInfo['button_label']??'Inquire Now'}}
     </x-button>
     @endif

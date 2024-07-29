@@ -18,7 +18,11 @@ import { createToaster } from "@/toast";
 import { onMounted, ref } from "vue";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
-import { getDifficultyLevel, removeDifficultyLevel, saveDifficultyLevel } from "@/services/trip";
+import {
+    getDifficultyLevel,
+    removeDifficultyLevel,
+    saveDifficultyLevel,
+} from "@/services/trip";
 import DeleteModal from "@/components/DeleteModal.vue";
 const toast = createToaster();
 const loading = ref(true);
@@ -59,38 +63,36 @@ onMounted(() => {
 });
 
 const fetchDifficulyLevels = async (): void => {
-    try{
+    try {
         const response = await getDifficultyLevel();
         difficultyLevelDatas.value = response.data.data;
-    }catch (error) {
+    } catch (error) {
         console.log(error.message);
-    }finally {
+    } finally {
         loading.value = false;
     }
 };
 
-
-
 const deleteDifficultyLevel = async (index, slug = null): void => {
     difficultyLevelDatas.value.splice(index, 1);
     if (slug) {
-        try{
+        try {
             await removeDifficultyLevel(slug);
             toast.success("Deleted successfully");
-        }catch (error) {
+        } catch (error) {
             difficultyError.value = error.response.data.errors;
             toast.error("Error while deleting Difficulty Level");
         }
     }
 };
 const storeDifficultyLevel = async (): void => {
-    try{
+    try {
         difficultyError.value = [];
         await saveDifficultyLevel({
             difficulty_levels: difficultyLevelDatas.value,
         });
         toast.success("Saved successfully");
-    }catch (error) {
+    } catch (error) {
         difficultyError.value = error.response.data.errors;
         toast.error("Error while storing Difficulty Level");
     }
@@ -150,221 +152,216 @@ const difficultyLevelIndex = ref("");
 const deleteSlug = ref("");
 
 const toggleDeleteModal = (index, slug: string): void => {
-  show_delete_modal.value = !show_delete_modal.value;
-  deleteSlug.value = slug;
-  difficultyLevelIndex.value = index;
+    show_delete_modal.value = !show_delete_modal.value;
+    deleteSlug.value = slug;
+    difficultyLevelIndex.value = index;
 };
 
 const confirmDelete = (): void => {
-  show_delete_modal.value = false;
-  deleteDifficultyLevel(difficultyLevelIndex.value, deleteSlug.value);
+    show_delete_modal.value = false;
+    deleteDifficultyLevel(difficultyLevelIndex.value, deleteSlug.value);
 };
 
 const cancelDelete = (): void => {
-  show_delete_modal.value = false;
+    show_delete_modal.value = false;
 };
 </script>
 <template>
-        <Header />
-        <AsideMenu />
-        <main class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden">
-            <section class="max-w-[1139px] p-8 bg-white mx-auto">
-                <div class="">
-                    <h2 class="text-3xl">Difficulty Level</h2>
-                    <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>
-                    <div class="mt-8" v-if="loading">
-                        <TableLoader />
-                    </div>
-                    <div
-                        class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
-                        v-if="difficultyLevelDatas.length"
+    <Header />
+    <AsideMenu />
+    <main
+        class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
+    >
+        <section class="max-w-[1139px] p-8 bg-white mx-auto">
+            <div class="">
+                <h2 class="text-3xl">Difficulty Level</h2>
+                <div
+                    class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
+                ></div>
+                <div class="" v-if="loading">
+                    <TableLoader />
+                </div>
+                <div
+                    class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                    v-if="difficultyLevelDatas.length"
+                >
+                    <table
+                        class="w-full rounded-lg border-collapse table-fixed"
                     >
-                        <table
-                            class="w-full rounded-lg border-collapse table-fixed"
-                        >
-                            <thead class="w-full">
-                                <tr class="rounded-t-2xl bg-base-10">
-                                    <th
-                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
-                                    >
-                                        <span
-                                            class="align-middle "
-                                            >Level
+                        <thead class="w-full">
+                            <tr class="rounded-t-2xl bg-base-10">
+                                <th
+                                    class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
+                                >
+                                    <span class="align-middle">Level </span>
+                                </th>
+                                <th
+                                    class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
+                                >
+                                    Icon
+                                </th>
+                                <th
+                                    class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px] lg:w-[450px]"
+                                >
+                                    Description
+                                </th>
 
-                                        </span>
-                                    </th>
-                                    <th
-                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
-                                    >
-                                        Icon
-                                    </th>
-                                    <th
-                                        class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px] lg:w-[450px]"
-                                    >
-                                        Description
-                                    </th>
+                                <th
+                                    class="px-6 py-3 border-b border-base-20 w-24 text-base-70 font-medium text-[14px] text-center"
+                                >
+                                    Action
+                                </th>
+                            </tr>
+                        </thead>
 
-                                    <th
-                                        class="px-6 py-3 border-b border-base-20 w-24 text-base-70 font-medium text-[14px] text-center"
+                        <tbody class="w-full">
+                            <transition-group name="slide-up" appear>
+                                <tr
+                                    v-for="(
+                                        difficultyLevel, index
+                                    ) in difficultyLevelDatas"
+                                    :key="index"
+                                    class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
+                                >
+                                    <td
+                                        class="px-6 py-4 max-w-[208px] font-medium text-sm text-base-100 text-left align-middle"
                                     >
-                                        Action
-                                    </th>
-                                </tr>
-                            </thead>
+                                        <input
+                                            type="text"
+                                            placeholder="Enter info text"
+                                            class="openInput tripDifficultyTitle"
+                                            v-model="difficultyLevel.title"
+                                        />
+                                        <ValidationError
+                                            :errors="
+                                                errorMessage(index, 'title')
+                                            "
+                                        />
+                                    </td>
 
-                            <tbody class="w-full">
-                                <transition-group name="slide-up" appear>
-                                    <tr
-                                        v-for="(
-                                            difficultyLevel, index
-                                        ) in difficultyLevelDatas"
-                                        :key="index"
-                                        class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
-                                    >
-                                        <td
-                                            class="px-6 py-4 max-w-[208px] font-medium text-sm text-base-100 text-left align-middle"
+                                    <td class="px-6 py-4 text-sm">
+                                        <v-select
+                                            :options="selectDifficultyIcon"
+                                            class="w-full min-w-[230px]"
+                                            v-model="difficultyLevel.icon"
+                                            clearable
+                                            select-on-tab
                                         >
-                                            <input
-                                                type="text"
-                                                placeholder="Enter info text"
-                                                class="openInput tripDifficultyTitle"
-                                                v-model="difficultyLevel.title"
-                                            />
-                                            <ValidationError
-                                                :errors="
-                                                    errorMessage(index, 'title')
-                                                "
-                                            />
-                                        </td>
-
-                                        <td class="px-6 py-4 text-sm">
-                                            <v-select
-                                                :options="selectDifficultyIcon"
-                                                class="w-full min-w-[230px]"
-                                                v-model="difficultyLevel.icon"
-                                                clearable
-                                                select-on-tab
-                                            >
-                                                <template
-                                                    #selected-option="option"
+                                            <template #selected-option="option">
+                                                <div
+                                                    class="flex gap-1.5 items-center"
                                                 >
-                                                    <div
-                                                        class="flex gap-1.5 items-center"
-                                                    >
-                                                        <component
-                                                            :is="
-                                                                computeIcon(
-                                                                    option.label,
-                                                                )
-                                                            "
-                                                            class="opacity-60"
-                                                        />
-                                                        <span>{{
-                                                            option.label
-                                                                ? option.label
-                                                                : option.IconName
-                                                        }}</span>
-                                                    </div>
-                                                </template>
-                                                <template #option="option">
-                                                    <span
-                                                        class="flex items-center gap-1.5"
-                                                    >
-                                                        <component
-                                                            :is="option.__icon"
-                                                            class="opacity-60"
-                                                        />
-                                                        <span>{{
-                                                            option.IconName
-                                                        }}</span>
-                                                    </span>
-                                                </template>
-                                            </v-select>
+                                                    <component
+                                                        :is="
+                                                            computeIcon(
+                                                                option.label,
+                                                            )
+                                                        "
+                                                        class="opacity-60"
+                                                    />
+                                                    <span>{{
+                                                        option.label
+                                                            ? option.label
+                                                            : option.IconName
+                                                    }}</span>
+                                                </div>
+                                            </template>
+                                            <template #option="option">
+                                                <span
+                                                    class="flex items-center gap-1.5"
+                                                >
+                                                    <component
+                                                        :is="option.__icon"
+                                                        class="opacity-60"
+                                                    />
+                                                    <span>{{
+                                                        option.IconName
+                                                    }}</span>
+                                                </span>
+                                            </template>
+                                        </v-select>
 
-                                            <ValidationError
-                                                :errors="
-                                                    errorMessage(index, 'icon')
-                                                "
-                                            />
-                                        </td>
-                                        <td class="px-6 py-4 text-sm">
-                                            <textarea
-                                                v-model="
-                                                    difficultyLevel.description
-                                                "
-                                                class="w-full border p-2"
-                                            ></textarea>
-                                            <ValidationError
-                                                :errors="
-                                                    errorMessage(
+                                        <ValidationError
+                                            :errors="
+                                                errorMessage(index, 'icon')
+                                            "
+                                        />
+                                    </td>
+                                    <td class="px-6 py-4 text-sm">
+                                        <textarea
+                                            v-model="
+                                                difficultyLevel.description
+                                            "
+                                            class="w-full border p-2"
+                                        ></textarea>
+                                        <ValidationError
+                                            :errors="
+                                                errorMessage(
+                                                    index,
+                                                    'description',
+                                                )
+                                            "
+                                        />
+                                    </td>
+
+                                    <td class="px-6 py-4 text-center w-16">
+                                        <span class="space-x-6">
+                                            <span
+                                                class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                                @click="
+                                                    toggleDeleteModal(
                                                         index,
-                                                        'description',
+                                                        difficultyLevel.slug,
                                                     )
                                                 "
-                                            />
-                                        </td>
-
-                                        <td class="px-6 py-4 text-center w-16">
-                                            <span class="space-x-6">
+                                            >
+                                                <DeleteSvg />
                                                 <span
-                                                    class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
-                                                    @click="
-                                                        toggleDeleteModal(
-                                                            index,
-                                                            difficultyLevel.slug,
-                                                        )
-                                                    "
+                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                 >
-                                                    <DeleteSvg />
                                                     <span
-                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                    >
-                                                        <span
-                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                        ></span>
-                                                        Delete
-                                                    </span>
+                                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                    ></span>
+                                                    Delete
                                                 </span>
                                             </span>
-                                        </td>
-                                    </tr>
-                                </transition-group>
-                            </tbody>
-                          <transition
+                                        </span>
+                                    </td>
+                                </tr>
+                            </transition-group>
+                        </tbody>
+                        <transition
                             enter-active-class="transition ease-out duration-100"
                             enter-from-class="transform opacity-0 scale-95"
                             enter-to-class="transform opacity-100 scale-100"
                             leave-active-class="transition ease-in duration-75"
                             leave-from-class="transform opacity-100 scale-100"
                             leave-to-class="transform opacity-0 scale-95"
-                          >
+                        >
                             <DeleteModal
-                              v-if="show_delete_modal"
-                              @confirmDelete="confirmDelete"
-                              @cancelDelete="cancelDelete"
+                                v-if="show_delete_modal"
+                                @confirmDelete="confirmDelete"
+                                @cancelDelete="cancelDelete"
                             />
-                          </transition>
-                        </table>
-                    </div>
-                    <ButtonOutline
-                        classes="py-[11px] gap-2 inline-flex  px-6  mt-6 text-sm"
-                        @click="addDifficultyLevel"
-                    >
-                        <span class="inline-flex">
-                            <AddSvg />
-                        </span>
-                        Add Difficulty Level
-                    </ButtonOutline>
-                    <div class="border-t border-base-20 my-6"></div>
-                    <Button
-                        classes="py-[7px] px-6"
-                        @click="storeDifficultyLevel"
-                    >
-                        Save
-                    </Button>
+                        </transition>
+                    </table>
                 </div>
-            </section>
-        </main>
+                <ButtonOutline
+                    classes="py-[11px] gap-2 inline-flex  px-6  mt-6 text-sm"
+                    @click="addDifficultyLevel"
+                >
+                    <span class="inline-flex">
+                        <AddSvg />
+                    </span>
+                    Add Difficulty Level
+                </ButtonOutline>
+                <div class="border-t border-base-20 my-6"></div>
+                <Button classes="py-[7px] px-6" @click="storeDifficultyLevel">
+                    Save
+                </Button>
+            </div>
+        </section>
+    </main>
 </template>
 <style scoped>
 .slide-up-enter {
@@ -385,7 +382,4 @@ const cancelDelete = (): void => {
 .slide-up-move {
     transition: transform 0.5s ease-out;
 }
-
-
-
 </style>

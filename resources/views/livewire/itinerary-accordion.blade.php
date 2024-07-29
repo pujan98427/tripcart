@@ -5,7 +5,7 @@
             @click="open = !open"
         >
             <h3
-                class="relative transition-all duration-300 ease-in-out {{ $index === 0 || $index === $total_itineraries - 1 ? "location-icon" : " before:h-[12px] before:w-[12px] before:rounded-full before:transition-all before:duration-300 before:ease-in-out before:bg-base-30 before:-left-[46px] before:absolute before:top-[6px]" }}"
+                class="relative text-tc_lg transition-all duration-300 ease-in-out {{ $index === 0 || $index === $total_itineraries - 1 ? "location-icon" : " before:h-[12px] before:w-[12px] before:rounded-full before:transition-all before:duration-300 before:ease-in-out before:bg-base-30 before:-left-[46px] before:absolute before:top-[6px]" }}"
             >
                 {{ $day ? $durationType . " " . $day . " : " : "" }}
                 {{ $title }}
@@ -78,7 +78,7 @@
                             </div>
                             @if ($images_count > 3)
                                 <button
-                                        class="absolute bottom-4 right-4 shadow-1 bg-[rgb(var(--white-color))] inline-flex text-[rgb(var(--base-color-100))] items-center gap-1 text-sm rounded-2xl px-3 py-2 hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))]"
+                                        class="absolute bottom-4 right-4 shadow-1 bg-[rgb(var(--white-color))] inline-flex text-[rgb(var(--base-color-100))] items-center gap-1 text-tc_xs rounded-2xl px-3 py-2 hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))]"
                                         onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '{{ json_encode($slide_images->first()) }}')"
 {{--                                        wire:click="toggleGallery"--}}
                                 >

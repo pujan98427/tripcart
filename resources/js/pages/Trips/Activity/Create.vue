@@ -20,6 +20,7 @@ import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { useAccountStore } from "@/store/account.store.ts";
 import { Image } from "@/services/gallery/types.ts";
+import Editor from "@/components/Editor.vue";
 
 const authStore = useAuthStore();
 const toast = createToaster();
@@ -127,7 +128,7 @@ const fetchActivity = async (slug: string): void => {
 
 const createActivity = async () => {
     try {
-        formData.value.description = formData.value.description;
+        formData.value.description = JSON.stringify(formData.value.description);
         formData.value.gallery_id = selectedImage.value?.id ?? "";
         const response = await createTripActivity({ ...formData.value })
         createMode.value = false;
@@ -237,7 +238,9 @@ const removeSeoSelectedImage = (socialType) => {
 const updateSlug = (slug) => {
     formData.value.slug = generateSlug(slug);
 };
-
+const saveNote = (note) => {
+  formData.value.description = note;
+};
 </script>
 
 <template>
@@ -334,7 +337,12 @@ const updateSlug = (slug) => {
                                             </label>
                                         </div>
                                     </div>
-                                    <textarea v-model="formData.description" class="mt-1.5 w-full h-32 border mt-4 border-base-30 rounded-lg p-4 min-h-[164px]" placeholder="Add  description here..."></textarea>
+                                  <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
+                                    <Editor
+                                      :note="formData.description"
+                                      @save-note="saveNote"
+                                    />
+                                  </div>
                                 </div>
 
                                 <div class="border-b border-base-20"></div>

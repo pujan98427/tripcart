@@ -1,5 +1,5 @@
-<div class="flex max-[767px]:justify-between text-sm">
-    <strong class="font-semibold flex-[0_0_110px] ">Activities:</strong>
+<div class="flex max-[767px]:justify-between text-tc_xs">
+    <strong class="font-semibold  flex-[0_0_110px] ">Activities:</strong>
     <span id="activities-show-less-{{$tripId}}">
             @foreach ($activities->slice(0,3) as $activity)
             <a href='{{ "/$seoActivitySlug/$activity->slug/" }}' class="hover:text-[rgba(var(--primary-color-100),0.9)]">

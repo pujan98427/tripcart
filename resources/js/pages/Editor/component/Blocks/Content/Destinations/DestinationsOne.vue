@@ -136,9 +136,9 @@ const getDestinationsData = async () => {
         {{ props.style_settings[1]?props.style_settings[1].value:'' }}
     </component>
     <div  class="m-[var(--section-spacing)] relative destination-section">
-        <h2 class="text-center text-6xl section-title" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">{{ props.layout_settings[1].value }}</h2>
+        <h2 class="text-center text-tc_5xl section-title" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">{{ props.layout_settings[1].value }}</h2>
         <p
-            class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description"
+            class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description"
             v-if="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value"
         >
             {{ props.layout_settings[2].value }}
@@ -166,7 +166,7 @@ const getDestinationsData = async () => {
                             <div
                                 class="group-hover:translate-y-0  duration-300 transition-all ease-in-out"
                             >
-                                <h3 class="text-2xl text-[rgb(var(--base-color-100))] dest-title">
+                                <h3 class="text-tc_xl text-[rgb(var(--base-color-100))] dest-title">
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
                                         href="javascript:void()"
@@ -174,7 +174,7 @@ const getDestinationsData = async () => {
                                     >
                                 </h3>
 
-                                <p class=" mt-2 text-lg dest-description">
+                                <p class=" mt-2 dest-description">
                                     15 tours
                                 </p>
                             </div>
@@ -183,7 +183,7 @@ const getDestinationsData = async () => {
                             >
                                 <a
                                     v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
-                                    class="inline-block rounded-lg py-[7px] px-6 group  font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] dest-btn"
+                                    class="inline-block text-tc_sm rounded-lg py-[7px] px-6 group  font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] dest-btn"
                                     href="javascript:void();"
                                 >{{ props.layout_settings[4].value }}</a
                                 >
@@ -219,7 +219,7 @@ const getDestinationsData = async () => {
                             <div
                                 class="group-hover:translate-y-0  duration-300 transition-all ease-in-out"
                             >
-                                <h3 class="text-2xl text-[rgb(var(--base-color-100))] dest-title">
+                                <h3 class="text-tc_xl text-[rgb(var(--base-color-100))] dest-title">
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
                                         href="javascript:void()"
@@ -227,7 +227,7 @@ const getDestinationsData = async () => {
                                     >
                                 </h3>
 
-                                <p class=" mt-2 text-lg dest-description">
+                                <p class=" mt-2 dest-description">
                                     {{ destination.trips_count }} {{ destination.trips_count>1?'tours':'tour' }}
                                 </p>
                             </div>
@@ -236,7 +236,7 @@ const getDestinationsData = async () => {
                             >
                                 <a
                                     v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
-                                    class="inline-block rounded-lg py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] dest-btn"
+                                    class="inline-block text-tc_sm rounded-lg py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] dest-btn"
                                     href="javascript:void();"
                                 >{{ props.layout_settings[4].value }}</a
                                 >
@@ -249,7 +249,7 @@ const getDestinationsData = async () => {
         <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
             <a
                 v-if="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value"
-                class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
+                class="inline-block text-tc_sm group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
                 :class="props.style_settings && props.style_settings[0] && props.style_settings[0].value && props.style_settings[0].value=='filled'
                             ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
                             : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'"

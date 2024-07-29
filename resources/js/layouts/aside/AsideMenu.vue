@@ -20,21 +20,55 @@ const route = useRoute();
 const activeSubmenus = ref({});
 
 const allMenuItems = [
-    { type: "LEVEL_1", label: "Dashboard", icon: DashboardSvg, to: "/dashboard" },
+    {
+        type: "LEVEL_1",
+        label: "Dashboard",
+        icon: DashboardSvg,
+        to: "/dashboard",
+    },
     { type: "DIVIDER", label: "" },
     {
         type: "LEVEL_2",
         label: "Tour",
         icon: TripSvg,
         permission: "travel_admin | manage_tours",
-        activeRoutes: ["update-destination", "create-destination", "update-activity", "create-activity", "trip-extra-services-edit", "trip-extra-services-create"],
+        activeRoutes: [
+            "update-destination",
+            "create-destination",
+            "update-activity",
+            "create-activity",
+            "trip-extra-services-edit",
+            "trip-extra-services-create",
+        ],
         submenu: [
             { label: "All Tours", icon: false, to: "/tours/all" },
-            { label: "Destinations", icon: false, to: "/tours/destinations", activeRoutes: ["update-destination", "create-destination"]},
-            { label: "Activities", icon: false, to: "/tours/activities", activeRoutes: ["update-activity", "create-activity"] },
+            {
+                label: "Destinations",
+                icon: false,
+                to: "/tours/destinations",
+                activeRoutes: ["update-destination", "create-destination"],
+            },
+            {
+                label: "Activities",
+                icon: false,
+                to: "/tours/activities",
+                activeRoutes: ["update-activity", "create-activity"],
+            },
             { label: "Tour Info", icon: false, to: "/tours/info/settings" },
-            { label: "Difficulty Level", icon: false, to: "/tours/difficulties/settings" },
-            { label: "Add-ons Services", icon: false, to: "/tours/extra-services/settings", activeRoutes: ["trip-extra-services-edit", "trip-extra-services-create"] },
+            {
+                label: "Difficulty Level",
+                icon: false,
+                to: "/tours/difficulties/settings",
+            },
+            {
+                label: "Add-ons Services",
+                icon: false,
+                to: "/tours/extra-services/settings",
+                activeRoutes: [
+                    "trip-extra-services-edit",
+                    "trip-extra-services-create",
+                ],
+            },
         ],
     },
     {
@@ -43,25 +77,50 @@ const allMenuItems = [
         icon: SettingSvg,
         permission: "travel_admin | manage_tours",
         submenu: [
-            { label: "Pricing Category", icon: false, to: "/tours/settings/price-categories" },
+            {
+                label: "Pricing Category",
+                icon: false,
+                to: "/tours/settings/price-categories",
+            },
             { label: "Currency", icon: false, to: "/tours/settings/currency" },
-            { label: "Miscellaneous", icon: false, to: "/tours/settings/miscellaneous" },
+            {
+                label: "Miscellaneous",
+                icon: false,
+                to: "/tours/settings/miscellaneous",
+            },
         ],
     },
-    { type: "LEVEL_1", label: "Booking", icon: BookingSvg, to: "/bookings/all", activeRoutes: ["single-booking-report"] },
+    {
+        type: "LEVEL_1",
+        label: "Booking",
+        icon: BookingSvg,
+        to: "/bookings/all",
+        activeRoutes: ["single-booking-report"],
+    },
     { type: "DIVIDER", label: "" },
     {
         type: "LEVEL_2",
         label: "Posts",
         icon: PinSvg,
         permission: "manage_posts | travel_admin",
-        activeRoutes: ["post-category-create",  "update-post-category"],
+        activeRoutes: ["post-category-create", "update-post-category"],
         submenu: [
             { label: "All Posts", icon: false, to: "/posts/all" },
-            { label: "Categories", icon: false, to: "/posts/categories", activeRoutes: ["post-category-create", "update-post-category"], },
+            {
+                label: "Categories",
+                icon: false,
+                to: "/posts/categories",
+                activeRoutes: ["post-category-create", "update-post-category"],
+            },
         ],
     },
-    { type: "LEVEL_1", label: "Pages", icon: FileCheckSvg, to: "/pages/all", permission: "manage_pages | travel_admin", },
+    {
+        type: "LEVEL_1",
+        label: "Pages",
+        icon: FileCheckSvg,
+        to: "/pages/all",
+        permission: "manage_pages | travel_admin",
+    },
     { type: "LEVEL_1", label: "Media", icon: MediaSvg, to: "/media/all" },
     { type: "DIVIDER", label: "" },
     {
@@ -72,8 +131,17 @@ const allMenuItems = [
         activeRoutes: ["navigation-create", "navigation-update"],
         submenu: [
             { label: "Website Builder", icon: false, to: "/site/builder" },
-            { label: "Menu", icon: false, to: "/site/navigations", activeRoutes: ["navigation-create", "navigation-update"] },
-            { label: "Custom Domain", icon: false, to: "/account/custom-domain" },
+            {
+                label: "Menu",
+                icon: false,
+                to: "/site/navigations",
+                activeRoutes: ["navigation-create", "navigation-update"],
+            },
+            {
+                label: "Custom Domain",
+                icon: false,
+                to: "/account/custom-domain",
+            },
             { label: "SEO", icon: false, to: "/site/seo/settings" },
         ],
     },
@@ -83,24 +151,41 @@ const allMenuItems = [
         icon: IntegrationSvg,
         permission: "",
         submenu: [
-            { label: "Payment Gateways", icon: false, to: "/app/payment-gateways" },
+            {
+                label: "Payment Gateways",
+                icon: false,
+                to: "/app/payment-gateways",
+            },
             { label: "Tools", icon: false, to: "/app/tools" },
             { label: "Form Builder", icon: false, to: "/app/form/builder" },
         ],
     },
-    { type: "LEVEL_1", label: "Email Notifications", icon: EmailOutlineSvg, to: "/notifications/settings", },
+    {
+        type: "LEVEL_1",
+        label: "Email Notifications",
+        icon: EmailOutlineSvg,
+        to: "/notifications/settings",
+    },
     { type: "DIVIDER", label: "" },
-    { type: "LEVEL_1", label: "Account Settings", icon: UserCircleSvg, to: "/account/personal-info", },
+    {
+        type: "LEVEL_1",
+        label: "Account Settings",
+        icon: UserCircleSvg,
+        to: "/account/personal-info",
+    },
 ];
 
 const toggleMenu = (item) => {
     activeSubmenus.value[item.label] = !activeSubmenus.value[item.label];
 };
 
-const checkActiveRoute = (item) =>
-{
+const checkActiveRoute = (item) => {
     let activeRoutes = item.activeRoutes ?? [];
-    return route.path === item.to || item.submenu?.some((submenu) => route.path === submenu.to) || activeRoutes.includes(route.name);
+    return (
+        route.path === item.to ||
+        item.submenu?.some((submenu) => route.path === submenu.to) ||
+        activeRoutes.includes(route.name)
+    );
 };
 
 const setActiveSubmenus = () => {
@@ -144,10 +229,8 @@ onBeforeMount(() => {
                     <!-- DIVIDER -->
                     <li v-if="item.type === 'DIVIDER'" class="menu-separator">
                         <div
-                            class="layout-menuitem-root-text separator block border-t border-light my-4 "
-                        >
-
-                        </div>
+                            class="layout-menuitem-root-text separator block border-t border-light my-4"
+                        ></div>
                     </li>
 
                     <!-- LEVEL 1 -->
@@ -165,15 +248,18 @@ onBeforeMount(() => {
                             class="flex items-center gap-4 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-20 group"
                         >
                             <span class="inline-flex items-center gap-3">
-                                <component
-                                    :is="item.icon"
-                                    :class="
-                                        checkActiveRoute(item)
-                                            ? 'text-primary-100'
-                                            : ''
-                                    "
-                                    class="text-base-50 group-hover:text-primary-100"
-                                />
+                                <span
+                                    class="text-base-50 group-hover:text-primary-100 transition-all duration-300 ease-in-out scale-100 group-hover:scale-110 icon"
+                                >
+                                    <component
+                                        :is="item.icon"
+                                        :class="
+                                            checkActiveRoute(item)
+                                                ? 'text-primary-100'
+                                                : ''
+                                        "
+                                    />
+                                </span>
                                 <span class="layout-menuitem-text">{{
                                     item.label
                                 }}</span>
@@ -192,10 +278,11 @@ onBeforeMount(() => {
                             @click.prevent="toggleMenu(item)"
                         >
                             <span class="inline-flex items-center gap-3">
-                                <component
-                                    :is="item.icon"
-                                    class="text-base-50 group-hover:text-primary-100"
-                                />
+                                <span
+                                    class="text-base-50 group-hover:text-primary-100 transition-all duration-300 ease-in-out scale-100 group-hover:scale-110 icon"
+                                >
+                                    <component :is="item.icon" />
+                                </span>
                                 <span class="layout-menuitem-text">{{
                                     item.label
                                 }}</span>
@@ -212,36 +299,31 @@ onBeforeMount(() => {
 
                         <ul
                             :class="{ open: activeSubmenus[item.label] }"
-                            class="layout-submenu    space-y-[2px]"
+                            class="layout-submenu space-y-[2px]"
                         >
-                        <template  v-for="(submenu, ind) in item.submenu"  :key="ind">
-
-                            <li    class="d-menu-list-content cursor-pointer font-semibold text-base-70 hyphen">
-                                <router-link
-                                    :to="submenu.to"
-                                    :class="
-                                        checkActiveRoute(submenu)
-                                            ? 'bg-primary-20 text-primary-100 '
-                                            : ''
-                                    "
-                                    class="flex items-center gap-4 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-20 group"
+                            <template
+                                v-for="(submenu, ind) in item.submenu"
+                                :key="ind"
+                            >
+                                <li
+                                    class="d-menu-list-content cursor-pointer font-semibold text-base-70 hyphen"
                                 >
-                                    <span
-                                        class="inline-flex items-center gap-3"
+                                    <router-link
+                                        :to="submenu.to"
+                                        :class="
+                                            checkActiveRoute(submenu)
+                                                ? 'bg-primary-20 text-primary-100 '
+                                                : ''
+                                        "
+                                        class="flex items-center gap-4 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-20 group"
                                     >
-                                        <component
-                                            :is="submenu.icon"
-                                            class="text-base-50 group-hover:text-primary-100"
-                                        ></component>
-                                        <span class="layout-menuitem-text">{{
-                                            submenu.label
-                                        }}</span>
-                                    </span>
-                                </router-link>
-
-                            </li>
-
-                        </template>
+                                            <span
+                                                class="layout-menuitem-text"
+                                                >{{ submenu.label }}</span
+                                            >
+                                    </router-link>
+                                </li>
+                            </template>
                         </ul>
                     </li>
                 </template>
@@ -251,8 +333,9 @@ onBeforeMount(() => {
 </template>
 
 <style lang="scss">
-
-
+.d-menu-list-content:hover .icon {
+    animation: pulse 1s infinite;
+}
 .rotate-0 {
     transform: rotate(0deg) !important;
 }
@@ -296,7 +379,10 @@ onBeforeMount(() => {
     opacity: 0;
     visibility: hidden;
     //animation: heightFullToZero 300ms ease-in-out forwards;
-    transition:  max-height 300ms ease-in-out, opacity 300ms, visibility 0s linear 300ms;
+    transition:
+        max-height 300ms ease-in-out,
+        opacity 300ms,
+        visibility 0s linear 300ms;
 }
 
 .layout-submenu.open {
@@ -306,31 +392,51 @@ onBeforeMount(() => {
     opacity: 1;
     visibility: visible;
     animation: heightZeroToFull 300ms ease-in-out forwards;
-    transition: max-height 300ms ease-in-out, opacity 300ms, visibility 0s;
+    transition:
+        max-height 300ms ease-in-out,
+        opacity 300ms,
+        visibility 0s;
 }
 @keyframes heightFullToZero {
-  from {
-    max-height: 1500px; /* Adjust this value as needed */
-    padding-top: 8px;
-    padding-bottom: 8px;
-  }
-  to {
-    max-height: 0;
-    padding-top: 0px;
-    padding-bottom: 0px;
-  }
+    from {
+        max-height: 1500px; /* Adjust this value as needed */
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+    to {
+        max-height: 0;
+        padding-top: 0px;
+        padding-bottom: 0px;
+    }
 }
 
 @keyframes heightZeroToFull {
-  from {
-    max-height: 0;
-    padding-top: 0px;
-    padding-bottom: 0px;
-  }
-  to {
-    max-height: 1500px; /* Adjust this value as needed */
-    padding-top: 8px;
-    padding-bottom: 8px;
-  }
+    from {
+        max-height: 0;
+        padding-top: 0px;
+        padding-bottom: 0px;
+    }
+    to {
+        max-height: 1500px; /* Adjust this value as needed */
+        padding-top: 8px;
+        padding-bottom: 8px;
+    }
+}
+
+@keyframes pulse {
+    from {
+        -webkit-transform: scale3d(1, 1, 1);
+        transform: scale3d(1, 1, 1);
+    }
+
+    50% {
+        -webkit-transform: scale3d(1.05, 1.05, 1.05);
+        transform: scale3d(1.05, 1.05, 1.05);
+    }
+
+    to {
+        -webkit-transform: scale3d(1, 1, 1);
+        transform: scale3d(1, 1, 1);
+    }
 }
 </style>
