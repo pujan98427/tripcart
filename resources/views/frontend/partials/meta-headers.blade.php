@@ -329,70 +329,128 @@
     @push("scripts")
         <script type="application/ld+json">
             {
-                "@context": "http://schema.org",
-                "@graph": [
-                    {
-                        "@type": "WebSite",
-                        "name": "{{ $siteTitle }}",
-                        "url": "{{ secureURL(hostOrigin()) }}"
-                    },
-                    {
-                        "@type": "WebPage",
-                        "name": "{{ $title }}",
-                        "url": "{{ secureURL($canonical_url) }}",
-                        "description": "{{ $description }}",
-                        "image": "{{ secureURL($ogImage) }}"
-                    },
-                    {
-                        "@type": "Organization",
-                        "name": "{{ $siteName }}",
-                        "url": "{{ secureURL(hostOrigin()) }}",
-                        "logo": "{{ secureURL($logo) }}",
-                        "contactPoint": {
-                            "@type": "ContactPoint",
-                            "contactType": "Customer Service",
-                            "telephone": "{{ $contact_telephone }}",
-                            "email": "{{ $contact_email }}"
+                    "@context": "http://schema.org",
+                    "@graph": [
+                        {
+                            "@type": "WebSite",
+                            "name": "{{ $siteTitle }}",
+                            "url": "{{ secureURL(hostOrigin()) }}"
+                        },
+                        {
+                            "@type": "WebPage",
+                            "name": "{{ $title }}",
+                            "url": "{{ secureURL($canonical_url) }}",
+                            "description": "{{ $description }}",
+                            "image": "{{ secureURL($ogImage) }}"
+                        },
+                        {
+                            "@type": "TravelAgency",
+                            "name": "{{ $siteName }}",
+                            "url": "{{ secureURL(hostOrigin()) }}",
+                            "logo": "{{ secureURL($logo) }}",
+                            "contactPoint": {
+                                "@type": "ContactPoint",
+                                "contactType": "Customer Service",
+                                "telephone": "{{ $contact_telephone }}",
+                                "email": "{{ $contact_email }}"
+                            },
+                            "address": {
+                                "@type": "PostalAddress",
+                                "streetAddress": "{{ $agency->address1 }} {{ $agency->city }}, {{ $agency->state }} {{ $agency->zipcode }}",
+                                "addressLocality": "{{ $agency->city }}",
+                                "addressRegion": "{{ $agency->state }}",
+                                "postalCode": "{{ $agency->zipcode }}",
+                                "addressCountry": "{{isset($agency->country)?$agency->country:''}}"
+                            }
+                        },
+                        {
+                            "@type": "{{ $type }}",
+                            "name": "{{ $title }}",
+                            "url": "{{ secureURL($canonical_url) }}",
+                            "description": "{{ $description }}",
+                            "provider": {
+                                "@type": "Organization",
+                                "name": "{{ $title }}"
+                            }
+                        },
+                        @if(isset($pricing) && isset($currency))
+                        {
+                            "@type": "Product",
+                            "name": "{{ $title }}",
+                            "description": "{{ $description }}",
+                            "brand": {
+                                "@type": "Brand",
+                                "name": "{{ $siteName }}"
+                            },
+                            "offers": {
+                                "@type": "Offer",
+                                "url": "{{ secureURL($canonical_url) }}",
+                                "priceCurrency": "{{ $currency }}",
+                                "price": "{{ $pricing['starting_price'] }}",
+                                "discountdPrice": "{{ $pricing['discount_price'] }}",
+                                "seller": {
+                                    "@type": "Organization",
+                                    "name": "{{ $siteTitle }}"
+                                }
+                            },
+                            "image": "{{ $ogImage?secureURL($ogImage):'' }}",
+                            "aggregateRating": {
+                                "@type": "AggregateRating",
+                                "ratingValue": "",
+                                "bestRating": "",
+                                "worstRating": "",
+                                "reviewCount": ""
+                            },
+                            "review": [
+                                {
+                                    "@type": "Review",
+                                    "author": {
+                                        "@type": "Person",
+                                        "name": ""
+                                    },
+                                    "datePublished": "",
+                                    "reviewBody": "",
+                                    "reviewRating": {
+                                        "@type": "Rating",
+                                        "ratingValue": "",
+                                        "bestRating": "",
+                                        "worstRating": ""
+                                    }
+                                }
+                            ]
                         }
-                    },
-                    {
-                        "@type": "{{ $type }}",
-                        "name": "{{ $title }}",
-                        "url": "{{ secureURL($canonical_url) }}",
-                        "description": "{{ $description }}",
-                        "provider": {
-                            "@type": "Organization",
-                            "name": "{{ $title }}"
+                        @endif
+                        @if(isset($faq_schemas) && count($faq_schemas))
+                        ,
+                        {
+                            "@type": "FAQPage",
+                            "mainEntity": @json($faq_schemas)
                         }
-                    },
-                    @if(isset($faq_schemas) && count($faq_schemas))
-                    {
-                        "@type": "FAQPage",
-                        "mainEntity": @json($faq_schemas)
-                    },
-                    @endif
-                    @if ($ogImage)
-                    {
-                        "@type": "ImageObject",
-                        "url": "{{ secureURL($ogImage) }}",
-                        "width": "{{ $ogImageWidth }}",
-                        "height": "{{ $ogImageHeight }}",
-                        "contentUrl": "{{ secureURL($ogImage) }}",
-                        "description": "{{ $ogImageAlt }}"
-                    },
-                    @endif
-                    @if ($twitterImage)
-                    {
-                        "@type": "ImageObject",
-                        "url": "{{ secureURL($twitterImage) }}",
-                        "width": "{{ $twitterImageWidth }}",
-                        "height": "{{ $twitterImageHeight }}",
-                        "contentUrl": "{{ secureURL($twitterImage) }}",
-                        "description": "{{ $twitterImageAlt }}"
-                    }
-                    @endif
-                ]
-            }
+                        @endif
+                        @if ($ogImage)
+                        ,
+                        {
+                            "@type": "ImageObject",
+                            "url": "{{ secureURL($ogImage) }}",
+                            "width": "{{ $ogImageWidth }}",
+                            "height": "{{ $ogImageHeight }}",
+                            "contentUrl": "{{ secureURL($ogImage) }}",
+                            "description": "{{ $ogImageAlt }}"
+                        }
+                        @endif
+                        @if ($twitterImage)
+                        ,
+                        {
+                            "@type": "ImageObject",
+                            "url": "{{ secureURL($twitterImage) }}",
+                            "width": "{{ $twitterImageWidth }}",
+                            "height": "{{ $twitterImageHeight }}",
+                            "contentUrl": "{{ secureURL($twitterImage) }}",
+                            "description": "{{ $twitterImageAlt }}"
+                        }
+                        @endif
+                    ]
+                }
         </script>
     @endpush
 @endif
