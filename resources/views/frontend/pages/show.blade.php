@@ -1,6 +1,6 @@
 @extends("layouts.master", ['class' => 'pages'])
 @section('meta')
-    @include('frontend.partials.meta-headers', ['section_title' => "Pages"])
+    @include('frontend.partials.meta-headers', ['section_title' => ucwords($page->title)])
 @endsection
 <style>
     :root {
