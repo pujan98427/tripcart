@@ -26,6 +26,11 @@ class CustomForm extends Model
     {
         return $this->hasOne(TripInquiryForm::class);
     }
+
+    public function formSettings(): HasOne
+    {
+        return $this->hasOne(CustomFormSetting::class);
+    }
     public function Settings(): HasOne
     {
         return $this->hasOne(CustomFormSetting::class);
