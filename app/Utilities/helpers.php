@@ -86,9 +86,9 @@ if (!function_exists('secureURL')) {
 if (!function_exists('layoutSettings')) {
     function layoutSettings()
     {
-        if (Cache::has("meta_layout_settings_" . slug(agency('title')))) {
-            return Cache::get("meta_layout_settings_" . slug(agency('title')));
-        }
+        // if (Cache::has("meta_layout_settings_" . slug(agency('title')))) {
+        //     return Cache::get("meta_layout_settings_" . slug(agency('title')));
+        // }
         $results = DB::table('user_page_blocks')
             ->where('agency_id', agency('id'))
             ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
@@ -96,7 +96,7 @@ if (!function_exists('layoutSettings')) {
                 $query->whereRaw("JSON_SEARCH(settings, 'one', 'site_logo') IS NOT NULL")
                     ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_favicon') IS NOT NULL")
                     ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_title') IS NOT NULL")
-                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_phone') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'contact_information') IS NOT NULL")
                     ->orWhereRaw("JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL");
             })
             ->first();
@@ -108,7 +108,7 @@ if (!function_exists('layoutSettings')) {
 
         // Parsing and filtering relevant layout settings
         $layoutSettings = collect(json_decode($results->layout_settings)[0])
-            ->whereIn('name', ['site_logo', 'site_favicon', 'site_title', 'site_phone', 'header_social_network']);
+            ->whereIn('name', ['site_logo', 'site_favicon', 'site_title', 'contact_information', 'header_social_network']);
 
         // Mapping layout settings using a mapper class
         $layoutSettingMapper = new LayoutSettingMapper($layoutSettings);
