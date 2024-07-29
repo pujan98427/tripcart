@@ -247,9 +247,9 @@ class AgencyController extends Controller
 
     public function storeTripHighlight(Request $request): JsonResponse
     {
-        $request->validate([
-            'description' => 'required'
-        ]);
+        // $request->validate([
+        //     'description' => 'required'
+        // ]);
         try {
             /*
              * Auth user Agency

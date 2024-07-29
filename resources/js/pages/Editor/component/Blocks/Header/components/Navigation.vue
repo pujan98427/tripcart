@@ -47,7 +47,7 @@ watch(props, () => {
         </div>
         <div class="hidden lg:block" v-if="props.stickyMenu">
             <ul
-                class="lg:flex desktop-menu lg:gap-x-8"
+                class="lg:flex desktop-menu font-medium lg:gap-x-8"
                 
             >
                 <li
@@ -81,7 +81,7 @@ watch(props, () => {
                         </span>
                     </span>
                     <ul
-                        class="sub-menu opacity-0 rounded-lg invisible absolute top-full right-0 z-10 shadow-8 min-w-[230px]"
+                        class="sub-menu opacity-0 font-semibold rounded-lg invisible absolute top-full right-0 z-10 shadow-8 min-w-[230px]"
                     >
                         <li
                             v-for="(
@@ -112,7 +112,7 @@ watch(props, () => {
                                     </span>
                                 </a>
                                 <ul
-                                    class="sub-menu opacity-0 rounded-lg invisible absolute z-10 bg-white shadow-8 min-w-[230px]"
+                                    class="sub-menu opacity-0 font-semibold rounded-lg invisible absolute z-10 bg-white shadow-8 min-w-[230px]"
                                 >
                                     <li
                                         v-for="(
@@ -143,7 +143,7 @@ watch(props, () => {
 
         <div class="hidden lg:block" v-else>
             <ul
-                class="lg:flex desktop-menu"
+                class="lg:flex font-medium desktop-menu"
                 :class="
                     (builderStore.userBlockLayouts[0].identifier,
                     builderStore.userBlockLayouts[0].identifier == 'header_four'
@@ -197,7 +197,7 @@ watch(props, () => {
                         </span>
                     </span>
                     <ul
-                        class="sub-menu opacity-0 rounded-lg invisible absolute top-full right-0 z-10 shadow-8 min-w-[230px]"
+                        class="sub-menu opacity-0 font-semibold rounded-lg invisible absolute top-full right-0 z-10 shadow-8 min-w-[230px]"
                     >
                         <li
                             v-for="(
