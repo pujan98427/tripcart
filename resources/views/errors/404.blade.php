@@ -21,10 +21,10 @@
             <div class="max-w-[532px] mx-auto px-5">
                 <img src="/images/404.png" alt="">
                 <p class="text-[rgb(var(--primary-color-100))] text-tc_lg font-medium">Oops!</p>
-                <h2 class="text-6xl mt-2 ">Page Not Found</h2>
-                <p class="    mt-4">Sorry, the page you are looking for doesn't exist or has been moved. Try searching our site:</p>
+                <h2 class="text-tc_5xl mt-2 ">Page Not Found</h2>
+                <p class="mt-4">Sorry, the page you are looking for doesn't exist or has been moved. Try searching our site:</p>
                 <div class="max-w-[332px] mx-auto mt-6">
-                    <x-button link="true" class="px-4 py-3.5 block" href="{{ url('/') }}">
+                    <x-button link="true" class="text-tc_sm px-4 py-3.5 block" href="{{ url('/') }}">
                         BACK TO HOMEPAGE
                     </x-button>
                 </div>

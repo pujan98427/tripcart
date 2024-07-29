@@ -28,7 +28,7 @@
                 @endif
         @else
         <div>
-            <p class="bg-base-20 font-semibold text-center text-tc_lg rounded-lg  px-4 md:px-6 py-2.5 mb-4">{{ $faq['title'] }}
+            <p class="bg-base-20 font-medium text-center text-tc_lg rounded-lg  px-4 md:px-6 py-2.5 mb-4">{{ $faq['title'] }}
             </p>
             @foreach ($faq['child'] as $child_faq)
             <div class="">
