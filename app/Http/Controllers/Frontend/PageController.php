@@ -125,25 +125,6 @@ class PageController extends Controller
         return $seoMataHeaders;
     }
 
-    public function sitemap()
-    {
-        $agency = agency();
-        // Define the path to the sitemap file inside the public folder
-        $path = public_path("sitemap/{$agency->domain}/sitemap.xml");
-
-        // Check if the file exists
-        if (!File::exists($path)) {
-            GenerateSitemap::dispatch($agency->domain);
-        }
-
-        // Get the sitemap file content
-        $sitemapContent = File::get($path);
-
-        // Return the sitemap content as an XML response
-        return response($sitemapContent, 200)
-            ->header('Content-Type', 'application/xml');
-    }
-
     public function show(Request $request, $slug)
     {
         $slug                = $request->route('slug');
