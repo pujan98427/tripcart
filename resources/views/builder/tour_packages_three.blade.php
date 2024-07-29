@@ -116,7 +116,11 @@
                                     </span>
                                 </li>
                             @endif
+<<<<<<< HEAD
+                            @if($trip->defaultPrice && $trip->defaultPrice->max_pax)
+=======
                             @if($trip->defaultPrice)
+>>>>>>> 9f3ee0fe4df9ba01246a63657d95cfeb97b2b41a
                                 <li class="inline-flex text-tc_sm items-center flex-nowrap">
                                     <span class="inline-flex items-center gap-2 total-pax">
                                         <span class="icon">
@@ -160,7 +164,7 @@
                                                     stroke-width="1.67"
                                                 />
                                             </svg> </span
-                                        >Medium
+                                        >{{ $trip->difficultyLevel->title }}
                                     </span>
                                 </li>
                             @endif
