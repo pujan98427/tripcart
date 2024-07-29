@@ -13,15 +13,23 @@ class AddTrailingSlashMiddleware
      *
      * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
      */
-    public function handle(Request $request, Closure $next): Response
+    public function handle(Request $request, Closure $next)
     {
         if ($request->isMethod('get')) {
-            $url = $request->getUri();
-            if (!str_ends_with($url, '/')) {
-                $redirectUrl = $url . '/';
-                return redirect($redirectUrl, 301);
+            $path = $request->path();
+            if (!str_ends_with($path, '/')) {
+                // Modify the request path
+                $path .= '/';
+                // Set the request URI to include the trailing slash
+                $request->server->set('REQUEST_URI', '/' . $path);
+
+                // Handle the query string if present
+                if ($request->getQueryString()) {
+                    $request->server->set('REQUEST_URI', '/' . $path . '?' . $request->getQueryString());
+                }
             }
         }
+
         return $next($request);
     }
 }

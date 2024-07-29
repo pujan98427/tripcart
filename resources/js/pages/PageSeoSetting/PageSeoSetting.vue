@@ -7,7 +7,7 @@ import ToolTip from "@/components/ToolTip.vue";
 import TwitterSvg from "@/svgs/TwitterSvg.vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { createToaster } from "@/toast";
 import { integer } from "@vuelidate/validators";
 import ValidationError from "@/components/ValidationError.vue";
@@ -168,8 +168,24 @@ const generalDescriptionCount = computed<integer>(() => {
         : 0;
 });
 
+const generalSeoDetails= ref({
+    title: "",
+    description: ""
+});
+
 onMounted(() => {
     fetchSeoSetting();
+});
+watch(() => formData.value.title, (newTitle, oldTitle) => {
+    if(newTitle && oldTitle){
+        generalSeoDetails.value.title = newTitle;
+    }
+});
+
+watch(() => formData.value.description, (newDescription, oldDescription) => {
+    if(newDescription && oldDescription){
+        generalSeoDetails.value.description = newDescription;
+    }
 });
 
 const fetchSeoSetting = async (): void => {
@@ -250,6 +266,12 @@ const fetchSocialSeoSetting = async (): void => {
                     selectedOption.value.toLowerCase(),
                 );
             }
+            if(generalSeoDetails.value.title){
+                socialFormData.value[socialType].title = generalSeoDetails.value.title;
+            }
+            if(generalSeoDetails.value.description){
+                socialFormData.value[socialType].description = generalSeoDetails.value.description;
+            }            
         }
     } catch (error) {
         toast.error(error.response.data.message);

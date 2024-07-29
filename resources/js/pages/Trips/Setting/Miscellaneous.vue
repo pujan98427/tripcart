@@ -51,6 +51,11 @@ async function fetchInquiryForm() {
                 };
                 buttonLabel.value =
                     response.data.data?.inquiryForm.button_label;
+            }else{
+                const inquireForm = customForms.value.find((form) => form.slug == "inquiry-form");            
+                if(inquireForm){
+                    inquiryForm.value = {...inquireForm};
+                }
             }
             loadEditor.value = true;
         }
@@ -110,7 +115,7 @@ onBeforeMount(async () => {
                         <ArticleLoader :editor="true" v-if="loader" />
                         <div
                             v-if="loadEditor"
-                            class="min-h-[230px] relative z-[100] rounded-lg border w-full border-base-30"
+                            class="min-h-[230px]  rounded-lg border w-full border-base-30"
                         >
                             <Editor
                                 :tools="{
@@ -140,7 +145,7 @@ onBeforeMount(async () => {
                                 Inquiry Form
                             </label>
                         </div>
-                        <div v-if="loadEditor" class="relative z-[100] w-full">
+                        <div v-if="loadEditor" class="w-full">
                             <v-select
                                 v-model="inquiryForm"
                                 :options="customForms"
@@ -165,7 +170,7 @@ onBeforeMount(async () => {
                                 Button Label
                             </label>
                         </div>
-                        <div class="relative z-[100] w-full">
+                        <div class=" w-full">
                             <Input
                                 type="text"
                                 placeholder="Enter Button Label"
