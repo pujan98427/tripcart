@@ -274,8 +274,10 @@ class PageController extends Controller
     {
         $customFormSetting = CustomFormSetting::query()->where("custom_form_id", $request->custom_form_id)->first();
         try {
-            Mail::to($request["email"])->queue(new CustomForm($customFormSetting, $request->all()));
-            Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting, $request->all()));
+            if($customFormSetting){
+                Mail::to($request["email"])->queue(new CustomForm($customFormSetting, $request->all()));
+                Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting, $request->all()));
+            }
         } catch (\Exception $exception) {
             Log::channel('mail')->error($exception);
         }
