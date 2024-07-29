@@ -54,7 +54,7 @@
                             </h2>
                         @endif
                         <div
-                            class="space-y-6 mt-6 text-[rgb(var(--white-color))] text-lg"
+                            class="space-y-6 mt-6 text-[rgb(var(--white-color))]  "
                         >
                             @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
                                 <p

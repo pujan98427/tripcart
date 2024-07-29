@@ -41,7 +41,7 @@
     <div class="space-y-8">
         @if($showInclude)
             <div class="">
-                <h2 class="text-5xl include-title ">{{$includeExcludes['includes_title']}}</h2>
+                <h2 class="text-tc_4xl include-title ">{{$includeExcludes['includes_title']}}</h2>
 
                 <div class="mt-6 md:mt-8 trip-includes ">
         {{--        <x-editor-description :content="$includeExcludes['includes_list']" />--}}

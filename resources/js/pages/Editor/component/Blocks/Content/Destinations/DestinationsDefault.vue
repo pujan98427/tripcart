@@ -156,7 +156,7 @@ const getDestinationsData = async () => {
     </component>
     <div class="m-[var(--section-spacing)] relative destination-section">
         <h2
-            class="text-center text-6xl section-title"
+            class="text-center text-tc_5xl section-title"
             v-if="
                 props.layout_settings &&
                 props.layout_settings[1] &&
@@ -166,7 +166,7 @@ const getDestinationsData = async () => {
             {{ props.layout_settings[1].value }}
         </h2>
         <p
-            class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description"
+            class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description"
             v-if="
                 props.layout_settings &&
                 props.layout_settings[2] &&
@@ -194,7 +194,7 @@ const getDestinationsData = async () => {
                             <div
                                 class="group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out"
                             >
-                                <h3 class="text-2xl text-white dest-title">
+                                <h3 class="text-tc_xl text-white dest-title">
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
                                         href="javascript:void()"
@@ -203,7 +203,7 @@ const getDestinationsData = async () => {
                                 </h3>
 
                                 <p
-                                    class="text-white mt-2 text-lg dest-description"
+                                    class="text-white mt-2 dest-description"
                                 >
                                     15 tours
                                 </p>
@@ -217,7 +217,7 @@ const getDestinationsData = async () => {
                                         props.layout_settings[4] &&
                                         props.layout_settings[4].value
                                     "
-                                    class="inline-block rounded-lg py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-white text-white border-[rgb(var(--primary-color-100))] dest-btn"
+                                    class="inline-block text-tc_sm rounded-lg py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-white text-white border-[rgb(var(--primary-color-100))] dest-btn"
                                     href="javascript:void();"
                                     >{{ props.layout_settings[4].value }}</a
                                 >
@@ -262,7 +262,7 @@ const getDestinationsData = async () => {
                                         : ''
                                 "
                             >
-                                <h3 class="text-2xl text-white">
+                                <h3 class="text-tc_xl text-white">
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))] dest-title"
                                         href="javascript:void()"
@@ -271,7 +271,7 @@ const getDestinationsData = async () => {
                                 </h3>
 
                                 <p
-                                    class="text-white mt-2 text-lg dest-description"
+                                    class="text-white mt-2 dest-description"
                                 >
                                     {{ destination.trips_count }}
                                     {{
@@ -290,7 +290,7 @@ const getDestinationsData = async () => {
                                 class="relative mt-4 translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
                             >
                                 <a
-                                    class="inline-block rounded-lg py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-white text-white border-[rgb(var(--primary-color-100))] dest-btn"
+                                    class="inline-block text-tc_sm rounded-lg py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-white text-white border-[rgb(var(--primary-color-100))] dest-btn"
                                     href="javascript:void();"
                                     >{{ props.layout_settings[4].value }}</a
                                 >
@@ -307,7 +307,7 @@ const getDestinationsData = async () => {
                     props.layout_settings[5] &&
                     props.layout_settings[5].value
                 "
-                class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
+                class="inline-block text-tc_sm group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
                 :class="
                     props.style_settings &&
                     props.style_settings[0] &&

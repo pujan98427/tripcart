@@ -13,6 +13,7 @@ body {
     &:not(.trip-cart-backend) {
         @apply  text-[rgb(var(--base-color-80))];
         font-size: var(--text-base, 18px);
+        line-height: 1.77;
     }
     @apply  bg-[rgb(var(--white-color))] font-normal ;
     word-break: break-word;
@@ -206,7 +207,7 @@ input {
     }
 }
 .tc-table{
-    font-size: inherit;
+    font-size: inherit !important;
 }
 .tc-wrap{
     height: auto !important;
@@ -305,7 +306,7 @@ blockquote {
 .simple-image [contenteditable] {
     text-align: center;
     font-style: italic;
-    color:#b1b0b0;
+    color:#5e5e5e;
     padding: 10px;
     font-size: 13px;
     outline: none;
@@ -343,4 +344,4 @@ input.simple-checkbox {
     }
 }
 
-[x-cloak] { display: none; }
+

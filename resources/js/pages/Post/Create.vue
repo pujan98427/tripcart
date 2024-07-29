@@ -13,20 +13,27 @@ import ValidationError from "@/components/ValidationError.vue";
 import Modal from "@/components/Modal.vue";
 import Button from "@/components/Button.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
-import TableLoader from "@/components/TableLoader.vue";
+import ArticleLoader from "@/components/ArticleLoader.vue";
 import Api from "@/services/Api.ts";
-import { deletePostImage, getParent, getPost, modifyPost, savePost, savePostCategory } from "@/services/post";
-import NewPostEditor from "@/components/NewPostEditor.vue";
+import {
+    deletePostImage,
+    getParent,
+    getPost,
+    modifyPost,
+    savePost,
+    savePostCategory,
+} from "@/services/post";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types.ts";
 import { useAccountStore } from "@/store/account.store.ts";
+import Editor from "@/components/Editor.vue";
+import { getAllTools } from "@/editorjs/editorTools.ts";
 
 const router = useRouter();
 const editTitle = ref(false);
 const slug = ref(null);
 const route = useRoute();
 const btnText = ref("Publish");
-// const fileUploadUrl = ref("");
 const createMode = ref(true);
 const loaded = ref(false);
 const toast = createToaster();
@@ -40,7 +47,7 @@ let seoSocialType = ref(null);
 const originalImageId = ref(null);
 let seoSelectedImage = ref({
     facebook: null,
-    twitter: null
+    twitter: null,
 });
 const selectedImage = ref(null);
 const postCategories = ref();
@@ -51,7 +58,7 @@ const newPostCategoryModal = ref(false);
 
 const postCategoryFormData = ref({
     title: "",
-    parent_id: ""
+    parent_id: "",
 });
 
 function toggleCategoryModal() {
@@ -67,13 +74,16 @@ const createPostCategory = async (): void => {
     try {
         const form = new FormData();
         form.append("title", postCategoryFormData.value.title);
-        form.append("parent_id", postCategoryFormData.value.parent_id.label ?? "");
+        form.append(
+            "parent_id",
+            postCategoryFormData.value.parent_id.label ?? "",
+        );
 
         const response = await savePostCategory(form);
         newPostCategoryModal.value = false;
         postCategoryFormData.value = {
             title: "",
-            parent_id: ""
+            parent_id: "",
         };
         formData.value.post_category_id.push(response.data.data.id);
         toast.success("Created successfully");
@@ -83,14 +93,12 @@ const createPostCategory = async (): void => {
     }
 };
 
-
 const fetchParentData = async () => {
     try {
         const response = await getParent();
         postCategories.value = response.data.data.postCategories;
         authors.value = response.data.data.authors;
         formData.value.author_id = response.data.data.author_id;
-        // fileUploadUrl.value = response.data.data.fileUploadUrl;
     } catch (error) {
         toast.error(error.response.data.message);
     }
@@ -157,7 +165,7 @@ const formData = ref<FormDataInterface>({
     gallery_id: "",
     author_id: null,
     post_category_id: [],
-    published_on: defaultPublishedDate()
+    published_on: defaultPublishedDate(),
 });
 
 const validationErrors = ref<ValidationErrorsInterface>({
@@ -166,7 +174,7 @@ const validationErrors = ref<ValidationErrorsInterface>({
     description: [],
     author_id: [],
     post_category_id: [],
-    images: []
+    images: [],
 });
 
 onMounted(() => {
@@ -184,7 +192,12 @@ onMounted(() => {
 });
 
 const generateSlug = (title: string): string => {
-    return title.trim().toLowerCase().replace(/\s+/g, "-").replace(/[^a-z0-9-]/g, "").replace(/-{2,}/g, "-");
+    return title
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, "-")
+        .replace(/[^a-z0-9-]/g, "")
+        .replace(/-{2,}/g, "-");
 };
 watch(
     () => formData.value.title,
@@ -192,17 +205,21 @@ watch(
         if (typeof slug.value == "undefined") {
             formData.value.slug = generateSlug(newTitle);
         }
-    }, 600)
+    }, 600),
 );
 
 watch(
     () => formData.value.slug,
     debounce((newTitle) => {
         formData.value.slug = generateSlug(newTitle);
-    }, 600)
+    }, 600),
 );
 
-const postUrl = computed(() => formData.value.slug ? (authStore.user.agency_domain +  "/" + formData.value.slug + "/") : authStore.user.agency_domain +  "/");
+const postUrl = computed(() =>
+    formData.value.slug
+        ? authStore.user.agency_domain + "/" + formData.value.slug + "/"
+        : authStore.user.agency_domain + "/",
+);
 
 const fetchPost = async (slug: string): void => {
     loaded.value = false;
@@ -214,7 +231,7 @@ const fetchPost = async (slug: string): void => {
             const imageId = response.data.data.post.image_id;
             selectedImage.value = {
                 id: imageId,
-                path: response.data.data.post.image
+                path: response.data.data.post.image,
             };
             originalImageId.value = imageId;
         }
@@ -226,9 +243,11 @@ const fetchPost = async (slug: string): void => {
 };
 
 const createPost = async (): void => {
-  try {
+    try {
         if (typeof formData.value.description !== "string") {
-        formData.value.description = JSON.stringify(formData.value.description);
+            formData.value.description = JSON.stringify(
+                formData.value.description,
+            );
         }
         formData.value.gallery_id = selectedImage.value?.id ?? "";
         const response = await savePost({ ...formData.value });
@@ -236,11 +255,11 @@ const createPost = async (): void => {
         showTempPreviewLink.value = true;
         tempPreviewMessage.value = "Post created.";
         setTimeout(() => {
-        showTempPreviewLink.value = false;
+            showTempPreviewLink.value = false;
         }, 10000);
         router.push({
-        name: "update-post",
-        params: { slug: formData.value.slug }
+            name: "update-post",
+            params: { slug: formData.value.slug },
         });
         slug.value = formData.value.slug;
         fetchPost(slug.value);
@@ -249,7 +268,7 @@ const createPost = async (): void => {
         btnText.value = "Update";
     } catch (error) {
         if (error.response?.status === 422) {
-        validationErrors.value = error.response.data.errors;
+            validationErrors.value = error.response.data.errors;
         }
     }
 };
@@ -257,7 +276,9 @@ const createPost = async (): void => {
 const updatePost = async () => {
     try {
         if (typeof formData.value.description !== "string") {
-            formData.value.description = JSON.stringify(formData.value.description);
+            formData.value.description = JSON.stringify(
+                formData.value.description,
+            );
         }
         formData.value.gallery_id = selectedImage.value?.id ?? "";
         if (
@@ -271,7 +292,7 @@ const updatePost = async () => {
         //slug might have changed so update url
         router.push({
             name: "update-post",
-            params: { slug: formData.value.slug }
+            params: { slug: formData.value.slug },
         });
         slug.value = formData.value.slug;
         showTempPreviewLink.value = true;
@@ -290,12 +311,13 @@ const fetchSeo = (): void => {
         .then((response) => {
             seoData.value = response.data.data;
         })
-        .catch((error) => {
-        });
+        .catch((error) => {});
 };
 const saveNote = (note) => {
     formData.value.description = note;
 };
+
+const selectedEditorTools = getAllTools();
 
 const submitForm = (publishedVal) => {
     formData.value.published = publishedVal;
@@ -314,7 +336,10 @@ const removeSelectedImage = () => {
 const removeImageFromGallery = async (id): void => {
     try {
         if (originalImageId.value && originalImageId.value == id) {
-            const response = await deletePostImage({ image_id: id, slug: slug.value });
+            const response = await deletePostImage({
+                image_id: id,
+                slug: slug.value,
+            });
             originalImageId.value = "";
             toast.success("Deleted successfully");
         }
@@ -323,22 +348,11 @@ const removeImageFromGallery = async (id): void => {
     } catch (error) {
         toast.error("Unable to delete image");
     }
-
 };
-
-const insertImageToEditor = ref(false);
-let editorImage = ref(null);
 
 const blogFeature = ref(null);
 const toggleImageModalPost = (args = null): void => {
-    //check if socialType is object
-    if (typeof args == "object" && args != null) {
-        seoSocialType = args.socialType;
-        editorImage = args;
-        insertImageToEditor.value = true;
-    } else {
-        seoSocialType = args;
-    }
+    seoSocialType = args;
     validationErrors.value.images = [];
     blogFeature.value.openDialog(seoSocialType);
 };
@@ -353,13 +367,7 @@ function selectThisImage(image: Image, socialType = null) {
     if (seoSocialType && socialType != "image") {
         seoSelectedImage.value[seoSocialType] = image;
     } else {
-        // check if image is being inserted to editor
-        if (insertImageToEditor.value) {
-            editorImage.showImage(image.path, image.caption);
-            insertImageToEditor.value = false;
-        } else {
-            selectedImage.value = image;
-        }
+        selectedImage.value = image;
     }
 }
 
@@ -369,16 +377,18 @@ const removeSeoSelectedImage = (socialType) => {
 
 function PostTitle(text) {
     formData.value.title = text;
-
 }
 </script>
 <template>
-    <div class="max-w-[1127px] mt-16  mx-auto px-8" v-if="!loaded">
-
-        <TableLoader />
+    <div class="max-w-[1127px] mx-auto px-8" v-if="!loaded">
+        <ArticleLoader />
     </div>
     <div v-else class="bg-white min-h-full">
-        <select-file ref="blogFeature" @file-selected="selectThisImage" />
+        <select-file
+            ref="blogFeature"
+            @file-selected="selectThisImage"
+            class="!z-[9999999]"
+        />
         <Header
             :selectedImage="selectedImage"
             :formData="formData"
@@ -407,9 +417,7 @@ function PostTitle(text) {
                         >
                             {{ formData.title }}
                         </h2>
-                        <ValidationError
-                            :errors="validationErrors.title"
-                        />
+                        <ValidationError :errors="validationErrors.title" />
                         <span class="inline-flex items-center gap-4 mt-4">
                             <span>
                                 <a
@@ -437,7 +445,7 @@ function PostTitle(text) {
                                             @click="editTitle = !editTitle"
                                         >
                                             <CheckedCircleSvg
-                                                class=" text-alert-green hover:text-alert-green/90"
+                                                class="text-alert-green hover:text-alert-green/90"
                                             />
                                         </span>
                                         <span
@@ -445,7 +453,7 @@ function PostTitle(text) {
                                             @click="editTitle = !editTitle"
                                         >
                                             <CancelCircleSvg
-                                                class=" text-alert-red hover:text-alert-red/90"
+                                                class="text-alert-red hover:text-alert-red/90"
                                             />
                                         </span>
                                     </span>
@@ -459,17 +467,19 @@ function PostTitle(text) {
                                 <EditSvg />
                             </span>
                         </span>
-                        <ValidationError
-                            :errors="validationErrors.slug"
-                        />
-                        <p class="text-base-50 mt-6 font-medium"><strong>{{ authStore.user.name }}</strong> published
-                            this on <strong>{{ formData.published_on }}.</strong></p>
-                        <div class="py-14">
-                            <NewPostEditor
+                        <ValidationError :errors="validationErrors.slug" />
+                        <p class="text-base-50 mt-6 font-medium">
+                            <strong>{{ authStore.user.name }}</strong> published
+                            this on
+                            <strong>{{ formData.published_on }}.</strong>
+                        </p>
+                        <div class="py-14 text-lg">
+                            <Editor
                                 v-if="loaded"
                                 :note="formData.description"
                                 @save-note="saveNote"
-                                @toggleImageModal="toggleImageModalPost"
+                                :tools="selectedEditorTools"
+                                :galleryImageTool="true"
                             />
                         </div>
 
@@ -490,10 +500,14 @@ function PostTitle(text) {
                                 @closeModal="closePostCategoryModal"
                             >
                                 <form @submit.prevent="createPostCategory">
-                                    <div class="mt-4 border-t border-base-20"></div>
+                                    <div
+                                        class="mt-4 border-t border-base-20"
+                                    ></div>
                                     <div class="space-y-4 mt-8">
                                         <!-- field -->
-                                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                                        <div
+                                            class="flex flex-col tablet-md:flex-row gap-4"
+                                        >
                                             <div
                                                 class="basis-[200px] inline-flex items-center gap-1.5"
                                             >
@@ -506,7 +520,9 @@ function PostTitle(text) {
                                             </div>
                                             <div class="flex-1">
                                                 <Input
-                                                    v-model="postCategoryFormData.title"
+                                                    v-model="
+                                                        postCategoryFormData.title
+                                                    "
                                                     class="w-full"
                                                     placeholder="Enter title"
                                                     type="text"
@@ -515,7 +531,12 @@ function PostTitle(text) {
                                         </div>
 
                                         <div class="">
-                                            <Button class="px-6 py-2" type="submit"> Add</Button>
+                                            <Button
+                                                class="px-6 py-2"
+                                                type="submit"
+                                            >
+                                                Add</Button
+                                            >
                                         </div>
                                     </div>
                                 </form>
@@ -538,24 +559,24 @@ function PostTitle(text) {
                     @removeSeoSelectedImage="removeSeoSelectedImage"
                     @selectSeoImage="selectThisImage"
                     class="!z-[999999]"
-                    />
+                />
                 <div
-                class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6"
-                v-if="showTempPreviewLink"
+                    class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6"
+                    v-if="showTempPreviewLink"
                 >
-                <p class="inline-flex items-center">
-                    {{ tempPreviewMessage }}
-                    <a
-                    :href="postUrl"
-                    class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
-                    target="_blank"
-                    >View post</a
-                    >
-                </p>
+                    <p class="inline-flex items-center">
+                        {{ tempPreviewMessage }}
+                        <a
+                            :href="postUrl"
+                            class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
+                            target="_blank"
+                            >View post</a
+                        >
+                    </p>
                 </div>
             </section>
         </main>
-  </div>
+    </div>
 </template>
 <style lang="scss" scoped>
 .postTitle:empty:before {

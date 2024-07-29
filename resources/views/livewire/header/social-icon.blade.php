@@ -1,4 +1,4 @@
-<div class="header-icon flex items-center gap-8 text-lg socials">
+<div class="header-icon flex items-center gap-8   socials">
     @foreach ($social_icons as $social_icon)
         @php
             $iconMapping = [
@@ -14,7 +14,7 @@
         @endphp
         @if ($svgComponent)
             <a
-                class="{{$mobile_button?'':'text-[rgb(var(--socialIconColor))]'}} hover:opacity-80 text-sm"
+                class="{{$mobile_button?'':'text-[rgb(var(--socialIconColor))]'}} hover:opacity-80 text-tc_xs"
                 target="_blank"
                 href="{{ $social_icon_urls->$social_icon->value }}"
                 aria-label="{{ $social_icon }}"

@@ -89,12 +89,12 @@
                 max-width: 470px;
             }
 
-            .text-xs {
+            .text-tc_xxs {
                 font-size: 0.75em;
                 line-height: 1.5;
             }
 
-            .text-sm {
+            .text-tc_xs {
                 font-size: 0.875em;
                 line-height: 1.42;
             }
@@ -259,7 +259,7 @@
                 line-height: 1.4;
             }
 
-            .text-2xl {
+            .text-tc_xl {
                 font-size: clamp(
                     1.25em,
                     calc(1.25em+ ((1vw - 7.68px) * 0.1736)),
@@ -268,12 +268,12 @@
                 line-height: 1.2;
             }
 
-            .text-lg {
+            .  {
                 font-size: 1.125em;
                 line-height: 1.6;
             }
 
-            .text-xl {
+            .text-tc_lg {
                 font-size: 1.25em;
                 line-height: 1.6;
             }
@@ -436,7 +436,7 @@
                                     <tr>
                                         <td class="content-cell">
                                             <div
-                                                class="p-8 text-sm bg-white border-base-30 rounded-lg space-y-4"
+                                                class="p-8 text-tc_xs bg-white border-base-30 rounded-lg space-y-4"
                                             >
                                                 {{ Illuminate\Mail\Markdown::parse($basic_info["body"]) }}
                                             </div>

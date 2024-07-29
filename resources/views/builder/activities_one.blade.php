@@ -7,13 +7,13 @@
 <div class="m-[var(--section-spacing)] relative activity-section">
     <div class="container-1320 mx-auto">
         @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-            <h2 class="text-center text-6xl section-title">
+            <h2 class="text-center text-tc_5xl section-title">
                 {{ $layout_settings[1]->value }}
             </h2>
         @endif
         @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
             <p
-                class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description"
+                class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description"
             >
                 {{ $layout_settings[2]->value }}
             </p>
@@ -46,7 +46,7 @@
                     @endif
                 </figure>
                 <div class="pt-6">
-                    <h3 class="text-xl act-title">
+                    <h3 class="text-tc_lg act-title">
                         <a
                         aria-label="link"
                             class="hover:text-[rgb(var(--primary-color-100))]"
@@ -54,7 +54,7 @@
                         >{{ $activity->name }}
                         </a>
                     </h3>
-                    <p class="  mt-1 act-description">
+                    <p class="text-tc_sm  mt-1 act-description">
                         {{ $activity->trips_count }} {{ $activity->trips_count>1?'tours':'tour' }}
                     </p>
                 </div>

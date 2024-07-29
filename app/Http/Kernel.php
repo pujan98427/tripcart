@@ -2,6 +2,7 @@
 
 namespace App\Http;
 
+use App\Http\Middleware\AddTrailingSlashMiddleware;
 use App\Http\Middleware\DomainValidation;
 use App\Http\Middleware\ExcludeVueRoutes;
 use Illuminate\Foundation\Http\Kernel as HttpKernel;
@@ -69,6 +70,7 @@ class Kernel extends HttpKernel
         'verified' => \Illuminate\Auth\Middleware\EnsureEmailIsVerified::class,
         'domain-validator'=>DomainValidation::class,
         'redirection'=>\App\Http\Middleware\Redirection::class,
-        'exclude_vue_routes'=>ExcludeVueRoutes::class
+        'exclude_vue_routes'=>ExcludeVueRoutes::class,
+        'add-trailing-slash'=>AddTrailingSlashMiddleware::class
     ];
 }

@@ -44,7 +44,7 @@
                         {{ $layout_settings[3]->value }}
                     </h2>
                 @endif
-                <div class="space-y-6 mt-6 text-lg about-description">
+                <div class="space-y-6 mt-6   about-description">
                     @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                         <p>{{ $layout_settings[4]->value }}</p>
                     @endif

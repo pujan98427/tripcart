@@ -1,6 +1,6 @@
 <script setup lang="ts">
-import Button from "@/components/Button.vue";
 import Editor from "@/components/Editor.vue";
+
 import { useTripStore } from "@/store/useTripStore";
 import { createToaster } from "@/toast";
 import { storeToRefs } from "pinia";
@@ -9,6 +9,7 @@ import { checkTripExists, updateTripOtherInfo } from "@/services/trip";
 import { onMounted, onUnmounted } from "vue";
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
+import { getAllTools } from "@/editorjs/editorTools.ts";
 const apiResource = apiResourceStatus();
 
 const toast = createToaster();
@@ -86,10 +87,18 @@ const updateOtherInfo = async (payload:any) => {
         toast.error("Unable to save other info");
     }
 };
+
+const selectedEditorTools = getAllTools();
 </script>
 <template>
     <div>
-        <Editor :note="generalTrip.other_info" class="" @save-note="saveNote" />
+        <Editor
+          :note="generalTrip.other_info"
+          class=""
+          @save-note="saveNote"
+          :tools="selectedEditorTools"
+          :galleryImageTool="true"
+        />
 
         <!-- <Button classes="py-[7px] px-6 px-6 mt-8" @click="updateOtherInfo">
             Save

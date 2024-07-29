@@ -8,7 +8,7 @@
         @if ($footerImage)
             <img src="{{ $footerImage }}" class="w-full object-cover" alt="" srcset="">
         @else
-            <img src="{{ asset('images/footer/TopFooterDefault.png') }}" class="w-full object-cover" alt="" srcset="">
+            <img src="{{ asset('images/footer/TopFooterDefault.png') }}" class="w-full object-cover" alt="Travel Image" title="Travel Image" srcset="">
         @endif
     @endif
 </div>

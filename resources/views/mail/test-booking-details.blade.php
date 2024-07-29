@@ -1,8 +1,8 @@
 <hr class=" mt-5 mb-6">
 <strong class="text-6xl block text-center">Booking Confirmed!</strong>
-<p class="text-lg mt-2 text-center">Order Number #hsdhasdhisis</p>
+<p class="  mt-2 text-center">Order Number #hsdhasdhisis</p>
 <hr class="mt-6 mb-8">
-<strong class="text-xl text-center block my-8">Payment Summary:</strong>
+<strong class="text-tc_lg text-center block my-8">Payment Summary:</strong>
 <div class="space-y-4">
     <div class="flex ">
         <p class="w-2/4 ">
@@ -24,14 +24,14 @@
         <p class=" w-2/4  ">Discount</p>
         <strong class=" w-2/4 text-right">- US$200</strong>
     </div>
-    <div class="flex text-lg bg-primary-10 rounded-lg p-4">
+    <div class="flex   bg-primary-10 rounded-lg p-4">
         <strong class="w-2/4 ">Total Price</strong>
         <strong class="w-2/4 text-right">US$1400</strong>
     </div>
 </div>
 <hr class="mt-6 mb-8">
 
-<strong class="text-xl text-center block mb-6">Booking Details:</strong>
+<strong class="text-tc_lg text-center block mb-6">Booking Details:</strong>
 <div class="space-y-4">
     <div class="flex  ">
         <p class="[rgb(var(--base-color-80))] w-2/4 leading-[1.5] flex">
@@ -40,7 +40,7 @@
             </span>
             Date of Booking:
         </p>
-        <p class="text-lg w-2/4 text-right">5th April 2024</p>
+        <p class="  w-2/4 text-right">5th April 2024</p>
     </div>
     <div class="flex  justify-between">
         <p class="[rgb(var(--base-color-80))] w-2/4 leading-[1.5] flex">
@@ -49,7 +49,7 @@
             </span>
             Total:
         </p>
-        <p class="text-lg w-2/4 text-right">US$1400</p>
+        <p class="  w-2/4 text-right">US$1400</p>
     </div>
     <div class="flex  justify-between">
         <p class="[rgb(var(--base-color-80))] w-2/4 leading-[1.5] ">
@@ -58,12 +58,12 @@
             </span>
             Payment Method:
         </p>
-        <p class="text-lg w-2/4 text-right">Book Now Pay Later</p>
+        <p class="  w-2/4 text-right">Book Now Pay Later</p>
     </div>
 </div>
 <hr class="mt-6 mb-8">
 
-<strong class="text-xl  leading-[1.5]">
+<strong class="text-tc_lg  leading-[1.5]">
     Trip To EBC
 </strong>
 <div class="flex  mt-6">
@@ -84,10 +84,10 @@
 
 <div class=" ">
     <hr class=" my-8 "></hr>
-    <p><strong class="text-2xl">
+    <p><strong class="text-tc_xl">
             Passenger 1:
         </strong>
-        <span class="text-2xl">The leader</span>
+        <span class="text-tc_xl">The leader</span>
     </p>
     <hr class="mt-4 mb-6"></hr>
     <div class="flex">

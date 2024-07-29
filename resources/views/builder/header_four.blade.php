@@ -53,7 +53,7 @@
         <div class="container-1320 mx-auto">
             <nav aria-label="Global" class="flex items-center justify-between navigation">
                 <livewire:header.navigation   :navigations="$navigations" :layout="$render_page" />
-                <div class="hidden lg:flex items-center gap-8 text-lg socials">
+                <div class="hidden lg:flex items-center gap-8   socials">
                     <livewire:header.social-icon :social_icons="$social_icons" :social_icon_urls="$social_icon_urls"/>
                 </div>
             </nav>

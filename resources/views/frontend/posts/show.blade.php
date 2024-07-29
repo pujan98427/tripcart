@@ -44,12 +44,12 @@
         <span class="flex items-center flex-wrap justify-center gap-2 mb-2 category-list">
             @foreach ($post->postCategories as $postCategory)
                 <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
-                   class="rounded-[30px] px-4 min-w-fit inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm
+                   class="rounded-[30px] px-4 min-w-fit inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs
                 font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{
                 $postCategory->title }}</a>
             @endforeach
         </span>
-            <h1 class="text-48 title ">{{ $post->title }}</h1>
+            <h1 class="text-tc_6xl title ">{{ $post->title }}</h1>
             
         
             <div
@@ -97,12 +97,12 @@
                     <div class=" flex-1 prev-post">
 
                         <a href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
-                           class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 btn">
+                           class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 btn">
                             <x-svgs.ArrowLeftSvg />
                             Previous
                         </a>
 
-                            <a class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-xl max-w-[356px] mt-6 block title" href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
+                            <a class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-tc_lg max-w-[356px] mt-6 block title" href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $previous_post->title }}
                             </a>
@@ -112,7 +112,7 @@
                 @if($next_post)
                     <div class="text-right flex-1 next-post">
                         <a href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
-                           class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ml-auto btn">
+                           class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ml-auto btn">
                             Next
                             <span class="rotate-180">
                                 <x-svgs.ArrowLeftSvg />
@@ -120,7 +120,7 @@
                         </a>
 
 
-                            <a class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-xl  max-w-[356px] mt-6 ml-auto block title" href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
+                            <a class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-tc_lg  max-w-[356px] mt-6 ml-auto block title" href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $next_post->title}}
                             </a>
@@ -144,8 +144,8 @@
                     @endif
                 </figure>
                 <div class="flex-1 text-center md:text-left">
-                    <h2 class="text-3xl usename"> {{ $post->author->full_name ?? $post->author->username }} </h2>
-                    <p class="mt-2 text-lg bio">{{ $post->author->bio }}</p>
+                    <h2 class="text-tc_2xl usename"> {{ $post->author->full_name ?? $post->author->username }} </h2>
+                    <p class="mt-2   bio">{{ $post->author->bio }}</p>
                     @if($post->author->facebook_link || $post->author->twitter_link || $post->author->linkedin_link || $post->author->youtube_link || $post->author->instagram_link )
                     
                     
@@ -246,11 +246,11 @@
                             <span class="inline-flex items-center flex-wrap gap-2 post-category-list">
                                  @foreach ($post->postCategories as $postCategory)
                                     <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
-                                       class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
+                                       class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
                                 @endforeach
                             </span>
                             </div>
-                            <h3 class="text-xl mt-4 break-words post-title">
+                            <h3 class="text-tc_lg mt-4 break-words post-title">
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug])}}/"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
@@ -278,27 +278,4 @@
     @endif
 
 @endsection
-@if($seo->is_post_schema_enabled)
-    @php
-         $type = issetVal($seoMataHeaders["type"] ?? "");
-         $title = issetVal($seoMataHeaders["title"] ?? "");
-         $description = issetVal($seoMataHeaders["description"] ?? "");
-         $canonical_url = issetVal($seoMataHeaders["canonical_url"] ?? url()->current());
-    @endphp
-    @push('scripts')
-        <script type="application/ld+json">
-            {
-                "@context": "http://schema.org",
-                "@type": "{{ $type }}",
-        "name": "{{ $title }}",
-        "url": "{{ $canonical_url }}",
-        "description": "{{ $description }}",
-        "provider": {
-            "@type": "Organization",
-            "name": "{{ $title }}"
-        }
-    }
-        </script>
-    @endpush
-@endif
 @vite('resources/js/editor.js')

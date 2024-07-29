@@ -72,19 +72,19 @@
                                     stroke="#12B76A" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                         </svg>
                     </span>
-                    <h2 class="text-6xl mt-6">Thank You!</h2>
-                    <p class=" text-lg mt-2">Your trip has been booked! 🎉</p>
+                    <h2 class="text-tc_5xl mt-6">Thank You!</h2>
+                    <p class="mt-2">Your trip has been booked! 🎉</p>
 
                 </div>
                 <div class="max-w-[603px] mt-6 md:mt-10 w-full mx-auto   bg-[#F5F6F7]  p-8 rounded-xl ">
-                    <h3 class="text-lg mb-6">Payment Summary:</h3>
+                    <h3 class="text-tc_2xl  mb-6">Payment Summary:</h3>
                     <div class="space-y-4">
                         <div class="flex  justify-between">
-                            <p class=" ">
+                            <p class="text-tc_sm text-[rgb(var(--base-color-100))]">
                                 Base Price
                                 @foreach($booking->bookkeepings as $keeping)
                                     @if($keeping->accountable_type === 'App\\Models\\TripPriceCategory')
-                                        <span class="block mt-1">{{ $keeping->quantity }} Travellers ({{ $keeping->accountable->label }}) x {{$currency}}{{ $keeping->base_price - $keeping->discount_amount }}
+                                        <span class="block mt-1 text-[rgb(var(--base-color-70))]">{{ $keeping->quantity }} Travellers ({{ $keeping->accountable->label }}) x {{$currency}}{{ $keeping->base_price - $keeping->discount_amount }}
                                         @if($booking->discount > 0)
                                             <span class="text-alert-green block">
                                                 ({{ abs(ceil(($keeping->discount_amount / $keeping->base_price) * 100))}}% off)
@@ -94,27 +94,27 @@
                                     @endif
                                 @endforeach
                             </p>
-                            <strong class=" font-semibold">{{$currency}}{{ $booking->amount - $extraServiceSum }}</strong>
+                            <strong class=" font-semibold text-tc_sm">{{$currency}}{{ $booking->amount - $extraServiceSum }}</strong>
                         </div>
                         <div class="flex  justify-between">
-                            <p class=" ">
+                            <p class="text-tc_sm text-[rgb(var(--base-color-100))] ">
                                 Add-ons
                                 @foreach($booking->bookkeepings as $keeping)
                                     @if($keeping->accountable_type === 'App\\Models\\ExtraServiceItem')
-                                        <span class="block mt-1">{{ $keeping->quantity }} {{ $keeping->accountable->title }} x {{$currency}}{{ $keeping->base_price }}</span>
+                                        <span class="block mt-1 text-[rgb(var(--base-color-70))]">{{ $keeping->quantity }} {{ $keeping->accountable->title }} x {{$currency}}{{ $keeping->base_price }}</span>
                                     @endif
                                 @endforeach
                             </p>
-                            <strong class=" font-semibold">{{$currency}}{{ $extraServiceSum }}</strong>
+                            <strong class=" font-semibold  text-tc_sm">{{$currency}}{{ $extraServiceSum }}</strong>
                         </div>
                     </div>
                     <div class="block border-t  border-[rgb(var(--base-color-30))] mt-6 mb-8"></div>
-                    <div class="flex items-center text-lg font-semibold justify-between">
-                        <p>Total Price</p>
-                        <p>{{$currency}}{{ $booking->amount }}</p>
+                    <div class="flex items-center   font-semibold justify-between">
+                        <p >Total Price</p>
+                        <p class="text-tc_lg">{{$currency}}{{ $booking->amount }}</p>
                     </div>
                     {{--                    <div class="block border-t  border-[rgb(var(--base-color-30))] mt-6 mb-8"></div>--}}
-                    {{--                    <div class="flex items-center text-lg font-semibold justify-between">--}}
+                    {{--                    <div class="flex items-center   font-semibold justify-between">--}}
                     {{--                        <p class="  ">Deposit Today:</p>--}}
                     {{--                        <p class=" ">US$ 1,200</p>--}}
                     {{--                    </div>--}}
@@ -122,11 +122,11 @@
                 </div>
                 <div class="max-w-[603px] mt-6 md:mt-10 w-full mx-auto   bg-[#F5F6F7]  p-8 rounded-xl ">
 
-                    <h3 class="text-lg mb-6">Booking Details:</h3>
+                    <h3 class="text-tc_2xl  mb-6">Booking Details:</h3>
                     <div class="space-y-6">
 
                         <div class="flex  justify-between">
-                            <p class=" inline-flex items-center gap-3">
+                            <p class=" inline-flex items-center gap-3 text-[rgb(var(--base-color-70))]">
                                 <span class="  ">
                                     <svg width="18" height="20" viewBox="0 0 18 20" fill="none"
                                          xmlns="http://www.w3.org/2000/svg">
@@ -138,10 +138,10 @@
                                 </span>
                                 Date of Booking:
                             </p>
-                            <p class="text-lg">{{ $booking->created_at->format('d M, Y') }}</p>
+                            <p class="text-[rgb(var(--base-color-100))] ">{{ $booking->created_at->format('d M, Y') }}</p>
                         </div>
                         <div class="flex  justify-between">
-                            <p class=" inline-flex items-center gap-3">
+                            <p class=" inline-flex items-center gap-3 text-[rgb(var(--base-color-70))]">
                                 <span class="  ">
                                     <svg width="16" height="18" viewBox="0 0 16 18" fill="none"
                                          xmlns="http://www.w3.org/2000/svg">
@@ -154,10 +154,10 @@
                                 </span>
                                 Total:
                             </p>
-                            <p class="text-lg">{{$currency}}{{ $booking->amount }}</p>
+                            <p class="text-[rgb(var(--base-color-100))] ">{{$currency}}{{ $booking->amount }}</p>
                         </div>
                         <div class="flex  justify-between">
-                            <p class=" inline-flex items-center gap-3">
+                            <p class=" inline-flex items-center gap-3 text-[rgb(var(--base-color-70))]">
                                 <span class="  ">
                                     <svg width="20" height="14" viewBox="0 0 20 14" fill="none" xmlns="http://www.w3.org/2000/svg">
                                         <path d="M18.3332 5.33332H1.6665M9.1665 8.66666H4.99984M1.6665 3.83332L1.6665 10.1667C1.6665 11.1001 1.6665 11.5668 1.84816 11.9233C2.00795 12.2369 2.26292 12.4919 2.57652 12.6517C2.93304 12.8333 3.39975 12.8333 4.33317 12.8333L15.6665 12.8333C16.5999 12.8333 17.0666 12.8333 17.4232 12.6517C17.7368 12.4919 17.9917 12.2369 18.1515 11.9233C18.3332 11.5668 18.3332 11.1001 18.3332 10.1667V3.83332C18.3332 2.8999 18.3332 2.43319 18.1515 2.07667C17.9917 1.76307 17.7368 1.5081 17.4232 1.34831C17.0666 1.16666 16.5999 1.16666 15.6665 1.16666L4.33317 1.16666C3.39975 1.16666 2.93304 1.16666 2.57652 1.34831C2.26292 1.5081 2.00795 1.76307 1.84816 2.07667C1.6665 2.43319 1.6665 2.8999 1.6665 3.83332Z" stroke="currentcolor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
@@ -165,19 +165,19 @@
                                 </span>
                                 Payment Method:
                             </p>
-                            <p class="text-lg">{{ $paymentProcessor }}</p>
+                            <p class="text-[rgb(var(--base-color-100))] ">{{ $paymentProcessor }}</p>
                         </div>
                     </div>
 
                 </div>
                 <div class="max-w-[603px] mx-auto mt-6 md:mt-14">
-                    <h3 class="text-3xl leading-[1.5]">
+                    <h3 class="text-tc_2xl leading-[1.5]">
                         {{ $trip->name }}
                     </h3>
                     <div class="flex items-center justify-between mt-6">
                         <div class="max-w-[156px]">
-                            <span>Starts on:</span>
-                            <strong class="mt-2 font-semibold block">{{ $booking->starts_at->format('j M, Y (D)') }}</strong>
+                            <span class="text-tc_sm text-[rgb(var(--base-color-70))]">Starts on:</span>
+                            <strong class="mt-2 text-tc_sm text-[rgb(var(--base-color-90))] font-semibold block">{{ $booking->starts_at->format('j M, Y (D)') }}</strong>
                         </div>
                         <div class="">
                             <span class="inline-block text-[rgb(var(--primary-color-100))]">
@@ -185,15 +185,15 @@
                             </span>
                         </div>
                         <div class="max-w-[156px]">
-                            <span>Ends on:</span>
-                            <strong class="font-semibold mt-2 block">{{ $endsOn->format('j M, Y (D)') }}</strong>
+                            <span class="text-tc_sm text-[rgb(var(--base-color-70))]">Ends on:</span>
+                            <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] mt-2 block">{{ $endsOn->format('j M, Y (D)') }}</strong>
                         </div>
                     </div>
                 </div>
                 @foreach($booking->travellers as $traveller)
                     <div class="max-w-[603px] mx-auto ">
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6 md:my-10"></div>
-                        <h2 class="text-3xl  mb-4">
+                        <h2 class="text-tc_2xl  mb-4">
                             Traveller {{ $loop->iteration }}:
                             @if($traveller->email || $loop->index === 0)
                                 The leader
@@ -203,31 +203,31 @@
                         <div class="flex items-center justify-between mt-6">
                             <div class="space-y-6">
                                 <div>
-                                    <span class=" ">Full Name:</span>
-                                    <strong class="font-semibold block">{{ $traveller->honorific }} {{ $traveller->full_name }}</strong>
+                                    <span class=" text-tc_sm text-[rgb(var(--base-color-70))]">Full Name:</span>
+                                    <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">{{ $traveller->honorific }} {{ $traveller->full_name }}</strong>
                                 </div>
                                 @if($traveller->phone)
                                     <div>
-                                        <span class=" ">Phone:</span>
-                                        <strong class="font-semibold block">{{ $traveller->phone }}</strong>
+                                        <span class="text-tc_sm text-[rgb(var(--base-color-70))] ">Phone:</span>
+                                        <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] block">{{ $traveller->phone }}</strong>
                                     </div>
                                 @endif
                                 <div>
-                                    <span class=" mt-6">Date of Birth:</span>
-                                    <strong class="font-semibold block">{{ $traveller->dob->format('j M, Y') }}</strong>
+                                    <span class=" mt-6 text-tc_sm text-[rgb(var(--base-color-70))]">Date of Birth:</span>
+                                    <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">{{ $traveller->dob->format('j M, Y') }}</strong>
                                 </div>
                             </div>
 
                             <div class="space-y-6">
                                 @if ($traveller->email)
                                     <div>
-                                        <span class=" ">Email Address:</span>
-                                        <strong class="font-semibold block">{{ $traveller->email }}</strong>
+                                        <span class="text-tc_sm text-[rgb(var(--base-color-70))] ">Email Address:</span>
+                                        <strong class="font-semibold block text-tc_sm text-[rgb(var(--base-color-90))]">{{ $traveller->email }}</strong>
                                     </div>
                                 @endif
                                 <div>
-                                    <span class=" ">Nationality:</span>
-                                    <strong class="font-semibold block">{{ $traveller->nationality }}</strong>
+                                    <span class="text-tc_sm text-[rgb(var(--base-color-70))] ">Nationality:</span>
+                                    <strong class="font-semibold text-tc_sm text-[rgb(var(--base-color-90))] block">{{ $traveller->nationality }}</strong>
                                 </div>
                             </div>
                         </div>
@@ -236,7 +236,7 @@
                 @if ($bankDetails)
                     <div class="max-w-[603px] mt-6 md:mt-10 w-full mx-auto   bg-[#F5F6F7]  p-8 rounded-xl ">
 
-                        <h3 class="text-lg mb-2">Bank Details:</h3>
+                        <h3 class=" text-tc_2xl mb-2">Bank Details:</h3>
                         <div class="custom-account">
                             {{-- @dd($bankDetails) --}}
                             <div id="editorJsBankDetail"></div>

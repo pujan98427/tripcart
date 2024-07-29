@@ -1,6 +1,6 @@
 {{-- --}}
 <span
-    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] -left-[28px]  w-max max-w-[300px] shadow-9 p-5  text-[rgb(var(--white-color))] bg-base-90 text-[rgb(var(--base-color-100))] text-sm font-normal bottom-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
+    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] -left-[28px]  w-max max-w-[300px] shadow-9 p-5  text-[rgb(var(--white-color))] bg-base-90 text-[rgb(var(--base-color-100))] text-tc_xs font-normal bottom-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
     <span
         class="border-[12px] -bottom-6 inline-block drop-shadow-1 absolute left-[10%] border-transparent border-t-base-90 "></span><span>
         {{$slot}}

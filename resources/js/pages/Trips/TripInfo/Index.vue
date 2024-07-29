@@ -9,7 +9,7 @@ import ValidationError from "@/components/ValidationError.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { createToaster } from "@/toast";
-import { onMounted, ref,onBeforeUnmount } from "vue";
+import { onMounted, ref, onBeforeUnmount } from "vue";
 import AddSvg from "@/svgs/AddSvg.vue";
 import ToolTip from "@/components/ToolTip.vue";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
@@ -19,7 +19,6 @@ import {
     getTripInfo,
     saveTripInfo,
 } from "@/services/trip";
-
 
 const toast = createToaster();
 const tripinfos = ref<TripInfoInterface>({});
@@ -41,7 +40,6 @@ interface TripInfoInterface {
 }
 onMounted(() => {
     fetchTripInfos();
-   
 });
 
 const fetchTripInfos = async (): void => {
@@ -115,13 +113,13 @@ function errorMessage(index: number, field: string): Array<string | null> {
 <template>
     <Header />
     <AsideMenu />
-    <main class="pl-[298px] bg-white   overflow-hidden">
+    <main class="pl-[298px] bg-white overflow-hidden">
         <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
             <h2 class="text-3xl">Tour Info</h2>
             <div
                 class="border-t border-base-30 mt-6 mb-8 mx-[calc(50%_-_50vw)] w-screen"
             ></div>
-            <div class="mt-8" v-if="loading">
+            <div class="" v-if="loading">
                 <TableLoader />
             </div>
             <div class="" v-if="tripinfos.length > 0 && !loading">
