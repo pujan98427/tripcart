@@ -73,13 +73,16 @@ if (!function_exists('storageOrigin')) {
 if (!function_exists('secureURL')) {
     function secureURL($url = '')
     {
-        if (filter_var($url, FILTER_VALIDATE_URL)) {
-            // Check if the URL starts with http and replace it with https
-            return preg_replace('/^http:/i', 'https:', $url);
-        } else {
-            // Use Laravel's secure_url helper for paths
-            return secure_url($url);
+        if ($url) {
+            if (filter_var($url, FILTER_VALIDATE_URL)) {
+                // Check if the URL starts with http and replace it with https
+                return preg_replace('/^http:/i', 'https:', $url);
+            } else {
+                // Use Laravel's secure_url helper for paths
+                return secure_url($url);
+            }
         }
+        return '';
     }
 }
 
