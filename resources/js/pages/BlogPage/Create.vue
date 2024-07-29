@@ -512,7 +512,7 @@ function fileSelected(file) {
                             this on
                             <strong>{{ formData.published_on }}.</strong>
                         </p>
-                        <div class="py-14">
+                        <div class="py-14 text-lg">
                             <PageEditor
                                 v-if="loaded"
                                 :note="formData.description"

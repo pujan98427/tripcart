@@ -317,21 +317,10 @@ onBeforeMount(() => {
                                         "
                                         class="flex items-center gap-4 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-20 group"
                                     >
-                                        <span
-                                            class="inline-flex items-center gap-3"
-                                        >
-                                            <span
-                                                class="text-base-50 group-hover:text-primary-100 transition-all duration-300 ease-in-out scale-100 group-hover:scale-110 icon"
-                                            >
-                                                <component
-                                                    :is="submenu.icon"
-                                                ></component>
-                                            </span>
                                             <span
                                                 class="layout-menuitem-text"
                                                 >{{ submenu.label }}</span
                                             >
-                                        </span>
                                     </router-link>
                                 </li>
                             </template>
