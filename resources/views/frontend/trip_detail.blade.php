@@ -205,6 +205,19 @@
             </div>
         </div>
     @endif
+    @if ($related_trips && count($related_trips)>0)
+        <div class="container-1320 mx-auto mt-8 lg:mt-14">
+            <section id="related_trips" class="lg:mb-16 mb-8 scroll-mt-16">
+                <x-related-trips
+                    :trips="$related_trips"
+                    :seoTripSlug="$seo->trip"
+                    :seoDestinationSlug="$seo->destination"
+                    :currency="$currency"
+                    title="Related Trips"
+                />
+            </section>
+        </div>
+    @endif
  </div>
 @endsection
 

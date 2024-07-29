@@ -115,7 +115,7 @@
                                         </span>
                                     </li>
                                 @endif
-                                @if($trip->defaultPrice)
+                                @if($trip->defaultPrice && $trip->defaultPrice->max_pax)
                                     <li
                                         class="inline-flex items-center flex-nowrap">
                                         <span
