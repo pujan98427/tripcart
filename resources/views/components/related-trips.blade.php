@@ -1,5 +1,5 @@
 @props([
-    "title" => "Related Trips",
+    "title" => "Related Tours",
     "trips" => "",
     "seoTripSlug" => "",
     "seoDestinationSlug" => "",
