@@ -318,6 +318,10 @@ class InitialResourceCreatorService
                     'is_active' => true,
                 ],
             ]);
+            $inquiryForm->inquiryForm()->create([
+                'agency_id' => $agency->id,
+                'button_label' => "Inquire Now",
+            ]);
         }
     }
 }
