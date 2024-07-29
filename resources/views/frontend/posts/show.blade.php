@@ -43,7 +43,9 @@
         <div class=" w-[min(calc(100%_-_32px),_873px)]  mx-auto pt-8  md:pt-20  text-center">
         <span class="flex items-center flex-wrap justify-center gap-2 mb-2 category-list">
             @foreach ($post->postCategories as $postCategory)
-                <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
+                <a href="{{ $postCategory->parent_id ?
+                    route("child_category.index", ["parentSlug" => $postCategory->parentPostCategory->slug, "slug" => $postCategory->slug]) :
+                    route("category.index", ["slug" => $postCategory->slug]) }}/"
                    class="rounded-[30px] px-4 min-w-fit inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs
                 font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{
                 $postCategory->title }}</a>
@@ -245,7 +247,9 @@
                             <div class="">
                             <span class="inline-flex items-center flex-wrap gap-2 post-category-list">
                                  @foreach ($post->postCategories as $postCategory)
-                                    <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
+                                    <a href="{{ $postCategory->parent_id ?
+                                                route("child_category.index", ["parentSlug" => $postCategory->parentPostCategory->slug, "slug" => $postCategory->slug]) :
+                                                route("category.index", ["slug" => $postCategory->slug]) }}/"
                                        class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
                                 @endforeach
                             </span>

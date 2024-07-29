@@ -7,6 +7,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Frontend\CustomFormRequest;
 use App\Http\Resources\Blog\PageResource;
 use App\Http\Resources\SeoMapper;
+use App\Jobs\GenerateSitemap;
 use App\Mail\CustomForm;
 use App\Mail\CustomFormAdmin;
 use App\Models\Agency;
@@ -21,12 +22,12 @@ use App\Services\UserPageBlock\UserPageBlockService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Log;
 use Illuminate\Support\Facades\Mail;
 use Illuminate\Support\Facades\Redirect;
 use Illuminate\View\View;
-use Illuminate\Support\Facades\File;
-use App\Jobs\GenerateSitemap;
+
 class PageController extends Controller
 {
     use AgencyHomePage;
@@ -34,11 +35,12 @@ class PageController extends Controller
     public function __construct(private readonly UserPageBlockService $userPageBlockService)
     {
     }
-    
+
     public function index(Request $request): View|RedirectResponse
     {
         return $this->renderPage($request, PageType::HOME);
     }
+
 
     public function sitemap()
     {
@@ -58,6 +60,34 @@ class PageController extends Controller
         return response($sitemapContent, 200)
             ->header('Content-Type', 'application/xml');
     }
+
+    public function robots(){
+        $lines = [
+            'User-agent: *',
+        ];
+        $agency = agency();
+        $sitemap = "sitemap/{$agency->domain}/sitemap.xml";
+        if (app()->environment('production')) {
+            $lines[] = 'Disallow: /config/';
+            $lines[] = 'Disallow: /storage/';
+            $lines[] = 'Disallow: /login/';
+            $lines[] = 'Disallow: /register/';
+            $lines[] = 'Disallow: /forget-password/';
+            $lines[] = 'Disallow: /password-notification/';
+            $lines[] = 'Disallow: /verify-email/';
+            $lines[] = 'Disallow: /agency-info/';
+            $lines[] = 'Allow: /';
+            $lines[] = 'Sitemap: ' . secureURL($sitemap);
+        } else {
+            $lines[] = 'Disallow: /';
+        }
+
+        $content = implode("\n", $lines);
+
+        return response($content, 200)
+            ->header('Content-Type', 'text/plain');
+    }
+
 
     private function renderPage(Request $request, PageType $pageType): View|RedirectResponse
     {
@@ -95,10 +125,29 @@ class PageController extends Controller
         return $seoMataHeaders;
     }
 
+    public function sitemap()
+    {
+        $agency = agency();
+        // Define the path to the sitemap file inside the public folder
+        $path = public_path("sitemap/{$agency->domain}/sitemap.xml");
+
+        // Check if the file exists
+        if (!File::exists($path)) {
+            GenerateSitemap::dispatch($agency->domain);
+        }
+
+        // Get the sitemap file content
+        $sitemapContent = File::get($path);
+
+        // Return the sitemap content as an XML response
+        return response($sitemapContent, 200)
+            ->header('Content-Type', 'application/xml');
+    }
+
     public function show(Request $request, $slug)
     {
-        $slug       = $request->route('slug');
-        $parentSlug = $request->route('parentSlug');
+        $slug                = $request->route('slug');
+        $parentSlug          = $request->route('parentSlug');
         $agency              = agency();
         $domain              = $agency->domain;
         $seo                 = $agency->user->seo;
@@ -131,8 +180,8 @@ class PageController extends Controller
             }
 
             $customFormIds = [];
-            if(!empty($description = json_decode($page->description, true))){
-                $formIds =  collect($description["blocks"])->where("type", "customForm")->map(function ($block) {
+            if (!empty($description = json_decode($page->description, true))) {
+                $formIds       = collect($description["blocks"])->where("type", "customForm")->map(function ($block) {
                     return $block["data"]["customFormId"];
                 });
                 $customFormIds = $formIds->toArray();
@@ -162,7 +211,7 @@ class PageController extends Controller
             );
         } else {
             $post = Post::query()
-                ->with(["seoSetting", "seoSocialSetting.galleries", "author", "postCategories:id,title,slug"])
+                ->with(["seoSetting", "seoSocialSetting.galleries", "author", "postCategories:id,parent_id,title,slug"])
                 ->whereSlug($slug)
                 ->where('agency_id', $agency->id)
                 ->wherePublished(true)
@@ -189,7 +238,7 @@ class PageController extends Controller
             $relatedPosts = Post::query()
                 ->wherePublished(true)
                 ->where('agency_id', $agency->id)
-                ->whereHas('postCategories', function ($q) use ($post) {
+                ->withWhereHas('postCategories', function ($q) use ($post) {
                     $q->whereIn('post_categories.id', $post->postCategories->pluck('id'));
                 })
                 ->where('posts.id', '!=', $post->id)
