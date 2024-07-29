@@ -85,12 +85,12 @@
                 </label>
                 <span class=" font-semibold text-tc_sm">{{ $currency }}{{ $extraServiceSubtotal > 0 ? ($this->travellerTotalPrice - $extraServiceSubtotal) : $this->travellerTotalPrice  }}</span>
             </div>
-            <div class=" ">
+            <div class="space-y-2 ">
                 @foreach ($initialServicesForReference as $service)
                     @if ($service['quantity'] > 0)
-                        <div class="flex justify-between gap-4 last:mt-4">
-                            <div class="">
-                                <label class="max-w-[210px] w-full leading-[1.5]" for="">{{ $service['title'] }}</label>
+                        <div class="flex justify-between gap-4 mt-4">
+                            <div class="max-w-[220px]">
+                                <label class="max-w-[210px] w-full leading-[1.5] text-tc_sm" for="">{{ $service['title'] }}</label>
                                 <div class="[rgb(var(--base-color-80))] text-tc_xs">
                                     {{ $service['service_title'] }}
                                     <span class="[rgb(var(--base-color-80))] pt-1">{{ $service['quantity'] }} x
@@ -103,7 +103,7 @@
                                         form="checkout-form" value="{{ $service['quantity'] }}" />
                                 </div>
                             </div>
-                            <span class="font-semibold">{{ $currency }}{{ $service['initialServicesForReference'] }}</span>
+                            <span class="font-semibold text-tc_sm">{{ $currency }}{{ $service['initialServicesForReference'] }}</span>
                         </div>
                     @endif
                 @endforeach
