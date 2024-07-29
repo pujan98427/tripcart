@@ -124,14 +124,28 @@ class TripFrontController extends Controller
                         ];
                     });
                 }
+                $related_trips = Trip::query()
+                    ->with(['destinations', 'defaultImage','defaultPrice','difficultyLevel'])
+                    ->where([
+                        'initial_factory' => false,
+                        'is_active' => true,
+                        'agency_id' => $agency->id,
+                    ])
+                    ->whereHas('destinations', function ($query) use ($trip) {
+                        $query->whereIn('trip_destinations.id', $trip['destinations']->pluck('id'));
+                    })
+                    ->whereNotIn('id', [$trip->id])
+                    ->limit(3)
+                    ->orderBy('created_at', 'desc')
+                    ->get();
                 $trip = (new TripResource($trip))->resolve();
-                $inquiryFormInfo = [];    
+                $inquiryFormInfo = [];
                 if ($inquiryForm = TripInquiryForm::filterByAgency()->first()) {
-                    $customForm = $this->formService->showClient($inquiryForm->custom_form_id);                    
+                    $customForm = $this->formService->showClient($inquiryForm->custom_form_id);
                     if ($customForm) {
                         $inquiryFormInfo = $customForm;
                     }
-                    
+
                     $inquiryFormInfo['button_label'] = optional($inquiryForm)->button_label;
                 }
                 return view('frontend.trip_detail', [
@@ -163,6 +177,7 @@ class TripFrontController extends Controller
                     'navigations'            => $agency->navigationMenuProvider(),
                     "seoMataHeaders"         => $seoMataHeaders,
                     "inquiryFormInfo"         => $inquiryFormInfo,
+                    "related_trips"         => $related_trips,
                 ]);
             } else {
                 abort(404);

@@ -216,41 +216,24 @@
             </div>
         </div>
     @endif
+    @if ($related_trips && count($related_trips)>0)
+        <div class="container-1320 mx-auto mt-8 lg:mt-14">
+            <section id="related_trips" class="lg:mb-16 mb-8 scroll-mt-16">
+                <x-related-trips
+                    :trips="$related_trips"
+                    :seoTripSlug="$seo->trip"
+                    :seoDestinationSlug="$seo->destination"
+                    :currency="$currency"
+                    title="Related Tours"
+                />
+            </section>
+        </div>
+    @endif
  </div>
 @endsection
 
-@if ($seo->is_trip_schema_enabled)
-    @php
-        $type = issetVal($seoMataHeaders["type"] ?? "");
-        $title = issetVal($seoMataHeaders["title"] ?? "");
-        $description = issetVal($seoMataHeaders["description"] ?? "");
-        $canonical_url = issetVal($seoMataHeaders["canonical_url"] ?? url()->current());
-    @endphp
-
-    @push("scripts")
-        <script src="https://www.google.com/recaptcha/api.js" defer></script>
-
-        <script type="application/ld+json">
-            {
-                "@context": "http://schema.org",
-                "@type": "{{ $type }}",
-                "name": "{{ $title }}",
-                "url": "{{ $canonical_url }}",
-                "description": "{{ $description }}",
-                "provider": {
-                    "@type": "Organization",
-                    "name": "{{ $title }}"
-                }
-            }
-            @if(count($faq_schemas))
-                {
-                    "@context":"https://schema.org",
-                    "@type":"FAQ",
-                    "mainEntity"@json($faq_schemas):
-                }
-            @endif
-        </script>
-    @endpush
-@endif
+@push("scripts")
+    <script src="https://www.google.com/recaptcha/api.js" defer></script>
+@endpush
 
 @vite("resources/js/multi_editor.js")
