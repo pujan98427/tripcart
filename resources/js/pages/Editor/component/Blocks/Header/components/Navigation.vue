@@ -63,18 +63,18 @@ watch(props, () => {
                     <a
                         v-if="navigation.links && navigation.links.length < 1"
                         :href="navigation.link"
-                        class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] text-base-80 group-hover:text-[rgb(var(--primary-color-100))]"
+                        class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] text-base-100 group-hover:text-[rgb(var(--primary-color-100))]"
                        
                         >{{ navigation.label }}</a
                     >
                     <span
                         v-else
-                        class="inline-flex group items-center gap-2 text-base-80 cursor-pointer text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))]"
+                        class="inline-flex group items-center gap-2 text-base-100 cursor-pointer text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))]"
                         
                     >
                         {{ navigation.label }}
                         <span
-                            class="inline-block rotate-180 text-base-80 group-hover:text-[rgb(var(--primary-color-100))]"
+                            class="inline-block rotate-180 text-base-100 group-hover:text-[rgb(var(--primary-color-100))]"
                             
                         >
                             <ChevronDownSvgVue />

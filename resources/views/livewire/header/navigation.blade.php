@@ -104,7 +104,7 @@
                             <a
                                 href="{{ $navigation["link"] ? "$navigation[link]/" : ($navigation["custom_link"] ?: "#") }}"
                                 aria-label=" {{ $navigation["name"] }}"
-                                class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] text-base-80 group-hover:[rgb(var(--primary-color-100))]"
+                                class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] text-base-100 group-hover:[rgb(var(--primary-color-100))]"
                             >
                                 {{ $navigation["name"] }}
                             </a>
@@ -112,11 +112,11 @@
                             <a
                                 href="{{ $navigation["link"] ? "$navigation[link]/" : ($navigation["custom_link"] ?: "#") }}"
                                 aria-label=" {{ $navigation["name"] }}"
-                                class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] inline-flex group items-center gap-2 text-base-80"
+                                class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))]  group   text-base-100"
                             >
                                 {{ $navigation["name"] }}
                                 <span
-                                    class="inline-block icon-arrow  rotate-180 text-base-80 group-hover:text-[rgb(var(--primary-color-100))] pr-1"
+                                    class="inline-block icon-arrow  rotate-180 text-base-100 group-hover:text-[rgb(var(--primary-color-100))] pr-1"
                                 >
                                     <x-svgs.ChevronDownSvg />
                                 </span>
@@ -137,7 +137,7 @@
                                             >
                                                 {{ $secondLevel["name"] }}
                                                 <span
-                                                    class="inline-block rotate-90 icon-arrow text-base-90"
+                                                    class="inline-block rotate-90 icon-arrow text-base-100"
                                                 >
                                                     <x-svgs.ChevronDownSvg />
                                                 </span>
