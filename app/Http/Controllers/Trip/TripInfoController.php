@@ -75,6 +75,11 @@ class TripInfoController extends Controller
 
     public function createTripInfo(Request $request, string $slug)
     {
+        $globalTripInfos = TripInfo::pluck('name')->toArray();
+
+        if(in_array($request->name, $globalTripInfos)){
+            return response()->json(['errors' => ['name' => ['This info already exists']]], 422);
+        }
         $trip = Trip::where('slug', $slug)->where('agency_id', userAgency('id'))->first();
 
         $request->validate([

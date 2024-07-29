@@ -1,5 +1,7 @@
 <script setup lang="ts">
 import Editor from "@/components/Editor.vue";
+import Header from "@editorjs/header";
+import List from "@editorjs/list";
 import Input from "@/components/Input.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import { useTripStore } from "@/store/useTripStore";
@@ -256,6 +258,16 @@ watch(() => itinerariesList.value, debouncedTextEditor);
 function debouncedTextEditor() {
     showdescription.value = true;
 }
+const editorTools = {
+  header: {
+    class: Header,
+    inlineToolbar: ["link"],
+  },
+  list: {
+    class: List,
+    inlineToolbar: true,
+  },
+};
 </script>
 
 <template>
@@ -357,6 +369,7 @@ function debouncedTextEditor() {
                                     @saveNote="
                                         (data) => updateDescription(index, data)
                                     "
+                                    :tools="editorTools"
                                 />
                             </div>
 

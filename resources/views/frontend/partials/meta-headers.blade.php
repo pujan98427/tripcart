@@ -1,6 +1,7 @@
 @php
-    $siteName = $creator = agency("title");
-    $generator = $author = $articleAuthor = env("APP_NAME", "Trip Cart");
+    $agency = agency();
+    $siteName = $creator = $author = $articleAuthor = $agency ? $agency->title : env("APP_NAME", "Trip Cart");
+    $generator = env("APP_NAME", "Trip Cart");
     // Determine robots meta tag
     $robots = "";
     if (isset($seoMataHeaders)) {
@@ -8,14 +9,18 @@
         $robots .= issetVal($seoMataHeaders, "no_index") == true ? "noindex, " : "";
         $robots .= issetVal($seoMataHeaders, "no_follow") == true ? "nofollow, " : "";
         $robots .= issetVal($seoMataHeaders, "no_image_index") == true ? "noimageindex, " : "";
-        $robots .= issetVal($seoMataHeaders, "no_snippet") == true ? "nosnippet, " : "";
         $robots .= issetVal($seoMataHeaders, "no_archive") == true ? "noarchive, " : "";
+        $robots .= issetVal($seoMataHeaders, "no_snippet") == true ? "nosnippet" : "";
+        $robots = rtrim($robots, ", ");
     } else {
-        $robots = "index, follow, max-snippet:-1, max-video-preview:-1, max-image-preview:large";
+        $robots = "follow, index";
+    }
+    if ($robots == "index" || $robots == "noindex") {
+        $robots = "follow, $robots";
     }
     // SEO meta tags
     $type = issetVal($seoMataHeaders["type"] ?? "");
-    $section_title = $section_title ?? '';
+    $section_title = $section_title ?? "";
     $title = issetVal($seoMataHeaders["title"] ?? $section_title);
     $nitroVerify = issetVal($seoMataHeaders["nitro_verify"] ?? "");
     $description = issetVal($seoMataHeaders["description"] ?? "");
@@ -79,6 +84,9 @@
     $twitterDescription = $twitterDescription ? $twitterDescription : $description;
     $layoutSettings = layoutSettings();
     $icon = "";
+    $logo = "";
+    $contact_telephone = $contact_email = "";
+    $siteTitle = $siteName;
     if ($layoutSettings) {
         if (
             $siteFavicon = collect($layoutSettings)
@@ -87,25 +95,57 @@
         ) {
             $icon = $siteFavicon["options"]["path"];
         }
+        if (
+            $siteLogo = collect($layoutSettings)
+                ->where("slug", "site_logo")
+                ->first()
+        ) {
+            $logo = $siteLogo["options"]["path"];
+        }
+        if (
+            $siteTitleLayout = collect($layoutSettings)
+                ->where("slug", "site_title")
+                ->first()
+        ) {
+            $siteTitle = $siteTitleLayout["options"];
+        }
+        if (
+            $contactInformation = collect($layoutSettings)
+                ->where("slug", "contact_information")
+                ->first()
+        ) {
+            if ($contactInformation["options"]) {
+                foreach ($contactInformation["options"] as $key => $contactInfo) {
+                    if ($contactInfo["slug"] == "site_phone") {
+                        $contact_telephone = $contactInfo["value"];
+                    }
+                    if ($contactInfo["slug"] == "site_email") {
+                        $contact_email = $contactInfo["value"];
+                    }
+                }
+            }
+        }
     }
 @endphp
 
 <!-- Title and Description Meta Tags -->
-@section("title") {{ $title }}
-    {{-- | {{ config("app.name") }}  --}}
+@section("title")
+    {{ $title }}
+    {{-- | {{ config("app.name") }} --}}
 @endsection
+
 <meta property="title" content="{{ $title }}" />
 <meta name="description" content="{{ $description }}" />
 <meta property="description" content="{{ $description }}" />
 <meta name="keywords" content="{{ $keywords }}" />
 <meta property="keywords" content="{{ $keywords }}" />
 
-@if ($agency = agency())
+@if ($agency)
     <link
         rel="sitemap"
         type="application/xml"
         title="Sitemap"
-        href="{{ url("sitemap/{$agency->domain}/sitemap.xml") }}"
+        href="{{ secureURL("sitemap/{$agency->domain}/sitemap.xml") }}"
     />
 @endif
 
@@ -137,8 +177,8 @@
 @endif
 
 @if ($canonical_url)
-    <meta name="og:url" content="{{ $canonical_url }}" />
-    <meta property="og:url" content="{{ $canonical_url }}" />
+    <meta name="og:url" content="{{ secureURL($canonical_url) }}" />
+    <meta property="og:url" content="{{ secureURL($canonical_url) }}" />
 @endif
 
 @if ($siteName)
@@ -162,10 +202,10 @@
 @endif
 
 @if ($ogImage)
-    <meta name="og:image" content="{{ $ogImage }}" />
-    <meta property="og:image" content="{{ $ogImage }}" />
-    <meta name="og:image:secure_url" content="{{ $ogImage }}" />
-    <meta property="og:image:secure_url" content="{{ $ogImage }}" />
+    <meta name="og:image" content="{{ secureURL($ogImage) }}" />
+    <meta property="og:image" content="{{ secureURL($ogImage) }}" />
+    <meta name="og:image:secure_url" content="{{ secureURL($ogImage) }}" />
+    <meta property="og:image:secure_url" content="{{ secureURL($ogImage) }}" />
     <meta name="og:image:width" content="{{ $ogImageWidth }}" />
     <meta property="og:image:width" content="{{ $ogImageWidth }}" />
     <meta name="og:image:height" content="{{ $ogImageHeight }}" />
@@ -179,8 +219,8 @@
 @endif
 
 <!-- Twitter Card Meta Tags -->
-<meta name="twitter:url" content="{{ $canonical_url }}" />
-<meta property="twitter:url" content="{{ $canonical_url }}" />
+<meta name="twitter:url" content="{{ secureURL($canonical_url) }}" />
+<meta property="twitter:url" content="{{ secureURL($canonical_url) }}" />
 @if ($twitterCard)
     <meta name="twitter:card" content="{{ $twitterCard }}" />
     <meta property="twitter:card" content="{{ $twitterCard }}" />
@@ -204,10 +244,16 @@
 @endif
 
 @if ($twitterImage)
-    <meta name="twitter:image" content="{{ $twitterImage }}" />
-    <meta property="twitter:image" content="{{ $twitterImage }}" />
-    <meta name="twitter:image:secure_url" content="{{ $twitterImage }}" />
-    <meta property="twitter:image:secure_url" content="{{ $twitterImage }}" />
+    <meta name="twitter:image" content="{{ secureURL($twitterImage) }}" />
+    <meta property="twitter:image" content="{{ secureURL($twitterImage) }}" />
+    <meta
+        name="twitter:image:secure_url"
+        content="{{ secureURL($twitterImage) }}"
+    />
+    <meta
+        property="twitter:image:secure_url"
+        content="{{ secureURL($twitterImage) }}"
+    />
     <meta name="twitter:image:width" content="{{ $twitterImageWidth }}" />
     <meta property="twitter:image:width" content="{{ $twitterImageWidth }}" />
     <meta name="twitter:image:height" content="{{ $twitterImageHeight }}" />
@@ -258,8 +304,12 @@
 
 <!-- Canonical Link Tag -->
 @if ($canonical_url)
-    <link rel="canonical" href="{{ $canonical_url }}" />
-    <link rel="alternate" hreflang="x-default" href="{{ $canonical_url }}" />
+    <link rel="canonical" href="{{ secureURL($canonical_url) }}" />
+    <link
+        rel="alternate"
+        hreflang="x-default"
+        href="{{ secureURL($canonical_url) }}"
+    />
 @endif
 
 <!-- Favicon and Apple Touch Icon -->
@@ -273,4 +323,76 @@
     <meta property="msapplication-logo" content="{{ $icon }}" />
     <meta name="msapplication-TileImage" content="{{ $icon }}" />
     <meta property="msapplication-TileImage" content="{{ $icon }}" />
+@endif
+
+@if (isset($seo) && isset($seo->is_trip_schema_enabled))
+    @push("scripts")
+        <script type="application/ld+json">
+            {
+                "@context": "http://schema.org",
+                "@graph": [
+                    {
+                        "@type": "WebSite",
+                        "name": "{{ $siteTitle }}",
+                        "url": "{{ secureURL(hostOrigin()) }}"
+                    },
+                    {
+                        "@type": "WebPage",
+                        "name": "{{ $title }}",
+                        "url": "{{ secureURL($canonical_url) }}",
+                        "description": "{{ $description }}",
+                        "image": "{{ secureURL($ogImage) }}"
+                    },
+                    {
+                        "@type": "Organization",
+                        "name": "{{ $siteName }}",
+                        "url": "{{ secureURL(hostOrigin()) }}",
+                        "logo": "{{ secureURL($logo) }}",
+                        "contactPoint": {
+                            "@type": "ContactPoint",
+                            "contactType": "Customer Service",
+                            "telephone": "{{ $contact_telephone }}",
+                            "email": "{{ $contact_email }}"
+                        }
+                    },
+                    {
+                        "@type": "{{ $type }}",
+                        "name": "{{ $title }}",
+                        "url": "{{ secureURL($canonical_url) }}",
+                        "description": "{{ $description }}",
+                        "provider": {
+                            "@type": "Organization",
+                            "name": "{{ $title }}"
+                        }
+                    },
+                    @if(isset($faq_schemas) && count($faq_schemas))
+                    {
+                        "@type": "FAQPage",
+                        "mainEntity": @json($faq_schemas)
+                    },
+                    @endif
+                    @if ($ogImage)
+                    {
+                        "@type": "ImageObject",
+                        "url": "{{ secureURL($ogImage) }}",
+                        "width": "{{ $ogImageWidth }}",
+                        "height": "{{ $ogImageHeight }}",
+                        "contentUrl": "{{ secureURL($ogImage) }}",
+                        "description": "{{ $ogImageAlt }}"
+                    },
+                    @endif
+                    @if ($twitterImage)
+                    {
+                        "@type": "ImageObject",
+                        "url": "{{ secureURL($twitterImage) }}",
+                        "width": "{{ $twitterImageWidth }}",
+                        "height": "{{ $twitterImageHeight }}",
+                        "contentUrl": "{{ secureURL($twitterImage) }}",
+                        "description": "{{ $twitterImageAlt }}"
+                    }
+                    @endif
+                ]
+            }
+        </script>
+    @endpush
 @endif

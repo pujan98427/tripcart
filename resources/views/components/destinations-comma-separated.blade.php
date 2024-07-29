@@ -1,10 +1,10 @@
-<div class="flex max-[767px]:justify-between text-sm dest-list"  x-data="{showMoreData: false}"  [x-cloak]>
+<div class="flex max-[767px]:justify-between md:items-center  dest-list"  x-data="{showMoreData: false}"  [x-cloak]>
     @if ($showLabel)
-        <strong class="font-semibold flex-[0_0_110px] ">Destinations:</strong>
+        <span class="font-semibold  text-tc_xs flex-[0_0_110px] ">Destinations:</span>
     @endif
     <span id="destinations-show-less-{{$tripId}}" :class="showMoreData ? 'hidden' : ''">
             @foreach ($destinations->slice(0,3) as $destination)
-            <a href="{{ '/'.$seoDestinationSlug.'/'.$destination->slug }}" aria-label="link" class="hover:text-[rgb(var(--primary-color-100))]">
+            <a href='{{ "/$seoDestinationSlug/$destination->slug/" }}' aria-label="link" class="text-tc_xs hover:text-[rgb(var(--primary-color-100))]">
                     {{ $destination->name }}</a>{{$loop->last ? '' : ', '}}
         @endforeach
 
@@ -24,11 +24,11 @@
 
     >
             @foreach ($destinations as $destination)
-            <a href="{{ '/'.$seoDestinationSlug.'/'.$destination->slug }}" class="hover:text-[rgba(var(--primary-color-100),0.9)]">
+            <a href='{{ "/$seoDestinationSlug/$destination->slug/" }}' class="text-tc_xs hover:text-[rgba(var(--primary-color-100),0.9)]">
                     {{ $destination->name }}</a>{{$loop->last ? '' : ', '}}
         @endforeach
             <button
-                class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] font-normal"
+                class="admin text-tc_xs text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] font-normal"
                 x-on:click="showMoreData = !showMoreData">
                 show less
             </button>

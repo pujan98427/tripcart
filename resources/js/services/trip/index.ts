@@ -159,8 +159,6 @@ export async function getParentDestination() {
 }
 
 export async function getDestination(params={}) {
-    console.log(params);
-    
     return await Api().get("/trip/destinations",{params:params});
 }
 
@@ -327,8 +325,15 @@ export async function deletePriceCategory(slug) {
 export async function getTourHighlight() {
     return await Api().get("get-trip-highlight");
 }
+export async function getInquiryForm() {
+    return await Api().get("get-inquiry-form");
+}
 
 export async function saveTourHighlight(formData) {
     return await Api().post("save-trip-highlight", formData);
+}
+
+export async function generateTripSlug(title) {
+    return await Api().post("trips/generate-slug", { title: title });
 }
 

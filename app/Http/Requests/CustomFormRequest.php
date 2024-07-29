@@ -36,12 +36,6 @@ class CustomFormRequest extends FormRequest
     {
         return [
             'slug' => 'link',
-        ];
-    }
-
-    public function attributes(): array
-    {
-        return [
             'is_active'           => 'status',
             'form_fields.*.label' => 'label',
         ];

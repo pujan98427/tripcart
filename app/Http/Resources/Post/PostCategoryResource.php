@@ -26,8 +26,9 @@ class PostCategoryResource extends JsonResource
             'image_id'    => $firstGallery ? $firstGallery->id : null,
             'status'      => (bool)$this->status,
             'posts_count' => $this->posts_count,
-            'description' => $this->description,
+            'description' => json_decode($this->description, true),
             'created_at'  => $this->created_at,
+            'parent_slug' => $this->parentPostCategory->slug ?? "",
             'children'    => PostCategoryResource::collection($this->childPostCategories),
         ];
     }

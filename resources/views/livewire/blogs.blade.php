@@ -32,7 +32,7 @@
 
             </div>
             <div class="w-[min(calc(100%_-_32px),_873px)] mx-auto pt-8 pb-16 md:pt-14 md:pb-24">
-                <h1 class="text-48 text-center">Blog</h1>
+                <h1 class="text-tc_6xl text-center">Blog</h1>
             </div>
 
         </div>
@@ -62,23 +62,27 @@
                                 <div class="flex items-center flex-wrap gap-2">
                                   
                                         @foreach ($post->postCategories as $postCategory)
-                                           <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/" class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
+                                        @if ($postCategory->parent_id)
+                                            <a href="{{ route("child_category.index", ["parentSlug" => $postCategory->parentPostCategory->slug, "slug" => $postCategory->slug]) }}/" class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
+                                        @else
+                                            <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/" class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
+                                        @endif
                                         @endforeach
                                     
                                 </div>
-                                <h2 class="text-xl mt-4 ">
+                                <h2 class="text-tc_lg mt-4 ">
                                     <a href="{{ route("page.show", ["slug" => $post->slug]) }}/"
                                         class="hover:text-[rgb(var(--primary-color-100))]">
                                         {{ $post->title }}
                                     </a>
                                 </h2>
-                                <p class="mt-2 text-lg">
+                                <p class="mt-2  ">
                                     @if ($post->short_description)
                                         {!! $post->short_description !!}...
                                     @endif
                                 </p>
                                 <a href="{{ route("page.show", ["slug" => $post->slug]) }}/"
-                                    class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] group">
+                                    class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)]  group">
                                     Read more <span
                                         class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
                                         <x-svgs.ArrowRightSvg />

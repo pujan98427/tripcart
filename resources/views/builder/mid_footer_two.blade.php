@@ -19,11 +19,11 @@
                 <div class="container-1320 mx-auto">
                     <div class="text-center ">
                         @if ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0])
-                            <div for="" class="text-2xl font-semibold">{{ $layout_settings[11]->fields[0]->value? $layout_settings[11]->fields[0]->value.':':null }}</div>
+                            <div for="" class="text-tc_xl font-semibold">{{ $layout_settings[11]->fields[0]->value? $layout_settings[11]->fields[0]->value.':':null }}</div>
                         @endif
                         <livewire:footer.recommendations
                             :recommendations="$layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1]?$layout_settings[11]->fields[1]->features:null"
-                            :imageSize="'basis-[130px] mt-10'"
+                            :imageSize="'max-w-[130px] mt-10'"
                             :classes="'justify-center tablet-md:gap-20 flex-wrap'"
                         />
                     </div>
@@ -55,7 +55,7 @@
                     @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->features && count($layout_settings[4]->features) >0)
                         <div class="space-y-5">
                             @foreach ($layout_settings[4]->features as $field)
-                                <div class="flex items-center gap-2  text-[rgb(var(--footerTextColor))]">
+                                <div class="flex items-center gap-2 text-tc_sm text-[rgb(var(--footerTextColor))]">
                                     <span class="inline-block align-middle text-[rgb(var(--footerTextColor))] icon">
                                         <i
                                             class="fas fa-{{ $field && $field[0]->value ? $field[0]->value:'phone-volume' }}"
@@ -103,11 +103,11 @@
                         @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features && count($layout_settings[10]->fields[1]->features) >0)
                             <div class="flex items-center flex-wrap  gap-6 tablet-md:flex-1 ">
                                 @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0])
-                                    <div for="" class="text-xl  shrink-0">{{ $layout_settings[10]->fields[0]->value ?$layout_settings[10]->fields[0]->value.':':null }}</div>
+                                    <div for="" class="text-tc_lg  shrink-0">{{ $layout_settings[10]->fields[0]->value ?$layout_settings[10]->fields[0]->value.':':null }}</div>
                                 @endif
                                 <livewire:footer.affiliations
                                     :affiliations="$layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1]?$layout_settings[10]->fields[1]->features:null"
-                                    :imageSize="'max-w-[28px]'"
+                                    :imageSize="'max-w-[110px]'"
                                     class="flex-1"
                                 />
                             </div>
@@ -115,7 +115,7 @@
                         @if ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[0] && $layout_settings[9]->fields[0]->value==true)
                             <div class="flex items-center flex-wrap tablet-md:flex-nowrap gap-6 tablet-md:justify-end tablet-md:flex-1">
                                 @if ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[1])
-                                    <div for="" class="text-xl shrink-0">{{ $layout_settings[9]->fields[1]->value ? $layout_settings[9]->fields[1]->value.':' :null }}</div>
+                                    <div for="" class="text-tc_lg shrink-0">{{ $layout_settings[9]->fields[1]->value ? $layout_settings[9]->fields[1]->value.':' :null }}</div>
                                 @endif
                                 <livewire:footer.followus
                                     :social_icons="$social_icons"

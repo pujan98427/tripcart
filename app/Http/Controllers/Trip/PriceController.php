@@ -6,6 +6,8 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\PriceStoreRequest;
 use App\Http\Resources\Trip\PriceResurce;
 use App\Models\Trip;
+use App\Models\TripDate;
+use App\Models\TripDatePrice;
 use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
@@ -71,6 +73,26 @@ class PriceController extends Controller
                 'has_group_discount' => $price['groupDiscountEnabled']
             ]);
 
+            // Accessing the dates on which the trip has been scheduled
+            $tripDate = TripDate::where('trip_id', $trip->id)->first();
+            
+            if($tripDate){
+                // Plucking the price category ids for later comparision
+                $tripDatepriceCategoryIds = TripDatePrice::where('trip_date_id', $tripDate->id)->pluck('trip_price_category_id')->toArray();
+                
+                // Checking if the current category exists in the tripdateprice table and if not create a new entry
+                if(!in_array($categoryArray[$price['for']], $tripDatepriceCategoryIds)){
+                    $tripDatePrice = TripDatePrice::create([
+                        'trip_date_id' => $tripDate->id,
+                        'trip_price_category_id' => $categoryArray[$price['for']],
+                        'selling_price' => $price['sellingPrice'],
+                        'selling_type' => $price['sellingType'],
+                        'crossed_price' => $price['crossedPrice'],
+                        'has_group_discount' => $price['groupDiscountEnabled']
+                    ]);
+                }
+            }
+            
             if ($price['groupDiscountEnabled'] && count($price['discounts']) > 0) {
                 foreach ($price['discounts'] as $discount) {
                     TripGroupDiscount::create([

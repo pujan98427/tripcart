@@ -22,16 +22,16 @@ class DestinationResource extends JsonResource
         return [
             'id'          => $this->id,
             'parent_id'   => $this->parentDestination ? $this->parentDestination->id : null,
-            'parent_slug'   => $this->parentDestination ? $this->parentDestination->slug : null,
+            'parent_slug' => $this->parentDestination ? $this->parentDestination->slug : null,
             'name'        => $this->name,
             'slug'        => $this->slug,
             'image'       => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
             'image_id'    => $firstGallery ? $firstGallery->id : null,
             'is_active'   => (bool)$this->is_active,
             'trips_count' => ($this->parentTripsCount + $this->childDestinations->sum('trips_count')),
-            'description' => $this->description,
+            'description' => json_decode($this->description, true),
             'created_at'  => $this->created_at,
-            'children'       => DestinationResource::collection($this->childDestinations),
+            'children'    => DestinationResource::collection($this->childDestinations),
         ];
     }
 }

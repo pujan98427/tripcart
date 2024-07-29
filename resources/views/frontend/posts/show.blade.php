@@ -43,13 +43,15 @@
         <div class=" w-[min(calc(100%_-_32px),_873px)]  mx-auto pt-8  md:pt-20  text-center">
         <span class="flex items-center flex-wrap justify-center gap-2 mb-2 category-list">
             @foreach ($post->postCategories as $postCategory)
-                <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
-                   class="rounded-[30px] px-4 min-w-fit inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm
+                <a href="{{ $postCategory->parent_id ?
+                    route("child_category.index", ["parentSlug" => $postCategory->parentPostCategory->slug, "slug" => $postCategory->slug]) :
+                    route("category.index", ["slug" => $postCategory->slug]) }}/"
+                   class="rounded-[30px] px-4 min-w-fit inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs
                 font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{
                 $postCategory->title }}</a>
             @endforeach
         </span>
-            <h1 class="text-48 title ">{{ $post->title }}</h1>
+            <h1 class="text-tc_6xl title ">{{ $post->title }}</h1>
             
         
             <div
@@ -80,7 +82,7 @@
         @endif
 
     </div>
-    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-11">
+    <div class="w-[min(calc(100%_-_32px),_873px)]  mx-auto mt-8  md:mt-12">
         @if($post->description)
             <div class="editor-content  description">
                 <div id="editorjs"></div>
@@ -97,12 +99,12 @@
                     <div class=" flex-1 prev-post">
 
                         <a href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
-                           class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 btn">
+                           class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 btn">
                             <x-svgs.ArrowLeftSvg />
                             Previous
                         </a>
 
-                            <a class="font-semibold text-[rgb(var(--base-color-100))] text-xl max-w-[356px] mt-6 block title" href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
+                            <a class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-tc_lg max-w-[356px] mt-6 block title" href="{{ route("page.show", ["slug" => $previous_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $previous_post->title }}
                             </a>
@@ -112,7 +114,7 @@
                 @if($next_post)
                     <div class="text-right flex-1 next-post">
                         <a href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
-                           class="font-semibold bg-[rgb(var(--base-color-20))] text-sm hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ml-auto btn">
+                           class="font-semibold bg-[rgb(var(--base-color-20))] text-tc_xs hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] shadow-1 rounded-lg py-2 px-3.5 inline-flex items-center gap-2 ml-auto btn">
                             Next
                             <span class="rotate-180">
                                 <x-svgs.ArrowLeftSvg />
@@ -120,7 +122,7 @@
                         </a>
 
 
-                            <a class="font-semibold text-[rgb(var(--base-color-100))] text-xl  max-w-[356px] mt-6 ml-auto block title" href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
+                            <a class="font-semibold text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] text-tc_lg  max-w-[356px] mt-6 ml-auto block title" href="{{ route("page.show", ["slug" => $next_post->slug]) }}"
                                class="hover:text-[rgb(var(--primary-color-100))]">
                                 {{ $next_post->title}}
                             </a>
@@ -134,72 +136,76 @@
         {{-- show author section if bio is available--}}
         @if($post->author && $post->author->bio)
             <div
-                class="bg-[rgba(var(--primary-color-100),0.1)] mt-12 rounded-2xl p-6  md:p-12  flex flex-col md:flex-row gap-4 md:gap-8 w-full author-detail">
-                <figure class='max-h-[284px] overflow-hidden mx-auto avatar'>
+                class="bg-[rgba(var(--primary-color-100),0.1)] mt-12 rounded-2xl p-6  md:p-12  flex flex-col md:flex-row gap-4 md:items-center md:gap-8 w-full author-detail">
+                <figure class='overflow-hidden mx-auto avatar'>
                     @if($post->author->avatar)
-                        <img class="rounded-full border-5 border-[rgb(var(--white-color))] w-[120px] h-[120px] object-cover"
+                        <img  class="rounded-full w-[120px] h-[120px]  object-center  border-5 border-[rgb(var(--white-color))]  object-cover"
                              src="{{ $post->author->avatar }}" alt="">
                     @else
                         <div class="rounded-full bg-[rgba(var(--primary-color-100),0.2)] w-[120px] h-[120px] object-cover fallback-avatar"></div>
                     @endif
                 </figure>
                 <div class="flex-1 text-center md:text-left">
-                    <h2 class="text-3xl usename"> {{ $post->author->full_name ?? $post->author->username }} </h2>
-                    <p class="mt-2 text-lg bio">{{ $post->author->bio }}</p>
+                    <h2 class="text-tc_2xl usename"> {{ $post->author->full_name ?? $post->author->username }} </h2>
+                    <p class="mt-2   bio">{{ $post->author->bio }}</p>
+                    @if($post->author->facebook_link || $post->author->twitter_link || $post->author->linkedin_link || $post->author->youtube_link || $post->author->instagram_link )
+                    
+                    
                     <div
-                        class="flex items-center justify-center md:justify-start gap-2 mt-6 socials"
-                    >
-                        @if ($post->author->facebook_link)
+                            class="flex items-center justify-center md:justify-start gap-4 mt-6 social-links"
+                        >
+                            @if ($post->author->facebook_link)
                             <a
+                                href="{{$post->author->facebook_link}}"
                                 target="_blank"
-                                href="{{ $post->author->facebook_link }}"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))]  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] facebook"
+                                class="    text-[#1877F2] social-icon"
                             >
-                                <x-svgs.FacebookSvg />
+                                <x-svgs.FacebookBrandSvg />
                             </a>
-                        @endif
+                            @endif
 
-                        @if ($post->author->twitter_link)
+                            @if ($post->author->twitter_link)
                             <a
+                                href="{{$post->author->twitter_link}}"
                                 target="_blank"
-                                href="{{ $post->author->twitter_link }}"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))]  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] twitter"
+                                class="  text-[#1877F2] social-icon"
                             >
-                                <x-svgs.TwitterSvg />
+                                <x-svgs.TwitterBrandSvg />
                             </a>
-                        @endif
+                            @endif
 
-                        @if ($post->author->linkedin_link)
+                            @if ($post->author->linkedin_link)
                             <a
+                                href="{{$post->author->linkedin_link}}"
                                 target="_blank"
-                                href="{{ $post->author->linkedin_link }}"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))]  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] linkedin"
+                                class=" text-[#1877F2] hover:opacity-90  social-icon"
                             >
-                                <x-svgs.LinkedInSvg />
+                                <x-svgs.LinkedInBrandSvg />
                             </a>
-                        @endif
+                            @endif
 
-                        @if ($post->author->youtube_link)
+                            @if ($post->author->youtube_link)
                             <a
+                                href="{{$post->author->youtube_link}}"
                                 target="_blank"
-                                href="{{ $post->author->youtube_link }}"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))]  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] youtube"
+                                class=" text-[#1877F2] hover:opacity-90 hover:brightness-75  social-icon"
                             >
-                                <x-svgs.YoutubeSvg />
+                                <x-svgs.YoutubeBrandSvg />
                             </a>
-                        @endif
+                            @endif
 
-                        @if ($post->author->instagram_link)
+                            @if ($post->author->instagram_link)
                             <a
+                                href="{{$post->author->instagram_link}}"
                                 target="_blank"
-                                href="{{ $post->author->instagram_link }}"
-                                class="w-11 h-11 rounded-full border flex items-center justify-center border-[rgb(var(--base-color-30))]  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] instagram"
+                                class="   text-[#1877F2] hover:opacity-90 hover:brightness-75  social-icon"
                             >
-                                <x-svgs.InstagramSvg />
+                                <x-svgs.InstagramBrandSvg />
                             </a>
-                        @endif
+                            @endif
 
-                    </div>
+                        </div>
+                    @endif
                 </div>
             </div>
         @endif
@@ -241,12 +247,14 @@
                             <div class="">
                             <span class="inline-flex items-center flex-wrap gap-2 post-category-list">
                                  @foreach ($post->postCategories as $postCategory)
-                                    <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
-                                       class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
+                                    <a href="{{ $postCategory->parent_id ?
+                                                route("child_category.index", ["parentSlug" => $postCategory->parentPostCategory->slug, "slug" => $postCategory->slug]) :
+                                                route("category.index", ["slug" => $postCategory->slug]) }}/"
+                                       class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
                                 @endforeach
                             </span>
                             </div>
-                            <h3 class="text-xl mt-4 break-words post-title">
+                            <h3 class="text-tc_lg mt-4 break-words post-title">
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug])}}/"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
@@ -257,7 +265,7 @@
 
                             <a
                                 href="{{ route("page.show", ["slug" => $post->slug]) }}/"
-                                class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group post-btn"
+                                class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] group post-btn"
                             >
                                 Read more
                                 <span
@@ -274,27 +282,4 @@
     @endif
 
 @endsection
-@if($seo->is_post_schema_enabled)
-    @php
-         $type = issetVal($seoMataHeaders["type"] ?? "");
-         $title = issetVal($seoMataHeaders["title"] ?? "");
-         $description = issetVal($seoMataHeaders["description"] ?? "");
-         $canonical_url = issetVal($seoMataHeaders["canonical_url"] ?? url()->current());
-    @endphp
-    @push('scripts')
-        <script type="application/ld+json">
-            {
-                "@context": "http://schema.org",
-                "@type": "{{ $type }}",
-        "name": "{{ $title }}",
-        "url": "{{ $canonical_url }}",
-        "description": "{{ $description }}",
-        "provider": {
-            "@type": "Organization",
-            "name": "{{ $title }}"
-        }
-    }
-        </script>
-    @endpush
-@endif
 @vite('resources/js/editor.js')

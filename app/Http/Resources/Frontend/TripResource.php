@@ -25,6 +25,7 @@ class TripResource extends JsonResource
             $groupDiscounts = $this->prices->flatMap(function ($price) {
                 return $price->groupDiscounts->map(function ($groupDiscount) {
                     return [
+                        'id' => $groupDiscount->discountable_id,
                         'min_person' => $groupDiscount->min_person,
                         'max_person' => $groupDiscount->max_person,
                         'price'      => $groupDiscount->price,
@@ -124,7 +125,7 @@ class TripResource extends JsonResource
         $formatted_faqs     = [];
         $is_last_item_child = false;
         for ($i = 0; $i < count($faqs); $i++) {
-            if ($faqs[$i]->faq->type == 'faq') {
+            if ($faqs[$i]->faq && $faqs[$i]->faq->type == 'faq') {
                 if ($i === 0) {
                     $formatted_faqs[] = [
                         'title'       => $faqs[$i]->faq->title,
@@ -156,12 +157,14 @@ class TripResource extends JsonResource
                     }
                 }
             } else {
-                $formatted_faqs[] = [
-                    'title'       => $faqs[$i]->faq->title,
-                    'description' => $faqs[$i]->faq->description ?: null,
-                    'type'        => $faqs[$i]->faq->type,
-                    'child'       => []
-                ];
+                if ($faqs[$i]->faq) {
+                    $formatted_faqs[] = [
+                        'title'       => $faqs[$i]->faq->title,
+                        'description' => $faqs[$i]->faq->description ?: null,
+                        'type'        => $faqs[$i]->faq->type,
+                        'child'       => []
+                    ];
+                }
             }
         }
         return $formatted_faqs;

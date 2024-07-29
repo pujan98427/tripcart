@@ -18,8 +18,8 @@
                         sizes="(max-width: 600px) 480px,
                             800px"
                         src="{{ $gallery["image"] }}"
-                        alt="{{ $gallery["image_title"] }}"
-                        title="{{ $gallery["image_caption"] }}"
+                        alt="{{ ucwords(str_replace('-', ' ', $gallery['image_title']??$gallery['image_caption'])) }}"
+                        title="{{ ucwords(str_replace('-', ' ', $gallery['image_caption']??$gallery['image_title'])) }}"
                     />
 
                     <span
@@ -47,7 +47,7 @@
         @if ($galleries->count() > 0)
             <button
                 id="openGallery"
-                class="absolute open-gallery bottom-10 right-4 shadow-1 md:bottom-6 md:right-20 bg-[rgb(var(--white-color))] lg:inline-flex hidden text-[rgb(var(--base-color-100))] items-center gap-4 text-sm rounded-2xl px-6 py-3 hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] gallery-btn"
+                class="absolute open-gallery bottom-10 right-4 shadow-1 md:bottom-6 md:right-20 bg-[rgb(var(--white-color))] lg:inline-flex hidden text-[rgb(var(--base-color-100))] items-center gap-4 text-tc_xs rounded-2xl px-6 py-3 hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] gallery-btn"
                onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '')"
             >
                 <span>

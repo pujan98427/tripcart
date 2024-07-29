@@ -4,7 +4,7 @@
     "page" => "",
 ])
 @if($title)
-<h2 class="text-5xl mb-4 overview-title">{{ $title }}</h2>
+<h2 class="text-tc_4xl mb-4 overview-title">{{ $title }}</h2>
 @endif
 <div class="space-y-4 overview editor-content">
 

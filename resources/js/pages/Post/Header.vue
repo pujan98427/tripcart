@@ -104,7 +104,10 @@ const emitAfterClickOutside = (event) => {
     if (
         !event.target.closest(".postSetting") &&
         !event.target.closest(".postSettingIcon") &&
-        !event.target.closest(".post-image-modal")
+        !event.target.closest(".post-image-modal") &&
+        !event.target.closest(".image-delete-button") &&
+        !event.target.closest(".category-create-modal") &&
+        !event.target.closest(".image-selector-modal")
     ) {
         expandDropdown.value = false;
     }
@@ -241,17 +244,19 @@ onUnmounted(() => {
                                             Replace
                                         </Button>
 
-                                        <button
-                                            class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6 text-sm"
-                                            type="button"
-                                            @click="
+
+                                       <Button
+                                         :danger="true"
+                                         class="py-[7px] px-6 text-sm image-delete-button"
+                                         @click.prevent="
                                                 removeImageFromGallery(
                                                     props.selectedImage.id,
                                                 )
                                             "
-                                        >
+                                       >
                                             Delete
-                                        </button>
+                                        </Button>
+
                                     </div>
                                 </div>
                             </fieldset>
@@ -286,7 +291,7 @@ onUnmounted(() => {
                                             type="button"
                                             @click="toggleCategoryModal"
                                         >
-                                            Add New Post Category
+                                            Add Category
                                         </button>
                                     </div>
                                 </template>
@@ -326,7 +331,7 @@ onUnmounted(() => {
                                     @click="toggleDeleteModal(formData.slug)"
                                 >
                                     <DeleteSvg class="text-alert-red" />
-                                    Delete
+                                    Delete Post
                                 </button>
                             </div>
                         </div>

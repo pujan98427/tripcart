@@ -4,7 +4,7 @@
         >
         @if ($this->contact_email)
             <div
-                class="inline-flex items-center gap-2 text-sm group {{$mobile_button?'':'text-[rgb(var(--headerIconTextColor))]'}}"
+                class="inline-flex items-center gap-2 text-tc_xs group {{$mobile_button?'':'text-[rgb(var(--headerIconTextColor))]'}}"
             >
                 <span class="inline-block align-middle  group-hover:text-[rgb(var(--primary-color-100))] {{$mobile_button?'text-[rgb(var(--primary-color-100))]':'text-[rgb(var(--headerIconColor))]'}}">
                     <x-svgs.EmailSvg />
@@ -14,7 +14,7 @@
         @endif
         @if ($this->contact_phone)
             <div
-                class="inline-flex items-center gap-2  text-sm group  {{$mobile_button?'mt-3':'text-[rgb(var(--headerIconTextColor))]'}}"
+                class="inline-flex items-center gap-2  text-tc_xs group  {{$mobile_button?'mt-3':'text-[rgb(var(--headerIconTextColor))]'}}"
             >
                 <span class="inline-block align-middle  group-hover:text-[rgb(var(--primary-color-100))] {{$mobile_button?'text-[rgb(var(--primary-color-100))]':'text-[rgb(var(--headerIconColor))]'}}">
                     <x-svgs.PhoneSvg />

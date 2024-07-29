@@ -28,6 +28,8 @@ interface agencyDataInterface {
     has_sub_domain: boolean;
     check_custom_domain: boolean;
     custom_domain: string;
+    nameserver_1: string;
+    nameserver_2: string;
 }
 
 const agencyData = ref<agencyDataInterface>({
@@ -36,6 +38,8 @@ const agencyData = ref<agencyDataInterface>({
     check_custom_domain: null,
     has_custom_domain: false,
     custom_domain: null,
+    nameserver_1: null,
+    nameserver_2: null,
 });
 
 const connectionStatus = ref(null);
@@ -314,22 +318,21 @@ function SaveCustomDomain() {
                                     Instructions
                                 </label>
                                 <p class="text-base-80 pl-9">
-                                    Set the following DNS records to activate
-                                    your domain.
+                                    Change your nameservers to the following:
                                 </p>
                                 <div class="flex gap-6 mt-4 pl-9">
                                     <div class="basis-[120px]">
-                                        <span for="" class="font-semibold"
-                                        >Type</span
-                                        >
-                                        <p class="mt-3 text-base-80">CNAME</p>
+                                        <span for="" class="font-semibold">Type</span>
+                                        <p class="mt-3 text-base-80">NS 1</p>
+                                        <p class="mt-3 text-base-80">NS 2</p>
                                     </div>
                                     <div class="">
-                                        <span for="" class="font-semibold"
-                                        >Answer</span
-                                        >
+                                        <span for="" class="font-semibold">Value</span>
                                         <p class="mt-3 text-base-80">
-                                            Your domain name here
+                                            {{ agencyData.nameserver_1 }}
+                                        </p>
+                                        <p class="mt-3 text-base-80">
+                                            {{ agencyData.nameserver_2 }}
                                         </p>
                                     </div>
                                 </div>
@@ -339,13 +342,8 @@ function SaveCustomDomain() {
                             class="flex flex-col tablet-md:flex-row gap-4 mt-4"
                             v-if="agencyData.custom_domain"
                         >
-                            <div
-                                class="basis-[248px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    for="email_address"
-                                    class="text-sm font-semibold text-base-100"
-                                >
+                            <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                <label for="email_address" class="text-sm font-semibold text-base-100">
                                     Domain Status
                                 </label>
                             </div>
@@ -355,14 +353,9 @@ function SaveCustomDomain() {
                                     class="flex items-center gap-10 border-r border-base-30 pr-4"
                                     v-if="connectionStatus !== null"
                                 >
-                                    <div
-                                        class="inline-flex items-center gap-1.5"
-                                        v-if="connectionStatus"
-                                    >
+                                    <div class="inline-flex items-center gap-1.5" v-if="connectionStatus">
                                         <!-- if not active class="text-base-50"-->
-                                        <span
-                                            class="inline-block text-alert-green"
-                                        >
+                                        <span class="inline-block text-alert-green">
                                             <svg
                                                 width="20"
                                                 height="20"
@@ -378,13 +371,8 @@ function SaveCustomDomain() {
                                         </span>
                                         Pinging
                                     </div>
-                                    <div
-                                        class="inline-flex items-center gap-1.5"
-                                        v-else
-                                    >
-                                        <span
-                                            class="inline-block text-alert-red"
-                                        >
+                                    <div class="inline-flex items-center gap-1.5" v-else>
+                                        <span class="inline-block text-alert-red">
                                             <svg
                                                 width="20"
                                                 height="20"
@@ -401,10 +389,7 @@ function SaveCustomDomain() {
                                         Outage
                                     </div>
                                 </div>
-                                <ButtonOutline
-                                    class="px-4 py-[7px] text-sm"
-                                    @click="testConnection"
-                                >
+                                <ButtonOutline class="px-4 py-[7px] text-sm" @click="testConnection">
                                     <span>
                                         <svg
                                             width="20"

@@ -384,7 +384,7 @@ const styles = reactive<Styles>({
                 type: "",
                 text: "",
                 unit: "px",
-                value: 16,
+                value: 18,
             },
         },
         heading_font: {
@@ -578,7 +578,7 @@ watch(globalSettings, (newData) => {
                 ?.value ?? "Inter, sans-serif";
         styles.typographySetting.base_font.font_size.value =
             globalSettings?.typography_setting?.base_font?.font_size
-                ?.value ?? 16;
+                ?.value ?? 18;
         styles.typographySetting.base_font.font_size.unit =
             globalSettings?.typography_setting?.base_font?.font_size
                 ?.unit ?? "px";
@@ -699,6 +699,12 @@ const settingToggler=(blockLayout,index)=>{
     builderStore.openSettingTab = false;
     builderStore.changeSettingTab(blockLayout);
 }
+const scrollableDiv = ref(null);
+const scrollAside = () => {
+    if (scrollableDiv.value) {
+        scrollableDiv.value.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+};
 </script>
 
 <template>
@@ -793,7 +799,7 @@ const settingToggler=(blockLayout,index)=>{
                 >
                     <div
                         v-if="toggleCustomizer"
-                        class="pt-[77px] pb-6 h-screen overflow-y-auto small-scroll"
+                        class="pt-[77px] pb-6 h-screen overflow-y-auto small-scroll" ref="scrollableDiv"
                     >
                         <EditorAside
                             @updateColorSettings="updateColorSettings"
@@ -801,6 +807,7 @@ const settingToggler=(blockLayout,index)=>{
                             @updateScrollToTopSettings="updateScrollToTopSettings"
                             @openImageGallery="openAsideImageGallery"
                             @toggleSeoModal="toggleSeoModal"
+                            @scrollAside="scrollAside"
                         />
                     </div>
                 </transition>
@@ -851,7 +858,7 @@ const settingToggler=(blockLayout,index)=>{
                             <transition name="slide-up" appear>
                                 <editor-selection
                                     v-if="
-                                        userBlockLayout.block_name !== 'Footer'
+                                        userBlockLayout.block_name !== 'Bottom Footer'
                                     "
                                     :block-layout-count="
                                         userBlockLayout.block_layout_count
@@ -871,23 +878,25 @@ const settingToggler=(blockLayout,index)=>{
                             </transition>
 
                             <transition name="slide-up" appear>
-                                <component
-                                    :is="
-                                        getBlockComponent(
-                                            userBlockLayout.identifier,
-                                        )
-                                    "
-                                    :id="'userBlockLayout-' + index"
-                                    :index="index"
-                                    :layout_settings="
-                                        userBlockLayout.layout_settings
-                                    "
-                                    :name="userBlockLayout.name"
-                                    :style_settings="
-                                        userBlockLayout.style_settings
-                                    "
-                                    :user-block-id="userBlockLayout.id"
-                                />
+                               
+                                    <component
+                                        :is="
+                                            getBlockComponent(
+                                                userBlockLayout.identifier,
+                                            )
+                                        "
+                                        :id="'userBlockLayout-' + index"
+                                        :index="index"
+                                        :layout_settings="
+                                            userBlockLayout.layout_settings
+                                        "
+                                        :name="userBlockLayout.name"
+                                        :style_settings="
+                                            userBlockLayout.style_settings
+                                        "
+                                        :user-block-id="userBlockLayout.id"
+                                    />
+                             
                             </transition>
                         </section>
                     </template>

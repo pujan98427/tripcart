@@ -7,7 +7,7 @@ import ToolTip from "@/components/ToolTip.vue";
 import TwitterSvg from "@/svgs/TwitterSvg.vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
-import { computed, onMounted, ref } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { createToaster } from "@/toast";
 import { integer } from "@vuelidate/validators";
 import ValidationError from "@/components/ValidationError.vue";
@@ -168,8 +168,24 @@ const generalDescriptionCount = computed<integer>(() => {
         : 0;
 });
 
+const generalSeoDetails= ref({
+    title: "",
+    description: ""
+});
+
 onMounted(() => {
     fetchSeoSetting();
+});
+watch(() => formData.value.title, (newTitle, oldTitle) => {
+    if(newTitle && oldTitle){
+        generalSeoDetails.value.title = newTitle;
+    }
+});
+
+watch(() => formData.value.description, (newDescription, oldDescription) => {
+    if(newDescription && oldDescription){
+        generalSeoDetails.value.description = newDescription;
+    }
 });
 
 const fetchSeoSetting = async (): void => {
@@ -192,7 +208,8 @@ const fetchSeoSetting = async (): void => {
                     }
                 });
             }
-            formData.value.description = pageDescription;
+            formData.value.description = takeDescription(pageDescription);
+            
             formData.value.title = props.title;
         } else {
             formData.value = response.data.data;
@@ -202,6 +219,21 @@ const fetchSeoSetting = async (): void => {
         toast.error(error.response.data.message);
     }
 };
+
+const takeDescription = (newDescription) => {
+      // Limit the description to 160 characters
+      let truncatedDescription = newDescription.substring(0, 160);
+
+      // Check for the last full stop within the truncated description
+      const lastFullStopIndex = truncatedDescription.lastIndexOf('.');
+
+      // If a full stop exists within the truncated text, truncate at the full stop
+      if (lastFullStopIndex !== -1 && lastFullStopIndex < 160) {
+        truncatedDescription = truncatedDescription.substring(0, lastFullStopIndex + 1);
+      }
+
+      return truncatedDescription;
+    }
 
 const fetchSocialSeoSetting = async (): void => {
     try {
@@ -221,7 +253,7 @@ const fetchSocialSeoSetting = async (): void => {
                 });
             }
 
-            socialFormData.value[socialType].description = pageDescription?pageDescription:formData.value.description;;
+            socialFormData.value[socialType].description = pageDescription?takeDescription(pageDescription):takeDescription(formData.value.description);
             socialFormData.value[socialType].title = props.title?props.title:formData.value.title;
         } else {
             socialFormData.value[socialType] = response.data.data;
@@ -234,6 +266,12 @@ const fetchSocialSeoSetting = async (): void => {
                     selectedOption.value.toLowerCase(),
                 );
             }
+            if(generalSeoDetails.value.title){
+                socialFormData.value[socialType].title = generalSeoDetails.value.title;
+            }
+            if(generalSeoDetails.value.description){
+                socialFormData.value[socialType].description = generalSeoDetails.value.description;
+            }            
         }
     } catch (error) {
         toast.error(error.response.data.message);

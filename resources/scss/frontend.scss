@@ -12,7 +12,8 @@
 body {
     &:not(.trip-cart-backend) {
         @apply  text-[rgb(var(--base-color-80))];
-        font-size: var(--text-base, 16px);
+        font-size: var(--text-base, 18px);
+        line-height: 1.77;
     }
     @apply  bg-[rgb(var(--white-color))] font-normal ;
     word-break: break-word;
@@ -206,7 +207,7 @@ input {
     }
 }
 .tc-table{
-    font-size: inherit;
+    font-size: inherit !important;
 }
 .tc-wrap{
     height: auto !important;
@@ -255,15 +256,15 @@ blockquote {
     }
 
     h1 {
-        font-size: clamp(1.75em, 5vw, var(--heading-h1-size, 4.5em));
+        font-size: clamp(1.75em, 5vw, var(--heading-h1-size, 2.66em));
     }
 
     h2 {
-        font-size: clamp(1.375em, 5vw, var(--heading-h2-size, 2.5em));
+        font-size: clamp(1.375em, 5vw, var(--heading-h2-size, 2.2em));
     }
 
     h3 {
-        font-size: clamp(1.375em, 5vw, var(--heading-h3-size, 2em));
+        font-size: clamp(1.375em, 5vw, var(--heading-h3-size, 1.7em));
     }
 
     h4 {
@@ -305,7 +306,7 @@ blockquote {
 .simple-image [contenteditable] {
     text-align: center;
     font-style: italic;
-    color:#b1b0b0;
+    color:#5e5e5e;
     padding: 10px;
     font-size: 13px;
     outline: none;
@@ -343,4 +344,4 @@ input.simple-checkbox {
     }
 }
 
-[x-cloak] { display: none; }
+

@@ -81,9 +81,11 @@
 
         </div>
         <div class="w-[min(calc(100%_-_32px),_873px)] mx-auto pt-8 pb-16 md:pt-14 md:pb-24">
-            <h1 class="text-48 text-center page-title">{{ $page_title ?? "Activities" }}</h1>
+            <h1 class="text-tc_6xl text-center page-title">{{ $page_title ?? "Activities" }}</h1>
             @if ($page_description)
-                <p class="text-center max-w-[864px] mx-auto mt-4 page-description">{{ $page_description }}</p>
+                <div class="text-center max-w-[864px] mx-auto mt-4 page-description">
+                    <x-editor-description :content="$page_description" />
+                </div>
             @endif
         </div>
 
@@ -113,10 +115,10 @@
                             class="pb-8 px-4 rounded-b-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
                             <div
                                 class=" group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out">
-                                <h2 class="text-2xl text-[rgb(var(--white-color))] act-title"><a href="{{ $site_url . '/' . $activity['slug'] . '/' }}" aria-label="link"
+                                <h2 class="text-tc_xl text-[rgb(var(--white-color))] act-title"><a href="{{ $site_url . '/' . $activity['slug'] . '/' }}" aria-label="link"
                                         class="hover:text-[rgb(var(--primary-color-100))]">{{ $activity['name'] }}</a> </h2>
                                 @if ($activity['trips_count'] > 0)
-                                    <p class=" text-[rgb(var(--white-color))] mt-2 text-lg tour-count-btn">
+                                    <p class=" text-[rgb(var(--white-color))] mt-2   tour-count-btn">
                                         {{ $activity['trips_count'] }} tours
                                     </p>
                                 @endif
@@ -154,10 +156,10 @@
                         @endif
                     </figure>
                     <div class="group-hover:opacity-0  absolute top-6 z-10 left-6 duration-300 transition-all ease-in-out">
-                        <h2 class="text-xl text-[rgb(var(--white-color))] act-title"><a href="{{ $site_url . '/' . $activity['slug'] . '/' }}" aria-label="link"
+                        <h2 class="text-tc_lg text-[rgb(var(--white-color))] act-title"><a href="{{ $site_url . '/' . $activity['slug'] . '/' }}" aria-label="link"
                                 class="hover:text-[rgb(var(--primary-color-100))]">{{ $activity['name'] }}</a> </h2>
                         @if ($activity['trips_count'] > 0)
-                            <p class=" text-[rgb(var(--white-color))] mt-2 text-lg tour-count-btn">
+                            <p class=" text-[rgb(var(--white-color))] mt-2   tour-count-btn">
                                 {{ $activity['trips_count'] }} tours
                             </p>
                         @endif
@@ -167,10 +169,10 @@
                             class="pb-8 rounded-lg px-4  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
                             <div
                                 class=" group-hover:translate-y-0 opacity-0 group-hover:opacity-100 translate-y-full duration-300 transition-all ease-in-out">
-                                <h2 class="text-xl  text-[rgb(var(--white-color))] act-title"><a href="{{ $site_url . '/' . $activity['slug'] . '/' }}"  aria-label="link"
+                                <h2 class="text-tc_lg  text-[rgb(var(--white-color))] act-title"><a href="{{ $site_url . '/' . $activity['slug'] . '/' }}"  aria-label="link"
                                         class="hover:text-[rgb(var(--primary-color-100))]">{{ $activity['name'] }}</a> </h2>
                                 @if ($activity['trips_count'] > 0)
-                                    <p class=" text-[rgb(var(--white-color))] mt-2 text-lg tour-count-btn">
+                                    <p class=" text-[rgb(var(--white-color))] mt-2   tour-count-btn">
                                         {{ $activity['trips_count'] }} tours
                                     </p>
                                 @endif

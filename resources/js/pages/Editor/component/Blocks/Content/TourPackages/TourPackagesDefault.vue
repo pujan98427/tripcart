@@ -207,11 +207,11 @@ function showMoreDestinations(index) {
             class="bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
         >
             <div class=" ">
-                <h2 class="text-center text-6xl section-title" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
+                <h2 class="text-center text-tc_5xl section-title" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
                     {{ props.layout_settings[0].value }}
                 </h2>
                 <p
-                    class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description"
+                    class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description"
                     v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value"
                 >
                     {{ props.layout_settings[1].value }}
@@ -244,7 +244,7 @@ function showMoreDestinations(index) {
                                     >
                                 </div>
                             </figure>
-                            <div class="px-6 pt-4 pb-8">
+                            <div class="px-6 pt-4 pb-8 text-tc_sm">
                                 <div
                                     class=" inline-flex items-center dest-list"
                                 >
@@ -290,11 +290,11 @@ function showMoreDestinations(index) {
                                                 </span>
                                                 <span>
                                                     <del
-                                                        class="text-alert-red block crossed-price"
+                                                        class="text-tc_xs text-alert-red block crossed-price"
                                                         >$499</del
                                                     >
                                                     <strong
-                                                        class="text-2xl block selling-price"
+                                                        class="text-tc_xl block selling-price"
                                                         >$339</strong
                                                     >
                                                 </span>
@@ -304,7 +304,7 @@ function showMoreDestinations(index) {
                                             class="inline-flex items-center flex-nowrap"
                                         >
                                             <span
-                                                class="inline-flex items-center gap-2 text-lg"
+                                                class="inline-flex items-center gap-2"
                                             >
                                                 <span class="icon">
                                                     <svg
@@ -324,7 +324,7 @@ function showMoreDestinations(index) {
                                                 </span>
                                                 <span>
                                                     <span
-                                                        class="text-base-50 text-xs block duration"
+                                                        class="text-base-50 text-tc_xs block duration"
                                                     >
                                                         Duration
                                                     </span>
@@ -336,7 +336,7 @@ function showMoreDestinations(index) {
                                             class="inline-flex items-center flex-nowrap"
                                         >
                                             <span
-                                                class="inline-flex items-center gap-2 text-lg"
+                                                class="inline-flex items-center gap-2"
                                             >
                                                 <span class="icon">
                                                     <svg
@@ -415,7 +415,7 @@ function showMoreDestinations(index) {
                             </figure>
                             <div class="px-6 pt-4 pb-8">
                                 <div
-                                    class=" inline-flex items-center flex-wrap dest-list"
+                                    class="text-tc_sm inline-flex items-center flex-wrap dest-list"
                                 >
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
@@ -469,7 +469,7 @@ function showMoreDestinations(index) {
                                         </span>
                                     </transition>
                                 </div>
-                                <h3 class="text-xl mt-2 tour-title">
+                                <h3 class="text-tc_lg mt-2 tour-title">
                                     <a class="hover:text-[rgb(var(--primary-color-100))]" href="">{{
                                         trip.name
                                     }}</a>
@@ -504,7 +504,7 @@ function showMoreDestinations(index) {
                                                 </span>
                                                 <span>
                                                     <del
-                                                        class="text-alert-red block crossed-price"
+                                                        class="text-tc_xs text-alert-red block crossed-price"
                                                         v-if="
                                                             trip.default_price !==
                                                             null
@@ -516,7 +516,7 @@ function showMoreDestinations(index) {
                                                         }}</del
                                                     >
                                                     <strong
-                                                        class="text-2xl block selling-price"
+                                                        class="text-tc_xl block selling-price"
                                                         v-if="
                                                             trip.default_price !==
                                                             null
@@ -535,7 +535,7 @@ function showMoreDestinations(index) {
                                             v-if="trip.duration_value_day"
                                         >
                                             <span
-                                                class="inline-flex items-center gap-2 text-lg"
+                                                class="inline-flex items-center gap-2"
                                             >
                                                 <span class="icon">
                                                     <svg
@@ -553,9 +553,9 @@ function showMoreDestinations(index) {
                                                         />
                                                     </svg>
                                                 </span>
-                                                <span>
+                                                <span class="">
                                                     <span
-                                                        class="text-base-50 text-xs block duration"
+                                                        class="text-base-50 text-tc_xs block duration"
                                                     >
                                                         Duration
                                                     </span>
@@ -577,7 +577,7 @@ function showMoreDestinations(index) {
                                             v-if="trip.difficulty_level"
                                         >
                                             <span
-                                                class="inline-flex items-center gap-2 text-lg"
+                                                class="inline-flex items-center gap-2"
                                             >
                                                 <span class="icon">
                                                     <svg
@@ -597,7 +597,7 @@ function showMoreDestinations(index) {
                                                 </span>
                                                 <span>
                                                     <span
-                                                        class="text-base-50 text-xs block difficulty-level"
+                                                        class="text-base-50 text-tc_xs block difficulty-level"
                                                     >
                                                         Grade
                                                     </span>
@@ -618,7 +618,7 @@ function showMoreDestinations(index) {
             <div class="mt-8 md:mt-14 px-4 text-center max-w-[326px] w-full mx-auto">
                 <a
                     v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
-                    class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 tour-btn"
+                    class="inline-block text-tc_sm group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 tour-btn"
                     :class="
                         props.style_settings &&
                         props.style_settings[0] &&

@@ -20,7 +20,7 @@
         .mt-4 {
             margin-top: 1rem ;
         }
-        .text-sm {
+        .text-tc_xs {
             font-size: 0.875rem ;
             line-height: 1.42;
         }

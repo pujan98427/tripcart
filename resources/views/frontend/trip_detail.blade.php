@@ -1,8 +1,12 @@
-@extends('layouts.master')
+@extends('layouts.master', ['class' => 'trip-detail-page'])
 @section('meta')
     @include('frontend.partials.meta-headers', ['section_title' => ucwords($tripTitle)])
 @endsection
-
+<style>
+    .trip-detail-page .sticky-menu{
+        display: none;
+    }
+</style>
 @section("content")
     @livewire("header", ["navigations" => $navigations])
 
@@ -13,7 +17,7 @@
         :slide_galleries="$slide_galleries"
     />
 
-    <div>
+    <div x-data="{ modal: @json($errors->any()) }">
         <div class="container-1320 mx-auto">
             <div class="mt-6">
                 @if ($breadcrumb_settings["enabled"])
@@ -25,7 +29,7 @@
             </div>
             <div class="mt-2 md:mt-4 flex flex-col lg:flex-row gap-10">
                 <div class="flex-1">
-                    <h1 class="text-48 trip-title">{{ $tripTitle }}</h1>
+                    <h1 class="text-tc_6xl trip-title">{{ $tripTitle }}</h1>
 
                     {{-- Trip Info Section --}}
 
@@ -37,6 +41,7 @@
                                 :pricing="$pricing"
                                 :currency="$currency"
                                 :highlight="$highlight"
+                                :inquiryFormInfo="$inquiryFormInfo"
                                 :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
                                 :index="1"
                             />
@@ -48,35 +53,7 @@
                     @endphp
 
                     <div
-                        x-data="{ topHeight: 0 }"
-                        x-init="function() {
-                            const updateTopHeight = () => {
-                                const stickyMenu = document.querySelector('.sticky-menu');
-                                topHeight = stickyMenu ? stickyMenu.offsetHeight : 0;
-                            };
-
-                            updateTopHeight(); 
-
-                            const observer = new MutationObserver((mutations) => {
-                                mutations.forEach((mutation) => {
-                                    if (mutation.type === 'childList' || mutation.type === 'attributes') {
-                                        updateTopHeight();
-                                    }
-                                });
-                            });
-
-                            const config = { attributes: true, childList: true, subtree: true };
-
-                            observer.observe(document.body, config);
-
-                            this.$watch('topHeight', () => {
-                                if (!document.body.contains(this.$el)) {
-                                    observer.disconnect();
-                                }
-                            });
-                            }"
-                        :class="{'mb-8 sticky pt-2  bg-[rgb(var(--white-color))] overflow-hidden scroll-mt-14 z-[9998] trip-nav': true}"
-                        :style="`top: ${topHeight}px`"
+                        class="mb-8 sticky pt-2 top-0 bg-[rgb(var(--white-color))] overflow-hidden scroll-mt-14 z-[9998] trip-nav"
                     >
                         <livewire:trip-detail-nav
                             :trip="[
@@ -118,7 +95,7 @@
                     @endif
 
                     @if ($hasIncludeExcludes)
-                        <section id="includeExclude" class="include-exclude">
+                        <section id="includeExclude" class="include-exclude lg:mb-16 mb-8 scroll-mt-16" >
                             <livewire:trip-include-exclude
                                 :includeExcludes="$includeExcludes"
                             />
@@ -175,6 +152,7 @@
                             :pricing="$pricing"
                             :currency="$currency"
                             :highlight="$highlight"
+                            :inquiryFormInfo="$inquiryFormInfo"
                             :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
                             :index="2"
                         />
@@ -187,13 +165,13 @@
         >
             <div class="flex py-4 px-5 items-center justify-between">
                 <div class="">
-                    <span class="text-sm font-semibold mb-1">
+                    <span class="text-tc_xs font-semibold mb-1">
                         From
                         <del class="text-[rgb(var(--base-color-40))]">
                             {{ $pricing["starting_price"] }}
                         </del>
                     </span>
-                    <strong class="text-xl block">
+                    <strong class="text-tc_lg block">
                         {{ $pricing["discount_price"] }}
                     </strong>
                 </div>
@@ -207,40 +185,55 @@
                 </div>
             </div>
         </div>
-        <div></div>
-    </div>
+    @if($inquiryFormInfo)    
+        <div class="fixed z-[99999] top-0 left-0 bottom-0 right-0"
+        x-transition:enter="transition ease-out duration-100"
+        x-transition:enter-start="transform opacity-0 scale-95"
+        x-transition:enter-end="transform opacity-100 scale-100"
+        x-transition:leave="transition ease-in duration-75"
+        x-transition:leave-start="transform opacity-100 scale-100"
+        x-transition:leave-end="transform opacity-0 scale-95"
+        x-cloak x-init="modal" x-show="modal">
+            <div class="flex justify-center relative z-1 items-center h-full w-full p-4">
+                <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
+                            x-on:click="modal = !modal"></div>
+
+                <div class=" w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]" >
+                    <div class="bg-white relative rounded-2xl p-8 min-h-[440px]"
+                        >
+                        <h3 class="text-tc_lg" >{{$inquiryFormInfo['title']}} </h3>
+                        <button class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]" 
+                        x-on:click="modal = !modal"  >
+                            <x-svgs.CrossSvg />
+                        </button>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-6">
+
+                        </div>
+                        
+                        {!! $inquiryFormInfo['form'] !!}
+                    </div>
+                </div>
+            </div>
+        </div>
+    @endif
+    @if ($related_trips && count($related_trips)>0)
+        <div class="container-1320 mx-auto mt-8 lg:mt-14">
+            <section id="related_trips" class="lg:mb-16 mb-8 scroll-mt-16">
+                <x-related-trips
+                    :trips="$related_trips"
+                    :seoTripSlug="$seo->trip"
+                    :seoDestinationSlug="$seo->destination"
+                    :currency="$currency"
+                    title="Related Tours"
+                />
+            </section>
+        </div>
+    @endif
+ </div>
 @endsection
 
-@if ($seo->is_trip_schema_enabled)
-    @php
-        $type = issetVal($seoMataHeaders["type"] ?? "");
-        $title = issetVal($seoMataHeaders["title"] ?? "");
-        $description = issetVal($seoMataHeaders["description"] ?? "");
-        $canonical_url = issetVal($seoMataHeaders["canonical_url"] ?? url()->current());
-    @endphp
-
-    @push("scripts")
-        <script type="application/ld+json">
-            {
-                "@context": "http://schema.org",
-                "@type": "{{ $type }}",
-                "name": "{{ $title }}",
-                "url": "{{ $canonical_url }}",
-                "description": "{{ $description }}",
-                "provider": {
-                    "@type": "Organization",
-                    "name": "{{ $title }}"
-                }
-            }
-            @if(count($faq_schemas))
-                {
-                    "@context":"https://schema.org",
-                    "@type":"FAQ",
-                    "mainEntity"@json($faq_schemas):
-                }
-            @endif
-        </script>
-    @endpush
-@endif
+@push("scripts")
+    <script src="https://www.google.com/recaptcha/api.js" defer></script>
+@endpush
 
 @vite("resources/js/multi_editor.js")

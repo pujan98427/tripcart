@@ -21,7 +21,12 @@ import { computed } from "@vue/reactivity";
 import { useRouter } from "vue-router";
 import EmptyCase from "@/components/EmptyCase.vue";
 import Api from "@/services/Api.ts";
-import { copyPost, deleteMultiplePost, deleteSinglePost, getAllPosts } from "@/services/post";
+import {
+    copyPost,
+    deleteMultiplePost,
+    deleteSinglePost,
+    getAllPosts,
+} from "@/services/post";
 import { getSeoData } from "@/services/seo";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 
@@ -59,9 +64,9 @@ const fetchPosts = async () => {
             filters.value.page = response.data.meta.current_page;
             loading.value = false;
         }
-    }catch (error) {
+    } catch (error) {
         toast.error(error.response.data.message);
-    }finally {
+    } finally {
         loading.value = false;
         if (
             posts.value.data?.length < 1 &&
@@ -77,7 +82,7 @@ const deletePost = async (slug: string): void => {
         const response = await deleteSinglePost(slug);
         toast.success("Deleted successfully");
         await fetchPosts();
-    }catch (error) {
+    } catch (error) {
         toast.error(error.response.data.message);
     }
 };
@@ -99,10 +104,12 @@ const confirmDelete = (): void => {
 
 const deleteSelected = async (): void => {
     try {
-        const response = await deleteMultiplePost({ post_slugs: checkedPosts.value})
+        const response = await deleteMultiplePost({
+            post_slugs: checkedPosts.value,
+        });
         await fetchPosts();
         toast.success("Deleted successfully");
-    }catch (e) {
+    } catch (e) {
         toast.error("Unable to delete");
     }
 };
@@ -116,7 +123,7 @@ const clonePost = async (slug): void => {
         await copyPost({ slug });
         await fetchPosts();
         toast.success("Cloned successfully");
-    }catch (e) {
+    } catch (e) {
         toast.error("Can not clone contact system admin");
     }
 };
@@ -183,275 +190,257 @@ function paginationData(pagination_param, page_no) {
 const fetchSeo = async (): void => {
     try {
         const response = await getSeoData();
-            seoData.value = response.data.data;
-    }catch (e) {
-        console.log(e.message)
+        seoData.value = response.data.data;
+    } catch (e) {
+        console.log(e.message);
     }
 };
 </script>
 <template>
+    <Heading />
+    <aside-menu />
+    <main class="pl-[298px] bg-white min-h-full overflow-hidden">
+        <section class="max-w-[1139px] p-8 bg-white mx-auto">
+            <div class="flex items-center justify-between">
+                <h2 class="text-3xl text-base-90">Posts</h2>
 
-        <Heading />
-            <aside-menu />
-            <main class="pl-[298px] bg-white min-h-full overflow-hidden">
-            <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
-                
-                    <div class="flex items-center justify-between">
-                        <h2 class="text-3xl text-base-90">Posts</h2>
+                <div class="flex justify-center items-center gap-3">
+                    <SearchField
+                        v-if="posts.data?.length >= 1"
+                        class="max-w-[320px]"
+                        v-model="filters.search_post"
+                    />
 
-                        <div class="flex justify-center items-center gap-3">
-                            <SearchField
-                                v-if="posts.data?.length >= 1 "
-                                class="max-w-[320px]"
-                                v-model="filters.search_post"
-                            />
+                    <router-link
+                        :to="{ name: 'post-create' }"
+                        class="group relative overflow-hidden rounded border font-medium transition-all text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100 hover:border-primary-100 py-[11px] gap-2 inline-flex px-6 text-sm"
+                    >
+                        <span class="inline-flex" @click="addPost">
+                            <AddSvg />
+                        </span>
+                        Add New Post
+                    </router-link>
+                </div>
+            </div>
+            <div
+                class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
+            ></div>
+            <div class="" v-if="loading">
+                <TableLoader />
+            </div>
+            <template v-else>
+                <EmptyCase
+                    v-if="posts.data?.length < 1 && !loading"
+                    :title="emptyMessage.title"
+                >
+                </EmptyCase>
+                <div
+                    class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden"
+                    v-else
+                >
+                    <table class="w-full rounded-lg">
+                        <thead class="w-full">
+                            <tr class="rounded-t-2xl bg-base-10">
+                                <th
+                                    class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
+                                >
+                                    <span class="inline-flex items-center">
+                                        <input
+                                            class="hidden select-all-checkbox"
+                                            type="checkbox"
+                                            id="checkAllPosts"
+                                            :checked="isAllChecked"
+                                            @click="checkAllPosts"
+                                            v-model="isAllSelected"
+                                        />
+                                        <label
+                                            for="checkAllPosts"
+                                            class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                        ></label>
+                                    </span>
 
-                            <router-link
-                                :to="{ name: 'post-create' }"
-                                class="group relative overflow-hidden rounded border font-medium transition-all text-white border-primary-100 bg-primary-100 hover:bg-white hover:text-primary-100 hover:border-primary-100 py-[11px] gap-2 inline-flex px-6 text-sm"
+                                    <span class="">Title </span>
+                                </th>
+                                <th
+                                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
+                                >
+                                    Status
+                                </th>
+                                <th
+                                    class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                >
+                                    Date Added
+                                </th>
+                                <th
+                                    class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-sm"
+                                >
+                                    Actions
+                                </th>
+                            </tr>
+                        </thead>
+                        <tbody class="w-full">
+                            <template
+                                v-for="(post, index) in posts.data"
+                                :key="index"
                             >
-                                <span class="inline-flex" @click="addPost">
-                                    <AddSvg />
-                                </span>
-                                Add New Post
-                            </router-link>
-                        </div>
-                    </div>
-                    <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>
-                    <div class="mt-8" v-if="loading">
-                        <TableLoader />
-                    </div>
-                    <template v-else>
-                        <EmptyCase
-                            v-if="posts.data?.length < 1 && !loading"
-                            :title="emptyMessage.title"
-                        >
-                        </EmptyCase>
-                        <div
-                            class="text-left bg-white border border-base-20 rounded-lg small-v-scroll max-[1366px]:overflow-x-auto max-[1366px]:overflow-y-hidden"
-                            v-else
-                        >
-                            <table class="w-full rounded-lg">
-                                <thead class="w-full">
-                                    <tr class="rounded-t-2xl bg-base-10">
-                                        <th
-                                            class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
+                                <tr
+                                    class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
+                                >
+                                    <td
+                                        class="px-6 py-4 tablet-md:min-w-[300px] tablet-md:max-w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
+                                    >
+                                        <span
+                                            class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
                                         >
                                             <span
                                                 class="inline-flex items-center"
                                             >
                                                 <input
-                                                    class="hidden select-all-checkbox"
+                                                    class="hidden simple-checkbox"
                                                     type="checkbox"
-                                                    id="checkAllPosts"
-                                                    :checked="isAllChecked"
-                                                    @click="checkAllPosts"
-                                                    v-model="isAllSelected"
+                                                    :id="post.slug"
+                                                    :value="post.slug"
+                                                    v-model="checkedPosts"
                                                 />
                                                 <label
-                                                    for="checkAllPosts"
+                                                    :for="post.slug"
                                                     class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
                                                 ></label>
                                             </span>
+                                        </span>
+
+                                        <span class="inline-block pl-8">
+                                            <router-link
+                                                :to="{
+                                                    name: 'update-post',
+                                                    params: {
+                                                        slug: post.slug,
+                                                    },
+                                                }"
+                                                class="hover:text-primary-100 cursor-pointer"
+                                            >
+                                                {{ post.title }}
+                                            </router-link>
+                                        </span>
+                                    </td>
+
+                                    <td class="px-6 py-4">
+                                        <span
+                                            v-if="post.published"
+                                            class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"
+                                            >Published</span
+                                        >
+                                        <span
+                                            v-else
+                                            class="inline-block text-xs text-[#F79009] font-medium px-3 py-0.5 rounded-2xl capitalize bg-[#FFF6EB]"
+                                            >Draft</span
+                                        >
+                                    </td>
+                                    <td class="px-6 py-4 text-sm">
+                                        <span class="whitespace-nowrap">
+                                            {{ post.created_at }}
+                                        </span>
+                                    </td>
+
+                                    <td
+                                        class="px-6 py-4 text-center whitespace-nowrap"
+                                    >
+                                        <span class="space-x-4">
+                                            <a
+                                                :href="`${authStore.user.agency_domain}/${post.slug}/`"
+                                                target="_blank"
+                                                class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
+                                            >
+                                                <PreviewSvg />
+                                                <span
+                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                >
+                                                    <span
+                                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                    ></span>
+                                                    Preview
+                                                </span>
+                                            </a>
+                                            <router-link
+                                                :to="{
+                                                    name: 'update-post',
+                                                    params: {
+                                                        slug: post.slug,
+                                                    },
+                                                }"
+                                                class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
+                                            >
+                                                <EditSvg />
+                                                <span
+                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                >
+                                                    <span
+                                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                    ></span>
+                                                    Edit
+                                                </span>
+                                            </router-link>
+                                            <span
+                                                class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
+                                                @click="clonePost(post.slug)"
+                                            >
+                                                <CopySvg />
+                                                <span
+                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                >
+                                                    <span
+                                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                    ></span>
+                                                    Duplicate
+                                                </span>
+                                            </span>
 
                                             <span
-                                                class=""
-                                                >Title
-                                              
+                                                class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                                @click="
+                                                    toggleDeleteModal(post.slug)
+                                                "
+                                            >
+                                                <DeleteSvg />
+                                                <span
+                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                >
+                                                    <span
+                                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                    ></span>
+                                                    Delete
+                                                </span>
                                             </span>
-                                        </th>
-                                        <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
-                                        >
-                                            Status
-                                        </th>
-                                        <th
-                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
-                                        >
-                                            Date Added
-                                        </th>
-                                        <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-center font-medium text-sm"
-                                        >
-                                            Actions
-                                        </th>
-                                    </tr>
-                                </thead>
-                                <tbody class="w-full">
-                                    <template
-                                        v-for="(post, index) in posts.data"
-                                        :key="index"
-                                    >
-                                        <tr
-                                            class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
-                                        >
-                                            <td
-                                                class="px-6 py-4 tablet-md:min-w-[300px] tablet-md:max-w-[400px]  relative font-medium text-sm text-base-100 text-left align-middle"
-                                            >
-                                                <span
-                                                    class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
-                                                >
-                                                    <span
-                                                        class="inline-flex items-center"
-                                                    >
-                                                        <input
-                                                            class="hidden simple-checkbox"
-                                                            type="checkbox"
-                                                            :id="post.slug"
-                                                            :value="post.slug"
-                                                            v-model="
-                                                                checkedPosts
-                                                            "
-                                                        />
-                                                        <label
-                                                            :for="post.slug"
-                                                            class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
-                                                        ></label>
-                                                    </span>
-                                                </span>
+                                        </span>
+                                    </td>
+                                </tr>
+                            </template>
+                        </tbody>
+                        <DeleteModal
+                            v-if="showDeleteModal"
+                            @confirmDelete="confirmDelete"
+                            @cancelDelete="cancelDelete"
+                        />
 
-                                                <span
-                                                    class="inline-block  pl-8"
-                                                >
-                                                    <router-link
-                                                        :to="{
-                                                            name: 'update-post',
-                                                            params: {
-                                                                slug: post.slug,
-                                                            },
-                                                        }"
-                                                        class=" hover:text-primary-100 cursor-pointer"
-                                                    >
-                                                        {{ post.title }}
-                                                    </router-link>
-                                                </span>
-                                            </td>
-
-                                            <td class="px-6 py-4">
-                                                <span
-                                                    v-if="post.published"
-                                                    class="inline-block text-xs font-medium px-3 py-0.5 rounded-2xl capitalize text-alert-green bg-[#E6F5EE]"
-                                                    >Published</span
-                                                >
-                                                <span
-                                                    v-else
-                                                    class="inline-block text-xs text-[#F79009] font-medium px-3 py-0.5 rounded-2xl capitalize bg-[#FFF6EB]"
-                                                    >Draft</span
-                                                >
-                                            </td>
-                                            <td class="px-6 py-4 text-sm">
-                                                <span class="whitespace-nowrap">
-                                                    {{ post.created_at }}
-                                                </span>
-                                            </td>
-
-                                            <td
-                                                class="px-6 py-4 text-center whitespace-nowrap"
-                                            >
-                                                <span class="space-x-4">
-                                                    <a
-                                                        :href="`${authStore.user.agency_domain}/${post.slug}/`"
-                                                        target="_blank"
-                                                        class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                                    >
-                                                        <PreviewSvg />
-                                                        <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                        >
-                                                            <span
-                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                            ></span>
-                                                            Preview
-                                                        </span>
-                                                    </a>
-                                                    <router-link
-                                                        :to="{
-                                                            name: 'update-post',
-                                                            params: {
-                                                                slug: post.slug,
-                                                            },
-                                                        }"
-                                                        class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                                    >
-                                                        <EditSvg />
-                                                        <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                        >
-                                                            <span
-                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                            ></span>
-                                                            Edit
-                                                        </span>
-                                                    </router-link>
-                                                    <span
-                                                        class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                                        @click="
-                                                            clonePost(post.slug)
-                                                        "
-                                                    >
-                                                        <CopySvg />
-                                                        <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                        >
-                                                            <span
-                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                            ></span>
-                                                            Duplicate
-                                                        </span>
-                                                    </span>
-
-                                                    <span
-                                                        class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
-                                                        @click="
-                                                            toggleDeleteModal(
-                                                                post.slug,
-                                                            )
-                                                        "
-                                                    >
-                                                        <DeleteSvg />
-                                                        <span
-                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                        >
-                                                            <span
-                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                            ></span>
-                                                            Delete
-                                                        </span>
-                                                    </span>
-                                                </span>
-                                            </td>
-                                        </tr>
-                                    </template>
-                                </tbody>
-                                <DeleteModal
-                                    v-if="showDeleteModal"
-                                    @confirmDelete="confirmDelete"
-                                    @cancelDelete="cancelDelete"
-                                />
-
-                                <MultiDelete
-                                    v-if="checkedPosts.length > 0"
-                                    :imageIds="checkedPosts"
-                                    @deleteClicked="toggleDeleteModal"
-                                    @deleteCancelled="cancelDeleteSelected"
-                                ></MultiDelete>
-                            </table>
-                        </div>
-                    </template>
-                    <div class="mt-8">
-                        <Pagination
-                            v-if="
-                                posts.meta && posts.meta.total > filters.perPage
-                            "
-                            :meta="posts.meta"
-                            :class="'pb-0'"
-                            :links="posts.links"
-                            @buttonClicked="paginationData"
-                        ></Pagination>
-                    </div>
-              
-            </section>
-        </main>
-
+                        <MultiDelete
+                            v-if="checkedPosts.length > 0"
+                            :imageIds="checkedPosts"
+                            @deleteClicked="toggleDeleteModal"
+                            @deleteCancelled="cancelDeleteSelected"
+                        ></MultiDelete>
+                    </table>
+                </div>
+            </template>
+            <div class="mt-8">
+                <Pagination
+                    v-if="posts.meta && posts.meta.total > filters.perPage"
+                    :meta="posts.meta"
+                    :class="'pb-0'"
+                    :links="posts.links"
+                    @buttonClicked="paginationData"
+                ></Pagination>
+            </div>
+        </section>
+    </main>
 </template>
 <style lang="scss" scoped></style>

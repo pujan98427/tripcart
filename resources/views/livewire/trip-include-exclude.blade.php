@@ -1,13 +1,14 @@
 <style>
     :is(.trip-exclude, .trip-includes) :is(ol,ul){
         list-style: none;
+        padding:0; 
     }
     :is(.trip-exclude, .trip-includes) :is(ol,ul) li{
-
         position: relative;
-        margin-bottom: 6px;
-        padding:10px 0 10px 34px;
-        border-top:1px solid #EFF1F5;
+        padding:0 0 0 34px;
+     }
+    :is(.trip-exclude, .trip-includes) :is(ol,ul) li:not(:last-child){
+        margin-bottom: 16px;
      }
      .trip-includes :is(ol,ul) li::before{
         background-color: #58C27D;
@@ -26,16 +27,13 @@
         height: 20px;
         content: '';
         position: absolute;
-        top:16px;
+        top:4px;
         left: 0;
 
     }
     @media(min-width:767px){
         :is(.trip-exclude, .trip-includes)  :is(ol,ul) li{
-            padding:16px 0 16px 34px;
-        }
-        :is(.trip-exclude, .trip-includes)  :is(ol,ul) li::before{
-            top:20px;
+            padding:0 0 0 34px;
         }
     }
 </style>
@@ -43,9 +41,9 @@
     <div class="space-y-8">
         @if($showInclude)
             <div class="">
-                <h2 class="text-5xl include-title ">{{$includeExcludes['includes_title']}}</h2>
+                <h2 class="text-tc_4xl include-title ">{{$includeExcludes['includes_title']}}</h2>
 
-                <div class="mt-8 trip-includes ">
+                <div class="mt-6 md:mt-8 trip-includes ">
         {{--        <x-editor-description :content="$includeExcludes['includes_list']" />--}}
                     <div id="editorJsIncludes"></div>
                     <textarea type="hidden" id="blocksIncludes" class="hidden" name="blocks"
@@ -56,7 +54,7 @@
         @if($showExclude)
             <div class="">
                 <h2 class="text-4xl exclude-title">{{$includeExcludes['excludes_title']}}</h2>
-                <div class="mt-8 trip-exclude">
+                <div class="mt-6 md:mt-8 trip-exclude">
         {{--            <x-editor-description :content="$includeExcludes['excludes_list']" />--}}
                     <div id="editorJsExcludes"></div>
                     <textarea type="hidden" id="blocksExcludes" class="hidden" name="blocks"

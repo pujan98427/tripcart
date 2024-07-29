@@ -2,6 +2,7 @@
 import Button from "@/components/Button.vue";
 import DifficultyCreateModal from "@/components/Difficulty/CreateModal.vue";
 import Editor from "@/components/Editor.vue";
+import {getAllTools} from "@/editorjs/editorTools.ts"
 import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
 import SelectField from "@/components/SelectField.vue";
@@ -20,16 +21,16 @@ import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { useDebounceFn } from "@vueuse/core";
 import { storeToRefs } from "pinia";
-import { onMounted, onUnmounted, ref, watch, watchEffect, reactive } from "vue";
+import { onMounted, onUnmounted, ref, watch, watchEffect, reactive, computed } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useEventBus } from '@/eventBus';
 import {
-    checkTripExists, createTripActivity,
-    getDuration,
-    getParentChildDestination, getParentDestination,
-    getTripActivities,
-    getTripBySlug,
-    getTripDifficulties, saveDefaultTrip, saveDestination, updateTripData
+  checkTripExists, createTripActivity, generateTripSlug,
+  getDuration,
+  getParentChildDestination, getParentDestination,
+  getTripActivities,
+  getTripBySlug,
+  getTripDifficulties, saveDefaultTrip, saveDestination, updateTripData
 } from "@/services/trip";
 import { getSeoData } from "@/services/seo";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
@@ -364,9 +365,10 @@ function generateSlug(name: string): string {
 }
 
 const debouncedSlugGenerator = useDebounceFn(
-    () => {
+    async() => {
         if (tripStore.isInitialTrip) {
-            generalTrip.value.slug = generateSlug(generalTrip.value.name);
+            const resp = await generateTripSlug(generalTrip.value.name);
+            generalTrip.value.slug = resp.data.slug;
         }
         destinationFormData.value.slug = generateSlug(destinationFormData.value.name);
         activityFormData.value.slug = generateSlug(activityFormData.value.name);
@@ -394,10 +396,10 @@ const debounceCheckSlugAvailability = useDebounceFn(
     { maxWait: 1000 },
 );
 
-watch(() => generalTrip.value.slug, debounceCheckSlugAvailability);
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
 watch(() => destinationFormData.value.name, debouncedSlugGenerator);
 watch(() => activityFormData.value.name, debouncedSlugGenerator);
+watch(() => generalTrip.value.slug, debounceCheckSlugAvailability);
 
 /**
  * Trip image handling
@@ -564,6 +566,8 @@ function updateAgeRange(count: string, index: number): void {
         generalTrip.value.age_range[index] = newValue;
     }
 }
+
+const selectedEditorTools = getAllTools();
 </script>
 
 <template>
@@ -866,7 +870,7 @@ function updateAgeRange(count: string, index: number): void {
                             <v-select
                                 v-model="generalTrip.activities"
                                 :options="activitiesData"
-                                class="w-full text-[12px] "
+                                class="w-full text-[12px] font-medium"
                                 clearable
                                 multiple
                                 placeholder="Select Trip Activities"
@@ -1035,6 +1039,8 @@ function updateAgeRange(count: string, index: number): void {
                 :note="generalTrip.description"
                 class=""
                 @save-note="saveNote"
+                :tools="selectedEditorTools"
+                :galleryImageTool="true"
             />
         </div>
         <ValidationError :errors="validationErrors.description" />

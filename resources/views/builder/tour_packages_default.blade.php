@@ -21,12 +21,12 @@
             class=" "
         >
             @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
-                <h2 class="text-center section-title text-6xl">
+                <h2 class="text-center section-title text-tc_5xl">
                     {{ $layout_settings[0]->value }}
                 </h2>
             @endif
             @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-                <p class="mt-2 md:mt-4 section-description text-center lg:text-xl font-medium">
+                <p class="mt-2 md:mt-4 lg:text-tc_lg section-description text-center  font-medium">
                     {{ $layout_settings[1]->value }}
                 </p>
             @endif
@@ -72,7 +72,7 @@
                                     :showMore="false"
                                     :key="'destinations-' . $trip->destinations" />
                             </div>
-                            <h3 class="text-xl mt-2 tour-title">
+                            <h3 class="text-tc_lg mt-2 tour-title">
                                 <a class="hover:text-[rgba(var(--primary-color-100),1)]" aria-label="link" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}">{{ $trip->name }}</a>
                             </h3>
                             <div class="border-t separator border-[rgba(var(--base-color-20),1)] my-4"></div>
@@ -101,10 +101,10 @@
                                                 </span>
                                                 <span>
                                                     @if ($trip->defaultPrice !== null)
-                                                        <del class="text-alert-red block crossed-price">{{ $currency }}{{ $trip->defaultPrice->crossed_price }}</del>
+                                                        <del class="text-tc_xs text-alert-red block crossed-price">{{ $currency }}{{ $trip->defaultPrice->crossed_price }}</del>
                                                     @endif
                                                     @if ($trip->defaultPrice !== null)
-                                                        <strong class="text-2xl block selling-price">{{ $currency }}{{ $trip->defaultPrice->selling_price }}</strong>
+                                                        <strong class="text-tc_xl block selling-price">{{ $currency }}{{ $trip->defaultPrice->selling_price }}</strong>
                                                     @endif
                                                 </span>
                                             </span>
@@ -113,7 +113,7 @@
                                     @if ($trip->duration_value_day)
                                         <li class="inline-flex items-center flex-nowrap">
                                             <span
-                                                class="inline-flex items-center gap-2 text-lg"
+                                                class="inline-flex items-center gap-2  "
                                             >
                                                 <span class="icon">
                                                     <svg
@@ -133,7 +133,7 @@
                                                 </span>
                                                 <span class="duration">
                                                     <span
-                                                        class="text-[rgba(var(--base-color-50),1)] text-xs block"
+                                                        class="text-[rgba(var(--base-color-50),1)] text-tc_xs block"
                                                     >
                                                         Duration
                                                     </span>
@@ -145,7 +145,7 @@
                                     @if ($trip->difficultyLevel)
                                         <li class="inline-flex items-center flex-nowrap">
                                             <span
-                                                class="inline-flex items-center gap-2 text-lg"
+                                                class="inline-flex items-center gap-2  "
                                             >
                                                 <span class="icon">
                                                     <svg
@@ -165,7 +165,7 @@
                                                 </span>
                                                 <span class="difficulty-level">
                                                     <span
-                                                        class="text-[rgba(var(--base-color-50),1)] text-xs block"
+                                                        class="text-[rgba(var(--base-color-50),1)] text-tc_xs block"
                                                     >
                                                         Grade
                                                     </span>

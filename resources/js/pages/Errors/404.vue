@@ -5,10 +5,10 @@
                 <img src="/images/404.png" alt="" />
             </figure>
             <span class="text-primary-500 font-semibold">404 error</span>
-            <h1 class="text-60 letter-spacing tracking-tight">
+            <h1 class="text-48 letter-spacing tracking-tight">
                 Page Not Found
             </h1>
-            <p class="text-base-400 font-medium max-w-[502px] mx-auto">
+            <p class="text-base-400 font-medium max-w-[502px] mx-auto mt-4">
                 Sorry, the page you are looking for doesn't exist or has been
                 moved. Try searching our site:
             </p>

@@ -10,7 +10,9 @@ use App\Models\BlogPage;
 use App\Models\CustomTripInfo;
 use App\Models\Trip;
 use App\Models\TripHighlight;
+use App\Models\TripInquiryForm;
 use App\Models\UserTripInfo;
+use App\Services\Form\CustomFormService;
 use App\Traits\AgencyHomePage;
 use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Cache;
@@ -19,13 +21,13 @@ class TripFrontController extends Controller
 {
     use AgencyHomePage;
 
+    public function __construct(private readonly CustomFormService $formService)
+    {
+
+    }
     public function tripDetail(Request $request, $slug)
     {
         $trip_url = explode('/', $request->path())[0];
-        if (BlogPage::whereSlug($slug)->where('agency_id', agency('id'))->first()) {
-            return app(PageController::class)->show($slug);
-//            return redirect()->action([PageController::class, "show"], ["slug" => $slug, "account" => $domain]);
-        }
 
         $agency = Agency::with([
             "defaultOfManyMenu" => fn($q) => $q->with([
@@ -99,6 +101,7 @@ class TripFrontController extends Controller
                 $savedInfos = UserTripInfo::with("infoable")->where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
                     return [
                         'name'        => $item->infoable->name,
+                        'slug'        => $item->infoable->slug,
                         'placeholder' => $item->infoable->placeholder,
                         'type'        => $item->infoable->type,
                         'tooltip'     => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
@@ -111,6 +114,7 @@ class TripFrontController extends Controller
                     $savedInfos = CustomTripInfo::where('agency_id', $agency->id)->whereStatus(true)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
                         return [
                             'name'        => $item->name,
+                            'slug'        => $item->slug,
                             'placeholder' => $item->placeholder,
                             'type'        => $item->type,
                             'tooltip'     => $item->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
@@ -120,8 +124,30 @@ class TripFrontController extends Controller
                         ];
                     });
                 }
+                $related_trips = Trip::query()
+                    ->with(['destinations', 'defaultImage','defaultPrice','difficultyLevel'])
+                    ->where([
+                        'initial_factory' => false,
+                        'is_active' => true,
+                        'agency_id' => $agency->id,
+                    ])
+                    ->whereHas('destinations', function ($query) use ($trip) {
+                        $query->whereIn('trip_destinations.id', $trip['destinations']->pluck('id'));
+                    })
+                    ->whereNotIn('id', [$trip->id])
+                    ->limit(3)
+                    ->orderBy('created_at', 'desc')
+                    ->get();
                 $trip = (new TripResource($trip))->resolve();
+                $inquiryFormInfo = [];
+                if ($inquiryForm = TripInquiryForm::filterByAgency()->first()) {
+                    $customForm = $this->formService->showClient($inquiryForm->custom_form_id);
+                    if ($customForm) {
+                        $inquiryFormInfo = $customForm;
+                    }
 
+                    $inquiryFormInfo['button_label'] = optional($inquiryForm)->button_label;
+                }
                 return view('frontend.trip_detail', [
                     'seo'                    => $seo,
                     'faq_schemas'            => $faq_schemas,
@@ -149,7 +175,9 @@ class TripFrontController extends Controller
                     'currency'               => $currency,
                     'highlight'              => $highlight,
                     'navigations'            => $agency->navigationMenuProvider(),
-                    "seoMataHeaders"         => $seoMataHeaders
+                    "seoMataHeaders"         => $seoMataHeaders,
+                    "inquiryFormInfo"         => $inquiryFormInfo,
+                    "related_trips"         => $related_trips,
                 ]);
             } else {
                 abort(404);

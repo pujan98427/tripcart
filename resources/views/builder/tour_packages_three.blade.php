@@ -16,12 +16,12 @@
         class=" bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-6 md:py-24 relative"
     >
         @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
-            <h2 class="text-center text-6xl section-title">
+            <h2 class="text-center text-tc_5xl section-title">
                 {{ $layout_settings[0]->value }}
             </h2>
         @endif
         @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-            <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description">
+            <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description">
                 {{ $layout_settings[1]->value }}
             </p>
         @endif
@@ -72,7 +72,7 @@
                             :showMore="false"
                             :key="'destinations-' . $trip->destinations" />
                     </div>
-                    <h3 class="text-xl mt-2 tour-title">
+                    <h3 class="text-tc_lg mt-2 tour-title">
                         <a class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
                             >{{ $trip->name }}</a
                         >
@@ -82,7 +82,7 @@
                             class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
                         >
                             @if ($trip->duration_value_day)
-                                <li class="inline-flex items-center flex-nowrap">
+                                <li class="inline-flex text-tc_sm items-center flex-nowrap">
                                     <span class="inline-flex items-center gap-2 duration">
                                         <span class="icon"
                                             ><svg
@@ -116,8 +116,8 @@
                                     </span>
                                 </li>
                             @endif
-                            @if($trip->defaultPrice)
-                                <li class="inline-flex items-center flex-nowrap">
+                            @if($trip->defaultPrice && $trip->defaultPrice->max_pax)
+                                <li class="inline-flex text-tc_sm items-center flex-nowrap">
                                     <span class="inline-flex items-center gap-2 total-pax">
                                         <span class="icon">
                                             <svg
@@ -142,7 +142,7 @@
                                 </li>
                             @endif
                             @if ($trip->difficultyLevel)
-                                <li class="inline-flex items-center flex-nowrap">
+                                <li class="inline-flex text-tc_sm items-center flex-nowrap">
                                     <span class="inline-flex items-center gap-2 difficulty-level">
                                         <span class="icon">
                                             <svg
@@ -160,7 +160,7 @@
                                                     stroke-width="1.67"
                                                 />
                                             </svg> </span
-                                        >Medium
+                                        >{{ $trip->difficultyLevel->title }}
                                     </span>
                                 </li>
                             @endif
@@ -170,10 +170,10 @@
                     <div class="flex items-center justify-between gap-4">
                         <span class="inline-flex items-start gap-2">
                             @if ($trip->defaultPrice !== null)
-                                <del class="text-alert-red crossed-price"> {{ $currency }}{{ $trip->defaultPrice->crossed_price }}</del>
+                                <del class="text-tc_sm text-alert-red crossed-price"> {{ $currency }}{{ $trip->defaultPrice->crossed_price }}</del>
                             @endif
                             @if ($trip->defaultPrice !== null)
-                                <strong class="text-5xl selling-price">{{ $currency }}{{ $trip->defaultPrice->selling_price }}</strong>
+                                <strong class="text-tc_4xl selling-price">{{ $currency }}{{ $trip->defaultPrice->selling_price }}</strong>
                             @endif
                         </span>
                         <x-button link="true" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"  class="inline-block px-6 py-3.5 text-center tour-btn">

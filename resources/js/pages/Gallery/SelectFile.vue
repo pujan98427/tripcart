@@ -131,6 +131,7 @@ function checkSelected(id: number) {
         leave-to-class="transform opacity-0 scale-95">
         <Modal
             v-if="imageModal"
+            class="image-selector-modal"
             :title="props.title"
             :max-width="'max-w-screen relative bg-white rounded-2xl'"
             :max-height="'!static pb-24'"

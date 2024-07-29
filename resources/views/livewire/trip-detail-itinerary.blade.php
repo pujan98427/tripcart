@@ -1,8 +1,8 @@
 <div>
     <div class="flex items-center justify-between mb-10">
-        <h2 class="text-5xl itinerary-title ">{{ $tripItineraryTitle }}</h2>
+        <h2 class="text-tc_4xl itinerary-title ">{{ $tripItineraryTitle }}</h2>
         <div class="flex items-center gap-2 itinerary-btn" x-data="{enable_switch: false}">
-            <span class="[rgb(var(--base-color-80))] expand-btn text-sm font-medium whitespace-nowrap">Expand all</span>
+            <span class="[rgb(var(--base-color-80))] expand-btn text-tc_xs font-medium whitespace-nowrap">Expand all</span>
             <button type="button"
                     @click="enable_switch = !enable_switch; $dispatch('state-show-all-itineraries', enable_switch)"
                     class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none  "

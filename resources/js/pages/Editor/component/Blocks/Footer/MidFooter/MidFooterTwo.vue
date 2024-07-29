@@ -66,6 +66,8 @@ const styles = reactive<Styles>({
 
 watch( props, () => {
     styles.footerMenuFontSize = props.style_settings && props.style_settings[2] && props.style_settings[2].options?props.style_settings[2].options['menu'].value+'px':'16px';
+    styles.backgroundColor = props.style_settings && props.style_settings[0] && props.style_settings[0].value ? hexToRgb(props.style_settings[0].value) : "rgb(16,31,55)";
+    styles.textColor = props.style_settings && props.style_settings[1] && props.style_settings[1].value ? hexToRgb(props.style_settings[1].value) : "rgb(255,255,255)";
 });
 </script>
 <template>
@@ -84,7 +86,7 @@ watch( props, () => {
             <div class="container-1320 mx-auto">
                 <div class="text-center ">
                             
-                            <label for="" class="text-2xl font-semibold" v-if="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]">{{ props.layout_settings[11].fields[0].value?props.layout_settings[11].fields[0].value+':':null }}</label>
+                            <label for="" class="text-tc_xl font-semibold" v-if="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]">{{ props.layout_settings[11].fields[0].value?props.layout_settings[11].fields[0].value+':':null }}</label>
                             <Recommendations 
                                 :recommendations="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1]?props.layout_settings[11].fields[1].features:null"
                                 :imageSize="'basis-[130px] mt-10'"
@@ -113,8 +115,15 @@ watch( props, () => {
                                         :src="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value ?props.layout_settings[1].options.image.value.path:null"
                                     />
                                 </a>
-                                <!-- import image from header -->
-                                <!-- <img src="/images/TravelSassLogoPng.png" alt="" srcset="" v-else-if=""/> -->
+                                <template v-else>
+                                    <a href="#" class="inline-block no-underline max-w-[var(--logoMaxWidth)]" v-if="builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[0] && builderStore.userBlockLayouts[0].layout_settings[0].options && builderStore.userBlockLayouts[0].layout_settings[0].options.image && builderStore.userBlockLayouts[0].layout_settings[0].options.image.value">
+                                        <img
+                                            alt=" Logo"
+                                            class="mx-auto "
+                                            :src="builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[0] && builderStore.userBlockLayouts[0].layout_settings[0].options && builderStore.userBlockLayouts[0].layout_settings[0].options.image && builderStore.userBlockLayouts[0].layout_settings[0].options.image.value ?builderStore.userBlockLayouts[0].layout_settings[0].options.image.value.path:null"
+                                        />
+                                    </a>
+                                </template>
                             </figure>
                             <p class="mt-2 logo-description" v-if="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value">{{ props.layout_settings[3].value }}</p>
 
@@ -122,7 +131,7 @@ watch( props, () => {
 
                         <div class="space-y-5" v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].features && props.layout_settings[4].features.length >0">
                             <div
-                                class="flex items-center gap-2  text-[rgb(var(--footerTextColor))]"
+                                class="flex items-center gap-2 text-tc_sm text-[rgb(var(--footerTextColor))]"
                                 v-for="(field, contactindex) in props.layout_settings[4].features" :key="contactindex"
                             >
                                 <span
@@ -166,16 +175,16 @@ watch( props, () => {
                         <!-- //recommended -->
                         <div class="flex items-center flex-wrap  gap-6 tablet-md:flex-1 ">
                             
-                            <div for="" class="text-xl  shrink-0" v-if="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]">{{ props.layout_settings[10].fields[0].value?props.layout_settings[10].fields[0].value+':':null }}</div>
+                            <div for="" class="text-tc_lg  shrink-0" v-if="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]">{{ props.layout_settings[10].fields[0].value?props.layout_settings[10].fields[0].value+':':null }}</div>
                             <Affiliations
                                :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"
                                 class="flex-1"
-                                :imageSize="'max-w-[28px]'"
+                                :imageSize="'max-w-[110px]'"
                                 />
                         </div>
                         <!-- follows: -->
                         <div class="flex items-center flex-wrap tablet-md:flex-nowrap gap-6 tablet-md:justify-end tablet-md:flex-1" v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[0] && props.layout_settings[9].fields[0].value==true">
-                            <div for="" class="text-xl shrink-0 " v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1]">{{ props.layout_settings[9].fields[1].value?props.layout_settings[9].fields[1].value+':':null }}</div>
+                            <div for="" class="text-tc_lg shrink-0 " v-if="props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1]">{{ props.layout_settings[9].fields[1].value?props.layout_settings[9].fields[1].value+':':null }}</div>
                             <FollowUs
                                 :social_icons="(builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].value)?builderStore.userBlockLayouts[0].layout_settings[10].value:null" 
                                 :urls="(builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].url)?builderStore.userBlockLayouts[0].layout_settings[10].url:null"

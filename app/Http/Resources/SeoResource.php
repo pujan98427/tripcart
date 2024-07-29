@@ -26,9 +26,6 @@ class SeoResource extends JsonResource
             'is_breadcrumb_enabled'  => $this->is_breadcrumb_enabled ? true : false,
             'breadcrumb_separator'   => $this->breadcrumb_separator,
             'homepage_label'         => $this->homepage_label,
-            'is_trip_schema_enabled' => $this->is_trip_schema_enabled ? true : false,
-            'is_post_schema_enabled' => $this->is_post_schema_enabled ? true : false,
-            'is_faq_schema_enabled'  => $this->is_faq_schema_enabled ? true : false,
         ];
 
 
@@ -41,8 +38,8 @@ class SeoResource extends JsonResource
                 ->first();
 
             $data['detail_title']       = $seoDetail->title ?? null;
-            $data['detail_description'] = $seoDetail->description ?? null;
-//            $data['detail_description'] = json_decode($seoDetail->description ?? null, true);
+//            $data['detail_description'] = $seoDetail->description ?? null;
+            $data['detail_description'] = json_decode($seoDetail->description ?? null, true);
         }
 
         return $data;

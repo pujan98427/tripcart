@@ -340,4 +340,14 @@ class TripController extends Controller
         $currency = auth()->user()->agency->currency;
         return ['trips' => TripPageBuilderResource::collection($trips), 'currency' => $currency];
     }
+
+    public function generateSlug(Request $request)
+    {
+        $slug = Str::slug($request->title, '-');
+        $slugCount = Trip::query()
+            ->whereAgencyId(userAgency('id'))
+            ->where('slug', '=', $slug)
+            ->count();
+        return response()->json(['slug' => $slugCount ? "{$slug}-{$slugCount}" : $slug]);
+    }
 }

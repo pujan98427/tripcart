@@ -107,6 +107,20 @@ class UserPageBlockService
                 $block                = $block_layout ? $block_layout->block : null;
                 $layout_settings      = $block->layout_settings ? json_decode($block->layout_settings) : null;
                 $style_settings       = $block->style_settings ? json_decode($block->style_settings) : null;
+                if ($block->identifier==='header') {
+                    $layout_settings[2]->value = $agency->title;
+                }
+                if ($block->identifier === 'mid_footer') {
+                    $layout_settings[4]->features[2][1]->value = ($agency->address1?$agency->address1:'')
+                                        .($agency->address2?', '.$agency->address2:'')
+                                        .($agency->city?', '.$agency->city:'')
+                                        .($agency->state?', '.$agency->state:'')
+                                        .($agency->zipcode?', '.$agency->zipcode:'')
+                                        .($agency->countryDetails?', '.$agency->countryDetails->name:'');
+                }
+                if ($block->identifier === 'footer') {
+                    $layout_settings[0]->value = "Copyright © ".$agency->created_at->format('Y')."-{current_year}";
+                }
                 $userPageBlocksData[] = [
                     'user_id'         => $userId,
                     'page_id'         => $page->id,

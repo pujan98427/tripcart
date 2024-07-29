@@ -1,61 +1,61 @@
 <div class="{{ $type == 'desktop' ? 'flex-[0_0_380px]  sticky top-8 hidden lg:block' : '' }}">
     <div class="bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
         <div class="flex gap-4">
-            <figure class="max-w-[120px]">
+            <figure class="w-[100px] h-[100px]">
                 @if ($trip->defaultImage)
-                    <img class="rounded-2xl "
+                    <img class="rounded-2xl w-full h-full object-cover"
                         src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
-                        height="100" width="120" alt="{{ $trip->defaultImage->image->title }}">
+                        height="100px" width="100px" alt="{{ $trip->defaultImage->image->title }}">
                 @else
-                    <img class="rounded-2xl " src="https://placehold.co/120x100" alt="">
+                <div class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] w-[120px] h-[120px]  fallback-avatar"></div>
                 @endif
             </figure>
-            <h3 class="">{{ $trip->name }}</h3>
+            <h3 class="flex-1 text-tc_sm">{{ $trip->name }}</h3>
         </div>
         <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div>
         <div class="space-y-4">
 
-            <div class="flex items-center gap-4 lg:gap-12">
-                <label class="max-w-[128px] w-full" for="">Duration:</label>
+            <div class="flex items-center gap-4 text-tc_sm lg:gap-12">
+                <label class="max-w-[130px]  w-full" for="">Duration:</label>
                 @if (strtolower($trip->duration_type) === 'day')
-                    <span class="flex-1 font-semibold">{{ $trip->duration_value_day }}
+                    <span class="flex-1  font-semibold">{{ $trip->duration_value_day }}
                         {{ str($trip->duration_type)->plural($trip->duration_value_day) }}</span>
                 @endif
                 @if (strtolower($trip->duration_type) === 'hour')
-                    <span class="flex-1 font-semibold">{{ $trip->duration_value_day }}
+                    <span class="flex-1  font-semibold">{{ $trip->duration_value_day }}
                         {{ str($trip->duration_type)->plural($trip->duration_value_day) }}</span>
                 @endif
             </div>
 
 
-            <div class="flex items-center gap-4 lg:gap-12">
-                <label class="max-w-[128px] w-full" for="">Starts on:</label>
+            <div class="flex items-center text-tc_sm gap-4 lg:gap-12">
+                <label class="max-w-[130px]  w-full" for="">Starts on:</label>
                 <span class="flex-1 font-semibold">{{ $tripDates['start'] }}</span>
             </div>
 
 
-            <div class="flex items-center gap-4 lg:gap-12">
-                <label class="max-w-[128px] w-full" for="">Ends on:</label>
+            <div class="flex items-center gap-4 text-tc_sm lg:gap-12">
+                <label class="max-w-[130px] w-full" for="">Ends on:</label>
                 <span class="flex-1 font-semibold">{{ $tripDates['end'] }}</span>
             </div>
 
 
-            <div class="flex items-center gap-4 lg:gap-12">
-                <label class="max-w-[128px] w-full" for="">No. of Travellers:</label>
+            <div class="flex items-center gap-4 text-tc_sm lg:gap-12">
+                <label class="max-w-[130px] w-full" for="">No. of Travellers:</label>
                 <span class="flex-1 font-semibold">{{ $this->totalTraveller }}</span>
             </div>
 
         </div>
         <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div>
         <div class="space-y-4  ">
-            <h4 class="text-xl">Price Details</h4>
+            <h4 class="text-tc_lg">Price Details</h4>
             <div class="flex r justify-between gap-4 ">
                 <label class="max-w-[210px] w-full leading-[1.5]" for="">
-                    Base Price
-                    <span>{{ $this->totalTraveller }}</span>
+                    <span class="text-tc_sm">Base Price</span>
+                    {{-- <span>{{ $this->totalTraveller }}</span> --}}
                     @foreach ($initialPriceForReference as $price)
                         @if($travellerDetail[$price['category']] > 0)
-                            <div class="text-sm" wire:key="{{ strtolower($price['label']) }}">
+                            <div class="text-tc_xs" wire:key="{{ strtolower($price['label']) }}">
                                 <div>
                                     <span>
                                         {{ $travellerDetail[$price['category']]}}
@@ -83,15 +83,15 @@
                         @endif
                     @endforeach
                 </label>
-                <span class=" font-semibold">{{ $currency }}{{ $extraServiceSubtotal > 0 ? ($this->travellerTotalPrice - $extraServiceSubtotal) : $this->travellerTotalPrice  }}</span>
+                <span class=" font-semibold text-tc_sm">{{ $currency }}{{ $extraServiceSubtotal > 0 ? ($this->travellerTotalPrice - $extraServiceSubtotal) : $this->travellerTotalPrice  }}</span>
             </div>
-            <div class=" ">
+            <div class="space-y-2 ">
                 @foreach ($initialServicesForReference as $service)
                     @if ($service['quantity'] > 0)
-                        <div class="flex justify-between gap-4 last:mt-4">
-                            <div class="">
-                                <label class="max-w-[210px] w-full leading-[1.5]" for="">{{ $service['title'] }}</label>
-                                <div class="[rgb(var(--base-color-80))] text-sm">
+                        <div class="flex justify-between gap-4 mt-4">
+                            <div class="max-w-[220px]">
+                                <label class="max-w-[210px] w-full leading-[1.5] text-tc_sm" for="">{{ $service['title'] }}</label>
+                                <div class="[rgb(var(--base-color-80))] text-tc_xs">
                                     {{ $service['service_title'] }}
                                     <span class="[rgb(var(--base-color-80))] pt-1">{{ $service['quantity'] }} x
                                         {{ $currency }}{{ $service['price'] }}</span>
@@ -103,14 +103,14 @@
                                         form="checkout-form" value="{{ $service['quantity'] }}" />
                                 </div>
                             </div>
-                            <span class="font-semibold">{{ $currency }}{{ $service['initialServicesForReference'] }}</span>
+                            <span class="font-semibold text-tc_sm">{{ $currency }}{{ $service['initialServicesForReference'] }}</span>
                         </div>
                     @endif
                 @endforeach
 
 
             </div>
-            <div class="flex r justify-between gap-4 hidden">
+            <div class=" discount justify-between gap-4 text-tc_sm hidden">
                 <label class="max-w-[160px] text-alert-green w-full" for="">
                     Discount
                 </label>
@@ -122,17 +122,17 @@
         </div>
         <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div>
         <div class="flex r justify-between gap-4 ">
-            <label class="font-semibold  text-lg" for="">
+            <label class="font-semibold   " for="">
                 Total Price
             </label>
-            <span class=" font-semibold text-xl">
+            <span class=" font-semibold text-tc_lg">
                 {{ $currency }}{{ $this->travellerTotalPrice }}
             </span>
             <input type="hidden" name="amount" value="{{ $this->travellerTotalPrice }}" form="checkout-form" />
         </div>
         {{--        <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div> --}}
         {{--        <div class="flex r justify-between gap-4 "> --}}
-        {{--            <label class="font-semibold  text-lg" for=""> --}}
+        {{--            <label class="font-semibold   " for=""> --}}
         {{--                Deposit Today: --}}
         {{--            </label> --}}
         {{--            <span class=" font-semibold ">{{$currency}} 1,200</span> --}}

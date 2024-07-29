@@ -138,7 +138,7 @@
                         fill="#878CFF" />
                 </svg>
             </span>
-            <h2 class="text-3xl mt-4 md:mt-8">Best Price Guarantee</h2>
+            <h2 class="text-tc_2xl mt-4 md:mt-8">Best Price Guarantee</h2>
             <p class="mt-2">Discover diverse destinations tailored to your interests through our user-friendly platform.
             </p>
     </div>
@@ -148,7 +148,7 @@
 </div>
 <div class="mt-10 md:mt-24 ">
     <h2 class=" text-center text-6xl ">Most Popular Packages</h2>
-    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]">Find and book a great experience.</p>
+    <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium text-[rgb(var(--base-color-60))]">Find and book a great experience.</p>
     <div class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
         @for ($i=0; $i < 6; $i++)
             <div class=" ">
@@ -161,7 +161,7 @@
                         <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Solukhumbu</a>,
                         <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Nepal</a>
                     </div>
-                    <h2 class="text-3xl mt-2 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Everest Base Camp Trek Without Lukla Flight</a></h2>
+                    <h2 class="text-tc_2xl mt-2 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Everest Base Camp Trek Without Lukla Flight</a></h2>
                     <div class="mt-6">
                         <ul
                             class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4">
@@ -218,7 +218,7 @@
                     <div class="flex items-center justify-between gap-4">
                         <span class="inline-flex items-start gap-2">
                             <del class="text-alert-red">$499</del>
-                            <strong class="text-5xl">$339</strong>
+                            <strong class="text-tc_4xl">$339</strong>
                         </span>
                         <a href=""
                             class="group relative  overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))] px-6 py-3.5">View
@@ -244,7 +244,7 @@
         </figure>
         <div class="flex-1">
             <h2 class="text-6xl ">Unleashing the Power of Your Wanderlust </h2>
-            <div class="space-y-6 mt-6   text-lg">
+            <div class="space-y-6 mt-6    ">
                 <p class="">Welcome to Travel Engine, where every journey is an exploration of passion, discovery, and
                     the boundless beauty our world has to offer. Established with the vision of simplifying travel, we
                     are not just a travel agency; we are your ultimate partner in crafting unforgettable experiences.
@@ -264,7 +264,7 @@
 </div>
 <div class="mt-10 md:mt-24 ">
     <h2 class=" text-center text-6xl ">Next Travel Destinations</h2>
-    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]">Popular Destinations</p>
+    <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium text-[rgb(var(--base-color-60))]">Popular Destinations</p>
     <div class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
         @for ($i=0; $i < 3; $i++)
             
@@ -277,9 +277,9 @@
                 <div class="absolute bottom-0 text-center left-0 right-0  ">
                     <div class="pb-8 rounded-b-lg  pt-24 bg-[linear-gradient(180deg,rgba(0,0,0,0)0%,rgba(0,0,0,0.8)100%)]">
                         <div class=" group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out">
-                            <h3 class="text-2xl text-[rgb(var(--white-color))]"><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Nepal</a> </h3>
+                            <h3 class="text-tc_xl text-[rgb(var(--white-color))]"><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Nepal</a> </h3>
                             
-                            <p class=" text-[rgb(var(--white-color))] mt-2 text-lg">
+                            <p class=" text-[rgb(var(--white-color))] mt-2  ">
                                 1,238 tours
                             </p>
                           
@@ -302,7 +302,7 @@
 
 <div class="mt-10 md:mt-24 bg-primary-10 mx-5 rounded-[32px] py-6 md:py-24">
     <h2 class=" text-center text-6xl ">Our Tour Packages</h2>
-    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]">Keep calm and travel</p>
+    <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium text-[rgb(var(--base-color-60))]">Keep calm and travel</p>
     <div class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
         @for ($i=0; $i < 6; $i++)
             <div class="bg-[rgb(var(--white-color))] shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out">
@@ -315,7 +315,7 @@
                         <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Solukhumbu</a>,
                         <a href="" class="hover:text-[rgb(var(--primary-color-100))]">Nepal</a>
                     </div>
-                    <h2 class="text-xl mt-2 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Everest Base Camp Trek Without Lukla Flight</a></h2>
+                    <h2 class="text-tc_lg mt-2 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Everest Base Camp Trek Without Lukla Flight</a></h2>
                     <div class="border-t border-[rgb(var(--base-color-20))] my-4"></div>
                     <div class="">
                         <ul
@@ -330,20 +330,20 @@
                                     </span>
                                     <span>
                                         <del class="text-alert-red block">$499</del>
-                                        <strong class="text-2xl block">$339</strong>
+                                        <strong class="text-tc_xl block">$339</strong>
                                     </span>
                                 </span>
                                 
                             </li>
                             <li class="inline-flex items-center flex-nowrap">
-                                <span class="inline-flex items-center gap-2 text-lg">
+                                <span class="inline-flex items-center gap-2  ">
                                     <span>
                                         <svg width="31" height="35" viewBox="0 0 31 35" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M30.5 14.2506H0.5M22.1667 0.917297V7.58396M8.83333 0.917297V7.58396M8.5 34.2506H22.5C25.3003 34.2506 26.7004 34.2506 27.77 33.7057C28.7108 33.2263 29.4757 32.4614 29.955 31.5206C30.5 30.451 30.5 29.0509 30.5 26.2506V12.2506C30.5 9.45037 30.5 8.05024 29.955 6.98068C29.4757 6.03987 28.7108 5.27496 27.77 4.7956C26.7004 4.25063 25.3003 4.25063 22.5 4.25063H8.5C5.69974 4.25063 4.29961 4.25063 3.23005 4.7956C2.28924 5.27496 1.52433 6.03987 1.04497 6.98068C0.5 8.05024 0.5 9.45037 0.5 12.2506V26.2506C0.5 29.0509 0.5 30.451 1.04497 31.5206C1.52433 32.4614 2.28924 33.2263 3.23005 33.7057C4.29961 34.2506 5.69974 34.2506 8.5 34.2506Z" stroke="#2A85FF" stroke-linecap="round" stroke-linejoin="round"/>
                                         </svg>
                                     </span>
                                     <span>
-                                        <span class="text-[rgb(var(--base-color-50))] text-xs block">
+                                        <span class="text-[rgb(var(--base-color-50))] text-tc_xxs block">
                                             Duration
                                            
                                         </span>
@@ -352,7 +352,7 @@
                                 </span>
                             </li>
                             <li class="inline-flex items-center flex-nowrap">
-                                <span class="inline-flex items-center gap-2 text-lg">
+                                <span class="inline-flex items-center gap-2  ">
                                     <span>
                                         <svg width="36" height="35" viewBox="0 0 36 35" fill="none" xmlns="http://www.w3.org/2000/svg">
                                             <path d="M34.6654 17.584C34.6654 26.7888 27.2034 34.2507 17.9987 34.2507C8.79395 34.2507 1.33203 26.7888 1.33203 17.584M34.6654 17.584C34.6654 8.37928 27.2034 0.917358 17.9987 0.917358M34.6654 17.584H30.4987M1.33203 17.584C1.33203 8.37928 8.79395 0.917358 17.9987 0.917358M1.33203 17.584H5.4987M17.9987 0.917358V5.08402M29.7961 5.91736L20.4985 15.084M29.7961 29.3814L29.4562 29.0416C28.3032 27.8886 27.7267 27.312 27.0539 26.8998C26.4574 26.5342 25.8071 26.2649 25.1269 26.1016C24.3596 25.9174 23.5443 25.9174 21.9137 25.9174L14.0836 25.9174C12.453 25.9174 11.6377 25.9174 10.8705 26.1016C10.1902 26.2649 9.53995 26.5343 8.94347 26.8998C8.2707 27.3121 7.69419 27.8886 6.54119 29.0416L6.20142 29.3814M6.20142 5.91736L9.0955 8.81144M21.332 17.584C21.332 19.425 19.8396 20.9174 17.9987 20.9174C16.1577 20.9174 14.6654 19.425 14.6654 17.584C14.6654 15.7431 16.1577 14.2507 17.9987 14.2507C19.8396 14.2507 21.332 15.7431 21.332 17.584Z" stroke="#2A85FF" stroke-linecap="round" stroke-linejoin="round"/>
@@ -360,7 +360,7 @@
                                             
                                     </span>
                                     <span>
-                                        <span class="text-[rgb(var(--base-color-50))] text-xs block">
+                                        <span class="text-[rgb(var(--base-color-50))] text-tc_xxs block">
                                             Grade
                                            
                                         </span>
@@ -388,7 +388,7 @@
 <div class="mt-10 md:mt-24 ">
     <div class="container-1320 mx-auto">
         <h2 class=" text-center text-6xl ">Most Popular Activities</h2>
-        <p class=" mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]">Find and book a great experience.</p>
+        <p class=" mt-2 md:mt-4 text-center lg:text-tc_lg font-medium text-[rgb(var(--base-color-60))]">Find and book a great experience.</p>
     </div>
     <div class="container-1320 mx-auto grid grid-cols-2 lg:grid-cols-6 gap-5 md:gap-[22px] mt-8 md:mt-14">
         @for ($i=0; $i < 6; $i++)
@@ -399,9 +399,9 @@
                 </figure>
                 <div class=" pt-6 ">
                     
-                    <h2 class="text-2xl  "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Adventure 
+                    <h2 class="text-tc_xl  "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Adventure 
                     </a></h2>
-                    <p class="text-[rgb(var(--base-color-40))] text-lg mt-1">72 tours</p>
+                    <p class="text-[rgb(var(--base-color-40))]   mt-1">72 tours</p>
                 </div>
             </div>
         @endfor
@@ -417,7 +417,7 @@
         
         <div class="flex-1">
             <h2 class="text-6xl ">Embark on Your Next Adventure: Where Every Journey Begins! </h2>
-            <div class="space-y-6 mt-6   text-lg">
+            <div class="space-y-6 mt-6    ">
                 <p class="">Start your next adventure with Travel Engine – your ultimate travel companion. Let your wanderlust soar! Start exploring today and let unforgettable experiences await!</p>
                 
             </div>
@@ -436,7 +436,7 @@
     <div class="md:flex md:items-center md:justify-between text-center md:text-left container-1320 mx-auto">
         <div class="">
             <h2 class="  text-6xl ">The Magnificence Gallery</h2>
-            <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]">Photos by the amazing travellers</p>
+            <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium text-[rgb(var(--base-color-60))]">Photos by the amazing travellers</p>
         </div>
        
             <a href="" class="hidden md:inline-block group text-center relative  overflow-hidden  rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))]  font-medium transition-all  hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))] hover:border-[rgb(var(--primary-color-100))]  py-3.5 md:px-20 ">View All Photos</a>
@@ -471,7 +471,7 @@
 </div>
 <div class="mt-10 md:mt-24 ">
     <h2 class=" text-center text-6xl ">Travelling With Our Thoughts</h2>
-    <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium text-[rgb(var(--base-color-60))]">Recent Articles</p>
+    <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium text-[rgb(var(--base-color-60))]">Recent Articles</p>
     <div class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
         @for ($i=0; $i < 6; $i++)
             <div class=" ">
@@ -491,12 +491,12 @@
                             </span> Travel_Engine
                         </span>
                         <span class="inline-flex items-center gap-2           ">
-                            <a href="" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Lifestyle</a>
-                            <a href="" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Hiking</a>
+                            <a href="" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Lifestyle</a>
+                            <a href="" class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">Hiking</a>
                         </span>
                     </div>
-                    <h2 class="text-3xl mt-4 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Maximizing Your Wanderlust: How We Enhances Exploration</a></h2>
-                    <p class="mt-2 text-lg">
+                    <h2 class="text-tc_2xl mt-4 "><a href="" class="hover:text-[rgb(var(--primary-color-100))]">Maximizing Your Wanderlust: How We Enhances Exploration</a></h2>
+                    <p class="mt-2  ">
                         Learn how features like destination insights, local recommendations, and interactive maps empower travelers...
                     </p>
                     <a href="" class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-primary-90 group">

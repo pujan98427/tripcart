@@ -6,12 +6,12 @@
 
 <div class="m-[var(--section-spacing)] relative destination-section">
     @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-        <h2 class="text-center text-6xl section-title">
+        <h2 class="text-center text-tc_5xl section-title">
             {{ $layout_settings[1]->value }}
         </h2>
     @endif
     @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
-        <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description"> {{ $layout_settings[2]->value }}</p>
+        <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description"> {{ $layout_settings[2]->value }}</p>
     @endif
     <div
         class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3  gap-[22px] mt-8 md:mt-14"
@@ -54,7 +54,7 @@
                         <div
                             class="group-hover:translate-y-0  duration-300 transition-all ease-in-out"
                         >
-                            <h3 class="text-2xl text-base-100 dest-title">
+                            <h3 class="text-tc_xl text-base-100 dest-title">
                                 <a
                                     class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link"
                                     href="{{ $url }}"
@@ -62,7 +62,7 @@
                                 >
                             </h3>
 
-                            <p class="[rgb(var(--base-color-80))] mt-2 text-lg dest-description">
+                            <p class="[rgb(var(--base-color-80))] mt-2   dest-description">
                                 {{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }} tour{{$destination->parentTripsCount + $destination->childDestinations->sum('trips_count') > 1 ? 's' : ''}}
                             </p>
                         </div>

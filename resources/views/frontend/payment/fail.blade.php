@@ -16,7 +16,7 @@
 @endsection
 
 @section('content')
-    @livewire('header', ['navigations' => $navigations])
+    @livewire("checkout-header")
     <div
         class="mt-16 md:mt-32 flex items-center justify-center flex-column min-h-[calc(_100vh_-_(var(--checkoutHeaderHeight)_+_(var(--checkoutFooterHeight))))] ">
         <div class="text-center max-w-[332px] m-auto">
@@ -27,21 +27,21 @@
                         stroke="#F04438" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" />
                 </svg>
             </span>
-            <h2 class="text-6xl mt-6">Payment Failed!</h2>
+            <h2 class="text-tc_5xl mt-6">Payment Failed!</h2>
             @if (isset($error))
-                <p class="text-lg mt-2">{{ $error }}</p>
+                <p class="mt-2">{{ $error }}</p>
             @else
-                <p class="text-lg mt-2">Booking unsuccessful.</p>
+                <p class="mt-2">Booking unsuccessful.</p>
             @endif
 
             @if (isset($checkout))
                 <a href="{{ $checkout }}"
-                   class="block mt-8 py-2.5 w-full px-4 group rounded-lg text-[rgb(var(--white-color))] font-medium transition-all bg-gradient-custom">
-                    Try Again Now
+                   class="block mt-8 py-2.5 text-tc_sm w-full px-4 group rounded-lg text-[rgb(var(--white-color))] font-medium transition-all bg-gradient-custom">
+                    TRY AGAIN NOW
                 </a>
             @endif
             <a href="{{ $home }}"
-               class="inline-flex items-center font-semibold relative before:content-[''] before:absolute before:border-b before:w-full before:h-1 before:border-base-100 before:left-0  before:-bottom-1 hover:before:-bottom-1.5 before:block hover:text-[rgb(var(--primary-color-100))] hover:before:border-[rgb(var(--primary-color-100))] before:transition-all before:duration-300 before:ease-in-out mt-6">
+               class="inline-flex text-tc_sm items-center font-semibold relative before:content-[''] before:absolute before:border-b before:w-full before:h-1 before:border-base-100 before:left-0  before:-bottom-1 hover:before:-bottom-1.5 before:block hover:text-[rgb(var(--primary-color-100))] hover:before:border-[rgb(var(--primary-color-100))] before:transition-all before:duration-300 before:ease-in-out mt-6">
                 Go back to home
                 <span class="ml-1.5">
                     <svg width="17" height="17" viewBox="0 0 17 17" fill="none"

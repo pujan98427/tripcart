@@ -39,7 +39,7 @@
                         @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->features && count($layout_settings[4]->features) >0)
                             <div class="space-y-5">
                                 @foreach ($layout_settings[4]->features as $field)
-                                    <div class="flex items-center gap-2  text-[rgb(var(--footerTextColor))]">
+                                    <div class="flex items-center gap-2 text-tc_sm text-[rgb(var(--footerTextColor))]">
                                         <span
                                             class="inline-block align-middle text-[rgb(var(--footerTextColor))] icon"
                                         >
@@ -97,7 +97,7 @@
                         @if ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1] && $layout_settings[11]->fields[1]->features && count($layout_settings[11]->fields[1]->features) >0)
                             <div class="flex items-center  gap-1.5 tablet-md:flex-1">
                                 @if ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0])
-                                    <div for="" class="text-sm shrink-0  basis-[129px] w-full">{{ $layout_settings[11]->fields[0]->value? $layout_settings[11]->fields[0]->value.':':null }}</div>
+                                    <div for="" class="text-tc_xs shrink-0  basis-[129px] w-full">{{ $layout_settings[11]->fields[0]->value? $layout_settings[11]->fields[0]->value.':':null }}</div>
                                 @endif
                                 <livewire:footer.recommendations
                                     :recommendations="$layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1]?$layout_settings[11]->fields[1]->features:null"
@@ -110,11 +110,11 @@
                         @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features && count($layout_settings[10]->fields[1]->features) >0)
                             <div class="flex items-center  gap-1.5 justify-end tablet-md:flex-1">
                                 @if ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0])
-                                    <div for="" class="text-sm max-w-[100px] w-full">{{ $layout_settings[10]->fields[0]->value ?$layout_settings[10]->fields[0]->value.':':null }}</div>
+                                    <div for="" class="text-tc_xs max-w-[100px] w-full">{{ $layout_settings[10]->fields[0]->value ?$layout_settings[10]->fields[0]->value.':':null }}</div>
                                 @endif
                                 <livewire:footer.affiliations
                                     :affiliations="$layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1]?$layout_settings[10]->fields[1]->features:null"
-                                    :imageSize="'max-w-[28px]'"
+                                    :imageSize="'max-w-[110px]'"
                                 />
                             </div>
                         @endif

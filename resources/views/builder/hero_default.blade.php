@@ -118,7 +118,7 @@
         <div
             class="relative bg-overlay"
             style="
-                {{ $layout_settings[0]->value == "image" ? $imageOverlay : "" }}
+                {{ ($layout_settings[0]->value == "image" || $layout_settings[0]->value == "video") ? $imageOverlay : "" }}
             "
         >
             <div

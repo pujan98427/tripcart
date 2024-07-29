@@ -79,14 +79,15 @@ class PageController extends Controller
         $validatedData["agency_id"] = userAgency('id');
         $blogPage->update($validatedData);
 
+        $blogPage->parentSlug = $blogPage->parent?->slug;
         if ($request->filled('previous_image_id')) {
-            GalleryService::removeGalleryAssociations($request->previous_image_id, $blogPage->id, BlogPage::class);
+            GalleryService::removeAllGalleryAssociations($blogPage->id, BlogPage::class);
         }
         if ($request->filled('gallery_id')) {
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $blogPage->id, 'galleryable_type' => BlogPage::class]);
         }
 
-        return ApiResponse::created('Blog page updated successfully', Response::HTTP_OK);
+        return ApiResponse::success(['page' => $blogPage], 'Blog page updated successfully');
     }
 
     public function destroy(string $slug): JsonResponse
@@ -160,8 +161,10 @@ class PageController extends Controller
         $pagesQuery = BlogPage::query()
             ->select(['id', 'title as label', 'slug'])
             ->where('agency_id', userAgency('id'))
+            ->whereNull('parent_id')
             ->whereStatus(true)
             ->latest();
+
         if (!is_null($request["slug"])) {
             $pagesQuery->where("slug", "!=", $request["slug"]);
         }

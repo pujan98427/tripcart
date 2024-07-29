@@ -15,10 +15,13 @@ import { ref, onMounted,onUnmounted } from "vue";
 import messages from "@/lang/tripFaq.json";
 import useLocalization from "@/composables/useLocalization";
 import Editor from "@/components/Editor.vue";
+import Header from "@editorjs/header";
+import List from "@editorjs/list";
 import { useRoute, useRouter } from "vue-router";
 import { getTripFaqs, checkTripExists } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
+import { getSelectedTools } from "@/editorjs/editorTools.ts";
 
 const toast = createToaster();
 const useTrip = useTripStore();
@@ -210,6 +213,8 @@ onUnmounted(() => {
 function deleteFaq(index: number | string): void {
     faqs.value = faqs.value.filter((faq, __index) => __index !== index);
 }
+
+const selectedEditorTools = getSelectedTools(["header", "list"]);
 </script>
 <template>
     <div>
@@ -321,6 +326,7 @@ function deleteFaq(index: number | string): void {
                                                                         data,
                                                                     )
                                                             "
+                                                            :tools="selectedEditorTools"
                                                         />
                                                         <ValidationError
                                                             :errors="

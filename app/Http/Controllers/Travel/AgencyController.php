@@ -5,9 +5,11 @@ namespace App\Http\Controllers\Travel;
 use App\Enums\UserType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Travel\AgencyStoreRequest;
+use App\Http\Resources\InquiryFormResource;
 use App\Jobs\ProcessTripPriceCategoryJob;
 use App\Models\Agency;
 use App\Models\BlogPage;
+use App\Models\CustomForm;
 use App\Models\Seo;
 use App\Models\TravelCategory;
 use App\Notifications\CustomDomainRequestMail;
@@ -20,6 +22,7 @@ use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 use Illuminate\Support\Facades\Cache;
 use App\Models\TripHighlight;
+use App\Models\TripInquiryForm;
 use App\Services\InitialResourceCreatorService;
 use Exception;
 use Illuminate\Support\Facades\DB;
@@ -68,7 +71,6 @@ class AgencyController extends Controller
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {
                 ProcessTripPriceCategoryJob::dispatch($authUser->id, $agency->id);
             }
-            $this->createTermsConditionPage($agency);
             DB::commit();
 
             return ApiResponse::created('Agency created successfully');
@@ -78,6 +80,7 @@ class AgencyController extends Controller
         }
         return ApiResponse::noContent();
     }
+
 
     public function storeWebsiteInfo(Request $request)
     {
@@ -119,6 +122,7 @@ class AgencyController extends Controller
         ]);
     }
 
+
     public function getCurrencyList()
     {
         return $this->getCurrenciesOrCheckSymbol('list');
@@ -143,7 +147,13 @@ class AgencyController extends Controller
         }
 
         $agency->currency = $request->currency;
-
+        $agency_cache_key = "";
+        if(isDomain()){
+            $agency_cache_key = "$agency->domain." . env('HOSTING_DOMAIN');
+        }else{
+            $agency_cache_key = str_replace(array("http://", "https://"), "", $agency->custom_domain);
+        }
+        Cache::forget("agency_$agency_cache_key");
         $agency->save();
 
         return ApiResponse::success([], "Saved Successfully");
@@ -167,45 +177,63 @@ class AgencyController extends Controller
             'subdomain' => $agency->domain,
             'has_custom_domain' => boolval($agency->has_custom_domain),
             'custom_domain' => $agency->custom_domain,
+            'nameserver_1' => $agency->cloudflare_nameserver_1,
+            'nameserver_2' => $agency->cloudflare_nameserver_2,
         ], 'Domain information fetched');
     }
 
     public function updateDomain(Request $request)
     {
-        $agency = userAgency();
+        try{
+            $agency = userAgency();
 
-        $this->validate($request, [
-            'subdomain' => "required|unique:agencies,domain,{$agency->id}",
-            'custom_domain' => 'nullable|url|not_regex:/\b(?:https?:\/\/)?(?:www\.)?[^.\s]*\.codewingproducts\.com(?:\/[^\s]*)?\b/'
-        ]);
+            $this->validate($request, [
+                'subdomain' => "required|unique:agencies,domain,{$agency->id}",
+                'custom_domain' => 'nullable|url|not_regex:/\b(?:https?:\/\/)?(?:www\.)?[^.\s]*\.codewingproducts\.com(?:\/[^\s]*)?\b/'
+            ]);
 
-        $agency->update([
-            'domain' => $request->subdomain ? $request->subdomain : $agency->domain,
-            'has_custom_domain' => $request->custom_domain && $request->custom_domain !== null ? true : false,
-            'custom_domain' => $request->custom_domain ? $request->custom_domain : null
-        ]);
+            $agency->update([
+                'domain' => $request->subdomain ? $request->subdomain : $agency->domain,
+                'has_custom_domain' => $request->custom_domain && $request->custom_domain !== null ? true : false,
+                'custom_domain' => $request->custom_domain ? $request->custom_domain : null
+            ]);
 
-        if ($request->custom_domain && ($request->custom_domain !== $agency->custom_domain)) {
-            Notification::route('mail', config('mail.admin_email'))
-                ->notify(
-                    new CustomDomainRequestMail(
-                        $request->custom_domain
-                    )
-                );
+            if ($request->custom_domain && ($request->custom_domain !== $agency->custom_domain)) {
+                Notification::route('mail', config('mail.admin_email'))
+                    ->notify(
+                        new CustomDomainRequestMail(
+                            $request->custom_domain
+                        )
+                    );
+            }
+
+            /*
+             * Add DNS record to Cloudflare
+             */
+            if (!blank($request->custom_domain)){
+                $cloudFlare = new CloudFlare();
+                $cloudFlareResponse = $cloudFlare->addDnsRecord($request->custom_domain, config('travel-sass.server_ip'), 'A');
+                /*
+                 * Get zone id and nameservers from Cloudflare
+                 * and save to agency
+                 */
+                $zone = $cloudFlareResponse['zone'];
+                if (isset($zone->id)) {
+                    $agency->cloudflare_zone_id = $zone->id;
+                    $agency->cloudflare_nameserver_1 = $zone->name_servers[0];
+                    $agency->cloudflare_nameserver_2 = $zone->name_servers[1];
+                    $agency->save();
+                }
+            }
+
+            Cache::forget($agency->domain . '__default_navigation');
+            Cache::forget($agency->domain . '__default_of_many_menu');
+
+            return ApiResponse::created('Updated successfully');
         }
-
-        /*
-         * Add DNS record to Cloudflare
-         */
-        if (!blank($request->custom_domain)){
-            $cloudFlare = new CloudFlare();
-            $cloudFlare->addDnsRecord($request->custom_domain, config('travel-sass.server_ip'), 'A');
+        catch (\Exception $e){
+            return ApiResponse::error([], $e->getMessage());
         }
-
-        Cache::forget($agency->domain . '__default_navigation');
-        Cache::forget($agency->domain . '__default_of_many_menu');
-
-        return ApiResponse::created('Updated successfully');
     }
 
     function checkConnection(Request $request)
@@ -253,16 +281,23 @@ class AgencyController extends Controller
         return ApiResponse::successObject($highlight, 'Tour highlight fetched successfully');
     }
 
+    public function getInquiryForm()
+    {
+        $inquiryForm = TripInquiryForm::with("CustomForm")->where('agency_id', userAgency('id'))->first();
+        $inquiryForm = $inquiryForm?InquiryFormResource::collection([$inquiryForm])->resolve()[0]:null;
+        $customForms = CustomForm::select('title','slug')->where(['agency_id'=> userAgency('id'), 'is_active'=>true])->get();
+        return ApiResponse::successObject(['inquiryForm'=>$inquiryForm, 'customForms'=>$customForms], 'Tour inquiry form fetched successfully');
+    }
+
     public function storeTripHighlight(Request $request): JsonResponse
     {
-        $request->validate([
-            'description' => 'required'
-        ]);
+        // $request->validate([
+        //     'description' => 'required'
+        // ]);
         try {
             /*
              * Auth user Agency
              */
-            $authUser = auth()->user();
             $agency = userAgency();
 
             $highlight = TripHighlight::where('agency_id', $agency->id)->first();
@@ -273,11 +308,25 @@ class AgencyController extends Controller
             $highlight->description = $request->description;
             $highlight->save();
 
+            $inquiryForm=[];
+            if($request->has('inquiryForm') && $customForm = CustomForm::where(['agency_id'=> $agency->id, 'slug'=>$request->inquiryForm['slug']])->first()){
+                $inquiryForm = TripInquiryForm::updateOrCreate(
+                    ['agency_id'=> $agency->id],
+                    ['custom_form_id'=> $customForm->id, 'button_label'=> $request->button_label??'Inquire Now']
+                );
+            }
             /*
              * Cache the trip highlight
              */
-            $activity_cache_name = "trip_highlight_" . slug($agency->title);
+            $agency_slug = slug($agency->title);
+            $activity_cache_name = "trip_highlight_$agency_slug";
             Cache::put($activity_cache_name, $highlight);
+            $inquiry_form_cache_name = "trip_inquiry_form_$agency_slug";
+            if($inquiryForm){
+                Cache::put($inquiry_form_cache_name, $inquiryForm);
+            }else{
+                Cache::forget($inquiry_form_cache_name);
+            }
 
             return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
         } catch (\Exception $e) {

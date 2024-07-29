@@ -112,6 +112,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('trips/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo'])->middleware('can:manage_tours');
     Route::post('trips/{trip}/clone', [TripCloneController::class, 'clone'])->middleware('can:manage_tours');
     Route::get('get-durations', [TripController::class, 'getDurations']);
+    Route::post('trips/generate-slug', [TripController::class, 'generateSlug']);
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
     Route::apiResource('extra-services', ExtraServiceController::class);
     Route::get('extra-services-parent', [ExtraServiceController::class, 'getExtraService']);
@@ -132,11 +133,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::put('seo/detail', [SeoController::class, 'updateDetail']);
     Route::get('domain', [AgencyController::class, 'getDomain']);
     Route::post('check-connection', [AgencyController::class, 'checkConnection']);
-    Route::put('domain', [AgencyController::class, 'updateDomain'])->middleware('throttle:5,60');
+    Route::put('domain', [AgencyController::class, 'updateDomain'])->middleware('throttle:10,60');
     Route::get('get-difficulty-level', [DifficultyController::class, 'getDifficultyLevel']);
     Route::post('difficulty-levels/store', [DifficultyController::class, 'storeDifficulty']);
     Route::apiResource('difficulty-levels', DifficultyController::class)->except(['create', 'show', 'edit']);
     Route::get('get-trip-highlight', [AgencyController::class, 'getTripHighlight']);
+    Route::get('get-inquiry-form', [AgencyController::class, 'getInquiryForm']);
     Route::post('save-trip-highlight', [AgencyController::class, 'storeTripHighlight']);
 
     Route::prefix('gallery')->group(function () {

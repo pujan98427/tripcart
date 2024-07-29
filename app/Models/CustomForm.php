@@ -22,6 +22,15 @@ class CustomForm extends Model
     {
         return $this->hasMany(CustomFormField::class);
     }
+    public function inquiryForm(): HasOne
+    {
+        return $this->hasOne(TripInquiryForm::class);
+    }
+
+    public function formSettings(): HasOne
+    {
+        return $this->hasOne(CustomFormSetting::class);
+    }
     public function Settings(): HasOne
     {
         return $this->hasOne(CustomFormSetting::class);
@@ -30,5 +39,10 @@ class CustomForm extends Model
     public function scopeFilterByUserAgency($query)
     {
         return $query->where('agency_id', userAgency('id'));     
+    }
+    
+    public function scopeFilterByAgency($query)
+    {
+        return $query->where('agency_id', agency('id'));     
     }
 }

@@ -8,11 +8,11 @@
         color:rgb(var(--primary-color-100));
     }
 </style>
-<ul class="one-page-nav flex flex-wrap items-center gap-9  border-b border-[rgb(var(--base-color-20))] max-[1024px]:snap-x max-[1024px]:snap-mandatory max-[1024px]:flex-nowrap overflow-auto ">
+<ul class="one-page-nav flex flex-wrap text-tc_sm items-center gap-9  border-b border-[rgb(var(--base-color-20))] max-[1024px]:snap-x max-[1024px]:snap-mandatory max-[1024px]:flex-nowrap overflow-auto ">
 
     @foreach ($finalMenu as $menuName)
     <li>
-        <a href="#{{ $menuName['id'] }}" class="tripNav-item border-b-2 whitespace-nowrap px-1 max-[767px]:pt-2 pb-2 inline-block font-semibold text-[rgb(var(--base-color-50))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] border-white  {{ $menuName['id'] === $currentSection ? 'active' : '' }}"
+        <a href="#{{ $menuName['id'] }}" class="tripNav-item border-b-2 whitespace-nowrap px-1 max-[767px]:pt-2 pb-2 inline-block font-semibold text-[rgb(var(--base-color-70))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))] border-white  {{ $menuName['id'] === $currentSection ? 'active' : '' }}"
          aria-label="{{ $menuName['name'] }}"
         
         >

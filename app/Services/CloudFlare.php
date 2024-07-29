@@ -47,20 +47,25 @@ class CloudFlare
     public function addDnsRecord($domain, $content)
     {
         $domain = $this->cleanDomain($domain);
-        $zoneResponse = $this->addZone($domain);
         $zoneId = null;
-        if ($zoneResponse->success) {
-            $zoneId = $zoneResponse->result->id;
+        $domainZoneResponse = $this->getZoneByDomainName($domain);
+        if ($domainZoneResponse){
+            $zoneId = $domainZoneResponse->id;
         }else{
-            $domainZoneResponse = $this->getZoneByDomainName($domain);
-            if (!blank($domainZoneResponse)){
-                $zoneId = $domainZoneResponse->id;
+            $zoneResponse = $this->addZone($domain);
+            if ($zoneResponse->success) {
+                $zoneId = $zoneResponse->result->id;
             }
         }
 
         if (!$zoneId) return false;
 
-        return $this->addDnsToZone($zoneId, $content);
+        $dns =  $this->addDnsToZone($zoneId, $content);
+        $zone = $domainZoneResponse ? $domainZoneResponse : $zoneResponse->result;
+        return [
+            'zone' => $zone,
+            'dns' => $dns
+        ];
     }
 
     public function getZoneByDomainName($domain)

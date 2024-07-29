@@ -11,18 +11,18 @@
     @endphp
 
     <div class="bg-base-20 min-h-full">
-        @livewire("header", ["navigations" => $navigations])
+        @livewire("checkout-header")
 
         <div class="container-1200 pb-16 mx-auto mt-8">
-            <h2 class="text-5xl">Confirm & Pay</h2>
+            <h2 class="text-tc_4xl">Confirm & Pay</h2>
             <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
                 <div class="flex-1 space-y-8">
                     <div
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
                     >
-                        <h3 class="text-2xl inline-flex items-center gap-4">
+                        <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
-                                class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                                class="bg-[rgb(var(--primary-color-100))] text-tc_sm  text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
                             >
                                 1
                             </span>
@@ -53,9 +53,9 @@
                         <div
                             class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
                         >
-                            <h3 class="text-2xl inline-flex items-center gap-4">
+                            <h3 class="text-tc_xl inline-flex items-center gap-4">
                                 <span
-                                    class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                                    class="bg-[rgb(var(--primary-color-100))]   text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
                                 >
                                     2
                                 </span>
@@ -75,9 +75,9 @@
                     <div
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
                     >
-                        <h3 class="text-2xl inline-flex items-center gap-4">
+                        <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
-                                class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                                class="bg-[rgb(var(--primary-color-100))]   text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
                             >
                                 {{ count($extraServices) > 0 ? "3" : "2" }}
                             </span>
@@ -113,9 +113,9 @@
                     <div
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
                     >
-                        <h3 class="text-2xl inline-flex items-center gap-4">
+                        <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
-                                class="bg-[rgb(var(--primary-color-100))] text-lg text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                                class="bg-[rgb(var(--primary-color-100))]   text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
                             >
                                 {{ count($extraServices) > 0 ? "4" : "3" }}
                             </span>
@@ -125,7 +125,7 @@
                             class="border-b border-[rgb(var(--base-color-30))] my-4"
                         ></div>
                         <div
-                            class="text-alert-green bg-alert-green/5   flex py-4 px-6 gap-4 border border-alert-green rounded-xl"
+                            class="text-alert-green bg-alert-green/5 text-tc_sm  flex py-4 px-6 gap-4 border border-alert-green rounded-xl"
                         >
                             <span class="">
                                 <svg
@@ -164,7 +164,7 @@
                                         {{-- class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack openInput focus:outline-none absolute peer right-4 top-[18px]" /> --}}
 
                                         {{-- <label for="pay-full" --}}
-                                        {{-- class="inline-block peer-checked:bg-primary-10 border shadow-10 peer-checked:border-base-100 border-[rgb(var(--base-color-20))] peer-checked:text-[rgb(var(--base-color-100))]  rounded-xl  p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-[rgb(var(--base-color-100))]"> --}}
+                                        {{-- class="inline-block peer-checked:bg-primary-10 border shadow-10 peer-checked:border-base-100 border-[rgb(var(--base-color-20))] peer-checked:text-[rgb(var(--base-color-100))]  rounded-xl  p-4 pr-9 w-full cursor-pointer text-tc_xs font-semibold text-[rgb(var(--base-color-100))]"> --}}
                                         {{-- Pay in full --}}
                                         {{-- <span class="block font-normal mt-2">Pay the total ($6000).</span> --}}
                                         {{-- </label> --}}
@@ -175,7 +175,7 @@
                                             class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack openInput focus:outline-none    absolute peer right-4 top-[18px]" />
                                             
                                             <label for="pay-deposit"
-                                            class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-[rgb(var(--base-color-20))] peer-checked:text-[rgb(var(--base-color-100))]  rounded-bl-xl rounded-br-xl p-4 pr-9 w-full cursor-pointer text-sm font-semibold text-[rgb(var(--base-color-100))]">
+                                            class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-[rgb(var(--base-color-20))] peer-checked:text-[rgb(var(--base-color-100))]  rounded-bl-xl rounded-br-xl p-4 pr-9 w-full cursor-pointer text-tc_xs font-semibold text-[rgb(var(--base-color-100))]">
                                             Pay part now, part later
                                             <span class="block font-normal mt-2">$4,800 due today, pay it on Feb 23,
                                             2024. No
@@ -193,7 +193,7 @@
                                 
                                 @if ($paymentGateways && count($paymentGateways) > 0)
                                     <div class="mt-8">
-                                        <label class="font-semibold">
+                                        <label class="font-semibold text-tc_lg">
                                             Select Your Payment Method
                                             <span class="text-alert-red">
                                                 *
@@ -203,7 +203,7 @@
                                             <div class="gap-4 space-y-4 mt-3">
                                                 <span
                                                     key="index"
-                                                    class="border flex items-center justify-between border-[rgb(var(--base-color-30))] shadow-10 rounded-xl py-5 px-4"
+                                                    class="border flex items-center justify-between border-[rgb(var(--base-color-30))] shadow-10 rounded-xl py-3 px-4"
                                                 >
                                                     <span
                                                         class="inline-flex gap-4 items-center"
@@ -222,13 +222,9 @@
                                                             class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput"
                                                             @if($paymentGateway['id']==$payment_gateway_id) checked @endif
                                                         />
+                                                        
                                                         <label
-                                                            class="inline-block cursor-pointer text-sm font-medium text-[rgb(var(--base-color-100))]"
-                                                        >
-                                                            <slot></slot>
-                                                        </label>
-                                                        <label
-                                                            class="text-sm font-semibold text-[rgb(var(--base-color-100))] cursor-pointer"
+                                                            class="  text-[rgb(var(--base-color-100))] cursor-pointer"
                                                             for="{{ $paymentGateway["type"] }}"
                                                         >
                                                             {{ $paymentGateway->name }}
@@ -263,7 +259,7 @@
                                                 ></label>
                                             </span>
                                             <label
-                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-sm "
+                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm "
                                             >
                                                 {{ $defaultConsent->privacy_consent }}
                                                 <a

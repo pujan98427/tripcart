@@ -16,12 +16,12 @@
         class=" bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-8 md:py-24 relative"
     >
         @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
-            <h2 class="text-center text-6xl section-title">
+            <h2 class="text-center text-tc_5xl section-title">
                 {{ $layout_settings[0]->value }}
             </h2>
         @endif
         @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-            <p class="mt-2 md:mt-4 text-center lg:text-xl font-medium section-description">
+            <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description">
                 {{ $layout_settings[1]->value }}
             </p>
         @endif
@@ -31,20 +31,32 @@
             @foreach ($trips as $trip)
                 <div
                     class="bg-white border border-base-30  rounded-2xl transition-all ease-in-out">
-                    <figure class="relative px-4 rounded-2xl -mt-6 tour-thumbnail">
+                    <figure class="relative mx-4 rounded-2xl -mt-6 tour-thumbnail before:contents-[''] before:absolute before:rounded-2xl before:top-0 before:left-0 before:right-0 before:bottom-0 before:bg-[linear-gradient(180deg,_rgba(0,_0,_0,_0.00)_69.43%,_rgba(0,_0,_0,_0.80)_100%)]">
                         @if ($trip->defaultImage)
                         <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}" aria-label="link">
                             <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
-                            class="rounded-t-2xl aspect-video object-cover" alt="" srcset="">
+                            class="rounded-2xl aspect-video object-cover tour-thumbnail shadow-[0px_24px_16px_-16px_rgba(0,_0,_0,_0.32)]" alt="" srcset="">
                         </a>
                             @else
                             <img  
                             src="/images/blocks/blog/blog-3.jpg"
                             alt="tour fallback-image"
-                            class="rounded-t-2xl aspect-video object-cover"
+                            class="rounded-2xl aspect-video object-cover tour-thumbnail shadow-[0px_24px_16px_-16px_rgba(0,_0,_0,_0.32)]"
                         />
                             @endif
+
+                            <div class="absolute bottom-0 left-0 right-0  p-4 ">
+                                <span class="inline-flex items-end flex-wrap gap-2 flex-1 text-[rgb(var(--white-color))]">
+                                    @if ($trip->defaultPrice !== null)
+                                        <strong class="text-tc_4xl selling-price">{{ $currency }}{{ $trip->defaultPrice->selling_price }}</strong>
+                                    @endif
+                                    @if ($trip->defaultPrice !== null)
+                                    <del class="text-tc_sm  crossed-price"> {{ $currency }}{{ $trip->defaultPrice->crossed_price }}</del>
+                                    @endif
+                                </span>
+
+                            </div>
                       
                         @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)
                             <div class="absolute -top-4 right-10 tour-badge">
@@ -54,7 +66,7 @@
                             </div>
                         @endif
                     </figure>
-                    <div class="px-6 pt-4 pb-8">
+                    <div class="px-6 pt-6 pb-8">
                         <div class=" inline-flex items-center">
                             <x-destinations-comma-separated
                                 :showLabel="false"
@@ -64,7 +76,7 @@
                                 :showMore="false"
                                 :key="'destinations-' . $trip->destinations" />
                         </div>
-                        <h3 class="text-xl mt-2 tour-title">
+                        <h3 class="text-tc_lg mt-2 tour-title">
                             <a class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
                             >{{ $trip->name }}</a
                             >
@@ -75,7 +87,7 @@
                             >
                                 @if ($trip->duration_value_day)
                                     <li
-                                        class="inline-flex items-center flex-nowrap">
+                                        class="inline-flex text-tc_sm items-center flex-nowrap">
                                         <span
                                             class="inline-flex items-center gap-2 duration"
                                         >
@@ -115,9 +127,9 @@
                                         </span>
                                     </li>
                                 @endif
-                                @if($trip->defaultPrice)
+                                @if($trip->defaultPrice && $trip->defaultPrice->max_pax)
                                     <li
-                                        class="inline-flex items-center flex-nowrap">
+                                        class="inline-flex text-tc_sm items-center flex-nowrap">
                                         <span
                                             class="inline-flex items-center gap-2 total-pax"
                                         >
@@ -145,7 +157,7 @@
                                 @endif
                                 @if ($trip->difficultyLevel)
                                     <li
-                                        class="inline-flex items-center flex-nowrap">
+                                        class="inline-flex text-tc_sm items-center flex-nowrap">
                                         <span
                                             class="inline-flex items-center gap-2 difficulty-level"
                                         >
