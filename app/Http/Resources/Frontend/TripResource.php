@@ -157,12 +157,14 @@ class TripResource extends JsonResource
                     }
                 }
             } else {
-                $formatted_faqs[] = [
-                    'title'       => $faqs[$i]->faq->title,
-                    'description' => $faqs[$i]->faq->description ?: null,
-                    'type'        => $faqs[$i]->faq->type,
-                    'child'       => []
-                ];
+                if ($faqs[$i]->faq) {
+                    $formatted_faqs[] = [
+                        'title'       => $faqs[$i]->faq->title,
+                        'description' => $faqs[$i]->faq->description ?: null,
+                        'type'        => $faqs[$i]->faq->type,
+                        'child'       => []
+                    ];
+                }
             }
         }
         return $formatted_faqs;

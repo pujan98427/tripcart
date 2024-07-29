@@ -56,10 +56,10 @@
             <div class="mt-6 flow-root">
                 <div class="-my-6 divide-y divide-[rgb(var(--base-color-20))]">
                     <div class="space-y-2 py-6">
-                        <ul class="mobile-menu"  role="list">
+                        <ul class="mobile-menu font-medium"  role="list">
                             @foreach ($mobileNavigations as $navigation)
                                 <li
-                                    class="relative group text-base-80 {{ count($navigation["links"]) ? "has-children" : "" }}"
+                                    class="relative  group text-base-90 {{ count($navigation["links"]) ? "has-children" : "" }}"
                                     @if (count($navigation['links'])) x-data="{ showSubmenu: false }" @endif
                                 >
                                     @if (count($navigation["links"]) < 1)
@@ -83,13 +83,13 @@
                                             </span>
                                         </span>
                                         <ul
-                                            class="sub-menu"
+                                            class="sub-menu font-semibold"
                                             :class="showSubmenu ? 'show-list' : ''"
                                              role="list"
                                         >
                                             @foreach ($navigation["links"] as $secondLevel)
                                                 <li
-                                                    class="relative group {{ count($secondLevel["links"]) ? "has-children" : "" }}"
+                                                    class="relative group  {{ count($secondLevel["links"]) ? "has-children" : "" }}"
                                                     @if (count($secondLevel['links'])) x-data="{ secondSubmenu: false }" @endif
                                                 >
                                                     @if (count($secondLevel["links"]) > 0)
@@ -111,7 +111,7 @@
                                                         >
                                                             @foreach ($secondLevel["links"] as $thirdLevel)
                                                                 <li
-                                                                    class="relative group"
+                                                                    class="relative group text-tc_sm"
                                                                 >
                                                                     <a
                                                                         href="{{ $thirdLevel["link"] }}"

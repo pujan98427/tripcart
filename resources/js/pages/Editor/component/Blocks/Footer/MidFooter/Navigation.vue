@@ -34,7 +34,7 @@ watch( props, () => {
     
     <div class="widget">
                 <div class="space-y-6">
-                    <h2 class="widget-title text-[rgb(var(--footerTextColor))] text-2xl">{{ props.navigation_name }}</h2>
+                    <h2 class="widget-title text-[rgb(var(--footerTextColor))] text-tc_xl">{{ props.navigation_name }}</h2>
                     <ul class="footer-menu text-[rgb(var(--footerTextColor))] [font-size:var(--footerMenuFontSize,16px)]  space-y-3">
                         <li
                         class=""

@@ -55,7 +55,7 @@
                     @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->features && count($layout_settings[4]->features) >0)
                         <div class="space-y-5">
                             @foreach ($layout_settings[4]->features as $field)
-                                <div class="flex items-center gap-2  text-[rgb(var(--footerTextColor))]">
+                                <div class="flex items-center gap-2 text-tc_sm text-[rgb(var(--footerTextColor))]">
                                     <span class="inline-block align-middle text-[rgb(var(--footerTextColor))] icon">
                                         <i
                                             class="fas fa-{{ $field && $field[0]->value ? $field[0]->value:'phone-volume' }}"

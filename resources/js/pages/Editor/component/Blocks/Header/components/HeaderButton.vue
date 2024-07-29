@@ -16,7 +16,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 <template>
     <a
     v-if="props.button_text"
-        class="header_button inline-block group bg-[rgb(var(--headerButtonBackgroundColor))] text-[rgb(var(--headerButtonTextColor))] font-medium transition-all   px-6  hover:bg-[rgb(var(--headerButtonBackgroundColor))]   hover:text-[rgb(var(--white-color))] hover:shadow-lg"
+        class="header_button text-tc_sm inline-block group bg-[rgb(var(--headerButtonBackgroundColor))] text-[rgb(var(--headerButtonTextColor))] font-medium transition-all   px-6  hover:bg-[rgb(var(--headerButtonBackgroundColor))]   hover:text-[rgb(var(--white-color))] hover:shadow-lg"
         :href="props.button_link"
         :class="props.radius?'rounded-lg py-[11px]':'py-3.5'"
     >

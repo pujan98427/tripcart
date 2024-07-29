@@ -9,7 +9,7 @@
         <div
             class="flex container-1320 mx-auto md:items-center gap-4 flex-wrap {{ $showPaymentGateways && $copyrightMessage ? "flex-col md:flex-row flex-wrap md:flex-nowrap md:justify-between" : "md:justify-center" }}"
         >
-            <p class="footer-credit copyright-msg">{{ $copyrightMessage }}</p>
+            <p class="footer-credit text-tc_sm copyright-msg">{{ $copyrightMessage }}</p>
             @if ($showPaymentGateways)
                 <div
                     class="payment-support inline-flex items-center gap-4 justify-center font-semibold payment-gateways">
