@@ -249,7 +249,6 @@ if (!function_exists('agency')) {
                 } else {
                     $agency = Agency::with('countryDetails')->filterByDomain()->first();
                 }
-                $agency->country = $agency->countryDetails?$agency->countryDetails->name:'';
                 return $agency;
             });
 

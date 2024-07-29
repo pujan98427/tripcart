@@ -1,5 +1,6 @@
 @php
     $agency = agency();
+    $countryName = isset($agency->countryDetails)?$agency->countryDetails->name:'';
     $siteName = $creator = $author = $articleAuthor = $agency ? $agency->title : env("APP_NAME", "Trip Cart");
     $generator = env("APP_NAME", "Trip Cart");
     // Determine robots meta tag
@@ -360,7 +361,7 @@
                                 "addressLocality": "{{ $agency->city }}",
                                 "addressRegion": "{{ $agency->state }}",
                                 "postalCode": "{{ $agency->zipcode }}",
-                                "addressCountry": "{{isset($agency->country)?$agency->country:''}}"
+                                "addressCountry": "{{$countryName}}"
                             }
                         },
                         {
