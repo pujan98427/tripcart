@@ -21,7 +21,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
            
             >
             <div
-                class="inline-flex items-center gap-2 text-sm text-[rgb(var(--headerIconTextColor))]"
+                class="inline-flex items-center gap-2 text-tc_xs text-[rgb(var(--headerIconTextColor))]"
                 v-if="props.email_text"
             >
                 <span class="inline-block align-middle text-[rgb(var(--headerIconColor))]">
@@ -31,7 +31,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
             </div>
 
             <div
-                class="inline-flex items-center gap-2 text-sm text-[rgb(var(--headerIconTextColor))]"
+                class="inline-flex items-center gap-2 text-tc_xs text-[rgb(var(--headerIconTextColor))]"
                 v-if="props.contact_text"
             >
                 <span

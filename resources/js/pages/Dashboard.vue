@@ -137,7 +137,7 @@ async function handleDateFilter(date, type) {
                         <div class="space-y-1">
                             <h2 class="text-lg pl-9 relative">
                                 <span
-                                    class="[animation:bounce_1s_infinite] inline-block mr-4 align-text-bottom absolute left-0 top-1.5"
+                                    class=" inline-block mr-4 align-text-bottom absolute left-0 top-1"
                                 >
                                     <svg
                                         width="22"

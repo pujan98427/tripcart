@@ -111,7 +111,7 @@ watch( props, () => {
 
                         <div class="space-y-5" v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].features && props.layout_settings[4].features.length >0">
                             <div
-                                class="flex items-center gap-2  text-[rgb(var(--footerTextColor))]"
+                                class="flex items-center gap-2 text-tc_sm  text-[rgb(var(--footerTextColor))]"
                                 v-for="(field, contactindex) in props.layout_settings[4].features" :key="contactindex"
                             >
                                 <span
@@ -158,7 +158,7 @@ watch( props, () => {
                         <!-- //recommended -->
                         <div class="flex items-center  gap-1.5 flex-1 ">
                             
-                            <div for="" class="text-sm  basis-[129px] w-full" v-if="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]">{{ props.layout_settings[11].fields[0].value?props.layout_settings[11].fields[0].value+':':null }}</div>
+                            <div for="" class="text-tc_xs  basis-[129px] w-full" v-if="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0]">{{ props.layout_settings[11].fields[0].value?props.layout_settings[11].fields[0].value+':':null }}</div>
                             <Recommendations 
                                 :recommendations="props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1]?props.layout_settings[11].fields[1].features:null"
                                 class="flex-1"
@@ -167,7 +167,7 @@ watch( props, () => {
                         </div>
                         <!-- Affiliated With: -->
                         <div class="flex items-center  gap-1.5 justify-end flex-1">
-                            <div for="" class="text-sm max-w-[100px] w-full" v-if="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]">{{ props.layout_settings[10].fields[0].value?props.layout_settings[10].fields[0].value+':':null }}</div>
+                            <div for="" class="text-tc_xs max-w-[100px] w-full" v-if="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]">{{ props.layout_settings[10].fields[0].value?props.layout_settings[10].fields[0].value+':':null }}</div>
                             <Affiliations 
                                 :affiliation_label="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0]?props.layout_settings[10].fields[0].value:null"
                                 :affiliations="props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1]?props.layout_settings[10].fields[1].features:null"

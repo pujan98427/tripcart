@@ -18,7 +18,7 @@
             </a>
         @endif
         <div class="">
-            <p class="text-tc_4xl">
+            <p class="">
                 @if ($show_site_title && $site_title)
                     <a class="{{ $sticky_menu?'text-base-100':'text-[rgb(var(--siteTitleColor))]' }} font-semibold text-[clamp(24px,5vw,var(--siteTitleFontSize))]"
                         href="{{ $location }}">
