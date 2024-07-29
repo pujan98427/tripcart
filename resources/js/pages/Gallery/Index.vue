@@ -334,7 +334,7 @@ watch(gallery_search, () => debounceFn(), { deep: true });
                                             >
                                                 <img
                                                     :alt="image.alt_text"
-                                                    v-lazy="{ src: image.path }"
+                                                    v-lazy="{ src: image.thumbnail }"
                                                     class="object-cover aspect-[1] object-center rounded-md"
                                                 />
                                             </figure>
@@ -486,7 +486,7 @@ watch(gallery_search, () => debounceFn(), { deep: true });
                                             <img
                                                 :alt="image.alt_text"
                                                 v-lazy="{
-                                                    src: image.path,
+                                                    src: image.thumbnail,
                                                     blurHash:
                                                         'LdHfL}oJR$WBKnfi%3ofT0kCM{ay',
                                                 }"
