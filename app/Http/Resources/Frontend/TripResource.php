@@ -125,7 +125,7 @@ class TripResource extends JsonResource
         $formatted_faqs     = [];
         $is_last_item_child = false;
         for ($i = 0; $i < count($faqs); $i++) {
-            if ($faqs[$i]->faq->type == 'faq') {
+            if ($faqs[$i]->faq && $faqs[$i]->faq->type == 'faq') {
                 if ($i === 0) {
                     $formatted_faqs[] = [
                         'title'       => $faqs[$i]->faq->title,
