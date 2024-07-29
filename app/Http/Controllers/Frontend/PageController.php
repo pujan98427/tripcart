@@ -59,6 +59,33 @@ class PageController extends Controller
             ->header('Content-Type', 'application/xml');
     }
 
+    public function robots(){
+        $lines = [
+            'User-agent: *',
+        ];
+        $agency = agency();
+        $sitemap = "sitemap/{$agency->domain}/sitemap.xml";
+        if (app()->environment('production')) {
+            $lines[] = 'Disallow: /config/';
+            $lines[] = 'Disallow: /storage/';
+            $lines[] = 'Disallow: /login/';
+            $lines[] = 'Disallow: /register/';
+            $lines[] = 'Disallow: /forget-password/';
+            $lines[] = 'Disallow: /password-notification/';
+            $lines[] = 'Disallow: /verify-email/';
+            $lines[] = 'Disallow: /agency-info/';
+            $lines[] = 'Allow: /';
+            $lines[] = 'Sitemap: ' . secureURL($sitemap);
+        } else {
+            $lines[] = 'Disallow: /';
+        }
+
+        $content = implode("\n", $lines);
+
+        return response($content, 200)
+            ->header('Content-Type', 'text/plain');
+    }
+
     private function renderPage(Request $request, PageType $pageType): View|RedirectResponse
     {
         if (request()->has('redirect') && request('redirect') == '/verify-email') {
