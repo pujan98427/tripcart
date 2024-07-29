@@ -159,14 +159,14 @@ const emits = defineEmits<{
     (event: "toggleImageModal", data: object);
 }>();
 const emitterFunction = () => {
-  alert('sdf')
+    alert("sdf");
 };
 
 let editorImage = ref(null);
 const pageCover = ref(null);
 const tools = {
-  unorderedList: {class: List,inlineToolbar: true},
-  paragraph: false,
+    unorderedList: { class: List, inlineToolbar: true },
+    paragraph: false,
 };
 
 const toggleImageModalCart = (args = null): void => {
@@ -176,7 +176,7 @@ const toggleImageModalCart = (args = null): void => {
 };
 
 function selectThisImage(image, socialType = null) {
-      editorImage.showImage(image.path, image.caption);
+    editorImage.showImage(image.path, image.caption);
 }
 </script>
 
@@ -185,9 +185,11 @@ function selectThisImage(image, socialType = null) {
         <Header />
         <main class="">
             <AsideMenu />
-            <section class="pl-[282px]  ">
-                <div class="max-w-[1139px] p-8  pb-[220px] relative bg-white mx-auto">
-                    <div class="flex justify-between items-center mb-6 ">
+            <section class="pl-[282px]">
+                <div
+                    class="max-w-[1139px] p-8 pb-[220px] relative bg-white mx-auto"
+                >
+                    <div class="flex justify-between items-center mb-6">
                         <!-- <h1 class="text-3xl">{{ currentIntegration.label }}</h1> -->
                         <h1 class="text-3xl">Payment Gateways</h1>
                         <!-- <SearchField class="max-w-[320px]" /> -->
@@ -209,7 +211,7 @@ function selectThisImage(image, socialType = null) {
                             </button>
                         </nav>
                     </div>
-                    <div class="mt-8" v-if="loading">
+                    <div class="" v-if="loading">
                         <TableLoader />
                     </div>
                     <div v-if="currentIntegration.key == 'payment-gateways'">
@@ -235,7 +237,15 @@ function selectThisImage(image, socialType = null) {
                                         </p>
                                     </div>
                                 </div>
-                                <div class=" inline-flex gap-4 items-center mt-4" :class="paymentGateway?.credential_fields?.length ? 'flex-[0_0_178px]':''">
+                                <div
+                                    class="inline-flex gap-4 items-center mt-4"
+                                    :class="
+                                        paymentGateway?.credential_fields
+                                            ?.length
+                                            ? 'flex-[0_0_178px]'
+                                            : ''
+                                    "
+                                >
                                     <SwitchToggle
                                         v-model="paymentGateway.is_active"
                                         @click="
@@ -247,7 +257,10 @@ function selectThisImage(image, socialType = null) {
                                     />
 
                                     <Button
-                                        v-if="paymentGateway?.credential_fields?.length"
+                                        v-if="
+                                            paymentGateway?.credential_fields
+                                                ?.length
+                                        "
                                         class="py-[11px] px-6"
                                         @click.prevent="
                                             handleGatewayConfiguration(
@@ -264,23 +277,30 @@ function selectThisImage(image, socialType = null) {
                                 class="border-t border-base-30"
                             ></div>
                         </div>
-                        <div class="fixed left-[298px] right-0 bg-white z-[9999] bottom-0">
+                        <div
+                            class="fixed left-[298px] right-0 bg-white z-[9999] bottom-0"
+                        >
                             <div class="max-w-[1139px] px-8 pb-8 mx-auto">
-                                <div class="py-12 bg-primary-10 mt-8 px-8 rounded-2xl ">
-                                    <div class="flex items-center justify-between gap-6">
+                                <div
+                                    class="py-12 bg-primary-10 mt-8 px-8 rounded-2xl"
+                                >
+                                    <div
+                                        class="flex items-center justify-between gap-6"
+                                    >
                                         <h3 class="text-3xl font-semibold">
-                                            Can’t find the payment gateway you are
-                                            looking for?
+                                            Can’t find the payment gateway you
+                                            are looking for?
                                         </h3>
 
                                         <Button
-                                            class="py-[11px] px-6 "
-                                            @click="requestPaymentGateway = true"
+                                            class="py-[11px] px-6"
+                                            @click="
+                                                requestPaymentGateway = true
+                                            "
                                             >Request Payment Gateway
                                         </Button>
                                     </div>
                                 </div>
-
                             </div>
                         </div>
                     </div>
@@ -379,19 +399,29 @@ function selectThisImage(image, socialType = null) {
             <Modal
                 v-if="gatewayModal.isOpen"
                 :maxHeight="'max-h-auto'"
-                :title="gateway.name =='Bank Transfer'? 'Add Bank Payment Details' :`Connect ${gateway.name}`"
+                :title="
+                    gateway.name == 'Bank Transfer'
+                        ? 'Add Bank Payment Details'
+                        : `Connect ${gateway.name}`
+                "
                 @closeModal="closeGatewayModal"
             >
-                <p v-if="gateway.name =='Bank Transfer'" class=" mt-1 text-base-70  text-sm"> Enable secure and seamless bank transfers for bookings, with real-time tracking and robust security.</p>
+                <p
+                    v-if="gateway.name == 'Bank Transfer'"
+                    class="mt-1 text-base-70 text-sm"
+                >
+                    Enable secure and seamless bank transfers for bookings, with
+                    real-time tracking and robust security.
+                </p>
                 <p class="mt-1 text-base-70 text-sm" v-else>
                     You can
-                    <a href="" class="text-primary-100"> refer to this guide</a> to obtain the necessary keys.
+                    <a href="" class="text-primary-100"> refer to this guide</a>
+                    to obtain the necessary keys.
                 </p>
                 <div class="border-b border-base-30 my-6"></div>
                 <form class="space-y-6" @submit.prevent="saveGateway">
                     <!-- field -->
-                    <template v-if="gateway.name =='Bank Transfer'">
-
+                    <template v-if="gateway.name == 'Bank Transfer'">
                         <!-- <textarea v-model="gateway.credential_fields[0].credential" v-autoResize rows="2" class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded-lg shadow-1 py-2.5 px-4" placeholder="Your bank details here..."></textarea> -->
                         <div class="bank-payment">
                             <Editor
@@ -407,11 +437,13 @@ function selectThisImage(image, socialType = null) {
                                 :tools="tools"
                                 @toggleImageModal="toggleImageModalCart"
                             />
-
                         </div>
                     </template>
-                    <div v-for="( credential, credentialIndex) in gateway.credential_fields"
-                         v-else
+                    <div
+                        v-for="(
+                            credential, credentialIndex
+                        ) in gateway.credential_fields"
+                        v-else
                         class="flex flex-col tablet-md:flex-row gap-4"
                         :key="`credential-${credentialIndex}`"
                     >
@@ -455,25 +487,35 @@ function selectThisImage(image, socialType = null) {
                                     />
                                 </span>
                             </div>
-                            <ValidationError :errors="validationErrors?.credential" />
+                            <ValidationError
+                                :errors="validationErrors?.credential"
+                            />
                         </div>
                     </div>
-                    <div class="border-b border-base-30 "></div>
+                    <div class="border-b border-base-30"></div>
                     <div class="flex gap-4 pt-2">
                         <Button class="px-6 py-[11px]" type="submit">
-                            {{ gateway.name =="Bank Transfer"? "Save": 'Save Credentials' }}
+                            {{
+                                gateway.name == "Bank Transfer"
+                                    ? "Save"
+                                    : "Save Credentials"
+                            }}
                         </Button>
                     </div>
                 </form>
             </Modal>
             <!-- // end of payment gateways configuration modal -->
-          <select-file ref="pageCover" title="Select Image" @file-selected="selectThisImage" />
+            <select-file
+                ref="pageCover"
+                title="Select Image"
+                @file-selected="selectThisImage"
+            />
         </main>
     </Layout>
 </template>
 <style>
 .bank-payment .ce-toolbar__settings-btn,
-.bank-payment .ce-toolbar__plus{
+.bank-payment .ce-toolbar__plus {
     display: none;
 }
 </style>

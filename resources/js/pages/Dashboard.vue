@@ -137,7 +137,7 @@ async function handleDateFilter(date, type) {
                         <div class="space-y-1">
                             <h2 class="text-lg pl-9 relative">
                                 <span
-                                    class="inline-block mr-4 align-text-bottom absolute left-0 top-2/4 -translate-y-2/4"
+                                    class="[animation:bounce_1s_infinite] inline-block mr-4 align-text-bottom absolute left-0 top-1.5"
                                 >
                                     <svg
                                         width="22"
@@ -935,3 +935,53 @@ async function handleDateFilter(date, type) {
         </main>
     </Layout>
 </template>
+<style lang="scss">
+@keyframes bounce {
+    from,
+    20%,
+    53%,
+    to {
+        -webkit-animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+        animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+        -webkit-transform: translate3d(0, 0, 0);
+        transform: translate3d(0, 0, 0);
+    }
+
+    40%,
+    43% {
+        -webkit-animation-timing-function: cubic-bezier(
+            0.755,
+            0.05,
+            0.855,
+            0.06
+        );
+        animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+        -webkit-transform: translate3d(0, 10px, 0) scaleY(1.1);
+        transform: translate3d(0, -10px, 0) scaleY(1.1);
+    }
+
+    70% {
+        -webkit-animation-timing-function: cubic-bezier(
+            0.755,
+            0.05,
+            0.855,
+            0.06
+        );
+        animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
+        -webkit-transform: translate3d(0, -5px, 0) scaleY(1.05);
+        transform: translate3d(0, -5px, 0) scaleY(1.05);
+    }
+
+    80% {
+        -webkit-transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+        transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
+        -webkit-transform: translate3d(0, 0, 0) scaleY(0.95);
+        transform: translate3d(0, 0, 0) scaleY(0.95);
+    }
+
+    90% {
+        -webkit-transform: translate3d(0, -4px, 0) scaleY(1.02);
+        transform: translate3d(0, -4px, 0) scaleY(1.02);
+    }
+}
+</style>

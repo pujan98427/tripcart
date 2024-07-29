@@ -85,7 +85,7 @@ watch(props, () => {
                         props.layout_settings[3].value">
                         {{props.layout_settings[3].value}}
                     </h2>
-                    <div class="space-y-6 mt-6 text-lg">
+                    <div class="space-y-6 mt-6">
                         <p
                             v-if="
                                 props.layout_settings &&
@@ -117,7 +117,7 @@ watch(props, () => {
                         v-if="props.layout_settings &&
                         props.layout_settings[5] &&
                         props.layout_settings[5].value"
-                        class="inline-block group rounded-lg mt-10 py-3.5 px-6 section-btn"
+                        class="inline-block text-tc_sm group rounded-lg mt-10 py-3.5 px-6 section-btn"
                         :class="
                             props.style_settings &&
                             props.style_settings[1] &&

@@ -57,7 +57,7 @@ const galleryFormData = ref<galleryFormDataInterface>({
     width: "",
     size: "",
     path: "",
-    created_at: ""
+    created_at: "",
 });
 let seoSocialType = ref(null);
 const selectedImage = ref(null);
@@ -69,7 +69,7 @@ const seoData = ref({
     slug: "",
     name: "Destinations",
     activity: "",
-    description: ""
+    description: "",
 });
 const emptyMessage = ref({
     title: "No destinations available",
@@ -78,14 +78,14 @@ const emptyMessage = ref({
 const filters = ref({
     perPage: 10,
     page: 1,
-    search_destination: ""
+    search_destination: "",
 });
 const isAllSelected = ref(false);
 const checkedDestination = ref([]);
 const showDestinationSetting = ref(false);
 const validationErrors = ref<ValidationErrorsInterface>({
     title: [],
-    description: []
+    description: [],
 });
 
 onMounted(() => {
@@ -174,7 +174,7 @@ const confirmDelete = (): void => {
 const deleteSelected = async () => {
     try {
         await deleteMultipleDestination({
-            destination_slugs: checkedDestination.value
+            destination_slugs: checkedDestination.value,
         });
         await fetchDestinations();
         toast.success("Deleted successfully");
@@ -197,7 +197,7 @@ const checkAllDestinations = () => {
 
     if (isAllSelected.value == true) {
         checkedDestination.value = destinations.value.data.map(
-            (destination) => destination.slug
+            (destination) => destination.slug,
         );
     } else {
         checkedDestination.value = [];
@@ -210,7 +210,7 @@ const isAllChecked = computed(() => {
 
 function addDestination() {
     router.push({
-        name: "create-destination"
+        name: "create-destination",
     });
 }
 
@@ -220,8 +220,8 @@ watch(
         debounceFn();
     },
     {
-        deep: true
-    }
+        deep: true,
+    },
 );
 
 function paginationData(pagination_param, page_no) {
@@ -309,7 +309,7 @@ function saveSetting() {
     const data = {
         title: seoData.value.detail_title,
         description: JSON.stringify(seoData.value.detail_description),
-        seo_page_type_identifier: "destination"
+        seo_page_type_identifier: "destination",
     };
     axios
         .put("/seo/detail", data)
@@ -324,7 +324,7 @@ function saveSetting() {
 }
 
 const saveNote = (note) => {
-  seoData.value.detail_description = note;
+    seoData.value.detail_description = note;
 };
 </script>
 
@@ -334,7 +334,7 @@ const saveNote = (note) => {
         <main class="">
             <AsideMenu />
             <section class="pl-[282px]">
-                <div class="max-w-[1139px] p-8 bg-white mx-auto ">
+                <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <div
                         class="flex items-center justify-between gap-4"
                         v-if="destinations && fetchedSeoData"
@@ -342,99 +342,192 @@ const saveNote = (note) => {
                         <div class="flex items-center gap-4 flex-1">
                             <div class="flex items-center4">
                                 <h2 class="text-3xl">Destinations</h2>
-                                <button class="border-l inline-flex items-center border-base-30 ml-4 pl-4">
-                                    <SettingSvg @click="toggleDestinationSetting" />
+                                <button
+                                    class="border-l inline-flex items-center border-base-30 ml-4 pl-4"
+                                >
+                                    <SettingSvg
+                                        @click="toggleDestinationSetting"
+                                    />
                                 </button>
                             </div>
                             <button
                                 @click.prevent="toggleSeoModal"
-                                class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]">
+                                class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
+                            >
                                 <span><RankSvg /></span>
                                 SEO
                             </button>
                         </div>
                         <div class="flex items-center gap-4">
-                            <SearchField class="max-w-[280px]" v-model="filters.search_destination" placeholder="Search "/>
-                            <Button classes="py-[11px] gap-2 inline-flex  px-6  text-sm" @click="addDestination">
+                            <SearchField
+                                class="max-w-[280px]"
+                                v-model="filters.search_destination"
+                                placeholder="Search "
+                            />
+                            <Button
+                                classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
+                                @click="addDestination"
+                            >
                                 <span class="inline-flex"><AddSvg /></span>
                                 Add New Destination
                             </Button>
                         </div>
                     </div>
-                    <div class="mt-8" v-if="loading">
+                    <div class="" v-if="loading">
                         <TableLoader />
                     </div>
                     <template v-else>
-                        <EmptyCase v-if="destinations.data.length < 1" :title="emptyMessage.title">
+                        <EmptyCase
+                            v-if="destinations.data.length < 1"
+                            :title="emptyMessage.title"
+                        >
                         </EmptyCase>
-                        <div v-else class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden">
+                        <div
+                            v-else
+                            class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                        >
                             <table class="w-full rounded-lg">
                                 <thead class="w-full">
-                                <tr class="rounded-t-2xl bg-base-10">
-                                    <th class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm">
-                                        <span class="inline-flex items-center">
-                                            <input
-                                                class="hidden select-all-checkbox"
-                                                type="checkbox"
-                                                id="checkAllDestination"
-                                                :checked="isAllChecked"
-                                                @click="
-                                                    checkAllDestinations
-                                                "
-                                                v-model="isAllSelected"
-                                            />
-                                            <label for="checkAllDestination" class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
-                                        </span>
+                                    <tr class="rounded-t-2xl bg-base-10">
+                                        <th
+                                            class="px-6 flex items-center gap-3 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
+                                        >
+                                            <span
+                                                class="inline-flex items-center"
+                                            >
+                                                <input
+                                                    class="hidden select-all-checkbox"
+                                                    type="checkbox"
+                                                    id="checkAllDestination"
+                                                    :checked="isAllChecked"
+                                                    @click="
+                                                        checkAllDestinations
+                                                    "
+                                                    v-model="isAllSelected"
+                                                />
+                                                <label
+                                                    for="checkAllDestination"
+                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                ></label>
+                                            </span>
 
-                                        <span class="align-middle inline-flex items-center gap-1">Destinations</span>
-                                    </th>
-                                    <th class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm">
-                                        Description
-                                    </th>
-                                    <th class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center">
-                                        Tours
-                                    </th>
-                                    <th class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm">
-                                        Actions
-                                    </th>
-                                </tr>
+                                            <span
+                                                class="align-middle inline-flex items-center gap-1"
+                                                >Destinations</span
+                                            >
+                                        </th>
+                                        <th
+                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                        >
+                                            Description
+                                        </th>
+                                        <th
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
+                                        >
+                                            Tours
+                                        </th>
+                                        <th
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
+                                        >
+                                            Actions
+                                        </th>
+                                    </tr>
                                 </thead>
                                 <tbody class="w-full">
-                                <template v-for="(destination, index) in destinations.data" :key="index">
-                                    <tr class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0">
-                                        <td class="px-6 py-4 w-[200px] md:w-[400px] relative font-medium text-sm text-base-100 text-left align-middle">
-                                            <span class="mr-3 inline-block absolute top-2/4 -translate-y-2/4">
-                                                <span class="inline-flex items-center">
-                                                    <input class="hidden simple-checkbox" type="checkbox"
-                                                           :id="destination.slug"
-                                                           :value="destination.slug"
-                                                           v-model="checkedDestination"
-                                                    />
-                                                    <label :for="destination.slug" class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"></label>
+                                    <template
+                                        v-for="(
+                                            destination, index
+                                        ) in destinations.data"
+                                        :key="index"
+                                    >
+                                        <tr
+                                            class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
+                                        >
+                                            <td
+                                                class="px-6 py-4 w-[200px] md:w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
+                                            >
+                                                <span
+                                                    class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
+                                                >
+                                                    <span
+                                                        class="inline-flex items-center"
+                                                    >
+                                                        <input
+                                                            class="hidden simple-checkbox"
+                                                            type="checkbox"
+                                                            :id="
+                                                                destination.slug
+                                                            "
+                                                            :value="
+                                                                destination.slug
+                                                            "
+                                                            v-model="
+                                                                checkedDestination
+                                                            "
+                                                        />
+                                                        <label
+                                                            :for="
+                                                                destination.slug
+                                                            "
+                                                            class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                        ></label>
+                                                    </span>
                                                 </span>
-                                            </span>
-                                            <div class="flex items-center pl-8">
-                                                <span v-if="destination.image" class="align-middle basis-10 inline-block mr-3">
-                                                    <img :src="destination.image" alt="Destination image" class="w-10 h-10 object-cover rounded-lg" />
-                                                </span>
-                                                <span v-else class="align-middle basis-10 inline-block mr-3">
-                                                    <PlaceholderSvg class="w-10 h-10 rounded-lg" />
-                                                </span>
+                                                <div
+                                                    class="flex items-center pl-8"
+                                                >
+                                                    <span
+                                                        v-if="destination.image"
+                                                        class="align-middle basis-10 inline-block mr-3"
+                                                    >
+                                                        <img
+                                                            :src="
+                                                                destination.image
+                                                            "
+                                                            alt="Destination image"
+                                                            class="w-10 h-10 object-cover rounded-lg"
+                                                        />
+                                                    </span>
+                                                    <span
+                                                        v-else
+                                                        class="align-middle basis-10 inline-block mr-3"
+                                                    >
+                                                        <PlaceholderSvg
+                                                            class="w-10 h-10 rounded-lg"
+                                                        />
+                                                    </span>
 
-                                                <span class="align-middle inline-block overflow-hidden flex-1">
-                                                    <router-link
-                                                        class="line-clamp-2 hover:text-primary-100"
-                                                        :to="{name: 'update-destination', params: {slug: destination.slug}}">
-                                                        {{destination.parent_id ? "-" : "" }} {{ destination.name }}
-                                                    </router-link>
-                                                </span>
-                                            </div>
-                                        </td>
+                                                    <span
+                                                        class="align-middle inline-block overflow-hidden flex-1"
+                                                    >
+                                                        <router-link
+                                                            class="line-clamp-2 hover:text-primary-100"
+                                                            :to="{
+                                                                name: 'update-destination',
+                                                                params: {
+                                                                    slug: destination.slug,
+                                                                },
+                                                            }"
+                                                        >
+                                                            {{
+                                                                destination.parent_id
+                                                                    ? "-"
+                                                                    : ""
+                                                            }}
+                                                            {{
+                                                                destination.name
+                                                            }}
+                                                        </router-link>
+                                                    </span>
+                                                </div>
+                                            </td>
 
-                                        <td class="px-6 py-4 text-sm text-base-70 w-[200px] md:w-[400px]">
-                                            <span class="line-clamp-2">
-                                              <editorjs-render
-                                                v-if="
+                                            <td
+                                                class="px-6 py-4 text-sm text-base-70 w-[200px] md:w-[400px]"
+                                            >
+                                                <span class="line-clamp-2">
+                                                    <editorjs-render
+                                                        v-if="
                                                             destination.description &&
                                                             destination
                                                                 .description
@@ -444,109 +537,216 @@ const saveNote = (note) => {
                                                                 .blocks.length >
                                                                 0
                                                         "
-                                                :blocks="[
+                                                        :blocks="[
                                                             destination
                                                                 .description
                                                                 .blocks[0],
                                                         ]"
-                                              />
-                                            </span>
-                                        </td>
-                                        <td class="px-6 py-4 text-sm text-center w-[100px]">
-                                            {{destination.trips_count > 0 ? destination.trips_count : "-" }}
-                                        </td>
-                                        <td class="px-6 py-4 whitespace-nowrap">
-                                            <span class="space-x-4">
-                                                <a :href="`${authStore.user.agency_domain}/${seoData.destination ?? ''}/${destination.slug}/`"
-                                                   target="_blank"
-                                                   class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer">
-                                                    <PreviewSvg />
-                                                    <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
-                                                        <span class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
-                                                        Preview
-                                                    </span>
-                                                </a>
-                                                <router-link
-                                                    class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
-                                                    :to="{name: 'update-destination', params: {slug: destination.slug}}">
-                                                    <EditSvg />
-                                                    <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
-                                                        <span class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
-                                                        Edit
-                                                    </span>
-                                                </router-link>
-
-                                                <span @click="toggleDeleteModal(destination.slug)" class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer">
-                                                    <DeleteSvg />
-                                                    <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
-                                                        <span class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
-                                                        Delete
-                                                    </span>
+                                                    />
                                                 </span>
-                                            </span>
-                                        </td>
-                                    </tr>
-
-                                    <tr v-for="(child, c_index) in destination.children" :key="c_index" class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0">
-                                        <td class="px-6 py-4 w-[200px] md:w-[400px] relative font-medium text-sm text-base-100 text-left align-middle">
-                                            <div class="flex items-center pl-8">
-                                                <span v-if="child.image" class="align-middle basis-10 inline-block mr-3">
-                                                    <img :src="child.image" alt="Destination image" class="w-10 h-10 object-cover rounded-lg" />
-                                                </span>
-                                                <span v-else class="align-middle basis-10 inline-block mr-3">
-                                                    <PlaceholderSvg class="w-10 h-10 rounded-lg" />
-                                                </span>
-
-                                                <span class="align-middle inline-block overflow-hidden flex-1">
+                                            </td>
+                                            <td
+                                                class="px-6 py-4 text-sm text-center w-[100px]"
+                                            >
+                                                {{
+                                                    destination.trips_count > 0
+                                                        ? destination.trips_count
+                                                        : "-"
+                                                }}
+                                            </td>
+                                            <td
+                                                class="px-6 py-4 whitespace-nowrap"
+                                            >
+                                                <span class="space-x-4">
+                                                    <a
+                                                        :href="`${authStore.user.agency_domain}/${seoData.destination ?? ''}/${destination.slug}/`"
+                                                        target="_blank"
+                                                        class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
+                                                    >
+                                                        <PreviewSvg />
+                                                        <span
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        >
+                                                            <span
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            ></span>
+                                                            Preview
+                                                        </span>
+                                                    </a>
                                                     <router-link
-                                                        class="line-clamp-2 hover:text-primary-100"
-                                                        :to="{name: 'update-destination', params: {slug: child.slug}}">
-                                                        {{child.parent_id ? "-" : "" }} {{ child.name }}
+                                                        class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                                                        :to="{
+                                                            name: 'update-destination',
+                                                            params: {
+                                                                slug: destination.slug,
+                                                            },
+                                                        }"
+                                                    >
+                                                        <EditSvg />
+                                                        <span
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        >
+                                                            <span
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            ></span>
+                                                            Edit
+                                                        </span>
                                                     </router-link>
-                                                </span>
-                                            </div>
-                                        </td>
 
-                                        <td class="px-6 py-4 text-sm text-base-70 w-[200px] md:w-[400px]">
-                                            <span class="line-clamp-2">
-                                              {{ child.description }}
-                                            </span>
-                                        </td>
-                                        <td class="px-6 py-4 text-sm text-center w-[100px]">
-                                            {{child.trips_count > 0 ? child.trips_count : "-" }}
-                                        </td>
-                                        <td class="px-6 py-4 whitespace-nowrap">
-                                            <span class="space-x-4">
-                                                <a :href="`${authStore.user.agency_domain}/${seoData.destination ?? ''}/${destination.slug}/${child.slug}/`"
-                                                   target="_blank"
-                                                   class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer">
-                                                    <PreviewSvg />
-                                                    <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
-                                                        <span class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
-                                                        Preview
-                                                    </span>
-                                                </a>
-                                                <router-link
-                                                    class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
-                                                    :to="{name: 'update-destination', params: {slug: child.slug}}">
-                                                    <EditSvg />
-                                                    <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
-                                                        <span class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
-                                                        Edit
-                                                    </span>
-                                                </router-link>
-
-                                                <span @click="toggleDeleteModal(child.slug)" class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer">
-                                                    <DeleteSvg />
-                                                    <span class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
-                                                        <span class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
-                                                        Delete
+                                                    <span
+                                                        @click="
+                                                            toggleDeleteModal(
+                                                                destination.slug,
+                                                            )
+                                                        "
+                                                        class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
+                                                    >
+                                                        <DeleteSvg />
+                                                        <span
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        >
+                                                            <span
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            ></span>
+                                                            Delete
+                                                        </span>
                                                     </span>
                                                 </span>
-                                            </span>
-                                        </td>
-                                    </tr>
-                                </template>
+                                            </td>
+                                        </tr>
+
+                                        <tr
+                                            v-for="(
+                                                child, c_index
+                                            ) in destination.children"
+                                            :key="c_index"
+                                            class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
+                                        >
+                                            <td
+                                                class="px-6 py-4 w-[200px] md:w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
+                                            >
+                                                <div
+                                                    class="flex items-center pl-8"
+                                                >
+                                                    <span
+                                                        v-if="child.image"
+                                                        class="align-middle basis-10 inline-block mr-3"
+                                                    >
+                                                        <img
+                                                            :src="child.image"
+                                                            alt="Destination image"
+                                                            class="w-10 h-10 object-cover rounded-lg"
+                                                        />
+                                                    </span>
+                                                    <span
+                                                        v-else
+                                                        class="align-middle basis-10 inline-block mr-3"
+                                                    >
+                                                        <PlaceholderSvg
+                                                            class="w-10 h-10 rounded-lg"
+                                                        />
+                                                    </span>
+
+                                                    <span
+                                                        class="align-middle inline-block overflow-hidden flex-1"
+                                                    >
+                                                        <router-link
+                                                            class="line-clamp-2 hover:text-primary-100"
+                                                            :to="{
+                                                                name: 'update-destination',
+                                                                params: {
+                                                                    slug: child.slug,
+                                                                },
+                                                            }"
+                                                        >
+                                                            {{
+                                                                child.parent_id
+                                                                    ? "-"
+                                                                    : ""
+                                                            }}
+                                                            {{ child.name }}
+                                                        </router-link>
+                                                    </span>
+                                                </div>
+                                            </td>
+
+                                            <td
+                                                class="px-6 py-4 text-sm text-base-70 w-[200px] md:w-[400px]"
+                                            >
+                                                <span class="line-clamp-2">
+                                                    {{ child.description }}
+                                                </span>
+                                            </td>
+                                            <td
+                                                class="px-6 py-4 text-sm text-center w-[100px]"
+                                            >
+                                                {{
+                                                    child.trips_count > 0
+                                                        ? child.trips_count
+                                                        : "-"
+                                                }}
+                                            </td>
+                                            <td
+                                                class="px-6 py-4 whitespace-nowrap"
+                                            >
+                                                <span class="space-x-4">
+                                                    <a
+                                                        :href="`${authStore.user.agency_domain}/${seoData.destination ?? ''}/${destination.slug}/${child.slug}/`"
+                                                        target="_blank"
+                                                        class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
+                                                    >
+                                                        <PreviewSvg />
+                                                        <span
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        >
+                                                            <span
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            ></span>
+                                                            Preview
+                                                        </span>
+                                                    </a>
+                                                    <router-link
+                                                        class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                                                        :to="{
+                                                            name: 'update-destination',
+                                                            params: {
+                                                                slug: child.slug,
+                                                            },
+                                                        }"
+                                                    >
+                                                        <EditSvg />
+                                                        <span
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        >
+                                                            <span
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            ></span>
+                                                            Edit
+                                                        </span>
+                                                    </router-link>
+
+                                                    <span
+                                                        @click="
+                                                            toggleDeleteModal(
+                                                                child.slug,
+                                                            )
+                                                        "
+                                                        class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
+                                                    >
+                                                        <DeleteSvg />
+                                                        <span
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        >
+                                                            <span
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            ></span>
+                                                            Delete
+                                                        </span>
+                                                    </span>
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </template>
                                 </tbody>
                                 <transition
                                     enter-active-class="transition ease-out duration-100"
@@ -617,7 +817,11 @@ const saveNote = (note) => {
             <div class="border-b border-base-30 my-6"></div>
             <div class="space-y-6">
                 <div class="">
-                    <label for="setting_title" class="text-sm font-medium text-base-100">Page Title <span class="text-alert-red">*</span> </label>
+                    <label
+                        for="setting_title"
+                        class="text-sm font-medium text-base-100"
+                        >Page Title <span class="text-alert-red">*</span>
+                    </label>
                     <Input
                         v-model="seoData.detail_title"
                         type="text"
@@ -628,13 +832,17 @@ const saveNote = (note) => {
                 </div>
 
                 <div class="destination-setting">
-                    <label for="setting_description" class="text-sm font-medium text-base-90">Description</label>
-<!--                    <textarea-->
-<!--                        v-model="seoData.detail_description"-->
-<!--                        v-autoResize-->
-<!--                        rows="2"-->
-<!--                        class="mt-1.5 w-full border min-h-[92px] border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"-->
-<!--                        placeholder="Enter Description"></textarea>-->
+                    <label
+                        for="setting_description"
+                        class="text-sm font-medium text-base-90"
+                        >Description</label
+                    >
+                    <!--                    <textarea-->
+                    <!--                        v-model="seoData.detail_description"-->
+                    <!--                        v-autoResize-->
+                    <!--                        rows="2"-->
+                    <!--                        class="mt-1.5 w-full border min-h-[92px] border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"-->
+                    <!--                        placeholder="Enter Description"></textarea>-->
                     <Editor
                         class="w-full border-t border-base-20 mt-4 pt-6 min-h-[220]"
                         placeholder="Enter Description"
@@ -644,10 +852,18 @@ const saveNote = (note) => {
                     <ValidationError :errors="validationErrors.description" />
                 </div>
 
-                <Button @click="saveSetting" class="bg-primary-100 text-white px-6 py-[11px] mt-8">Save</Button>
+                <Button
+                    @click="saveSetting"
+                    class="bg-primary-100 text-white px-6 py-[11px] mt-8"
+                    >Save</Button
+                >
             </div>
         </Modal>
-        <select-file ref="seoImage" title="Featured Image" @file-selected="selectThisImage" />
+        <select-file
+            ref="seoImage"
+            title="Featured Image"
+            @file-selected="selectThisImage"
+        />
     </Layout>
 </template>
 <style scoped>
@@ -665,11 +881,10 @@ const saveNote = (note) => {
     transform: translateY(10px);
     opacity: 0;
 }
-
 </style>
 <style>
 .destination-setting .ce-toolbar__settings-btn,
-.destination-setting .ce-toolbar__plus{
-  display: none;
+.destination-setting .ce-toolbar__plus {
+    display: none;
 }
 </style>

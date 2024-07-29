@@ -22,13 +22,13 @@
                         <h4 class="text-tc_lg"> 
                             {{$activeItem->title}}  </h4>
                         @if (strlen($activeItem->description) > 125 && !$showFullDescription)
-                            <p class="mt-2 text-tc_xs addon-description leading-[1.73] ">
+                            <p class="mt-2 text-tc_sm addon-description leading-[1.73] ">
                                 {{ substr($activeItem->description, 0, 125) }}...
                                 {{-- <x-tooltip>{{ $this->item->description }}</x-tooltip> --}}
                             </p>
                             <button class="underline-offset-4 text-tc_sm mt-3 font-medium hover:underline-offset-[6px] underline text-primary-100 hover:text-primary-100/90" wire:click="showHideDescription">Read More</button>
                         @else
-                            <p class="mt-2 text-tc_xs addon-description leading-[1.73] ">
+                            <p class="mt-2 text-tc_sm addon-description leading-[1.73] ">
                                 {{ $activeItem->description }}
                                 {{-- <x-tooltip>{{ $this->item->description }}</x-tooltip> --}}
                             </p>

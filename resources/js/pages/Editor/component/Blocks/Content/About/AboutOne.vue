@@ -90,7 +90,7 @@ watch(props, () => {
                 </div>
                 <a
                     :href="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].value ? props.layout_settings[6].value : '#'"
-                    class="inline-block group rounded-lg mt-10 py-3.5 px-6 section-btn"
+                    class="inline-block text-tc_sm group rounded-lg mt-10 py-3.5 px-6 section-btn"
                     v-if="props.layout_settings &&
                         props.layout_settings[5] &&
                         props.layout_settings[5].value"
