@@ -55,16 +55,22 @@ class PostCategoryController extends Controller
                 'url'   => route("category.index", ["slug" => $parentSlug]),
                 'label' => $category->parentPostCategory->title,
             ];
+            $breadcrumbs[] = [
+                'url'   => route("child_category.index", ["parentSlug" => $parentSlug, "slug" => $category->slug]),
+                'label' => $category->title,
+            ];
+        }else{
+            $breadcrumbs[] = [
+                'url'   => route("category.index", ["slug" => $category->slug]),
+                'label' => $category->title,
+            ];
         }
-        $breadcrumbs[] = [
-            'url'   => route("category.index", ["slug" => $category->slug]),
-            'label' => $category->title,
-        ];
 
-        $paginated_posts = Post::with(["galleries"])
-            ->whereHas("postCategories", function ($q) use ($category) {
-                $q->where("post_categories.id", $category->id);
-            })
+
+        $paginated_posts = Post::with(["galleries", "postCategories:id,parent_id,title,slug"])
+//            ->withWhereHas("postCategories", function ($q) use ($category) {
+//                $q->where("post_categories.id", $category->id);
+//            })
             ->wherePublished(true)
             ->where('agency_id', $agency->id)
             ->paginate(config('travel-sass.search_per_page'));

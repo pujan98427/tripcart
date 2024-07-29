@@ -40,7 +40,7 @@ class PostController extends Controller
             ],
         ];
 
-        $paginated_posts = Post::with(["galleries", "postCategories:id,title,slug"])
+        $paginated_posts = Post::with(["galleries", "postCategories:id,parent_id,title,slug"])
             ->where('agency_id', $agency->id)
             ->wherePublished(true)
             ->latest()

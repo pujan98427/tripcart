@@ -46,7 +46,7 @@ class AuthorController extends Controller
                 'label' => $author->full_name ?? $author->slug,
             ],
         ];
-        $paginated_posts = Post::with(["galleries"])
+        $paginated_posts = Post::with(["galleries", "postCategories:id,parent_id,title,slug"])
             ->where("author_id", $author->id)
             ->where('agency_id', $agency->id)
             ->orderBy('created_at', 'desc')

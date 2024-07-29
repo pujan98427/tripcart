@@ -101,11 +101,11 @@
                 {{ $page_title ?? "Destinations" }}
             </h1>
             @if ($page_description)
-                <p
+                <div
                     class="text-center max-w-[864px] mx-auto mt-4 page-description"
                 >
-                    {{ $page_description }}
-                </p>
+                    <x-editor-description :content="$page_description"/>
+                </div>
             @endif
         </div>
     </div>

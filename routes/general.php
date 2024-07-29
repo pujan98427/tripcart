@@ -54,7 +54,7 @@ Route::group(['middleware' => ['add-trailing-slash', 'domain-validator', 'redire
         Route::get("/$seoDestination/{destinationSlug}", $searchClass);
         Route::get("/$seoDestination/{destinationSlug}/{destinationChildSlug}", $searchClass);
         Route::get("/$seoCategory/{slug}", [PostCategoryController::class, 'index'])->name('category.index');
-        Route::get("/$seoCategory/{parentSlug}/{slug}", [PostCategoryController::class, 'index']);
+        Route::get("/$seoCategory/{parentSlug}/{slug}", [PostCategoryController::class, 'index'])->name('child_category.index');
         Route::get("/$seoPost", [PostController::class, 'blog'])->name('agency.blog');
     }
 });
