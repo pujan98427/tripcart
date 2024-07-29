@@ -40,7 +40,7 @@
                         <div class="space-y-5">
                             @foreach ($layout_settings[4]->features as $field)
                                 <div
-                                    class="flex items-center gap-2 text-[rgb(var(--footerTextColor))]"
+                                    class="flex items-center gap-2 text-tc_sm text-[rgb(var(--footerTextColor))]"
                                 >
                                     <span
                                         class="inline-block align-middle text-[rgb(var(--footerTextColor))] icon"
