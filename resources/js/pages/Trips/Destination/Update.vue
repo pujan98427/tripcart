@@ -24,6 +24,7 @@ import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { useAccountStore } from "@/store/account.store.ts";
 import Editor from "@/components/Editor.vue";
 import Marker from "@editorjs/marker";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 
 const authStore = useAuthStore();
 const toast = createToaster();
@@ -245,13 +246,21 @@ const saveNote = (note) => {
                     <div class="">
                         <form class="" v-if="loaded" @submit.prevent="updateDestination">
                             <div class="flex justify-between gap-4">
-                                <input
+                                <div class="flex items-center">
+                                  <router-link
+                                    :to="{ name: 'destination' }"
+                                    class="hover:text-primary-100 border-r border-base-30 mr-4 pr-6"
+                                  >
+                                    <ArrowLeftSvg />
+                                  </router-link>
+                                  <input
                                     v-model="formData.name"
                                     autofocus
                                     class="text-3xl openInput text-base-100 font-medium p-1 w-full"
                                     placeholder="Destination Name"
                                     type="text"
-                                />
+                                  />
+                                </div>
                                 <div class="flex items-center gap-4">
                                     <a :href="`${authStore.user.agency_domain}/${seoData.destination}${parentSlug?`/${parentSlug}`:''}/${formData.slug}/`"
                                         class="inline-block text-base-100 hover:text-primary-100 ml-1.5 cursor-pointer"

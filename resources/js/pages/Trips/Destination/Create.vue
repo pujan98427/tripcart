@@ -18,6 +18,7 @@ import { Image } from "@/services/gallery/types.ts";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import Editor from "@/components/Editor.vue";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 
 const toast = createToaster();
 const router = useRouter();
@@ -151,10 +152,18 @@ const saveNote = (note) => {
                 <div class="max-w-[1139px] p-8 bg-white mx-auto ">
                     <div class="text-left">
                         <form @submit.prevent="createDestination">
-                            <div>
+
+
+                            <div class="flex items-center">
+                              <router-link
+                                :to="{ name: 'destination' }"
+                                class="hover:text-primary-100 border-r border-base-30 mr-4 pr-6"
+                              >
+                                <ArrowLeftSvg />
+                              </router-link>
                                 <input
                                     type="text"
-                                    class="text-3xl openInput text-base-100 font-medium p-1 w-full"
+                                    class="text-3xl openInput text-base-100 font-medium p-1 "
                                     placeholder="Destination Name"
                                     v-model="formData.name"
                                     autofocus

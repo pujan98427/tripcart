@@ -366,7 +366,7 @@ function generateSlug(name: string): string {
 
 const debouncedSlugGenerator = useDebounceFn(
     async() => {
-        if (tripStore.isInitialTrip) {
+        if (tripStore.isInitialTrip && generalTrip.value.name.length > 0) {
             const resp = await generateTripSlug(generalTrip.value.name);
             generalTrip.value.slug = resp.data.slug;
         }
@@ -378,19 +378,26 @@ const debouncedSlugGenerator = useDebounceFn(
 );
 
 const debounceCheckSlugAvailability = useDebounceFn(
-    async () => {
-      checkingSlugAvailability.value = true;
-          try{
-            let response = await checkTripExists(generalTrip.value.slug);
-            if(response.data.status == "success"){
-              slugAvailable.value = false;
-              slugAvailableMessage.value = "Url is not available";
-            }
-          }catch (error) {
-            slugAvailable.value = true;
-            slugAvailableMessage.value = "Url is available";
+    async (slug) => {
+      if (slug){
+        checkingSlugAvailability.value = true;
+        generalTrip.value.slug = slug;
+        try{
+          let response = await checkTripExists(generalTrip.value.slug);
+          if(response.data.status == "success"){
+            slugAvailable.value = false;
+            slugAvailableMessage.value = "Url is not available";
           }
-      checkingSlugAvailability.value = false;
+        }catch (error) {
+          slugAvailable.value = true;
+          slugAvailableMessage.value = "Url is available";
+        }
+        checkingSlugAvailability.value = false;
+      }else{
+        slugAvailable.value = false;
+        slugAvailableMessage.value = null;
+      }
+
     },
     500,
     { maxWait: 1000 },
@@ -399,7 +406,7 @@ const debounceCheckSlugAvailability = useDebounceFn(
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
 watch(() => destinationFormData.value.name, debouncedSlugGenerator);
 watch(() => activityFormData.value.name, debouncedSlugGenerator);
-watch(() => generalTrip.value.slug, debounceCheckSlugAvailability);
+// watch(() => generalTrip.value.slug, debounceCheckSlugAvailability);
 
 /**
  * Trip image handling
@@ -613,11 +620,11 @@ const selectedEditorTools = getAllTools();
                             type="url"
                         />
                         <Input
-                            :value="`${generalTrip.slug}/`"
+                            :value="`${generalTrip.slug}`"
                             class="rounded-tl-[0] flex-1 rounded-bl-[0]"
-                            placeholder="add-trip-slug"
+                            placeholder="tour-name"
                             type="text"
-                            @change="updateSlugDirectly($event.target.value)"
+                            @keyup="debounceCheckSlugAvailability($event.target.value)"
                         />
                     </div>
                     <ValidationError :errors="validationErrors.slug" />

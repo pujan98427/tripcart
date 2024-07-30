@@ -21,6 +21,7 @@ import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { useAccountStore } from "@/store/account.store.ts";
 import { Image } from "@/services/gallery/types.ts";
 import Editor from "@/components/Editor.vue";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 
 const authStore = useAuthStore();
 const toast = createToaster();
@@ -256,6 +257,12 @@ const saveNote = (note) => {
                             <div
                                 class="flex items-center justify-between gap-4"
                             >
+                                <router-link
+                                  :to="{ name: 'activity' }"
+                                  class="hover:text-primary-100 border-r border-base-30 mr-4 pr-6"
+                                >
+                                  <ArrowLeftSvg />
+                                </router-link>
                                 <input
                                     v-model="formData.name"
                                     autofocus
