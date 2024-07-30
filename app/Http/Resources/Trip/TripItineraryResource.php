@@ -34,7 +34,7 @@ class TripItineraryResource extends JsonResource
                 return [
                     'id' => $image->id,
                     'path' => GalleryService::getFullImagePath($image->image),
-                    'thumbnail' => asset($image->thumbnail),
+                    'thumbnail' => $image->thumbnail ? asset($image->thumbnail) : GalleryService::getFullImagePath($image->image),
                 ];
             })),
         ];
