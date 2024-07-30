@@ -31,6 +31,7 @@ import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { Image } from "@/services/gallery/types.ts";
 import { useAccountStore } from "@/store/account.store.ts";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 
 const ErrorModal = ref(false);
 const authStore = useAuthStore();
@@ -264,18 +265,24 @@ const updateSlug = (slug) => {
                                 <div
                                     class="flex items-center justify-between gap-4"
                                 >
-
-                                    <h2
+                                    <div class="flex items-center">
+                                      <router-link
+                                        :to="{ name: 'post-category' }"
+                                        class="hover:text-primary-100 border-r border-base-30 mr-4 pr-6"
+                                      >
+                                        <ArrowLeftSvg />
+                                      </router-link>
+                                      <h2
                                         class="text-3xl openInput CategoryTitle"
                                         placeholder="Add title"
                                         contenteditable="true"
                                         @input="CategoryTitle($event.target.innerText)"
                                         autofocus
-                                    >
+                                      >
                                         {{ formData.title }}
-                                    </h2>
+                                      </h2>
+                                    </div>
                                     <div class="flex items-center gap-4">
-
                                        <a
                                           :href="`${
                                               authStore.user.agency_domain

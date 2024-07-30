@@ -2,25 +2,13 @@
 import { onMounted, ref, onUnmounted } from "vue";
 import Button from "@/components/Button.vue";
 import { storeToRefs } from "pinia";
-import HorizontalDotSvg from "@/svgs/HorizontalDotSvg.vue";
-import FacebookSvg from "@/svgs/FacebookSvg.vue";
-import TwitterSvg from "@/svgs/TwitterSvg.vue";
-import ButtonOutlinePrimary from "@/components/ButtonOutlinePrimary.vue";
 import { useTripStore } from "@/store/useTripStore";
 import { createToaster } from "@/toast";
-import axios, { AxiosError, AxiosResponse } from "axios";
 import { useRouter } from "vue-router";
 import RankSvg from "@/svgs/RankSvg.vue";
 import DropdownCard from "@/components/DropdownCard.vue";
-import Modal from "@/components/Modal.vue";
-import Input from "@/components/Input.vue";
-import Warning from "@/components/Warning.vue";
-import UploadSvg from "@/svgs/UploadSvg.vue";
-import CheckBox from "@/components/CheckBox.vue";
-import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
-import ToolTip from "@/components/ToolTip.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
-import { saveDraftTrip,deleteTripData, savePublishTrip } from "@/services/trip";
+import {deleteTripData } from "@/services/trip";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
@@ -30,7 +18,6 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import { useAccountStore } from "@/store/account.store.ts";
 const expandDropdown = ref<boolean>(false);
-let description = ref([]);
 const toast = createToaster();
 const useTrip = useTripStore();
 const accountStore = useAccountStore();
@@ -46,7 +33,7 @@ const props = defineProps({
     },
     tripUrl: {
         type: String,
-        required: true,
+        required: false,
     },
     currentComponent: {
         type: String,
