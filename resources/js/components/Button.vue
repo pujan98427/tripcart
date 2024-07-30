@@ -68,6 +68,6 @@ const emitElseSubmit = (): void => {
         @click="emitElseSubmit"
         :disabled="props.disabled"
     >
-        <SpinnerSvg1 v-if="loading" class="mt-0.5 mr-1"/><slot></slot>
+       <span class="inline-block mr-1"  v-if="loading"><SpinnerSvg1 /></span> <slot></slot>
     </button>
 </template>

@@ -38,57 +38,76 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div>
-        <h2>Business Address</h2>
-        <form class="mt-10" @submit.prevent="saveAgencyAddress">
+  <div>
+        <h2 class="text-3xl">Business Address</h2>
+        <div class="border-t-[3px] mt-4 border-[#0AB451] w-16"></div>
+        <form class="mt-8 space-y-6" @submit.prevent="saveAgencyAddress">
             <div class="">
-                <label class="text-base-100 text-sm font-medium">Country</label>
-                <v-select
-                    v-model="formData.country"
-                    class="w-full text-sm mt-1"
-                    :options="store.countries"
-                    clearable
-                    label="name"
-                    placeholder="Select country"
-                    :reduce="country => country.id">
-                    <template v-slot:option="option">
-                        <span class="mr-2">{{ option.flag_emoji }}</span><span>{{ option.name }}</span>
-                    </template>
-                    <template v-slot:selected-option="option">
-                        <span class="mr-1 mb-1">{{ option.flag_emoji }}</span><span>{{ option.name }}</span>
-                    </template>
-                </v-select>
+            <label class="text-base-100 text-sm font-medium">Country</label>
+            <v-select
+                v-model="formData.country"
+                class="w-full text-sm mt-1"
+                :options="store.countries"
+                clearable
+                label="name"
+                placeholder="Select country"
+                :reduce="country => country.id">
+                <template v-slot:option="option">
+                    <span class="mr-2">{{ option.flag_emoji }}</span><span>{{ option.name }}</span>
+                </template>
+                <template v-slot:selected-option="option">
+                    <span class="mr-1 mb-1">{{ option.flag_emoji }}</span><span>{{ option.name }}</span>
+                </template>
+            </v-select>
+        </div>
+            <div class="">
+                <label class="text-base-100 text-sm font-medium">Street Address
+                </label>
+                <Input v-model="formData.streetAddress"  placeholder="eg: Explore Himalaya" type="text" class="mt-1.5" /> 
             </div>
-            <div class=" mt-4">
-                <label class="text-base-100 text-sm font-medium">Street Address</label>
-                <Input v-model="formData.streetAddress" type="text" class="mt-1.5" />
-            </div>
-            <div class=" mt-4">
-                <label class="text-base-100 text-sm font-medium">State/Province</label>
+            <div class=" ">
+                <label class="text-base-100 text-sm font-medium">State/Province
+                </label>
                 <Input v-model="formData.state" type="text" class="mt-1.5"/>
+                
+               
             </div>
-            <div class=" mt-4">
-                <label class="text-base-100 text-sm font-medium">City</label>
-                <Input v-model="formData.city" type="text" class="mt-1.5" />
+            <div class=" ">
+                <label class="text-base-100 text-sm font-medium">City
+                </label>
+                <Input v-model="formData.city" type="text" class="mt-1.5"/>
+                
+               
             </div>
             <div class=" mt-4">
                 <label class="text-base-100 text-sm font-medium">Zip/Postal Code</label>
                 <Input v-model="formData.zipCode" type="text" class="mt-1.5" />
             </div>
-
-            <div class="flex gap-10 text-right mt-14">
-                <Button button-type="button" classes="py-[11px] px-6" @click.prevent="router.push({name: 'website-info'})">
+           
+            <div class="flex items-center justify-between gap-10 text-right pt-2">
+                <Button
+                    button-type="button"
+                    :primary-outline="true"
+                    classes="py-[11px] px-6"
+                   @click.prevent="router.push({name: 'website-info'})"
+                >
                     Back
                 </Button>
-                <Button button-type="submit" classes="py-[11px] px-6 flex">
-                    <SpinnerSvg1 v-if="submitting" class="mt-0.5 mr-1"/>Complete
-                </Button>
+                    <Button button-type="submit" classes="py-[11px] px-6 flex"  :primary-outline="true">
+                        <SpinnerSvg1 v-if="submitting" class="mr-1" />Complete
+                    </Button>
+                
             </div>
         </form>
-
     </div>
+
+
+
+
+   
 </template>
 
 <style scoped>
 
 </style>
+

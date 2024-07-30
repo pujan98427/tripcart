@@ -139,11 +139,11 @@ onMounted(async () => {
 
 <template>
     <div>
-        <h2>Setup Your Website</h2>
-        <form class="mt-10" @submit.prevent="storeAgency">
+        <h2 class="text-3xl">Setup Your Website</h2>
+        <div class="border-t-[3px] mt-4 border-[#0AB451] w-16"></div>
+        <form class="mt-8 space-y-6" @submit.prevent="storeAgency">
             <div class="">
                 <label class="text-base-100 text-sm font-medium">Company Name
-                    <span class="text-alert-red">*</span>
                 </label>
                 <Input
                     type="text"
@@ -154,34 +154,36 @@ onMounted(async () => {
                 />
                 <ValidationError :errors="agencyError.name ?? []" />
             </div>
-            <div class=" mt-4">
+            <div class=" ">
                 <label class="text-base-100 text-sm font-medium">Subdomain Name
-                    <span class="text-alert-red">*</span>
                 </label>
-                <Input
-                    type="text"
-                    class="mt-1.5"
-                    placeholder=""
-                    v-model="store.companyProfile.domain"
-                    @input="checkSubdomainDf"
-                />.tripcart.site
-                <br>
-                <span v-if="subdomainLoading"><SpinnerSvg1/>Checking</span>
-                <span class="flex text-green-700" v-else-if="subdomainAvailable && subdomainResponseMessage"><CheckedCircleSvg class=""/> {{ subdomainResponseMessage }}</span>
-                <span class="flex text-danger" v-else-if="!subdomainAvailable && subdomainResponseMessage"><CrossSvg class=""/>{{ subdomainResponseMessage }}</span>
+                <div class="relative mt-1.5">
+                    <Input
+                        type="text"
+                        class=" pr-32"
+                        placeholder=""
+                        v-model="store.companyProfile.domain"
+                        @input="checkSubdomainDf"
+                    /><span class="absolute right-0 font-medium py-2.5 px-3.5 rounded-r-lg bg-[#DCDFEA]">.tripcart.site</span>
+
+                </div>
+                
+                <span v-if="subdomainLoading" class="inline-flex font-medium items-center mt-2 gap-2 text-sm text-[#0AB451]"><SpinnerSvg1/><span class="text-base-90">Checking</span></span>
+                <span class="inline-flex text-sm font-medium items-center mt-2 gap-2 text-[#0AB451]" v-else-if="subdomainAvailable && subdomainResponseMessage"><CheckedCircleSvg class=""/> {{ subdomainResponseMessage }}</span>
+                <span class="inline-flex text-sm items-center font-medium mt-2 gap-2 text-danger" v-else-if="!subdomainAvailable && subdomainResponseMessage"><CrossSvg class=""/>{{ subdomainResponseMessage }}</span>
                 <ValidationError :errors="agencyError.subdomain ?? []" />
             </div>
 
-            <p>
+            <p class="text-sm text-base-90">
                 This is the URL to live preview your website. You can use
                 your custom domain like yourwebsite.com and connect it to
                 this website.
             </p>
-            <div class=" text-center mt-14">
-                <Button v-if="store.companyProfile" button-type="submit" classes="flex" :loading="submitting">
+            <div class=" pt-2 ">
+                <Button v-if="store.companyProfile" button-type="submit" classes="w-full" :loading="submitting">
                     Update My Website
                 </Button>
-                <Button v-else button-type="submit" classes="flex" :disabled="!subdomainAvailable" :loading="submitting">
+                <Button v-else button-type="submit" classes="flex items-center justify-center w-full text-center" :disabled="!subdomainAvailable" :loading="submitting">
                    Create My Website
                 </Button>
             </div>
