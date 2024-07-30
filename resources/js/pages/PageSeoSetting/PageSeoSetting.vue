@@ -176,6 +176,10 @@ const generalSeoDetails= ref({
         maxTitleWidth: 580,
         descriptionWidth: 0,
         maxDescriptionWidth: 920
+    },
+    preview:{
+        title: "",
+        description: ""
     }
 });
 
@@ -215,18 +219,34 @@ const checkTextWidth = (title, description) => {
     if (generalSeoDetails.value.width.titleWidth > generalSeoDetails.value.width.maxTitleWidth) {
         console.info(`Title width : ${generalSeoDetails.value.width.titleWidth}px`);
         console.warn('Title exceeds maximum width of 580px');
+        generalSeoDetails.value.preview.title = truncateTextToFit(title, generalSeoDetails.value.width.maxTitleWidth, titleFontStyle);
     }else{
         console.info(`Title width : ${generalSeoDetails.value.width.titleWidth}px`);
+        generalSeoDetails.value.preview.title = title;
     }
 
     if (generalSeoDetails.value.width.descriptionWidth > generalSeoDetails.value.width.maxDescriptionWidth) {
         console.info(`Description width : ${generalSeoDetails.value.width.descriptionWidth}px`);
         console.warn('Description exceeds maximum width of 920px');
+        generalSeoDetails.value.preview.description = truncateTextToFit(description, generalSeoDetails.value.width.maxDescriptionWidth, descriptionFontStyle);
     }else{
         console.info(`Description width : ${generalSeoDetails.value.width.descriptionWidth}px`);
+        generalSeoDetails.value.preview.description = description;
     }
 };
 
+// Function to truncate text to fit within the maximum width
+const truncateTextToFit = (text, maxWidth, fontStyle) => {
+  let truncatedText = text;
+  let width = getTextWidth(truncatedText, fontStyle);
+
+  while (width > maxWidth && truncatedText.length > 0) {
+    truncatedText = truncatedText.slice(0, -1); // Remove last character
+    width = getTextWidth(truncatedText + " ...", fontStyle); // Measure with ellipsis
+  }
+
+  return truncatedText + (width > maxWidth ? "" : " ...");
+};
 // Ensure that font loading does not interfere with measurement accuracy
 const ensureFontLoaded = async () => {
   if (document.fonts) {
@@ -539,13 +559,13 @@ const generalDescriptionPercentage = computed(() =>
                                     {{ props.url }}
                                 </a>
                                 <h3 class="text-base mt-2">
-                                    {{ formData.title }}
+                                    {{ generalSeoDetails.preview.title }}
                                 </h3>
 
                                 <p
                                     class="text-base-90 text-sm mt-1 line-clamp-2"
                                 >
-                                    {{ formData.description }}
+                                    {{ generalSeoDetails.preview.description }}
                                 </p>
                                 <div
                                     class="bg-primary-10 px-6 py-4 rounded-lg mt-3 border border-base-30"
