@@ -104,7 +104,7 @@
                             <a
                                 href="{{ $navigation["link"] ? "$navigation[link]/" : ($navigation["custom_link"] ?: "#") }}"
                                 aria-label=" {{ $navigation["name"] }}"
-                                class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] text-base-80 group-hover:[rgb(var(--primary-color-100))]"
+                                class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] text-base-100 group-hover:[rgb(var(--primary-color-100))]"
                             >
                                 {{ $navigation["name"] }}
                             </a>
@@ -112,11 +112,11 @@
                             <a
                                 href="{{ $navigation["link"] ? "$navigation[link]/" : ($navigation["custom_link"] ?: "#") }}"
                                 aria-label=" {{ $navigation["name"] }}"
-                                class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] inline-flex group items-center gap-2 text-base-80"
+                                class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))]  group   text-base-100"
                             >
                                 {{ $navigation["name"] }}
                                 <span
-                                    class="inline-block icon-arrow  rotate-180 text-base-80 group-hover:text-[rgb(var(--primary-color-100))] pr-1"
+                                    class="inline-block icon-arrow  rotate-180 text-base-100 group-hover:text-[rgb(var(--primary-color-100))] pr-1"
                                 >
                                     <x-svgs.ChevronDownSvg />
                                 </span>
@@ -132,12 +132,12 @@
                                         @if (count($secondLevel["links"]) > 0)
                                             <a
                                                 href="{{ $secondLevel["link"] ? "$secondLevel[link]/" : ($secondLevel["custom_link"] ?: "#") }}"
-                                                class="px-6 py-4 text-tc_sm flex justify-between items-center hover:text-[rgb(var(--primary-color-100))]"
+                                                class="px-6 py-4 text-tc_sm flex justify-between bg-[rgb(var(white-color))] hover:bg-[rgba(var(--primary-color-100),0.1)] items-center hover:text-[rgb(var(--primary-color-100))]"
                                                 aria-label="  {{ $secondLevel["name"] }}"
                                             >
                                                 {{ $secondLevel["name"] }}
                                                 <span
-                                                    class="inline-block rotate-90 icon-arrow text-base-90"
+                                                    class="inline-block rotate-90 icon-arrow text-base-100"
                                                 >
                                                     <x-svgs.ChevronDownSvg />
                                                 </span>
@@ -150,7 +150,7 @@
                                                     <li class="relative group">
                                                         <a
                                                             href="{{ $thirdLevel["link"] ? "$thirdLevel[link]/" : ($thirdLevel["custom_link"] ?: "#") }}"
-                                                            class="px-6 py-4 text-tc_sm block hover:text-[rgb(var(--primary-color-100))]"
+                                                            class="px-6 py-4 text-tc_sm block bg-[rgb(var(white-color))] hover:bg-[rgba(var(--primary-color-100),0.1)] hover:text-[rgb(var(--primary-color-100))]"
                                                             aria-label="{{ $thirdLevel["name"] }}"
                                                         >
                                                             {{ $thirdLevel["name"] }}
@@ -161,7 +161,7 @@
                                         @else
                                             <a
                                                 href="{{ $secondLevel["link"] ? "$secondLevel[link]/" : ($secondLevel["custom_link"] ?: "#") }}"
-                                                class="px-6 py-4 block text-tc_sm font-semibold hover:text-[rgb(var(--primary-color-100))]"
+                                                class="px-6 py-4 block text-tc_sm font-semibold hover:text-[rgb(var(--primary-color-100))] "
                                             >
                                                 {{ $secondLevel["name"] }}
                                             </a>

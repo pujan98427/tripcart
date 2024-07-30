@@ -158,9 +158,9 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
     (event: "toggleImageModal", data: object);
 }>();
-const emitterFunction = () => {
-    alert("sdf");
-};
+// const emitterFunction = () => {
+//     alert("sdf");
+// };
 
 let editorImage = ref(null);
 const pageCover = ref(null);

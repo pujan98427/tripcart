@@ -425,7 +425,7 @@
                                     @if ($activities->count() > 4)
                                         <x-button-primary-blue
                                             wire:click="toggleShowAllActivityFilters()"
-                                            class="py-[7px] px-6 w-full mt-6"
+                                            class="py-[11px] text-tc_xs px-6 w-full mt-6"
                                         >
                                             {{ $showAllActivityFiltersText }}
                                         </x-button-primary-blue>
@@ -963,7 +963,7 @@
                         class="max-[1024px]:bg-primary-10 max-[1024px]:px-5 max-[1024px]:py-4"
                     >
                         <p
-                            class="text-center lg:text-left lg:mt-6 mt-4 tour-found"
+                            class="text-center lg:text-left text-tc_sm lg:mt-6 mt-4 tour-found"
                         >
                             {{ $trips->total() }}
                             tour{{ $trips->total() > 1 ? "s" : "" }} found

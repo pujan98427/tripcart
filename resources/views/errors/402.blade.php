@@ -30,35 +30,8 @@ Error Page
                 </div>
     
             </div>
-            {{-- <div class="max-w-[620px] mx-auto mt-16 px-5">
-                <form  class="relative w-full" >
-                    <div class="">
-                        <input
-                            class="h-[60px] text-tc_xs shadow-1 rounded-lg py-3 border-2 border-[rgb(var(--base-color-30))] w-full pr-3.5 pl-[38px] inline-block placeholder-base-50"
-                            type="search"
-                            name="search"
-                            placeholder="Search keywords"
-                        />
-                       <span class="absolute top-5 left-4 text-[rgb(var(--base-color-50))] hover:text-[rgb(var(--primary-color-100))]">
-                           <x-svgs.SearchSvg />
-                        </span> 
-                    </div>
-                    
-                    <div class="absolute top-2 right-2">
-                        <button
-                            type="button"
-                            class="  group rounded-lg   text-[rgb(var(--white-color))]    font-medium transition-all  bg-gradient-custom   py-2 px-6 "
-                        >
-                            Search 
-                        </button>
-    
-                    </div>
-                </form>
-            </div> --}}
         </div>
         
     </div>
-
-    <x-footer />
 </div>
 @endsection

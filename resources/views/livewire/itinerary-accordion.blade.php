@@ -5,7 +5,7 @@
             @click="open = !open"
         >
             <h3
-                class="relative text-tc_lg transition-all duration-300 ease-in-out {{ $index === 0 || $index === $total_itineraries - 1 ? "location-icon" : " before:h-[12px] before:w-[12px] before:rounded-full before:transition-all before:duration-300 before:ease-in-out before:bg-base-30 before:-left-[46px] before:absolute before:top-[6px]" }}"
+                class="relative !font-medium text-tc_lg transition-all duration-300 ease-in-out {{ $index === 0 || $index === $total_itineraries - 1 ? "location-icon" : " before:h-[12px] before:w-[12px] before:rounded-full before:transition-all before:duration-300 before:ease-in-out before:bg-base-30 before:-left-[46px] before:absolute before:top-[6px]" }}"
             >
                 {{ $day ? $durationType . " " . $day . " : " : "" }}
                 {{ $title }}
@@ -94,7 +94,7 @@
                         >
                             @if ($accommodation)
                                 <div
-                                        class="flex items-center gap-4 md:gap-6"
+                                        class="flex items-center text-tc_sm gap-4 md:gap-6"
                                 >
                                         <span class="text-[rgb(var(--primary-color-100))]">
                                             <svg
@@ -118,7 +118,7 @@
 
                             @if ($meals->count() > 0)
                                 <div
-                                        class="flex items-center gap-4 md:gap-6"
+                                        class="flex items-center text-tc_sm gap-4 md:gap-6"
                                 >
                                         <span class="text-[rgb(var(--primary-color-100))]">
                                             <svg
