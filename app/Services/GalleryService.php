@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use kornrunner\Blurhash\Blurhash;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
 
 class GalleryService
 {
@@ -64,7 +66,22 @@ class GalleryService
                 $imageName = $info['filename'] . '.webp';
                 imagewebp($im, $new_webp, 50);
             }
+
+            /**
+             * Create Blur hash
+             */
             $imageHash = self::getImageHash($imageName);
+
+            /**
+             * Create Thumbnail
+             */
+            $manager = new ImageManager(new Driver());
+            $image1 = $manager->read($image);
+            $image1->scale(width: 200);
+            $thumbnailPath = 'storage/thumbnails/'.$imageName;
+            $image1->save($thumbnailPath);
+
+
             $image = Gallery::create([
                 'image' => $imageName,
                 'user_id' => auth()->id(),
@@ -76,6 +93,7 @@ class GalleryService
                 'size' => $fileSize . 'MB',
                 'full_path' => $fullPath,
                 'blur_hash' => $imageHash,
+                'thumbnail' => $thumbnailPath
             ]);
 
             return $image;

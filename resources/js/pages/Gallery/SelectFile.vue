@@ -196,7 +196,7 @@ function checkSelected(id: number) {
                                         <div class="before:content-[''] before:block before:pt-[70%] rounded-lg">
                                             <div class="absolute top-0 left-0 bottom-0 right-0 rounded-lg overflow-hidden">
                                                 <div class="absolute top-0 left-0 w-full h-full translate-x-2/4 rounded-lg translate-y-2/4">
-                                                    <img :alt="image.alt_text" v-lazy="{ src: image.path}" class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"/>
+                                                    <img :alt="image.alt_text" v-lazy="{ src: image.thumbnail}" class="absolute top-0 left-0 -translate-x-2/4 -translate-y-2/4 rounded-lg"/>
                                                 </div>
                                             </div>
                                         </div>

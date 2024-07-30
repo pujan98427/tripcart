@@ -9,6 +9,7 @@ export type Image = {
     path: string;
     blur_hash: string;
     created_at: string;
+    thumbnail: string;
 }
 
 export type ImageValidation = {
