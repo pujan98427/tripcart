@@ -170,7 +170,17 @@ const generalDescriptionCount = computed<integer>(() => {
 
 const generalSeoDetails= ref({
     title: "",
-    description: ""
+    description: "",
+    width:{
+        titleWidth: 0,
+        maxTitleWidth: 580,
+        descriptionWidth: 0,
+        maxDescriptionWidth: 920
+    },
+    preview:{
+        title: "",
+        description: ""
+    }
 });
 
 onMounted(() => {
@@ -180,14 +190,70 @@ watch(() => formData.value.title, (newTitle, oldTitle) => {
     if(newTitle && oldTitle){
         generalSeoDetails.value.title = newTitle;
     }
+    ensureFontLoaded();
 });
 
 watch(() => formData.value.description, (newDescription, oldDescription) => {
     if(newDescription && oldDescription){
         generalSeoDetails.value.description = newDescription;
     }
+    ensureFontLoaded();
 });
 
+// Function to measure text width with specified font properties
+const getTextWidth = (text, fontStyle) => {
+  const canvas = document.createElement('canvas');
+  const context = canvas.getContext('2d');
+  context.font = fontStyle;
+  return Math.ceil(context.measureText(text).width);
+};
+
+// Function to check text width
+const checkTextWidth = (title, description) => {
+    const titleFontStyle = 'normal 400 20px Arial, sans-serif';
+    const descriptionFontStyle = 'normal 400 14px Arial, sans-serif';
+
+    generalSeoDetails.value.width.titleWidth = getTextWidth(title, titleFontStyle);
+    generalSeoDetails.value.width.descriptionWidth = getTextWidth(description, descriptionFontStyle);
+
+    if (generalSeoDetails.value.width.titleWidth > generalSeoDetails.value.width.maxTitleWidth) {
+        // console.info(`Title width : ${generalSeoDetails.value.width.titleWidth}px`);
+        // console.warn('Title exceeds maximum width of 580px');
+        generalSeoDetails.value.preview.title = truncateTextToFit(title, generalSeoDetails.value.width.maxTitleWidth, titleFontStyle);
+    }else{
+        // console.info(`Title width : ${generalSeoDetails.value.width.titleWidth}px`);
+        generalSeoDetails.value.preview.title = title;
+    }
+
+    if (generalSeoDetails.value.width.descriptionWidth > generalSeoDetails.value.width.maxDescriptionWidth) {
+        // console.info(`Description width : ${generalSeoDetails.value.width.descriptionWidth}px`);
+        // console.warn('Description exceeds maximum width of 920px');
+        generalSeoDetails.value.preview.description = truncateTextToFit(description, generalSeoDetails.value.width.maxDescriptionWidth, descriptionFontStyle);
+    }else{
+        // console.info(`Description width : ${generalSeoDetails.value.width.descriptionWidth}px`);
+        generalSeoDetails.value.preview.description = description;
+    }
+};
+
+// Function to truncate text to fit within the maximum width
+const truncateTextToFit = (text, maxWidth, fontStyle) => {
+  let truncatedText = text;
+  let width = getTextWidth(truncatedText, fontStyle);
+
+  while (width > maxWidth && truncatedText.length > 0) {
+    truncatedText = truncatedText.slice(0, -1); // Remove last character
+    width = getTextWidth(truncatedText + " ...", fontStyle); // Measure with ellipsis
+  }
+
+  return truncatedText + (width > maxWidth ? "" : " ...");
+};
+// Ensure that font loading does not interfere with measurement accuracy
+const ensureFontLoaded = async () => {
+  if (document.fonts) {
+    await document.fonts.ready;
+  }
+  checkTextWidth(formData.value.title, formData.value.description);
+};
 const fetchSeoSetting = async (): void => {
     try {
         const response = await getSeoSetting(
@@ -493,13 +559,13 @@ const generalDescriptionPercentage = computed(() =>
                                     {{ props.url }}
                                 </a>
                                 <h3 class="text-base mt-2">
-                                    {{ formData.title }}
+                                    {{ generalSeoDetails.preview.title }}
                                 </h3>
 
                                 <p
                                     class="text-base-90 text-sm mt-1 line-clamp-2"
                                 >
-                                    {{ formData.description }}
+                                    {{ generalSeoDetails.preview.description }}
                                 </p>
                                 <div
                                     class="bg-primary-10 px-6 py-4 rounded-lg mt-3 border border-base-30"
@@ -513,9 +579,9 @@ const generalDescriptionPercentage = computed(() =>
                                             >Title</label
                                         >
                                         <div class="flex items-center">
-                                            <span
-                                                class="text-base-70 text-sm font-medium"
-                                                >{{ generalTitleCount }} / 60
+                                            <span class="text-base-70 text-sm font-medium"> 
+                                                {{ generalTitleCount }} / 60
+                                                ({{ generalSeoDetails.width.titleWidth }}px / {{ generalSeoDetails.width.maxTitleWidth }}px)
                                             </span>
 
                                             <span
@@ -626,10 +692,9 @@ const generalDescriptionPercentage = computed(() =>
                                             >Description</label
                                         >
                                         <div class="flex items-center">
-                                            <span
-                                                class="text-base-70 font-medium text-sm"
-                                                >{{ generalDescriptionCount }} /
-                                                160
+                                            <span class="text-base-70 font-medium text-sm">
+                                                {{ generalDescriptionCount }} / 160
+                                                ({{ generalSeoDetails.width.descriptionWidth }}px / {{ generalSeoDetails.width.maxDescriptionWidth }}px)
                                             </span>
                                             <span
                                                 class="inline-block ml-4 relative overflow-hidden"
@@ -1494,3 +1559,6 @@ const generalDescriptionPercentage = computed(() =>
         </Transition>
     </Modal>
 </template>
+<style lang="scss" scoped>
+@import url("@scss/font/arial.scss");
+</style>

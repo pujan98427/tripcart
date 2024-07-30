@@ -65,8 +65,6 @@ class PageController extends Controller
         $lines = [
             'User-agent: *',
         ];
-        $agency = agency();
-        $sitemap = "sitemap/{$agency->domain}/sitemap.xml";
         if (app()->environment('production')) {
             $lines[] = 'Disallow: /config/';
             $lines[] = 'Disallow: /storage/';
@@ -77,7 +75,7 @@ class PageController extends Controller
             $lines[] = 'Disallow: /verify-email/';
             $lines[] = 'Disallow: /agency-info/';
             $lines[] = 'Allow: /';
-            $lines[] = 'Sitemap: ' . secureURL($sitemap);
+            $lines[] = 'Sitemap: ' . secureURL("sitemap.xml");
         } else {
             $lines[] = 'Disallow: /';
         }
