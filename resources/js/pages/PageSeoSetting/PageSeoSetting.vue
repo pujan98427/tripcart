@@ -1539,3 +1539,6 @@ const generalDescriptionPercentage = computed(() =>
         </Transition>
     </Modal>
 </template>
+<style lang="scss" scoped>
+@import url("../../../scss/font/arial.scss");
+</style>
