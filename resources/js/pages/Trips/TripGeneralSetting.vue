@@ -2,7 +2,7 @@
 import Button from "@/components/Button.vue";
 import DifficultyCreateModal from "@/components/Difficulty/CreateModal.vue";
 import Editor from "@/components/Editor.vue";
-import {getAllTools} from "@/editorjs/editorTools.ts"
+import { getAllTools } from "@/editorjs/editorTools.ts";
 import Input from "@/components/Input.vue";
 import Modal from "@/components/Modal.vue";
 import SelectField from "@/components/SelectField.vue";
@@ -21,16 +21,30 @@ import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { useDebounceFn } from "@vueuse/core";
 import { storeToRefs } from "pinia";
-import { onMounted, onUnmounted, ref, watch, watchEffect, reactive, computed } from "vue";
-import { useRoute, useRouter } from "vue-router";
-import { useEventBus } from '@/eventBus';
 import {
-  checkTripExists, createTripActivity, generateTripSlug,
-  getDuration,
-  getParentChildDestination, getParentDestination,
-  getTripActivities,
-  getTripBySlug,
-  getTripDifficulties, saveDefaultTrip, saveDestination, updateTripData
+    onMounted,
+    onUnmounted,
+    ref,
+    watch,
+    watchEffect,
+    reactive,
+    computed,
+} from "vue";
+import { useRoute, useRouter } from "vue-router";
+import { useEventBus } from "@/eventBus";
+import {
+    checkTripExists,
+    createTripActivity,
+    generateTripSlug,
+    getDuration,
+    getParentChildDestination,
+    getParentDestination,
+    getTripActivities,
+    getTripBySlug,
+    getTripDifficulties,
+    saveDefaultTrip,
+    saveDestination,
+    updateTripData,
 } from "@/services/trip";
 import { getSeoData } from "@/services/seo";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
@@ -41,7 +55,7 @@ import CheckedSvg from "@/svgs/CheckedSvg.vue";
 
 const authStore = useAuthStore();
 const tripStore = useTripStore();
-const { generalTrip,tripCheckerStack } = storeToRefs(tripStore);
+const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
 
 const apiResource = apiResourceStatus();
 
@@ -100,12 +114,11 @@ const activityValidationErrors = ref<activityValidationErrorsInterface>({
     name: [],
 });
 
-
 onMounted(async () => {
     if (route.name === "trips-edit") {
-        try{
+        try {
             await checkTripExists(route.params.slug);
-        }catch(error){
+        } catch (error) {
             await router.push({ name: "trips-create" });
         }
         tripStore.setOldSlug(route.params.slug);
@@ -127,11 +140,11 @@ onMounted(async () => {
     fetchSeo();
     tripStore.fetchCategories(true);
     window.addEventListener("click", emitAfterClickOutside, false);
-    onEvent('tripChangeEventHandler', (data) => {
-        if(data.component== 'TripGeneralSetting'){
-            updateTrip({...data,is_toster:true});
+    onEvent("tripChangeEventHandler", (data) => {
+        if (data.component == "TripGeneralSetting") {
+            updateTrip({ ...data, is_toster: true });
         }
-      });
+    });
 });
 
 interface createDestinationInterface {
@@ -153,7 +166,6 @@ interface activityValidationErrorsInterface {
     name: Array<string>;
 }
 
-
 interface ValidationErrorsInterface {
     name?: Array<string>;
     slug?: Array<string>;
@@ -171,7 +183,7 @@ const tempSelectedImages = ref([]);
 const savedImageIds = ref([]);
 
 const fetchTripData = async () => {
-    try{
+    try {
         const response = await getTripBySlug(generalTrip.value.slug);
         showDescription.value = true;
         generalTrip.value = response.data.data.trip;
@@ -179,7 +191,7 @@ const fetchTripData = async () => {
         generalTrip.value.selectedImages.map((image) => {
             savedImageIds.value.push(image.id);
         });
-    }catch (error) {
+    } catch (error) {
         toast.error("Unable to fetch trip data");
     }
 };
@@ -193,28 +205,28 @@ watchEffect(() => {
 });
 
 const getDurations = async () => {
-    try{
+    try {
         const response = await getDuration();
         duration.value = response.data.data.durations;
-    }catch (error) {
+    } catch (error) {
         toast.error("Unable to fetch durations");
     }
 };
 
 const getActivities = async () => {
-    try{
+    try {
         const response = await getTripActivities();
         activitiesData.value = response.data.data.activities;
-    }catch (error) {
+    } catch (error) {
         toast.error("Unable to fetch activities");
     }
 };
 
 const getDifficultyLevels = async () => {
-    try{
+    try {
         const response = await getTripDifficulties();
         difficultyLevelsData.value = response.data.data.difficulties;
-    }catch (error) {
+    } catch (error) {
         toast.error("Unable to fetch difficulty levels");
     }
 };
@@ -223,25 +235,24 @@ const saveDifficulty = (difficulty) => {
     generalTrip.value.difficulty_level = difficulty;
 };
 const getParentAndChildDestinations = async (): void => {
-    try{
+    try {
         const response = await getParentChildDestination();
         savedDestinations.value = response.data;
-    }catch (error) {
+    } catch (error) {
         toast.error(error.response.data.message);
     }
 };
 
 async function createInitialTrip(): void {
-    try{
+    try {
         const response = await saveDefaultTrip();
         showDescription.value = true;
         tripStore.setOldSlug(response.data.trip.slug);
-    }catch (error) {
-    }
+    } catch (error) {}
 }
 
 const checkIfTripExists = async (slug = "") => {
-    try{
+    try {
         const response = await checkTripExists(slug);
         if (response.status === 200) {
             await router.push({
@@ -251,7 +262,7 @@ const checkIfTripExists = async (slug = "") => {
                 },
             });
         }
-    }catch (error) {
+    } catch (error) {
         console.log(error);
     }
 };
@@ -278,12 +289,12 @@ const resetValidationErrors = () => {
     };
 };
 
-const updateTrip = async (payload:any): void => {
+const updateTrip = async (payload: any): void => {
     slugAvailableMessage.value = null;
-    if(apiResource.hitStatus('tour-general-update')){
+    if (apiResource.hitStatus("tour-general-update")) {
         return;
     }
-    apiResource.keepHit('tour-general-update',{timeout:0,state:true})
+    apiResource.keepHit("tour-general-update", { timeout: 0, state: true });
     let showToast = true;
     resetValidationErrors();
     const form = new FormData();
@@ -304,11 +315,18 @@ const updateTrip = async (payload:any): void => {
     form.append("destinations", generalTrip.value.destinations);
     form.append("is_active", generalTrip.value.is_active ? "1" : "0");
     let is_updated = false;
-    if(typeof payload=='object'){
+    if (typeof payload == "object") {
         const objectKeys = Object.keys(payload);
-        showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
-        form.append("is_published", objectKeys.includes('is_published')?payload.is_published:tripCheckerStack.value.is_published);
-        is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+        showToast = objectKeys.includes("is_toster") ? payload.is_toster : true;
+        form.append(
+            "is_published",
+            objectKeys.includes("is_published")
+                ? payload.is_published
+                : tripCheckerStack.value.is_published,
+        );
+        is_updated = objectKeys.includes("is_updated")
+            ? payload.is_updated
+            : is_updated;
     }
     form.append("age_range", JSON.stringify(generalTrip.value.age_range));
     if (Array.isArray(generalTrip.value.selectedImages)) {
@@ -320,7 +338,7 @@ const updateTrip = async (payload:any): void => {
         );
     }
 
-    try{
+    try {
         const response = await updateTripData(tripStore.getOldSlug, form);
         const message = tripStore.isInitialTrip
             ? "Created successfully"
@@ -330,26 +348,32 @@ const updateTrip = async (payload:any): void => {
         tripStore.setInitialTripSaved();
         tripStore.markTripAsSaved();
         resetValidationErrors();
-        apiResource.keepHit('tour-general-update',{timeout:1000,state:false})
-        if(tripCheckerStack.value.slug != generalTrip.value.slug){
+        apiResource.keepHit("tour-general-update", {
+            timeout: 1000,
+            state: false,
+        });
+        if (tripCheckerStack.value.slug != generalTrip.value.slug) {
             await router.push({
                 name: "trips-edit",
                 params: {
-                    slug: generalTrip.value.slug
+                    slug: generalTrip.value.slug,
                 },
             });
-        }else{
-            if(!is_updated){
+        } else {
+            if (!is_updated) {
                 checkIfTripExists(generalTrip.value.slug);
             }
         }
 
         if (showToast) {
             // toast.success(message);
-            emitEvent('tripSavedEventHandler');
+            emitEvent("tripSavedEventHandler");
         }
-    }catch (error) {
-        apiResource.keepHit('tour-general-update',{timeout:0,state:false})
+    } catch (error) {
+        apiResource.keepHit("tour-general-update", {
+            timeout: 0,
+            state: false,
+        });
         if (error.response.status === 422) {
             validationErrors.value = error.response?.data?.errors;
         }
@@ -361,16 +385,23 @@ const updateTrip = async (payload:any): void => {
  */
 
 function generateSlug(name: string): string {
-    return name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-');
+    return name
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, "-")
+        .replace(/[^a-z0-9-]/g, "")
+        .replace(/-{2,}/g, "-");
 }
 
 const debouncedSlugGenerator = useDebounceFn(
-    async() => {
+    async () => {
         if (tripStore.isInitialTrip) {
             const resp = await generateTripSlug(generalTrip.value.name);
             generalTrip.value.slug = resp.data.slug;
         }
-        destinationFormData.value.slug = generateSlug(destinationFormData.value.name);
+        destinationFormData.value.slug = generateSlug(
+            destinationFormData.value.name,
+        );
         activityFormData.value.slug = generateSlug(activityFormData.value.name);
     },
     500,
@@ -379,18 +410,18 @@ const debouncedSlugGenerator = useDebounceFn(
 
 const debounceCheckSlugAvailability = useDebounceFn(
     async () => {
-      checkingSlugAvailability.value = true;
-          try{
+        checkingSlugAvailability.value = true;
+        try {
             let response = await checkTripExists(generalTrip.value.slug);
-            if(response.data.status == "success"){
-              slugAvailable.value = false;
-              slugAvailableMessage.value = "Url is not available";
+            if (response.data.status == "success") {
+                slugAvailable.value = false;
+                slugAvailableMessage.value = "Url is not available";
             }
-          }catch (error) {
+        } catch (error) {
             slugAvailable.value = true;
             slugAvailableMessage.value = "Url is available";
-          }
-      checkingSlugAvailability.value = false;
+        }
+        checkingSlugAvailability.value = false;
     },
     500,
     { maxWait: 1000 },
@@ -413,7 +444,10 @@ const removeSelectedImage = (index): void => {
 };
 
 const seoSelectedImage = ref({ facebook: null, twitter: null });
-const updateSelectedImages = (image: Image, socialType=<string|null>null) => {
+const updateSelectedImages = (
+    image: Image,
+    socialType = <string | null>null,
+) => {
     seoSocialType = socialType;
 
     if (seoSocialType) {
@@ -424,39 +458,39 @@ const updateSelectedImages = (image: Image, socialType=<string|null>null) => {
 };
 
 const fetchParentDestinations = async () => {
-    try{
+    try {
         const response = await getParentDestination();
         parentDestinations.value = response.data.data.destinations;
-    }catch (error) {
+    } catch (error) {
         toast.error(error.response.data.message);
     }
 };
 
 const fetchSeo = async (): void => {
-    try{
+    try {
         const response = await getSeoData();
         seoData.value = response.data.data;
-    }catch (error) {
-        console.log(error)
+    } catch (error) {
+        console.log(error);
     }
 };
 
 const setDestinationParent = (parent, child) => {
-    if (!generalTrip.value.destinations.includes(parent.name)){
+    if (!generalTrip.value.destinations.includes(parent.name)) {
         generalTrip.value.destinations.push(parent.name);
     }
     if (!generalTrip.value.destinations.includes(child.name)) {
         generalTrip.value.destinations.push(child.name);
-    }else{
+    } else {
         let index = generalTrip.value.destinations.indexOf(child.name);
         if (index > -1) {
             generalTrip.value.destinations.splice(index, 1);
         }
     }
-}
+};
 
 const createDestination = async (): void => {
-    try{
+    try {
         const form = new FormData();
         form.append("name", destinationFormData.value.name);
         form.append("parent_id", destinationFormData.value.parent_id?.id ?? "");
@@ -471,22 +505,24 @@ const createDestination = async (): void => {
         await fetchParentDestinations();
         generalTrip.value.destinations.push(response.data.data.label);
         toast.success("Created successfully");
-    }catch (error) {
+    } catch (error) {
         destinationValidationErrors.value = error.response.data.errors;
     }
 };
 
 const createActivity = async (): void => {
-    try{
+    try {
         const form = new FormData();
         form.append("name", activityFormData.value.name);
-        const response = await createTripActivity(form, {headers: { "Content-Type": "multipart/form-data" }});
+        const response = await createTripActivity(form, {
+            headers: { "Content-Type": "multipart/form-data" },
+        });
         newActivityModal.value = false;
         activityFormData.value = [];
         activitiesData.value.push(response.data.data);
         generalTrip.value.activities.push(response.data.data);
         toast.success("Created successfully");
-    }catch (error) {
+    } catch (error) {
         if (error.response?.status === 422) {
             activityValidationErrors.value = error.response.data.errors;
         }
@@ -547,7 +583,7 @@ const emitAfterClickOutside = (event) => {
 };
 
 onUnmounted(() => {
-    offEvent('tripChangeEventHandler');
+    offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
         updateTrip({ is_toster: false });
     }
@@ -573,7 +609,12 @@ const selectedEditorTools = getAllTools();
 <template>
     <form @submit.prevent="updateTrip">
         <div>
-            <select-file ref="tripGeneral" title="Featured Image" select-multiple @file-selected="updateSelectedImages"/>
+            <select-file
+                ref="tripGeneral"
+                title="Featured Image"
+                select-multiple
+                @file-selected="updateSelectedImages"
+            />
             <div class="flex flex-col tablet-md:flex-row gap-4">
                 <div class="basis-[200px] inline-flex items-center gap-1.5">
                     <label
@@ -599,7 +640,7 @@ const selectedEditorTools = getAllTools();
                     <label
                         class="text-sm font-semibold text-base-100"
                         for="email_address"
-                    >URL</label
+                        >URL</label
                     >
                 </div>
                 <div class="flex-1">
@@ -621,9 +662,25 @@ const selectedEditorTools = getAllTools();
                         />
                     </div>
                     <ValidationError :errors="validationErrors.slug" />
-                  <small v-if="checkingSlugAvailability" class="flex mt-1"><spinner-svg1 class="mr-1 mt-0.5"/>Checking...</small>
-                  <small v-if="!checkingSlugAvailability && slugAvailable" class="flex text-green-700 mt-1"><span><checked-svg class="mr-1 mt-0.5 h-5"/></span>{{slugAvailableMessage }}</small>
-                  <small v-if="!checkingSlugAvailability && !slugAvailable && slugAvailableMessage" class="flex text-red-500 mt-1"><span><cross-svg class="mr-1 mt-0.5 h-5"/></span>{{ slugAvailableMessage }}</small>
+                    <small v-if="checkingSlugAvailability" class="flex mt-1"
+                        ><spinner-svg1 class="mr-1 mt-0.5" />Checking...</small
+                    >
+                    <small
+                        v-if="!checkingSlugAvailability && slugAvailable"
+                        class="flex text-green-700 mt-1"
+                        ><span><checked-svg class="mr-1 mt-0.5 h-5" /></span
+                        >{{ slugAvailableMessage }}</small
+                    >
+                    <small
+                        v-if="
+                            !checkingSlugAvailability &&
+                            !slugAvailable &&
+                            slugAvailableMessage
+                        "
+                        class="flex text-red-500 mt-1"
+                        ><span><cross-svg class="mr-1 mt-0.5 h-5" /></span
+                        >{{ slugAvailableMessage }}</small
+                    >
                 </div>
             </div>
             <div class="flex gap-8 mt-6">
@@ -636,7 +693,7 @@ const selectedEditorTools = getAllTools();
                             <label
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
-                            >Duration</label
+                                >Duration</label
                             >
                         </div>
                         <div class="">
@@ -651,14 +708,13 @@ const selectedEditorTools = getAllTools();
                                 </div>
 
                                 <div class="">
-
-                                      <SelectField
+                                    <SelectField
                                         v-model="generalTrip.duration_type"
                                         :lists="duration"
                                         class="min-w-[100px] w-full"
                                         nameKey="title"
                                         valueKey="slug"
-                                          disabled="true"
+                                        disabled="true"
                                     />
 
                                     <ValidationError
@@ -681,7 +737,7 @@ const selectedEditorTools = getAllTools();
                             <label
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
-                            >Age Range</label
+                                >Age Range</label
                             >
                         </div>
                         <div class="flex-1 flex gap-1 items-center">
@@ -714,9 +770,17 @@ const selectedEditorTools = getAllTools();
                     </div>
 
                     <!-- field  -->
-                    <div class="flex flex-col items-center tablet-md:flex-row gap-4">
-                        <div class="basis-[200px] inline-flex items-center gap-1.5">
-                            <label class="text-sm font-semibold text-base-100" for="email_address">Destination</label>
+                    <div
+                        class="flex flex-col items-center tablet-md:flex-row gap-4"
+                    >
+                        <div
+                            class="basis-[200px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                class="text-sm font-semibold text-base-100"
+                                for="email_address"
+                                >Destination</label
+                            >
                         </div>
                         <div class="flex-1 relative">
                             <button
@@ -742,7 +806,7 @@ const selectedEditorTools = getAllTools();
                                         ) in generalTrip.destinations"
                                         class="bg-base-20 eachDestination rounded-lg group py-[5px] text-xs inline-flex gap-1 items-center font-medium px-2 m-1 hover:bg-primary-100 hover:text-white"
                                         @click="eachHandleDestination"
-                                    >{{ destination }}
+                                        >{{ destination }}
                                         <FatCrossSvg
                                             class="scale-[0.8] fatCrossSvg text-base-50 group-hover:text-white group-focus:text-white w-3 inline-block"
                                             @click="removeDestination(index)"
@@ -753,9 +817,9 @@ const selectedEditorTools = getAllTools();
                                     :class="
                                         showDropdown ? 'rotate-180' : 'rotate-0'
                                     "
-                                    class="absolute transition-all scale-75  duration-300 ease-in-out right-[14px] inline-block top-4 text-base-50"
+                                    class="absolute transition-all scale-75 duration-300 ease-in-out right-[14px] inline-block top-4 text-base-50"
                                 >
-                                    <ChevronFatDownSvg  />
+                                    <ChevronFatDownSvg />
                                 </span>
                             </button>
                             <transition
@@ -768,7 +832,7 @@ const selectedEditorTools = getAllTools();
                             >
                                 <div
                                     v-if="showDropdown"
-                                    class="overflow-y-auto overflow-x-hidden shadow-[0px_3px_6px_0px_rgba(0,_0,_0,_.15)] select-dropdown small-scroll absolute top-full left-0  max-h-[332px] bg-white  mt-1 w-full rounded-lg z-[9999]"
+                                    class="overflow-y-auto overflow-x-hidden shadow-[0px_3px_6px_0px_rgba(0,_0,_0,_.15)] select-dropdown small-scroll absolute top-full left-0 max-h-[332px] bg-white mt-1 w-full rounded-lg z-[9999]"
                                 >
                                     <div
                                         v-for="destination in savedDestinations"
@@ -823,7 +887,12 @@ const selectedEditorTools = getAllTools();
                                                         generalTrip.destinations
                                                     "
                                                     :value="child.name"
-                                                    @click="setDestinationParent(destination, child)"
+                                                    @click="
+                                                        setDestinationParent(
+                                                            destination,
+                                                            child,
+                                                        )
+                                                    "
                                                     class="hidden simple-checkbox2"
                                                     type="checkbox"
                                                 />
@@ -863,7 +932,7 @@ const selectedEditorTools = getAllTools();
                             <label
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
-                            >Activities</label
+                                >Activities</label
                             >
                         </div>
                         <div class="flex-1">
@@ -885,7 +954,6 @@ const selectedEditorTools = getAllTools();
                                         v-on="events"
                                         placeholder="search"
                                         class="vs__search !bg-white"
-
                                     />
                                 </template>
                                 <template #list-footer>
@@ -909,8 +977,14 @@ const selectedEditorTools = getAllTools();
                     </div>
                     <!-- Difficulty level field -->
                     <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[200px] inline-flex items-center gap-1.5">
-                            <label class="text-sm font-semibold text-base-100" for="email_address">Difficulty Level</label>
+                        <div
+                            class="basis-[200px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                class="text-sm font-semibold text-base-100"
+                                for="email_address"
+                                >Difficulty Level</label
+                            >
                         </div>
                         <div class="flex-1">
                             <v-select
@@ -925,11 +999,14 @@ const selectedEditorTools = getAllTools();
                                     <span></span>
                                 </template>
                                 <template #list-footer>
-                                    <div class="text-right pt-2.5 pb-4 px-2 border-t font-normal border-base-20 bg-white w-full">
+                                    <div
+                                        class="text-right pt-2.5 pb-4 px-2 border-t font-normal border-base-20 bg-white w-full"
+                                    >
                                         <button
                                             class="text-primary-100 font-normal text-[14px] hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
                                             type="button"
-                                            @click="toggleDifficultyModal">
+                                            @click="toggleDifficultyModal"
+                                        >
                                             Add New Difficulty Level
                                         </button>
                                     </div>
@@ -941,7 +1018,10 @@ const selectedEditorTools = getAllTools();
                         </div>
                     </div>
                     <!-- field  -->
-                    <div class="flex flex-col tablet-md:flex-row gap-4" v-if="isVideoURL">
+                    <div
+                        class="flex flex-col tablet-md:flex-row gap-4"
+                        v-if="isVideoURL"
+                    >
                         <div
                             class="basis-[200px] inline-flex items-center gap-1.5"
                         >
@@ -980,13 +1060,19 @@ const selectedEditorTools = getAllTools();
                             >
                         </div>
                         <div class="mt-4">
-                            <div class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
-                                @click="toggleImageModalGeneral()">
-                                <span class="inline-block text-center text-primary-100">
+                            <div
+                                class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                @click="toggleImageModalGeneral()"
+                            >
+                                <span
+                                    class="inline-block text-center text-primary-100"
+                                >
                                     <UploadSvg />
                                 </span>
                                 <p class="text-sm">
-                                    <span class="font-semibold text-primary-100">Open Image Gallery</span>
+                                    <span class="font-semibold text-primary-100"
+                                        >Open Image Gallery</span
+                                    >
                                 </p>
                             </div>
                         </div>
@@ -1005,7 +1091,8 @@ const selectedEditorTools = getAllTools();
                                 class="w-[82px] h-[58px] mx-auto group relative"
                             >
                                 <img
-                                    :alt="selectedImage.alt_text" v-lazy="{ src: selectedImage.path}"
+                                    :alt="selectedImage.alt_text"
+                                    v-lazy="{ src: selectedImage.thumbnail }"
                                     class="rounded-lg w-full h-full object-cover"
                                 />
                                 <button
@@ -1082,7 +1169,7 @@ const selectedEditorTools = getAllTools();
                         <div class="flex-1">
                             <Input
                                 v-model="destinationFormData.name"
-                                class="w-full "
+                                class="w-full"
                                 placeholder="Enter Destination Name"
                                 type="text"
                             />
@@ -1169,7 +1256,7 @@ const selectedEditorTools = getAllTools();
                     </div>
 
                     <div class="flex gap-4">
-                        <Button  type="submit"> Add</Button>
+                        <Button type="submit"> Add</Button>
                     </div>
                 </div>
             </form>

@@ -21,6 +21,8 @@ import { computed, onBeforeUnmount, onMounted, reactive, ref } from "vue";
 import { useRouter } from "vue-router";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { oAuthLogin } from "@/services/auth";
+import { useGalleryStore } from "@/store/gallery.store";
+import { useAccountStore } from "@/store/account.store";
 const { redirectIfAuthenticated } = useAuthHelper();
 
 const authStore = useAuthStore();
@@ -28,6 +30,8 @@ const router = useRouter();
 let passwordTypePassword = ref(true);
 let submitting = ref(false);
 let btnLabel = ref("Log In");
+const galleryStore = useGalleryStore();
+const accountStore = useAccountStore();
 
 interface credentialInterface {
     email: string;
@@ -63,13 +67,15 @@ const loginSubmit = async (): Promise<void> => {
             submitting.value = true;
             btnLabel.value = "Logging in...";
             const response = await authStore.dispatchLogin(credentials);
-            if(response.status === 200) {
+            if (response.status === 200) {
+                galleryStore.dispatchGetGalleryImages();
+                accountStore.dispatchGetAgencyProfile();
                 await redirectIfAuthenticated();
             }
         }
-    }catch (error) {
+    } catch (error) {
         errorMessage.value = error.response.data.errors;
-    }finally {
+    } finally {
         submitting.value = false;
         btnLabel.value = "Login";
     }
@@ -91,26 +97,26 @@ const authLogin = async (provider) => {
     }
     popupWindow = loginWindow();
 
-    try{
+    try {
         const response = await oAuthLogin(provider);
         popupWindow.location.href = response.data.url;
-    }catch (error) {
+    } catch (error) {
         console.info(error.message);
     }
 };
-const apprehendOAuthSignal = (event) => {
+const apprehendOAuthSignal = async (event) => {
     if (event.origin !== window.origin || !event.data.userEmail) {
         return false;
     }
     authStore
         .fetchUser()
-        .then((user) => {
-            redirectIfAuthenticated();
+        .then(async (user) => {
+            galleryStore.dispatchGetGalleryImages();
+            accountStore.dispatchGetAgencyProfile();
+            await redirectIfAuthenticated();
         })
         .catch((error) => {});
 };
-
-
 
 const passwordType = computed(() => {
     return passwordTypePassword.value ? "password" : "text";
@@ -170,8 +176,9 @@ const passwordType = computed(() => {
                 <p class="text-sm mt-2">
                     <router-link
                         :to="{ name: 'forget-password' }"
-                            class="underline-offset-4 text-base-50 hover:text-primary-100 font-medium hover:underline"
-                        > Forgot your password?
+                        class="underline-offset-4 text-base-50 hover:text-primary-100 font-medium hover:underline"
+                    >
+                        Forgot your password?
                     </router-link>
                 </p>
                 <Button
@@ -180,26 +187,27 @@ const passwordType = computed(() => {
                     :class="submitting ? 'pointer-events-none' : ''"
                 >
                     <span class="inline-flex"
-                    ><spinner-svg1 class="mr-1 mt-0.5" v-if="submitting"
+                        ><spinner-svg1 class="mr-1 mt-0.5" v-if="submitting"
                     /></span>
                     {{ btnLabel }}
                 </Button>
-               
+
                 <p
                     class="text-base-50 text-sm max-w-[360px] mx-auto font-medium text-center"
                 >
-                    Don't have an account? 
-                    <!-- <button 
-                   
+                    Don't have an account?
+                    <!-- <button
+
                     classes="underline-offset-4 hover:underline-offset-[6px] !underline hover:text-primary-100"
                 >
                     Sign up with Email
                 </button> -->
-                <router-link
-                    :to="{ name: 'register' }"
+                    <router-link
+                        :to="{ name: 'register' }"
                         class="text-primary-100"
-                    > Sign up! 
-                </router-link>
+                    >
+                        Sign up!
+                    </router-link>
                 </p>
             </div>
         </Card>
