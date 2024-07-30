@@ -217,20 +217,20 @@ const checkTextWidth = (title, description) => {
     generalSeoDetails.value.width.descriptionWidth = getTextWidth(description, descriptionFontStyle);
 
     if (generalSeoDetails.value.width.titleWidth > generalSeoDetails.value.width.maxTitleWidth) {
-        console.info(`Title width : ${generalSeoDetails.value.width.titleWidth}px`);
-        console.warn('Title exceeds maximum width of 580px');
+        // console.info(`Title width : ${generalSeoDetails.value.width.titleWidth}px`);
+        // console.warn('Title exceeds maximum width of 580px');
         generalSeoDetails.value.preview.title = truncateTextToFit(title, generalSeoDetails.value.width.maxTitleWidth, titleFontStyle);
     }else{
-        console.info(`Title width : ${generalSeoDetails.value.width.titleWidth}px`);
+        // console.info(`Title width : ${generalSeoDetails.value.width.titleWidth}px`);
         generalSeoDetails.value.preview.title = title;
     }
 
     if (generalSeoDetails.value.width.descriptionWidth > generalSeoDetails.value.width.maxDescriptionWidth) {
-        console.info(`Description width : ${generalSeoDetails.value.width.descriptionWidth}px`);
-        console.warn('Description exceeds maximum width of 920px');
+        // console.info(`Description width : ${generalSeoDetails.value.width.descriptionWidth}px`);
+        // console.warn('Description exceeds maximum width of 920px');
         generalSeoDetails.value.preview.description = truncateTextToFit(description, generalSeoDetails.value.width.maxDescriptionWidth, descriptionFontStyle);
     }else{
-        console.info(`Description width : ${generalSeoDetails.value.width.descriptionWidth}px`);
+        // console.info(`Description width : ${generalSeoDetails.value.width.descriptionWidth}px`);
         generalSeoDetails.value.preview.description = description;
     }
 };
@@ -1560,5 +1560,5 @@ const generalDescriptionPercentage = computed(() =>
     </Modal>
 </template>
 <style lang="scss" scoped>
-@import url("../../../scss/font/arial.scss");
+@import url("@scss/font/arial.scss");
 </style>
