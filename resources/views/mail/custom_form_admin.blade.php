@@ -14,10 +14,10 @@
                     <div class="mt-4">
                         Here's a summary of the information provided:
                         @foreach($mailData as $key => $value)
-                            @if(!in_array($key, ["_token", "name", "email", "custom_form_id"]))
+                            @if(!in_array($key, ["_token", "name", "email", "custom_form_id", "g-recaptcha-response"]))
                                 <div class="mt-2">
                                     <strong>
-                                        {{ $key }}:
+                                        {{ ucwords($key) }} :
                                     </strong>
                                     {{ is_array($value) ? implode(", ", $value) :  $value }}
                                 </div>
