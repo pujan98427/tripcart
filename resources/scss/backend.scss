@@ -223,13 +223,14 @@ input[type="color"]::-webkit-color-swatch-wrapper {
 
 .no-border .vs__dropdown-toggle {
     border: 0 !important;
-    box-shadow: none;
+    box-shadow: none !important;
+    outline: none !important;
 }
 
 .no-border .vs__dropdown-toggle .vs__search:focus,
 .no-border .vs__search {
     padding: 4px 0 !important;
-    box-shadow: none;
+    box-shadow: none !important;
 }
 
 .vs__dropdown-toggle .vs__search::placeholder {

@@ -1,6 +1,6 @@
 @extends('layouts.master', ['class' => 'single-post'])
 @section('meta')
-    @include('frontend.partials.meta-headers', ['section_title' => 'Posts'])
+    @include('frontend.partials.meta-headers', ['section_title' => ucwords($post->title)])
 @endsection
 <style>
     :root {
@@ -55,7 +55,7 @@
             
         
             <div
-                class="mt-4 inline-flex items-center flex-col md:flex-row gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-80),0.4)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2 post-author">
+                class="mt-4 inline-flex text-tc_sm items-center flex-col md:flex-row gap-3 text-[rgba(var(--base-color-80),1)] [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[rgba(var(--base-color-80),0.4)] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:align-middle [&>*:not(:first-child)]:before:inline-block  [&>*:not(:first-child)]:before:mr-2 post-author">
                 @if ($post->author)
                     <span>
                 Written by: <a
@@ -214,7 +214,7 @@
     @if ($related_posts->count())
         <div class="container-1320 mx-auto mt-10 md:mt-24 related-posts">
             {{-- related posts --}}
-            <h2 class="text-center text-6xl mb-10 md:mb-16 title">Related Posts</h2>
+            <h2 class="text-center text-tc_5xl mb-10 md:mb-16 title">Related Posts</h2>
             <div
                 class="flex justify-center flex-wrap gap-5 md:gap-[22px] posts"
             >
@@ -265,7 +265,7 @@
 
                             <a
                                 href="{{ route("page.show", ["slug" => $post->slug]) }}/"
-                                class="mt-3 inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] group post-btn"
+                                class="mt-3 text-tc_sm inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] group post-btn"
                             >
                                 Read more
                                 <span

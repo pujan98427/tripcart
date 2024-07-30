@@ -126,18 +126,18 @@ async function handleDateFilter(date, type) {
         <main class="flex h-full relative">
             <AsideMenu />
             <section class="pl-[298px] flex-1 h-full relative overflow-hidden">
-                <div class="max-w-[1139px] p-8 2xl:mx-auto">
+                <div class="max-w-[1139px] px-6 py-4 mx-auto">
                     <div
-                        class="bg-[#FFF5EB] border border-[#E3B98E] p-6 rounded-2xl mb-6"
+                        class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-2xl mb-6"
                         v-if="
                             authStore.user?.trial_remaining_days &&
                             authStore.user?.is_subscribed === false
                         "
                     >
                         <div class="space-y-1">
-                            <h2 class="text-lg pl-9 relative">
+                            <p class="text-sm pl-9 relative text-base-100">
                                 <span
-                                    class=" inline-block mr-4 align-text-bottom absolute left-0 top-1"
+                                    class=" inline-block mr-4 align-text-bottom absolute left-0 top-0"
                                 >
                                     <svg
                                         width="22"
@@ -153,11 +153,7 @@ async function handleDateFilter(date, type) {
                                     </svg>
                                 </span>
                                 Your free trial will expire in
-                                {{ authStore.user?.trial_remaining_days }} Days
-                            </h2>
-                            <p class="ml-10">
-                                To continue using TripCart, please
-                                <router-link
+                                {{ authStore.user?.trial_remaining_days }} days. To continue using TripCart, please   <router-link
                                     :to="{ name: 'plans' }"
                                     class="text-primary-100 font-semibold underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
                                 >
@@ -165,6 +161,7 @@ async function handleDateFilter(date, type) {
                                 </router-link>
                                 before the trial ends.
                             </p>
+                         
                         </div>
                     </div>
                     <div class="grid gap-5 grid-cols-3">
@@ -935,53 +932,4 @@ async function handleDateFilter(date, type) {
         </main>
     </Layout>
 </template>
-<style lang="scss">
-@keyframes bounce {
-    from,
-    20%,
-    53%,
-    to {
-        -webkit-animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
-        animation-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
-        -webkit-transform: translate3d(0, 0, 0);
-        transform: translate3d(0, 0, 0);
-    }
 
-    40%,
-    43% {
-        -webkit-animation-timing-function: cubic-bezier(
-            0.755,
-            0.05,
-            0.855,
-            0.06
-        );
-        animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
-        -webkit-transform: translate3d(0, 10px, 0) scaleY(1.1);
-        transform: translate3d(0, -10px, 0) scaleY(1.1);
-    }
-
-    70% {
-        -webkit-animation-timing-function: cubic-bezier(
-            0.755,
-            0.05,
-            0.855,
-            0.06
-        );
-        animation-timing-function: cubic-bezier(0.755, 0.05, 0.855, 0.06);
-        -webkit-transform: translate3d(0, -5px, 0) scaleY(1.05);
-        transform: translate3d(0, -5px, 0) scaleY(1.05);
-    }
-
-    80% {
-        -webkit-transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
-        transition-timing-function: cubic-bezier(0.215, 0.61, 0.355, 1);
-        -webkit-transform: translate3d(0, 0, 0) scaleY(0.95);
-        transform: translate3d(0, 0, 0) scaleY(0.95);
-    }
-
-    90% {
-        -webkit-transform: translate3d(0, -4px, 0) scaleY(1.02);
-        transform: translate3d(0, -4px, 0) scaleY(1.02);
-    }
-}
-</style>
