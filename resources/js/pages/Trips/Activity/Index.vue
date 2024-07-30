@@ -461,14 +461,16 @@ const saveNote = (note) => {
                                                 >
                                                     <span
                                                         class="align-middle basis-10 inline-block mr-3"
-                                                        v-if="activity.image"
+                                                        v-if="
+                                                            activity.thumbnail
+                                                        "
                                                     >
                                                         <img
                                                             v-if="
-                                                                activity.image
+                                                                activity.thumbnail
                                                             "
                                                             :src="
-                                                                activity.image
+                                                                activity.thumbnail
                                                             "
                                                             alt="Activity image"
                                                             class="w-10 h-10 object-cover rounded-lg"
