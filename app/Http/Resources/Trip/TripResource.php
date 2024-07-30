@@ -20,6 +20,7 @@ class TripResource extends JsonResource
             'name' => ucfirst($this->name),
             'slug' => $this->slug,
             'image' => $this->defaultImage ? GalleryService::getFullImagePath($this->defaultImage->image->image) : null,
+            'thumbnail' => $this->defaultImage ? asset($this->defaultImage->image->thumbnail) : null,
             'description' => json_decode($this->description, true),
             'duration_type' => $this->duration_type,
             'duration_value_day' => $this->duration_value_day,
