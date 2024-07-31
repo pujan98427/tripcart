@@ -22,13 +22,13 @@ export const editorTools = {
     //         defaultStyle: "unordered",
     //     },
     // },
-    LinkTool: {
-        class: LinkTool,
-        inlineToolbar: true,
-        config: {
-            endpoint: null,
-        }
-    },
+    // LinkTool: {
+    //     class: LinkTool,
+    //     inlineToolbar: true,
+    //     config: {
+    //         endpoint: null,
+    //     }
+    // },
     RawTool: {
         class: RawTool,
         inlineToolbar: true
