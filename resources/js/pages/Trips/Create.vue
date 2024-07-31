@@ -146,7 +146,7 @@ onMounted(() => {
                 >
                     <p class="inline-flex items-center">
                         Tour Created.
-                        <a
+                        <a v-if="tripCheckerStack.is_published"
                             :href="useTrip.generalTrip.tripLink"
                             class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
                             target="_blank"
