@@ -60,7 +60,7 @@
                             </h3>
 
                             <p class="text-white mt-2   dest-description">
-                                {{ $destination->parentTripsCount + $destination->childDestinations->sum('trips_count') }} tour{{$destination->parentTripsCount + $destination->childDestinations->sum('trips_count') > 1 ? 's' : ''}}
+                                {{ $destination->trips_count }} tour{{$destination->parentTripsCount + $destination->trips_count > 1 ? 's' : ''}}
                             </p>
                         </div>
                         @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)

@@ -158,9 +158,9 @@ class DestinationController extends Controller
         if ($layout_settings && $layout_settings[3]['destinations_id'])
         {
             $destination_ids = Arr::pluck($layout_settings[3]['destinations_id'], 'id');
-            $destinations = $this->destinationRepository->getDestinations(auth()->user()->id,$count,$destination_ids);
+            $destinations = $this->destinationRepository->getDestinations(auth()->user()->id,$destination_ids);
         }else{
-            $destinations = $this->destinationRepository->getDestinations(auth()->user()->id,$count);
+            $destinations = $this->destinationRepository->getDestinations(auth()->user()->id);
         }
         return DestinationResource::collection($destinations);
     }

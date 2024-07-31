@@ -151,9 +151,9 @@ class ActivityController extends Controller
         if ($layout_settings && $layout_settings[3]['activities_id'])
         {
             $activity_ids = Arr::pluck($layout_settings[3]['activities_id'], 'id');
-            $activities = $this->activityRepository->getActivities(auth()->user()->id,$count,$activity_ids);
+            $activities = $this->activityRepository->getActivities(auth()->user()->id,$activity_ids);
         }else{
-            $activities = $this->activityRepository->getActivities(auth()->user()->id,$count);
+            $activities = $this->activityRepository->getActivities(auth()->user()->id);
         }
         return ActivityResource::collection($activities);
     }

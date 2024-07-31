@@ -29,6 +29,18 @@ class DestinationRepository
                 $order = implode(',', array_map('intval', $destinationIds));
                 return $query->orderByRaw("FIELD(id, $order)");
             })
+            ->with(
+                [
+                    'childDestinations' => function ($query) {
+                        $query->withCount(['trips'=>function($builder){
+                            $builder->where('is_published',true);
+                        }]);
+                    }
+                ]
+            )
+            ->withCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }])
             ->get();
     }
 }
