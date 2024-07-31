@@ -65,7 +65,7 @@ class PageController extends Controller
         $lines = [
             'User-agent: *',
         ];
-        if (app()->environment('production')) {
+        if (app()->environment('production') && !isDomain()) {
             $lines[] = 'Disallow: /config/';
             $lines[] = 'Disallow: /storage/';
             $lines[] = 'Disallow: /login/';
@@ -129,7 +129,7 @@ class PageController extends Controller
         $parentSlug          = $request->route('parentSlug');
         $agency              = agency();
         $domain              = $agency->domain;
-        $seo                 = $agency->user->seo;
+        $seo                 = data_get($agency, "user.seo");
         $agencyDomainURL     = agencyDomainURL();
         $site_url            = "$agencyDomainURL/$seo->activity";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];

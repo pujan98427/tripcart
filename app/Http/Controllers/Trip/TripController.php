@@ -29,8 +29,7 @@ class TripController extends Controller
 {
     public function __construct(
         private readonly TripRepository $tripRepository,
-    )
-    {
+    ) {
     }
 
     public function index(Request $request)
@@ -76,14 +75,14 @@ class TripController extends Controller
         $validatedData = $request->validated();
 
         try {
-//            if ($request->filled('slug')) {
-//                $userTripSlugs = Trip::where('user_id', auth()->id())->where('initial_factory', 0)->whereNot('slug', $trip->slug)->pluck('slug')->toArray();
-//                if (in_array($request->slug, $userTripSlugs, true)) {
-//                    return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple trips']]], 422);
-//                } else{
-//                    $validatedData['slug'] = $request->slug;
-//                }
-//            }
+            //            if ($request->filled('slug')) {
+            //                $userTripSlugs = Trip::where('user_id', auth()->id())->where('initial_factory', 0)->whereNot('slug', $trip->slug)->pluck('slug')->toArray();
+            //                if (in_array($request->slug, $userTripSlugs, true)) {
+            //                    return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple trips']]], 422);
+            //                } else{
+            //                    $validatedData['slug'] = $request->slug;
+            //                }
+            //            }
             $validatedData['slug'] = $request->slug;
             $validatedData['is_published'] = booleanValToNum($request->is_published);
             if ($request->filled('destinations')) {
@@ -206,7 +205,7 @@ class TripController extends Controller
         return ApiResponse::success([
             'durations' => collect(DurationType::cases())->map(function ($duration) {
                 return [
-//                   added suffix 's' in the duration dropdown of TripGeneralSettings
+                    //                   added suffix 's' in the duration dropdown of TripGeneralSettings
                     'title' => $duration->name . '(s)',
                     'slug' => $duration->value,
                 ];
@@ -231,7 +230,7 @@ class TripController extends Controller
     public function saveTripExtraService(string $trip, string $service)
     {
         $_trip = Trip::where('agency_id', userAgency('id'))->where('slug', $trip)->first();
-        $_trip->update(['is_published'=>booleanValToNum(request()->is_published)]);
+        $_trip->update(['is_published' => booleanValToNum(request()->is_published)]);
         $tripExtraServices = DB::table('trip_extra_services')->where('trip_id', $_trip->id)->delete();
 
         $services = explode(',', $service);
@@ -249,7 +248,7 @@ class TripController extends Controller
     public function clearTripExtraService(string $trip)
     {
         $_trip = Trip::where('agency_id', userAgency('id'))->where('slug', $trip)->first();
-        $_trip->update(['is_published'=>booleanValToNum(request()->is_published)]);
+        $_trip->update(['is_published' => booleanValToNum(request()->is_published)]);
         DB::table('trip_extra_services')->where('trip_id', $_trip->id)->delete();
         return ApiResponse::created('Add-on updated successfully', Response::HTTP_OK);
     }
@@ -273,7 +272,7 @@ class TripController extends Controller
         $request->validate(['other_info' => 'nullable']);
         $trip = Trip::where('agency_id', userAgency('id'))->whereSlug($slug)->first();
         if ($trip) {
-            $trip->fill(['other_info' => $request->other_info,'is_published'=>booleanValToNum($request->is_published)])->save();
+            $trip->fill(['other_info' => $request->other_info, 'is_published' => booleanValToNum($request->is_published)])->save();
             return ApiResponse::created('Other info stored successfully', Response::HTTP_OK);
         } else {
             return ApiResponse::error([], 'Tour not found');
@@ -332,8 +331,8 @@ class TripController extends Controller
                 if ($layout_settings[3]['trips_id']) {
                     $trip_ids = Arr::pluck($layout_settings[3]['trips_id'], 'id');
                     $trips = $this->tripRepository->getTrips(auth()->user()->id, $count, 'custom', $trip_ids);
-                }else{
-                    $trips = $this->tripRepository->getTrips(auth()->user()->id, $count,'custom',[]);
+                } else {
+                    $trips = $this->tripRepository->getTrips(auth()->user()->id, $count, 'custom', []);
                 }
             }
         } else {

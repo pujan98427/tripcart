@@ -2,12 +2,11 @@
 import DropdownCard from './DropdownCard.vue';
 import { ref } from 'vue';
 import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
+import { useAuthStore } from "@/store/useAuthStore.ts";
 
-
-
+const authStore = useAuthStore();
 const counter = ref<number>(1);
 const expandDropdown = ref<boolean>(false);
-const submitting = ref<boolean>(false);
 
 function showDropdown() {
     if (expandDropdown.value) {
@@ -73,13 +72,8 @@ function outsideClicked() {
                     leave-to-class="transform opacity-0 scale-95">
             <DropdownCard v-if="expandDropdown" id="website-list" class="min-w-[250px] !py-0 -right-5" :left="true" @outside="outsideClicked">
                 <div class="m-2">
-                    <a href="https://www.google.com" class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-50 hover:bg-primary-100 hover:text-white">
-                        
-                        Google
-                    </a>
-                    <a href="https://www.google.com" class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-50 hover:bg-primary-100 hover:text-white">
-                        
-                        Google
+                    <a :href="authStore.user?.agency_domain" target="_blank" class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-50 hover:bg-primary-100 hover:text-white">
+                        {{ authStore.user?.agency?.title }}
                     </a>
                 </div>
                

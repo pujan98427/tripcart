@@ -4,7 +4,7 @@ import TripAside from "@/pages/Trips/nav/TripAside.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { useTripStore } from "@/store/useTripStore";
 import { storeToRefs } from "pinia";
-import { computed, onBeforeMount, onMounted, ref } from "vue";
+import { computed, onBeforeMount, onMounted, onUnmounted,  ref } from "vue";
 import { onBeforeRouteLeave, useRouter, useRoute } from "vue-router";
 import TripDateSetting from "./TripDateSetting.vue";
 import TripFaqSetting from "./TripFaqSetting.vue";
@@ -94,6 +94,8 @@ function showNextComponent(menu: string) {
 
 onBeforeRouteLeave((to, from, next) => {
     offEvent('tripSavedEventHandler');
+    offEvent("removeSeoSelectedImage");
+    
     if (to.name === "402") {
         useTrip.$reset();
         next();
@@ -119,7 +121,10 @@ onMounted(() => {
         setTimeout(() => {
             showTripUrl.value = false;
         }, 10000);
-      });
+    });
+    onEvent("removeSeoSelectedImage", (data) => {
+        removeSeoSelectedImage(data?.socialType);
+    });
 });
 
 const seoImage = ref(null);
@@ -130,6 +135,10 @@ const toggleImageModalGeneral = (socialType = null): void => {
 const updateSelectedImages = (image, socialType = null): void => {
     // seoSocialType = socialType;
     seoSelectedImage.value[socialType] = image;
+};
+
+const removeSeoSelectedImage = (socialType) => {
+    seoSelectedImage.value[socialType] = null;
 };
 </script>
 <template>
@@ -179,7 +188,7 @@ const updateSelectedImages = (image, socialType = null): void => {
                 >
                     <p class="inline-flex items-center">
                         Tour Updated.
-                        <a
+                        <a v-if="tripCheckerStack.is_published"
                             :href="useTrip.generalTrip.tripLink"
                             class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
                             target="_blank"
