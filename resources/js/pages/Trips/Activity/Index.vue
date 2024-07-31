@@ -16,7 +16,7 @@ import { createToaster } from "@/toast";
 import { computed } from "@vue/reactivity";
 import { useDebounceFn } from "@vueuse/core";
 import axios, { AxiosError, AxiosResponse } from "axios";
-import { onMounted, ref, watch } from "vue";
+import { onMounted,onUnmounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { getSeoData } from "@/services/seo";
 import { Image } from "@/services/gallery/types.ts";
@@ -34,6 +34,8 @@ import { getAllActivities } from "@/services/activity";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import EditorjsRender from "@/editorjs/EditorjsRender.vue";
 import Editor from "@/components/Editor.vue";
+import { useEventBus } from "@/eventBus";
+const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const toast = createToaster();
 const router = useRouter();
@@ -55,8 +57,15 @@ const showActivitySetting = ref(false);
 const seoImage = ref(null);
 
 onMounted(() => {
+    onEvent("removeSeoSelectedImage", (data) => {
+        removeSeoSelectedImage(data?.socialType);
+    });
     fetchSeo();
     fetchActivities();
+});
+
+onUnmounted(() => {
+    offEvent("removeSeoSelectedImage");
 });
 
 const emptyMessage = ref({
@@ -649,7 +658,6 @@ const saveNote = (note) => {
                     page-type="activity"
                     @closeModal="closeSeoModal"
                     @openSeoGallery="toggleSeoImageDialog"
-                    @removeSeoSelectedImage="removeSeoSelectedImage"
                     @selectSeoImage="selectThisImage"
                 />
             </section>

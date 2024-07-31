@@ -9,7 +9,7 @@ import { useAuthStore } from "@/store/useAuthStore";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import { createToaster } from "@/toast";
 import { debounce } from "lodash";
-import { onMounted, ref, watch } from "vue";
+import { onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
@@ -25,6 +25,8 @@ import { useAccountStore } from "@/store/account.store.ts";
 import Editor from "@/components/Editor.vue";
 import Marker from "@editorjs/marker";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import { useEventBus } from "@/eventBus";
+const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const authStore = useAuthStore();
 const toast = createToaster();
@@ -81,12 +83,17 @@ const validationErrors = ref<ValidationErrorsInterface>({
 });
 
 onMounted(() => {
+    onEvent("removeSeoSelectedImage", (data) => {
+        removeSeoSelectedImage(data?.socialType);
+    });
     routeSlug.value = route.params.slug;
     fetchParentDestinations();
     fetchSingleDestination();
     fetchSeo();
 });
-
+onUnmounted(() => {
+    offEvent("removeSeoSelectedImage");
+});
 const generateSlug = (name): string => {
     return name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-');
 };
@@ -389,7 +396,6 @@ const saveNote = (note) => {
                         style="z-index: 9999"
                         @closeModal="closeSeoModal"
                         @openSeoGallery="toggleSeoImageDialog"
-                        @removeSeoSelectedImage="removeSeoSelectedImage"
                         @selectSeoImage="selectThisImage"
                     />
                 </div>
