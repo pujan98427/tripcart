@@ -10,9 +10,7 @@
             --section-spacing: 96px 0 0 0;
         }
     }
-    .header-bg {
-        background: url(/images/background.png) lightgray 50% / cover no-repeat;
-    }
+
     .has-featured-image :is(.title,.breadcrumb-icon,.description,.breadcrumb span a){
         color:rgb(var(--white-color))
     }
@@ -30,7 +28,7 @@
 
     <div class="">
         <div
-            class="header-bg {{$category->featured_image ? 'has-featured-image' :''}} "
+            class="header-bg  bg-base-10{{$category->featured_image ? 'has-featured-image' :''}} "
             style="{{ $category->featured_image ? "background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.30) 100%),url( $category->featured_image );  " : "" }}"
         >
             <div class="container-1320 mx-auto pt-6">

@@ -181,8 +181,8 @@ onMounted(() => {
                 </div>
                 <div class="flex-1">
                     <div class="flex items-center gap-4">
-                        <img v-if="profile.avatar" class="w-20 h-20 rounded-full object-cover" :src="profile.avatar" alt="Rounded avatar" />
-                        <img v-else class="w-20 h-20 rounded-full" src="/images/avatar.png" alt="Rounded avatar" />
+                        <img v-if="profile.avatar" class="w-20 h-20 rounded-lg object-cover" :src="profile.avatar" alt="Rounded avatar" />
+                        <img v-else class="w-20 h-20 rounded-lg" src="/images/avatar.png" alt="Rounded avatar" />
                         <ButtonOutline class="px-6 py-3 text-sm" @click.prevent="$refs.selectAvatar.openDialog()">Upload Avatar</ButtonOutline>
                     </div>
                 </div>

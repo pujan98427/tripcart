@@ -227,7 +227,7 @@ async function fetchPages() {
                     class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
                 ></div>
 
-                <div class="" v-if="loading">
+                <div class="-mt-6" v-if="loading">
                     <TableLoader />
                 </div>
                 <div

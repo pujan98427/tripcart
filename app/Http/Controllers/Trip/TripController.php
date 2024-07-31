@@ -323,7 +323,9 @@ class TripController extends Controller
             $count = $layout_settings[2]['value'];
         }
         if ($layout_settings && $layout_settings[3]) {
-            if ($layout_settings[3]['value'] == 'based_on_discount') {
+            if ($layout_settings[3]['value'] == 'tours_on_discount') {
+                $trips = $this->tripRepository->getTrips(auth()->user()->id, $count,'tours_on_discount');
+            }elseif($layout_settings[3]['value'] == 'latest_tours') {
                 $trips = $this->tripRepository->getTrips(auth()->user()->id, $count);
             } else {
                 if ($layout_settings[3]['trips_id']) {

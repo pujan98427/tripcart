@@ -15,7 +15,7 @@ class DestinationRepository
      * @param array $destinationIds
      * @return Collection<Trip>
      */
-    public function getDestinations(int $userId, int $count, array $destinationIds=[]): Collection
+    public function getDestinations(int $userId, array $destinationIds=[]): Collection
     {
         //return trip destinations with default image and is_active having destinationIds if present
         return TripDestination::query()
@@ -25,11 +25,22 @@ class DestinationRepository
                 'agency_id' => userAgency('id') ?? agency('id'),
             ])
             ->when($destinationIds, fn($query) => $query->whereIn('id', $destinationIds))
-            ->limit($count)
             ->when($destinationIds, function ($query) use ($destinationIds) {
                 $order = implode(',', array_map('intval', $destinationIds));
                 return $query->orderByRaw("FIELD(id, $order)");
             })
+            ->with(
+                [
+                    'childDestinations' => function ($query) {
+                        $query->withCount(['trips'=>function($builder){
+                            $builder->where('is_published',true);
+                        }]);
+                    }
+                ]
+            )
+            ->withCount(['trips'=>function($builder){
+                $builder->where('is_published',true);
+            }])
             ->get();
     }
 }

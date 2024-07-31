@@ -32,14 +32,14 @@ const defaultLayoutSettings = ref([
         type: "text",
         name: "title",
         text: "Title",
-        value: "Our Tour Packages",
+        value: "Our Best Selling Tours",
         classes: "my-2",
     },
     {
         type: "description",
         name: "description",
         text: "Description",
-        value: "Keep calm and travel",
+        value: "You can change this section from Website Settings > Website Builder > Tour Packages.",
         classes: "border-b my-4",
     },
     {
@@ -54,8 +54,8 @@ const defaultLayoutSettings = ref([
         type: "select",
         name: "trips_filter",
         text: "Tours Filter",
-        value: "based_on_discount",
-        options: ["based_on_discount", "choose_tours"],
+        value: "latest_tours",
+        options: ["latest_tours", "tours_on_discount", "choose_tours"],
         trips_id: null,
         classes: "border-b my-4",
     },
@@ -246,11 +246,19 @@ function showMoreDestinations(index) {
                 >
                     <figure>
                         <img  
-                                    src="/images/blocks/blog/blog-2.jpg"
-                                    alt="tour fallback image"
-                                    class="rounded-t-lg "
+                            src="/images/blocks/blog/blog-2.jpg"
+                            alt="tour fallback image"
+                            class="rounded-t-lg "
                                    
-                                />
+                        />
+                        <div
+                            class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2    before:-top-0.5 before:right-[5px]  before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-[5px]  after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:border-[var(--batchBackgroundColor)] before:border-[var(--batchBackgroundColor)] after:[filter:brightness(0.8)] before:[filter:brightness(0.8)] tour-badge"
+                        >
+                            <span
+                                class="bg-[var(--batchBackgroundColor)] text-center absolute text-[12px] font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-[10px] py-[6px]"
+                                >20% Off</span
+                            >
+                        </div>
                     </figure>
                     <div
                         class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
@@ -381,7 +389,7 @@ function showMoreDestinations(index) {
             </template>
             <template v-else>
                 <div v-for="(trip, index) in tripsData" :key="index">
-                    <figure class="tour-thumbnail">
+                    <figure class="relative tour-thumbnail">
                         <img
                             :src="trip.default_image"
                             class="rounded-t-2xl aspect-video object-cover"
@@ -389,11 +397,33 @@ function showMoreDestinations(index) {
                             v-if="trip.default_image"
                         />
                         <img  v-else
-                                    src="/images/blocks/blog/blog-2.jpg"
-                                    alt="tour fallback image"
-                                    class="rounded-t-lg "
-                                   
-                                />
+                            src="/images/blocks/blog/blog-2.jpg"
+                            alt="tour fallback image"
+                            class="rounded-t-lg "
+                        />
+                        <div
+                            class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2    before:-top-0.5 before:right-[5px]  before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-[5px]  after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:border-[var(--batchBackgroundColor)] before:border-[var(--batchBackgroundColor)] after:[filter:brightness(0.8)] before:[filter:brightness(0.8)] tour-badge"
+                            v-if="
+                                trip.default_price &&
+                                trip.default_price.crossed_price &&
+                                trip.default_price.selling_price
+                            "
+                        >
+                            <span
+                                class="bg-[var(--batchBackgroundColor)] text-center absolute text-[12px] font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-[10px] py-[6px]"
+                                >{{
+                                    Math.ceil(
+                                        ((trip.default_price
+                                            .crossed_price -
+                                            trip.default_price
+                                                .selling_price) *
+                                            100) /
+                                            trip.default_price
+                                                .crossed_price,
+                                    )
+                                }}% Off</span
+                            >
+                        </div>
                     </figure>
                     <div
                         class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
@@ -455,7 +485,7 @@ function showMoreDestinations(index) {
                         </h3>
                         <div class="mt-6">
                             <ul
-                                class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
+                                class="flex items-center gap-3 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
                             >
                                 <li
                                     class="inline-flex text-tc_sm items-center flex-nowrap"
@@ -573,17 +603,13 @@ function showMoreDestinations(index) {
                                 <del
                                     class="text-tc_sm text-alert-red crossed-price"
                                     v-if="trip.default_price !== null"
-                                    >{{ currency }}
-                                    {{ trip.default_price.crossed_price }}</del
+                                    >{{ currency }}{{ trip.default_price.crossed_price }}</del
                                 >
                                 <strong
                                     class="text-tc_4xl selling-price"
                                     v-if="trip.default_price !== null"
-                                    >{{ currency }}
-                                    {{
-                                        trip.default_price.selling_price
-                                    }}</strong
-                                >
+                                    >{{ currency }}{{trip.default_price.selling_price}}
+                                </strong>
                             </span>
                             <a
                                 class="group relative text-tc_sm overflow-hidden md:whitespace-nowrap rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] font-medium transition-all hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
