@@ -22,11 +22,10 @@ router.beforeEach(async (to, from, next) => {
         //     window.location.reload();
         // }
         next({
-            name: 'plans'
+            name: "plans"
         });
     }
     next();
 });
-
 
 export default router;
