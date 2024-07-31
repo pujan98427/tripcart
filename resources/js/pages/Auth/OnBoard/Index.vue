@@ -26,22 +26,22 @@ onUnmounted(() => {
 </script>
 
 <template>
-    <div class="h-screen overflow-y-auto p-4">
+    <div class="h-full  p-4">
         <div class="flex h-full">
-            <div class="max-w-[476px] p-8 w-full bg-primary-10">
+            <div class="max-w-[476px] p-8 w-full sticky top-8 bg-primary-10">
                 <SiteBranding />
                 <div
                     class="mt-24 [&>*:not(:last-child)]:pb-8 [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-[12px] [&>*:not(:last-child)]:before:h-[calc(100%_+_10px)] [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border [&>*:not(:last-child)]:before:border-[rgb(var(--base-color-30))] [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-[16px] sm:[&>*:not(:last-child)]:before:left-[24px]"
                 >
                     <router-link
-                        :to="getRouterLinkTo('agency-info') "
+                        :to="{ name: 'agency-info' }  "
                         @enable-link="disabled"
                         active-class="active"
                         aria-current="step"
                         class="group relative flex items-start gap-4"
                     >
                         <span
-                            class="flex items-center shadow-[0px_1px_2px_0px_rgba(16,_24,_40,_0.05)]"
+                            class="flex items-center my-1 shadow-[0px_1px_2px_0px_rgba(16,_24,_40,_0.05)]"
                             aria-hidden="true"
                         >
                             <span
@@ -59,13 +59,13 @@ onUnmounted(() => {
                             </span>
                         </span>
                     </router-link>
+                    <!-- :class="disabled ? 'opacity-50': ''"
+                    :disabled="disabled" -->
                     <router-link
-                        :to="getRouterLinkTo('website-info') "
+                        :to="{ name: 'website-info' } "
                         active-class="active"
                         aria-current="step"
                         class="group relative flex items-start gap-4"
-                        :class="disabled ? 'opacity-50': ''"
-                        :disabled="disabled"
                     >
                         <span
                             class="flex items-center shadow-[0px_1px_2px_0px_rgba(16,_24,_40,_0.05)]"
@@ -86,8 +86,10 @@ onUnmounted(() => {
                             </span>
                         </span>
                     </router-link>
+                    <!-- :class="disabled ? 'opacity-50': ''"
+                   :disabled="disabled" -->
                     <router-link
-                        :to="getRouterLinkTo('agency-address') "
+                        :to="{ name: 'agency-address' }  "
                         active-class="active"
                         aria-current="step"
                         class="group relative flex items-start gap-4"
@@ -126,14 +128,17 @@ onUnmounted(() => {
                 </div>
             </div>
 
-            <div class="mt-4 self-center flex-1">
-                <div class="max-w-[530px] mx-auto">
+            <div class=" flex item-center  overflow-auto flex-1">
+                <div class="px-8 py-12  max-w-[594px] w-full m-auto">
                     <router-view />
                 </div>
             </div>
         </div>
     </div>
 </template>
-<style scoped>
 
+<style>
+#app{
+    height: 100%;
+}
 </style>

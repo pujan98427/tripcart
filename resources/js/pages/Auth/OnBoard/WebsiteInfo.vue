@@ -93,7 +93,7 @@ const saveWebsiteInfo = async () => {
             Tell us more about your business so that we understand your needs
             and serve your better.
         </p>
-        <form class="mt-8 space-y-6" @submit.prevent="saveWebsiteInfo">
+        <form class="mt-8 space-y-6 xl:space-y-8" @submit.prevent="saveWebsiteInfo">
             <div class="">
                 <label class="text-base-100 text-sm font-medium"
                     >What stage are you in?
@@ -115,7 +115,7 @@ const saveWebsiteInfo = async () => {
                     v-model="formData.stage"
                     select-on-tab
                     :options="stage"
-                    class="w-full mt-1.5 text-sm font-medium"
+                    class="w-full mt-1.5 text-sm font-medium onboarding"
                     clearable
                     label="title"
                      @input="onChange"
@@ -137,7 +137,7 @@ const saveWebsiteInfo = async () => {
                 </label>
                 <Input
                     type="text"
-                    class="mt-1.5"
+                    class="mt-1.5 openInput focus:border-[#0AB451]"
                     placeholder=""
                     v-model="formData.customDomain"
                 />
@@ -150,7 +150,7 @@ const saveWebsiteInfo = async () => {
                     v-model="formData.tourType"
                     select-on-tab
                     :options="tourType"
-                    class="w-full mt-1.5 text-sm font-medium"
+                    class="w-full mt-1.5 text-sm font-medium onboarding"
                     clearable
                     label="title"
                 >
@@ -173,7 +173,7 @@ const saveWebsiteInfo = async () => {
                     v-model="formData.categories"
                     select-on-tab
                     :options="categories"
-                    class="w-full mt-1.5 text-sm font-medium"
+                    class="w-full mt-1.5 text-sm font-medium onboarding"
                     clearable
                     multiple
                     label="title"
@@ -199,7 +199,7 @@ const saveWebsiteInfo = async () => {
                     v-model="formData.bookingNumber"
                     select-on-tab
                     :options="bookingNumber"
-                    class="w-full mt-1.5 text-sm font-medium"
+                    class="w-full mt-1.5 text-sm font-medium onboarding"
                     clearable
                     label="title"
                 >
@@ -213,11 +213,11 @@ const saveWebsiteInfo = async () => {
                     </template>
                 </v-select>
             </div>
-            <div class="flex items-center justify-between gap-10 text-right pt-2">
+            <div class="flex items-center justify-between gap-10 text-right ">
                 <Button
                     button-type="button"
                     :primary-outline="true"
-                    classes="py-[11px] px-6"
+                    classes="py-[11px] px-6 !border-[#0AB451] !text-[#0AB451]  hover:border-[#0AB451] hover:!text-white hover:bg-[#0AB451]"
                     @click.prevent="router.push({ name: 'agency-info' })"
                 >
                     Back
@@ -225,12 +225,12 @@ const saveWebsiteInfo = async () => {
                 <div class="flex items-center gap-4">
                     <Button
                         button-type="button"
-                        classes="py-[11px] px-6"
+                        classes="py-[11px] px-6 !border-[#0AB451] bg-[#0AB451] hover:border-[#0AB451] hover:text-[#0AB451]"
                         @click.prevent="router.push({ name: 'agency-address' })"
                     >
                         Skip
                     </Button>
-                    <Button button-type="submit" classes="py-[11px] px-6 flex"  :primary-outline="true">
+                    <Button button-type="submit" classes="py-[11px] px-6 flex !border-[#0AB451] !text-[#0AB451]  hover:border-[#0AB451] hover:!text-white hover:bg-[#0AB451]"  :primary-outline="true">
                         <SpinnerSvg1 v-if="submitting" class="mr-1" />Next
                     </Button>
                 </div>
@@ -239,4 +239,11 @@ const saveWebsiteInfo = async () => {
     </div>
 </template>
 
-<style scoped></style>
+<style>
+
+.onboarding.vs--open .vs__dropdown-toggle {
+
+    outline: 1px solid #0AB451;
+    box-shadow:none !important;
+}
+</style>

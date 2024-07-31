@@ -41,12 +41,12 @@ onMounted(async () => {
   <div>
         <h2 class="text-3xl">Business Address</h2>
         <div class="border-t-[3px] mt-4 border-[#0AB451] w-16"></div>
-        <form class="mt-8 space-y-6" @submit.prevent="saveAgencyAddress">
+        <form class="mt-8 space-y-6 xl:space-y-8" @submit.prevent="saveAgencyAddress">
             <div class="">
             <label class="text-base-100 text-sm font-medium">Country</label>
             <v-select
                 v-model="formData.country"
-                class="w-full text-sm mt-1"
+                class="w-full text-sm mt-1 onboarding"
                 :options="store.countries"
                 clearable
                 label="name"
@@ -63,37 +63,37 @@ onMounted(async () => {
             <div class="">
                 <label class="text-base-100 text-sm font-medium">Street Address
                 </label>
-                <Input v-model="formData.streetAddress"  placeholder="eg: Explore Himalaya" type="text" class="mt-1.5" /> 
+                <Input v-model="formData.streetAddress"  placeholder="eg: Explore Himalaya" type="text" class="mt-1.5 openInput focus:border-[#0AB451]" /> 
             </div>
             <div class=" ">
                 <label class="text-base-100 text-sm font-medium">State/Province
                 </label>
-                <Input v-model="formData.state" type="text" class="mt-1.5"/>
+                <Input v-model="formData.state" type="text" class="mt-1.5 openInput focus:border-[#0AB451]"/>
                 
                
             </div>
             <div class=" ">
                 <label class="text-base-100 text-sm font-medium">City
                 </label>
-                <Input v-model="formData.city" type="text" class="mt-1.5"/>
+                <Input v-model="formData.city" type="text" class="mt-1.5 openInput focus:border-[#0AB451]"/>
                 
                
             </div>
             <div class=" mt-4">
                 <label class="text-base-100 text-sm font-medium">Zip/Postal Code</label>
-                <Input v-model="formData.zipCode" type="text" class="mt-1.5" />
+                <Input v-model="formData.zipCode" type="text" class="mt-1.5 openInput focus:border-[#0AB451]" />
             </div>
            
-            <div class="flex items-center justify-between gap-10 text-right pt-2">
+            <div class="flex items-center justify-between gap-10 text-right ">
                 <Button
                     button-type="button"
                     :primary-outline="true"
-                    classes="py-[11px] px-6"
+                    classes="py-[11px] px-6 !border-[#0AB451] !text-[#0AB451]  hover:border-[#0AB451] hover:!text-white hover:bg-[#0AB451]"
                    @click.prevent="router.push({name: 'website-info'})"
                 >
                     Back
                 </Button>
-                    <Button button-type="submit" classes="py-[11px] px-6 flex"  :primary-outline="true">
+                    <Button button-type="submit" classes="py-[11px] px-6 flex !border-[#0AB451] bg-[#0AB451] hover:border-[#0AB451] hover:text-[#0AB451]"  >
                         <SpinnerSvg1 v-if="submitting" class="mr-1" />Complete
                     </Button>
                 
@@ -107,7 +107,12 @@ onMounted(async () => {
    
 </template>
 
-<style scoped>
+<style>
 
+.onboarding.vs--open .vs__dropdown-toggle {
+
+    outline: 1px solid #0AB451;
+    box-shadow:none !important;
+}
 </style>
 

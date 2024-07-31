@@ -141,13 +141,13 @@ onMounted(async () => {
     <div>
         <h2 class="text-3xl">Setup Your Website</h2>
         <div class="border-t-[3px] mt-4 border-[#0AB451] w-16"></div>
-        <form class="mt-8 space-y-6" @submit.prevent="storeAgency">
+        <form class="mt-8 space-y-6 xl:space-y-8" @submit.prevent="storeAgency">
             <div class="">
                 <label class="text-base-100 text-sm font-medium">Company Name
                 </label>
                 <Input
                     type="text"
-                    class="mt-1.5"
+                    class="mt-1.5 openInput focus:border-[#0AB451]"
                     placeholder="eg: Explore Himalaya"
                     v-model="store.companyProfile.title"
                     @input="generateSlug"
@@ -160,18 +160,21 @@ onMounted(async () => {
                 <div class="relative mt-1.5">
                     <Input
                         type="text"
-                        class=" pr-32"
+                        class=" pr-32 openInput"
+                         :class="subdomainAvailable && subdomainResponseMessage ? ' !border-[#0AB451] ' : !subdomainAvailable && subdomainResponseMessage ? ' !border-[#F79009]' : ''"
                         placeholder=""
                         v-model="store.companyProfile.domain"
                         @input="checkSubdomainDf"
-                    /><span class="absolute right-0 font-medium py-2.5 px-3.5 rounded-r-lg bg-[#DCDFEA]">.tripcart.site</span>
+                    /><span class="absolute right-0 font-medium py-2.5 px-3.5 rounded-r-lg "
+                    :class="subdomainAvailable && subdomainResponseMessage ? 'text-white bg-[#0AB451]' : !subdomainAvailable && subdomainResponseMessage ? 'text-white bg-[#F79009]' : 'bg-[#DCDFEA]'"
+                    >.tripcart.site</span>
 
                 </div>
                 
                 <span v-if="subdomainLoading" class="inline-flex font-medium items-center mt-2 gap-2 text-sm text-[#0AB451]"><SpinnerSvg1/><span class="text-base-90">Checking</span></span>
                 <span class="inline-flex text-sm font-medium items-center mt-2 gap-2 text-[#0AB451]" v-else-if="subdomainAvailable && subdomainResponseMessage"><CheckedCircleSvg class=""/> {{ subdomainResponseMessage }}</span>
-                <span class="inline-flex text-sm items-center font-medium mt-2 gap-2 text-danger" v-else-if="!subdomainAvailable && subdomainResponseMessage"><CrossSvg class=""/>{{ subdomainResponseMessage }}</span>
-                <ValidationError :errors="agencyError.subdomain ?? []" />
+                <span class="inline-flex text-sm items-center font-medium mt-2 gap-2 text-[#F79009]" v-else-if="!subdomainAvailable && subdomainResponseMessage"><CrossSvg class=""/>{{ subdomainResponseMessage }}</span>
+                <ValidationError  :errors="agencyError.subdomain ?? []" />
             </div>
 
             <p class="text-sm text-base-90">
@@ -179,11 +182,11 @@ onMounted(async () => {
                 your custom domain like yourwebsite.com and connect it to
                 this website.
             </p>
-            <div class=" pt-2 ">
-                <Button v-if="store.companyProfile" button-type="submit" classes="w-full" :loading="submitting">
+            <div class=" ">
+                <Button v-if="store.companyProfile" button-type="submit" classes="flex items-center justify-center w-full text-center py-[11px] !border-[#0AB451] bg-[#0AB451] hover:border-[#0AB451] hover:text-[#0AB451]" :loading="submitting">
                     Update My Website
                 </Button>
-                <Button v-else button-type="submit" classes="flex items-center justify-center w-full text-center" :disabled="!subdomainAvailable" :loading="submitting">
+                <Button v-else button-type="submit" classes="flex items-center justify-center w-full text-center py-[11px] !border-[#0AB451] bg-[#0AB451] hover:border-[#0AB451] hover:text-[#0AB451]" :disabled="!subdomainAvailable" :loading="submitting">
                    Create My Website
                 </Button>
             </div>
