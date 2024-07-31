@@ -87,7 +87,7 @@ function slugify(str) {
 }
 
 const generateSlug = useDebounceFn(() => {
-    agency.value.subdomain = slugify(agency.value.name);
+    store.companyProfile.domain = slugify(agency.value.name);
     checkSubdomain();
 }, 500);
 
@@ -96,7 +96,7 @@ const checkSubdomainDf = useDebounceFn(() => {
 }, 500)
 
 const checkSubdomain = async () => {
-    if(!agency.value.subdomain) {
+    if(!store.companyProfile.domain) {
         subdomainResponseMessage.value = null;
         subdomainAvailable.value = false;
         return;
@@ -108,6 +108,7 @@ const checkSubdomain = async () => {
             agency_id: store.companyProfile.id,
             subdomain: store.companyProfile.domain
         };
+        console.log(payload)
         const response = await store.dispatchCheckSubdomainAvailability(payload);
         if(response.data.status === 'success'){
             subdomainResponseMessage.value = response.data.message;
@@ -140,6 +141,7 @@ onMounted(async () => {
 <template>
     <div>
         <h2 class="text-3xl">Setup Your Website</h2>
+        {{ store.companyProfile }}
         <div class="border-t-[3px] mt-4 border-[#0AB451] w-16"></div>
         <form class="mt-8 space-y-6 xl:space-y-8" @submit.prevent="storeAgency">
             <div class="">
@@ -161,7 +163,7 @@ onMounted(async () => {
                     <Input
                         type="text"
                         class=" pr-32 openInput"
-                         :class="subdomainAvailable && subdomainResponseMessage ? ' !border-[#0AB451] ' : !subdomainAvailable && subdomainResponseMessage ? ' !border-[#F79009]' : ''"
+                        :class="subdomainAvailable && subdomainResponseMessage ? ' !border-[#0AB451] ' : !subdomainAvailable && subdomainResponseMessage ? ' !border-[#F79009]' : ''"
                         placeholder=""
                         v-model="store.companyProfile.domain"
                         @input="checkSubdomainDf"
