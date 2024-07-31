@@ -5,7 +5,7 @@
 }
 
 :is(h1,h2,h3,h4,h5,h6){
-    font-family: var(--tripCart-heading-fontFamily, "Inter", "sans-serif");
+    font-family: var(--tripCart-heading-fontFamily, "Inter");
 
 }
 
@@ -15,9 +15,9 @@ body {
         font-size: clamp(0.889rem, 1vw + 0.5rem, var(--text-base, 18px));
         line-height: 1.77;
     }
-    @apply  bg-[rgb(var(--white-color))] font-normal ;
+    @apply  bg-[rgb(var(--white-color))] font-normal;
     word-break: break-word;
-    font-family: var(--tripCart-fontFamily, "Inter", "sans-serif");
+    font-family: var(--tripCart-fontFamily, "Inter");
     .builder-frontend{
         @apply  text-[rgb(var(--base-color-80))];
     }
