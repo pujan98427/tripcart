@@ -1,5 +1,5 @@
 <style>
-.destination-two {
+/* .destination-two {
   display: flex;
   flex-wrap: wrap;
 }
@@ -8,7 +8,7 @@
 }
 .destination-two .grid-item:is(&:nth-child(1),&:nth-child(4),&:nth-child(5),&:nth-child(8))   {
   width: 67%;
-}
+} */
 
 </style>
 
@@ -28,7 +28,7 @@
         <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description"> {{ $layout_settings[2]->value }}</p>
     @endif
     <div
-            class="container-1320 mx-auto  destination-two flex flex-wrap  gap-5 md:gap-[22px] mt-8 md:mt-14 md:[&>*:not(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[32%] md:[&>*:is(:nth-child(1),:nth-child(4),:nth-child(5),:nth-child(8))]:w-[66%]"
+            class="container-1320 mx-auto  destination-two grid md:grid-cols-2 lg:grid-cols-3 lg:[&>*:nth-child(1)]:col-span-2 lg:[&>*:nth-child(4)]:col-span-2 gap-5 md:gap-[22px] mt-8 md:mt-14 "
         >
         @foreach ($destinations as $index=>$destination)
             @php
@@ -41,7 +41,7 @@
                 $url .= "/$destination_slug/";
             @endphp
             <div
-                class="relative group overflow-hidden  max-h-[450px] rounded-3xl h-full w-full">
+                class="relative group overflow-hidden max-h-[450px]   rounded-3xl ">
 
                 <figure class=" w-full h-full thumbnail {{ $destination->defaultImage ? '' : 'rounded-3xl ' }}">
                     @if ($destination->defaultImage)
@@ -49,7 +49,7 @@
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
-                            class="rounded-lg aspect-video md:aspect-square w-full h-full object-cover"
+                            class="rounded-lg  w-full h-full object-cover"
                         />
                         </a>
                     @else
