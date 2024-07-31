@@ -25,7 +25,7 @@ const emits = defineEmits(["cancelDelete", "confirmDelete"]);
             class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30"
             @click="emits('cancelDelete')"
         ></div>
-        <div class="flex justify-center items-center h-full w-full p-4">
+        <div class="flex justify-center items-center h-full w-full p-4 delete-modal">
             <div class="z-1 w-full max-w-[465px]">
                 <!-- 504 -->
                 <div class="bg-white relative rounded-2xl p-8">

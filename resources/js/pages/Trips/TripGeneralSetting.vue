@@ -510,6 +510,13 @@ const createDestination = async (): void => {
         getParentAndChildDestinations();
         await fetchParentDestinations();
         generalTrip.value.destinations.push(response.data.data.label);
+        // push parent label if it is not already on the generalTrip.value.destinations
+        if (
+            response.data.data.parent_label &&
+            !generalTrip.value.destinations.includes(response.data.data.parent_label)
+        ) {
+            generalTrip.value.destinations.push(response.data.data.parent_label);
+        }
         toast.success("Created successfully");
     } catch (error) {
         destinationValidationErrors.value = error.response.data.errors;

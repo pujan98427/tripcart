@@ -59,7 +59,7 @@
                             :trip="[
                             'overview' => $hasTripDescription,
                             'itinerary' => $itineraries && count($itineraries) > 0 ? true : false,
-                            'includeExclude' => $includeExcludes ? true : false,
+                            'includeExclude' => $hasIncludeExcludes ? true : false,
                             'availability' => $dates && count($dates['dates']) > 0 ? true : false,
                             'faq' => $faqs && count($faqs) ? true : false,
                             'map' => $map ? true : false,

@@ -11,7 +11,7 @@ import RankSvg from "@/svgs/RankSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import { createToaster } from "@/toast";
 import { debounce } from "lodash";
-import { onMounted,onUnmounted, ref, watch } from "vue";
+import { computed, onMounted, ref, watch } from "vue";
 import { useRoute } from "vue-router";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
@@ -254,6 +254,13 @@ function closeSeoModal() {
 const updateSlug = (slug) => {
     formData.value.slug = generateSlug(slug);
 };
+const previewUrl = computed(() => {
+  if(formData.value.parent_slug){
+    return `${authStore.user.agency_domain}/${seoData.value.post_category ?? ''}/${formData.value.parent_slug}/${formData.value.slug}/`;
+  }else{
+    return `${authStore.user.agency_domain}/${seoData.value.post_category ?? ''}/${formData.value.slug}/`;
+  }
+});
 </script>
 
 <template>
@@ -293,11 +300,7 @@ const updateSlug = (slug) => {
                                     </div>
                                     <div class="flex items-center gap-4">
                                        <a
-                                          :href="`${
-                                              authStore.user.agency_domain
-                                          }/${seoData.post_category ?? ''}/${
-                                              formData.slug
-                                          }/`"
+                                          :href="previewUrl"
                                           class="inline-block text-base-100 hover:text-primary-100 ml-1.5 cursor-pointer"
                                           target="_blank"
                                       >
