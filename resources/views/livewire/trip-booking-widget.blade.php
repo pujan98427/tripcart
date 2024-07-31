@@ -65,7 +65,7 @@
                 <strong class="text-tc_2xl block discount-price">{{$currency}}{{$pricing['discount_price']}}</strong>
         </div>
     @endif
-        @if(!blank($highlight))
+        @if(!blank(data_get($highlight, 'blocks.0.data.items')))
             <div class="list-none  price-highlights text-tc_xs font-medium space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }}">
 {{--                <x-editor-description :content="json_encode($highlight)" />--}}
                 <div id="editorJsBookingWidget{{$index}}"></div>
