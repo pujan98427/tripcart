@@ -2,7 +2,7 @@
     <div class="flex items-center justify-between mb-10">
         <h2 class="text-tc_4xl faq-title">{{ $sectionTitle }}</h2>
         <div class="flex items-center gap-2" x-data="{enable_faq_switch: false}">
-            <span class="[rgb(var(--base-color-80))] text-tc_xs font-medium whitespace-nowrap expand-btn">Expand all</span>
+            <span class="[rgb(var(--base-color-80))] text-tc_xs font-medium whitespace-nowrap expand-btn" x-text="enable_faq_switch?'Compress all':'Expand all'"></span>
 {{--            <livewire:switch-toggle :component="'faq'"/>--}}
             <button type="button"
                     @click="enable_faq_switch = !enable_faq_switch; $dispatch('state-show-all-faqs', enable_faq_switch)"
