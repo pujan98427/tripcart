@@ -268,7 +268,7 @@ class AgencyController extends Controller
             if($request->has('inquiryForm') && $customForm = CustomForm::where(['agency_id'=> $agency->id, 'slug'=>$request->inquiryForm['slug']])->first()){
                 $inquiryForm = TripInquiryForm::updateOrCreate(
                     ['agency_id'=> $agency->id],
-                    ['custom_form_id'=> $customForm->id, 'button_label'=> $request->button_label??'Inquire Now']
+                    ['custom_form_id'=> $customForm->id, 'button_label'=> $request->button_label??'Ask a Question']
                 );
             }
             /*

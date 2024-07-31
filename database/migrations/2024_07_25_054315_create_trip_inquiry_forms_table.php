@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('agency_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
             $table->foreignId('custom_form_id')->constrained()->cascadeOnDelete()->cascadeOnUpdate();
-            $table->string('button_label')->default('Inquire Now');
+            $table->string('button_label')->default('Ask a Question');
             $table->timestamps();
         });
     }
