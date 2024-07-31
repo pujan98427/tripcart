@@ -80,7 +80,7 @@ onMounted(async () => {
                 </label>
                 <Input
                     v-model="formData.streetAddress"
-                    placeholder="eg: Explore Himalaya"
+                    placeholder=""
                     type="text"
                     class="mt-1.5 openInput focus:border-[#0AB451]"
                 />
