@@ -65,7 +65,7 @@ class PageController extends Controller
         $lines = [
             'User-agent: *',
         ];
-        if (app()->environment('production')) {
+        if (app()->environment('production') && !isDomain()) {
             $lines[] = 'Disallow: /config/';
             $lines[] = 'Disallow: /storage/';
             $lines[] = 'Disallow: /login/';

@@ -179,7 +179,7 @@ const updateSelectedImages = (image, socialType = null): void => {
                 >
                     <p class="inline-flex items-center">
                         Tour Updated.
-                        <a
+                        <a v-if="tripCheckerStack.is_published"
                             :href="useTrip.generalTrip.tripLink"
                             class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
                             target="_blank"
