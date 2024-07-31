@@ -1,5 +1,5 @@
 export type Profile = {
-    id: number|null;
+    id: number | null;
     slug: string | null;
     name: string | null;
     username: string | null;
@@ -35,7 +35,7 @@ export type Profile = {
 }
 
 export type PublicProfile = {
-    id: number|null;
+    id: number | null;
     username: string | null;
     name: string | null;
     first_name: string | null;
@@ -54,46 +54,55 @@ export type PublicProfile = {
 }
 
 export type Timezone = {
-    id: number|null;
-    text: string|null;
-    value: string|null;
-    abbr: string|null;
-    offset: string|null;
-    isdst: string|null;
+    id: number | null;
+    text: string | null;
+    value: string | null;
+    abbr: string | null;
+    offset: string | null;
+    isdst: string | null;
 }
 
 export type Agency = {
-    id?: number|null;
-    user_id?: number|null;
-    title?: string|null;
-    description?: string|null;
-    travel_category_id?: number|null;
-    domain?: string|null;
-    has_custom_domain?: boolean|null;
-    custom_domain?: string|null;
-    country_id?: number|null;
-    currency?: string|null;
-    address1?: string|null;
-    address2?: string|null;
-    city?: string|null;
-    state?: string|null;
-    zipcode?: string|null;
-    phone_code?: string|null;
-    phone_number?: string|null;
-    country?: Country|null;
+    id?: number | null;
+    user_id?: number | null;
+    title?: string | null;
+    description?: string | null;
+    travel_category_id?: number | null;
+    domain?: string | null;
+    has_custom_domain?: boolean | null;
+    custom_domain?: string | null;
+    country_id?: number | null;
+    currency?: string | null;
+    address1?: string | null;
+    address2?: string | null;
+    city?: string | null;
+    state?: string | null;
+    zipcode?: string | null;
+    phone_code?: string | null;
+    phone_number?: string | null;
+    country?: Country | null;
+    website_info?: WebsiteInfo | null;
+}
+
+export type WebsiteInfo = {
+    stage: string | null;
+    tourType: string | null;
+    categories: Array<any>;
+    bookingNumber: string | null;
+    customDomain: string | null;
 }
 
 export type Country = {
-    id: number|null;
-    name: string|null;
-    iso2: string|null;
-    iso3: string|null;
-    phone_code: string|null;
-    currency: string|null;
-    currency_symbol: string|null;
-    tld: string|null;
-    native: string|null;
-    flag_emoji: string|null;
+    id: number | null;
+    name: string | null;
+    iso2: string | null;
+    iso3: string | null;
+    phone_code: string | null;
+    currency: string | null;
+    currency_symbol: string | null;
+    tld: string | null;
+    native: string | null;
+    flag_emoji: string | null;
 }
 
 export type UpdateAgencyValidation = {

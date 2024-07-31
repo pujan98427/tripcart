@@ -1,23 +1,28 @@
-import { defineStore } from "pinia";
+import { Agency, ListRequestPayload, PasswordUpdate, Profile, UserAccess } from "../services/account/types";
+import { Country, Timezone } from "../services/other/types";
 import {
-    updateProfile,
-    checkUsername,
-    getAgencyProfile,
-    updateAgencyProfile,
-    updatePassword,
-    deleteAgencyProfile,
-    getAgencyUsers,
     addAgencyUsers,
-    getUserById,
+    checkSubdomain,
+    checkUsername,
+    deleteAgencyProfile,
     deleteAgencyUser,
     fetchAgencyUsages,
+    getAgencyProfile,
+    getAgencyUsers,
+    getUserById,
     purgeCloudflareCache,
-    checkSubdomain, storeWebsiteInfo, storeAgencyAddress, storeUserAgency
+    storeAgencyAddress,
+    storeUserAgency,
+    storeWebsiteInfo,
+    updateAgencyProfile,
+    updatePassword,
+    updateProfile
 } from "../services/account";
 import { getCountries, getTimezones } from "../services/other";
-import { Country, Timezone } from "../services/other/types";
-import { Agency, ListRequestPayload, PasswordUpdate, Profile, UserAccess } from "../services/account/types";
+
 import { createToaster } from "@/toast";
+import { defineStore } from "pinia";
+
 const toast = createToaster();
 export const useAccountStore = defineStore("account", {
     state: () => ({
@@ -31,7 +36,7 @@ export const useAccountStore = defineStore("account", {
     },
     actions: {
         async dispatchGetCountries() {
-            if(!this.countries.length){
+            if (!this.countries.length) {
                 const response = await getCountries();
                 this.countries = response.data.data;
             }
@@ -43,7 +48,7 @@ export const useAccountStore = defineStore("account", {
         async dispatchUpdateProfile(formData: Profile) {
             return await updateProfile(formData);
         },
-        async dispatchCheckUsername(formData: {username:string}) {
+        async dispatchCheckUsername(formData: { username: string }) {
             return await checkUsername(formData);
         },
 
@@ -52,9 +57,9 @@ export const useAccountStore = defineStore("account", {
         },
         async dispatchGetAgencyProfile() {
             try {
-                const response =  await getAgencyProfile();
+                const response = await getAgencyProfile();
                 this.companyProfile = response.data.data;
-            }catch (error){
+            } catch (error) {
                 // toast.error(error.response.data.message);
             }
         },
@@ -62,18 +67,18 @@ export const useAccountStore = defineStore("account", {
             return await updatePassword(formData);
         },
 
-        async dispatchDeleteAgencyProfile(formData:{security_key: string}) {
+        async dispatchDeleteAgencyProfile(formData: { security_key: string }) {
             return await deleteAgencyProfile(formData);
         },
 
         async dispatchGetAgencyUsers(payload: ListRequestPayload) {
-             const response = await getAgencyUsers(payload);
-             this.users = response.data.data;
-             return response;
+            const response = await getAgencyUsers(payload);
+            this.users = response.data.data;
+            return response;
         },
 
         async dispatchAddAgencyUsers(formData) {
-             return await addAgencyUsers(formData);
+            return await addAgencyUsers(formData);
         },
 
         async getUserById(userId) {
@@ -101,7 +106,7 @@ export const useAccountStore = defineStore("account", {
             return await storeAgencyAddress(payload);
         },
 
-        async dispatchSaveAgency(formData){
+        async dispatchSaveAgency(formData) {
             return storeUserAgency(formData);
         }
     },

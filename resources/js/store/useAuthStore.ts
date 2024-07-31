@@ -2,7 +2,7 @@ import { defineStore } from "pinia";
 import type { Profile } from "../services/account/types";
 import { fetchUserData } from "@/services/account/index.ts";
 import { decipher } from "@/helpers/decipherhelper.js";
-import { login,forgetpassword } from "../services/auth";
+import { login, forgetpassword } from "../services/auth";
 
 export const useAuthStore = defineStore("useAuthStore", {
     state: () => ({

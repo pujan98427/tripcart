@@ -93,10 +93,12 @@ class AgencyController extends Controller
     {
         $request->validate([
             "stage" => "nullable|string",
-            "customDomain" => ["nullable", "string", Rule::unique('agencies', 'custom_domain')->ignore(userAgency()->id)],
+            "customDomain" => ["url", "nullable", "string", Rule::unique('agencies', 'custom_domain')->ignore(userAgency()->id)],
             "tourType" => "nullable|string",
             "categories" => "required|array",
             "bookingNumber" => "nullable|string",
+        ], [
+            'customDomain.url' => 'Website link should be a valid domain (https://example.com)'
         ]);
 
         /*
@@ -105,12 +107,20 @@ class AgencyController extends Controller
         $agency = userAgency();
 
         /*
-         * Check custom domain
+         * Save Website Info
          */
         if ($request->customDomain) {
             $agency->custom_domain = $request->customDomain;
-            $agency->save();
         }
+
+        $websiteInfo = [
+            "stage" => $request->stage,
+            "tourType" => $request->tourType,
+            "categories" => $request->categories,
+            "bookingNumber" => $request->bookingNumber,
+        ];
+        $agency->website_info = json_encode($websiteInfo);
+        $agency->save();
 
         return ApiResponse::created('Website info saved successfully');
     }
@@ -123,6 +133,16 @@ class AgencyController extends Controller
             "zip" => "nullable|string",
             "country" => "required",
         ]);
+
+        $agency = userAgency();
+
+        $agency->address1 = $request->streetAddress;
+        $agency->city = $request->city;
+        $agency->state = $request->state;
+        $agency->zipcode = $request->zipCode;
+        $agency->country_id = $request->country;
+        $agency->is_configured = true;
+        $agency->save();
 
         return ApiResponse::created('Agency address saved successfully');
     }

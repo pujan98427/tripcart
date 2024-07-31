@@ -10,6 +10,8 @@ import { useRouter } from "vue-router";
 import SelectField from "@/components/SelectField.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { useAccountStore } from "@/store/account.store.ts";
+import ValidationError from "@/components/ValidationError.vue";
+import { WebsiteInfo } from "@/services/account/types";
 
 /**
  * Fetch categories
@@ -57,26 +59,50 @@ const bookingNumber = [
     "5000 and more",
     "I am not sure",
 ];
-const formData = ref({
+const formData = ref<WebsiteInfo>({
     stage: "",
     customDomain: "",
     tourType: "",
     categories: [],
     bookingNumber: "",
 });
+
+const websiteInfo = ref({
+    id: null,
+    title: "",
+});
+
 const showCustomDomain = ref(false);
 
 const onChange = () => {
     if (websiteInfo.value.id === 2) {
+        // Add https to the custom domain
+        formData.value.customDomain = withHttps(formData.value.customDomain);
         showCustomDomain.value = true;
     } else {
         showCustomDomain.value = false;
+        formData.value.customDomain = "";
     }
     formData.value.stage = websiteInfo.value.title;
 };
-
 onMounted(async () => {
     await fetchCategories();
+    // set the form data
+    console.log(store.companyProfile.website_info);
+    if (store.companyProfile.website_info) {
+        formData.value = store.companyProfile.website_info;
+    }
+    formData.value.customDomain = store.companyProfile.custom_domain;
+
+    // set the stage
+    websiteInfo.value = stage.find(
+        (item) => item.title === formData.value.stage,
+    );
+
+    // If custom domain is already added
+    if (formData.value.customDomain) {
+        showCustomDomain.value = true;
+    }
 });
 
 const saveWebsiteInfo = async () => {
@@ -87,16 +113,25 @@ const saveWebsiteInfo = async () => {
             await router.push({ name: "agency-address" });
         }
     } catch (error) {
+        validationError.value = error.response.data.errors;
         console.log(error);
     } finally {
         submitting.value = false;
     }
 };
+const withHttps = (url) =>
+    url.replace(/^(?:(.*:)?\/\/)?(.*)/i, (match, schemma, nonSchemmaUrl) =>
+        schemma ? match : `https://${nonSchemmaUrl}`,
+    );
 
-const websiteInfo = ref({
-    id: null,
-    title: "",
-});
+interface ErrorInterface {
+    stage?: Array<string>;
+    customDomain?: Array<string>;
+    tourType?: Array<string>;
+    categories?: Array<string>;
+    bookingNumber?: Array<string>;
+}
+const validationError = ref<ErrorInterface>({});
 </script>
 
 <template>
@@ -127,6 +162,7 @@ const websiteInfo = ref({
                     @option:selected="onChange"
                 >
                 </v-select>
+                <ValidationError :errors="validationError.stage ?? []" />
             </div>
             <div class=" " v-if="showCustomDomain">
                 <label class="text-base-100 text-sm font-medium"
@@ -138,6 +174,7 @@ const websiteInfo = ref({
                     placeholder=""
                     v-model="formData.customDomain"
                 />
+                <ValidationError :errors="validationError.customDomain ?? []" />
             </div>
             <div class=" ">
                 <label class="text-base-100 text-sm font-medium"
@@ -153,6 +190,7 @@ const websiteInfo = ref({
                     label="title"
                 >
                 </v-select>
+                <ValidationError :errors="validationError.tourType ?? []" />
             </div>
             <div class=" ">
                 <label class="text-base-100 text-sm font-medium"
@@ -173,6 +211,7 @@ const websiteInfo = ref({
                         <span> Select Option</span>
                     </template>
                 </v-select>
+                <ValidationError :errors="validationError.categories ?? []" />
             </div>
             <div class=" ">
                 <label class="text-base-100 text-sm font-medium"
@@ -188,12 +227,15 @@ const websiteInfo = ref({
                     :searchable="false"
                 >
                 </v-select>
+                <ValidationError
+                    :errors="validationError.bookingNumber ?? []"
+                />
             </div>
             <div class="flex items-center justify-between gap-10 text-right">
                 <Button
                     button-type="button"
                     :primary-outline="true"
-                    classes="py-[11px] px-6 !border-[#0AB451] !text-[#0AB451]  hover:border-[#0AB451] hover:!text-white hover:bg-[#0AB451]"
+                    classes="py-[11px] px-6 !border-[#0AB451] !text-[#0AB451]  hover:border-[#0AB451] hover:!text-white hover:!bg-[#0AB451]"
                     @click.prevent="router.push({ name: 'agency-info' })"
                 >
                     Back
@@ -201,14 +243,14 @@ const websiteInfo = ref({
                 <div class="flex items-center gap-4">
                     <Button
                         button-type="button"
-                        classes="py-[11px] px-6 !border-[#0AB451] bg-[#0AB451] hover:border-[#0AB451] hover:text-[#0AB451]"
+                        classes="py-[11px] px-6 !border-[#0AB451] !bg-[#0AB451] hover:!border-[#0AB451] hover:!bg-white hover:!text-[#0AB451]"
                         @click.prevent="router.push({ name: 'agency-address' })"
                     >
                         Skip
                     </Button>
                     <Button
                         button-type="submit"
-                        classes="py-[11px] px-6 flex !border-[#0AB451] !text-[#0AB451]  hover:border-[#0AB451] hover:!text-white hover:bg-[#0AB451]"
+                        classes="py-[11px] px-6 flex !border-[#0AB451] !text-[#0AB451]  hover:border-[#0AB451] hover:!text-white hover:!bg-[#0AB451]"
                         :primary-outline="true"
                     >
                         <SpinnerSvg1 v-if="submitting" class="mr-1" />Next

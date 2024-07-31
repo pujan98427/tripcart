@@ -13,7 +13,8 @@ const { onEvent, offEvent } = useEventBus();
 const getRouterLinkTo = (routeName) => {
     return disabled.value == true ? null : { name: routeName };
 };
-onMounted(() => {
+
+onMounted(async () => {
     redirectIfAuthenticated();
     onEvent("enableLink", () => {
         disabled.value = false;
@@ -31,18 +32,17 @@ onUnmounted(() => {
             <div class="max-w-[476px] p-8 w-full sticky top-8 bg-primary-10">
                 <SiteBranding />
                 <div
-                    class="mt-24 [&>*:not(:last-child)]:pb-8 [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-[12px] [&>*:not(:last-child)]:before:h-[calc(100%_+_10px)] [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border [&>*:not(:last-child)]:before:border-[rgb(var(--base-color-30))] [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-[16px] sm:[&>*:not(:last-child)]:before:left-[24px]"
+                    class="mt-24 [&>*:not(:last-child)]:pb-8 [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-[50px] [&>*:not(:last-child)]:before:h-[28px] [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border [&>*:not(:last-child)]:before:border-[rgb(var(--base-color-30))] [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-[24px]"
                 >
                     <router-link
                         :to="{ name: 'agency-info' }"
                         @enable-link="disabled"
-                        active-class="active"
+                        active-class="!opacity-100"
                         aria-current="step"
-                        :class="disabled ? 'opacity-50' : ''"
-                        class="group relative flex items-start gap-4"
+                        class="group relative transition-all duration-300 ease-in-out flex items-center gap-4 opacity-30"
                     >
                         <span
-                            class="flex items-center my-1 shadow-[0px_1px_2px_0px_rgba(16,_24,_40,_0.05)]"
+                            class="flex items-center shadow-[0px_1px_2px_0px_rgba(16,_24,_40,_0.05)]"
                             aria-hidden="true"
                         >
                             <span
@@ -64,10 +64,9 @@ onUnmounted(() => {
                     <component
                         :is="disabled ? 'span' : 'router-link'"
                         :to="{ name: 'website-info' }"
-                        active-class="active"
+                        active-class="!opacity-100"
                         aria-current="step"
-                        :class="disabled ? 'opacity-50' : ''"
-                        class="group relative flex items-start gap-4"
+                        class="group relative transition-all duration-300 ease-in-out flex items-center gap-4 opacity-30"
                         disabled
                     >
                         <span
@@ -94,10 +93,9 @@ onUnmounted(() => {
                     <component
                         :is="disabled ? 'span' : 'router-link'"
                         :to="{ name: 'agency-address' }"
-                        active-class="active"
+                        active-class="!opacity-100"
                         aria-current="step"
-                        :class="disabled ? 'opacity-50' : ''"
-                        class="group relative flex items-start gap-4"
+                        class="group relative flex transition-all duration-300 ease-in-out items-center gap-4 opacity-30"
                     >
                         <span
                             class="flex items-center shadow-[0px_1px_2px_0px_rgba(16,_24,_40,_0.05)]"
@@ -118,18 +116,6 @@ onUnmounted(() => {
                             </span>
                         </span>
                     </component>
-                    <!-- <component
-                        :is="disabled ? 'span' : 'router-link'"
-                        active-class="active"
-                        :to="{ name: 'website-info' }"
-                        >Website Information</component
-                    >
-                    <component
-                        :is="disabled ? 'span' : 'router-link'"
-                        active-class="active"
-                        :to="{ name: 'agency-address' }"
-                        >Business Address</component
-                    > -->
                 </div>
                 <span class="absolute right-0 bottom-0 z-[-1]">
                     <svg
