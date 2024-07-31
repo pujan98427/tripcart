@@ -23,8 +23,10 @@ class DestinationController extends Controller
 {
     public function __construct(
         private readonly DestinationRepository $destinationRepository,
-    ) {
+    )
+    {
     }
+
     public function index(Request $request): AnonymousResourceCollection
     {
         return DestinationResource::collection(TripDestination::getFilteredDestinationList());
@@ -32,7 +34,7 @@ class DestinationController extends Controller
 
     public function store(DestinationRequest $request): JsonResponse
     {
-        $validatedData = $request->validated();
+        $validatedData            = $request->validated();
         $validatedData['user_id'] = auth()->id();
 
         $destination = userAgency()?->destinations()->create($validatedData);
@@ -42,8 +44,9 @@ class DestinationController extends Controller
         }
         Cache::forget("destinations_list_" . slug(userAgency('title')));
         return ApiResponse::success([
-            'label' => $destination->name,
-        ],'Created successfully');
+            'label'        => $destination->name,
+            'parent_label' => $destination->parent_id ? TripDestination::find($destination->parent_id)->name : null,
+        ], 'Created successfully');
     }
 
     public function show(string $slug): JsonResponse
@@ -61,16 +64,13 @@ class DestinationController extends Controller
 
     public function update(DestinationRequest $request, string $slug): JsonResponse
     {
-        $agency = userAgency();
-        $validatedData = $request->validated();
+        $agency                     = userAgency();
+        $validatedData              = $request->validated();
         $validatedData['agency_id'] = $agency->id;
-        $destination = TripDestination::whereSlug($slug)->where('agency_id', $agency->id)->first();
-
-        if ($request->has('previous_image_id')) {
-            GalleryService::removeAllGalleryAssociations($destination->id, TripDestination::class);
-        }
+        $destination                = TripDestination::whereSlug($slug)->where('agency_id', $agency->id)->first();
 
         if ($request->filled('gallery_id')) {
+            GalleryService::removeAllGalleryAssociations($destination->id, TripDestination::class);
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $destination->id, 'galleryable_type' => TripDestination::class]);
         }
 

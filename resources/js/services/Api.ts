@@ -1,9 +1,8 @@
 import axios from "axios";
-import { useRouter } from "vue-router";
+import router from "@/router/router";
 import { useAuthStore } from "../store/useAuthStore";
 
 export default () => {
-    const router = useRouter();
     const authStore = useAuthStore();
 
     axios.defaults.baseURL = "/api/v1";

@@ -15,16 +15,19 @@ export const editorTools = {
         inlineToolbar: ["link"]
     },
     nestedList: NestedList,
-    list: {
-        class: NestedList,
-        inlineToolbar: true,
-        config: {
-            defaultStyle: "unordered",
-        },
-    },
+    // list: {
+    //     class: NestedList,
+    //     inlineToolbar: true,
+    //     config: {
+    //         defaultStyle: "unordered",
+    //     },
+    // },
     LinkTool: {
         class: LinkTool,
-        inlineToolbar: true
+        inlineToolbar: true,
+        config: {
+            endpoint: null,
+        }
     },
     RawTool: {
         class: RawTool,
