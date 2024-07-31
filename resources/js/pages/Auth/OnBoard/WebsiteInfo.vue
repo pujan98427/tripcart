@@ -93,9 +93,9 @@ const saveWebsiteInfo = async () => {
     }
 };
 
-const websiteInfo = ref({ 
-    id: "",
-    title: ""
+const websiteInfo = ref({
+    id: null,
+    title: "",
 });
 </script>
 
@@ -113,21 +113,8 @@ const websiteInfo = ref({
         >
             <div class="">
                 <label class="text-base-100 text-sm font-medium"
-                    >What stage are you in?
-                </label>
-                <!-- <select
-                    class="sass-ui mt-1.5 font-medium w-full text-sm border border-base-30 pl-4 py-2 pr-10 rounded-lg"
-                    v-model="formData.stage"
-                    @change="onChange"
+                    >What stage are you in?</label
                 >
-                    <option
-                        v-for="(value, index) in stage"
-                        :key="index"
-                        :value="value"
-                    >
-                        {{ value }}
-                    </option>
-                </select> -->
                 <v-select
                     v-model="websiteInfo"
                     select-on-tab
@@ -135,12 +122,10 @@ const websiteInfo = ref({
                     class="w-full mt-1.5 text-sm font-medium onboarding"
                     label="title"
                     value="title"
-                     :clearable="false"
+                    :clearable="false"
                     :searchable="false"
                     @option:selected="onChange"
-
                 >
-              
                 </v-select>
             </div>
             <div class=" " v-if="showCustomDomain">
@@ -163,11 +148,10 @@ const websiteInfo = ref({
                     select-on-tab
                     :options="tourType"
                     class="w-full mt-1.5 text-sm font-medium onboarding"
-                     :clearable="false"
+                    :clearable="false"
                     :searchable="false"
                     label="title"
                 >
-              
                 </v-select>
             </div>
             <div class=" ">
@@ -182,13 +166,12 @@ const websiteInfo = ref({
                     class="w-full mt-1.5 text-sm font-medium onboarding"
                     multiple
                     label="title"
-                     :clearable="false"
+                    :clearable="false"
                     :searchable="false"
                 >
                     <template #no-options>
                         <span> Select Option</span>
                     </template>
-                   
                 </v-select>
             </div>
             <div class=" ">
@@ -201,10 +184,9 @@ const websiteInfo = ref({
                     :options="bookingNumber"
                     class="w-full mt-1.5 text-sm font-medium onboarding"
                     label="title"
-                     :clearable="false"
+                    :clearable="false"
                     :searchable="false"
                 >
-                    
                 </v-select>
             </div>
             <div class="flex items-center justify-between gap-10 text-right">
