@@ -56,9 +56,6 @@ function initializeEditors(editors) {
     return editorInstances;
 }
 
-function sayHi() {
-    alert("Hi");
-}
 
 window.addEventListener("DOMContentLoaded", () => {
     const editors = window.editors || [];

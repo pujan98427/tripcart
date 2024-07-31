@@ -235,7 +235,7 @@ if (!function_exists('isDomain')) {
     function isDomain()
     {
         $HOSTING_DOMAIN_URL = env('HOSTING_DOMAIN_URL');
-        return str_contains(domain(), explode('.', $HOSTING_DOMAIN_URL)[0]);
+        return str_contains(domain(), explode('.', $HOSTING_DOMAIN_URL)[0]) || str_contains(domain(), 'codewingproducts');
     }
 }
 
@@ -245,9 +245,9 @@ if (!function_exists('agency')) {
         if (!app()->runningInConsole()) {
             $agency = Cache::remember("agency_" . domainName(), null, function () use ($field) {
                 if (isDevEnv()) {
-                    $agency = Agency::first();
+                    $agency = Agency::with('countryDetails')->first();
                 } else {
-                    $agency = Agency::filterByDomain()->first();
+                    $agency = Agency::with('countryDetails')->filterByDomain()->first();
                 }
                 return $agency;
             });

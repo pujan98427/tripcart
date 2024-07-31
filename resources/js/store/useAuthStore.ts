@@ -61,7 +61,10 @@ export const useAuthStore = defineStore("useAuthStore", {
                     await this.setAuthSession(isVerified, isAgencyConfigured, trialRemainingDays, isSubscribed);
                     //@ts-ignore
                     window.Laravel.jsPermissions = response.data.data.permissions;
+
+                    return true;
                 }
+                return false;
             } catch (error) {
                 this.clearAuthSession();
             }

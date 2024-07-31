@@ -15,7 +15,7 @@ import { createToaster } from "@/toast";
 import { computed } from "@vue/reactivity";
 import { useDebounceFn } from "@vueuse/core";
 import axios, { AxiosError, AxiosResponse } from "axios";
-import { onMounted, ref, watch } from "vue";
+import { onMounted, onUnmounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { deleteMultipleDestination, getDestination } from "@/services/trip";
 import Button from "@/components/Button.vue";
@@ -34,6 +34,8 @@ import Input from "@/components/Input.vue";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import EditorjsRender from "@/editorjs/EditorjsRender.vue";
 import Editor from "@/components/Editor.vue";
+import { useEventBus } from "@/eventBus";
+const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const toast = createToaster();
 const authStore = useAuthStore();
@@ -89,9 +91,17 @@ const validationErrors = ref<ValidationErrorsInterface>({
 });
 
 onMounted(() => {
+    onEvent("removeSeoSelectedImage", (data) => {
+        removeSeoSelectedImage(data?.socialType);
+    });
     fetchSeo();
     fetchDestinations();
 });
+
+onUnmounted(() => {
+    offEvent("removeSeoSelectedImage");
+});
+
 const debounceFn = useDebounceFn(() => {
     fetchDestinations();
 }, 500);
@@ -482,7 +492,7 @@ const saveNote = (note) => {
                                                     >
                                                         <img
                                                             :src="
-                                                                destination.image
+                                                                destination.thumbnail
                                                             "
                                                             alt="Destination image"
                                                             class="w-10 h-10 object-cover rounded-lg"
@@ -803,7 +813,6 @@ const saveNote = (note) => {
                     page-type="destination"
                     @closeModal="closeSeoModal"
                     @openSeoGallery="toggleSeoImageDialog"
-                    @removeSeoSelectedImage="removeSeoSelectedImage"
                     @selectSeoImage="selectThisImage"
                 />
             </section>

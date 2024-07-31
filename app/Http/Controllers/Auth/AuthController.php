@@ -546,7 +546,7 @@ class AuthController extends Controller
             $reset->email = $user->email;
             $reset->token = $token;
             $reset->save();
-            $user->notify(new PasswordResetRequestNotification('support@tripcart.com', $url));
+            $user->notify(new PasswordResetRequestNotification(config("travel-sass.support_email"), $url));
         }else {
             $validator = Validator::make([], []);
             $validator->errors()->add('email', "We can't find a user with that email address.");

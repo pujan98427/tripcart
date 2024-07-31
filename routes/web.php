@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Billing\StripeCheckoutController;
+use App\Http\Controllers\GalleryController;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -8,15 +9,15 @@ use Illuminate\Support\Facades\Route;
 | Web Routes
 |--------------------------------------------------------------------------
 */
-Route::middleware('add-trailing-slash')->group(function () {
-    Route::get('/reset-password/{token}', [\App\Http\Controllers\Auth\AuthController::class, 'getResetPassword'])->name('password.reset')->middleware('guest');
-    Route::post('/reset-password', [\App\Http\Controllers\Auth\AuthController::class, 'resetPassword'])->name('password.reset');
 
-    Route::middleware('auth')->group(function () {
-        Route::get('/{planString}/stripe/checkout', [StripeCheckoutController::class, 'create'])->middleware('auth');
-        Route::get('/checkout-success', [StripeCheckoutController::class, 'success'])->name('stripe-checkout-success');
-        Route::get('/checkout-error', [StripeCheckoutController::class, 'error'])->name('stripe-checkout-error');
-    });
+Route::get('/generate-thumbnail', [GalleryController::class, 'generateThumbnail'])->name('thumbnail');
+Route::get('/reset-password/{token}', [\App\Http\Controllers\Auth\AuthController::class, 'getResetPassword'])->name('password.reset')->middleware('guest');
+Route::post('/reset-password', [\App\Http\Controllers\Auth\AuthController::class, 'resetPassword'])->name('password.reset');
+
+Route::middleware('auth')->group(function () {
+    Route::get('/{planString}/stripe/checkout', [StripeCheckoutController::class, 'create'])->middleware('auth');
+    Route::get('/checkout-success', [StripeCheckoutController::class, 'success'])->name('stripe-checkout-success');
+    Route::get('/checkout-error', [StripeCheckoutController::class, 'error'])->name('stripe-checkout-error');
 });
 
 require base_path('routes/dynamic.php');

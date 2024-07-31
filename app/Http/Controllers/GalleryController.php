@@ -12,6 +12,10 @@ use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\AnonymousResourceCollection;
+use Illuminate\Support\Facades\File;
+use Illuminate\Support\Facades\Storage;
+use Intervention\Image\Drivers\Gd\Driver;
+use Intervention\Image\ImageManager;
 
 class GalleryController extends Controller
 {
@@ -27,7 +31,7 @@ class GalleryController extends Controller
     public function getImages(): AnonymousResourceCollection
     {
         return GalleryResource::collection(
-            Gallery::query()->select(['id', 'image','caption','title','alt_text','width','height','size','created_at', 'agency_id'])
+            Gallery::query()->select(['id', 'image', 'caption', 'title', 'alt_text', 'width', 'height', 'size', 'created_at', 'agency_id'])
                 ->where('user_id', auth()->id())
                 ->where('agency_id', userAgency('id'))
                 ->get()
@@ -38,14 +42,14 @@ class GalleryController extends Controller
     {
         $filter = $request->filter;
         $query = Gallery::query();
-        $query->select(['id', 'image','caption','title','alt_text','width','height','size','created_at']);
+        $query->select(['id', 'image', 'caption', 'title', 'alt_text', 'width', 'height', 'size', 'created_at', 'thumbnail']);
         $query->where('user_id', auth()->id());
         $query->orderBy('id', 'desc');
-        if (!blank($filter)){
-            $query->where(function($q) use($filter){
-                $q->where('title','like','%' . $filter . '%')
-                    ->orWhere('alt_text','like','%' . $filter . '%')
-                    ->orWhere('caption','like','%' . $filter . '%');
+        if (!blank($filter)) {
+            $query->where(function ($q) use ($filter) {
+                $q->where('title', 'like', '%' . $filter . '%')
+                    ->orWhere('alt_text', 'like', '%' . $filter . '%')
+                    ->orWhere('caption', 'like', '%' . $filter . '%');
             });
         }
         $result = $query->get();
@@ -59,7 +63,7 @@ class GalleryController extends Controller
     }
     public function deletegalleryableImage($id): JsonResponse
     {
-        if($galleryable = Galleryable::find($id)){
+        if ($galleryable = Galleryable::find($id)) {
             $galleryable->delete();
         }
         return ApiResponse::noContent();
@@ -70,7 +74,7 @@ class GalleryController extends Controller
         Gallery::query()->where('user_id', auth()->id())->where('agency_id', userAgency('id'))->where('id', $id)->update([
             'title' => $request->title,
             'caption' => $request->caption,
-            'alt_text'=>$request->alt_text,
+            'alt_text' => $request->alt_text,
         ]);
 
         return ApiResponse::success([], "Image information updated");
@@ -78,14 +82,41 @@ class GalleryController extends Controller
 
     public function deleteSelectedImages(Request $request): JsonResponse
     {
-        try{
+        try {
             $galleries = Gallery::where('user_id', auth()->id())->where('agency_id', userAgency('id'))->whereIn('id', $request->image_ids)->get();
-            foreach ($galleries as $gallery){
+            foreach ($galleries as $gallery) {
                 $gallery->delete();
             }
             return ApiResponse::success([], "Images deleted successfully");
-        }catch (\Exception $e){
+        } catch (\Exception $e) {
             return ApiResponse::error([], "Could not delete images");
         }
     }
+
+    public function generateThumbnail(): JsonResponse
+    {
+        // Get all gallery images
+        $gallery = Gallery::get();
+        File::deleteDirectory('storage/thumbnails');
+        mkdir('storage/thumbnails');
+        foreach ($gallery as $image) {
+            $fileLocation = 'storage/' . storageOrigin('gallery', auth()->user()->id) . '/' . $image->image;
+            if (file_exists($fileLocation)) {
+                $file = file_get_contents($fileLocation);
+                $manager = new ImageManager(new Driver());
+                $thumbnailImage = $manager->read($file);
+                $thumbnailImage->scale(width: 200);
+                $thumbnailPath = 'storage/thumbnails/' . $image->image;
+                $thumbnailImage->save($thumbnailPath);
+
+                $image->thumbnail = $thumbnailPath;
+                $image->save();
+            }
+        }
+        return ApiResponse::success([], "Thumbnail generated successfully");
+    }
+
+    // $thumbnail = GalleryService::generateThumbnail($file);
+    // $gallery->update(['thumbnail' => $thumbnail]);
+    // return ApiResponse::success([], "Thumbnail generated successfully");
 }

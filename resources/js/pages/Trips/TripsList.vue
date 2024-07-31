@@ -328,11 +328,13 @@ const isAllChecked = computed(() => {
                                                     >
                                                         <span
                                                             class="align-middle basis-10 inline-block mr-3"
-                                                            v-if="trip.image"
+                                                            v-if="
+                                                                trip.thumbnail
+                                                            "
                                                         >
                                                             <img
                                                                 :src="
-                                                                    trip.image
+                                                                    trip.thumbnail
                                                                 "
                                                                 :alt="trip.name"
                                                                 class="w-10 h-10 rounded-lg"
