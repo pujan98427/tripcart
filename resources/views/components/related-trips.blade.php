@@ -8,7 +8,7 @@
 @if($title)
     <h2 class="text-tc_4xl mb-4 overview-title">{{ $title }}</h2>
 @endif
-<div class="container-1320 mx-auto grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-x-[22px] smd:gap-y-16 mt-8 sm:mt-14">
+<div class="container-1320 mx-auto grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-x-[22px]  mt-8 ">
     @foreach ($trips as $trip)
         <div
             class="bg-white border border-base-30 rounded-3xl transition-all ease-in-out">
@@ -53,7 +53,7 @@
                         :showMore="false"
                         :key="'destinations-' . $trip->destinations" />
                 </div>
-                <h3 class="text-tc_lg mt-2 tour-title">
+                <h3 class="text-tc_2xl mt-2 tour-title">
                     <a class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
                         >{{ $trip->name }}</a
                     >

@@ -11,10 +11,10 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { createToaster } from "@/toast";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import { storeToRefs } from "pinia";
-import { onMounted,onUnmounted, ref, watch, reactive } from "vue";
+import { onMounted, onUnmounted, ref, watch, reactive } from "vue";
 import { useRouter } from "vue-router";
 import UploadSvg from "@/svgs/UploadSvg.vue";
-import { useEventBus } from '@/eventBus';
+import { useEventBus } from "@/eventBus";
 import {
     checkTripExists,
     getMeals,
@@ -25,10 +25,10 @@ import {
 
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 
-
 const toast = createToaster();
 const tripStore = useTripStore();
-const { itinerariesList, generalTrip, tripCheckerStack } = storeToRefs(tripStore);
+const { itinerariesList, generalTrip, tripCheckerStack } =
+    storeToRefs(tripStore);
 const tripSlug = tripStore.getOldSlug;
 const router = useRouter();
 const selectedItineraryIndex = ref(null);
@@ -68,9 +68,9 @@ const itineraryImage = ref(null);
 /**
  * Mounted hooks
  */
- const checkIfTripExists = async (slug:'') => {
-    try{
-        if(slug){
+const checkIfTripExists = async (slug: "") => {
+    try {
+        if (slug) {
             const response = await checkTripExists(slug);
             if (response.status === 200) {
                 await router.push({
@@ -81,7 +81,7 @@ const itineraryImage = ref(null);
                 });
             }
         }
-    }catch (error) {
+    } catch (error) {
         console.log(error);
     }
 };
@@ -122,17 +122,17 @@ onMounted(() => {
     fetchTripItineraries();
     const itineraryTitle = document.getElementById("itinerary_title");
     itineraryTitle.focus();
-    onEvent('tripChangeEventHandler', (data) => {
-        if(data.component== 'TripItinerarySetting'){
-            saveItineraries({...data,is_toster:true});
+    onEvent("tripChangeEventHandler", (data) => {
+        if (data.component == "TripItinerarySetting") {
+            saveItineraries({ ...data, is_toster: true });
         }
-      });
+    });
 });
 
 onUnmounted(() => {
-    offEvent('tripChangeEventHandler');
+    offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
-        saveItineraries({is_toster:false});
+        saveItineraries({ is_toster: false });
     }
 });
 const addItinerary = (): void => {
@@ -179,44 +179,56 @@ const emits = defineEmits<{
     (event: "saved", menu: string);
 }>();
 
-const saveItineraries = async (payload:any): void => {
-    if(apiResource.hitStatus('tour-itinerary-update')){
+const saveItineraries = async (payload: any): void => {
+    if (apiResource.hitStatus("tour-itinerary-update")) {
         return;
     }
-    apiResource.keepHit('tour-itinerary-update',{timeout:0,state:true})
+    apiResource.keepHit("tour-itinerary-update", { timeout: 0, state: true });
     try {
         let showToast = true;
         let is_published = tripCheckerStack.value.is_published;
         let is_updated = false;
-        if(typeof payload=='object'){
+        if (typeof payload == "object") {
             const objectKeys = Object.keys(payload);
-            showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
-            is_published =  objectKeys.includes('is_published')?payload.is_published:is_published;
-            is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+            showToast = objectKeys.includes("is_toster")
+                ? payload.is_toster
+                : true;
+            is_published = objectKeys.includes("is_published")
+                ? payload.is_published
+                : is_published;
+            is_updated = objectKeys.includes("is_updated")
+                ? payload.is_updated
+                : is_updated;
         }
         await updateItineraryTitle(tripSlug, {
             itinerary_title: generalTrip.value.itinerary_title,
-            is_published:is_published
+            is_published: is_published,
         });
 
         await updateItinerary(tripSlug, {
             itineraries_title: generalTrip.value.itinerary_title,
             itineraries: itinerariesList.value,
-            is_published:is_published
+            is_published: is_published,
         });
-        apiResource.keepHit('tour-itinerary-update',{timeout:1000,state:false})
-        if(!is_updated){
-            checkIfTripExists(generalTrip.value?.slug??'');
+        apiResource.keepHit("tour-itinerary-update", {
+            timeout: 1000,
+            state: false,
+        });
+        if (!is_updated) {
+            checkIfTripExists(generalTrip.value?.slug ?? "");
         }
         if (showToast) {
             // toast.success("Saved successfully");
-            emitEvent('tripSavedEventHandler');
+            emitEvent("tripSavedEventHandler");
         }
     } catch (error) {
-        apiResource.keepHit('tour-itinerary-update',{timeout:0,state:false})
+        apiResource.keepHit("tour-itinerary-update", {
+            timeout: 0,
+            state: false,
+        });
         toast.error("Unable to save itineraries");
         validationErrors.value = error.response.data.errors;
-    }    
+    }
 };
 
 const getButtonLabel = (itinerary) => {
@@ -244,7 +256,7 @@ const updateSelectedImages = (image, itiIndex): void => {
             itiIndex
         ].selectedImages.filter((sImg) => sImg.id !== imageId);
     } else {
-        itinerariesList.value[itiIndex].selectedImages.push(...image)
+        itinerariesList.value[itiIndex].selectedImages.push(...image);
     }
 };
 
@@ -259,20 +271,25 @@ function debouncedTextEditor() {
     showdescription.value = true;
 }
 const editorTools = {
-  header: {
-    class: Header,
-    inlineToolbar: ["link"],
-  },
-  list: {
-    class: List,
-    inlineToolbar: true,
-  },
+    header: {
+        class: Header,
+        inlineToolbar: ["link"],
+    },
+    list: {
+        class: List,
+        inlineToolbar: true,
+    },
 };
 </script>
 
 <template>
     <div class="">
-        <select-file ref="itineraryImage" title="Featured Image" select-multiple @file-selected="updateSelectedImages"/>
+        <select-file
+            ref="itineraryImage"
+            title="Featured Image"
+            select-multiple
+            @file-selected="updateSelectedImages"
+        />
         <form @submit.prevent="saveItineraries">
             <div>
                 <!-- field  -->
@@ -312,8 +329,9 @@ const editorTools = {
                                 <label
                                     for="email_address"
                                     class="text-sm font-semibold text-base-100"
-                                    > {{generalTrip.duration_type}} </label
                                 >
+                                    {{ generalTrip.duration_type }}
+                                </label>
                             </div>
                             <div class="flex items-center gap-1.5">
                                 <div class="border-b border-base-20 pb-4"></div>
@@ -559,7 +577,9 @@ const editorTools = {
                                             >
                                                 <img
                                                     class="rounded-md w-full h-full object-cover"
-                                                    :src="selectedImage.path"
+                                                    :src="
+                                                        selectedImage.thumbnail
+                                                    "
                                                 />
                                                 <button
                                                     type="button"

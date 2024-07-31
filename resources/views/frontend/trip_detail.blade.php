@@ -29,7 +29,7 @@
             </div>
             <div class="mt-2 md:mt-4 flex flex-col lg:flex-row gap-10">
                 <div class="flex-1">
-                    <h1 class="text-tc_6xl trip-title">{{ $tripTitle }}</h1>
+                    <h1 class="text-tc_5xl trip-title">{{ $tripTitle }}</h1>
 
                     {{-- Trip Info Section --}}
 

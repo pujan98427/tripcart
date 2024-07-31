@@ -25,6 +25,7 @@ class ActivityResource extends JsonResource
             'is_active'   => (bool)$this->is_active,
             'trips_count' => $this->trips_count,
             'image'       => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
+            'thumbnail'   => $firstGallery ? asset($firstGallery->thumbnail) : null,
             'image_id'    => $firstGallery ? $firstGallery->id : null,
         ];
     }

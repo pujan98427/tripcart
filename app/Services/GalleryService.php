@@ -13,6 +13,8 @@ use Illuminate\Support\Facades\App;
 use Illuminate\Support\Facades\File;
 use Illuminate\Support\Facades\Storage;
 use kornrunner\Blurhash\Blurhash;
+use Intervention\Image\ImageManager;
+use Intervention\Image\Drivers\Gd\Driver;
 
 class GalleryService
 {
@@ -42,20 +44,37 @@ class GalleryService
     public static function storeBlobImages(Request $request)
     {
         foreach ($request->file('images') as $image) {
+            /**
+             * Initialize variables
+             */
+            $fullPath = $fileSize = $imageName = '';
+            $size = [];
 
+            /**
+             * Get image details
+             */
             $filename = $image->hashName();
-
             $originalName = pathinfo($image->getClientOriginalName(), PATHINFO_FILENAME);
             $extension = $image->getClientOriginalExtension();
 
+            /**
+             * Store image
+             */
             $image->storeAs(self::getImageStoragePath(), $filename);
-            $fullPath = $fileSize = $imageName = '';
-            $size = [];
+
             if (in_array($extension, ["jpeg", "jpg", "png", "webp"])) {
+                /**
+                 * Convert image to webp
+                 */
                 $fullPath = 'storage' . DIRECTORY_SEPARATOR . storageOrigin('gallery', auth()->id()) . DIRECTORY_SEPARATOR . $filename;
                 $webp = public_path($fullPath);
+
+                /**
+                 * Get image Size
+                 */
                 $size = getimagesize($image->getRealPath());
-                $fileSize = round(filesize($image->getRealPath())/(1024*1024),3);
+                $fileSize = round(filesize($image->getRealPath()) / (1024 * 1024), 3);
+
                 $im = imagecreatefromstring(file_get_contents($webp));
                 imagepalettetotruecolor($im);
                 $new_webp = preg_replace('"\.(jpg|jpeg|png|webp)$"', '.webp', $webp);
@@ -63,22 +82,41 @@ class GalleryService
                 $info = pathinfo($filename);
                 $imageName = $info['filename'] . '.webp';
                 imagewebp($im, $new_webp, 50);
-            }
-            $imageHash = self::getImageHash($imageName);
-            $image = Gallery::create([
-                'image' => $imageName,
-                'user_id' => auth()->id(),
-                'agency_id' => userAgency('id'),
-                'title' => $originalName,
-                'alt_text' => $originalName,
-                'width' => $size[0],
-                'height' => $size[1],
-                'size' => $fileSize . 'MB',
-                'full_path' => $fullPath,
-                'blur_hash' => $imageHash,
-            ]);
 
-            return $image;
+                $fullPathName = 'storage' . DIRECTORY_SEPARATOR . storageOrigin('gallery', auth()->id()) . DIRECTORY_SEPARATOR . $imageName;
+
+                /**
+                 * Create Blur hash
+                 */
+                $imageHash = self::getImageHash($imageName);
+
+                /**
+                 * Create Thumbnail
+                 */
+                file_exists('storage/thumbnails') || mkdir('storage/thumbnails');
+                $manager = new ImageManager(new Driver());
+                $thumbnailImage = $manager->read($image);
+                $thumbnailImage->scale(width: 300);
+                $thumbnailPath = 'storage/thumbnails/' . $imageName;
+                $thumbnailImage->save($thumbnailPath);
+
+                $image = Gallery::create([
+                    'image' => $imageName,
+                    'user_id' => auth()->id(),
+                    'agency_id' => userAgency('id'),
+                    'title' => $originalName,
+                    'alt_text' => $originalName,
+                    'width' => $size[0],
+                    'height' => $size[1],
+                    'size' => $fileSize . 'MB',
+                    'full_path' => $fullPathName,
+                    'blur_hash' => $imageHash,
+                    'thumbnail' => $thumbnailPath
+                ]);
+
+                return $image;
+            }
+            return false;
         }
     }
 
@@ -99,12 +137,12 @@ class GalleryService
 
     public static function removeGalleryAssociations($galleryId, $galleryableId, $model): void
     {
-        Galleryable::where(['gallery_id' => $galleryId, 'galleryable_id'=> $galleryableId, 'galleryable_type'=> $model])->delete();
+        Galleryable::where(['gallery_id' => $galleryId, 'galleryable_id' => $galleryableId, 'galleryable_type' => $model])->delete();
     }
 
     public static function removeAllGalleryAssociations($galleryableId, $model): void
     {
-        Galleryable::where(['galleryable_id'=> $galleryableId, 'galleryable_type'=> $model])->delete();
+        Galleryable::where(['galleryable_id' => $galleryableId, 'galleryable_type' => $model])->delete();
     }
 
     public static function updateOrCreateGalleryAssociations($attributes): void
@@ -125,7 +163,7 @@ class GalleryService
         $height = imagesy($image);
 
         $max_width = 20;
-        if( $width > $max_width ) {
+        if ($width > $max_width) {
             $image = imagescale($image, $max_width);
             $width = imagesx($image);
             $height = imagesy($image);

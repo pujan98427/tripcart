@@ -1,6 +1,11 @@
 <script setup lang="ts">
+import { ref } from 'vue';
+import YoutubeSvg from '@/svgs/YoutubeSvg.vue';
 import Avatar from './Avatar.vue';
 import SiteBranding from '@/components/SiteBranding.vue';
+import AuthorWebsite from '@/components/AuthorWebsite.vue';
+
+
 </script>
 
 <template>
@@ -12,7 +17,14 @@ import SiteBranding from '@/components/SiteBranding.vue';
             class="max-w-[200px] "
             white
         />
+        <div class="flex items-center gap-6">
+            <a href="https://youtu.be/eQdF8JMCYWo?t=12" target="_blank" class="inline-flex  items-center gap-3  text-sm text-white hover:opacity-75">
+                <YoutubeSvg />
+                Video Tutorial
+            </a>
+           <AuthorWebsite />
             <Avatar />
+        </div>
         
     </header>
 </template>
