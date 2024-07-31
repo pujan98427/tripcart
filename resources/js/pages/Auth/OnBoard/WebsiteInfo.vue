@@ -33,9 +33,18 @@ async function fetchCategories() {
 }
 
 const stage = [
-    "I am running a travel business and have a website",
-    "I want to start a travel business but haven’t started yet.",
-    "I am running a travel business but don’t have a website",
+    {
+        id: 1,
+        title: "I want to start a travel business but haven’t started yet.",
+    },
+    {
+        id: 2,
+        title: " I want to start a travel business but haven’t started yet.",
+    },
+    {
+        id: 3,
+        title: " I am running a travel business but don’t have a website.",
+    },
 ];
 
 const tourType = ["Single-Day Tours", "Multi-Day Tours", "Both"];
@@ -58,12 +67,12 @@ const formData = ref({
 const showCustomDomain = ref(false);
 
 const onChange = () => {
-    alert('pujan');
-    if (formData.value.stage === 0) {
+    if (websiteInfo.value.id === 2) {
         showCustomDomain.value = true;
     } else {
         showCustomDomain.value = false;
     }
+    formData.value.stage = websiteInfo.value.title;
 };
 
 onMounted(async () => {
@@ -83,6 +92,11 @@ const saveWebsiteInfo = async () => {
         submitting.value = false;
     }
 };
+
+const websiteInfo = ref({ 
+    id: "",
+    title: ""
+});
 </script>
 
 <template>
@@ -93,7 +107,10 @@ const saveWebsiteInfo = async () => {
             Tell us more about your business so that we understand your needs
             and serve your better.
         </p>
-        <form class="mt-8 space-y-6 xl:space-y-8" @submit.prevent="saveWebsiteInfo">
+        <form
+            class="mt-8 space-y-6 xl:space-y-8"
+            @submit.prevent="saveWebsiteInfo"
+        >
             <div class="">
                 <label class="text-base-100 text-sm font-medium"
                     >What stage are you in?
@@ -112,23 +129,18 @@ const saveWebsiteInfo = async () => {
                     </option>
                 </select> -->
                 <v-select
-                    v-model="formData.stage"
+                    v-model="websiteInfo"
                     select-on-tab
                     :options="stage"
                     class="w-full mt-1.5 text-sm font-medium onboarding"
-                    clearable
                     label="title"
-                     @input="onChange"
+                    value="title"
+                     :clearable="false"
+                    :searchable="false"
+                    @option:selected="onChange"
+
                 >
-                    <template #search="{ attributes, events }">
-                        <input
-                            v-bind="attributes"
-                            
-                            placeholder="search"
-                            class="vs__search !bg-white"
-                            v-on="events"
-                        />
-                    </template>
+              
                 </v-select>
             </div>
             <div class=" " v-if="showCustomDomain">
@@ -151,17 +163,11 @@ const saveWebsiteInfo = async () => {
                     select-on-tab
                     :options="tourType"
                     class="w-full mt-1.5 text-sm font-medium onboarding"
-                    clearable
+                     :clearable="false"
+                    :searchable="false"
                     label="title"
                 >
-                    <template #search="{ attributes, events }">
-                        <input
-                            v-bind="attributes"
-                            placeholder="search"
-                            class="vs__search !bg-white"
-                            v-on="events"
-                        />
-                    </template>
+              
                 </v-select>
             </div>
             <div class=" ">
@@ -174,21 +180,15 @@ const saveWebsiteInfo = async () => {
                     select-on-tab
                     :options="categories"
                     class="w-full mt-1.5 text-sm font-medium onboarding"
-                    clearable
                     multiple
                     label="title"
+                     :clearable="false"
+                    :searchable="false"
                 >
                     <template #no-options>
-                        <span></span>
+                        <span> Select Option</span>
                     </template>
-                    <template #search="{ attributes, events }">
-                        <input
-                            v-bind="attributes"
-                            placeholder="search"
-                            class="vs__search !bg-white"
-                            v-on="events"
-                        />
-                    </template>
+                   
                 </v-select>
             </div>
             <div class=" ">
@@ -200,20 +200,14 @@ const saveWebsiteInfo = async () => {
                     select-on-tab
                     :options="bookingNumber"
                     class="w-full mt-1.5 text-sm font-medium onboarding"
-                    clearable
                     label="title"
+                     :clearable="false"
+                    :searchable="false"
                 >
-                    <template #search="{ attributes, events }">
-                        <input
-                            v-bind="attributes"
-                            placeholder="search"
-                            class="vs__search !bg-white"
-                            v-on="events"
-                        />
-                    </template>
+                    
                 </v-select>
             </div>
-            <div class="flex items-center justify-between gap-10 text-right ">
+            <div class="flex items-center justify-between gap-10 text-right">
                 <Button
                     button-type="button"
                     :primary-outline="true"
@@ -230,7 +224,11 @@ const saveWebsiteInfo = async () => {
                     >
                         Skip
                     </Button>
-                    <Button button-type="submit" classes="py-[11px] px-6 flex !border-[#0AB451] !text-[#0AB451]  hover:border-[#0AB451] hover:!text-white hover:bg-[#0AB451]"  :primary-outline="true">
+                    <Button
+                        button-type="submit"
+                        classes="py-[11px] px-6 flex !border-[#0AB451] !text-[#0AB451]  hover:border-[#0AB451] hover:!text-white hover:bg-[#0AB451]"
+                        :primary-outline="true"
+                    >
                         <SpinnerSvg1 v-if="submitting" class="mr-1" />Next
                     </Button>
                 </div>
@@ -240,10 +238,8 @@ const saveWebsiteInfo = async () => {
 </template>
 
 <style>
-
 .onboarding.vs--open .vs__dropdown-toggle {
-
-    outline: 1px solid #0AB451;
-    box-shadow:none !important;
+    outline: 1px solid #0ab451;
+    box-shadow: none !important;
 }
 </style>
