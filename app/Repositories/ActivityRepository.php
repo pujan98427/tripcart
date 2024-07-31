@@ -15,7 +15,7 @@ class ActivityRepository
      * @param array $activityIds
      * @return Collection<Trip>
      */
-    public function getActivities(int $userId, int $count, array $activityIds=[]): Collection
+    public function getActivities(int $userId, array $activityIds=[]): Collection
     {
         //return trip activity with default image and is_active having activityIds if present
         return TripActivity::query()
@@ -26,7 +26,6 @@ class ActivityRepository
                 'agency_id' => userAgency('id') ?? agency('id'),
             ])
             ->when($activityIds, fn($query) => $query->whereIn('id', $activityIds))
-            ->limit($count)
             ->when($activityIds, function ($query) use ($activityIds) {
                 $order = implode(',', array_map('intval', $activityIds));
                 return $query->orderByRaw("FIELD(id, $order)");

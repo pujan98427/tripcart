@@ -27,7 +27,7 @@
     >
         @foreach ($trips as $trip)
             <div>
-                <figure class="tour-thumbnail">
+                <figure class="relative tour-thumbnail">
                     @if ($trip->defaultImage)
                         <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"  aria-label="link">
                             <img
@@ -42,6 +42,16 @@
                             />
 
 
+                        @endif
+                        @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)
+                            <div
+                                class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2    before:-top-0.5 before:right-[5px]  before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-[5px]  after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:border-[var(--batchBackgroundColor)] before:border-[var(--batchBackgroundColor)] after:[filter:brightness(0.8)] before:[filter:brightness(0.8)] tour-badge"
+                            >
+                                <span
+                                    class="bg-[var(--batchBackgroundColor)] text-center absolute text-[12px] font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-[10px] py-[6px]"
+                                    >{{ ceil (($trip->defaultPrice->crossed_price-$trip->defaultPrice->selling_price)*100 /$trip->defaultPrice->crossed_price)}}% Off</span
+                                >
+                            </div>
                         @endif
                 </figure>
                 <div
@@ -63,7 +73,7 @@
                     </h3>
                     <div class="mt-6">
                         <ul
-                            class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
+                            class="flex items-center gap-3 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
                         >
                             @if ($trip->duration_value_day)
                                 <li class="inline-flex text-tc_sm items-center flex-nowrap">

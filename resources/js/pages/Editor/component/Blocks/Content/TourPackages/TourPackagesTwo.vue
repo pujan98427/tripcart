@@ -32,14 +32,14 @@ const defaultLayoutSettings = ref([
         type: "text",
         name: "title",
         text: "Title",
-        value: "Our Tour Packages",
+        value: "Our Best Selling Tours",
         classes: "my-2",
     },
     {
         type: "description",
         name: "description",
         text: "Description",
-        value: "Keep calm and travel",
+        value: "You can change this section from Website Settings > Website Builder > Tour Packages.",
         classes: "border-b my-4",
     },
     {
@@ -54,8 +54,8 @@ const defaultLayoutSettings = ref([
         type: "select",
         name: "trips_filter",
         text: "Tours Filter",
-        value: "based_on_discount",
-        options: ["based_on_discount", "choose_tours"],
+        value: "latest_tours",
+        options: ["latest_tours", "tours_on_discount", "choose_tours"],
         trips_id: null,
         classes: "border-b my-4",
     },
@@ -275,7 +275,7 @@ function showMoreDestinations(index) {
                                 <p
                                     class="pointed-clip rounded-t-lg text-[12px] font-medium text-center w-[64px] text-[rgb(var(--white-color))] py-[8px] bg-[linear-gradient(rgba(0,0,0,0.2),_var(--batchBackgroundColor)),linear-gradient(var(--batchBackgroundColor),_var(--batchBackgroundColor))]"
                                 >
-                                    20% OFF
+                                    20% Off
                                 </p>
                             </div>
                         </figure>
@@ -441,8 +441,7 @@ function showMoreDestinations(index) {
                                     <strong
                                         class="text-tc_4xl selling-price"
                                         v-if="trip.default_price !== null"
-                                        > {{ currency }}
-                                        {{
+                                        > {{ currency }}{{
                                             trip.default_price.selling_price
                                         }}</strong
                                     >
@@ -451,12 +450,8 @@ function showMoreDestinations(index) {
                                         class="text-tc_sm  crossed-price"
                                         v-if="trip.default_price !== null"
                                     >
-                                    {{ currency }}
-                                        {{
-                                            trip.default_price.crossed_price
-                                        }}
-                                        </del
-                                    >
+                                        {{ currency }}{{trip.default_price.crossed_price}}
+                                    </del>
                                 </span>
                             </div>
 
@@ -480,7 +475,7 @@ function showMoreDestinations(index) {
                                                 trip.default_price
                                                     .crossed_price,
                                         )
-                                    }}% OFF
+                                    }}% Off
                                 </p>
                             </div>
                         </figure>

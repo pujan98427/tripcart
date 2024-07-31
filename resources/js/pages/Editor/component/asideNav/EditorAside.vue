@@ -967,7 +967,7 @@ function checkAndUpdateContact(formValue,formField){
                                 </div>
                             </div>
                             <div class="mt-6" v-if="block.type == 'repeater'">
-                                <Accordion class="px-6">
+                                <Accordion class="px-6" :is-active="true">
                                     <template #AccodionTitle>
                                         <strong class="text-sm font-semibold">{{
                                                 block.text
@@ -1344,7 +1344,7 @@ function checkAndUpdateContact(formValue,formField){
                                     <label class=" block font-medium">{{ block.text }}</label>
                                     <div class="mt-4 space-y-4" v-for="(field,fieldindex) in block.fields" :key="fieldindex">
                                         <div class="mt-6" v-if="field.type == 'repeater'">
-                                            <Accordion class="">
+                                            <Accordion class="" :is-active="true">
                                                 <template #AccodionTitle>
                                                     <strong class="text-sm font-semibold">{{
                                                             field.text

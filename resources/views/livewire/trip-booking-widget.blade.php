@@ -55,7 +55,7 @@
             after:bottom-[36px] after:border-t-transparent after:border-r-transparent after:right-0 after:absolute after:-z-[1] after:content-['']   after:border-[5px] after:border-[#B1492A] trip-badge
         ">
             <span class="bg-[#FF754C] text-center absolute text-[12px] font-bold  -left-[25px] w-[255px] rotate-45 top-[30px] text-[rgb(var(--white-color))] px-[10px] py-[6px]
-            ">{{ $pricing['discount_percentage'] }}% OFF</span>
+            ">{{ $pricing['discount_percentage'] }}% Off</span>
         </div>
     @endif
     @if($pricing['starting_price'])

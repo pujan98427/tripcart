@@ -52,7 +52,7 @@ const defaultLayoutSettings =ref(
             "type":"description",
             "name":"description",
             "text" : "Description",
-            "value" : "Find and book a great experience.",
+            "value" : "You can change this section from Website Settings > Website Builder > Activities.",
             "classes":'border-b my-4',
         },
         {
