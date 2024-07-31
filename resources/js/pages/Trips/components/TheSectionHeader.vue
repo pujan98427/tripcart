@@ -114,7 +114,6 @@ function closeSeoModal() {
 const emits = defineEmits([
     "toggleImageModalGeneral",
     "updateSelectedImages",
-    "removeSeoSelectedImage",
 ]);
 
 const toggleImageModalGeneral = (socialType: string) => {
@@ -124,10 +123,6 @@ const toggleImageModalGeneral = (socialType: string) => {
 function selectSeoImage(image, socialType = null) {
     emits("updateSelectedImages", image, socialType);
 }
-
-const removeSeoSelectedImage = (socialType = null) => {
-    emits("removeSeoSelectedImage", socialType);
-};
 
 function showDropdown() {
     expandDropdown.value =  !expandDropdown.value;
@@ -297,7 +292,6 @@ function toggleContentEditable() {
         page-type="trip"
         @closeModal="closeSeoModal"
         @openSeoGallery="toggleImageModalGeneral"
-        @removeSeoSelectedImage="removeSeoSelectedImage"
         @selectSeoImage="selectSeoImage"
     />
 </template>

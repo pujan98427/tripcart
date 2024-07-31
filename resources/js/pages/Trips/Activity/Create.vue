@@ -8,7 +8,7 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import { createToaster } from "@/toast";
 import { debounce } from "lodash";
-import { onMounted, ref, watch } from "vue";
+import { onMounted,onUnmounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
 import RankSvg from "@/svgs/RankSvg.vue";
@@ -22,6 +22,8 @@ import { useAccountStore } from "@/store/account.store.ts";
 import { Image } from "@/services/gallery/types.ts";
 import Editor from "@/components/Editor.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import { useEventBus } from "@/eventBus";
+const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const authStore = useAuthStore();
 const toast = createToaster();
@@ -76,6 +78,9 @@ const validationErrors = ref<ValidationErrorsInterface>({
 });
 
 onMounted(() => {
+    onEvent("removeSeoSelectedImage", (data) => {
+        removeSeoSelectedImage(data?.socialType);
+    });
     slug.value = route.params.slug;
     fetchSeo();
     if (typeof slug.value != "undefined") {
@@ -85,6 +90,10 @@ onMounted(() => {
     } else {
         loaded.value = true;
     }
+});
+
+onUnmounted(() => {
+    offEvent("removeSeoSelectedImage");
 });
 
 const generateSlug = (name) => {
@@ -425,7 +434,6 @@ const saveNote = (note) => {
                     style="z-index: 9999"
                     @closeModal="closeSeoModal"
                     @openSeoGallery="(socialType) => $refs.featuredImage.openDialog(socialType)"
-                    @removeSeoSelectedImage="removeSeoSelectedImage"
                     @selectSeoImage="selectThisImage"
                 />
             </section>
