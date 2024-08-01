@@ -262,7 +262,7 @@ function paginationData(pagination_param, page_no) {
                                             <div class="flex items-center pl-8">
                                                     <span v-if="postCategory.image" class="align-middle basis-10 inline-block mr-3">
                                                         <img :src="postCategory.image"
-                                                             alt="Destination image"
+                                                             alt="Category image"
                                                              class="w-10 h-10 object-cover rounded-lg"
                                                         />
                                                     </span>

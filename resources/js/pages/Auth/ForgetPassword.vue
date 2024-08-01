@@ -71,13 +71,14 @@ const submitForm = async (): Promise<void> => {
             title="Reset your Password"
             subTitle="Enter your user account's verified email address and we will send you a password reset link."
         >
-            <div class="space-y-6 mt-10">
-                <div class="mb-4 pw-hide relative">
+            <div class="space-y-6 mt-4">
+                <div class=" pw-hide relative">
                     <Input
                         type="email"
                         name="email"
                         placeholder="Email Address"
                         v-model="credentials.email"
+                          class="openInput focus:border-secondary-100"
                         @keydown.enter="submitForm"
                     />
                     <ValidationError :errors="errorMessage.email" />
@@ -85,7 +86,7 @@ const submitForm = async (): Promise<void> => {
                 </div>
                 <Button
                     @click="submitForm"
-                    classes="py-[11px] inline-flex items-center justify-center gap-2 w-full px-4  font-semibold"
+                    classes="py-[11px] inline-flex items-center gap-2.5 justify-center  w-full px-4   !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
                     :class="submitting ? 'pointer-events-none' : ''"
                 >
                     <span class="inline-flex"
@@ -94,10 +95,10 @@ const submitForm = async (): Promise<void> => {
                     {{ btnLabel }}
                 </Button>
                 <p
-                    class="text-base-50 text-sm max-w-[360px] mx-auto font-medium text-center"
+                    class="text-base-60 text-sm max-w-[360px] mx-auto font-medium text-center"
                 >
                     Return to 
-                    <router-link :to="{ name: 'login' }" class="text-primary-500 font-semibold hover:text-primary-600">
+                    <router-link :to="{ name: 'login' }" class="text-secondary-100 font-semibold ">
                         Log In
                     </router-link>
                 </p>

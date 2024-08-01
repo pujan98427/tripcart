@@ -66,11 +66,8 @@ class PostCategoryController extends Controller
         $validatedData = $request->validated();
         $postCategory = PostCategory::whereSlug($slug)->where('agency_id', userAgency('id'))->first();
 
-        if ($request->has('previous_image_id')) {
+        if ($request->filled('gallery_id') && ($request->gallery_id != $postCategory->galleries->first()?->id)) {
             GalleryService::removeGalleryAssociations($request->previous_image_id, $postCategory->id, PostCategory::class);
-        }
-
-        if ($request->filled('gallery_id')) {
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $postCategory->id, 'galleryable_type' => PostCategory::class]);
         }
 
