@@ -167,13 +167,19 @@ const allMenuItems = [
         label: "Apps",
         icon: IntegrationSvg,
         permission: "",
+        activeRoutes: ["recaptcha"],
         submenu: [
             {
                 label: "Payment Gateways",
                 icon: false,
                 to: { name: "payment-gateways" },
             },
-            { label: "Tools", icon: false, to: { name: "features" } },
+            {
+                label: "Tools",
+                icon: false,
+                to: { name: "features" },
+                activeRoutes: ["recaptcha"],
+            },
             { label: "Form Builder", icon: false, to: { name: "form" } },
         ],
     },
