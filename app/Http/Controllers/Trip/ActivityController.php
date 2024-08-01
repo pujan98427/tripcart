@@ -94,7 +94,7 @@ class ActivityController extends Controller
         $validatedData['is_active'] = $request->is_active ? 1 : 0;
         $activity->update($validatedData);
 
-        if ($request->filled('gallery_id')) {
+        if ($request->filled('gallery_id') && ($request->gallery_id != $activity->galleries->first()?->id)) {
             GalleryService::removeAllGalleryAssociations($activity->id, TripActivity::class);
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $activity->id, 'galleryable_type' => TripActivity::class]);
         }

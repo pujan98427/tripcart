@@ -69,7 +69,7 @@ class DestinationController extends Controller
         $validatedData['agency_id'] = $agency->id;
         $destination                = TripDestination::whereSlug($slug)->where('agency_id', $agency->id)->first();
 
-        if ($request->filled('gallery_id')) {
+        if ($request->filled('gallery_id') && ($request->gallery_id != $destination->galleries->first()?->id)) {
             GalleryService::removeAllGalleryAssociations($destination->id, TripDestination::class);
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $destination->id, 'galleryable_type' => TripDestination::class]);
         }
