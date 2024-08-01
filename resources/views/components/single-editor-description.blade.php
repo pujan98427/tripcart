@@ -12,7 +12,7 @@
                 $decodedContent = json_decode($content);
             }
         @endphp
-        @if ($decodedContent->blocks && count($decodedContent->blocks)> 0)
+        @if ($decodedContent && $decodedContent->blocks && count($decodedContent->blocks)> 0)
             <p>{{ strip_tags(html_entity_decode($decodedContent->blocks[0]->data->text)) }}</p>
         @endif
     @endif
