@@ -11,6 +11,8 @@ import { computed, onMounted, ref, watch } from "vue";
 import { createToaster } from "@/toast";
 import { integer } from "@vuelidate/validators";
 import ValidationError from "@/components/ValidationError.vue";
+import { useEventBus } from '@/eventBus';
+
 import {
     deleteSocialSeo,
     getSeoSetting,
@@ -22,6 +24,7 @@ import SettingSvg from "@/svgs/SettingSvg.vue";
 import ShareSvg from "@/svgs/ShareSvg.vue";
 import RocketSvg from "@/svgs/RocketSvg.vue";
 
+const { emitEvent } = useEventBus();
 let pageDescription = "";
 const toast = createToaster();
 const navigation = ref([
@@ -394,8 +397,8 @@ const saveAdvancedSeoSetting = async (): void => {
 };
 
 const saveSocialSeoSetting = async (): void => {
+    const socialType = selectedOption.value.toLowerCase();
     try {
-        const socialType = selectedOption.value.toLowerCase();
         let socialData = {};
         socialData.seoable_id = props.pageId;
         socialData.agency_id = props.agencyId;
@@ -458,7 +461,6 @@ function toggleHandler(index) {
 const emits = defineEmits([
     "closeModal",
     "openSeoGallery",
-    "removeSeoSelectedImage",
     "selectSeoImage",
 ]);
 
@@ -479,8 +481,7 @@ function handleOptionChange(event) {
 
 const removeSeoSelectedImage = () => {
     const socialType = selectedOption.value.toLowerCase();
-
-    emits("removeSeoSelectedImage", socialType);
+    emitEvent('removeSeoSelectedImage', { socialType:socialType });
 };
 
 const selectSeoImage = (image, socialType) => {

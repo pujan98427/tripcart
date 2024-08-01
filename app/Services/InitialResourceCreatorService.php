@@ -329,7 +329,7 @@ class InitialResourceCreatorService
             ]);
             $inquiryForm->inquiryForm()->create([
                 'agency_id' => $agency->id,
-                'button_label' => "Inquire Now",
+                'button_label' => "Ask a Question",
             ]);
         }
     }

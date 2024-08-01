@@ -51,7 +51,6 @@ class AuthUserResource extends JsonResource
             }
         }
 
-
         return [
             'id' => $this->id,
             'username' => $this->slug,
@@ -61,7 +60,7 @@ class AuthUserResource extends JsonResource
             'email' => $this->email,
             'email_verified' => (bool) $this->email_verified_at,
             'avatar' => $this->avatarable($this->avatar),
-            'agency_configured' => $agency ? true : false,
+            'agency_configured' => ($agency) ? $agency->is_configured : false,
             'signature' => EncipherService::encipher(config('travel-sass.signature'), $this->user_type),
             'domain' => $agency ? $agency->domain : '',
             'has_custom_domain' => $agency ? $agency->has_custom_domain : 0,

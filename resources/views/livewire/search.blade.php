@@ -986,7 +986,7 @@
                                                     @if ($trip->galleries->count() > 1)
                                                         <div
                                                             id="carouselExampleCaptions{{ $trip->id }}"
-                                                            class="relative slider-wrapper group z-[1]"
+                                                            class="relative slider-wrapper group z-[1] overflow-hidden"
                                                             data-te-carousel-init
                                                             data-te-ride="false"
                                                         >
@@ -1035,7 +1035,7 @@
                                                             @if ($trip->galleries->count() > 1)
                                                                 <!--Carousel controls - prev item-->
                                                                 <button
-                                                                    class="absolute bottom-0 btn-prev opacity-0 -translate-x-14 group-hover:opacity-100 group-hover:translate-x-0  left-0 top-0 z-[1] flex w-[15%] text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:outline-none focus:no-underline focus:outline-none motion-reduce:transition-none"
+                                                                    class="absolute outline-none bottom-0 btn-prev opacity-0 -translate-x-14 group-hover:opacity-100 group-hover:translate-x-0  left-0 top-0 z-[1] flex w-[15%] text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:outline-none focus:no-underline focus:outline-none motion-reduce:transition-none"
                                                                     type="button"
                                                                     data-te-target="#carouselExampleCaptions{{ $trip->id }}"
                                                                     data-te-slide="prev"
@@ -1066,7 +1066,7 @@
                                                                 </button>
                                                                 <!--Carousel controls - next item-->
                                                                 <button
-                                                                    class="absolute bottom-0 btn-next opacity-0 translate-x-14 group-hover:opacity-100 group-hover:translate-x-0 right-0 text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center !bg-transparent transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:opacity-90 hover:outline-none focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
+                                                                    class="absolute outline-none bottom-0 btn-next opacity-0 translate-x-14 group-hover:opacity-100 group-hover:translate-x-0 right-0 text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center !bg-transparent transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:opacity-90 hover:outline-none focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
                                                                     type="button"
                                                                     data-te-target="#carouselExampleCaptions{{ $trip->id }}"
                                                                     data-te-slide="next"

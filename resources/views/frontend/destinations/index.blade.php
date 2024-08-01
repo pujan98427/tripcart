@@ -53,9 +53,7 @@
         }
     }
 
-    .header-bg {
-        background: url(/images/background.png) lightgray 50% / cover no-repeat;
-    }
+
     .m-destination-item figure {
         animation: heightFullToZero 300ms ease-in-out forwards;
     }
@@ -85,7 +83,7 @@
     <div class="shadow-11">
         @livewire("header", ["navigations" => $navigations])
     </div>
-    <div class="header-bg page-banner">
+    <div class="header-bg page-banner bg-base-10">
         <div class="container-1320 mx-auto pt-6">
             @if ($breadcrumb_settings["enabled"])
                 <livewire:bread-crumb

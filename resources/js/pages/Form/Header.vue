@@ -123,7 +123,6 @@ const back = () => {
         page-type="trip"
         @closeModal="closeSeoModal"
         @openSeoGallery="toggleImageModalGeneral"
-        @removeSeoSelectedImage="removeSeoSelectedImage"
         @selectSeoImage="selectSeoImage"
     />
 </template>

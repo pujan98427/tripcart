@@ -35,6 +35,7 @@ class AgencyResource extends JsonResource
             "phone_number"       => $this->phone_number,
             "cloudflare_nameserver_1" => $this->cloudflare_nameserver_1,
             "cloudflare_nameserver_2" => $this->cloudflare_nameserver_2,
+            "website_info" => $this->website_info ? json_decode($this->website_info, true) : null,
         ];
     }
 }

@@ -27,6 +27,18 @@
         border: 2px solid #f1f3f5;
         box-sizing: border-box;
     }
+    @supports (animation-timeline: view()){
+    .editor-content img{
+        transform:scale(0.8)
+        opacity:0;
+        animation:fade-in linear forwards;
+        animation-timeline:view();
+        animation-range:entry -100px;
+    }
+}
+@keyframes fade-in{
+    to{transform:scale(1); opacity: 1;}
+}
 </style>
 @section('content')
     <div class="shadow-11">

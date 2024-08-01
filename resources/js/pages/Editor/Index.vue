@@ -81,7 +81,7 @@ export default {
 </script>
 
 <script lang="ts" setup>
-import { ref, onMounted, reactive, watch } from "vue";
+import { ref, onMounted, onUnmounted, reactive, watch } from "vue";
 import Layout from "@/layouts/Layout.vue";
 import Header from "./component/Header/Header.vue";
 import EditorAside from "./component/asideNav/EditorAside.vue";
@@ -100,15 +100,20 @@ import EditorSelection from "@/pages/Editor/component/Selection/EditorSelection.
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import { useAccountStore } from "@/store/account.store.ts";
 import { useAuthStore } from "@/store/useAuthStore.ts";
-const { emitEvent } = useEventBus();
+const { emitEvent, onEvent, offEvent } = useEventBus();
 const builderStore = useBuilderStore();
 const accountStore = useAccountStore();
 const authStore = useAuthStore();
 
 onMounted(() => {
+    onEvent("removeSeoSelectedImage", (data) => {
+        removeSeoSelectedImage(data?.socialType);
+    });
     getSetting();
 });
-
+onUnmounted(() => {
+    offEvent("removeSeoSelectedImage");
+});
 const globalSettings = reactive<globalSetting>({
     color_setting: [],
     typography_setting: [],
@@ -946,7 +951,6 @@ const scrollAside = () => {
         page-type="home"
         @close-modal="closeSeoModal"
         @open-seo-gallery="toggleSeoImageDialog"
-        @remove-seo-selected-image="removeSeoSelectedImage"
         @select-seo-image="seoSelectThisImage"
       />
       <select-file

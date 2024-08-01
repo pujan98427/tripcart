@@ -12,10 +12,19 @@
             --section-spacing: 96px 0 0 0;
         }
     }
-    .header-bg {
-        background: url(/images/background.png) lightgray 50% / cover no-repeat;
-    }
 
+    @supports (animation-timeline: view()){
+    .editor-content img{
+        transform:scale(0.8)
+        opacity:0;
+        animation:fade-in linear forwards;
+        animation-timeline:view();
+        animation-range:entry -100px;
+    }
+}
+@keyframes fade-in{
+    to{transform:scale(1); opacity: 1;}
+}
     .has-featured-image :is(.title,.breadcrumb-icon,.breadcrumb-icon,.breadcrumb span a){
         color:rgb(var(--white-color))
     }
@@ -31,7 +40,7 @@
         @livewire('header', ['navigations' => $navigations])
     </div>
     <div
-        class="header-bg page-banner {{$page->featured_image ? 'has-featured-image' :''}} "
+        class="header-bg page-banner bg-base-10 {{$page->featured_image ? 'has-featured-image' :''}} "
 
     style="{{ $page->featured_image ? "background-image: linear-gradient(0deg, rgba(0, 0, 0, 0.30) 0%, rgba(0, 0, 0, 0.30) 100%),url( $page->featured_image );  " : "" }}
 "

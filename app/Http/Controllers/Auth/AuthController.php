@@ -10,6 +10,7 @@ use App\Http\Resources\User\AgencyResource;
 use App\Http\Resources\User\PermissionResource;
 use App\Http\Resources\User\UserPaginatedResource;
 use App\Http\Resources\User\PublicUserResource;
+use App\Models\Agency;
 use App\Models\OAuthProvider;
 use App\Models\PasswordReset;
 use App\Notifications\AgencyDeletedNotification;
@@ -81,14 +82,32 @@ class AuthController extends Controller
             $agency = $authUser->agency;
 
             if (User::where('slug', $request->username)->where('agency_id', $agency->id)->where('id', '<>', auth()->user()->id)->exists()) {
-                return ApiResponse::error([], 'Username is already taken.', 200);
+                return ApiResponse::error([], 'This username is already taken.', 200);
             }
 
-            return ApiResponse::success([], 'Username is available', 200);
+            return ApiResponse::success([], 'This username is available.', 200);
         } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();
             return ApiResponse::error([], $exception->getMessage(), 500);
         }
+    }public function checkSubdomain(Request $request): JsonResponse
+    {
+        $request->validate([
+            'subdomain' => 'required|max:50|string'
+        ]);
+
+        try {
+            if (Agency::where('domain', $request->subdomain)->exists()) {
+                return ApiResponse::error([], 'This subdomain is already taken.', 200);
+            }
+
+            return ApiResponse::success([], 'Website available', 200);
+        } catch (ModelNotFoundException | \Exception $exception) {
+            DB::rollBack();
+            return ApiResponse::error([], $exception->getMessage(), 500);
+        }
+
+
     }
 
 
@@ -165,7 +184,7 @@ class AuthController extends Controller
         try {
             $authUser = auth()->user();
 //            load agency with user relation and select only id and email
-            $agencyData = $authUser->agency->load('user:id,first_name,last_name,email');
+            $agencyData = $authUser->agency ? $authUser->agency->load('user:id,first_name,last_name,email') : null;
             if (!blank($agencyData)) {
                 $agency = new AgencyResource($agencyData);
                 return ApiResponse::successObject($agency, 'success', 200);
@@ -527,7 +546,7 @@ class AuthController extends Controller
             $reset->email = $user->email;
             $reset->token = $token;
             $reset->save();
-            $user->notify(new PasswordResetRequestNotification('support@tripcart.com', $url));
+            $user->notify(new PasswordResetRequestNotification(config("travel-sass.support_email"), $url));
         }else {
             $validator = Validator::make([], []);
             $validator->errors()->add('email', "We can't find a user with that email address.");

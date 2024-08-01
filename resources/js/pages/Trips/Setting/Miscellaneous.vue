@@ -25,7 +25,7 @@ const description = ref<OutputData>(null);
 const loadEditor = ref(false);
 const customForms = ref([]);
 const inquiryForm = ref({});
-const buttonLabel = ref("Inquire Now");
+const buttonLabel = ref("Ask a Question");
 
 async function getTripHighlight() {
     try {

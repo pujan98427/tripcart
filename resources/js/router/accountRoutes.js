@@ -1,5 +1,3 @@
-import { importPageFromDir } from "@/composables/useRouteImporter.js";
-
 function importFromAccountDir(pageName) {
     return () =>
         import(`../pages/Account/${pageName}.vue`).then(

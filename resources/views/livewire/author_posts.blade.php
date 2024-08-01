@@ -10,9 +10,7 @@
             --section-spacing: 96px 0 0 0;
         }
     }
-    .header-bg {
-        background: url(/images/background.png) 50% / cover no-repeat;
-    }
+
 </style>
 
 @section("title")
@@ -23,7 +21,7 @@
     @livewire('header', ['navigations' => $navigations])
 
     <div class="">
-        <div class="header-bg page-banner">
+        <div class="header-bg page-banner bg-base-10">
             <div class="container-1320 mx-auto pt-6">
                 @if ($breadcrumb_settings["enabled"])
                     <livewire:bread-crumb

@@ -124,7 +124,8 @@ class DateService extends RepeatDateService
                     $hasGroupDiscount = true;
                 }
             });
-            if (!$date->repeat_enabled && $date->starting_at->gte(now())) {
+            $startingDateAfterBuffer = static::$bufferDurationType == 'day' ? now()->addDays(static::$bufferDuration) : now()->addHours(static::$bufferDuration);
+            if (!$date->repeat_enabled && $date->starting_at->gte($startingDateAfterBuffer)) {
                 $expandedDates->push(static::provisionDatePrice($date->id)->straightDate($date->starting_at, $date->slug, $date->total_pax, $hasGroupDiscount));
             }
             if ($date->repeat_enabled) {

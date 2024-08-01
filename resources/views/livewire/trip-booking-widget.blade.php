@@ -50,12 +50,12 @@
 ])
 <div class=" rounded-[32px] px-6 py-8 border bg-[rgb(var(--white-color))]  border-[rgb(var(--base-color-20))] z-[1] shadow-6  relative top-3 booking-widget">
     @if ($pricing['discount_percentage']>0)
-        <div class="  trip-discount-badge absolute h-[150px] w-[150px] overflow-hidden -right-2.5 -top-2.5
-        before:top-0 before:left-[36px] before:border-t-transparent before:border-r-transparent   before:absolute before:-z-[1] before:content-['']  before:border-[5px] before:border-[#B1492A]
-            after:bottom-[36px] after:border-t-transparent after:border-r-transparent after:right-0 after:absolute after:-z-[1] after:content-['']   after:border-[5px] after:border-[#B1492A] trip-badge
+        <div class="  trip-discount-badge absolute h-[150px] w-[150px] overflow-hidden -right-[10px] -top-[10px]
+        before:top-0 before:left-[33px] before:border-t-transparent before:border-r-transparent   before:absolute before:-z-[1] before:content-['']  before:border-[5px] before:border-[#B1492A]
+            after:bottom-[33px] after:border-t-transparent after:border-r-transparent after:right-0 after:absolute after:-z-[1] after:content-['']   after:border-[5px] after:border-[#B1492A] trip-badge
         ">
             <span class="bg-[#FF754C] text-center absolute text-[12px] font-bold  -left-[25px] w-[255px] rotate-45 top-[30px] text-[rgb(var(--white-color))] px-[10px] py-[6px]
-            ">{{ $pricing['discount_percentage'] }}% OFF</span>
+            ">{{ $pricing['discount_percentage'] }}% Off</span>
         </div>
     @endif
     @if($pricing['starting_price'])
@@ -65,7 +65,7 @@
                 <strong class="text-tc_2xl block discount-price">{{$currency}}{{$pricing['discount_price']}}</strong>
         </div>
     @endif
-        @if(!blank($highlight))
+        @if(!blank(data_get($highlight, 'blocks.0.data.items')))
             <div class="list-none  price-highlights text-tc_xs font-medium space-y-2 {{$pricing['starting_price'] ? 'mt-6' : ''  }}">
 {{--                <x-editor-description :content="json_encode($highlight)" />--}}
                 <div id="editorJsBookingWidget{{$index}}"></div>
@@ -105,7 +105,7 @@
     @endif
     @if($inquiryFormInfo)
     <x-button type="button"  x-on:click="modal = !modal"  outline="true" class="py-3 inquire-btn w-full px-4 mt-4  ">
-        {{$inquiryFormInfo['button_label']??'Inquire Now'}}
+        {{$inquiryFormInfo['button_label']??'Ask a Question'}}
     </x-button>
     @endif
 </div>

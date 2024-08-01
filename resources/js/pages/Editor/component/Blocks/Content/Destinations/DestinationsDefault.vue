@@ -50,14 +50,14 @@ const defaultLayoutSettings =ref(
             "type":"text",
             "name":"title",
             "text" : "Title",
-            "value" : "Next Travel Destinations",
+            "value" : "Choose Your Destination",
             "classes":'my-2',
         },
         {
             "type":"description",
             "name":"description",
             "text" : "Description",
-            "value" : "Popular Destinations",
+            "value" : "You can change this section from Website Settings > Website Builder > Destinations.",
             "classes":'border-b my-4',
         },
         {

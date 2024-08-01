@@ -96,7 +96,7 @@ class GalleryService
                 file_exists('storage/thumbnails') || mkdir('storage/thumbnails');
                 $manager = new ImageManager(new Driver());
                 $thumbnailImage = $manager->read($image);
-                $thumbnailImage->scale(width: 200);
+                $thumbnailImage->scale(width: 300);
                 $thumbnailPath = 'storage/thumbnails/' . $imageName;
                 $thumbnailImage->save($thumbnailPath);
 

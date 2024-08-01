@@ -94,10 +94,8 @@ class ActivityController extends Controller
         $validatedData['is_active'] = $request->is_active ? 1 : 0;
         $activity->update($validatedData);
 
-        if ($request->filled('previous_image_id')) {
-            GalleryService::removeAllGalleryAssociations($activity->id, TripActivity::class);
-        }
         if ($request->filled('gallery_id')) {
+            GalleryService::removeAllGalleryAssociations($activity->id, TripActivity::class);
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $activity->id, 'galleryable_type' => TripActivity::class]);
         }
         Cache::forget("activities_list_" . slug($agency->title));
@@ -151,9 +149,9 @@ class ActivityController extends Controller
         if ($layout_settings && $layout_settings[3]['activities_id'])
         {
             $activity_ids = Arr::pluck($layout_settings[3]['activities_id'], 'id');
-            $activities = $this->activityRepository->getActivities(auth()->user()->id,$count,$activity_ids);
+            $activities = $this->activityRepository->getActivities(auth()->user()->id,$activity_ids);
         }else{
-            $activities = $this->activityRepository->getActivities(auth()->user()->id,$count);
+            $activities = $this->activityRepository->getActivities(auth()->user()->id);
         }
         return ActivityResource::collection($activities);
     }

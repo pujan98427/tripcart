@@ -97,7 +97,7 @@ function paginationData(pagination_param, page_no) {
                         <h1 class="text-3xl">Booking Reports</h1>
                         <SearchField v-model="filters.search_booking" class="max-w-[320px]" />
                     </div>
-                    <div v-if="isLoading" class="mt-8">
+                    <div v-if="isLoading" class="-mt-6">
                         <TableLoader />
                     </div>
                     <div v-else>

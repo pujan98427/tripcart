@@ -23,6 +23,7 @@ import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types.ts";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 const authStore = useAuthStore();
 
 const toast = createToaster();
@@ -181,6 +182,12 @@ const requireSeo = ref(false);
                                 <div
                                     class="flex items-center justify-between gap-4"
                                 >
+                                    <router-link
+                                      :to="{ name: 'post-category' }"
+                                      class="hover:text-primary-100 border-r border-base-30 mr-4 pr-6"
+                                    >
+                                      <ArrowLeftSvg />
+                                    </router-link>
                                     <input
                                         v-model="formData.title"
                                         autofocus

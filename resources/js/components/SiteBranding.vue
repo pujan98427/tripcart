@@ -13,10 +13,10 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 
 const logoURL = computed<string>(() => {
     get: return props.main
-        ? '/images/TravelSassLogoMain.svg'
-        : '/images/TravelSassLogo.svg';
+        ? '/images/tripCartLogoMain.svg'
+        : '/images/tripCartLogo.svg';
 });
-
+// TravelSassLogo
 const logoWidth = computed<number>(() => {
     return props.main ? 246 : 175;
 });
@@ -35,7 +35,7 @@ const logoHeight = computed<number>(() => {
                     :height="logoHeight"
                     class="mx-auto w-full"
                     :src="logoURL"
-                    alt="Coach Podium Logo"
+                    alt="site logo"
             /></router-link>
         </h1>
     </div>

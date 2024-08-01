@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import Button from "@/components/Button.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import Heading from "@/components/Header.vue";
@@ -155,7 +156,12 @@ function errorMessage(index: number, field: string): Array<string | null> {
             <section class="pl-[282px]">
                 <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <form @submit.prevent="createExtraService">
-                        <h2 class="text-xl text-base-90">Add New Add-ons</h2>
+                        <div class="flex items-center justify-left">
+                            <router-link :to="{ name: 'trip-extra-services' }" class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4">
+                                <ArrowLeftSvg />
+                            </router-link>
+                            <h2 class="text-xl text-base-90">Add New Add-ons</h2>
+                        </div>
                         <subdued>
                             Add one or more of this add-on. Traveller will be
                             able to select one of the option.

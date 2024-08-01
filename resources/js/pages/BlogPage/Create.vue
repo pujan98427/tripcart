@@ -3,7 +3,7 @@ import Header from "./Header.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { debounce } from "lodash";
 import { createToaster } from "@/toast";
@@ -21,6 +21,8 @@ import Modal from "@/components/Modal.vue";
 import RadioToggle from "@/components/RadioToggle.vue";
 import Button from "@/components/Button.vue";
 import { AxiosError, AxiosResponse } from "axios";
+import { useEventBus } from "@/eventBus";
+const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const editTitle = ref(false);
 const slug = ref(null);
@@ -159,6 +161,9 @@ const validationErrors = ref<ValidationErrorsInterface>(
 );
 
 onMounted(() => {
+    onEvent("removeSeoSelectedImage", (data) => {
+        removeSeoSelectedImage(data?.socialType);
+    });
     slug.value = route.params.slug;
     fetchSeo();
     if (typeof slug.value != "undefined") {
@@ -170,6 +175,10 @@ onMounted(() => {
         fetchParentData();
         loaded.value = true;
     }
+});
+
+onUnmounted(() => {
+    offEvent("removeSeoSelectedImage");
 });
 
 // generate slug from title and skip other characters than alphabets, numbers and hyphen
@@ -537,7 +546,6 @@ function fileSelected(file) {
                     style="z-index: 9999"
                     @closeModal="closeSeoModal"
                     @openSeoGallery="toggleImageModalPost"
-                    @removeSeoSelectedImage="removeSeoSelectedImage"
                     @selectSeoImage="selectThisImage"
                     class="!z-[999999]"
                 />

@@ -9,7 +9,7 @@ use Illuminate\Notifications\Notification;
 
 class PasswordResetRequestNotification extends Notification
 {
-    use Queueable;
+//    use Queueable;
 
     public mixed $supportEmail;
     public $url;

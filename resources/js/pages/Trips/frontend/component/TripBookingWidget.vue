@@ -17,7 +17,7 @@ import CheckCicleBrokenSvg from "@/svgs/CheckCicleBrokenSvg.vue";
             </li>
         </ul>
         <Button class="rounded-lg py-3 w-full px-4 mt-6 lg:uppercase capitalize  ">Choose your date</Button>
-        <Button :primaryOutline="true" class="rounded-lg py-3 w-full px-4 mt-4 lg:uppercase capitalize ">Inquire Now</Button>
+        <Button :primaryOutline="true" class="rounded-lg py-3 w-full px-4 mt-4 lg:uppercase capitalize ">Ask a Question</Button>
 
 
     </div>

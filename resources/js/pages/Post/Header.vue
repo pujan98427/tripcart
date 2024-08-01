@@ -107,7 +107,8 @@ const emitAfterClickOutside = (event) => {
         !event.target.closest(".post-image-modal") &&
         !event.target.closest(".image-delete-button") &&
         !event.target.closest(".category-create-modal") &&
-        !event.target.closest(".image-selector-modal")
+        !event.target.closest(".image-selector-modal") &&
+        !event.target.closest(".delete-modal")
     ) {
         expandDropdown.value = false;
     }

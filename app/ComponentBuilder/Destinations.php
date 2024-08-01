@@ -19,7 +19,6 @@ class Destinations extends ComponentBuilder
 
     public function renderPage(UserPageBlock $userPageBlock): string
     {
-        $count = str_contains(data_get($userPageBlock, 'blockLayout.identifier'),'two')?4:3;
         $settings = $userPageBlock->settings;
 
         $seoDestinationSlug = data_get($userPageBlock, 'user.seo.destination');
@@ -28,10 +27,10 @@ class Destinations extends ComponentBuilder
         $style_settings = $settings?$settings[1]->style_settings:null;
         if ($layout_settings && $layout_settings[3]->destinations_id) {
             $destination_ids = Arr::pluck($layout_settings[3]->destinations_id, 'id');
-            $destinations = $this->destinationRepository->getDestinations($this->userId,$count,$destination_ids);
+            $destinations = $this->destinationRepository->getDestinations($this->userId,$destination_ids);
         }
         else {
-            $destinations = $this->destinationRepository->getDestinations($this->userId,$count);
+            $destinations = $this->destinationRepository->getDestinations($this->userId);
         }
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
         $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));

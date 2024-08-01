@@ -79,10 +79,10 @@ class TripFrontController extends Controller
 
                 $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
                 $home_page_url       = $this->useAgencyHomePage($agency);
-                $decodedDescription  = null;
-                if ($trip->description !== "" && $trip->description !== '""' && $trip->description !== null && $trip->description !== 'null' && count(json_decode($trip->description)->blocks) > 0) {
-                    $decodedDescription = json_decode($trip->description)->blocks[0]->data->text;
-                }
+//                $decodedDescription  = null;
+//                if ($trip->description !== "" && $trip->description !== '""' && $trip->description !== null && $trip->description !== 'null' && count(json_decode($trip->description)->blocks) > 0) {
+//                    $decodedDescription = json_decode($trip->description)->blocks[0]->data->text;
+//                }
                 $breadcrumbs = [
                     [
                         'url'   => $home_page_url,
@@ -152,7 +152,7 @@ class TripFrontController extends Controller
                     'seo'                    => $seo,
                     'faq_schemas'            => $faq_schemas,
                     'itineraries'            => $trip['itineraries'],
-                    'decodedtripDescription' => $decodedDescription,
+//                    'decodedtripDescription' => $decodedDescription,
                     'breadcrumbs'            => $breadcrumbs,
                     'breadcrumb_settings'    => $breadcrumb_settings,
                     'tripTitle'              => $trip['title'],

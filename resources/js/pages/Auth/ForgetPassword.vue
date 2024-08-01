@@ -53,7 +53,11 @@ const submitForm = async (): Promise<void> => {
             }
         }
     }catch (error) {
+      if(error.response.data.errors){
         errorMessage.value = error.response.data.errors;
+      }else{
+        errorMessage.value = { email: [error.response.data.message] };
+      }
     }finally {
         submitting.value = false;
         btnLabel.value = "Reset My Password";

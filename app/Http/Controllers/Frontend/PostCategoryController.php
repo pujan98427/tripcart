@@ -56,12 +56,12 @@ class PostCategoryController extends Controller
                 'label' => $category->parentPostCategory->title,
             ];
             $breadcrumbs[] = [
-                'url'   => route("child_category.index", ["parentSlug" => $parentSlug, "slug" => $category->slug]),
+                'url'   => "#",
                 'label' => $category->title,
             ];
         }else{
             $breadcrumbs[] = [
-                'url'   => route("category.index", ["slug" => $category->slug]),
+                'url'   => "#",
                 'label' => $category->title,
             ];
         }

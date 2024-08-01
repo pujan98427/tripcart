@@ -74,22 +74,24 @@ class PriceController extends Controller
             ]);
 
             // Accessing the dates on which the trip has been scheduled
-            $tripDate = TripDate::where('trip_id', $trip->id)->first();
+            $tripDateIds = TripDate::where('trip_id', $trip->id)->pluck('id')->toArray();
             
-            if($tripDate){
-                // Plucking the price category ids for later comparision
-                $tripDatepriceCategoryIds = TripDatePrice::where('trip_date_id', $tripDate->id)->pluck('trip_price_category_id')->toArray();
-                
-                // Checking if the current category exists in the tripdateprice table and if not create a new entry
-                if(!in_array($categoryArray[$price['for']], $tripDatepriceCategoryIds)){
-                    $tripDatePrice = TripDatePrice::create([
-                        'trip_date_id' => $tripDate->id,
-                        'trip_price_category_id' => $categoryArray[$price['for']],
-                        'selling_price' => $price['sellingPrice'],
-                        'selling_type' => $price['sellingType'],
-                        'crossed_price' => $price['crossedPrice'],
-                        'has_group_discount' => $price['groupDiscountEnabled']
-                    ]);
+            if(count($tripDateIds) > 0){
+                foreach($tripDateIds as $tripDateId){
+                    // Plucking the price category ids for later comparision
+                    $tripDatepriceCategoryIds = TripDatePrice::where('trip_date_id', $tripDateId)->pluck('trip_price_category_id')->toArray();
+                    
+                    // Checking if the current category exists in the tripdateprice table and if not create a new entry
+                    if(!in_array($categoryArray[$price['for']], $tripDatepriceCategoryIds)){
+                        $tripDatePrice = TripDatePrice::create([
+                            'trip_date_id' => $tripDateId,
+                            'trip_price_category_id' => $categoryArray[$price['for']],
+                            'selling_price' => $price['sellingPrice'],
+                            'selling_type' => $price['sellingType'],
+                            'crossed_price' => $price['crossedPrice'],
+                            'has_group_discount' => $price['groupDiscountEnabled']
+                        ]);
+                    }
                 }
             }
             

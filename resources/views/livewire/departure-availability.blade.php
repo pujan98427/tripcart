@@ -96,7 +96,7 @@
                                                     class="border-b border-[rgb(var(--base-color-30))] separator my-4"
                                                 ></div>
                                                 <div class="space-y-4">
-                                                    <template x-if="groupDiscounts.length > 0">
+                                                    <template x-if="groupDiscounts.length > 0 && date.datePriceDiscount.length < 1">
                                                         <template
                                                             x-for="(discount, discountIndex) in groupDiscounts"
                                                             :key="discountIndex"
@@ -127,7 +127,7 @@
                                                             </template>
                                                         </template>
                                                     </template>
-                                                    <template x-if="date.datePriceDiscount.length > 0 && groupDiscounts.length < 1">
+                                                    <template x-if="date.datePriceDiscount.length > 0">
                                                         <template
                                                             x-for="(discount, indexDiscount) in date.datePriceDiscount"
                                                         >

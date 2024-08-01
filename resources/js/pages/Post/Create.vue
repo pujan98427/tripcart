@@ -3,7 +3,7 @@ import Header from "./Header.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
 import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
-import { computed, onMounted, ref, watch } from "vue";
+import { computed, onMounted, onUnmounted, ref, watch } from "vue";
 import { useRoute, useRouter } from "vue-router";
 import { debounce } from "lodash";
 import { createToaster } from "@/toast";
@@ -15,6 +15,9 @@ import Button from "@/components/Button.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import ArticleLoader from "@/components/ArticleLoader.vue";
 import Api from "@/services/Api.ts";
+import { useEventBus } from "@/eventBus";
+const { emitEvent, onEvent, offEvent } = useEventBus();
+
 import {
     deletePostImage,
     getParent,
@@ -178,6 +181,9 @@ const validationErrors = ref<ValidationErrorsInterface>({
 });
 
 onMounted(() => {
+    onEvent("removeSeoSelectedImage", (data) => {
+        removeSeoSelectedImage(data?.socialType);
+    });
     slug.value = route.params.slug;
     fetchSeo();
     // getGalleryImages();
@@ -190,7 +196,9 @@ onMounted(() => {
         loaded.value = true;
     }
 });
-
+onUnmounted(() => {
+    offEvent("removeSeoSelectedImage");
+});
 const generateSlug = (title: string): string => {
     return title
         .trim()
@@ -556,7 +564,6 @@ function PostTitle(text) {
                     style="z-index: 9999"
                     @closeModal="closeSeoModal"
                     @openSeoGallery="toggleImageModalPost"
-                    @removeSeoSelectedImage="removeSeoSelectedImage"
                     @selectSeoImage="selectThisImage"
                     class="!z-[999999]"
                 />

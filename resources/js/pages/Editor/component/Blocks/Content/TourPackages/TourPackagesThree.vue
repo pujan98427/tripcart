@@ -31,14 +31,14 @@ const defaultLayoutSettings = ref([
         type: "text",
         name: "title",
         text: "Title",
-        value: "Our Tour Packages",
+        value: "Our Best Selling Tours",
         classes: "my-2",
     },
     {
         type: "description",
         name: "description",
         text: "Description",
-        value: "Keep calm and travel",
+        value: "You can change this section from Website Settings > Website Builder > Tour Packages.",
         classes: "border-b my-4",
     },
     {
@@ -53,8 +53,8 @@ const defaultLayoutSettings = ref([
         type: "select",
         name: "trips_filter",
         text: "Tours Filter",
-        value: "based_on_discount",
-        options: ["based_on_discount", "choose_tours"],
+        value: "latest_tours",
+        options: ["latest_tours", "tours_on_discount", "choose_tours"],
         trips_id: null,
         classes: "border-b my-4",
     },
@@ -202,7 +202,7 @@ function showMoreDestinations(index) {
                             <span
                                 class="bg-[var(--batchBackgroundColor)] absolute text-[12px] top-[32px] font-semibold -right-[7px] text-[rgb(var(--white-color))] text-center  inline-block max-w-[79px] w-full px-[8px] py-[4px] rounded-l-[8px] rounded-br-[8px] before:content-[''] before:-top-[4px] before:right-0 before:absolute before:-z-[1] before:block before:w-[8px] before:h-[8px] before:rounded-full before:bg-[var(--batchBackgroundColor)] before:[filter:brightness(0.8)] tour-badge"
                             >
-                                <span>20 </span>% OFF
+                                <span>20</span>% Off
                             </span>
                         </figure>
 
@@ -343,7 +343,7 @@ function showMoreDestinations(index) {
                                
                                 v-if="trip.default_price && trip.default_price.crossed_price && trip.default_price.selling_price"
                             >
-                                <span>{{ Math.ceil((trip.default_price.crossed_price - trip.default_price.selling_price)*100 /trip.default_price.crossed_price)}} </span>% OFF
+                                <span>{{ Math.ceil((trip.default_price.crossed_price - trip.default_price.selling_price)*100 /trip.default_price.crossed_price)}} </span>% Off
                             </span>
                         </figure>
                         <div
@@ -475,8 +475,8 @@ function showMoreDestinations(index) {
                             <div class="border-t border-base-30 my-6 separator"></div>
                             <div class="flex items-center justify-between gap-4">
                                 <span class="inline-flex items-start gap-2">
-                                    <del class="text-tc_sm text-alert-red crossed-price" v-if="trip.default_price !== null">{{ currency }} {{ trip.default_price.crossed_price }}</del>
-                                    <strong class="text-tc_4xl selling-price" v-if="trip.default_price!== null">{{ currency }} {{ trip.default_price.selling_price }}</strong>
+                                    <del class="text-tc_sm text-alert-red crossed-price" v-if="trip.default_price !== null">{{ currency }}{{ trip.default_price.crossed_price }}</del>
+                                    <strong class="text-tc_4xl selling-price" v-if="trip.default_price!== null">{{ currency }}{{ trip.default_price.selling_price }}</strong>
                                 </span>
                                 <a
                                     class="inline-block text-tc_sm group rounded-lg font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"

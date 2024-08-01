@@ -199,7 +199,7 @@ function paginationData(pagination_param, page_no) {
                         </div>
                     </div>
                     <div class="border-b border-base-30 my-6"></div>
-                    <div class="" v-if="loading">
+                    <div class="-mt-6" v-if="loading">
                         <TableLoader />
                     </div>
                     <template v-else>

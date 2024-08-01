@@ -1,0 +1,269 @@
+<script setup lang="ts">
+import Input from "@/components/Input.vue";
+import Button from "@/components/Button.vue";
+import { getCategories } from "@/services/auth";
+import { TravelCategoryInterface } from "@/types/CategoryTypes.ts";
+import { onMounted, ref } from "vue";
+import VSelect from "vue-select";
+import "vue-select/dist/vue-select.css";
+import { useRouter } from "vue-router";
+import SelectField from "@/components/SelectField.vue";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import { useAccountStore } from "@/store/account.store.ts";
+import ValidationError from "@/components/ValidationError.vue";
+import { WebsiteInfo } from "@/services/account/types";
+
+/**
+ * Fetch categories
+ */
+
+const categories = ref<Array<TravelCategoryInterface>>([]);
+const router = useRouter();
+const store = useAccountStore();
+const submitting = ref(false);
+async function fetchCategories() {
+    try {
+        const response = await getCategories();
+        categories.value = response.data.data;
+        categories.value.unshift({
+            title: "Select a category",
+            slug: "",
+        });
+    } catch (error) {
+        console.log(error);
+    }
+}
+
+const stage = [
+    {
+        id: 1,
+        title: "I want to start a travel business but haven’t started yet.",
+    },
+    {
+        id: 2,
+        title: " I want to start a travel business but haven’t started yet.",
+    },
+    {
+        id: 3,
+        title: " I am running a travel business but don’t have a website.",
+    },
+];
+
+const tourType = ["Single-Day Tours", "Multi-Day Tours", "Both"];
+const bookingNumber = [
+    "0-50",
+    "50-100",
+    "100-500",
+    "500-1000",
+    "1000-5000",
+    "5000 and more",
+    "I am not sure",
+];
+const formData = ref<WebsiteInfo>({
+    stage: "",
+    customDomain: "",
+    tourType: "",
+    categories: [],
+    bookingNumber: "",
+});
+
+const websiteInfo = ref({
+    id: null,
+    title: "",
+});
+
+const showCustomDomain = ref(false);
+
+const onChange = () => {
+    if (websiteInfo.value.id === 2) {
+        // Add https to the custom domain
+        formData.value.customDomain = withHttps(formData.value.customDomain);
+        showCustomDomain.value = true;
+    } else {
+        showCustomDomain.value = false;
+        formData.value.customDomain = "";
+    }
+    formData.value.stage = websiteInfo.value.title;
+};
+onMounted(async () => {
+    await fetchCategories();
+    // set the form data
+    console.log(store.companyProfile.website_info);
+    if (store.companyProfile.website_info) {
+        formData.value = store.companyProfile.website_info;
+    }
+    formData.value.customDomain = store.companyProfile.custom_domain;
+
+    // set the stage
+    websiteInfo.value = stage.find(
+        (item) => item.title === formData.value.stage,
+    );
+
+    // If custom domain is already added
+    if (formData.value.customDomain) {
+        showCustomDomain.value = true;
+    }
+});
+
+const saveWebsiteInfo = async () => {
+    submitting.value = true;
+    try {
+        const response = await store.dispatchStoreWebsiteInfo(formData.value);
+        if (response.data.status === "success") {
+            await router.push({ name: "agency-address" });
+        }
+    } catch (error) {
+        validationError.value = error.response.data.errors;
+        console.log(error);
+    } finally {
+        submitting.value = false;
+    }
+};
+const withHttps = (url) =>
+    url.replace(/^(?:(.*:)?\/\/)?(.*)/i, (match, schemma, nonSchemmaUrl) =>
+        schemma ? match : `https://${nonSchemmaUrl}`,
+    );
+
+interface ErrorInterface {
+    stage?: Array<string>;
+    customDomain?: Array<string>;
+    tourType?: Array<string>;
+    categories?: Array<string>;
+    bookingNumber?: Array<string>;
+}
+const validationError = ref<ErrorInterface>({});
+</script>
+
+<template>
+    <div>
+        <h2 class="text-3xl">Website Information</h2>
+        <div class="border-t-[3px] mt-4 border-[#0AB451] w-16"></div>
+        <p class="text-base-90 text-sm mt-6">
+            Tell us more about your business so that we understand your needs
+            and serve your better.
+        </p>
+        <form
+            class="mt-8 space-y-6 xl:space-y-8"
+            @submit.prevent="saveWebsiteInfo"
+        >
+            <div class="">
+                <label class="text-base-100 text-sm font-medium"
+                    >What stage are you in?</label
+                >
+                <v-select
+                    v-model="websiteInfo"
+                    select-on-tab
+                    :options="stage"
+                    class="w-full mt-1.5 text-sm font-medium onboarding"
+                    label="title"
+                    value="title"
+                    :clearable="false"
+                    :searchable="false"
+                    @option:selected="onChange"
+                >
+                </v-select>
+                <ValidationError :errors="validationError.stage ?? []" />
+            </div>
+            <div class=" " v-if="showCustomDomain">
+                <label class="text-base-100 text-sm font-medium"
+                    >Enter your website link
+                </label>
+                <Input
+                    type="text"
+                    class="mt-1.5 openInput focus:border-[#0AB451]"
+                    placeholder=""
+                    v-model="formData.customDomain"
+                />
+                <ValidationError :errors="validationError.customDomain ?? []" />
+            </div>
+            <div class=" ">
+                <label class="text-base-100 text-sm font-medium"
+                    >Select the types of tours you offer
+                </label>
+                <v-select
+                    v-model="formData.tourType"
+                    select-on-tab
+                    :options="tourType"
+                    class="w-full mt-1.5 text-sm font-medium onboarding"
+                    :clearable="false"
+                    :searchable="false"
+                    label="title"
+                >
+                </v-select>
+                <ValidationError :errors="validationError.tourType ?? []" />
+            </div>
+            <div class=" ">
+                <label class="text-base-100 text-sm font-medium"
+                    >Select your travel industry
+                </label>
+
+                <v-select
+                    v-model="formData.categories"
+                    select-on-tab
+                    :options="categories"
+                    class="w-full mt-1.5 text-sm font-medium onboarding"
+                    multiple
+                    label="title"
+                    :clearable="false"
+                    :searchable="false"
+                >
+                    <template #no-options>
+                        <span> Select Option</span>
+                    </template>
+                </v-select>
+                <ValidationError :errors="validationError.categories ?? []" />
+            </div>
+            <div class=" ">
+                <label class="text-base-100 text-sm font-medium"
+                    >What is the number of bookings in a year?
+                </label>
+                <v-select
+                    v-model="formData.bookingNumber"
+                    select-on-tab
+                    :options="bookingNumber"
+                    class="w-full mt-1.5 text-sm font-medium onboarding"
+                    label="title"
+                    :clearable="false"
+                    :searchable="false"
+                >
+                </v-select>
+                <ValidationError
+                    :errors="validationError.bookingNumber ?? []"
+                />
+            </div>
+            <div class="flex items-center justify-between gap-10 text-right">
+                <Button
+                    button-type="button"
+                    :primary-outline="true"
+                    classes="py-[11px] px-6 !border-[#0AB451] !text-[#0AB451]  hover:border-[#0AB451] hover:!text-white hover:!bg-[#0AB451]"
+                    @click.prevent="router.push({ name: 'agency-info' })"
+                >
+                    Back
+                </Button>
+                <div class="flex items-center gap-4">
+                    <Button
+                        button-type="button"
+                        classes="py-[11px] px-6 !border-[#0AB451] !bg-[#0AB451] hover:!border-[#0AB451] hover:!bg-white hover:!text-[#0AB451]"
+                        @click.prevent="router.push({ name: 'agency-address' })"
+                    >
+                        Skip
+                    </Button>
+                    <Button
+                        button-type="submit"
+                        classes="py-[11px] px-6 flex !border-[#0AB451] !text-[#0AB451]  hover:border-[#0AB451] hover:!text-white hover:!bg-[#0AB451]"
+                        :primary-outline="true"
+                    >
+                        <SpinnerSvg1 v-if="submitting" class="mr-1" />Next
+                    </Button>
+                </div>
+            </div>
+        </form>
+    </div>
+</template>
+
+<style>
+.onboarding.vs--open .vs__dropdown-toggle {
+    outline: 1px solid #0ab451;
+    box-shadow: none !important;
+}
+</style>
