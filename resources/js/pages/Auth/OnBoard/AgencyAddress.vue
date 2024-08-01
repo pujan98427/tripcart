@@ -49,6 +49,10 @@ onMounted(async () => {
     <div>
         <h2 class="text-3xl">Business Address</h2>
         <div class="border-t-[3px] mt-4 border-[#0AB451] w-16"></div>
+        <p class="text-base-90 text-sm mt-6">
+            Please provide your business address. Displaying your business address is a legal requirement in
+            many countries and helps build trust with travelers when booking trips.
+        </p>
         <form
             class="mt-8 space-y-6 xl:space-y-8"
             @submit.prevent="saveAgencyAddress"
@@ -85,25 +89,27 @@ onMounted(async () => {
                     class="mt-1.5 openInput focus:border-[#0AB451]"
                 />
             </div>
-            <div class=" ">
-                <label class="text-base-100 text-sm font-medium"
-                    >State/Province
-                </label>
-                <Input
-                    v-model="formData.state"
-                    type="text"
-                    class="mt-1.5 openInput focus:border-[#0AB451]"
-                />
+            <div class="flex gap-8">
+                <div class="flex-1 ">
+                    <label class="text-base-100 text-sm font-medium"
+                        >State/Province
+                    </label>
+                    <Input
+                        v-model="formData.state"
+                        type="text"
+                        class="mt-1.5 openInput focus:border-[#0AB451]"
+                    />
+                </div>
+                <div class="flex-1 ">
+                    <label class="text-base-100 text-sm font-medium">City </label>
+                    <Input
+                        v-model="formData.city"
+                        type="text"
+                        class="mt-1.5 openInput focus:border-[#0AB451]"
+                    />
+                </div>
             </div>
-            <div class=" ">
-                <label class="text-base-100 text-sm font-medium">City </label>
-                <Input
-                    v-model="formData.city"
-                    type="text"
-                    class="mt-1.5 openInput focus:border-[#0AB451]"
-                />
-            </div>
-            <div class="mt-4">
+            <div class="mt-4 w-[calc(50%_-_16px)]">
                 <label class="text-base-100 text-sm font-medium"
                     >Zip/Postal Code</label
                 >

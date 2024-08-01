@@ -25,10 +25,6 @@ async function fetchCategories() {
     try {
         const response = await getCategories();
         categories.value = response.data.data;
-        categories.value.unshift({
-            title: "Select a category",
-            slug: "",
-        });
     } catch (error) {
         console.log(error);
     }
@@ -37,7 +33,7 @@ async function fetchCategories() {
 const stage = [
     {
         id: 1,
-        title: "I want to start a travel business but haven’t started yet.",
+        title: "I am running a travel business and have a website.",
     },
     {
         id: 2,
@@ -61,7 +57,7 @@ const bookingNumber = [
 ];
 const formData = ref<WebsiteInfo>({
     stage: "",
-    customDomain: "",
+    customDomain: "https://",
     tourType: "",
     categories: [],
     bookingNumber: "",
@@ -75,8 +71,9 @@ const websiteInfo = ref({
 const showCustomDomain = ref(false);
 
 const onChange = () => {
+    console.log(websiteInfo.value.id);
     if (websiteInfo.value.id === 2) {
-        // Add https to the custom domain
+        // Add https to the custom domain\
         formData.value.customDomain = withHttps(formData.value.customDomain);
         showCustomDomain.value = true;
     } else {
@@ -119,10 +116,12 @@ const saveWebsiteInfo = async () => {
         submitting.value = false;
     }
 };
-const withHttps = (url) =>
-    url.replace(/^(?:(.*:)?\/\/)?(.*)/i, (match, schemma, nonSchemmaUrl) =>
-        schemma ? match : `https://${nonSchemmaUrl}`,
-    );
+const withHttps = (url) => {
+    if(!url) return 'https://';
+    return url.replace(/^(?:(.*:)?\/\/)?(.*)/i, (match, schemma, nonSchemmaUrl) => {
+        return schemma ? match : `https://${nonSchemmaUrl}`;
+    })
+};
 
 interface ErrorInterface {
     stage?: Array<string>;
@@ -159,6 +158,7 @@ const validationError = ref<ErrorInterface>({});
                     value="title"
                     :clearable="false"
                     :searchable="false"
+                    :placeholder="'Select your answer'"
                     @option:selected="onChange"
                 >
                 </v-select>
@@ -171,9 +171,12 @@ const validationError = ref<ErrorInterface>({});
                 <Input
                     type="text"
                     class="mt-1.5 openInput focus:border-[#0AB451]"
-                    placeholder=""
+                    placeholder="Enter your website link"
                     v-model="formData.customDomain"
                 />
+                <p class="text-base-90 text-xs mt-1.5"
+                    >We will pull some data from your current website to help you build
+                    the website faster and better.</p>
                 <ValidationError :errors="validationError.customDomain ?? []" />
             </div>
             <div class=" ">
@@ -186,6 +189,7 @@ const validationError = ref<ErrorInterface>({});
                     :options="tourType"
                     class="w-full mt-1.5 text-sm font-medium onboarding"
                     :clearable="false"
+                    :placeholder="'Select your answer'"
                     :searchable="false"
                     label="title"
                 >
@@ -196,7 +200,6 @@ const validationError = ref<ErrorInterface>({});
                 <label class="text-base-100 text-sm font-medium"
                     >Select your travel industry
                 </label>
-
                 <v-select
                     v-model="formData.categories"
                     select-on-tab
@@ -205,11 +208,9 @@ const validationError = ref<ErrorInterface>({});
                     multiple
                     label="title"
                     :clearable="false"
+                    :placeholder="'Select your answer'"
                     :searchable="false"
                 >
-                    <template #no-options>
-                        <span> Select Option</span>
-                    </template>
                 </v-select>
                 <ValidationError :errors="validationError.categories ?? []" />
             </div>
@@ -224,6 +225,7 @@ const validationError = ref<ErrorInterface>({});
                     class="w-full mt-1.5 text-sm font-medium onboarding"
                     label="title"
                     :clearable="false"
+                    :placeholder="'Select your answer'"
                     :searchable="false"
                 >
                 </v-select>
