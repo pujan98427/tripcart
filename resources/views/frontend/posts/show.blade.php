@@ -29,15 +29,19 @@
     }
     @supports (animation-timeline: view()){
     .editor-content img{
-        transform:scale(0.8)
-        opacity:0;
-        animation:fade-in linear forwards;
+      
+        animation:fade-in2 linear forwards;
         animation-timeline:view();
         animation-range:entry -100px;
     }
 }
-@keyframes fade-in{
-    to{transform:scale(1); opacity: 1;}
+@keyframes fade-in2{
+    from {
+       
+    opacity: 0;
+    scale: 0.95;
+  }
+    to{ opacity: 1;  scale:1;}
 }
 </style>
 @section('content')
@@ -148,7 +152,7 @@
         {{-- show author section if bio is available--}}
         @if($post->author && $post->author->bio)
             <div
-                class="bg-[rgba(var(--primary-color-100),0.1)] mt-12 rounded-2xl p-6  md:p-12  flex flex-col md:flex-row gap-4 md:items-center md:gap-8 w-full author-detail">
+                class="bg-[rgba(var(--primary-color-100),0.1)] mt-12 rounded-2xl p-6  md:p-12  flex flex-col md:flex-row gap-4 items-center  md:items-start md:gap-8 w-full author-detail">
                 <figure class='overflow-hidden mx-auto avatar'>
                     @if($post->author->avatar)
                         <img  class="rounded-full w-[120px] h-[120px]  object-center  border-5 border-[rgb(var(--white-color))]  object-cover"

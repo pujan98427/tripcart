@@ -126,10 +126,9 @@ const passwordType = computed(() => {
 <template>
     <AuthContainer>
         <Card
-            title="Let's create your Account"
-            subTitle="Link with your google account"
+            title="Log In"
         >
-            <div class="space-y-6 mt-10">
+            <div class="space-y-6 mt-4">
                 <SocialButton
                     @clicked="authLogin('google')"
                     label="Sign in with Google"
@@ -137,11 +136,12 @@ const passwordType = computed(() => {
                     <GoogleSvg />
                 </SocialButton>
 
-                <XDivider text="OR" class="my-3" />
+                <XDivider text="Or" class="my-3" fullWidth />
                 <div class="mb-4 pw-hide relative">
                     <Input
                         type="email"
                         name="email"
+                          class="openInput focus:border-secondary-100"
                         placeholder="Email Address"
                         v-model="credentials.email"
                         @keydown.enter="loginSubmit"
@@ -153,6 +153,7 @@ const passwordType = computed(() => {
                     <Input
                         name="password"
                         placeholder="Password"
+                        class="openInput focus:border-secondary-100"
                         :type="passwordType"
                         v-model="credentials.password"
                         @keydown.enter="loginSubmit"
@@ -176,24 +177,30 @@ const passwordType = computed(() => {
                 <p class="text-sm mt-2">
                     <router-link
                         :to="{ name: 'forget-password' }"
-                        class="underline-offset-4 text-base-50 hover:text-primary-100 font-medium hover:underline"
+                        class="underline-offset-4 text-base-60  hover:text-secondary-100 font-medium hover:underline"
                     >
                         Forgot your password?
                     </router-link>
                 </p>
                 <Button
                     @click="loginSubmit"
-                    classes="py-[11px] inline-flex items-center justify-center gap-2 w-full px-4  font-semibold"
+                    classes="py-[11px] inline-flex items-center gap-2.5 justify-center  w-full px-4   !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
                     :class="submitting ? 'pointer-events-none' : ''"
                 >
                     <span class="inline-flex"
-                        ><spinner-svg1 class="mr-1 mt-0.5" v-if="submitting"
+                        ><spinner-svg1 class="" v-if="submitting"
                     /></span>
                     {{ btnLabel }}
+                    <span >
+                        <svg width="20" height="21" viewBox="0 0 20 21" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M12.5 3.14954H13.5C14.9001 3.14954 15.6002 3.14954 16.135 3.42202C16.6054 3.6617 16.9878 4.04415 17.2275 4.51456C17.5 5.04934 17.5 5.74941 17.5 7.14954V14.1495C17.5 15.5497 17.5 16.2497 17.2275 16.7845C16.9878 17.2549 16.6054 17.6374 16.135 17.8771C15.6002 18.1495 14.9001 18.1495 13.5 18.1495H12.5M8.33333 6.48287L12.5 10.6495M12.5 10.6495L8.33333 14.8162M12.5 10.6495L2.5 10.6495" stroke="currentcolor" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
+</svg>
+
+                    </span>
                 </Button>
 
                 <p
-                    class="text-base-50 text-sm max-w-[360px] mx-auto font-medium text-center"
+                    class="text-base-60 text-sm max-w-[360px] mx-auto font-medium text-center"
                 >
                     Don't have an account?
                     <!-- <button
@@ -204,7 +211,7 @@ const passwordType = computed(() => {
                 </button> -->
                     <router-link
                         :to="{ name: 'register' }"
-                        class="text-primary-100"
+                        class="text-secondary-100"
                     >
                         Sign up!
                     </router-link>

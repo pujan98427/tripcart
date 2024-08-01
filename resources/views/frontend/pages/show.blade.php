@@ -15,15 +15,19 @@
 
     @supports (animation-timeline: view()){
     .editor-content img{
-        transform:scale(0.8)
-        opacity:0;
-        animation:fade-in linear forwards;
+      
+        animation:fade-in2 linear forwards;
         animation-timeline:view();
         animation-range:entry -100px;
     }
 }
-@keyframes fade-in{
-    to{transform:scale(1); opacity: 1;}
+@keyframes fade-in2{
+    from {
+       
+    opacity: 0;
+    scale: 0.95;
+  }
+    to{ opacity: 1;  scale:1;}
 }
     .has-featured-image :is(.title,.breadcrumb-icon,.breadcrumb-icon,.breadcrumb span a){
         color:rgb(var(--white-color))

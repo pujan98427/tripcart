@@ -56,13 +56,13 @@ function resendEmailVerification() {
                     </p>
                     <p v-if="showResendButton" class="mt-8">
                         <Button
-                            classes="py-3 px-10 font-semibold"
+                            classes="py-[11px] inline-flex items-center gap-2.5 justify-center  w-full px-4   !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
                             @click="resendEmailVerification"
                         >Resend verification link
                         </Button>
                     </p>
                     <p v-else class="mt-8">
-                        <Button classes="py-3 px-10 font-semibold" disabled
+                        <Button classes="py-[11px] inline-flex items-center gap-2.5 justify-center  w-full px-4   !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100" disabled
                         >Resend verification link
                         </Button>
                     </p>
