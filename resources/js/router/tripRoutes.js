@@ -139,7 +139,7 @@ export default [
     },
     {
         path: "/tours/settings/miscellaneous",
-        name: "miscellaneouss",
+        name: "miscellaneous",
         component: importFromTripsDir("Setting", "Miscellaneous"),
         meta: {
             title: "Miscellaneous",
