@@ -132,16 +132,27 @@ class AgencyNavigationLinksService
         $postCategories = PostCategory::query()
             ->where('agency_id', userAgency('id'))
             ->where('status', 1)
+            ->where('parent_id', null)
             ->get(['title', 'slug', 'id', 'parent_id']);
 
         $links =[];
-        $postCategories->each(function ($d) use (&$links, $category) {
+        $postCategories->each(function ($p) use (&$links, $category) {
             $links[] = [
-                'label' => $d->title,
-                'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $category . URL_SEPARATOR . $d->slug),
-                'gid' => ':id/category/' . $d->id,
-                'hasParent' => (bool)$d->parent_id,
+                'label' => $p->title,
+                'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $category . URL_SEPARATOR . $p->slug),
+                'gid' => ':id/category/' . $p->id,
+                'hasParent' => (bool)$p->parent_id,
             ];
+            if ($p->childPostCategories->count() > 0){
+                $p->childPostCategories->each(function($c) use(&$links, $category, $p){
+                    $links[] = [
+                        'label' => $c->title,
+                        'link' => $this->urlPath($this->useAgencyHomePage() . URL_SEPARATOR . $category . URL_SEPARATOR . $p->slug . URL_SEPARATOR . $c->slug),
+                        'gid' => ':id/category/'.$p->id. '/' . $c->id,
+                        'hasParent' => (bool)$c->parent_id,
+                    ];
+                });
+            }
         });
 
         return $links;

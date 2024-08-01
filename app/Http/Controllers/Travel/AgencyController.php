@@ -179,13 +179,8 @@ class AgencyController extends Controller
         }
 
         $agency->currency = $request->currency;
-        $agency_cache_key = "";
-        if (isDomain()) {
-            $agency_cache_key = "$agency->domain." . env('HOSTING_DOMAIN');
-        } else {
-            $agency_cache_key = str_replace(array("http://", "https://"), "", $agency->custom_domain);
-        }
-        Cache::forget("agency_$agency_cache_key");
+        $cache_key = authUserDomainKey();
+        Cache::forget("agency_$cache_key");
         $agency->save();
 
         return ApiResponse::success([], "Saved Successfully");

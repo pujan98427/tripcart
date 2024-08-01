@@ -216,7 +216,7 @@ class AuthController extends Controller
             /*
              * Clear agency cache
              */
-            $agency_cache_name = "agency_" . domainName();
+            $agency_cache_name = "agency_" . authUserDomainKey();
             Cache::forget($agency_cache_name);
 
             DB::commit();
