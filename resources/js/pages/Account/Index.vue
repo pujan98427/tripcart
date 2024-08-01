@@ -15,17 +15,17 @@ const router = useRouter();
 
 const menuItems = shallowRef([
     { type: "Header", label: "Account Setting", icon: UserCircleSvg },
-    { type: "ITEM", label: "Personal Info", to: "/account/personal-info", },
-    { type: "ITEM", label: "Company Info", to: "/account/company-info", },
-    { type: "ITEM", label: "Change Password", to: "/account/change-password", },
+    { type: "ITEM", label: "Personal Info", to: {name: "personal-info"} },
+    { type: "ITEM", label: "Company Info", to: {name: "company-info"} },
+    { type: "ITEM", label: "Change Password", to: {name: "change-password"} },
     { type: "Header", label: "User Management", icon: UserEditSvg },
-    { type: "ITEM", label: "Team Member", to: "/account/team-members", },
+    { type: "ITEM", label: "Team Member", to: {name: "team-management"}},
     { type: "Header", label: "Billing", icon: BillingSvg },
-    { type: "ITEM", label: "Plans", to: "/account/plans", },
-    { type: "ITEM", label: "Payment History", to: "/account/payment-history", },
+    { type: "ITEM", label: "Plans", to: {name: "plans"} },
+    { type: "ITEM", label: "Payment History", to: {name: "payment-history"} },
     { type: "Header", label: "Misc Settings", icon: AccountSettingSvg },
-    { type: "ITEM", label: "Usage", to: "/account/usage", },
-    { type: "ITEM", label: "Cache Settings", to: "/account/cache-settings", },
+    { type: "ITEM", label: "Usage", to: {name: "accountUsage"} },
+    { type: "ITEM", label: "Cache Settings", to: {name: "cache-settings"} },
 ]);
 
 const route = useRoute();

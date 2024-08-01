@@ -106,7 +106,7 @@ onBeforeRouteLeave((to, from, next) => {
     return;
 });
 const goBack = (): void => {
-    router.push({ name: "trips-list" });
+    router.push({ name: "tour-listing" });
 };
 onBeforeMount(() => {
     tripCheckerStack.value.is_back = false;
