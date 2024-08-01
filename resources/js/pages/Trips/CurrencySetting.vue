@@ -7,10 +7,13 @@ import { useAuthStore } from "@/store/useAuthStore";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { createToaster } from "@/toast";
-import TableLoader from "@/components/TableLoader.vue";
-import { getCurrency, getSavedCurrencyData, storeCurrency } from "@/services/trip";
+import ArticleLoader from "@/components/ArticleLoader.vue";
+import {
+    getCurrency,
+    getSavedCurrencyData,
+    storeCurrency,
+} from "@/services/trip";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
-
 
 const authStore = useAuthStore();
 const toast = createToaster();
@@ -24,67 +27,73 @@ onMounted(() => {
 });
 
 const getSavedCurrency = async () => {
-    try{
+    try {
         const response = await getSavedCurrencyData();
         savedCurrency.value = response.data.data.currency;
-        if(savedCurrency.value != null){
+        if (savedCurrency.value != null) {
             currencies.value.map((data) => {
-                if(data.symbol == savedCurrency.value){
+                if (data.symbol == savedCurrency.value) {
                     savedCurrency.value = data;
                 }
             });
         }
         showSelect.value = true;
-    }catch (error) {
+    } catch (error) {
         console.log(error);
     }
 };
 
 const getCurrencies = async () => {
-    try{
+    try {
         const response = await getCurrency();
         currencies.value = response.data;
         await getSavedCurrency();
-    }catch (error) {
+    } catch (error) {
         console.log(error.message);
     }
 };
 
 const saveCurrency = async () => {
-    try{
+    try {
         loading.value = true;
-        const response = await storeCurrency({ currency: savedCurrency.value ? savedCurrency.value.symbol : null });
+        const response = await storeCurrency({
+            currency: savedCurrency.value ? savedCurrency.value.symbol : null,
+        });
         authStore.user.currency = savedCurrency.value.symbol;
         toast.success(response.data.message);
-    }catch (error) {
+    } catch (error) {
         toast.error(error.response.data.message);
-    }finally {
+    } finally {
         loading.value = false;
     }
 };
-
 </script>
 
 <template>
-
     <Header />
 
     <AsideMenu />
-    <main class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden">
-        <section class="max-w-[1139px] p-8 bg-white mx-auto ">
+    <main
+        class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
+    >
+        <section class="max-w-[1139px] p-8 bg-white mx-auto">
+            <h2 class="text-3xl text-base-90">Currency Setting Page</h2>
 
-            <h2 class="text-3xl text-base-90" > Currency Setting Page </h2>
+            <div
+                class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
+            ></div>
 
-            <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>
-
-            <div v-if="!showSelect" class="mt-8" >
-                <TableLoader />
+            <div v-if="!showSelect" class="mt-6">
+                <ArticleLoader :editor="true" />
             </div>
 
-            <form  v-else @submit.prevent="saveCurrency">
+            <form v-else @submit.prevent="saveCurrency">
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[200px] inline-flex items-center gap-1.5">
-                        <label for="currency" class="text-sm font-semibold text-base-100">
+                        <label
+                            for="currency"
+                            class="text-sm font-semibold text-base-100"
+                        >
                             Select Currency
                         </label>
                     </div>
@@ -106,13 +115,13 @@ const saveCurrency = async () => {
 
                 <div class="border-t border-base-20 mt-6 mb-8"></div>
 
-                <Button type="submit" classes="py-[7px] px-6 block  inline-flex">
-                    <spinner-svg1 v-if="loading" class="mr-1 mt-0.5"/>Save
+                <Button
+                    type="submit"
+                    classes="py-[7px] px-6 block  inline-flex"
+                >
+                    <spinner-svg1 v-if="loading" class="mr-1 mt-0.5" />Save
                 </Button>
             </form>
-
         </section>
     </main>
-
 </template>
-

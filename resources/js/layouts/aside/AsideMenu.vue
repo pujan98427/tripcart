@@ -94,7 +94,7 @@ const allMenuItems = [
             {
                 label: "Miscellaneous",
                 icon: false,
-                to: { name: "trip-pricing-category" },
+                to: { name: "miscellaneous" },
             },
         ],
     },
