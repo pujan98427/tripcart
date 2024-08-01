@@ -25,10 +25,6 @@ async function fetchCategories() {
     try {
         const response = await getCategories();
         categories.value = response.data.data;
-        categories.value.unshift({
-            title: "Select a category",
-            slug: "",
-        });
     } catch (error) {
         console.log(error);
     }
@@ -37,7 +33,7 @@ async function fetchCategories() {
 const stage = [
     {
         id: 1,
-        title: "I want to start a travel business but haven’t started yet.",
+        title: "I am running a travel business and have a website.",
     },
     {
         id: 2,
@@ -61,7 +57,7 @@ const bookingNumber = [
 ];
 const formData = ref<WebsiteInfo>({
     stage: "",
-    customDomain: "",
+    customDomain: "https://",
     tourType: "",
     categories: [],
     bookingNumber: "",
@@ -75,8 +71,9 @@ const websiteInfo = ref({
 const showCustomDomain = ref(false);
 
 const onChange = () => {
+    console.log(websiteInfo.value.id);
     if (websiteInfo.value.id === 2) {
-        // Add https to the custom domain
+        // Add https to the custom domain\
         formData.value.customDomain = withHttps(formData.value.customDomain);
         showCustomDomain.value = true;
     } else {
@@ -119,10 +116,15 @@ const saveWebsiteInfo = async () => {
         submitting.value = false;
     }
 };
-const withHttps = (url) =>
-    url.replace(/^(?:(.*:)?\/\/)?(.*)/i, (match, schemma, nonSchemmaUrl) =>
-        schemma ? match : `https://${nonSchemmaUrl}`,
+const withHttps = (url) => {
+    if (!url) return "https://";
+    return url.replace(
+        /^(?:(.*:)?\/\/)?(.*)/i,
+        (match, schemma, nonSchemmaUrl) => {
+            return schemma ? match : `https://${nonSchemmaUrl}`;
+        },
     );
+};
 
 interface ErrorInterface {
     stage?: Array<string>;
@@ -137,7 +139,7 @@ const validationError = ref<ErrorInterface>({});
 <template>
     <div>
         <h2 class="text-3xl">Website Information</h2>
-        <div class="border-t-[3px] mt-4 border-[#0AB451] w-16"></div>
+        <div class="border-t-[3px] mt-4 border-secondary-100 w-16"></div>
         <p class="text-base-90 text-sm mt-6">
             Tell us more about your business so that we understand your needs
             and serve your better.
@@ -159,6 +161,7 @@ const validationError = ref<ErrorInterface>({});
                     value="title"
                     :clearable="false"
                     :searchable="false"
+                    :placeholder="'Select your answer'"
                     @option:selected="onChange"
                 >
                 </v-select>
@@ -170,10 +173,14 @@ const validationError = ref<ErrorInterface>({});
                 </label>
                 <Input
                     type="text"
-                    class="mt-1.5 openInput focus:border-[#0AB451]"
-                    placeholder=""
+                    class="mt-1.5 openInput focus:border-secondary-100"
+                    placeholder="Enter your website link"
                     v-model="formData.customDomain"
                 />
+                <p class="text-base-90 text-xs mt-1.5">
+                    We will pull some data from your current website to help you
+                    build the website faster and better.
+                </p>
                 <ValidationError :errors="validationError.customDomain ?? []" />
             </div>
             <div class=" ">
@@ -186,6 +193,7 @@ const validationError = ref<ErrorInterface>({});
                     :options="tourType"
                     class="w-full mt-1.5 text-sm font-medium onboarding"
                     :clearable="false"
+                    :placeholder="'Select your answer'"
                     :searchable="false"
                     label="title"
                 >
@@ -196,7 +204,6 @@ const validationError = ref<ErrorInterface>({});
                 <label class="text-base-100 text-sm font-medium"
                     >Select your travel industry
                 </label>
-
                 <v-select
                     v-model="formData.categories"
                     select-on-tab
@@ -205,11 +212,9 @@ const validationError = ref<ErrorInterface>({});
                     multiple
                     label="title"
                     :clearable="false"
+                    :placeholder="'Select your answer'"
                     :searchable="false"
                 >
-                    <template #no-options>
-                        <span> Select Option</span>
-                    </template>
                 </v-select>
                 <ValidationError :errors="validationError.categories ?? []" />
             </div>
@@ -224,6 +229,7 @@ const validationError = ref<ErrorInterface>({});
                     class="w-full mt-1.5 text-sm font-medium onboarding"
                     label="title"
                     :clearable="false"
+                    :placeholder="'Select your answer'"
                     :searchable="false"
                 >
                 </v-select>
@@ -235,7 +241,7 @@ const validationError = ref<ErrorInterface>({});
                 <Button
                     button-type="button"
                     :primary-outline="true"
-                    classes="py-[11px] px-6 !border-[#0AB451] !text-[#0AB451]  hover:border-[#0AB451] hover:!text-white hover:!bg-[#0AB451]"
+                    classes="py-[11px] px-6 !border-secondary-100 !text-secondary-100  hover:border-secondary-100 hover:!text-white hover:!bg-secondary-100"
                     @click.prevent="router.push({ name: 'agency-info' })"
                 >
                     Back
@@ -243,17 +249,20 @@ const validationError = ref<ErrorInterface>({});
                 <div class="flex items-center gap-4">
                     <Button
                         button-type="button"
-                        classes="py-[11px] px-6 !border-[#0AB451] !bg-[#0AB451] hover:!border-[#0AB451] hover:!bg-white hover:!text-[#0AB451]"
+                        classes="py-[11px] px-6 !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
                         @click.prevent="router.push({ name: 'agency-address' })"
                     >
                         Skip
                     </Button>
                     <Button
                         button-type="submit"
-                        classes="py-[11px] px-6 flex !border-[#0AB451] !text-[#0AB451]  hover:border-[#0AB451] hover:!text-white hover:!bg-[#0AB451]"
+                        classes="py-[11px] px-6 flex !border-secondary-100 !text-secondary-100  hover:border-secondary-100 hover:!text-white hover:!bg-secondary-100"
                         :primary-outline="true"
                     >
-                        <SpinnerSvg1 v-if="submitting" class="mr-1" />Next
+                        <SpinnerSvg1
+                            v-if="submitting"
+                            class="mr-1 mt-0.5"
+                        />Next
                     </Button>
                 </div>
             </div>

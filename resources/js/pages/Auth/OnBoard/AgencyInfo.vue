@@ -130,7 +130,7 @@ onMounted(async () => {
 <template>
     <div>
         <h2 class="text-3xl">Setup Your Website</h2>
-        <div class="border-t-[3px] mt-4 border-[#0AB451] w-16"></div>
+        <div class="border-t-[3px] mt-4 border-secondary-100 w-16"></div>
         <form class="mt-8 space-y-6 xl:space-y-8" @submit.prevent="storeAgency">
             <div class="">
                 <label class="text-base-100 text-sm font-medium"
@@ -138,7 +138,7 @@ onMounted(async () => {
                 >
                 <Input
                     type="text"
-                    class="mt-1.5 openInput focus:border-[#0AB451]"
+                    class="mt-1.5 openInput focus:border-secondary-100"
                     placeholder="eg: Explore Himalaya"
                     v-model="store.companyProfile.title"
                     @input="generateSlug"
@@ -155,7 +155,7 @@ onMounted(async () => {
                         class="pr-32 openInput"
                         :class="
                             subdomainAvailable && subdomainResponseMessage
-                                ? ' !border-[#0AB451] '
+                                ? ' !border-secondary-100 '
                                 : !subdomainAvailable &&
                                     subdomainResponseMessage
                                   ? ' !border-[#F79009]'
@@ -168,7 +168,7 @@ onMounted(async () => {
                         class="absolute right-0 font-medium py-2.5 px-3.5 rounded-r-lg"
                         :class="
                             subdomainAvailable && subdomainResponseMessage
-                                ? 'text-white bg-[#0AB451]'
+                                ? 'text-white bg-secondary-100'
                                 : !subdomainAvailable &&
                                     subdomainResponseMessage
                                   ? 'text-white bg-[#F79009]'
@@ -180,13 +180,13 @@ onMounted(async () => {
 
                 <span
                     v-if="subdomainLoading"
-                    class="inline-flex font-medium items-center mt-2 gap-2 text-sm text-[#0AB451]"
+                    class="inline-flex font-medium items-center mt-2 gap-2 text-sm text-secondary-100"
                     ><SpinnerSvg1 /><span class="text-base-90"
                         >Checking</span
                     ></span
                 >
                 <span
-                    class="inline-flex text-sm font-medium items-center mt-2 gap-2 text-[#0AB451]"
+                    class="inline-flex text-sm font-medium items-center mt-2 gap-2 text-secondary-100"
                     v-else-if="subdomainAvailable && subdomainResponseMessage"
                     ><CheckedCircleSvg class="" />
                     {{ subdomainResponseMessage }}</span
@@ -208,7 +208,7 @@ onMounted(async () => {
                 <Button
                     v-if="store.companyProfile.id"
                     button-type="submit"
-                    classes="flex items-center justify-center w-full text-center py-[11px] !border-[#0AB451] !bg-[#0AB451] hover:!border-[#0AB451] hover:!bg-white hover:!text-[#0AB451]"
+                    classes="flex items-center justify-center w-full text-center py-[11px] !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
                     :loading="submitting"
                 >
                     Update My Website
@@ -216,7 +216,7 @@ onMounted(async () => {
                 <Button
                     v-else
                     button-type="submit"
-                    classes="flex items-center justify-center w-full text-center py-[11px] !border-[#0AB451] !bg-[#0AB451] hover:!border-[#0AB451] hover:!bg-white hover:!text-[#0AB451]"
+                    classes="flex items-center justify-center w-full text-center py-[11px] !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
                     :disabled="!subdomainAvailable"
                     :loading="submitting"
                 >

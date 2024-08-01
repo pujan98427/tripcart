@@ -267,7 +267,7 @@ const saveNote = (note) => {
                                 class="flex items-center justify-between gap-4"
                             >
                                 <router-link
-                                  :to="{ name: 'activity' }"
+                                  :to="{ name: 'activity-listing' }"
                                   class="hover:text-primary-100 border-r border-base-30 mr-4 pr-6"
                                 >
                                   <ArrowLeftSvg />

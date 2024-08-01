@@ -48,7 +48,12 @@ onMounted(async () => {
 <template>
     <div>
         <h2 class="text-3xl">Business Address</h2>
-        <div class="border-t-[3px] mt-4 border-[#0AB451] w-16"></div>
+        <div class="border-t-[3px] mt-4 border-secondary-100 w-16"></div>
+        <p class="text-base-90 text-sm mt-6">
+            Please provide your business address. Displaying your business
+            address is a legal requirement in many countries and helps build
+            trust with travelers when booking trips.
+        </p>
         <form
             class="mt-8 space-y-6 xl:space-y-8"
             @submit.prevent="saveAgencyAddress"
@@ -82,35 +87,39 @@ onMounted(async () => {
                     v-model="formData.streetAddress"
                     placeholder=""
                     type="text"
-                    class="mt-1.5 openInput focus:border-[#0AB451]"
+                    class="mt-1.5 openInput focus:border-secondary-100"
                 />
             </div>
-            <div class=" ">
-                <label class="text-base-100 text-sm font-medium"
-                    >State/Province
-                </label>
-                <Input
-                    v-model="formData.state"
-                    type="text"
-                    class="mt-1.5 openInput focus:border-[#0AB451]"
-                />
+            <div class="flex gap-8">
+                <div class="flex-1">
+                    <label class="text-base-100 text-sm font-medium"
+                        >State/Province
+                    </label>
+                    <Input
+                        v-model="formData.state"
+                        type="text"
+                        class="mt-1.5 openInput focus:border-secondary-100"
+                    />
+                </div>
+                <div class="flex-1">
+                    <label class="text-base-100 text-sm font-medium"
+                        >City
+                    </label>
+                    <Input
+                        v-model="formData.city"
+                        type="text"
+                        class="mt-1.5 openInput focus:border-secondary-100"
+                    />
+                </div>
             </div>
-            <div class=" ">
-                <label class="text-base-100 text-sm font-medium">City </label>
-                <Input
-                    v-model="formData.city"
-                    type="text"
-                    class="mt-1.5 openInput focus:border-[#0AB451]"
-                />
-            </div>
-            <div class="mt-4">
+            <div class="mt-4 w-[calc(50%_-_16px)]">
                 <label class="text-base-100 text-sm font-medium"
                     >Zip/Postal Code</label
                 >
                 <Input
                     v-model="formData.zipCode"
                     type="text"
-                    class="mt-1.5 openInput focus:border-[#0AB451]"
+                    class="mt-1.5 openInput focus:border-secondary-100"
                 />
             </div>
 
@@ -118,16 +127,19 @@ onMounted(async () => {
                 <Button
                     button-type="button"
                     :primary-outline="true"
-                    classes="py-[11px] px-6 !border-[#0AB451] !text-[#0AB451]  hover:border-[#0AB451] hover:!text-white hover:!bg-[#0AB451]"
+                    classes="py-[11px] px-6 !border-secondary-100 !text-secondary-100  hover:border-secondary-100 hover:!text-white hover:!bg-secondary-100"
                     @click.prevent="router.push({ name: 'website-info' })"
                 >
                     Back
                 </Button>
                 <Button
                     button-type="submit"
-                    classes="py-[11px] px-6 flex !border-[#0AB451] !bg-[#0AB451] hover:!border-[#0AB451] hover:!bg-white hover:!text-[#0AB451]"
+                    classes="py-[11px] px-6 flex !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
                 >
-                    <SpinnerSvg1 v-if="submitting" class="mr-1" />Complete
+                    <SpinnerSvg1
+                        v-if="submitting"
+                        class="mr-1 mt-0.5"
+                    />Complete
                 </Button>
             </div>
         </form>

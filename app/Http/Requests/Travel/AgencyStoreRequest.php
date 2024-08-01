@@ -26,7 +26,6 @@ class AgencyStoreRequest extends FormRequest
         return [
             'name' => ['required', 'string', 'min:4', 'max:75'],
             'subdomain' => ['required', 'string', 'min:4', 'max:75', Rule::unique('agencies', 'domain')->ignore($request->agency_id)],
-//            'category' => ['required', 'string', 'min:4', 'max:95']
         ];
     }
 }
