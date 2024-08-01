@@ -136,7 +136,7 @@ const validationError = ref<ErrorInterface>({});
 <template>
     <div>
         <h2 class="text-3xl">Website Information</h2>
-        <div class="border-t-[3px] mt-4 border-[#0AB451] w-16"></div>
+        <div class="border-t-[3px] mt-4 border-secondary-100 w-16"></div>
         <p class="text-base-90 text-sm mt-6">
             Tell us more about your business so that we understand your needs
             and serve your better.
@@ -170,7 +170,7 @@ const validationError = ref<ErrorInterface>({});
                 </label>
                 <Input
                     type="text"
-                    class="mt-1.5 openInput focus:border-[#0AB451]"
+                    class="mt-1.5 openInput focus:border-secondary-100"
                     placeholder="Enter your website link"
                     v-model="formData.customDomain"
                 />
@@ -237,7 +237,7 @@ const validationError = ref<ErrorInterface>({});
                 <Button
                     button-type="button"
                     :primary-outline="true"
-                    classes="py-[11px] px-6 !border-[#0AB451] !text-[#0AB451]  hover:border-[#0AB451] hover:!text-white hover:!bg-[#0AB451]"
+                    classes="py-[11px] px-6 !border-secondary-100 !text-secondary-100  hover:border-secondary-100 hover:!text-white hover:!bg-secondary-100"
                     @click.prevent="router.push({ name: 'agency-info' })"
                 >
                     Back
@@ -245,14 +245,14 @@ const validationError = ref<ErrorInterface>({});
                 <div class="flex items-center gap-4">
                     <Button
                         button-type="button"
-                        classes="py-[11px] px-6 !border-[#0AB451] !bg-[#0AB451] hover:!border-[#0AB451] hover:!bg-white hover:!text-[#0AB451]"
+                        classes="py-[11px] px-6 !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
                         @click.prevent="router.push({ name: 'agency-address' })"
                     >
                         Skip
                     </Button>
                     <Button
                         button-type="submit"
-                        classes="py-[11px] px-6 flex !border-[#0AB451] !text-[#0AB451]  hover:border-[#0AB451] hover:!text-white hover:!bg-[#0AB451]"
+                        classes="py-[11px] px-6 flex !border-secondary-100 !text-secondary-100  hover:border-secondary-100 hover:!text-white hover:!bg-secondary-100"
                         :primary-outline="true"
                     >
                         <SpinnerSvg1 v-if="submitting" class="mr-1" />Next

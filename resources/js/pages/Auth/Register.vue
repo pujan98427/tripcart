@@ -128,10 +128,10 @@ onMounted(async () => {
     <AuthContainer>
         <Card :is_register="true"
             title="Create Your Free Account  "
-            subTitle="Get started with your free account "
+            subTitle=" "
         >
             <!-- register form -->
-            <form class="mt-10" @submit.prevent="registerSubmit">
+            <form class="mt-4" @submit.prevent="registerSubmit">
                 <div class="">
                     <div class="mb-4 md:w-2/4 md:pr-2 md:inline-block">
                         <label
@@ -141,6 +141,7 @@ onMounted(async () => {
                         >
                         <Input
                             type="text"
+                              class="openInput focus:border-secondary-100"
                             placeholder="John"
                             v-model="credentials.first_name"
                             autofocus
@@ -159,6 +160,7 @@ onMounted(async () => {
                         >
                         <Input
                             type="text"
+                              class="openInput focus:border-secondary-100"
                             placeholder="Doe"
                             v-model="credentials.last_name"
                         />
@@ -175,6 +177,7 @@ onMounted(async () => {
                     >
                     <Input
                         type="email"
+                          class="openInput focus:border-secondary-100"
                         placeholder="johndoe@gmail.com"
                         v-model="credentials.email"
                     />
@@ -191,6 +194,7 @@ onMounted(async () => {
                     >
                     <div class="relative">
                         <Input
+                          class="openInput focus:border-secondary-100"
                             placeholder="*********"
                             :type="passwordType"
                             v-model="credentials.password"
@@ -232,6 +236,7 @@ onMounted(async () => {
                             :type="confirmType"
                             placeholder="*********"
                             v-model="credentials.password_confirmation"
+                              class="openInput focus:border-secondary-100"
                         />
                         <span
                             class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer"
@@ -258,7 +263,7 @@ onMounted(async () => {
                 <div class="">
                     <Button
                         buttonType="submit"
-                        classes="px-4 py-[15px]"
+                        classes="py-[11px] inline-flex items-center gap-2.5 justify-center  w-full px-4   !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
                         grow
                         :disabled="loading"
                     >
@@ -271,11 +276,11 @@ onMounted(async () => {
             </form>
 
             <div class="mt-6">
-                <p class="text-base-50 font-medium text-sm">
+                <p class="text-base-60 font-medium text-sm">
                     <span
                     >By creating an account, you agree to our
                         <a
-                            class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100"
+                            class="underline-offset-4 text-secondary-100 hover:underline-offset-[6px] underline "
                             href="https://tripcart.com/terms-and-conditions/"
                             target="_blank"
                             rel="noopener noreferrer"
@@ -283,7 +288,7 @@ onMounted(async () => {
                         >
                         and
                         <a
-                            class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100"
+                            class="underline-offset-4 text-secondary-100 hover:underline-offset-[6px] underline "
                             href="https://tripcart.com/privacy-policy/"
                             target="_blank"
                             rel="noopener noreferrer"

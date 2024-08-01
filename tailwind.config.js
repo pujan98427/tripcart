@@ -19,6 +19,9 @@ module.exports = {
                     90: "#4092FF",
                     100: "#2A85FF",
                 },
+                secondary:{
+                    100: "#0AB451",
+                },
                 extraPrimary: {
                     10: "#A5D1F0",
                     100: "#005DA5",
