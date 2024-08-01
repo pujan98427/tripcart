@@ -50,8 +50,9 @@ onMounted(async () => {
         <h2 class="text-3xl">Business Address</h2>
         <div class="border-t-[3px] mt-4 border-secondary-100 w-16"></div>
         <p class="text-base-90 text-sm mt-6">
-            Please provide your business address. Displaying your business address is a legal requirement in
-            many countries and helps build trust with travelers when booking trips.
+            Please provide your business address. Displaying your business
+            address is a legal requirement in many countries and helps build
+            trust with travelers when booking trips.
         </p>
         <form
             class="mt-8 space-y-6 xl:space-y-8"
@@ -90,7 +91,7 @@ onMounted(async () => {
                 />
             </div>
             <div class="flex gap-8">
-                <div class="flex-1 ">
+                <div class="flex-1">
                     <label class="text-base-100 text-sm font-medium"
                         >State/Province
                     </label>
@@ -100,8 +101,10 @@ onMounted(async () => {
                         class="mt-1.5 openInput focus:border-secondary-100"
                     />
                 </div>
-                <div class="flex-1 ">
-                    <label class="text-base-100 text-sm font-medium">City </label>
+                <div class="flex-1">
+                    <label class="text-base-100 text-sm font-medium"
+                        >City
+                    </label>
                     <Input
                         v-model="formData.city"
                         type="text"
@@ -133,7 +136,10 @@ onMounted(async () => {
                     button-type="submit"
                     classes="py-[11px] px-6 flex !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
                 >
-                    <SpinnerSvg1 v-if="submitting" class="mr-1" />Complete
+                    <SpinnerSvg1
+                        v-if="submitting"
+                        class="mr-1 mt-0.5"
+                    />Complete
                 </Button>
             </div>
         </form>
