@@ -39,7 +39,7 @@
                     @else
                     
                     <img
-                    src="{{'/images/blocks/activities/activities-'.strval($index).'.jpg'}}"
+                    src="{{'/images/blocks/activities/activities-4.jpg'}}"
                     alt="activity fallback image"
                     class="absolute top-0 left-0 rounded-[150px]"
                 />

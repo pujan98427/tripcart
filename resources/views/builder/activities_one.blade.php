@@ -39,7 +39,7 @@
                     @else
                     {{-- <div   class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] w-[72px] h-[72px] object-cover fallback-img "></div> --}}
                         <img
-                        src="{{'/images/blocks/activities/activities-'.strval($index).'.jpg'}}"
+                        src="{{'/images/blocks/activities/activities-1.jpg'}}"
                         alt="activity fallback image"
                         class="w-[72px] h-[72px] rounded-2xl "
                     />
