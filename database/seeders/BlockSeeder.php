@@ -1161,7 +1161,7 @@ class BlockSeeder extends Seeder
                             "name"=>"title",
                             "text" => "Title",
                             "value" => "Associated with:",
-                            "classes"=>'my-2',
+                            "classes"=>'border-b my-4',
                         ],
                         [
                             "type"=>"repeater",
