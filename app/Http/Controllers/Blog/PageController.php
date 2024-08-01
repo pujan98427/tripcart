@@ -80,10 +80,9 @@ class PageController extends Controller
         $blogPage->update($validatedData);
 
         $blogPage->parentSlug = $blogPage->parent?->slug;
-        if ($request->filled('previous_image_id')) {
+
+        if ($request->filled('gallery_id') &&( $request->gallery_id !== $blogPage->galleries->first()?->id)) {
             GalleryService::removeAllGalleryAssociations($blogPage->id, BlogPage::class);
-        }
-        if ($request->filled('gallery_id')) {
             GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $request->gallery_id, 'galleryable_id' => $blogPage->id, 'galleryable_type' => BlogPage::class]);
         }
 
