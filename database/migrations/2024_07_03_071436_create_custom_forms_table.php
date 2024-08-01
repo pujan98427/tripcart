@@ -15,7 +15,7 @@ return new class extends Migration
             $table->id();
             $table->foreignId('agency_id')->constrained('agencies')->cascadeOnUpdate()->cascadeOnDelete();
             $table->string('title');
-            $table->string('slug')->unique();
+            $table->string('slug');
             $table->boolean('is_active')->default(true);
             $table->timestamps();
         });

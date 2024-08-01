@@ -24,7 +24,7 @@ const allMenuItems = [
         type: "LEVEL_1",
         label: "Dashboard",
         icon: DashboardSvg,
-        to: "/dashboard",
+        to: { name: "dashboard" },
     },
     { type: "DIVIDER", label: "" },
     {
@@ -41,29 +41,33 @@ const allMenuItems = [
             "trip-extra-services-create",
         ],
         submenu: [
-            { label: "All Tours", icon: false, to: "/tours/all" },
+            {
+                label: "All Tours",
+                icon: false,
+                to: { name: "tour-listing" },
+            },
             {
                 label: "Destinations",
                 icon: false,
-                to: "/tours/destinations",
+                to: { name: "destination-listing" },
                 activeRoutes: ["update-destination", "create-destination"],
             },
             {
                 label: "Activities",
                 icon: false,
-                to: "/tours/activities",
+                to: { name: "activity-listing" },
                 activeRoutes: ["update-activity", "create-activity"],
             },
-            { label: "Tour Info", icon: false, to: "/tours/info/settings" },
+            { label: "Tour Info", icon: false, to: { name: "tripinfo" } },
             {
                 label: "Difficulty Level",
                 icon: false,
-                to: "/tours/difficulties/settings",
+                to: { name: "difficulty-level" },
             },
             {
                 label: "Add-ons Services",
                 icon: false,
-                to: "/tours/extra-services/settings",
+                to: { name: "trip-extra-services" },
                 activeRoutes: [
                     "trip-extra-services-edit",
                     "trip-extra-services-create",
@@ -80,13 +84,17 @@ const allMenuItems = [
             {
                 label: "Pricing Category",
                 icon: false,
-                to: "/tours/settings/price-categories",
+                to: { name: "trip-pricing-category" },
             },
-            { label: "Currency", icon: false, to: "/tours/settings/currency" },
+            {
+                label: "Currency",
+                icon: false,
+                to: { name: "currency-setting" },
+            },
             {
                 label: "Miscellaneous",
                 icon: false,
-                to: "/tours/settings/miscellaneous",
+                to: { name: "miscellaneous" },
             },
         ],
     },
@@ -94,7 +102,7 @@ const allMenuItems = [
         type: "LEVEL_1",
         label: "Booking",
         icon: BookingSvg,
-        to: "/bookings/all",
+        to: { name: "booking-report" },
         activeRoutes: ["single-booking-report"],
     },
     { type: "DIVIDER", label: "" },
@@ -105,11 +113,11 @@ const allMenuItems = [
         permission: "manage_posts | travel_admin",
         activeRoutes: ["post-category-create", "update-post-category"],
         submenu: [
-            { label: "All Posts", icon: false, to: "/posts/all" },
+            { label: "All Posts", icon: false, to: { name: "post" } },
             {
                 label: "Categories",
                 icon: false,
-                to: "/posts/categories",
+                to: { name: "post-category" },
                 activeRoutes: ["post-category-create", "update-post-category"],
             },
         ],
@@ -118,10 +126,15 @@ const allMenuItems = [
         type: "LEVEL_1",
         label: "Pages",
         icon: FileCheckSvg,
-        to: "/pages/all",
+        to: { name: "blog-page" },
         permission: "manage_pages | travel_admin",
     },
-    { type: "LEVEL_1", label: "Media", icon: MediaSvg, to: "/media/all" },
+    {
+        type: "LEVEL_1",
+        label: "Media",
+        icon: MediaSvg,
+        to: { name: "media" },
+    },
     { type: "DIVIDER", label: "" },
     {
         type: "LEVEL_2",
@@ -130,19 +143,23 @@ const allMenuItems = [
         permission: "manage_posts | travel_admin",
         activeRoutes: ["navigation-create", "navigation-update"],
         submenu: [
-            { label: "Website Builder", icon: false, to: "/site/builder" },
+            { label: "Website Builder", icon: false, to: { name: "editor" } },
             {
                 label: "Menu",
                 icon: false,
-                to: "/site/navigations",
+                to: { name: "navigation" },
                 activeRoutes: ["navigation-create", "navigation-update"],
             },
             {
                 label: "Custom Domain",
                 icon: false,
-                to: "/account/custom-domain",
+                to: { name: "custom-domain" },
             },
-            { label: "SEO", icon: false, to: "/site/seo/settings" },
+            {
+                label: "SEO",
+                icon: false,
+                to: { name: "seo" },
+            },
         ],
     },
     {
@@ -154,24 +171,24 @@ const allMenuItems = [
             {
                 label: "Payment Gateways",
                 icon: false,
-                to: "/app/payment-gateways",
+                to: { name: "payment-gateways" },
             },
-            { label: "Tools", icon: false, to: "/app/tools" },
-            { label: "Form Builder", icon: false, to: "/app/form/builder" },
+            { label: "Tools", icon: false, to: { name: "features" } },
+            { label: "Form Builder", icon: false, to: { name: "form" } },
         ],
     },
     {
         type: "LEVEL_1",
         label: "Email Notifications",
         icon: EmailOutlineSvg,
-        to: "/notifications/settings",
+        to: { name: "notifications" },
     },
     { type: "DIVIDER", label: "" },
     {
         type: "LEVEL_1",
         label: "Account Settings",
         icon: UserCircleSvg,
-        to: "/account/personal-info",
+        to: { name: "personal-info" },
     },
 ];
 
@@ -182,18 +199,18 @@ const toggleMenu = (item) => {
 const checkActiveRoute = (item) => {
     let activeRoutes = item.activeRoutes ?? [];
     return (
-        route.path === item.to ||
-        item.submenu?.some((submenu) => route.path === submenu.to) ||
+        route.name === item.to?.name ||
+        item.submenu?.some((submenu) => route.name === submenu.to?.name) ||
         activeRoutes.includes(route.name)
     );
 };
 
 const setActiveSubmenus = () => {
-    menuItems.value.forEach((item) => {
-        if (item.type === "LEVEL_2") {
+    menuItems.value
+        ?.filter((item) => item.type === "LEVEL_2")
+        .forEach((item) => {
             activeSubmenus.value[item.label] = checkActiveRoute(item);
-        }
-    });
+        });
 };
 
 const initializeMenuItems = async () => {
@@ -296,7 +313,6 @@ onBeforeMount(() => {
                                 <ChevronDownSvg />
                             </span>
                         </a>
-
                         <ul
                             :class="{ open: activeSubmenus[item.label] }"
                             class="layout-submenu space-y-[2px]"
@@ -317,10 +333,9 @@ onBeforeMount(() => {
                                         "
                                         class="flex items-center gap-4 transition-all duration-300 rounded-lg ease-in-out py-2.5 px-3 hover:text-primary-100 hover:bg-primary-20 group"
                                     >
-                                            <span
-                                                class="layout-menuitem-text"
-                                                >{{ submenu.label }}</span
-                                            >
+                                        <span class="layout-menuitem-text">{{
+                                            submenu.label
+                                        }}</span>
                                     </router-link>
                                 </li>
                             </template>

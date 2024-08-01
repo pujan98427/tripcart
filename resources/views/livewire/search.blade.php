@@ -531,8 +531,8 @@
                             @endif
                         </div>
                         <div class="mt-4 description">
-                            {{ $description }}
-                            {{-- <x-single-editor-description :content="$description" /> --}}
+{{--                            {{ $description }}--}}
+                             <x-single-editor-description :content="$description" />
                         </div>
                         <div
                             class="border-b border-[rgb(var(--base-color-20))] mt-6"

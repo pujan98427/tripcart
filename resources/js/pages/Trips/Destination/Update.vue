@@ -255,7 +255,7 @@ const saveNote = (note) => {
                             <div class="flex justify-between gap-4">
                                 <div class="flex items-center">
                                   <router-link
-                                    :to="{ name: 'destination' }"
+                                    :to="{ name: 'destination-listing' }"
                                     class="hover:text-primary-100 border-r border-base-30 mr-4 pr-6"
                                   >
                                     <ArrowLeftSvg />
@@ -391,7 +391,7 @@ const saveNote = (note) => {
                         :seoSelectedImage="seoSelectedImage"
                         :slug="formData.slug"
                         :title="formData.name"
-                        :url="`${authStore.user.agency_domain}/${parentSlug ? `${parentSlug}/` : ''}${formData.slug}/`"
+                        :url="`${authStore.user.agency_domain}/${seoData.destination ?? ''}/${parentSlug ? `${parentSlug}/` : ''}${formData.slug}/`"
                         page-type="destination"
                         style="z-index: 9999"
                         @closeModal="closeSeoModal"
