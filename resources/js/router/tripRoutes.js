@@ -26,8 +26,8 @@ export default [
         },
     },
     {
-        path: "/tours/activities",
-        name: "activity",
+        path: "/activity-listing",
+        name: "activity-listing",
         component: importFromTripsDir("Activity", "Index"),
         meta: {
             title: "Activity",
@@ -47,14 +47,6 @@ export default [
         component: importFromTripsDir("Activity", "Create"),
         meta: {
             title: "Update-Activity",
-        },
-    },
-    {
-        path: "/tours/destinations",
-        name: "destination",
-        component: importFromTripsDir("Destination", "Index"),
-        meta: {
-            title: "Destination",
         },
     },
     {
@@ -82,8 +74,8 @@ export default [
         },
     },
     {
-        path: "/tours/all",
-        name: "trips-list",
+        path: "/tour-listing",
+        name: "tour-listing",
         component: importFromTrips("TripsList"),
         meta: {
             title: "All Tours",
@@ -162,17 +154,9 @@ export default [
         },
     },
     {
-        path: "/tours/list",
-        name: "trip-list",
-        component: importFromTrips("TripListing"),
-        meta: {
-            title: "Trip Listing",
-        },
-    },
-    {
-        path: "/tours/destination",
-        name: "destination-view",
-        component: importFromTrips("Destination"),
+        path: "/destination-listing",
+        name: "destination-listing",
+        component: importFromTripsDir("Destination", "Index"),
         meta: {
             title: "Destination",
         },
@@ -185,14 +169,7 @@ export default [
             title: "Currency",
         },
     },
-    // {
-    //     path: '/trip/activities',
-    //     name: 'activities-view',
-    //     component: importFromTrips('Activities'),
-    //     meta: {
-    //         title: 'Activities',
-    //     },
-    // },
+
     {
         path: "/tours/settings/price-categories",
         name: "trip-pricing-category",
@@ -230,7 +207,7 @@ export default [
         },
     },
     {
-        path: "/media/all",
+        path: "/media-listing",
         name: "media",
         component: () => import("../pages/Gallery/Index.vue"),
         meta: {
