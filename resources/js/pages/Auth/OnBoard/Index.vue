@@ -29,20 +29,20 @@ onUnmounted(() => {
 <template>
     <div class="h-full p-4">
         <div class="flex h-full">
-            <div class="max-w-[476px] p-8 w-full sticky top-8 bg-primary-10">
-                <SiteBranding />
+            <div class="max-w-[377px] lg:max-w-[476px] py-6 px-4 lg:p-8 w-full sticky top-8 rounded-xl bg-primary-10">
+                <SiteBranding main/>
                 <div
-                    class="mt-24 [&>*:not(:last-child)]:pb-8 [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-[50px] [&>*:not(:last-child)]:before:h-[28px] [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border [&>*:not(:last-child)]:before:border-[rgb(var(--base-color-30))] [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-[24px]"
+                    class="mt-24 [&>*:not(:last-child)]:pb-8 [&>*:not(:last-child)]:before:content-[''] [&>*:not(:last-child)]:before:absolute [&>*:not(:last-child)]:before:top-[48px] [&>*:not(:last-child)]:before:h-[calc(100%_+_20px)] lg:[&>*:not(:last-child)]:before:h-full [&>*:not(:last-child)]:before:border-l [&>*:not(:last-child)]:before:border [&>*:not(:last-child)]:before:border-[rgb(var(--base-color-30))] [&>*:not(:last-child)]:before:w-[1px] [&>*:not(:last-child)]:before:left-[24px]"
                 >
                     <router-link
                         :to="{ name: 'agency-info' }"
                         @enable-link="disabled"
                         active-class="!opacity-100"
                         aria-current="step"
-                        class="group relative transition-all duration-300 ease-in-out flex items-center gap-4 opacity-30"
+                        class="group relative overflow-hidden transition-all duration-300 ease-in-out flex items-center gap-4 opacity-30"
                     >
                         <span
-                            class="flex items-center shadow-[0px_1px_2px_0px_rgba(16,_24,_40,_0.05)]"
+                            class="flex items-center rounded-lg bg-white shadow-[0px_1px_2px_0px_rgba(16,_24,_40,_0.05)]"
                             aria-hidden="true"
                         >
                             <span
@@ -66,11 +66,11 @@ onUnmounted(() => {
                         :to="{ name: 'website-info' }"
                         active-class="!opacity-100"
                         aria-current="step"
-                        class="group relative transition-all duration-300 ease-in-out flex items-center gap-4 opacity-30"
+                        class="group relative overflow-hidden transition-all duration-300 ease-in-out flex items-center gap-4 opacity-30"
                         disabled
                     >
                         <span
-                            class="flex items-center shadow-[0px_1px_2px_0px_rgba(16,_24,_40,_0.05)]"
+                            class="flex items-center  shadow-[0px_1px_2px_0px_rgba(16,_24,_40,_0.05)]"
                             aria-hidden="true"
                         >
                             <span
@@ -95,7 +95,7 @@ onUnmounted(() => {
                         :to="{ name: 'agency-address' }"
                         active-class="!opacity-100"
                         aria-current="step"
-                        class="group relative flex transition-all duration-300 ease-in-out items-center gap-4 opacity-30"
+                        class="group relative overflow-hidden flex transition-all duration-300 ease-in-out items-center gap-4 opacity-30"
                     >
                         <span
                             class="flex items-center shadow-[0px_1px_2px_0px_rgba(16,_24,_40,_0.05)]"
