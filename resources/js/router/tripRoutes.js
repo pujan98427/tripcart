@@ -156,7 +156,7 @@ export default [
     {
         path: "/destination-listing",
         name: "destination-listing",
-        component: importFromTrips("Destination"),
+        component: importFromTripsDir("Destination", "Index"),
         meta: {
             title: "Destination",
         },

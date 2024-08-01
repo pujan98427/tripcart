@@ -44,7 +44,7 @@ const allMenuItems = [
             { 
                 label: "All Tours", 
                 icon: false, 
-                to: {nama: 'tour-listing'} 
+                to: {name: "tour-listing"} 
             },
             {
                 label: "Destinations",
