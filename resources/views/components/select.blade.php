@@ -42,10 +42,10 @@
         x-transition.origin.top.left
         x-on:click.outside="close($refs.button)"
         style="display: none"
-        class="absolute left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
+        class="absolute [&>*:not(:last-child)]:border-b left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]"
     >
         @foreach($options as $option => $value)
-            <li x-on:click="select('{{ $option }}', '{{ $value }}', '{{ $type }}')" class="cursor-pointer px-4 py-2.5 text-left text-tc_xs hover:bg-gray-50">
+            <li x-on:click="select('{{ $option }}', '{{ $value }}', '{{ $type }}')" class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] text-tc_xs hover:bg-[rgba(var(--primary-color-100),0.1)]">
                 {{ $option }}
             </li>
         @endforeach
