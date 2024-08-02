@@ -226,6 +226,9 @@ if (!function_exists('authUserDomainKey')) {
                 return Cache::get("domain_key_".$user->id);
             }
             $agency = Agency::select('has_custom_domain', 'domain', 'custom_domain')->find($user->agency_id);
+            if (!$agency) {
+                return "domain_key_$user->id";
+            }
             $domain = "";
             if ((int)$agency->has_custom_domain==0) {
                 $domain = trim($agency->domain.".".env('HOSTING_DOMAIN_URL'));
@@ -287,7 +290,7 @@ if (!function_exists('agency')) {
                 Cache::put("agency_".$cache_key, $agency);
             }
             if (!$agency) {
-                return [];
+                return null;
             }
             if ($field) {
                 return $agency->$field;
@@ -320,10 +323,12 @@ if (!function_exists('userAgency')) {
                 $agency = Cache::get("agency_".$cache_key);
             }else{
                 $agency = Agency::find(auth()->user()->agency_id);
-                Cache::put("agency_".$cache_key, $agency);
+                if($agency && optional($agency)->is_configured){
+                    Cache::put("agency_".$cache_key, $agency);
+                }
             }
             if (!$agency) {
-                return [];
+                return null;
             }
             if ($field) {
                 return $agency->$field;
