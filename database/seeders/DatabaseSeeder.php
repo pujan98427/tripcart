@@ -20,7 +20,6 @@ class DatabaseSeeder extends Seeder
     public function run(): void
     {
         if (App::Environment() === 'local') {
-            $this->call([UserSeeder::class]);
             TripActivity::factory()->count(10)->create();
             TripDestination::factory()->count(10)->create();
             Trip::factory()->count(20)->create();

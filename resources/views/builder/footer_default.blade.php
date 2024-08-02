@@ -17,7 +17,7 @@
                         <figure class="payment-thumbnail">
                             <img
                                 src="{{ asset($gateway->icon) }}"
-                                alt="{{ $gateway->name }}"
+                                alt="{{ $gateway->name }}" title="{{ $gateway->name }}"
                             />
                         </figure>
                     @endforeach
