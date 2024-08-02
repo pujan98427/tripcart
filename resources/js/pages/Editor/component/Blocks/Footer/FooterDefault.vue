@@ -74,7 +74,7 @@ onMounted(() => {
                 <p class='footer-credit text-tc_sm copyright-msg' v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">{{ replaceToken(props.layout_settings[0].value) }}</p>
                 <div class="payment-support text-white flex items-center justify-center gap-4 font-semibold payment-gateways" v-if="(props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value==true) && paymentGateways.length">
                     <figure class="payment-thumbnail" v-for="(payment_gateway,index) in paymentGateways" :key="index">
-                        <img :alt="payment_gateway.name" :src="'/'+payment_gateway.icon">
+                        <img :alt="payment_gateway.name" :title="payment_gateway.name" :src="'/'+payment_gateway.icon">
                     </figure>
                 </div>
             </div>
