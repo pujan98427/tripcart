@@ -16,30 +16,28 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px]">
             @foreach ($posts as $index=>$post)
                 <div class="">
-                    <figure class="max-h-[280px] overflow-hidden blog-thumbnail">
-                        @if ($post->featured_image)
-                            <img
-                            src="{{ $post->featured_image }}"
-                            class="rounded-t-2xl" alt="{{ $post->title }}">
-                        @else
-                           
-                            <img 
-                            src="{{'/images/blocks/blog/blog-'.strval($index).'.jpg'}}"
-                            alt="blog fallback image"
-                            class="rounded-t-lg fallback-img "
-                        />
-                     
-                        @endif
+                    <figure class="aspect-[4/3]  overflow-hidden blog-thumbnail">
+                        <a  href="{{ route("page.show", ["slug" => $post->slug]) }}/" aria-label="link">
+                            @if ($post->featured_image)
+                                <img
+                                src="{{ $post->featured_image }}"
+                                class="rounded-t-2xl w-full h-full" alt="{{ $post->title }}"/>
+                            @else
+                                <img
+                                src="{{'/images/blocks/blog/blog-'.strval($index).'.jpg'}}"
+                                alt="blog fallback image"
+                                class="rounded-t-lg fallback-img w-full h-full"
+                                />
+                            @endif
+                        </a>
                     </figure>
                     <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
                         <div class="flex items-center flex-wrap gap-2 category-list">
-                          
-                                @foreach ($post->postCategories as $category)
-                                    <a href="{{ route("category.index", ["slug" => $category->slug]) }}/" class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" aria-label="link">
-                                        {{ $category->title }}
-                                    </a>
-                                @endforeach
-                           
+                            @foreach ($post->postCategories as $category)
+                                <a href="{{ route("category.index", ["slug" => $category->slug]) }}/" class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]" aria-label="link">
+                                    {{ $category->title }}
+                                </a>
+                            @endforeach
                         </div>
                         <h2 class="text-tc_lg mt-4 blog-title">
                             <a href="{{ route("page.show", ["slug" => $post->slug]) }}/" class="hover:text-[rgb(var(--primary-color-100))]">{{ $post->title }}</a>

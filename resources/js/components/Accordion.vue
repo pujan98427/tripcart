@@ -10,7 +10,7 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     isActive: false,
 });
 
-const activeAccordion = ref<boolean>(false);
+const activeAccordion = ref<boolean>(props.isActive);
 
 watch(() => props.isActive, () => activeAccordion.value = props.isActive);
 </script>

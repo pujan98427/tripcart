@@ -82,7 +82,7 @@ const allMenuItems = [
         permission: "travel_admin | manage_tours",
         submenu: [
             {
-                label: "Pricing Category",
+                label: "Price Category",
                 icon: false,
                 to: { name: "trip-pricing-category" },
             },
@@ -167,13 +167,29 @@ const allMenuItems = [
         label: "Apps",
         icon: IntegrationSvg,
         permission: "",
+        activeRoutes: [
+            "recaptcha",
+            "custom-scripts",
+            "redirection",
+            "custom-css",
+        ],
         submenu: [
             {
                 label: "Payment Gateways",
                 icon: false,
                 to: { name: "payment-gateways" },
             },
-            { label: "Tools", icon: false, to: { name: "features" } },
+            {
+                label: "Tools",
+                icon: false,
+                to: { name: "features" },
+                activeRoutes: [
+                    "recaptcha",
+                    "custom-scripts",
+                    "redirection",
+                    "custom-css",
+                ],
+            },
             { label: "Form Builder", icon: false, to: { name: "form" } },
         ],
     },

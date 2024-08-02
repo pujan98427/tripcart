@@ -277,12 +277,13 @@ const getImageIndexes = () => {
                                 >
                                     <h3 class="text-white dest-title">
                                         <a
-                                            class="hover:text-primary-100"
+                                            class="hover:text-[rgb(var(--primary-color-100))]"
                                             href="javascript:void()"
                                         >Nepal</a
                                         >
                                     </h3>
 
+            
                                     <p class="text-white text-tc_sm inline-flex items-center gap-2.5 mt-2 dest-description">
                                     <span>
                                         <svg width="16" height="20" viewBox="0 0 16 20" fill="none" xmlns="http://www.w3.org/2000/svg">
@@ -330,7 +331,7 @@ const getImageIndexes = () => {
                                 >
                                     <h3 class="text-white dest-title">
                                         <a
-                                            class="hover:text-[rgb(var(--primary-color-100))"
+                                            class="hover:text-[rgb(var(--primary-color-100))]"
                                             href="javascript:void()"
                                         >{{ destination.name }}</a
                                         >
@@ -365,7 +366,4 @@ const getImageIndexes = () => {
     </div>
     <!--    </section>-->
 </template>
-<style lang="scss" scoped >
-
-</style>
 

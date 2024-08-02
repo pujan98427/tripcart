@@ -29,7 +29,7 @@ window.addEventListener("DOMContentLoaded", (event) => {
             header: Header,
             delimiter: Delimiter,
             link: LinkTool,
-            raw: RawTool,
+            RawTool: RawTool,
             quote: Quote,
             table: {
                 class: Table,

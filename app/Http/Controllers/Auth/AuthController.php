@@ -37,6 +37,7 @@ use App\Http\Controllers\Controller;
 use App\Models\SequenceEntry;
 use App\Notifications\PasswordResetRequestNotification;
 use Illuminate\Support\Facades\Validator;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
 
 class AuthController extends Controller
@@ -90,14 +91,15 @@ class AuthController extends Controller
             DB::rollBack();
             return ApiResponse::error([], $exception->getMessage(), 500);
         }
-    }public function checkSubdomain(Request $request): JsonResponse
+    }
+    public function checkSubdomain(Request $request): JsonResponse
     {
         $request->validate([
-            'subdomain' => 'required|max:50|string'
+            'subdomain' => ['required', 'string', 'max:75'],
         ]);
 
         try {
-            if (Agency::where('domain', $request->subdomain)->exists()) {
+            if (Agency::where('domain', $request->subdomain)->where('id', '<>', $request->agency_id)->exists()) {
                 return ApiResponse::error([], 'This subdomain is already taken.', 200);
             }
 
@@ -106,8 +108,6 @@ class AuthController extends Controller
             DB::rollBack();
             return ApiResponse::error([], $exception->getMessage(), 500);
         }
-
-
     }
 
 
@@ -150,26 +150,26 @@ class AuthController extends Controller
         DB::beginTransaction();
         try {
             if (strtolower($request->security_key) === strtolower($agency->title)) {
-            /*
+                /*
              * Delete agency and oAuth provider
              */
-            $agency->delete();
+                $agency->delete();
 
-            /*
+                /*
              * Send agency site deleted email to admin
              */
-            $feedBackUrl = config('travel-sass.feedback_url');
-            $admin = User::find($agency->user_id);
-            $admin->notify(new AgencyDeletedNotification($feedBackUrl));
+                $feedBackUrl = config('travel-sass.feedback_url');
+                $admin = User::find($agency->user_id);
+                $admin->notify(new AgencyDeletedNotification($feedBackUrl));
 
-            /*
+                /*
             * Delete user
             */
-            User::where('agency_id', $agency->id)->delete();
-            $request->session()->flush();
+                User::where('agency_id', $agency->id)->delete();
+                $request->session()->flush();
 
-            DB::commit();
-            return ApiResponse::success([], 'Account deleted successfully.', 200);
+                DB::commit();
+                return ApiResponse::success([], 'Account deleted successfully.', 200);
             }
             return ApiResponse::error([], 'Security text mismatch.', 422);
         } catch (ModelNotFoundException | \Exception $exception) {
@@ -183,7 +183,7 @@ class AuthController extends Controller
     {
         try {
             $authUser = auth()->user();
-//            load agency with user relation and select only id and email
+            //            load agency with user relation and select only id and email
             $agencyData = $authUser->agency ? $authUser->agency->load('user:id,first_name,last_name,email') : null;
             if (!blank($agencyData)) {
                 $agency = new AgencyResource($agencyData);
@@ -216,7 +216,7 @@ class AuthController extends Controller
             /*
              * Clear agency cache
              */
-            $agency_cache_name = "agency_" . domainName();
+            $agency_cache_name = "agency_" . authUserDomainKey();
             Cache::forget($agency_cache_name);
 
             DB::commit();
@@ -474,66 +474,67 @@ class AuthController extends Controller
         }
     }
 
-    public function AgencyUsages() : JsonResponse {
-        try{
-            $current_subscription=currentSubscription();
-            if(!$current_subscription){
+    public function AgencyUsages(): JsonResponse
+    {
+        try {
+            $current_subscription = currentSubscription();
+            if (!$current_subscription) {
                 return ApiResponse::error([], 'Subscription not available', 200);
             }
-            if($current_subscription->is_expired){
+            if ($current_subscription->is_expired) {
                 return ApiResponse::error([], 'Subscription was expired', 200);
-            }else{
-                $space_usages=userAgencyUsages();
-                if (blank($space_usages)){
+            } else {
+                $space_usages = userAgencyUsages();
+                if (blank($space_usages)) {
                     return ApiResponse::error([], 'Agency Usages not available', 200);
                 }
                 $email_size = $current_subscription->plan->email_size;
                 $email_used = SequenceEntry::filterByAgency()->count();
                 $email_used_percentage = 0;
-                if($email_size>0 && $email_used){
-                    $email_used_percentage = round(($email_used/$email_size)*100, 2);
+                if ($email_size > 0 && $email_used) {
+                    $email_used_percentage = round(($email_used / $email_size) * 100, 2);
                 }
 
                 $storage_space = $current_subscription->plan->storage_space;
                 $storage_used = 0;
                 $storage_used_percentage = 0;
                 $storage_used_unit = '';
-                if($space_usages['Gb']>0){
+                if ($space_usages['Gb'] > 0) {
                     $storage_used = $space_usages['Gb'];
                     $storage_used_unit = 'GB';
-                    $storage_used_percentage = round(($storage_used/$storage_space)*100, 2);
-                }else if($space_usages['Mb']>0){
+                    $storage_used_percentage = round(($storage_used / $storage_space) * 100, 2);
+                } else if ($space_usages['Mb'] > 0) {
                     $storage_used = $space_usages['Mb'];
-                    $storage_used_percentage = round(($storage_used/($storage_space * 1024))*100, 2);
+                    $storage_used_percentage = round(($storage_used / ($storage_space * 1024)) * 100, 2);
                     $storage_used_unit = 'MB';
-                }else if($space_usages['Kb']>0){
+                } else if ($space_usages['Kb'] > 0) {
                     $storage_used = $space_usages['Kb'];
-                    $storage_used_percentage = round(($storage_used/($storage_space * 1024 * 1024))*100, 2);
+                    $storage_used_percentage = round(($storage_used / ($storage_space * 1024 * 1024)) * 100, 2);
                     $storage_used_unit = 'KB';
-                }else if($space_usages['Bytes']>0){
+                } else if ($space_usages['Bytes'] > 0) {
                     $storage_used = $space_usages['Bytes'];
-                    $storage_used_percentage = round(($storage_used/($storage_space * 1024 * 1024 * 1024))*100, 2);
+                    $storage_used_percentage = round(($storage_used / ($storage_space * 1024 * 1024 * 1024)) * 100, 2);
                     $storage_used_unit = 'Bytes';
                 }
 
                 return ApiResponse::success([
-                    'storage_space'=>$storage_space,
-                    'storage_used'=>$storage_used,
-                    'storage_used_unit'=>$storage_used_unit,
-                    'storage_used_percentage'=>$storage_used_percentage,
-                    'email_size'=>$email_size,
-                    'email_used'=>$email_used,
-                    'email_used_percentage'=>$email_used_percentage,
-                    'current_subscription'=>$current_subscription,
+                    'storage_space' => $storage_space,
+                    'storage_used' => $storage_used,
+                    'storage_used_unit' => $storage_used_unit,
+                    'storage_used_percentage' => $storage_used_percentage,
+                    'email_size' => $email_size,
+                    'email_used' => $email_used,
+                    'email_used_percentage' => $email_used_percentage,
+                    'current_subscription' => $current_subscription,
                 ], 'Agency Usages', 200);
             }
-        }
-        catch (ModelNotFoundException|\Exception $exception){
+        } catch (ModelNotFoundException | \Exception $exception) {
             return ApiResponse::error([], $exception->getMessage(), 200);
         }
     }
 
-    public function forgetPassword(Request $request){
+    public function forgetPassword(Request $request)
+    {
         $request->validate([
             'email' => 'required|email'
         ]);
@@ -547,7 +548,7 @@ class AuthController extends Controller
             $reset->token = $token;
             $reset->save();
             $user->notify(new PasswordResetRequestNotification(config("travel-sass.support_email"), $url));
-        }else {
+        } else {
             $validator = Validator::make([], []);
             $validator->errors()->add('email', "We can't find a user with that email address.");
             return throw new ValidationException($validator);

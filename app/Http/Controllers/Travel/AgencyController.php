@@ -32,49 +32,41 @@ class AgencyController extends Controller
 {
     public function store(AgencyStoreRequest $request): JsonResponse
     {
-        //        $category = TravelCategory::where('slug', $request->category)->first();
-        //
-        //        if (!$category) {
-        //            return ApiResponse::error([], 'Category not found');
-        //        }
-
-        //        $domain = Str::slug($request->title);
-        //        $domainConfigured = true;
-        //        $loopCount = 1;
-
-        //        while ($domainConfigured) {
-        //            $domainCount = Agency::where('domain', $domain)->count();
-        //            if ($domainCount === 0) {
-        //                $domainConfigured = false;
-        //            } else {
-        //                $domain .= '-' . $loopCount;
-        //                $loopCount++;
-        //            }
-        //        }
-
         $authUser = auth()->user();
         try {
             DB::beginTransaction();
+
+            /**
+             * Find or create agency
+             */
             if (!blank($request->agency_id)) {
                 $agency = Agency::find($request->agency_id);
             } else {
                 $agency = new Agency();
             }
+
             $agency->user_id = $authUser->id;
             $agency->title = $request->name;
             $agency->domain = $request->subdomain;
             $agency->currency = '$';
             $agency->save();
 
-            // add agencyId to user
+            /**
+             * Add agencyId to user
+             */
             $authUser->agency_id = $agency->id;
             $authUser->save();
 
+            /**
+             * Create initial data for agency
+             */
             if (blank($request->agency_id)) {
                 InitialResourceCreatorService::initialResourceCreate($authUser, $agency);
             }
 
-            // Adding default price categories
+            /**
+             * Adding default price categories
+             */
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {
                 ProcessTripPriceCategoryJob::dispatch($authUser->id, $agency->id);
             }
@@ -121,7 +113,8 @@ class AgencyController extends Controller
         ];
         $agency->website_info = json_encode($websiteInfo);
         $agency->save();
-
+        $cache_key = clientDomainKey();
+        Cache::forget("agency_".$cache_key);
         return ApiResponse::created('Website info saved successfully');
     }
     public function storeAgencyAddress(Request $request)
@@ -144,6 +137,8 @@ class AgencyController extends Controller
         $agency->is_configured = true;
         $agency->save();
 
+        $cache_key = clientDomainKey();
+        Cache::forget("agency_".$cache_key);
         return ApiResponse::created('Agency address saved successfully');
     }
 
@@ -187,13 +182,8 @@ class AgencyController extends Controller
         }
 
         $agency->currency = $request->currency;
-        $agency_cache_key = "";
-        if (isDomain()) {
-            $agency_cache_key = "$agency->domain." . env('HOSTING_DOMAIN');
-        } else {
-            $agency_cache_key = str_replace(array("http://", "https://"), "", $agency->custom_domain);
-        }
-        Cache::forget("agency_$agency_cache_key");
+        $cache_key = authUserDomainKey();
+        Cache::forget("agency_$cache_key");
         $agency->save();
 
         return ApiResponse::success([], "Saved Successfully");

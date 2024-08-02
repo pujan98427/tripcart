@@ -72,7 +72,7 @@ const showCustomDomain = ref(false);
 
 const onChange = () => {
     console.log(websiteInfo.value.id);
-    if (websiteInfo.value.id === 2) {
+    if (websiteInfo.value.id === 1) {
         // Add https to the custom domain\
         formData.value.customDomain = withHttps(formData.value.customDomain);
         showCustomDomain.value = true;
@@ -117,10 +117,13 @@ const saveWebsiteInfo = async () => {
     }
 };
 const withHttps = (url) => {
-    if(!url) return 'https://';
-    return url.replace(/^(?:(.*:)?\/\/)?(.*)/i, (match, schemma, nonSchemmaUrl) => {
-        return schemma ? match : `https://${nonSchemmaUrl}`;
-    })
+    if (!url) return "https://";
+    return url.replace(
+        /^(?:(.*:)?\/\/)?(.*)/i,
+        (match, schemma, nonSchemmaUrl) => {
+            return schemma ? match : `https://${nonSchemmaUrl}`;
+        },
+    );
 };
 
 interface ErrorInterface {
@@ -174,9 +177,10 @@ const validationError = ref<ErrorInterface>({});
                     placeholder="Enter your website link"
                     v-model="formData.customDomain"
                 />
-                <p class="text-base-90 text-xs mt-1.5"
-                    >We will pull some data from your current website to help you build
-                    the website faster and better.</p>
+                <p class="text-base-90 text-xs mt-1.5">
+                    We will pull some data from your current website to help you
+                    build the website faster and better.
+                </p>
                 <ValidationError :errors="validationError.customDomain ?? []" />
             </div>
             <div class=" ">
@@ -255,7 +259,10 @@ const validationError = ref<ErrorInterface>({});
                         classes="py-[11px] px-6 flex !border-secondary-100 !text-secondary-100  hover:border-secondary-100 hover:!text-white hover:!bg-secondary-100"
                         :primary-outline="true"
                     >
-                        <SpinnerSvg1 v-if="submitting" class="mr-1" />Next
+                        <SpinnerSvg1
+                            v-if="submitting"
+                            class="mr-1 mt-0.5"
+                        />Next
                     </Button>
                 </div>
             </div>

@@ -83,7 +83,7 @@ class Agency extends Model
         //     });
         // }
 
-        $seo = Seo::where('user_id', $this->user_id)->first();
+        $seo = Seo::where('agency_id', auth()->check() ? userAgency('id') : agency('id'))->first();
 
         /**
          * * Cache will be cleared
@@ -107,6 +107,11 @@ class Agency extends Model
                 ], [
                     'name' => 'Activities',
                     'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->activity),
+                    'links' => []
+                ]
+                , [
+                    'name' => 'Blog',
+                    'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->post),
                     'links' => []
                 ]
             ];
