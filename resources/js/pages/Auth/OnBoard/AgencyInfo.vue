@@ -97,7 +97,6 @@ const checkSubdomain = async () => {
             agency_id: store.companyProfile.id,
             subdomain: store.companyProfile.domain,
         };
-        console.log(payload);
         const response =
             await store.dispatchCheckSubdomainAvailability(payload);
         if (response.data.status === "success") {
