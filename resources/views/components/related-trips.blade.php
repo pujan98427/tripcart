@@ -13,18 +13,18 @@
         <div
             class="bg-white border border-base-30 rounded-3xl transition-all ease-in-out">
             <figure class="relative rounded-3xl z-[2] tour-thumbnail">
-                <div class="relative overflow-hidden">
+                <div class="relative aspect-[4/3] overflow-hidden">
                     @if ($trip->defaultImage)
                     <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}" aria-label="link">
                         <img
                         src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
-                        class="rounded-t-2xl aspect-video object-cover" alt="" srcset="">
+                        class="rounded-t-2xl w-full h-full object-cover" alt="" srcset="">
                     </a>
                         @else
                         <img  
                         src="/images/blocks/blog/blog-5.jpg"
                         alt="tour fallback-image"
-                        class="rounded-t-2xl "
+                        class="rounded-t-2xl  w-full h-full"
                     />
 
 
