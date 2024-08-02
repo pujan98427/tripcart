@@ -69,7 +69,7 @@
                 @if ($index !== 0)
                     <div class="flex items-center">
                         <figure
-                            class="max-w-[202px] h-[135px] rounded-2xl overflow-hidden w-full }}"
+                            class="max-w-[202px] h-[135px] rounded-2xl overflow-hidden w-full"
                         >
                             @if ($post->featured_image)
                                 <img
