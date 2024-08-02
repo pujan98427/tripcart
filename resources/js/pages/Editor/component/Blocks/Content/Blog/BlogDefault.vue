@@ -194,13 +194,14 @@ const getPostsData = async () => {
                     <img
                         v-if="post.featured_image"
                         :src="post.featured_image"
-                        class="rounded-t-2xl" alt="" srcset="">
-                   
-                    <img 
-                            :src="`/images/blocks/blog/blog-${index}.jpg`"
-                            alt="blog fallback image"
-                            class="rounded-t-lg "
-                        />
+                        class="rounded-t-2xl" alt="" srcset=""
+                    />
+                    <img
+                        v-else
+                        :src="`/images/blocks/blog/blog-${index}.jpg`"
+                        alt="blog fallback image"
+                        class="rounded-t-lg "
+                    />
                 </figure>
                 <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
                     <div class="flex items-center flex-wrap gap-2 category-list">
