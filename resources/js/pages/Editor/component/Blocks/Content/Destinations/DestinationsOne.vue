@@ -152,11 +152,11 @@ const getDestinationsData = async () => {
                     class="relative group "
                 >
                 <!-- group-hover:h-[calc(100%_-_50px)] h-full -->
-                    <figure class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out">
+                    <figure class="rounded-lg flex items-center justify-center dest-thumbnail">
                         <img
-                            :src="`/images/blocks/destination/destination-${index}.jpg`"
+                            :src="`/images/blocks/destination/destination-1.jpg`"
                             alt="destination fallback image"
-                            class="rounded-lg"
+                            class="rounded-lg aspect-[3/4] h-full"
                         />
                     </figure>
                     <div class="translate-y-0 group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out">
@@ -203,13 +203,13 @@ const getDestinationsData = async () => {
                             :src="destination.image"
                             alt=""
                             v-if="destination.image"
-                            class="rounded-lg aspect-video md:aspect-square object-cover "
+                            class="rounded-lg aspect-[3/4] object-cover "
                         />
                         <img
                             v-else
-                            :src="`/images/blocks/destination/destination-${index}.jpg`"
+                            :src="`/images/blocks/destination/destination-1.jpg`"
                             alt="destination fallback image"
-                            class="rounded-lg"
+                            class="rounded-lg aspect-[3/4] h-full"
                         />
                     </figure>
                     <div class="translate-y-0 group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out">

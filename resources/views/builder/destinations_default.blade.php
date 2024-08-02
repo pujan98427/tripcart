@@ -31,20 +31,20 @@
             @endphp
             <div
                 class="relative group overflow-hidden rounded-lg">
-                <figure class="rounded-lg w-full h-full flex items-center justify-center min-h-[280px] dest-thumbnail">
+                <figure class="rounded-lg  overflow-hidden flex items-center justify-center dest-thumbnail">
                     @if ($destination->defaultImage)
                     <a  href="{{ $url }}" aria-label="link">
                         <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                             alt=""
-                            class="rounded-lg md:aspect-square m-auto w-full h-full  object-cover"
+                            class="rounded-lg aspect-[3/4]    object-cover"
                         />
                     </a>
                     @else
                     <img
-                    src="{{'/images/blocks/destination/destination-'.strval($index).'.jpg'}}"
+                    src="{{'/images/blocks/destination/destination-0.jpg'}}"
                     alt="destination fallback image"
-                    class="rounded-lg"
+                    class="rounded-lg aspect-[3/4] h-full object-cover"
                 />
                     @endif
                 </figure>

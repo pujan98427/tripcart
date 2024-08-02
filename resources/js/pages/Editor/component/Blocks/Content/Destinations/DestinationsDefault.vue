@@ -180,11 +180,11 @@ const getDestinationsData = async () => {
         >
             <template v-if="showDummyData">
                 <div v-for="(item,index) in 3" class="relative group overflow-hidden">
-                    <figure class="w-full h-full min-h-[426px]">
+                    <figure class="rounded-lg aspect-square flex items-center justify-center dest-thumbnail">
                         <img
-                            :src="`/images/blocks/destination/destination-${index}.jpg`"
+                            :src="`/images/blocks/destination/destination-0.jpg`"
                             alt="destination fallback image"
-                            class="rounded-lg"
+                            class="rounded-lg max-[767px]:w-full"
                         />
                     </figure>
                     <div class="absolute bottom-0 text-center left-0 right-0">
@@ -233,19 +233,19 @@ const getDestinationsData = async () => {
                     class="relative group overflow-hidden"
                 >
                     <figure
-                        class="w-full h-full flex items-center dest-thumbnail"
+                        class="rounded-lg  overflow-hidden flex items-center justify-center dest-thumbnail"
                     >
                         <img
                             :src="destination.image"
                             alt=""
                             v-if="destination.image"
-                            class="rounded-lg md:aspect-square m-auto w-full h-full  object-cover"
+                            class="rounded-lg aspect-[3/4]    object-cover"
                         />
                         <img
                             v-else
-                            :src="`/images/blocks/destination/destination-${index}.jpg`"
+                            :src="`/images/blocks/destination/destination-0.jpg`"
                             alt="destination fallback image"
-                            class="rounded-lg"
+                            class="rounded-lg aspect-[3/4] h-full object-cover"
                         />
                     </figure>
                     <div class="absolute bottom-0 text-center left-0 right-0">

@@ -32,11 +32,19 @@ class Destinations extends ComponentBuilder
         else {
             $destinations = $this->destinationRepository->getDestinations($this->userId);
         }
+        $longImageIndex = [1];
+        for ($i = 1; $i < ((count($destinations)/4)*2+1); $i++) {
+            if ($i % 2 === 1) {
+                $longImageIndex[] = $longImageIndex[$i - 1] + 3;
+            } else {
+                $longImageIndex[] = $longImageIndex[$i - 1] + 1;
+            }
+        }
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
         $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
         return Blade::render(
             'builder.' . $pageToRender,
-            compact('destinations', 'settings', 'seoDestinationSlug', 'layout_settings','style_settings','componentIndex')
+            compact('destinations', 'settings', 'seoDestinationSlug', 'layout_settings','style_settings','componentIndex', 'longImageIndex')
         );
     }
 }
