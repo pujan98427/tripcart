@@ -95,7 +95,7 @@ class AuthController extends Controller
     public function checkSubdomain(Request $request): JsonResponse
     {
         $request->validate([
-            'subdomain' => ['required', 'string', 'min:4', 'max:75'],
+            'subdomain' => ['required', 'string', 'max:75'],
         ]);
 
         try {

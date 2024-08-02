@@ -16,17 +16,17 @@
         <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px]">
             @foreach ($posts as $index=>$post)
                 <div class="">
-                    <figure class="max-h-[280px] overflow-hidden blog-thumbnail">
+                    <figure class="aspect-[4/3]  overflow-hidden blog-thumbnail">
                         <a  href="{{ route("page.show", ["slug" => $post->slug]) }}/" aria-label="link">
                             @if ($post->featured_image)
                                 <img
                                 src="{{ $post->featured_image }}"
-                                class="rounded-t-2xl" alt="{{ $post->title }}"/>
+                                class="rounded-t-2xl w-full h-full" alt="{{ $post->title }}"/>
                             @else
                                 <img
                                 src="{{'/images/blocks/blog/blog-'.strval($index).'.jpg'}}"
                                 alt="blog fallback image"
-                                class="rounded-t-lg fallback-img "
+                                class="rounded-t-lg fallback-img w-full h-full"
                                 />
                             @endif
                         </a>
