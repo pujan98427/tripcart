@@ -197,7 +197,7 @@ async function fetchPages() {
 
     <aside-menu />
     <main class="pl-[298px] bg-white min-h-full overflow-hidden">
-        <section class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+        <section class="max-w-[1139px] p-8 bg-white mx-auto">
             <div class="">
                 <div class="flex items-center justify-between">
                     <h2
