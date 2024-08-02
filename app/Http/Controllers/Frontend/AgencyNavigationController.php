@@ -125,11 +125,7 @@ class AgencyNavigationController extends Controller
                 'links' => $linkService->destinations(data_get($seo, 'destination'))
             ],
             [
-                'label' => 'Post Category',
-                'links' => $linkService->postCategories(data_get($seo, 'post_category'))
-            ],
-            [
-                'label' => 'Post',
+                'label' => 'Blog',
                 'links' => $linkService->posts(data_get($seo, 'post'))
             ],
             [
