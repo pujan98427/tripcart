@@ -149,7 +149,7 @@ function orderCategories(): void {
 </script>
 
 <template>
-
+    <layout>
         <heading />
      
             <aside-menu />
@@ -329,7 +329,7 @@ function orderCategories(): void {
             
             </section>
         </main>
-    
+    </layout>
 </template>
 <style scoped>
 .slide-up-enter {

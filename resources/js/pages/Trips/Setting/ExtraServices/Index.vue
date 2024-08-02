@@ -80,7 +80,7 @@ const cancelModal = () => {
 </script>
 
 <template>
-
+    <Layout>
         <heading />
             <aside-menu />
             <main class="pl-[282px] bg-white min-h-full overflow-hidden">
@@ -256,5 +256,5 @@ const cancelModal = () => {
                 />
             </transition>
         </main>
-
+    </Layout>
 </template>
