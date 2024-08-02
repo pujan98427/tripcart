@@ -64,6 +64,7 @@
                             :seoDestinationSlug="$seoDestinationSlug"
                             :tripId="$trip->id"
                             :showMore="false"
+                            :class="'text-tc_sm'"
                             :key="'destinations-' . $trip->destinations" />
                     </div>
                     <h3 class="text-tc_2xl mt-2 tour-title">

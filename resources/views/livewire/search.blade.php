@@ -1161,6 +1161,7 @@
                                                                 :$seoDestinationSlug
                                                                 :tripId="$trip->id"
                                                                 :showMore="false"
+                                                                :class="'text-tc_xs'"
                                                                 :key="'destinations-' . $trip->id"
                                                             />
                                                         @endif
