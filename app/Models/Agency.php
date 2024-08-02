@@ -83,7 +83,7 @@ class Agency extends Model
         //     });
         // }
 
-        $seo = Seo::where('user_id', $this->user_id)->first();
+        $seo = Seo::where('agency_id', auth()->check() ? userAgency('id') : agency('id'))->first();
 
         /**
          * * Cache will be cleared

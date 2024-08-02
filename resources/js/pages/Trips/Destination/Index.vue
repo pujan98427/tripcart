@@ -684,7 +684,23 @@ const saveNote = (note) => {
                                                 class="px-6 py-4 text-sm text-base-70 w-[200px] md:w-[400px]"
                                             >
                                                 <span class="line-clamp-2">
-                                                    {{ child.description }}
+                                                    <editorjs-render
+                                                      v-if="
+                                                            child.description &&
+                                                            child
+                                                                .description
+                                                                .blocks &&
+                                                            child
+                                                                .description
+                                                                .blocks.length >
+                                                                0
+                                                        "
+                                                      :blocks="[
+                                                            child
+                                                                .description
+                                                                .blocks[0],
+                                                        ]"
+                                                    />
                                                 </span>
                                             </td>
                                             <td

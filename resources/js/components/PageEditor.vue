@@ -46,10 +46,10 @@ const tools = {
       defaultStyle: "unordered"
     }
   },
-  LinkTool: {
-    class: LinkTool,
-    inlineToolbar: true
-  },
+  // LinkTool: {
+  //   class: LinkTool,
+  //   inlineToolbar: true
+  // },
   RawTool: {
     class: RawTool,
     inlineToolbar: true

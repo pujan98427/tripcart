@@ -3,9 +3,9 @@ import {
     importPageFromDir,
 } from "@/composables/useRouteImporter.js";
 
-import tripRoutes from "./tripRoutes.js";
 import accountRoutes from "./accountRoutes.js";
 import onBoardRoutes from "@/router/onBoardRoutes.js";
+import tripRoutes from "./tripRoutes.js";
 
 let routes = [
     {
@@ -320,7 +320,7 @@ let routes = [
         meta: {
             title: "Form Create",
         },
-    },{
+    }, {
         path: "/app/form/builder/:slug/edit",
         name: "form-edit",
         component: importPageFromDir("Form", "Create"),
