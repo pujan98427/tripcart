@@ -214,7 +214,7 @@ function deleteFaq(index: number | string): void {
     faqs.value = faqs.value.filter((faq, __index) => __index !== index);
 }
 
-const selectedEditorTools = getSelectedTools(["header", "list"]);
+const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
 </script>
 <template>
     <div>
