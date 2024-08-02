@@ -275,7 +275,7 @@ function showMoreDestinations(index) {
                                                     />
                                                 </svg>
                                             </span>
-                                            5 Peoples</span
+                                            5 People</span
                                         >
                                     </li>
                                     <li class="inline-flex text-tc_sm items-center flex-nowrap">
@@ -446,7 +446,7 @@ function showMoreDestinations(index) {
                                                 </svg>
                                             </span>
                                             {{ trip.default_price.max_pax }}
-                                            {{ trip.default_price.max_pax > 0 ? 'Peoples' : 'Person' }}</span
+                                            {{ trip.default_price.max_pax > 0 ? 'People' : 'Person' }}</span
                                         >
                                     </li>
                                     <li class="inline-flex text-tc_sm items-center flex-nowrap" v-if="trip.difficulty_level">

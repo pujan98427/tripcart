@@ -8,14 +8,14 @@ const defaultLayoutSettings = ref([
         type: "text",
         name: "title",
         text: "Title",
-        value: "Travelling With Our Thoughts",
+        value: "Recent Articles",
         classes: "my-2",
     },
     {
         type: "description",
         name: "description",
         text: "Description",
-        value: "Recent Articles",
+        value: "You can change this section from Website Settings > Website Builder > Blog.",
         classes: "border-b my-4",
     },
     {
@@ -206,10 +206,10 @@ const getPostsData = async () => {
                         <figure class="relative blog-thumbnail">
                             <img :src="postsData[0].featured_image" v-if="postsData[0].featured_image" class="rounded-2xl" alt="" srcset="">
                             <img  v-else
-                            src="/images/blocks/blog/blog-l-3.jpg"
-                            alt="blog fallback-image"
-                            class="rounded-2xl "
-                        />
+                                src="/images/blocks/blog/blog-l-3.jpg"
+                                alt="blog fallback-image"
+                                class="rounded-2xl "
+                            />
                                 <div class="absolute top-6 left-6">
                                     <div class=" flex items-center flex-wrap gap-2 category-list">
                                         <a href="" class="rounded-[30px] text-tc_xs px-4 inline-block bg-[rgba(var(--white-color),0.8)] text-[rgb(var(--text-color-100)) font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"

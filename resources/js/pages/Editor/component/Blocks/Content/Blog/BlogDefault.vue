@@ -9,14 +9,14 @@ const defaultLayoutSettings = ref([
         type: "text",
         name: "title",
         text: "Title",
-        value: "Travelling With Our Thoughts",
+        value: "Recent Articles",
         classes: "my-2",
     },
     {
         type: "description",
         name: "description",
         text: "Description",
-        value: "Recent Articles",
+        value: "You can change this section from Website Settings > Website Builder > Blog.",
         classes: "border-b my-4",
     },
     {
