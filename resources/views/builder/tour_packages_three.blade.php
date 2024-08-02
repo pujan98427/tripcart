@@ -137,7 +137,7 @@
                                             </svg>
                                         </span>
                                         {{ $trip->defaultPrice->max_pax }}
-                                        {{ $trip->defaultPrice->max_pax > 0 ? 'Peoples' : 'Person' }}</span
+                                        {{ $trip->defaultPrice->max_pax > 0 ? 'People' : 'Person' }}</span
                                     >
                                 </li>
                             @endif

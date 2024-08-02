@@ -82,7 +82,7 @@ const allMenuItems = [
         permission: "travel_admin | manage_tours",
         submenu: [
             {
-                label: "Pricing Category",
+                label: "Price Category",
                 icon: false,
                 to: { name: "trip-pricing-category" },
             },

@@ -195,7 +195,7 @@
                                                 stroke-linejoin="round" />
                                         </svg>
 
-                                    </span> 5 Peoples</span>
+                                    </span> 5 People</span>
                             </li>
                             <li class="inline-flex items-center flex-nowrap">
                                 <span class="inline-flex items-center gap-2">

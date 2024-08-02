@@ -109,6 +109,11 @@ class Agency extends Model
                     'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->activity),
                     'links' => []
                 ]
+                , [
+                    'name' => 'Blog',
+                    'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->post),
+                    'links' => []
+                ]
             ];
         });
     }
