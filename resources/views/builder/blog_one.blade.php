@@ -20,7 +20,7 @@
             <div class="">
                 <div class=" ">
                     <figure class="relative blog-thumbnail">
-                        <a  href="{{ route("page.show", ["slug" => $post->slug]) }}/" aria-label="link">
+                        <a  href="{{ route("page.show", ["slug" => $posts->first()->slug]) }}/" aria-label="link">
                             @if ($posts->first()->featured_image)
                                 <img
                                     src="{{ $posts->first()->featured_image }}"
