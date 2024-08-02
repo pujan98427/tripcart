@@ -41,20 +41,21 @@
                 <div class=" grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
                     @foreach($posts as $post)
                         <div>
-                            <figure class='max-h-[284px] overflow-hidden'>
-                                @if ($post->featured_image)
+                            <figure class='aspect-[4/3] overflow-hidden'>
                                 <a href="{{ route("page.show", ["slug" => $post->slug]) }}/">
+                                    @if ($post->featured_image)
                                     <img src="{{ $post->featured_image }}"
                                          width="100%"
-                                         class="rounded-t-2xl  object-cover" alt="" srcset="">
-                                        </a>
-                                @else
-                                    <img 
-                                    src="/images/blocks/blog/blog-2.jpg"
-                                    alt="blog fallback image"
-                                    class="rounded-t-2xl fallback-img "
-                                />
-                                @endif
+                                         class="rounded-t-2xl w-full h-full object-cover" alt="" srcset="">
+
+                                    @else
+                                        <img
+                                        src="/images/blocks/blog/blog-2.jpg"
+                                        alt="blog fallback image"
+                                        class="rounded-t-2xl w-full h-full fallback-img "
+                                    />
+                                    @endif
+                                </a>
                             </figure>
                             <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
                                 <div class="flex items-center flex-wrap gap-2">
