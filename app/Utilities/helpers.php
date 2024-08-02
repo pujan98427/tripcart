@@ -226,6 +226,9 @@ if (!function_exists('authUserDomainKey')) {
                 return Cache::get("domain_key_".$user->id);
             }
             $agency = Agency::select('has_custom_domain', 'domain', 'custom_domain')->find($user->agency_id);
+            if (!$agency) {
+                return "domain_key_$user->id";
+            }
             $domain = "";
             if ((int)$agency->has_custom_domain==0) {
                 $domain = trim($agency->domain.".".env('HOSTING_DOMAIN_URL'));
