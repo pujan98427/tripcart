@@ -72,7 +72,7 @@ const showCustomDomain = ref(false);
 
 const onChange = () => {
     console.log(websiteInfo.value.id);
-    if (websiteInfo.value.id === 2) {
+    if (websiteInfo.value.id === 1) {
         // Add https to the custom domain\
         formData.value.customDomain = withHttps(formData.value.customDomain);
         showCustomDomain.value = true;
