@@ -27,22 +27,22 @@
     >
         @foreach ($trips as $trip)
             <div>
-                <figure class="relative tour-thumbnail">
-                    @if ($trip->defaultImage)
-                        <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"  aria-label="link">
+                <figure class="relative aspect-[4/3] tour-thumbnail">
+                    <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"  aria-label="link">
+                        @if ($trip->defaultImage)
                             <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
-                            class="rounded-t-2xl aspect-video object-cover" alt="" srcset="">
-                        </a>
-                        @else
-                        <img  
-                                src="/images/blocks/blog/blog-2.jpg"
-                                alt="tour fallback image"
-                                class="rounded-t-lg "
+                            class="rounded-t-2xl w-full h-full object-cover " alt="" srcset="">
+                            @else
+                            <img  
+                            src="/images/blocks/blog/blog-2.jpg"
+                            alt="tour fallback image"
+                            class="rounded-t-lg w-full h-full object-cover"
                             />
-
-
-                        @endif
+                            
+                            
+                            @endif
+                        </a>
                         @if ($trip->defaultPrice && $trip->defaultPrice->crossed_price && $trip->defaultPrice->selling_price)
                             <div
                                 class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2    before:-top-0.5 before:right-[2px]  before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-[2px]  after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:border-[var(--batchBackgroundColor)] before:border-[var(--batchBackgroundColor)] after:[filter:brightness(0.8)] before:[filter:brightness(0.8)] tour-badge"
@@ -67,7 +67,7 @@
                             :class="'text-tc_sm'"
                             :key="'destinations-' . $trip->destinations" />
                     </div>
-                    <h3 class="text-tc_2xl mt-2 tour-title">
+                    <h3 class="text-tc_lg mt-2 tour-title">
                         <a class="hover:text-[rgba(var(--primary-color-100),1)]" aria-label="link" href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"
                         >{{ $trip->name }}</a
                         >
