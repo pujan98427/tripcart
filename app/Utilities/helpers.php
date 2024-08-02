@@ -323,7 +323,7 @@ if (!function_exists('userAgency')) {
                 $agency = Cache::get("agency_".$cache_key);
             }else{
                 $agency = Agency::find(auth()->user()->agency_id);
-                if($agency->is_configured){
+                if($agency && optional($agency)->is_configured){
                     Cache::put("agency_".$cache_key, $agency);
                 }
             }
