@@ -290,7 +290,7 @@ if (!function_exists('agency')) {
                 Cache::put("agency_".$cache_key, $agency);
             }
             if (!$agency) {
-                return [];
+                return null;
             }
             if ($field) {
                 return $agency->$field;
@@ -323,10 +323,12 @@ if (!function_exists('userAgency')) {
                 $agency = Cache::get("agency_".$cache_key);
             }else{
                 $agency = Agency::find(auth()->user()->agency_id);
-                Cache::put("agency_".$cache_key, $agency);
+                if($agency->is_configured){
+                    Cache::put("agency_".$cache_key, $agency);
+                }
             }
             if (!$agency) {
-                return [];
+                return null;
             }
             if ($field) {
                 return $agency->$field;
