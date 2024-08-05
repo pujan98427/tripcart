@@ -159,7 +159,7 @@ export const customFormStore = defineStore("customFormStore", () => {
 
     const formSettingTabs = ref([
         { label: "Email Notifications", current: "email_notifications" },
-        { label: "Confirmations", current: "confirmations" },
+        { label: "Confirmation", current: "confirmation" },
     ]);
 
     const formSettingCurrentTab = ref(formSettingTabs.value[0].current);
@@ -261,7 +261,10 @@ export const customFormStore = defineStore("customFormStore", () => {
             from_address: fromAddress.value,
             reply_to: adminEmail,
             email_subject: "General Inquiry Form",
-            email_message: "",
+            email_message: "<p>Hello {first_name}, </p>" +
+                "<p>We have received your message, and we will get back to you soon. </p>" +
+                "<p>Here is the message you sent: </p>" +
+                "{inquiry_content}",
             confirmation_message: "Thank you for submitting the form. We will get back to you soon.",
         };
     }
