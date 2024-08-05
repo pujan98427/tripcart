@@ -116,7 +116,7 @@
                         ></div>
                         <div
                             class="filter-item"
-                            x-data="{ activeDuration: false }"
+                            x-data="{ activeDuration: true }"
                         >
                             <div
                                 class="flex items-center justify-between filter-toggle cursor-pointer"
@@ -126,8 +126,9 @@
                                     Duration
                                 </h3>
                                 <span
-                                    class="text-[rgb(var(--base-color-50))] toggle-button"
-                                >
+                                    class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
+
+:class="activeDuration ? 'rotate-180' : 'rotate-0'"                                    >
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
@@ -156,7 +157,7 @@
                         ></div>
                         <div
                             class="filter-item"
-                            x-data="{ activePrice: false }"
+                            x-data="{ activePrice: true }"
                         >
                             <div
                                 class="flex items-center justify-between filter-toggle cursor-pointer"
@@ -166,8 +167,9 @@
                                     Price
                                 </h3>
                                 <span
-                                    class="text-[rgb(var(--base-color-50))] toggle-button"
-                                >
+                                    class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
+
+:class="activePrice ? 'rotate-180' : 'rotate-0'"                                    >
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
@@ -208,7 +210,7 @@
                         ></div>
                         <div
                             class="filter-item"
-                            x-data="{ activeDestination: false }"
+                            x-data="{ activeDestination: true }"
                         >
                             <div
                                 class="flex items-center justify-between filter-toggle cursor-pointer"
@@ -218,8 +220,9 @@
                                     Destination
                                 </h3>
                                 <span
-                                    class="text-[rgb(var(--base-color-50))] toggle-button"
-                                >
+                                    class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
+
+:class="activeDestination ? 'rotate-180' : 'rotate-0'"                                    >
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </div>
@@ -315,7 +318,7 @@
                         ></div>
                         <div
                             class="filter-item"
-                            x-data="{ activeActivities: false }"
+                            x-data="{ activeActivities: true }"
                         >
                             <div
                                 class="flex items-center justify-between filter-toggle cursor-pointer"
@@ -325,7 +328,8 @@
                                     Activities
                                 </h3>
                                 <span
-                                    class="text-[rgb(var(--base-color-50))] toggle-button"
+                                    class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out "
+                                    :class="activeActivities ? 'rotate-180' : 'rotate-0'"
                                 >
                                     <x-svgs.ChevronDownSvg />
                                 </span>
@@ -438,7 +442,7 @@
                         ></div>
                         <div
                             class="filter-item"
-                            x-data="{ activeDifficulty: false }"
+                            x-data="{ activeDifficulty: true }"
                         >
                             <div
                                 class="flex items-center justify-between filter-toggle cursor-pointer"
@@ -448,7 +452,8 @@
                                     Difficulty Level
                                 </h3>
                                 <span
-                                    class="text-[rgb(var(--base-color-50))] toggle-button"
+                                    class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out "
+                                    :class="activeDifficulty ? 'rotate-180' : 'rotate-0'"
                                 >
                                     <x-svgs.ChevronDownSvg />
                                 </span>
@@ -583,7 +588,7 @@
                                             ></div>
                                             <div
                                                 class="filter-item"
-                                                x-data="{ activeDuration: false }"
+                                                x-data="{ activeDuration: true }"
                                             >
                                                 <div
                                                     class="flex items-center justify-between filter-toggle cursor-pointer"
@@ -595,8 +600,9 @@
                                                         Duration
                                                     </h3>
                                                     <span
-                                                        class="text-[rgb(var(--base-color-50))] toggle-button"
-                                                    >
+                                                        class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
+
+:class="activeDuration ? 'rotate-180' : 'rotate-0'"                                                        >
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
@@ -637,7 +643,7 @@
                                             ></div>
                                             <div
                                                 class="filter-item"
-                                                x-data="{ activePrice: false }"
+                                                x-data="{ activePrice: true }"
                                             >
                                                 <div
                                                     class="flex items-center justify-between filter-toggle cursor-pointer"
@@ -649,8 +655,9 @@
                                                         Price
                                                     </h3>
                                                     <span
-                                                        class="text-[rgb(var(--base-color-50))] toggle-button"
-                                                    >
+                                                        class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
+
+:class="activePrice ? 'rotate-180' : 'rotate-0'"                                                        >
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
@@ -689,7 +696,7 @@
                                             ></div>
                                             <div
                                                 class="filter-item"
-                                                x-data="{ activeDestination: false }"
+                                                x-data="{ activeDestination: true }"
                                             >
                                                 <div
                                                     class="flex items-center justify-between filter-toggle cursor-pointer"
@@ -701,8 +708,9 @@
                                                         Destination
                                                     </h3>
                                                     <span
-                                                        class="text-[rgb(var(--base-color-50))] toggle-button"
-                                                    >
+                                                        class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
+
+:class="activeDestination ? 'rotate-180' : 'rotate-0'"                                                        >
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
@@ -799,7 +807,7 @@
                                             ></div>
                                             <div
                                                 class="filter-item"
-                                                x-data="{ activeActivities: false }"
+                                                x-data="{ activeActivities: true }"
                                             >
                                                 <div
                                                     class="flex items-center justify-between cursor-pointer"
@@ -811,8 +819,9 @@
                                                         Activities
                                                     </h3>
                                                     <span
-                                                        class="text-[rgb(var(--base-color-50))] toggle-button"
-                                                    >
+                                                        class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
+
+:class="activeActivities ? 'rotate-180' : 'rotate-0'"                                                        >
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>
@@ -865,7 +874,7 @@
                                             ></div>
                                             <div
                                                 class="filter-item"
-                                                x-data="{ activeDifficulty: false }"
+                                                x-data="{ activeDifficulty: true }"
                                             >
                                                 <div
                                                     class="flex items-center justify-between filter-toggle cursor-pointer"
@@ -877,8 +886,9 @@
                                                         Difficulty Level
                                                     </h3>
                                                     <span
-                                                        class="text-[rgb(var(--base-color-50))] toggle-button"
-                                                    >
+                                                        class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out"
+
+:class="activeDifficulty ? 'rotate-180' : 'rotate-0'"                                                        >
                                                         <x-svgs.ChevronDownSvg />
                                                     </span>
                                                 </div>

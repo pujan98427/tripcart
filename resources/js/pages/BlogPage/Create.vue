@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import Header from "./Header.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
+import layout from "@/layouts/Layout.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
@@ -423,186 +424,188 @@ function fileSelected(file) {
 }
 </script>
 <template>
-    <div class="max-w-[1127px] mx-auto px-8" v-if="!loaded">
-        <ArticleLoader />
-    </div>
+    <layout>
+        <div class="max-w-[1127px] mx-auto px-8" v-if="!loaded">
+            <ArticleLoader />
+        </div>
 
-    <div v-else class="bg-white min-h-full">
-        <select-file
-            ref="pageCover"
-            title="Select Image"
-            @file-selected="selectThisImage"
-            class="!z-[9999999]"
-        />
-        <Header
-            @image-selected="fileSelected"
-            :selectedImage="selectedImage"
-            :formData="formData"
-            :validationErrors="validationErrors"
-            :btnText="btnText"
-            :createMode="createMode"
-            :pageSeo="pageSeo"
-            :pageUrl="pageUrl"
-            :pages="pages"
-            @submit="submitForm"
-            @toggleSeoModal="toggleSeoModal"
-            @toggleImageModalPost="toggleImageModalPost"
-            @removeImageFromGallery="removeImageFromGallery"
-            :loading="submitting"
-        />
-        <main>
-            <section class="">
-                <div class="max-w-[1127px] px-8 bg-white mx-auto">
-                    <div class="mt-14">
-                        <h2
-                            class="text-48 openInput pageTitle"
-                            placeholder="Add title"
-                            contenteditable="true"
-                            @input="PageTitle($event.target.innerText)"
-                            autofocus
-                        >
-                            {{ formData.title }}
-                        </h2>
+        <div v-else class="bg-white min-h-full">
+            <select-file
+                ref="pageCover"
+                title="Select Image"
+                @file-selected="selectThisImage"
+                class="!z-[9999999]"
+            />
+            <Header
+                @image-selected="fileSelected"
+                :selectedImage="selectedImage"
+                :formData="formData"
+                :validationErrors="validationErrors"
+                :btnText="btnText"
+                :createMode="createMode"
+                :pageSeo="pageSeo"
+                :pageUrl="pageUrl"
+                :pages="pages"
+                @submit="submitForm"
+                @toggleSeoModal="toggleSeoModal"
+                @toggleImageModalPost="toggleImageModalPost"
+                @removeImageFromGallery="removeImageFromGallery"
+                :loading="submitting"
+            />
+            <main>
+                <section class="">
+                    <div class="max-w-[1127px] px-8 bg-white mx-auto">
+                        <div class="mt-14">
+                            <h2
+                                class="text-48 openInput pageTitle"
+                                placeholder="Add title"
+                                contenteditable="true"
+                                @input="PageTitle($event.target.innerText)"
+                                autofocus
+                            >
+                                {{ formData.title }}
+                            </h2>
 
-                        <ValidationError :errors="validationErrors.title" />
-                        <span class="inline-flex items-center gap-4">
-                            <span>
-                                <a
-                                    target="_blank"
-                                    class="text-base-50"
-                                    :href="pageUrl"
-                                >
-                                    {{ pageUrl }}
-                                </a>
-                                <span
-                                    v-if="editTitle"
-                                    class="inline-flex gap-4 ml-2"
-                                >
-                                    <input
-                                        @keyup.enter="editTitle = !editTitle"
-                                        class="border border-base-30 shadow-1 py-2 rounded px-4 min-w-[212px] inline-block"
-                                        v-model="formData.slug"
-                                        type="text"
-                                    />
-                                    <span
-                                        class="inline-flex gap-4 items-center"
+                            <ValidationError :errors="validationErrors.title" />
+                            <span class="inline-flex items-center gap-4">
+                                <span>
+                                    <a
+                                        target="_blank"
+                                        class="text-base-50"
+                                        :href="pageUrl"
                                     >
+                                        {{ pageUrl }}
+                                    </a>
+                                    <span
+                                        v-if="editTitle"
+                                        class="inline-flex gap-4 ml-2"
+                                    >
+                                        <input
+                                            @keyup.enter="editTitle = !editTitle"
+                                            class="border border-base-30 shadow-1 py-2 rounded px-4 min-w-[212px] inline-block"
+                                            v-model="formData.slug"
+                                            type="text"
+                                        />
                                         <span
-                                            class="cursor-pointer"
-                                            @click="editTitle = !editTitle"
+                                            class="inline-flex gap-4 items-center"
                                         >
-                                            <CheckedSvg
-                                                class="w-4 h-4 text-alert-green hover:text-alert-green/90"
-                                            />
-                                        </span>
-                                        <span
-                                            class="cursor-pointer"
-                                            @click="editTitle = !editTitle"
-                                        >
-                                            <CrossSvg
-                                                class="w-4 h-4 text-alert-red hover:text-alert-red/90"
-                                            />
+                                            <span
+                                                class="cursor-pointer"
+                                                @click="editTitle = !editTitle"
+                                            >
+                                                <CheckedSvg
+                                                    class="w-4 h-4 text-alert-green hover:text-alert-green/90"
+                                                />
+                                            </span>
+                                            <span
+                                                class="cursor-pointer"
+                                                @click="editTitle = !editTitle"
+                                            >
+                                                <CrossSvg
+                                                    class="w-4 h-4 text-alert-red hover:text-alert-red/90"
+                                                />
+                                            </span>
                                         </span>
                                     </span>
                                 </span>
+                                <span
+                                    class="text-base-50 hover:text-primary-100 cursor-pointer"
+                                    v-if="!editTitle"
+                                    @click="editTitle = !editTitle"
+                                >
+                                    <EditSvg />
+                                </span>
                             </span>
-                            <span
-                                class="text-base-50 hover:text-primary-100 cursor-pointer"
-                                v-if="!editTitle"
-                                @click="editTitle = !editTitle"
-                            >
-                                <EditSvg />
-                            </span>
-                        </span>
 
-                        <ValidationError :errors="validationErrors.slug" />
-                        <p class="text-base-50 mt-6 font-medium">
-                            <strong>{{ authStore.user.name }}</strong> published
-                            this on
-                            <strong>{{ formData.published_on }}.</strong>
-                        </p>
-                        <div class="py-14 text-lg">
-                            <PageEditor
-                                v-if="loaded"
-                                :note="formData.description"
-                                :customForm="true"
-                                @save-note="saveNote"
-                                :selectedImage="selectedImage"
-                                @toggleImageModal="toggleImageModalPost"
-                                @showCustomFormModal="addForm"
-                            />
-                        </div>
-                    </div>
-                </div>
-                <PageSeoSetting
-                    v-if="pageSeo"
-                    :page-id="formData.id"
-                    :agency-id="accountStore.companyProfile.id"
-                    :seoSelectedImage="seoSelectedImage"
-                    :slug="formData.slug"
-                    :title="formData.title"
-                    :url="`${authStore.user.agency_domain}/${formData.slug}/`"
-                    page-type="page"
-                    style="z-index: 9999"
-                    @closeModal="closeSeoModal"
-                    @openSeoGallery="toggleImageModalPost"
-                    @selectSeoImage="selectThisImage"
-                    class="!z-[999999]"
-                />
-                <Modal
-                    @addForm="addForm"
-                    title="Select form"
-                    v-if="customFormModal"
-                    :maxHeight="'min-h-[300px]'"
-                    @close-modal="closeModal"
-                >
-                    <div class="border-b border-base-30 my-6"></div>
-                    <div class="">
-                        <div class="space-y-6 pb-20">
-                            <div
-                                class="flex items-center gap-2"
-                                v-for="(customForm, index) in customForms"
-                            >
-                                <RadioToggle
-                                    name="customForm"
-                                    :label="customForm.title"
-                                    :value="customForm.slug"
-                                    @click="
-                                        selectedCustomForm = customForm.slug
-                                    "
-                                ></RadioToggle>
+                            <ValidationError :errors="validationErrors.slug" />
+                            <p class="text-base-50 mt-6 font-medium">
+                                <strong>{{ authStore.user.name }}</strong> published
+                                this on
+                                <strong>{{ formData.published_on }}.</strong>
+                            </p>
+                            <div class="py-14 text-lg">
+                                <PageEditor
+                                    v-if="loaded"
+                                    :note="formData.description"
+                                    :customForm="true"
+                                    @save-note="saveNote"
+                                    :selectedImage="selectedImage"
+                                    @toggleImageModal="toggleImageModalPost"
+                                    @showCustomFormModal="addForm"
+                                />
                             </div>
                         </div>
-
-                        <div
-                            class="absolute bg-white text-right p-4 left-0 bottom-3 right-0"
-                        >
-                            <Button
-                                type="button"
-                                class=""
-                                @click="selectCustomForm(selectedCustomForm)"
-                                >Select</Button
-                            >
-                        </div>
                     </div>
-                </Modal>
-                <div
-                    class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6"
-                    v-if="showTempPreviewLink"
-                >
-                    <p class="inline-flex items-center">
-                        {{ tempPreviewMessage }}
-                        <a
-                            :href="pageUrl"
-                            class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
-                            target="_blank"
-                            >View Page</a
-                        >
-                    </p>
-                </div>
-            </section>
-        </main>
-    </div>
+                    <PageSeoSetting
+                        v-if="pageSeo"
+                        :page-id="formData.id"
+                        :agency-id="accountStore.companyProfile.id"
+                        :seoSelectedImage="seoSelectedImage"
+                        :slug="formData.slug"
+                        :title="formData.title"
+                        :url="`${authStore.user.agency_domain}/${formData.slug}/`"
+                        page-type="page"
+                        style="z-index: 9999"
+                        @closeModal="closeSeoModal"
+                        @openSeoGallery="toggleImageModalPost"
+                        @selectSeoImage="selectThisImage"
+                        class="!z-[999999]"
+                    />
+                    <Modal
+                        @addForm="addForm"
+                        title="Select form"
+                        v-if="customFormModal"
+                        :maxHeight="'min-h-[300px]'"
+                        @close-modal="closeModal"
+                    >
+                        <div class="border-b border-base-30 my-6"></div>
+                        <div class="">
+                            <div class="space-y-6 pb-20">
+                                <div
+                                    class="flex items-center gap-2"
+                                    v-for="(customForm, index) in customForms"
+                                >
+                                    <RadioToggle
+                                        name="customForm"
+                                        :label="customForm.title"
+                                        :value="customForm.slug"
+                                        @click="
+                                            selectedCustomForm = customForm.slug
+                                        "
+                                    ></RadioToggle>
+                                </div>
+                            </div>
+
+                            <div
+                                class="absolute bg-white text-right p-4 left-0 bottom-3 right-0"
+                            >
+                                <Button
+                                    type="button"
+                                    class=""
+                                    @click="selectCustomForm(selectedCustomForm)"
+                                    >Select</Button
+                                >
+                            </div>
+                        </div>
+                    </Modal>
+                    <div
+                        class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6"
+                        v-if="showTempPreviewLink"
+                    >
+                        <p class="inline-flex items-center">
+                            {{ tempPreviewMessage }}
+                            <a
+                                :href="pageUrl"
+                                class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
+                                target="_blank"
+                                >View Page</a
+                            >
+                        </p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </layout>
 </template>
 <style lang="scss" scoped>
 .pageTitle:empty:before {

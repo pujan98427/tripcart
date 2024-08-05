@@ -101,15 +101,17 @@ const props = defineProps<{
 }>();
 
 const emitAfterClickOutside = (event) => {
-    if (
-        !event.target.closest(".postSetting") &&
-        !event.target.closest(".postSettingIcon") &&
-        !event.target.closest(".post-image-modal") &&
-        !event.target.closest(".image-delete-button") &&
-        !event.target.closest(".category-create-modal") &&
-        !event.target.closest(".image-selector-modal") &&
-        !event.target.closest(".delete-modal")
-    ) {
+    const classNames = [
+        ".postSetting",
+        ".postSettingIcon",
+        ".post-image-modal",
+        ".image-delete-button",
+        ".category-create-modal",
+        ".image-selector-modal",
+        ".delete-modal"
+    ];
+    const isOutside = classNames.every(className => !event.target.closest(className));
+    if (isOutside) {
         expandDropdown.value = false;
     }
 };
