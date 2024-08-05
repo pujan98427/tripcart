@@ -108,7 +108,7 @@ function SaveCustomDomain() {
         <Header />
         <main class="flex h-full relative">
             <AsideMenu />
-            <section class="pl-[298px] flex-1 h-full relative overflow-hidden">
+            <section class="pl-[282px] flex-1 h-full relative overflow-hidden">
                 <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <h2 class="text-3xl text-base-90 leading-[1.5]">
                         Custom Domain
