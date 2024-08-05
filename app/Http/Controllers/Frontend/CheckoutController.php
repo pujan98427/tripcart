@@ -33,7 +33,10 @@ class CheckoutController extends Controller
 
     public function index(Request $request)
     {
-        $agency = Agency::where('id', agency('id'))->first();
+        // Forgetting the existing cache of the agency
+        forgetAgencyCache();
+        // Fetching the fresh data
+        $agency = agency();
         $currency = $agency->currency;
 
         if (
