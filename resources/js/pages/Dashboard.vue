@@ -570,7 +570,7 @@ async function handleDateFilter(date, type) {
                                                 >
                                                     <span
                                                         class="align-middle inline-flex items-center gap-1"
-                                                        >Booking ID
+                                                        > ID
                                                     </span>
                                                 </th>
                                                 <th
@@ -760,7 +760,7 @@ async function handleDateFilter(date, type) {
                                                 >
                                                     <span
                                                         class="align-middle inline-flex items-center gap-1"
-                                                        >Booking ID
+                                                        > ID
                                                     </span>
                                                 </th>
                                                 <th
