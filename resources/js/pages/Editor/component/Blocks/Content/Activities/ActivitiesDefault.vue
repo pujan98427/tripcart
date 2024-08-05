@@ -154,7 +154,7 @@ const getActivitiesData = async () => {
                         <!-- <div class="absolute top-0 left-0 rounded-[150px] object-cover mx-auto bg-[rgba(var(--primary-color-100),0.2)]  w-full h-full fallback-img"></div> -->
 
                         <img
-                            :src="`/images/blocks/activities/activities-${index}.jpg`"
+                            :src="`/images/blocks/activities/activities-4.jpg`"
                             alt="activity fallback image"
                             class="absolute top-0 left-0 rounded-[150px]"
                         />
@@ -188,7 +188,7 @@ const getActivitiesData = async () => {
 
                         />
                         <img v-else
-                            :src="`/images/blocks/activities/activities-${index}.jpg`"
+                            :src="`/images/blocks/activities/activities-4.jpg`"
                             alt="destination fallback image"
                             class="absolute top-0 left-0 rounded-[150px]"
                         />

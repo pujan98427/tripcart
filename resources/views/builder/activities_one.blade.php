@@ -35,13 +35,13 @@
                                 srcset=""
                             />
                         @else
-                            <img
-                                src="{{'/images/blocks/activities/activities-'.strval($index).'.jpg'}}"
-                                alt="activity fallback image"
-                                class="w-[72px] h-[72px] rounded-2xl "
-                            />
-                        @endif
-                    </a>
+                        <img
+                            src="{{'/images/blocks/activities/activities-1.jpg'}}"
+                            alt="activity fallback image"
+                            class="w-[72px] h-[72px] rounded-2xl "
+                        />
+                    @endif
+                </a>
                 </figure>
                 <div class="pt-6">
                     <h3 class="text-tc_lg act-title">
