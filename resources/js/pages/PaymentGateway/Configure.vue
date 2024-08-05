@@ -109,7 +109,7 @@ const cancelDelete = (): void => {
         <main class="">
             <AsideMenu />
             <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+                <div class="max-w-[1139px] p-8 bg-white :mx-auto">
                     <form @submit.prevent="saveConfiguration">
                         <h1 class="text-3xl"> <span class="capitalize">{{paymentGatewayType}}</span> Payment - Integration</h1>
                         <div class="border-t border-base-20 mt-6 mb-8"></div>

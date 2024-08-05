@@ -326,7 +326,7 @@ function goBack(): void {
     <main>
       <AsideMenu />
       <section class="overflow-hidden pl-[298px]">
-        <div class="max-w-[1200px]  p-8 bg-white ml-auto 2xl:mx-auto">
+        <div class="max-w-[1200px]  p-8 bg-white l:mx-auto">
           <div class="flex items-center justify-between gap-4">
             <div class="flex gap-4">
                 <h2 class="text-3xl">

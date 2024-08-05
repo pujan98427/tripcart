@@ -29,21 +29,21 @@
             <div
                 v-for="item in 3"
                 class="relative group ">
-                <figure class="md:group-hover:scale-y-[0.9] rounded-lg overflow-hidden md:origin-top md:scale-100 duration-300 transition-all ease-in-out flex items-center justify-center md:min-h-[280px] thumbnail">
+                <figure class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out flex items-center justify-center min-h-[280px]thumbnail">
                     @if ($destination->defaultImage)
                         <a  href="{{ $url }}" aria-label="link">
                             <img
                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                                 alt=""
-                                class="rounded-lg aspect-video md:aspect-square object-cover "
+                                class="rounded-lg aspect-[4/3] object-cover"
                             />
 
                         </a>
                     @else
                     <img
-                    src="{{'/images/blocks/destination/destination-'.strval($index).'.jpg'}}"
+                    src="{{'/images/blocks/destination/destination-1.jpg'}}"
                     alt="destination fallback image"
-                    class="rounded-lg"
+                    class="rounded-lg aspect-[4/3] h-full"
                 />
                     @endif
                 </figure>
