@@ -92,9 +92,9 @@ onMounted(async () => {
     websiteInfo.value = stage.find(
         (item) => item.title === formData.value.stage,
     );
-
+    console.log(store.companyProfile.website_info);
     // If custom domain is already added
-    if (formData.value.customDomain) {
+    if (store.companyProfile.website_info?.customDomain) {
         showCustomDomain.value = true;
     }
 });
