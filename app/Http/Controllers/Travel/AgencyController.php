@@ -32,41 +32,49 @@ class AgencyController extends Controller
 {
     public function store(AgencyStoreRequest $request): JsonResponse
     {
+        //        $category = TravelCategory::where('slug', $request->category)->first();
+        //
+        //        if (!$category) {
+        //            return ApiResponse::error([], 'Category not found');
+        //        }
+
+        //        $domain = Str::slug($request->title);
+        //        $domainConfigured = true;
+        //        $loopCount = 1;
+
+        //        while ($domainConfigured) {
+        //            $domainCount = Agency::where('domain', $domain)->count();
+        //            if ($domainCount === 0) {
+        //                $domainConfigured = false;
+        //            } else {
+        //                $domain .= '-' . $loopCount;
+        //                $loopCount++;
+        //            }
+        //        }
+
         $authUser = auth()->user();
         try {
             DB::beginTransaction();
-
-            /**
-             * Find or create agency
-             */
             if (!blank($request->agency_id)) {
                 $agency = Agency::find($request->agency_id);
             } else {
                 $agency = new Agency();
             }
-
             $agency->user_id = $authUser->id;
             $agency->title = $request->name;
             $agency->domain = $request->subdomain;
             $agency->currency = '$';
             $agency->save();
 
-            /**
-             * Add agencyId to user
-             */
+            // add agencyId to user
             $authUser->agency_id = $agency->id;
             $authUser->save();
 
-            /**
-             * Create initial data for agency
-             */
             if (blank($request->agency_id)) {
                 InitialResourceCreatorService::initialResourceCreate($authUser, $agency);
             }
 
-            /**
-             * Adding default price categories
-             */
+            // Adding default price categories
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {
                 ProcessTripPriceCategoryJob::dispatch($authUser->id, $agency->id);
             }
@@ -101,15 +109,12 @@ class AgencyController extends Controller
         /*
          * Save Website Info
          */
-        if ($request->customDomain) {
-            $agency->custom_domain = $request->customDomain;
-        }
-
         $websiteInfo = [
             "stage" => $request->stage,
             "tourType" => $request->tourType,
             "categories" => $request->categories,
             "bookingNumber" => $request->bookingNumber,
+            "customDomain" => $request->customDomain,
         ];
         $agency->website_info = json_encode($websiteInfo);
         $agency->save();
@@ -182,8 +187,13 @@ class AgencyController extends Controller
         }
 
         $agency->currency = $request->currency;
-        $cache_key = authUserDomainKey();
-        Cache::forget("agency_$cache_key");
+        $agency_cache_key = "";
+        if (isDomain()) {
+            $agency_cache_key = "$agency->domain." . env('HOSTING_DOMAIN');
+        } else {
+            $agency_cache_key = str_replace(array("http://", "https://"), "", $agency->custom_domain);
+        }
+        Cache::forget("agency_$agency_cache_key");
         $agency->save();
 
         return ApiResponse::success([], "Saved Successfully");
@@ -222,12 +232,18 @@ class AgencyController extends Controller
                 'custom_domain' => 'nullable|url|not_regex:/\b(?:https?:\/\/)?(?:www\.)?[^.\s]*\.codewingproducts\.com(?:\/[^\s]*)?\b/'
             ]);
 
+            /**
+             * Update domain
+             */
             $agency->update([
                 'domain' => $request->subdomain ? $request->subdomain : $agency->domain,
                 'has_custom_domain' => $request->custom_domain && $request->custom_domain !== null ? true : false,
                 'custom_domain' => $request->custom_domain ? $request->custom_domain : null
             ]);
 
+            /**
+             * Notify admin if custom domain is requested
+             */
             if ($request->custom_domain && ($request->custom_domain !== $agency->custom_domain)) {
                 Notification::route('mail', config('mail.admin_email'))
                     ->notify(
@@ -243,6 +259,7 @@ class AgencyController extends Controller
             if (!blank($request->custom_domain)) {
                 $cloudFlare = new CloudFlare();
                 $cloudFlareResponse = $cloudFlare->addDnsRecord($request->custom_domain, config('travel-sass.server_ip'), 'A');
+
                 /*
                  * Get zone id and nameservers from Cloudflare
                  * and save to agency
@@ -256,6 +273,9 @@ class AgencyController extends Controller
                 }
             }
 
+            /**
+             * Clear cache
+             */
             Cache::forget($agency->domain . '__default_navigation');
             Cache::forget($agency->domain . '__default_of_many_menu');
 
