@@ -33,7 +33,7 @@ class CheckoutController extends Controller
 
     public function index(Request $request)
     {
-        $agency = agency();
+        $agency = Agency::where('id', agency('id'))->first();
         $currency = $agency->currency;
 
         if (
