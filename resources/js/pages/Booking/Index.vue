@@ -91,7 +91,7 @@ function paginationData(pagination_param, page_no) {
         <Header />
         <main>
             <AsideMenu />
-            <section class="pl-[298px]">
+            <section class="pl-[282px]">
                 <div class="max-w-[1200px] p-8 bg-white mx-auto">
                     <div class="flex justify-between items-center mb-6">
                         <h1 class="text-3xl">Booking Reports</h1>

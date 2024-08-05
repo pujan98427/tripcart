@@ -115,7 +115,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
     <Layout>
     <Header />
     <AsideMenu />
-    <main class="pl-[298px] bg-white overflow-hidden">
+    <main class="pl-[282px] bg-white overflow-hidden">
         <section class="max-w-[1139px] p-8 bg-white mx-auto">
             <h2 class="text-3xl">Tour Info</h2>
             <div
