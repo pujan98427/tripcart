@@ -152,7 +152,7 @@ const getActivitiesData = async () => {
                     <figure>
 
                         <img
-                            :src="`/images/blocks/blog/blog-${index}.jpg`"
+                            :src="`/images/blocks/blog/blog-1.jpg`"
                             alt="activity fallback image"
                             class="w-[72px] h-[72px] rounded-2xl"
                         />
@@ -186,7 +186,7 @@ const getActivitiesData = async () => {
                             srcset=""
                         />
                         <img v-else
-                            :src="`/images/blocks/activities/activities-${index}.jpg`"
+                            :src="`/images/blocks/activities/activities-1.jpg`"
                             alt="activity fallback image"
                             class="w-[72px] h-[72px] rounded-2xl"
                         />

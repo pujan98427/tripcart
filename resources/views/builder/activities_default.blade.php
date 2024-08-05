@@ -34,14 +34,16 @@
                                 class=" absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
                                 srcset=""
                             />
-                        @else
-                            <img
-                                src="{{'/images/blocks/activities/activities-'.strval($index).'.jpg'}}"
-                                alt="activity fallback image"
-                                class="absolute top-0 left-0 rounded-[150px]"
-                            />
-                        @endif
-                    </a>
+
+                        </a>
+                    @else
+                    
+                    <img
+                    src="{{'/images/blocks/activities/activities-4.jpg'}}"
+                    alt="activity fallback image"
+                    class="absolute top-0 left-0 rounded-[150px]"
+                />
+                    @endif
                 </figure>
                 <div class="pt-6">
                     <h3 class="text-tc_xl act-title">

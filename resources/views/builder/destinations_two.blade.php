@@ -41,7 +41,7 @@
                 $url .= "/$destination_slug/";
             @endphp
             <div
-                class="relative group overflow-hidden max-h-[450px]   rounded-3xl ">
+                class="relative group overflow-hidden max-h-[450px]   rounded-3xl  {{in_array($index+1, $longImageIndex) ? 'lg:col-span-2' : ''}}">
 
                 <figure class=" w-full h-full thumbnail {{ $destination->defaultImage ? '' : 'rounded-3xl ' }}">
                     @if ($destination->defaultImage)
@@ -54,7 +54,7 @@
                         </a>
                     @else
                         <img
-                         src="{{'/images/blocks/destination-2/destination-'.strval($index).'.jpg'}}"
+                         src="{{'/images/blocks/destination-2/destination-'.strval($index%4).'.jpg'}}"
                         alt="destination fallback image"
                         class="rounded-lg"
                     />

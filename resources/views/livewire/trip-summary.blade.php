@@ -7,7 +7,9 @@
                         src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
                         height="100px" width="100px" alt="{{ $trip->defaultImage->image->title }}">
                 @else
-                <div class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] w-[120px] h-[120px]  fallback-avatar"></div>
+                <img class="rounded-2xl w-full h-full object-cover"
+                        src="/images/blocks/activities/activities-1.jpg"
+                        height="100px" width="100px" alt="fallback-img">
                 @endif
             </figure>
             <h3 class="flex-1 text-tc_sm">{{ $trip->name }}</h3>
