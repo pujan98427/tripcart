@@ -157,7 +157,7 @@ async function handleDateFilter(date, type) {
                                     :to="{ name: 'plans' }"
                                     class="text-primary-100 font-semibold underline-offset-4 mt-1 underline hover:underline-offset-[6px]"
                                 >
-                                    Upgrade your plan
+                                    subscribe to a plan
                                 </router-link>
                                 before the trial ends.
                             </p>
