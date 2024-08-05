@@ -961,8 +961,11 @@ const scrollAside = () => {
     </div>
 
 </template>
-<style lang="scss">
+<style lang='scss' scoped>
 @import "../../../scss/frontend.scss";
+</style>
+<style lang="scss">
+
 :root {
     --section-spacing: 40px 0 0 0;
 }

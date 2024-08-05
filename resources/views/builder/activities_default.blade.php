@@ -26,24 +26,22 @@
             <div
                 class="text-center basis-[196px] shrink-0">
                 <figure class="pt-[139%] relative act-thumbnail">
-                    @if ($activity->defaultImage)
-                        <a href="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}" aria-label="link">
+                    <a href="{{ '/' . $seoActivitySlug . '/' . $activity->slug }}" aria-label="link">
+                        @if ($activity->defaultImage)
                             <img
                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
                                 alt=""
                                 class=" absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
                                 srcset=""
                             />
-
-                        </a>
-                    @else
-                    
-                    <img
-                    src="{{'/images/blocks/activities/activities-'.strval($index).'.jpg'}}"
-                    alt="activity fallback image"
-                    class="absolute top-0 left-0 rounded-[150px]"
-                />
-                    @endif
+                        @else
+                            <img
+                                src="{{'/images/blocks/activities/activities-'.strval($index).'.jpg'}}"
+                                alt="activity fallback image"
+                                class="absolute top-0 left-0 rounded-[150px]"
+                            />
+                        @endif
+                    </a>
                 </figure>
                 <div class="pt-6">
                     <h3 class="text-tc_xl act-title">

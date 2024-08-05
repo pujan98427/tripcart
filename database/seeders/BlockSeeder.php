@@ -871,7 +871,7 @@ class BlockSeeder extends Seeder
                 )
             ],
             [
-                'name' => 'Call to action',
+                'name' => 'Call to Action',
                 'type' => 'content',
                 'identifier' => 'call_to_action',
                 'layout_settings'=>json_encode(
@@ -901,14 +901,14 @@ class BlockSeeder extends Seeder
                             "type"=>"text",
                             "name"=>"title",
                             "text" => "Title",
-                            "value" => "Embark on Your Next Adventure: Where Every Journey Begins!",
+                            "value" => "Use this Call to Action Section to Promote Tour or Drive Traffic to Important Page.",
                             "classes"=>'my-2',
                         ],
                         [
                             "type"=>"description",
                             "name"=>"description",
                             "text" => "Description",
-                            "value" => "Start your next adventure with Travel Engine – your ultimate travel companion. Let your wanderlust soar! Start exploring today and let unforgettable experiences await!",
+                            "value" => "You can change this section from Website Settings > Website Builder > Call to Action.",
                             "classes"=>'border-b my-4',
                         ],
                         [
@@ -971,14 +971,14 @@ class BlockSeeder extends Seeder
                             "type"=>"text",
                             "name"=>"title",
                             "text" => "Title",
-                            "value" => "Travelling With Our Thoughts",
+                            "value" => "Recent Articles",
                             "classes"=>'my-2',
                         ],
                         [
                             "type"=>"description",
                             "name"=>"description",
                             "text" => "Description",
-                            "value" => "Recent Articles",
+                            "value" => "You can change this section from Website Settings > Website Builder > Blog.",
                             "classes"=>'border-b my-4',
                         ],
                         [
@@ -1080,21 +1080,21 @@ class BlockSeeder extends Seeder
                             "type"=>"text",
                             "name"=>"title",
                             "text" => "Title",
-                            "value" => "Unleashing the Power of Your Wanderlust",
+                            "value" => "About Us",
                             "classes"=>'my-2',
                         ],
                         [
                             "type"=>"description",
                             "name"=>"description",
                             "text" => "Description",
-                            "value" => "Welcome to Travel Engine, where every journey is an exploration of passion, discovery, and the boundless beauty our world has to offer. Established with the vision of simplifying travel, we are not just a travel agency; we are your ultimate partner in crafting unforgettable experiences.",
+                            "value" => "You can change this section from Website Settings > Website Builder > About. Tell a story about your company here. Use this section to build trust by sharing your company background and expertise. It will humanize your business and differentiate it from competitors. It also provides essential information and boosts your customer engagement.",
                             "classes"=>'border-b my-4',
                         ],
                         [
                             "type"=>"text",
                             "name"=>"button_label",
                             "text" => "Button Label",
-                            "value" => "More About Us",
+                            "value" => "Learn More",
                             "classes"=>'my-2',
                         ],
                         [
@@ -1151,7 +1151,7 @@ class BlockSeeder extends Seeder
                 )
             ],
             [
-                'name' => 'Clients & Partners',
+                'name' => 'Partners and Associations',
                 'type' => 'content',
                 'identifier' => 'clients_and_partners',
                 'layout_settings'=>json_encode(

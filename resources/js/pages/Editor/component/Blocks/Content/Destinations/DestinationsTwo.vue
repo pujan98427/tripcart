@@ -260,9 +260,9 @@ const getDestinationsData = async () => {
                             <div
                                 class=" "
                             >
-                                <h3 class="text-white dest-title">
+                                <h3 class="text-white hover:text-[rgb(var(--primary-color-100)) dest-title">
                                     <a
-                                        class="hover:text-primary-100"
+                                        class="hover:text-[rgb(var(--primary-color-100))"
                                         href="javascript:void()"
                                     >Nepal</a
                                     >
@@ -308,9 +308,9 @@ const getDestinationsData = async () => {
                             <div
                                 class=" "
                             >
-                                <h3 class="text-white dest-title">
+                                <h3 class="text-white dest-title ">
                                     <a
-                                        class="hover:text-[rgb(var(--primary-color-100))"
+                                        class="hover:text-[rgb(var(--primary-color-100))]"
                                         href="javascript:void()"
                                     >{{ destination.name }}</a
                                     >
@@ -345,7 +345,4 @@ const getDestinationsData = async () => {
     </div>
     <!--    </section>-->
 </template>
-<style lang="scss" scoped >
-
-</style>
 

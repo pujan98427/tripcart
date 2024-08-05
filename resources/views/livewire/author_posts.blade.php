@@ -126,26 +126,26 @@
             >
                 @foreach ($posts as $post)
                     <div>
-                        <figure class='max-h-[284px] overflow-hidden'>
-                            @if ($post->featured_image)
-                                <a
+                        <figure class='aspect-[4/3] overflow-hidden'>
+                            <a
                                     href="{{ route("page.show", ["slug" => $post->slug]) }}/"
-                                >
+                            >
+                                @if ($post->featured_image)
                                     <img
                                         src="{{ $post->featured_image }}"
                                         width="100%"
-                                        class="rounded-t-2xl"
+                                        class="rounded-t-2xl w-full h-full object-cover"
                                         alt=""
                                         srcset=""
                                     />
-                                </a>
-                            @else
-                            <img
-                            src="/images/blocks/destination/destination-0.jpg"
-                            alt="destination fallback image"
-                            class="rounded-lg"
-                        />
-                            @endif
+                                @else
+                                    <img
+                                        src="/images/blocks/destination/destination-0.jpg"
+                                        alt="destination fallback image"
+                                        class="rounded-lg w-full h-full object-cover"
+                                    />
+                                @endif
+                            </a>
                         </figure>
                         <div
                             class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl"

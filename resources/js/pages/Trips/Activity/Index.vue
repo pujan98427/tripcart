@@ -423,7 +423,7 @@ const saveNote = (note) => {
                                             Tours
                                         </th>
                                         <th
-                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
                                         >
                                             Actions
                                         </th>
@@ -543,7 +543,7 @@ const saveNote = (note) => {
                                                 }}
                                             </td>
                                             <td
-                                                class="px-6 py-4 whitespace-nowrap"
+                                                class="px-6 py-4 whitespace-nowrap text-center"
                                             >
                                                 <span class="space-x-4">
                                                     <a

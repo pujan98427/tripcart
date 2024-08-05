@@ -118,7 +118,8 @@ class AgencyController extends Controller
         ];
         $agency->website_info = json_encode($websiteInfo);
         $agency->save();
-
+        $cache_key = clientDomainKey();
+        Cache::forget("agency_".$cache_key);
         return ApiResponse::created('Website info saved successfully');
     }
     public function storeAgencyAddress(Request $request)
@@ -141,6 +142,8 @@ class AgencyController extends Controller
         $agency->is_configured = true;
         $agency->save();
 
+        $cache_key = clientDomainKey();
+        Cache::forget("agency_".$cache_key);
         return ApiResponse::created('Agency address saved successfully');
     }
 
