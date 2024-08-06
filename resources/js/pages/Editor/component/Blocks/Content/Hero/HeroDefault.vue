@@ -133,12 +133,12 @@ const overlayComputed = computed(() => {
     >
         
         <div class="relative overflow-hidden">
-            <div class="absolute inset-0">
+            <div class="absolute inset-0 ">
                 <template v-if="props.layout_settings[0].value == 'video'">
                     <div
                         v-if="props.layout_settings[0].options['video'].value"
                         v-html="autoplayVideo"
-                        class="h-full w-full object-cover object-center hero-video-wrapper"
+                        class="aspect-[16/9] object-cover object-center hero-video-wrapper"
                     ></div>
                 
                     <img
@@ -182,7 +182,8 @@ const overlayComputed = computed(() => {
                 :style="(props.layout_settings[0].value=='image' || props.layout_settings[0].value=='video') ? overlayComputed : '' "
             >
                 <div
-                    class="relative container-1320 mx-auto py-[100px] md:pt-[170px] md:pb-[276px]"
+                    class="relative container-1320 mx-auto py-[100px] md:pt-[170px] "
+                    :class="(props.layout_settings[0].value == 'video') ? 'md:pb-[220px]' : 'md:pb-[276px]'"
                 >
                     <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                     <div class="relative max-w-[634px] hero-alignment" style="">
