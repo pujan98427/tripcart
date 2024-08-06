@@ -122,7 +122,7 @@ class PostController extends Controller
     public function deleteSelectedPosts(Request $request): void
     {
         $agency = userAgency();
-        Post::where('agency_id', userAgency('id'))->whereIn('slug', $request->post_slugs)->delete();
+        Post::where('agency_id', $agency->id)->whereIn('slug', $request->post_slugs)->delete();
         Cache::forget("posts_list_" . $agency->id);
         foreach ($request->post_slugs as $post_slug) {
             Cache::forget($post_slug);
