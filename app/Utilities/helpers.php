@@ -436,12 +436,3 @@ if (!function_exists('nextBill')) {
         ];
     }
 }
-
-if(!function_exists('forgetAgencyCache')){
-    function forgetAgencyCache(){
-        $cache_key = clientDomainKey();
-        if (Cache::has("agency_" . $cache_key)) {
-            $agency = Cache::forget("agency_" . $cache_key);
-        }
-    }
-}
