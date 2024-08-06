@@ -37,7 +37,7 @@
                         <figure class="">
                             <img
                                 class="ml-auto"
-                                src="{{ asset('images/travelLogo.svg') }}"
+                                src="{{ asset('images/fav-icon.svg') }}"
                                 alt=""
                             />
                         </figure>

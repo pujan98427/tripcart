@@ -72,7 +72,7 @@ function onImgLoad(index) {
                             <div class="flex items-center justify-between px-6">
                                 <div class="text-xl inline-flex gap-2">
                                     <img
-                                        :src="'/images/travelLogo.svg'"
+                                        :src="'/images/fav-icon.svg'"
                                         alt=""
                                     />
                                     <h3>Template Library</h3>

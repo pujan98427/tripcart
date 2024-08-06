@@ -1,7 +1,6 @@
 @extends('layouts.master')
-
-@section('title')
-    404 
+@section('meta')
+    @include('frontend.partials.meta-headers', ['section_title' => '404'])
 @endsection
 
 @section('content')

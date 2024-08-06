@@ -11,12 +11,9 @@
             --section-spacing: 96px 0 0 0;
         }
     }
-
-
 </style>
-
-@section('title')
-    Blogs
+@section('meta')
+    @include('frontend.partials.meta-headers', ['section_title' => 'Blogs'])
 @endsection
 @section('content')
 @livewire('header', ['navigations' => $navigations])
