@@ -116,7 +116,7 @@ function paginationData(pagination_param, page_no) {
                                     >
                                         <span
                                             class="align-middle inline-flex items-center gap-1"
-                                        >Booking ID
+                                        > ID
 
                                          
                                         </span>
