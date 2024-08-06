@@ -236,7 +236,7 @@
             >
                 @foreach ($related_posts as $post)
                     <div class="md:max-w-[420px] w-full ">
-                        <figure class="max-h-[284px] overflow-hidden post-thumbnail">
+                        <figure class="aspect-[4/3] overflow-hidden post-thumbnail">
                             <a
                                 href="{{ route("page.show", ["slug" => $post->slug]) }}/"
                             >
@@ -244,16 +244,16 @@
                                     <img
                                         src="{{ $post->featured_image }}"
                                         width="100%"
-                                        class="rounded-t-2xl"
+                                        class="rounded-t-2xl w-full h-full object-cover"
                                         alt=""
                                         srcset=""
                                     />
                                 @else
-                                <img 
-                                src="/images/blocks/blog/blog-2.jpg"
-                                alt="blog fallback image"
-                                class="rounded-t-2xl fallback-img "
-                            />
+                                    <img
+                                    src="/images/blocks/blog/blog-2.jpg"
+                                    alt="blog fallback image"
+                                    class="rounded-t-2xl fallback-img w-full h-full object-cover"
+                                    />
                                 @endif
                             </a>
                         </figure>

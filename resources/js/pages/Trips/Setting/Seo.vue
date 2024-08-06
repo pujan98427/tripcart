@@ -2,6 +2,7 @@
 import { computed, onMounted, ref, watch } from "vue";
 import { createToaster } from "@/toast";
 import Header from "@/components/Header.vue";
+import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
@@ -169,359 +170,361 @@ const finalUrl = computed<string>(() => {
 </script>
 
 <template>
-    <Header />
-    <AsideMenu />
-    <main class="pl-[282px] bg-white min-h-full overflow-hidden">
-        <section class="max-w-[1139px] p-8 bg-white mx-auto">
-            <div class="" v-if="loading">
-                <TableLoader />
-            </div>
-            <div class="text-left" v-if="isSeoDataFetched">
-                <h2 class="text-3xl text-base-90">SEO</h2>
-                <div
-                    class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
-                ></div>
-                <h3 class="text-base-90">Permalink</h3>
-                <p class="text-base-70 text-sm mt-2">
-                    Customize the unique URL structure for your listings.
-                </p>
-                <form @submit.prevent="updateSeo" class="space-y-6 mt-8">
-                    <!--                            Permalink   -->
-                    <div class="space-y-6">
-                        <!-- field  -->
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
-                            <div
-                                class="basis-[248px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    for="trip"
-                                    class="text-sm font-semibold text-base-100"
-                                >
-                                    Tour</label
-                                >
-                            </div>
-                            <div class="flex-1 flex items-center gap-1.5">
-                                <div class="flex items-center flex-1">
-                                    <Input
-                                        type="url"
-                                        class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                        :value="`${finalUrl}/`"
-                                        readonly
-                                    />
-                                    <Input
-                                        type="text"
-                                        placeholder="permalink of trip"
-                                        :value="`${seoData.trip}/`"
-                                        @change="
-                                            updateSeoTrip(
-                                                'trip',
-                                                $event.target.value,
-                                            )
-                                        "
-                                        class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
-                                    />
-                                </div>
-
-                                <a
-                                    class="text-base-50 hover:text-primary-100"
-                                    :href="`${finalUrl}/${seoData.trip ?? ''}/`"
-                                    target="_blank"
-                                >
-                                    <PreviewSvg />
-                                </a>
-
-                                <ValidationError
-                                    :errors="validationErrors.trip"
-                                />
-                            </div>
-                        </div>
-                        <!-- field  -->
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
-                            <div
-                                class="basis-[248px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    for="destination"
-                                    class="text-sm font-semibold text-base-100"
-                                >
-                                    Destination</label
-                                >
-                            </div>
-
-                            <div class="flex-1 flex items-center gap-1.5">
-                                <div class="flex items-center flex-1">
-                                    <Input
-                                        type="url"
-                                        class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                        :value="`${finalUrl}/`"
-                                        readonly
-                                    />
-                                    <Input
-                                        type="text"
-                                        placeholder="permalink of trip"
-                                        :value="`${seoData.destination}/`"
-                                        @change="
-                                            updateSeoTrip(
-                                                'destination',
-                                                $event.target.value,
-                                            )
-                                        "
-                                        class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
-                                    />
-                                </div>
-
-                                <a
-                                    class="text-base-50 hover:text-primary-100"
-                                    :href="`${finalUrl}/${
-                                        seoData.destination ?? ''
-                                    }/`"
-                                    target="_blank"
-                                >
-                                    <PreviewSvg />
-                                </a>
-
-                                <ValidationError
-                                    :errors="validationErrors.trip"
-                                />
-                            </div>
-                        </div>
-                        <!-- field  -->
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
-                            <div
-                                class="basis-[248px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    for="activity"
-                                    class="text-sm font-semibold text-base-100"
-                                >
-                                    Activities</label
-                                >
-                            </div>
-
-                            <div class="flex-1 flex items-center gap-1.5">
-                                <div class="flex items-center flex-1">
-                                    <Input
-                                        type="url"
-                                        class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                        :value="`${finalUrl}/`"
-                                        readonly
-                                    />
-                                    <Input
-                                        type="text"
-                                        placeholder="permalink of trip"
-                                        :value="`${seoData.activity}/`"
-                                        @change="
-                                            updateSeoTrip(
-                                                'activity',
-                                                $event.target.value,
-                                            )
-                                        "
-                                        class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
-                                    />
-                                </div>
-
-                                <a
-                                    class="text-base-50 hover:text-primary-100"
-                                    :href="`${finalUrl}/${
-                                        seoData.activity ?? ''
-                                    }/`"
-                                    target="_blank"
-                                >
-                                    <PreviewSvg />
-                                </a>
-
-                                <ValidationError
-                                    :errors="validationErrors.destination"
-                                />
-                            </div>
-                        </div>
-
-                        <!--Post-->
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
-                            <div
-                                class="basis-[248px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    for="post_category"
-                                    class="text-sm font-semibold text-base-100"
-                                >
-                                    Blog Listing Page</label
-                                >
-                            </div>
-
-                            <div class="flex-1 flex items-center gap-1.5">
-                                <div class="flex items-center flex-1">
-                                    <Input
-                                        type="url"
-                                        class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                        :value="`${finalUrl}/`"
-                                        readonly
-                                    />
-                                    <Input
-                                        type="text"
-                                        placeholder="permalink of trip"
-                                        :value="`${seoData.post}/`"
-                                        @change="
-                                            updateSeoTrip(
-                                                'post',
-                                                $event.target.value,
-                                            )
-                                        "
-                                        class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
-                                    />
-                                </div>
-
-                                <a
-                                    class="text-base-50 hover:text-primary-100"
-                                    :href="`${finalUrl}/${seoData.post ?? ''}/`"
-                                    target="_blank"
-                                >
-                                    <PreviewSvg />
-                                </a>
-
-                                <ValidationError
-                                    :errors="validationErrors.post"
-                                />
-                            </div>
-                        </div>
-                        <!-- post category  -->
-                        <div class="flex flex-col tablet-md:flex-row gap-4">
-                            <div
-                                class="basis-[248px] inline-flex items-center gap-1.5"
-                            >
-                                <label
-                                    for="post_category"
-                                    class="text-sm font-semibold text-base-100"
-                                >
-                                    Post Category</label
-                                >
-                            </div>
-
-                            <div class="flex-1 flex items-center gap-1.5">
-                                <div class="flex items-center flex-1">
-                                    <Input
-                                        type="url"
-                                        class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                        :value="`${finalUrl}/`"
-                                        readonly
-                                    />
-                                    <Input
-                                        type="text"
-                                        placeholder="permalink of trip"
-                                        :value="`${seoData.post_category}/`"
-                                        @change="
-                                            updateSeoTrip(
-                                                'post_category',
-                                                $event.target.value,
-                                            )
-                                        "
-                                        class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0] mr-6"
-                                    />
-                                </div>
-
-                                <ValidationError
-                                    :errors="validationErrors.post_category"
-                                />
-                            </div>
-                        </div>
-                    </div>
-
-                    <div class="border-t border-base-20 my-6"></div>
-                    <div class="">
-                        <h3 class="text-base-90">Breadcrumb Settings</h3>
-                        <p
-                            class="text-base-70 text-sm mt-2 leading-[2] max-w-[889px]"
-                        >
-                            Enable clear navigation paths for users by setting
-                            up and customizing breadcrumb trails, enhancing user
-                            experience and site accessibility across your travel
-                            agency website.
-                        </p>
-
-                        <div class="space-y-6 mt-6">
-                            <!--    field -->
+    <Layout>
+        <Header />
+        <AsideMenu />
+        <main class="pl-[282px] bg-white min-h-full overflow-hidden">
+            <section class="max-w-[1139px] p-8 bg-white mx-auto">
+                <div class="" v-if="loading">
+                    <TableLoader />
+                </div>
+                <div class="text-left" v-if="isSeoDataFetched">
+                    <h2 class="text-3xl text-base-90">SEO</h2>
+                    <div
+                        class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
+                    ></div>
+                    <h3 class="text-base-90">Permalink</h3>
+                    <p class="text-base-70 text-sm mt-2">
+                        Customize the unique URL structure for your listings.
+                    </p>
+                    <form @submit.prevent="updateSeo" class="space-y-6 mt-8">
+                        <!--                            Permalink   -->
+                        <div class="space-y-6">
+                            <!-- field  -->
                             <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
                                     class="basis-[248px] inline-flex items-center gap-1.5"
                                 >
                                     <label
-                                        for="enable_breadcrumb"
+                                        for="trip"
                                         class="text-sm font-semibold text-base-100"
                                     >
-                                        Enable Breadcrumb</label
+                                        Tour</label
                                     >
                                 </div>
-                                <div class="flex-1">
-                                    <SwitchToggle
-                                        v-model="seoData.is_breadcrumb_enabled"
+                                <div class="flex-1 flex items-center gap-1.5">
+                                    <div class="flex items-center flex-1">
+                                        <Input
+                                            type="url"
+                                            class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                            :value="`${finalUrl}/`"
+                                            readonly
+                                        />
+                                        <Input
+                                            type="text"
+                                            placeholder="permalink of trip"
+                                            :value="`${seoData.trip}/`"
+                                            @change="
+                                                updateSeoTrip(
+                                                    'trip',
+                                                    $event.target.value,
+                                                )
+                                            "
+                                            class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
+                                        />
+                                    </div>
+
+                                    <a
+                                        class="text-base-50 hover:text-primary-100"
+                                        :href="`${finalUrl}/${seoData.trip ?? ''}/`"
+                                        target="_blank"
+                                    >
+                                        <PreviewSvg />
+                                    </a>
+
+                                    <ValidationError
+                                        :errors="validationErrors.trip"
                                     />
                                 </div>
                             </div>
-                            <!--    field -->
-                            <div
-                                class="flex flex-col tablet-md:flex-row gap-4"
-                                v-if="seoData.is_breadcrumb_enabled"
-                            >
+                            <!-- field  -->
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
                                     class="basis-[248px] inline-flex items-center gap-1.5"
                                 >
                                     <label
-                                        for="enable_breadcrumb"
+                                        for="destination"
                                         class="text-sm font-semibold text-base-100"
                                     >
-                                        Separator</label
+                                        Destination</label
                                     >
                                 </div>
-                                <div class="flex content-between gap-4 mt-4">
-                                    <RadioHiddenToggle
-                                        v-model="seoData.breadcrumb_separator"
-                                        value="chevron_right"
-                                        name="breadcrumb_separator"
+
+                                <div class="flex-1 flex items-center gap-1.5">
+                                    <div class="flex items-center flex-1">
+                                        <Input
+                                            type="url"
+                                            class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                            :value="`${finalUrl}/`"
+                                            readonly
+                                        />
+                                        <Input
+                                            type="text"
+                                            placeholder="permalink of trip"
+                                            :value="`${seoData.destination}/`"
+                                            @change="
+                                                updateSeoTrip(
+                                                    'destination',
+                                                    $event.target.value,
+                                                )
+                                            "
+                                            class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
+                                        />
+                                    </div>
+
+                                    <a
+                                        class="text-base-50 hover:text-primary-100"
+                                        :href="`${finalUrl}/${
+                                            seoData.destination ?? ''
+                                        }/`"
+                                        target="_blank"
                                     >
-                                        <ChevronRightSvg />
-                                    </RadioHiddenToggle>
-                                    <RadioHiddenToggle
-                                        v-model="seoData.breadcrumb_separator"
-                                        value="slash_divider"
-                                        name="breadcrumb_separator2"
-                                    >
-                                        <SlashDividerSvg />
-                                    </RadioHiddenToggle>
+                                        <PreviewSvg />
+                                    </a>
+
+                                    <ValidationError
+                                        :errors="validationErrors.trip"
+                                    />
                                 </div>
                             </div>
-                            <!--    field -->
-                            <div
-                                class="flex flex-col tablet-md:flex-row gap-4"
-                                v-if="seoData.is_breadcrumb_enabled"
-                            >
+                            <!-- field  -->
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
                                 <div
                                     class="basis-[248px] inline-flex items-center gap-1.5"
                                 >
                                     <label
-                                        for="enable_breadcrumb"
+                                        for="activity"
                                         class="text-sm font-semibold text-base-100"
                                     >
-                                        Homepage Settings</label
+                                        Activities</label
                                     >
                                 </div>
-                                <div class="flex-1">
-                                    <Input
-                                        type="text"
-                                        placeholder="Home"
-                                        class="w-full max-w-[262px] w-full flex-1"
-                                        v-model="seoData.homepage_label"
+
+                                <div class="flex-1 flex items-center gap-1.5">
+                                    <div class="flex items-center flex-1">
+                                        <Input
+                                            type="url"
+                                            class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                            :value="`${finalUrl}/`"
+                                            readonly
+                                        />
+                                        <Input
+                                            type="text"
+                                            placeholder="permalink of trip"
+                                            :value="`${seoData.activity}/`"
+                                            @change="
+                                                updateSeoTrip(
+                                                    'activity',
+                                                    $event.target.value,
+                                                )
+                                            "
+                                            class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
+                                        />
+                                    </div>
+
+                                    <a
+                                        class="text-base-50 hover:text-primary-100"
+                                        :href="`${finalUrl}/${
+                                            seoData.activity ?? ''
+                                        }/`"
+                                        target="_blank"
+                                    >
+                                        <PreviewSvg />
+                                    </a>
+
+                                    <ValidationError
+                                        :errors="validationErrors.destination"
+                                    />
+                                </div>
+                            </div>
+
+                            <!--Post-->
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                                <div
+                                    class="basis-[248px] inline-flex items-center gap-1.5"
+                                >
+                                    <label
+                                        for="post_category"
+                                        class="text-sm font-semibold text-base-100"
+                                    >
+                                        Blog Listing Page</label
+                                    >
+                                </div>
+
+                                <div class="flex-1 flex items-center gap-1.5">
+                                    <div class="flex items-center flex-1">
+                                        <Input
+                                            type="url"
+                                            class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                            :value="`${finalUrl}/`"
+                                            readonly
+                                        />
+                                        <Input
+                                            type="text"
+                                            placeholder="permalink of trip"
+                                            :value="`${seoData.post}/`"
+                                            @change="
+                                                updateSeoTrip(
+                                                    'post',
+                                                    $event.target.value,
+                                                )
+                                            "
+                                            class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
+                                        />
+                                    </div>
+
+                                    <a
+                                        class="text-base-50 hover:text-primary-100"
+                                        :href="`${finalUrl}/${seoData.post ?? ''}/`"
+                                        target="_blank"
+                                    >
+                                        <PreviewSvg />
+                                    </a>
+
+                                    <ValidationError
+                                        :errors="validationErrors.post"
+                                    />
+                                </div>
+                            </div>
+                            <!-- post category  -->
+                            <div class="flex flex-col tablet-md:flex-row gap-4">
+                                <div
+                                    class="basis-[248px] inline-flex items-center gap-1.5"
+                                >
+                                    <label
+                                        for="post_category"
+                                        class="text-sm font-semibold text-base-100"
+                                    >
+                                        Post Category</label
+                                    >
+                                </div>
+
+                                <div class="flex-1 flex items-center gap-1.5">
+                                    <div class="flex items-center flex-1">
+                                        <Input
+                                            type="url"
+                                            class="w-1/2 max-w-[262px] text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
+                                            :value="`${finalUrl}/`"
+                                            readonly
+                                        />
+                                        <Input
+                                            type="text"
+                                            placeholder="permalink of trip"
+                                            :value="`${seoData.post_category}/`"
+                                            @change="
+                                                updateSeoTrip(
+                                                    'post_category',
+                                                    $event.target.value,
+                                                )
+                                            "
+                                            class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0] mr-6"
+                                        />
+                                    </div>
+
+                                    <ValidationError
+                                        :errors="validationErrors.post_category"
                                     />
                                 </div>
                             </div>
                         </div>
-                    </div>
-                    <div class="border-t border-base-20 pb-2"></div>
 
-                    <Button type="submit" classes="py-[11px] px-6 ">
-                        Save
-                    </Button>
-                </form>
-            </div>
-        </section>
-    </main>
+                        <div class="border-t border-base-20 my-6"></div>
+                        <div class="">
+                            <h3 class="text-base-90">Breadcrumb Settings</h3>
+                            <p
+                                class="text-base-70 text-sm mt-2 leading-[2] max-w-[889px]"
+                            >
+                                Enable clear navigation paths for users by setting
+                                up and customizing breadcrumb trails, enhancing user
+                                experience and site accessibility across your travel
+                                agency website.
+                            </p>
+
+                            <div class="space-y-6 mt-6">
+                                <!--    field -->
+                                <div class="flex flex-col tablet-md:flex-row gap-4">
+                                    <div
+                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="enable_breadcrumb"
+                                            class="text-sm font-semibold text-base-100"
+                                        >
+                                            Enable Breadcrumb</label
+                                        >
+                                    </div>
+                                    <div class="flex-1">
+                                        <SwitchToggle
+                                            v-model="seoData.is_breadcrumb_enabled"
+                                        />
+                                    </div>
+                                </div>
+                                <!--    field -->
+                                <div
+                                    class="flex flex-col tablet-md:flex-row gap-4"
+                                    v-if="seoData.is_breadcrumb_enabled"
+                                >
+                                    <div
+                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="enable_breadcrumb"
+                                            class="text-sm font-semibold text-base-100"
+                                        >
+                                            Separator</label
+                                        >
+                                    </div>
+                                    <div class="flex content-between gap-4 mt-4">
+                                        <RadioHiddenToggle
+                                            v-model="seoData.breadcrumb_separator"
+                                            value="chevron_right"
+                                            name="breadcrumb_separator"
+                                        >
+                                            <ChevronRightSvg />
+                                        </RadioHiddenToggle>
+                                        <RadioHiddenToggle
+                                            v-model="seoData.breadcrumb_separator"
+                                            value="slash_divider"
+                                            name="breadcrumb_separator2"
+                                        >
+                                            <SlashDividerSvg />
+                                        </RadioHiddenToggle>
+                                    </div>
+                                </div>
+                                <!--    field -->
+                                <div
+                                    class="flex flex-col tablet-md:flex-row gap-4"
+                                    v-if="seoData.is_breadcrumb_enabled"
+                                >
+                                    <div
+                                        class="basis-[248px] inline-flex items-center gap-1.5"
+                                    >
+                                        <label
+                                            for="enable_breadcrumb"
+                                            class="text-sm font-semibold text-base-100"
+                                        >
+                                            Homepage Settings</label
+                                        >
+                                    </div>
+                                    <div class="flex-1">
+                                        <Input
+                                            type="text"
+                                            placeholder="Home"
+                                            class="w-full max-w-[262px] w-full flex-1"
+                                            v-model="seoData.homepage_label"
+                                        />
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="border-t border-base-20 pb-2"></div>
+
+                        <Button type="submit" classes="py-[11px] px-6 ">
+                            Save
+                        </Button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </Layout>
 </template>

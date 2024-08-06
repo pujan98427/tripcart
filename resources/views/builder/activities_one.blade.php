@@ -26,24 +26,22 @@
             <div
                 class="border border-base-30 rounded-[32px] p-6 shadow-[0_0_0_0px_#00000000] hover:shadow-[16px_32px_40px_0px_#00000014] transition-all duration-300 ease-in-out">
                 <figure class="act-thumbnail">
-                    @if ($activity->defaultImage)
-                    <a href="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}" aria-label="link">
+                    <a href="{{ '/' . $seoActivitySlug . '/' . $activity->slug }}" aria-label="link">
+                        @if ($activity->defaultImage)
+                            <img
+                                src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
+                                alt=""
+                                class="rounded-2xl object-cover w-[72px] h-[72px]"
+                                srcset=""
+                            />
+                        @else
                         <img
-                            src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
-                            alt=""
-                            class="rounded-2xl object-cover w-[72px] h-[72px]"
-                            srcset=""
+                            src="{{'/images/blocks/activities/activities-1.jpg'}}"
+                            alt="activity fallback image"
+                            class="w-[72px] h-[72px] rounded-2xl "
                         />
-
-                    </a>
-                    @else
-                    {{-- <div   class="rounded-2xl bg-[rgba(var(--primary-color-100),0.2)] w-[72px] h-[72px] object-cover fallback-img "></div> --}}
-                        <img
-                        src="{{'/images/blocks/activities/activities-'.strval($index).'.jpg'}}"
-                        alt="activity fallback image"
-                        class="w-[72px] h-[72px] rounded-2xl "
-                    />
                     @endif
+                </a>
                 </figure>
                 <div class="pt-6">
                     <h3 class="text-tc_lg act-title">

@@ -2,6 +2,7 @@
 import { ref, onMounted, computed } from "vue";
 import ListLoader from "@/components/ListLoader.vue";
 import Header from "./Header.vue";
+import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "./AsideMenu.vue";
 import Field from "./Field.vue";
 import Settings from "./Settings.vue";
@@ -47,29 +48,31 @@ function toggleProfileControl() {
 </script>
 
 <template>
-    <Header />
-    <div
-        class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"
-    ></div>
-    <aside
-        class="w-[271px] fixed top-0 bg-primary-10 bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
-    >
-        <div class="pt-[104px] h-screen overflow-y-auto small-scroll">
-            <AsideMenu
-                :active="currentSection"
-                @click="selectedMenu"
-                @toggle-control="toggleProfileControl"
-            />
-        </div>
-    </aside>
-    <main class="pl-[271px]">
-        <section class="max-w-[1139px] p-8 bg-white  mx-auto">
-            <div v-if="customizeField" class="transition-all duration-100">
-                <ListLoader v-if="loading" />
-                <transition name="slide-anim">
-                    <component :is="customizeField" />
-                </transition>
+    <Layout>
+        <Header />
+        <div
+            class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"
+        ></div>
+        <aside
+            class="w-[271px] fixed top-0 bg-primary-10 bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
+        >
+            <div class="pt-[104px] h-screen overflow-y-auto small-scroll">
+                <AsideMenu
+                    :active="currentSection"
+                    @click="selectedMenu"
+                    @toggle-control="toggleProfileControl"
+                />
             </div>
-        </section>
-    </main>
+        </aside>
+        <main class="pl-[271px]">
+            <section class="max-w-[1139px] p-8 bg-white  mx-auto">
+                <div v-if="customizeField" class="transition-all duration-100">
+                    <ListLoader v-if="loading" />
+                    <transition name="slide-anim">
+                        <component :is="customizeField" />
+                    </transition>
+                </div>
+            </section>
+        </main> 
+    </Layout>
 </template>

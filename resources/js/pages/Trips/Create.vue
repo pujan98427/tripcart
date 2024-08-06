@@ -129,8 +129,8 @@ onMounted(() => {
                 </div>
             </aside>
            
-            <section class="pl-[298px]">
-                <div class="max-w-[1139px] p-8 bg-white ml-auto 2xl:mx-auto">
+            <section class="pl-[282px]">
+                <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <div
                         v-if="customizeField"
                         class="transition-all duration-100"

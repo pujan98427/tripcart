@@ -8,7 +8,7 @@
 @if($title)
     <h2 class="text-tc_4xl mb-4 overview-title">{{ $title }}</h2>
 @endif
-<div class="container-1320 mx-auto grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-x-[22px]  mt-8 ">
+<div class=" grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-x-[22px]  mt-8 ">
     @foreach ($trips as $trip)
         <div
             class="bg-white border border-base-30 rounded-3xl transition-all ease-in-out">
@@ -51,6 +51,7 @@
                         :seoDestinationSlug="$seoDestinationSlug"
                         :tripId="$trip->id"
                         :showMore="false"
+                        :class="'text-tc_sm'"
                         :key="'destinations-' . $trip->destinations" />
                 </div>
                 <h3 class="text-tc_2xl mt-2 tour-title">
@@ -118,7 +119,7 @@
                                         </svg>
                                     </span>
                                     {{ $trip->defaultPrice->max_pax }}
-                                    {{ $trip->defaultPrice->max_pax > 0 ? 'Peoples' : 'Person' }}</span
+                                    {{ $trip->defaultPrice->max_pax > 0 ? 'People' : 'Person' }}</span
                                 >
                             </li>
                         @endif

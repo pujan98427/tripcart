@@ -34,6 +34,7 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Password;
 use App\Http\Controllers\Controller;
+use App\Models\GatewayMethodConset;
 use App\Models\SequenceEntry;
 use App\Notifications\PasswordResetRequestNotification;
 use Illuminate\Support\Facades\Validator;
@@ -144,6 +145,7 @@ class AuthController extends Controller
         $authUser = auth()->user();
         $agency = $authUser->agency;
 
+
         if ($authUser->getUserType() != UserType::TRAVELADMIN->value) {
             return ApiResponse::error([], 'Unauthorized Action.', 403);
         }
@@ -151,23 +153,25 @@ class AuthController extends Controller
         try {
             if (strtolower($request->security_key) === strtolower($agency->title)) {
                 /*
-             * Delete agency and oAuth provider
-             */
-                $agency->delete();
-
-                /*
              * Send agency site deleted email to admin
              */
                 $feedBackUrl = config('travel-sass.feedback_url');
                 $admin = User::find($agency->user_id);
                 $admin->notify(new AgencyDeletedNotification($feedBackUrl));
 
+                $gateways = GatewayMethodConset::where('agency_id', $agency->id)->delete();
+
                 /*
             * Delete user
             */
                 User::where('agency_id', $agency->id)->delete();
-                $request->session()->flush();
 
+                /*
+             * Delete agency and oAuth provider
+             */
+                $agency->delete();
+
+                $request->session()->flush();
                 DB::commit();
                 return ApiResponse::success([], 'Account deleted successfully.', 200);
             }

@@ -221,23 +221,23 @@ if (!function_exists('clientDomainKey')) {
 if (!function_exists('authUserDomainKey')) {
     function authUserDomainKey()
     {
-        if(auth()->check() && !isDevEnv() && $user = auth()->user()){
-            if(Cache::has("domain_key_".$user->id)){
-                return Cache::get("domain_key_".$user->id);
+        if (auth()->check() && !isDevEnv() && $user = auth()->user()) {
+            if (Cache::has("domain_key_" . $user->id)) {
+                return Cache::get("domain_key_" . $user->id);
             }
             $agency = Agency::select('has_custom_domain', 'domain', 'custom_domain')->find($user->agency_id);
             if (!$agency) {
                 return "domain_key_$user->id";
             }
             $domain = "";
-            if ((int)$agency->has_custom_domain==0) {
-                $domain = trim($agency->domain.".".env('HOSTING_DOMAIN_URL'));
-            }else{
+            if ((int)$agency->has_custom_domain == 0) {
+                $domain = trim($agency->domain . "." . env('HOSTING_DOMAIN_URL'));
+            } else {
                 $protocols = array("http://", "https://");
                 $domain = trim(str_replace($protocols, "", $agency->custom_domain));
             }
             $key = str_replace([":", "."], "-", $domain);
-            Cache::put("domain_key_".$user->id, $key);
+            Cache::put("domain_key_" . $user->id, $key);
             return $key;
         }
         return clientDomainKey();
@@ -279,15 +279,15 @@ if (!function_exists('agency')) {
         if (!app()->runningInConsole()) {
             $cache_key = clientDomainKey();
             $agency = [];
-            if(Cache::has("agency_".$cache_key)){
-                $agency = Cache::get("agency_".$cache_key);
-            }else{
+            if (Cache::has("agency_" . $cache_key)) {
+                $agency = Cache::get("agency_" . $cache_key);
+            } else {
                 if (isDevEnv()) {
                     $agency = Agency::with('countryDetails')->first();
                 } else {
                     $agency = Agency::with('countryDetails')->filterByDomain()->first();
                 }
-                Cache::put("agency_".$cache_key, $agency);
+                Cache::put("agency_" . $cache_key, $agency);
             }
             if (!$agency) {
                 return null;
@@ -319,14 +319,14 @@ if (!function_exists('userAgency')) {
             }
             $cache_key = authUserDomainKey();
             $agency = [];
-            if(Cache::has("agency_".$cache_key)){
-                $agency = Cache::get("agency_".$cache_key);
-            }else{
-                $agency = Agency::find(auth()->user()->agency_id);
-                if($agency && optional($agency)->is_configured){
-                    Cache::put("agency_".$cache_key, $agency);
-                }
-            }
+            // if(Cache::has("agency_".$cache_key)){
+            //     $agency = Cache::get("agency_".$cache_key);
+            // }else{
+            $agency = Agency::find(auth()->user()->agency_id);
+            //     if($agency && optional($agency)->is_configured){
+            //         Cache::put("agency_".$cache_key, $agency);
+            //     }
+            // }
             if (!$agency) {
                 return null;
             }

@@ -20,20 +20,21 @@
             <div class="">
                 <div class=" ">
                     <figure class="relative blog-thumbnail">
-                        @if ($posts->first()->featured_image)
-                            <img
-                                src="{{ $posts->first()->featured_image }}"
-                                class="rounded-t-2xl "
-                                alt="{{ $posts->first()->title }}"
-                            />
-                        @else
-                         
-                            <img 
-                            src="{{'/images/blocks/blog/blog-l-3.jpg'}}"
-                            alt="blog fallback image"
-                            class="rounded-2xl fallback-img "
-                        />
-                        @endif
+                        <a  href="{{ route("page.show", ["slug" => $posts->first()->slug]) }}/" aria-label="link">
+                            @if ($posts->first()->featured_image)
+                                <img
+                                    src="{{ $posts->first()->featured_image }}"
+                                    class="rounded-t-2xl"
+                                    alt="{{ $posts->first()->title }}"
+                                />
+                            @else
+                                <img
+                                    src="{{'/images/blocks/blog/blog-l-3.jpg'}}"
+                                    alt="blog fallback image"
+                                    class="rounded-2xl fallback-img "
+                                />
+                            @endif
+                        </a>
                         <div class="absolute top-6 left-6">
                             <div class="flex items-center flex-wrap gap-2 category-list">
                                 @foreach ($posts->first()->postCategories as $category)
@@ -71,20 +72,21 @@
                         <figure
                             class="max-w-[202px] h-[135px] rounded-2xl overflow-hidden w-full"
                         >
-                            @if ($post->featured_image)
-                                <img
-                                    src="{{ $post->featured_image }}"
-                                    class="rounded-t-2xl w-full h-full object-cover"
-                                    alt="{{ $post->title }}"
-                                />
-                            @else
-                               
-                                <img
-                                src="{{'/images/blocks/blog/blog-'.strval($index).'.jpg'}}"
-                                alt="blog fallback image"
-                                class="rounded-2xl"
-                            />
-                            @endif
+                            <a  href="{{ route("page.show", ["slug" => $post->slug]) }}/" aria-label="link">
+                                @if ($post->featured_image)
+                                    <img
+                                        src="{{ $post->featured_image }}"
+                                        class="rounded-t-2xl w-full h-full object-cover"
+                                        alt="{{ $post->title }}"
+                                    />
+                                @else
+                                    <img
+                                        src="{{'/images/blocks/blog/blog-'.strval($index).'.jpg'}}"
+                                        alt="blog fallback image"
+                                        class="rounded-2xl"
+                                    />
+                                @endif
+                            </a>
                         </figure>
                         <div class="px-6 flex-1">
                             <div class="inline-flex items-center gap-6">

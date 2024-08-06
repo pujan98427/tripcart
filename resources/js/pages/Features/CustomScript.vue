@@ -51,8 +51,8 @@ async function addCustomScripts() {
         <Header />
         <main class="">
             <AsideMenu />
-            <section class="pl-[298px] overflow-hidden">
-                <div class="max-w-[1200px] over px-8 py-4 bg-white ml-auto 2xl:mx-auto">
+            <section class="pl-[282px] overflow-hidden">
+                <div class="max-w-[1200px] over px-8 py-4 bg-white mx-auto">
                     <div class="">
                         <GoBackButton @back="router.push({ name: 'features' })"
                             >Back to Features</GoBackButton

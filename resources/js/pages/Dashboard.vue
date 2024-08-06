@@ -125,7 +125,7 @@ async function handleDateFilter(date, type) {
         <Header />
         <main class="flex h-full relative">
             <AsideMenu />
-            <section class="pl-[298px] flex-1 h-full relative overflow-hidden">
+            <section class="pl-[282px] flex-1 h-full relative overflow-hidden">
                 <div class="max-w-[1139px] px-6 py-4 mx-auto">
                     <div
                         class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-2xl mb-6"

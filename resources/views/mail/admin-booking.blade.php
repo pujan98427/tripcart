@@ -30,7 +30,8 @@
             </div>
             <div class="flex  justify-between">
                 <p class="w-2/4">
-                    Add-ons
+                    Extra Services 
+
                     @foreach($booking->bookkeepings as $keeping)
                         @if($keeping->accountable_type === 'App\\Models\\ExtraServiceItem')
                             <span class="block [rgb(var(--base-color-80))] mt-1">{{ $keeping->quantity }} {{ $keeping->accountable->title }} x {{$currency}}{{ $keeping->base_price }}</span>

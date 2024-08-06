@@ -368,7 +368,7 @@ function showMoreDestinations(index) {
                                                     />
                                                 </svg>
                                             </span>
-                                            5 Peoples</span
+                                            5 People</span
                                         >
                                     </li>
                                     <li
@@ -618,7 +618,7 @@ function showMoreDestinations(index) {
                                             {{ trip.default_price.max_pax }}
                                             {{
                                                 trip.default_price.max_pax > 0
-                                                    ? "Peoples"
+                                                    ? "People"
                                                     : "Person"
                                             }}</span
                                         >

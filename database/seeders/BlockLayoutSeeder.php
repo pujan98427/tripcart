@@ -50,7 +50,7 @@ class BlockLayoutSeeder extends Seeder
                 'identifier' => 'activities_default'
             ],
             [
-                'name' => 'Call to action Default',
+                'name' => 'Call to Action Default',
                 'block_id' => 8,
                 'identifier' => 'call_to_action_default'
             ],
@@ -65,7 +65,7 @@ class BlockLayoutSeeder extends Seeder
                 'identifier' => 'about_default'
             ],
             [
-                'name' => 'Clients & Partners Default',
+                'name' => 'Partners and Associations Default',
                 'block_id' => 11,
                 'identifier' => 'clients_and_partners_default'
             ],

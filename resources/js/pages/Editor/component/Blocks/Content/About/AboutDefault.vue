@@ -90,10 +90,6 @@ watch(props, () => {
                         props.layout_settings[0].options['image'].value
                     "
                 />
-                <div
-                    class="bg-[rgba(var(--primary-color-100),0.2)] md:h-[672px] object-cover rounded-3xl primary-fallback-img"
-                    v-else
-                ></div>
                 <img v-else
                             src="/images/blocks/about/about-0.jpg"
                             alt="about fallback image"

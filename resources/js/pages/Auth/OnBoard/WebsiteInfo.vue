@@ -71,7 +71,6 @@ const websiteInfo = ref({
 const showCustomDomain = ref(false);
 
 const onChange = () => {
-    console.log(websiteInfo.value.id);
     if (websiteInfo.value.id === 1) {
         // Add https to the custom domain\
         formData.value.customDomain = withHttps(formData.value.customDomain);
@@ -85,19 +84,17 @@ const onChange = () => {
 onMounted(async () => {
     await fetchCategories();
     // set the form data
-    console.log(store.companyProfile.website_info);
     if (store.companyProfile.website_info) {
         formData.value = store.companyProfile.website_info;
     }
-    formData.value.customDomain = store.companyProfile.custom_domain;
 
     // set the stage
     websiteInfo.value = stage.find(
         (item) => item.title === formData.value.stage,
     );
-
+    console.log(store.companyProfile.website_info);
     // If custom domain is already added
-    if (formData.value.customDomain) {
+    if (store.companyProfile.website_info?.customDomain) {
         showCustomDomain.value = true;
     }
 });
