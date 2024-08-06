@@ -1060,7 +1060,7 @@ class BlockSeeder extends Seeder
                             "text" => "Secondary Image",
                             "name"=>"secondary_banner",
                             "options" => [
-                                "image" => ["text" => "Image", "value" => null,"show_tooltip"=>true, "tooltip"=>"Recommended image size:  256px x 354px"]
+                                "image" => ["text" => "Image", "value" => null,"show_tooltip"=>true, "tooltip"=>"This image only works on layout 2 and Recommended image size:  256px x 354px"]
                             ],
                             "value"=>'image',
                             "classes"=>'border-b my-4',

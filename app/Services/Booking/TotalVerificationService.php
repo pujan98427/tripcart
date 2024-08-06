@@ -61,7 +61,7 @@ class TotalVerificationService
                 if ($filteredTripPrice->groupDiscounts->count()) {
                     foreach ($filteredTripPrice->groupDiscounts as $index=>$discount) {
                         //check if last interation or not
-                        if($filteredTripPrice->groupDiscounts->count() === $index + 1 && $discount->max_person !== null){
+                        if($filteredTripPrice->groupDiscounts->count() === $index + 1 && $travelers['quantity'] >= $discount->min_person && $discount->max_person !== null){
                             $this->total += (int) $filteredTripPrice->crossed_price * $travelers['quantity'];
                             $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $filteredTripPrice->selling_price;
                             $this->discount += $discountAmount * $travelers['quantity'];
@@ -89,7 +89,7 @@ class TotalVerificationService
 
         if ($filteredDatePrice->groupDiscounts->count()) {
             foreach ($filteredDatePrice->groupDiscounts as $index=>$discount) {
-                if($filteredDatePrice->groupDiscounts->count() === $index + 1 && $discount->max_person !== null){
+                if($filteredDatePrice->groupDiscounts->count() === $index + 1 && $travelers['quantity'] >= $discount->min_person && $discount->max_person !== null){
                     $this->total += (int) $filteredDatePrice->selling_price * $travelers['quantity'];
                     $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
                     $this->discount += $discountAmount * $travelers['quantity'];
