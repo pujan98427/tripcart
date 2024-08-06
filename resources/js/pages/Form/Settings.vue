@@ -7,6 +7,8 @@ import { customFormStore } from "@/store/customFormStore";
 import VSelect from "vue-select";
 import smartTags from "@/helpers/customFormSmartTags";
 import ValidationError from "@/components/ValidationError.vue";
+import HelpToolSvg from "../../svgs/HelpToolSvg.vue";
+import ToolTip from "../../components/ToolTip.vue";
 
 const formStore = customFormStore();
 const { formSettingTabs, formSettingCurrentTab, customForm, fromAddresses } = storeToRefs(formStore);
@@ -86,7 +88,18 @@ const addSmartTag = (text_to_add) => {
                 </div>
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[200px] inline-flex items-center gap-1.5">
-                        <label class="text-sm font-semibold text-base-100" for="email_address"> From Address </label>
+                        <label class="text-sm font-semibold text-base-100" for="email_address"> From Email </label>
+                        <span
+                            class="align-middle inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                        >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="max-w-[200px!important] !z-[99999]"
+                                                    :centerMode="true"
+                                                >
+                                                    If you want to add a custom email you can do so by going to Email Notifications > Settings and choose other option and fill correct details.
+                                                </ToolTip>
+                                            </span>
                     </div>
                     <div class="flex-1">
                       <v-select
