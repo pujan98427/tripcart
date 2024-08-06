@@ -190,7 +190,11 @@ class AgencyController extends Controller
 
         $agency->currency = $request->currency;
         $agency->save();
-
+        
+        $cache_key = "agency_" . authUserDomainKey();
+        if(Cache::has($cache_key)){
+            Cache::forget($cache_key);
+        }
         return ApiResponse::success([], "Saved Successfully");
     }
 
