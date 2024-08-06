@@ -18,8 +18,10 @@ class PriceCategoryController extends Controller
 {
     public function index()
     {
-        return Cache::remember('travel_price_category' . auth()->user()->slug, 1 * 24 * 60 * 60, function () {
-            return PriceCategoryResource::collection(TripPriceCategory::where('agency_id', userAgency('id'))->get());
+        $agency = userAgency();
+        
+        return Cache::remember('travel_price_category' . $agency->slug, 1 * 24 * 60 * 60, function () use($agency) {
+            return PriceCategoryResource::collection(TripPriceCategory::where('agency_id', $agency->id)->get());
         });
     }
 
@@ -40,9 +42,11 @@ class PriceCategoryController extends Controller
             'name' => ['required', 'string', 'min:2', 'max:25']
         ]);
 
+        $agency = userAgency();
+        
         TripPriceCategory::create([
             'user_id' => auth()->id(),
-            'agency_id' => userAgency('id'),
+            'agency_id' => $agency->id,
             'label' => $request->name,
             'localized' => $request->name,
             'slug' => Str::slugify(TripPriceCategory::class, $request->name),
@@ -51,7 +55,7 @@ class PriceCategoryController extends Controller
             'status' => 1
         ]);
 
-        Cache::forget('travel_price_category' . auth()->user()->slug);
+        Cache::forget('travel_price_category' . $agency->slug);
 
         return ApiResponse::created('Created successfully');
     }
@@ -106,14 +110,15 @@ class PriceCategoryController extends Controller
 
         $category->save();
 
-        Cache::forget('travel_price_category' . auth()->user()->slug);
+        Cache::forget('travel_price_category' . $agency->slug);
 
         return ApiResponse::created($message);
     }
 
     public function destroy(string $slug)
     {
-        $category = TripPriceCategory::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
+        $agency = userAgency();
+        $category = TripPriceCategory::where('agency_id', $agency->id)->where('slug', $slug)->first();
 
         if (!$category) {
             return ApiResponse::error(message: 'Price category not found');
@@ -121,7 +126,7 @@ class PriceCategoryController extends Controller
 
         $category->delete();
 
-        Cache::forget('travel_price_category' . auth()->user()->slug);
+        Cache::forget('travel_price_category' . $agency->slug);
 
         return ApiResponse::noContent();
     }
