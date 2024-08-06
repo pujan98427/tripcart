@@ -19,13 +19,8 @@ class TravelCategorySeeder extends Seeder
          */
         $categories = [
             [
-                'title' => 'Trekking, Hiking and Mountaineering',
-                'slug' => 'trekking-hiking-and-mountaineering',
-                'disabled' => 0,
-            ],
-            [
-                'title' => 'Tours',
-                'slug' => 'tours',
+                'title' => 'City Tours',
+                'slug' => 'city-tours',
                 'disabled' => 0,
             ],
             [
@@ -34,48 +29,43 @@ class TravelCategorySeeder extends Seeder
                 'disabled' => 0,
             ],
             [
+                'title' => 'Cultural Experiences',
+                'slug' => 'cultural-experiences',
+                'disabled' => 0,
+            ],
+
+            [
+                'title' => 'Food and Culinary Tours',
+                'slug' => 'food-and-culinary-tours',
+                'disabled' => 0,
+            ],
+            [
+                'title' => 'Historical Tours',
+                'slug' => 'historical-tours',
+                'disabled' => 0,
+            ],
+            [
+                'title' => 'Hiking, Trekking, and Mountaineering',
+                'slug' => 'hiking-trekking-and-mountaineering',
+                'disabled' => 0,
+            ],
+            [
+                'title' => 'Safari and Wildlife',
+                'slug' => 'safari-and-wildlife',
+                'disabled' => 0,
+            ],
+            [
                 'title' => 'Water Activities',
                 'slug' => 'water-activities',
                 'disabled' => 0,
             ],
             [
-                'title' => 'Outdoor and Sports Activities',
-                'slug' => 'outdoor-and-sports-activities',
+                'title' => 'Other',
+                'slug' => 'other',
                 'disabled' => 0,
             ],
-            [
-                'title' => 'Cultural Experience',
-                'slug' => 'cultural-experience',
-                'disabled' => 0,
-            ],
-            [
-                'title' => 'Safari and Wildlifes',
-                'slug' => 'safari-and-wildlifes',
-                'disabled' => 0,
-            ],
-            [
-                'title' => 'Health, Spa and Wellness',
-                'slug' => 'health-spa-and-wellness',
-                'disabled' => 0,
-            ],
-            [
-                'title' => 'Festivals and Events',
-                'slug' => 'festivals-and-events',
-                'disabled' => 0,
-            ],
-            [
-                'title' => 'Food & Culinary',
-                'slug' => 'food-and-culinary',
-                'disabled' => 0,
-            ]
         ];
 
-        TravelCategory::create([
-            'title' => 'General',
-            'slug' => 'aaa-general',
-            'disabled' => 0
-        ]);
-
-        collect($categories)->sortBy('title')->each(fn ($category) => TravelCategory::create($category));
+        collect($categories)->each(fn ($category) => TravelCategory::create($category));
     }
 }
