@@ -59,7 +59,7 @@
                                 >
                                     2
                                 </span>
-                                Add-ons
+                                Extra Services
                             </h3>
 
                             <div
@@ -277,7 +277,7 @@
 
                                 <div class="mt-6">
                                     <x-button class="py-3 w-full px-4">
-                                        Confirm Booking
+                                        Book Now
                                     </x-button>
                                 </div>
                             </form>

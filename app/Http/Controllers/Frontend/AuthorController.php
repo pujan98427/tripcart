@@ -42,7 +42,7 @@ class AuthorController extends Controller
                 'label' => "Blog",
             ],
             [
-                'url'   => route("author.index", ["username" => $author->slug ?? $author->id]),
+                'url'   => "#",
                 'label' => $author->full_name ?? $author->slug,
             ],
         ];

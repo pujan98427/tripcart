@@ -1,6 +1,7 @@
 <script lang="ts" setup>
 import Header from "./Header.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
+import Layout from "@/layouts/Layout.vue";
 import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
 import { computed, onMounted, onUnmounted, ref, watch } from "vue";
@@ -388,202 +389,204 @@ function PostTitle(text) {
 }
 </script>
 <template>
-    <div class="max-w-[1127px] mx-auto px-8" v-if="!loaded">
-        <ArticleLoader />
-    </div>
-    <div v-else class="bg-white min-h-full">
-        <select-file
-            ref="blogFeature"
-            @file-selected="selectThisImage"
-            class="!z-[9999999]"
-        />
-        <Header
-            :selectedImage="selectedImage"
-            :formData="formData"
-            :validationErrors="validationErrors"
-            :btnText="btnText"
-            :createMode="createMode"
-            :postSeo="postSeo"
-            :postUrl="postUrl"
-            :authors="authors"
-            :postCategories="postCategories"
-            @submit="submitForm"
-            @toggleSeoModal="toggleSeoModal"
-            @toggleImageModalPost="toggleImageModalPost"
-            @removeImageFromGallery="removeImageFromGallery"
-            @toggleCategoryModalPost="toggleCategoryModal"
-        />
-        <main>
-            <section class="">
-                <div class="max-w-[1127px] px-8 bg-white mx-auto">
-                    <div class="mt-14">
-                        <h2
-                            class="text-48 openInput postTitle"
-                            contenteditable="true"
-                            @input="PostTitle($event.target.innerText)"
-                            autofocus
-                        >
-                            {{ formData.title }}
-                        </h2>
-                        <ValidationError :errors="validationErrors.title" />
-                        <span class="inline-flex items-center gap-4 mt-4">
-                            <span>
-                                <a
-                                    class="text-base-50"
-                                    target="_blank"
-                                    :href="postUrl"
-                                >
-                                    {{ postUrl }}
-                                </a>
-                                <span
-                                    v-if="editTitle"
-                                    class="inline-flex gap-4 ml-2"
-                                >
-                                    <input
-                                        @keyup.enter="editTitle = !editTitle"
-                                        class="border border-base-30 shadow-1 py-2 rounded px-4 min-w-[212px] inline-block"
-                                        v-model="formData.slug"
-                                        type="text"
-                                    />
-                                    <span
-                                        class="inline-flex gap-4 items-center"
+    <Layout>
+        <div class="max-w-[1127px] mx-auto px-8" v-if="!loaded">
+            <ArticleLoader />
+        </div>
+        <div v-else class="bg-white min-h-full">
+            <select-file
+                ref="blogFeature"
+                @file-selected="selectThisImage"
+                class="!z-[9999999]"
+            />
+            <Header
+                :selectedImage="selectedImage"
+                :formData="formData"
+                :validationErrors="validationErrors"
+                :btnText="btnText"
+                :createMode="createMode"
+                :postSeo="postSeo"
+                :postUrl="postUrl"
+                :authors="authors"
+                :postCategories="postCategories"
+                @submit="submitForm"
+                @toggleSeoModal="toggleSeoModal"
+                @toggleImageModalPost="toggleImageModalPost"
+                @removeImageFromGallery="removeImageFromGallery"
+                @toggleCategoryModalPost="toggleCategoryModal"
+            />
+            <main>
+                <section class="">
+                    <div class="max-w-[1127px] px-8 bg-white mx-auto">
+                        <div class="mt-14">
+                            <h2
+                                class="text-48 openInput postTitle"
+                                contenteditable="true"
+                                @input="PostTitle($event.target.innerText)"
+                                autofocus
+                            >
+                                {{ formData.title }}
+                            </h2>
+                            <ValidationError :errors="validationErrors.title" />
+                            <span class="inline-flex items-center gap-4 mt-4">
+                                <span>
+                                    <a
+                                        class="text-base-50"
+                                        target="_blank"
+                                        :href="postUrl"
                                     >
+                                        {{ postUrl }}
+                                    </a>
+                                    <span
+                                        v-if="editTitle"
+                                        class="inline-flex gap-4 ml-2"
+                                    >
+                                        <input
+                                            @keyup.enter="editTitle = !editTitle"
+                                            class="border border-base-30 shadow-1 py-2 rounded px-4 min-w-[212px] inline-block"
+                                            v-model="formData.slug"
+                                            type="text"
+                                        />
                                         <span
-                                            class="cursor-pointer"
-                                            @click="editTitle = !editTitle"
+                                            class="inline-flex gap-4 items-center"
                                         >
-                                            <CheckedCircleSvg
-                                                class="text-alert-green hover:text-alert-green/90"
-                                            />
-                                        </span>
-                                        <span
-                                            class="cursor-pointer"
-                                            @click="editTitle = !editTitle"
-                                        >
-                                            <CancelCircleSvg
-                                                class="text-alert-red hover:text-alert-red/90"
-                                            />
+                                            <span
+                                                class="cursor-pointer"
+                                                @click="editTitle = !editTitle"
+                                            >
+                                                <CheckedCircleSvg
+                                                    class="text-alert-green hover:text-alert-green/90"
+                                                />
+                                            </span>
+                                            <span
+                                                class="cursor-pointer"
+                                                @click="editTitle = !editTitle"
+                                            >
+                                                <CancelCircleSvg
+                                                    class="text-alert-red hover:text-alert-red/90"
+                                                />
+                                            </span>
                                         </span>
                                     </span>
                                 </span>
+                                <span
+                                    class="text-base-50 hover:text-primary-100 cursor-pointer"
+                                    v-if="!editTitle"
+                                    @click="editTitle = !editTitle"
+                                >
+                                    <EditSvg />
+                                </span>
                             </span>
-                            <span
-                                class="text-base-50 hover:text-primary-100 cursor-pointer"
-                                v-if="!editTitle"
-                                @click="editTitle = !editTitle"
-                            >
-                                <EditSvg />
-                            </span>
-                        </span>
-                        <ValidationError :errors="validationErrors.slug" />
-                        <p class="text-base-50 mt-6 font-medium">
-                            <strong>{{ authStore.user.name }}</strong> published
-                            this on
-                            <strong>{{ formData.published_on }}.</strong>
-                        </p>
-                        <div class="py-14 text-lg">
-                            <Editor
-                                v-if="loaded"
-                                :note="formData.description"
-                                @save-note="saveNote"
-                                :tools="selectedEditorTools"
-                                :galleryImageTool="true"
-                            />
-                        </div>
+                            <ValidationError :errors="validationErrors.slug" />
+                            <p class="text-base-50 mt-6 font-medium">
+                                <strong>{{ authStore.user.name }}</strong> published
+                                this on
+                                <strong>{{ formData.published_on }}.</strong>
+                            </p>
+                            <div class="py-14 text-lg">
+                                <Editor
+                                    v-if="loaded"
+                                    :note="formData.description"
+                                    @save-note="saveNote"
+                                    :tools="selectedEditorTools"
+                                    :galleryImageTool="true"
+                                />
+                            </div>
 
-                        <transition
-                            enter-active-class="transition ease-out duration-100"
-                            enter-from-class="transform opacity-0 scale-95"
-                            enter-to-class="transform opacity-100 scale-100"
-                            leave-active-class="transition ease-in duration-75"
-                            leave-from-class="transform opacity-100 scale-100"
-                            leave-to-class="transform opacity-0 scale-95"
-                        >
-                            <Modal
-                                v-if="newPostCategoryModal"
-                                class="category-create-modal"
-                                :max-height="'max-height-auto'"
-                                :overflow-true="'overflow-y-hidden'"
-                                title="Add Category"
-                                @closeModal="closePostCategoryModal"
+                            <transition
+                                enter-active-class="transition ease-out duration-100"
+                                enter-from-class="transform opacity-0 scale-95"
+                                enter-to-class="transform opacity-100 scale-100"
+                                leave-active-class="transition ease-in duration-75"
+                                leave-from-class="transform opacity-100 scale-100"
+                                leave-to-class="transform opacity-0 scale-95"
                             >
-                                <form @submit.prevent="createPostCategory">
-                                    <div
-                                        class="mt-4 border-t border-base-20"
-                                    ></div>
-                                    <div class="space-y-4 mt-8">
-                                        <!-- field -->
+                                <Modal
+                                    v-if="newPostCategoryModal"
+                                    class="category-create-modal"
+                                    :max-height="'max-height-auto'"
+                                    :overflow-true="'overflow-y-hidden'"
+                                    title="Add Category"
+                                    @closeModal="closePostCategoryModal"
+                                >
+                                    <form @submit.prevent="createPostCategory">
                                         <div
-                                            class="flex flex-col tablet-md:flex-row gap-4"
-                                        >
+                                            class="mt-4 border-t border-base-20"
+                                        ></div>
+                                        <div class="space-y-4 mt-8">
+                                            <!-- field -->
                                             <div
-                                                class="basis-[200px] inline-flex items-center gap-1.5"
+                                                class="flex flex-col tablet-md:flex-row gap-4"
                                             >
-                                                <label
-                                                    class="text-sm font-semibold text-base-100"
-                                                    for="name"
+                                                <div
+                                                    class="basis-[200px] inline-flex items-center gap-1.5"
                                                 >
-                                                    Title</label
-                                                >
+                                                    <label
+                                                        class="text-sm font-semibold text-base-100"
+                                                        for="name"
+                                                    >
+                                                        Title</label
+                                                    >
+                                                </div>
+                                                <div class="flex-1">
+                                                    <Input
+                                                        v-model="
+                                                            postCategoryFormData.title
+                                                        "
+                                                        class="w-full"
+                                                        placeholder="Enter title"
+                                                        type="text"
+                                                    />
+                                                </div>
                                             </div>
-                                            <div class="flex-1">
-                                                <Input
-                                                    v-model="
-                                                        postCategoryFormData.title
-                                                    "
-                                                    class="w-full"
-                                                    placeholder="Enter title"
-                                                    type="text"
-                                                />
-                                            </div>
-                                        </div>
 
-                                        <div class="">
-                                            <Button
-                                                class="px-6 py-2"
-                                                type="submit"
-                                            >
-                                                Add</Button
-                                            >
+                                            <div class="">
+                                                <Button
+                                                    class="px-6 py-2"
+                                                    type="submit"
+                                                >
+                                                    Add</Button
+                                                >
+                                            </div>
                                         </div>
-                                    </div>
-                                </form>
-                            </Modal>
-                        </transition>
+                                    </form>
+                                </Modal>
+                            </transition>
+                        </div>
                     </div>
-                </div>
-                <PageSeoSetting
-                    v-if="postSeo"
-                    :page-id="formData.id"
-                    :agency-id="accountStore.companyProfile.id"
-                    :seoSelectedImage="seoSelectedImage"
-                    :slug="formData.slug"
-                    :title="formData.title"
-                    :url="`${authStore.user.agency_domain}/${formData.slug}/`"
-                    page-type="post"
-                    style="z-index: 9999"
-                    @closeModal="closeSeoModal"
-                    @openSeoGallery="toggleImageModalPost"
-                    @selectSeoImage="selectThisImage"
-                    class="!z-[999999]"
-                />
-                <div
-                    class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6"
-                    v-if="showTempPreviewLink"
-                >
-                    <p class="inline-flex items-center">
-                        {{ tempPreviewMessage }}
-                        <a
-                            :href="postUrl"
-                            class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
-                            target="_blank"
-                            >View post</a
-                        >
-                    </p>
-                </div>
-            </section>
-        </main>
-    </div>
+                    <PageSeoSetting
+                        v-if="postSeo"
+                        :page-id="formData.id"
+                        :agency-id="accountStore.companyProfile.id"
+                        :seoSelectedImage="seoSelectedImage"
+                        :slug="formData.slug"
+                        :title="formData.title"
+                        :url="`${authStore.user.agency_domain}/${formData.slug}/`"
+                        page-type="post"
+                        style="z-index: 9999"
+                        @closeModal="closeSeoModal"
+                        @openSeoGallery="toggleImageModalPost"
+                        @selectSeoImage="selectThisImage"
+                        class="!z-[999999]"
+                    />
+                    <div
+                        class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6"
+                        v-if="showTempPreviewLink"
+                    >
+                        <p class="inline-flex items-center">
+                            {{ tempPreviewMessage }}
+                            <a
+                                :href="postUrl"
+                                class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
+                                target="_blank"
+                                >View post</a
+                            >
+                        </p>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </Layout>
 </template>
 <style lang="scss" scoped>
 .postTitle:empty:before {

@@ -2,14 +2,18 @@
 
 namespace App\Services;
 
+use App\Enums\PageType;
 use App\Enums\PaymentGatewayType;
 use App\Mail\CustomForm;
+use App\Models\BlockLayout;
 use App\Models\BlogPage;
 use App\Models\CustomForm as ModelsCustomForm;
 use App\Models\GatewayMethodConset;
+use App\Models\Page;
 use App\Models\Payment;
 use App\Models\PaymentGateway;
 use App\Models\TripInfo;
+use App\Repositories\PageLayoutRepository;
 use Illuminate\Support\Str;
 
 class InitialResourceCreatorService
@@ -26,6 +30,7 @@ class InitialResourceCreatorService
         static::createDefaultEmailTemplate($user, $agency);
         static::createDefaultPaymentGateway($agency);
         static::createInquiryForm($user, $agency);
+        static::createDefaultHomePage($user, $agency);
     }
 
     /*
@@ -280,7 +285,7 @@ class InitialResourceCreatorService
         $inquiryForm = ModelsCustomForm::updateOrCreate(
             [
                 'agency_id' => $agency->id,
-                'slug' => 'inquiry-form',
+                'slug' => 'inquiry-form-2',
             ],
             [
                 'title' => 'Inquiry Form',
@@ -331,6 +336,56 @@ class InitialResourceCreatorService
                 'agency_id' => $agency->id,
                 'button_label' => "Ask a Question",
             ]);
+        }
+    }
+
+    public static function createDefaultHomePage($user, $agency): void
+    {
+        $page = Page::where('identifier', PageType::HOME)->first();
+        $pageLayoutRepository = new PageLayoutRepository();
+        $pageLayout = $pageLayoutRepository->getFirstLayout($page->id);
+
+        $pageLayout->userPageLayouts()->updateOrCreate(
+            [
+                'user_id'        => $user->id,
+                'agency_id'      => userAgency('id'),
+                'page_layout_id' => $pageLayout->id
+            ]
+        );
+
+        if ($pageLayout->blockLayouts->isNotEmpty()) {
+            $blockLayoutIds     = $pageLayout->blockLayouts->pluck('id');
+            $userPageBlocksData = [];
+            foreach ($blockLayoutIds as $index => $blockLayoutId) {
+                $block_layout         = BlockLayout::whereId($blockLayoutId)->first();
+                $block                = $block_layout ? $block_layout->block : null;
+                $layout_settings      = $block->layout_settings ? json_decode($block->layout_settings) : null;
+                $style_settings       = $block->style_settings ? json_decode($block->style_settings) : null;
+                if ($block->identifier==='header') {
+                    $layout_settings[2]->value = $agency->title;
+                }
+                if ($block->identifier === 'mid_footer') {
+                    $layout_settings[4]->features[2][1]->value = ($agency->address1?$agency->address1:'')
+                                        .($agency->address2?', '.$agency->address2:'')
+                                        .($agency->city?', '.$agency->city:'')
+                                        .($agency->state?', '.$agency->state:'')
+                                        .($agency->zipcode?', '.$agency->zipcode:'')
+                                        .($agency->countryDetails?', '.$agency->countryDetails->name:'');
+                }
+                if ($block->identifier === 'footer') {
+                    $layout_settings[0]->value = "Copyright © ".$agency->created_at->format('Y')."-{current_year}";
+                }
+                $userPageBlocksData[] = [
+                    'user_id'         => $user->id,
+                    'page_id'         => $page->id,
+                    'block_layout_id' => $blockLayoutId,
+                    'order'           => $index + 1,
+                    'agency_id'       => $agency->id,
+                    'settings'        => $block ? json_encode([['layout_settings' => $layout_settings], ['style_settings' => $style_settings]]) : null,
+                ];
+            }
+
+            $page->userPageBlocks()->createMany($userPageBlocksData);
         }
     }
 }
