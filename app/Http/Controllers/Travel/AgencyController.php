@@ -28,6 +28,8 @@ use App\Services\InitialResourceCreatorService;
 use Exception;
 use Illuminate\Support\Facades\DB;
 
+use function PHPUnit\Framework\isEmpty;
+
 class AgencyController extends Controller
 {
     public function store(AgencyStoreRequest $request): JsonResponse
@@ -357,25 +359,24 @@ class AgencyController extends Controller
             $highlight->description = $request->description;
             $highlight->save();
 
-            $inquiryForm = [];
-            if ($request->has('inquiryForm') && $customForm = CustomForm::where(['agency_id' => $agency->id, 'slug' => $request->inquiryForm['slug']])->first()) {
+            $agency_slug = slug($agency->title);
+            if ($request->has('inquiryForm') && !isEmpty($request->inquiryForm) && $request->has('custom_form_id') && !isEmpty($request->custom_form_id) && $customForm = CustomForm::where(['agency_id' => $agency->id, 'slug' => $request->inquiryForm['slug']])->first()) {
                 $inquiryForm = TripInquiryForm::updateOrCreate(
                     ['agency_id' => $agency->id],
                     ['custom_form_id' => $customForm->id, 'button_label' => $request->button_label ?? 'Inquire Now']
                 );
+                $inquiry_form_cache_name = "trip_inquiry_form_$agency_slug";
+                if ($inquiryForm) {
+                    Cache::put($inquiry_form_cache_name, $inquiryForm);
+                } else {
+                    Cache::forget($inquiry_form_cache_name);
+                }
             }
             /*
              * Cache the trip highlight
              */
-            $agency_slug = slug($agency->title);
             $activity_cache_name = "trip_highlight_$agency_slug";
-            Cache::put($activity_cache_name, $highlight);
-            $inquiry_form_cache_name = "trip_inquiry_form_$agency_slug";
-            if ($inquiryForm) {
-                Cache::put($inquiry_form_cache_name, $inquiryForm);
-            } else {
-                Cache::forget($inquiry_form_cache_name);
-            }
+            Cache::put($activity_cache_name, $highlight);            
 
             return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
         } catch (\Exception $e) {

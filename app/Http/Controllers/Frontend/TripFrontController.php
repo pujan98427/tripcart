@@ -141,12 +141,10 @@ class TripFrontController extends Controller
                 $trip = (new TripResource($trip))->resolve();
                 $inquiryFormInfo = [];
                 if ($inquiryForm = TripInquiryForm::filterByAgency()->first()) {
-                    $customForm = $this->formService->showClient($inquiryForm->custom_form_id);
+                    $customForm = $this->formService->showClient($inquiryForm);
                     if ($customForm) {
                         $inquiryFormInfo = $customForm;
                     }
-
-                    $inquiryFormInfo['button_label'] = optional($inquiryForm)->button_label;
                 }
                 return view('frontend.trip_detail', [
                     'seo'                    => $seo,
