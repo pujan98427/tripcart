@@ -568,7 +568,7 @@ class BlockSeeder extends Seeder
                             "type"=>"text",
                             "name"=>"heading",
                             "text" => "Title",
-                            "value" => "Our Features",
+                            "value" => "Why Choose Us?",
                             "classes"=>'my-2',
                         ],
                         [
