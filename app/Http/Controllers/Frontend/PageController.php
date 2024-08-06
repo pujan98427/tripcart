@@ -131,7 +131,7 @@ class PageController extends Controller
         $domain              = $agency->domain;
         $seo                 = data_get($agency, "seo");
         $agencyDomainURL     = agencyDomainURL();
-        $site_url            = "$agencyDomainURL/$seo->activity";
+        $site_url            = "$agencyDomainURL/$seo->page";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
 
         $page = BlogPage::query()

@@ -48,7 +48,7 @@ class CustomFormService
             return ApiResponse::error([], 'An error occurred while fetching form data.',Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
-    
+
     public function showClient($inquiryForm)
     {
         try {
@@ -64,7 +64,7 @@ class CustomFormService
                 $mappedData = CustomFormResource::collection([$form])->resolve();
                 $formData = view('custom-form.fields')->with('id',$form->id)->with('formData',$mappedData[0])->with('siteKey',$siteKey)->with('recaptchaVersion',$recaptchaVersion)->render();
                 return ['siteKey'=>$siteKey, 'recaptchaVersion'=>$recaptchaVersion, 'title'=>$form->title, 'form'=>$formData, 'button_label'=>$inquiryForm->button_label];
-            }            
+            }
         } catch (\Exception $e) {
             DB::rollBack();
             Log::error($e->getMessage());
@@ -192,9 +192,9 @@ class CustomFormService
                 $recaptchaVersion = null;
                 if ($renderForFrontend) {
                     $feature          = Feature::where('agency_id', $agencyId)->first();
-                    if ($feature){
+                    if ($feature && $feature->reCaptcha_version){
                         $siteKey          = $feature->is_reCaptcha_enabled ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
-                        $recaptchaVersion = $feature->is_reCaptcha_enabled ? json_decode($feature->reCaptcha_version)->value : null;
+                        $recaptchaVersion = $feature->is_reCaptcha_enabled ? json_decode( )->value : null;
                     }
                 }
                 $block->data->html = view("fields", compact('customFormFields', 'renderForFrontend', 'siteKey', 'recaptchaVersion'))->render();
