@@ -22,6 +22,18 @@ async function purgeCloudflareCache(){
         loading.value = false;
     }
 }
+async function cacheClear(){
+    try{
+        loading.value = true;
+        const response = await store.cacheClear();
+        toast.success(response?.data?.success);
+    }catch (error){
+        toast.error(error?.response?.data?.message);
+        loading.value = false;
+    }finally {
+        loading.value = false;
+    }
+}
 </script>
 
 <template>
@@ -33,9 +45,14 @@ async function purgeCloudflareCache(){
         <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"></div>
         <form class="space-y-6">
             <div class="">
-                    <Button :disabled="loading" class="inline-flex" @click.prevent="purgeCloudflareCache">
-                        <spinner-svg1 v-if="loading" class="mr-1 mt-0.5" />Purge Cache
-                    </Button>
+                <Button :disabled="loading" class="inline-flex" @click.prevent="purgeCloudflareCache">
+                    <spinner-svg1 v-if="loading" class="mr-1 mt-0.5" />Purge Cache
+                </Button>
+            </div>
+            <div class="">
+                <Button :disabled="loading" class="inline-flex" @click.prevent="cacheClear">
+                    <spinner-svg1 v-if="loading" class="mr-1 mt-0.5" />Cache Clear
+                </Button>
             </div>
         </form>
     </div>
