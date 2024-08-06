@@ -91,7 +91,7 @@ const onChangeCategory = (value) => {
 const onDeselectCategory = (value) => {
     if (value && value.slug === "other") {
         showOtherCategory.value = false;
-        formData.otherCategory.value = "";
+        formData.value.otherCategory = "";
     }
 };
 
