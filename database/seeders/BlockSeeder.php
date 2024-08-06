@@ -568,14 +568,14 @@ class BlockSeeder extends Seeder
                             "type"=>"text",
                             "name"=>"heading",
                             "text" => "Title",
-                            "value" => null,
+                            "value" => "Our Features",
                             "classes"=>'my-2',
                         ],
                         [
                             "name"=>"description",
                             "type"=>"description",
                             "text" => "Description",
-                            "value" => null,
+                            "value" => "You can change this section from Website Settings > Website Builder > Feature Section.",
                             "classes"=>'border-b my-4',
                         ],
                         [
