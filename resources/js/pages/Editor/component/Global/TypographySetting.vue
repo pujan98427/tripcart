@@ -153,11 +153,15 @@ onMounted(() => {
 
 const emits = defineEmits(["updateTypographySettings"]);
 
-watch(typographySettings, (updatedData) => {
-    if (updatedData) {
-        emits("updateTypographySettings", typographySettings.value);
-    }
-}, { deep: true });
+watch(
+    typographySettings,
+    (updatedData) => {
+        if (updatedData) {
+            emits("updateTypographySettings", typographySettings.value);
+        }
+    },
+    { deep: true },
+);
 
 async function getSetting() {
     try {
@@ -218,12 +222,29 @@ async function saveSetting() {
                             :max="100"
                             :step="1"
                         ></Slider>
+
                         <div
-                            v-numericOnly
-                            class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
-                            contenteditable="false"
+                            class="relative items-center text-xs rounded-lg shadow-1 border border-primary-100 text-base-100"
                         >
-                            {{ subSetting.value }} {{ subSetting.unit }}
+                            <span
+                                class="inline-block py-1.5 min-w-10 px-1.5 pr-5 openInput"
+                                contenteditable="true"
+                                dir="ltr"
+                                v-numeric-only
+                                @input="
+                                    ($event.target as HTMLDivElement)
+                                        .textContent
+                                        ? (subSetting.value = (
+                                              $event.target as HTMLDivElement
+                                          ).textContent)
+                                        : subSetting.value
+                                "
+                            >
+                                {{ subSetting.value }}
+                            </span>
+                            <span class="absolute top-[5px] right-1">{{
+                                subSetting.unit
+                            }}</span>
                         </div>
                     </div>
                 </div>
@@ -281,12 +302,20 @@ async function saveSetting() {
                                     :max="100"
                                     :step="1"
                                 ></Slider>
+
                                 <div
-                                    v-numericOnly
-                                    class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
-                                    contenteditable="true"
+                                    class="relative "
                                 >
-                                    {{ heading.font_size.value }} {{ heading.font_size.unit }}
+                                <Input 
+                                    v-inputResize
+                                    type="number"
+                                    class="inline-block text-center !appearance-none min-w-[52px] !py-2 !h-auto pl-1 pr-5 text-xs   sliderInput "
+                                    v-model="heading.font_size.value"
+                                />
+                                  
+                                    <span class="absolute top-[8px] right-[7px] text-xs">{{
+                                        heading.font_size.unit
+                                    }}</span>
                                 </div>
                             </div>
                         </div>
@@ -307,3 +336,11 @@ async function saveSetting() {
         </Button>
     </div>
 </template>
+<style scoped>
+
+.sliderInput::-webkit-outer-spin-button,
+.sliderInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+</style>

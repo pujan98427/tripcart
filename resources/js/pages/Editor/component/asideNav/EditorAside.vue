@@ -36,7 +36,13 @@ import { ColorPicker } from "vue-color-kit";
 import "vue-color-kit/dist/vue-color-kit.css";
 import Modal from "@/components/Modal.vue";
 import { createToaster } from "@/toast";
-import { getAllTrips, getAllDestinations, getAllActivities, getAllNavigations, getAllPosts } from "@/services/editor";
+import {
+    getAllTrips,
+    getAllDestinations,
+    getAllActivities,
+    getAllNavigations,
+    getAllPosts,
+} from "@/services/editor";
 import SeoSettingAside from "@/pages/Editor/component/asideNav/SeoSettingAside.vue";
 
 //image derivatives
@@ -130,65 +136,63 @@ onMounted(() => {
 });
 
 const getTrips = async (): void => {
-    try{
+    try {
         const response = await getAllTrips();
-        if (response){
+        if (response) {
             tripsData.value = response.data.data.trips;
         }
-    }catch (error) {
+    } catch (error) {
         console.log(error);
     }
 };
 const getPosts = async (): void => {
-    try{
+    try {
         const response = await getAllPosts();
-        if (response){
+        if (response) {
             postsData.value = response.data.data.posts;
         }
-    }catch (error) {
+    } catch (error) {
         console.log(error);
     }
 };
 const getDestinations = async (): void => {
-    try{
+    try {
         const response = await getAllDestinations();
-        if(response){
+        if (response) {
             destinationsData.value = response.data.data.destinations;
         }
-    }catch (error) {
+    } catch (error) {
         console.log(error);
     }
 };
 const getActivities = async (): void => {
-    try{
+    try {
         const response = await getAllActivities();
-        if (response){
+        if (response) {
             activitiesData.value = response.data.data.activities;
         }
-    }catch (error) {
+    } catch (error) {
         console.log(error);
     }
 };
 
 const getNavigations = async (): void => {
-    try{
+    try {
         const response = await getAllNavigations();
         if (response.data.data.length) {
             navigationData.value = response.data.data;
-        }else{
-            navigationData.value=[{label:'Default',value:'default'}];
+        } else {
+            navigationData.value = [{ label: "Default", value: "default" }];
         }
-    }catch (error) {
+    } catch (error) {
         console.log(error);
     }
-
 };
 const collapseSetting = () => {
     builderStore.openSettingTab = false;
     builderStore.settingTitle = "";
     builderStore.settings = "";
-     emits("scrollAside")
-  
+    emits("scrollAside");
 };
 
 const emitAfterClickOutside = (event) => {
@@ -252,10 +256,11 @@ const showHideRepeater = (feature_block) => {
     }
 };
 
-const addField = (block_name,blockindex=null,fieldindex=null) => {
-    if(fieldindex && blockindex){
-        builderStore.activeTab.layout_settings[blockindex].fields[fieldindex].features.push(
-        [
+const addField = (block_name, blockindex = null, fieldindex = null) => {
+    if (fieldindex && blockindex) {
+        builderStore.activeTab.layout_settings[blockindex].fields[
+            fieldindex
+        ].features.push([
             {
                 type: "image_picker",
                 name: "brand_logo",
@@ -278,7 +283,7 @@ const addField = (block_name,blockindex=null,fieldindex=null) => {
                 classes: "my-2",
             },
         ]);
-    }else{
+    } else {
         builderStore.activeTab.layout_settings.forEach((block) => {
             if (block.name == "repeator") {
                 if (block_name == "Features") {
@@ -292,11 +297,11 @@ const addField = (block_name,blockindex=null,fieldindex=null) => {
                         },
                         {
                             type: "color_picker",
-                            text :  "Icon Color",
+                            text: "Icon Color",
                             name: "icon_color",
-                            value: '#FFAF4E',
+                            value: "#FFAF4E",
                             default: "#FFAF4E",
-                            classes: 'py-2',
+                            classes: "py-2",
                         },
                         {
                             type: "text",
@@ -367,10 +372,12 @@ const addField = (block_name,blockindex=null,fieldindex=null) => {
     }
 };
 
-const deleteFeature = (index,blockindex=null,fieldindex=null) => {
-    if(fieldindex && blockindex){
-        builderStore.activeTab.layout_settings[blockindex].fields[fieldindex].features.splice(index,1);
-    }else{
+const deleteFeature = (index, blockindex = null, fieldindex = null) => {
+    if (fieldindex && blockindex) {
+        builderStore.activeTab.layout_settings[blockindex].fields[
+            fieldindex
+        ].features.splice(index, 1);
+    } else {
         builderStore.activeTab.layout_settings.forEach((block) => {
             if (block.name == "repeator") {
                 block.features.splice(index, 1);
@@ -393,21 +400,37 @@ function toggleGallery(index = 0) {
     imageIndex.value = index;
     secondaryImage.value = index == 0 ? false : true;
     validationError.value.image = [];
-    emits("openImageGallery", repeatorImage,imageIndex,secondaryImage,0,0,false);
+    emits(
+        "openImageGallery",
+        repeatorImage,
+        imageIndex,
+        secondaryImage,
+        0,
+        0,
+        false,
+    );
 }
 function toggleRepeaterGallery(index) {
     clickedImage.value = null;
     repeatorImage.value = true;
     repeatorIndex.value = index;
     validationError.value.image = [];
-    emits("openImageGallery", repeatorImage,0,false,repeatorIndex,0,false);
+    emits("openImageGallery", repeatorImage, 0, false, repeatorIndex, 0, false);
 }
-function toggleFieldsetRepeaterGallery(index,blockindex) {
+function toggleFieldsetRepeaterGallery(index, blockindex) {
     clickedImage.value = null;
     repeatorImage.value = true;
     repeatorIndex.value = index;
     validationError.value.image = [];
-    emits("openImageGallery", repeatorImage,0,false,repeatorIndex,blockindex,true);
+    emits(
+        "openImageGallery",
+        repeatorImage,
+        0,
+        false,
+        repeatorIndex,
+        blockindex,
+        true,
+    );
 }
 
 const emits = defineEmits([
@@ -416,22 +439,22 @@ const emits = defineEmits([
     "updateScrollToTopSettings",
     "openImageGallery",
     "toggleSeoModal",
-    "scrollAside"
+    "scrollAside",
 ]);
 
-const updateColorSettings = (colorSetting) =>{
+const updateColorSettings = (colorSetting) => {
     emits("updateColorSettings", colorSetting);
 };
 
-const toggleSeoModal = () =>{
+const toggleSeoModal = () => {
     emits("toggleSeoModal");
 };
 
-const updateTypographySettings = (colorSetting) =>{
+const updateTypographySettings = (colorSetting) => {
     emits("updateTypographySettings", colorSetting);
 };
 
-const updateScrollToTopSettings = (colorSetting) =>{
+const updateScrollToTopSettings = (colorSetting) => {
     emits("updateScrollToTopSettings", colorSetting);
 };
 
@@ -439,17 +462,35 @@ function removeImage(block) {
     block.options.image.value = null;
 }
 
-function checkAndUpdateContact(formValue,formField){
-    if(builderStore.activeTab.block_type=="header"){
+function checkAndUpdateContact(formValue, formField) {
+    if (builderStore.activeTab.block_type == "header") {
         const blockLength = builderStore.userBlockLayouts.length;
-        if (formField=='site_email' && (builderStore.userBlockLayouts[blockLength-2].layout_settings[4].features[1][1].value=='email@company.com' || initialSiteEmailAlter.value)) {
+        if (
+            formField == "site_email" &&
+            (builderStore.userBlockLayouts[blockLength - 2].layout_settings[4]
+                .features[1][1].value == "email@company.com" ||
+                initialSiteEmailAlter.value)
+        ) {
             initialSiteEmailAlter.value = true;
-            builderStore.userBlockLayouts[blockLength-2].layout_settings[4].features[1][1].value = formValue;
-            builderStore.userBlockLayouts[blockLength-2].layout_settings[4].features[1][2].value = 'mailto:'+formValue;
-        }else if(formField=='site_phone' && (builderStore.userBlockLayouts[blockLength-2].layout_settings[4].features[0][1].value=='(+12) 123 456 7890' || initialSitePhoneAlter.value)){
+            builderStore.userBlockLayouts[
+                blockLength - 2
+            ].layout_settings[4].features[1][1].value = formValue;
+            builderStore.userBlockLayouts[
+                blockLength - 2
+            ].layout_settings[4].features[1][2].value = "mailto:" + formValue;
+        } else if (
+            formField == "site_phone" &&
+            (builderStore.userBlockLayouts[blockLength - 2].layout_settings[4]
+                .features[0][1].value == "(+12) 123 456 7890" ||
+                initialSitePhoneAlter.value)
+        ) {
             initialSitePhoneAlter.value = true;
-            builderStore.userBlockLayouts[blockLength-2].layout_settings[4].features[0][1].value = formValue;
-            builderStore.userBlockLayouts[blockLength-2].layout_settings[4].features[0][2].value = 'tel:'+formValue;
+            builderStore.userBlockLayouts[
+                blockLength - 2
+            ].layout_settings[4].features[0][1].value = formValue;
+            builderStore.userBlockLayouts[
+                blockLength - 2
+            ].layout_settings[4].features[0][2].value = "tel:" + formValue;
         }
     }
 }
@@ -467,8 +508,9 @@ function checkAndUpdateContact(formValue,formField){
     >
         <div v-if="builderStore.openSettingTab" class="">
             <div class="sticky top-0 bg-white z-[9999]">
-
-                <h2 class="admin text-xl px-6 py-4 inline-flex group items-center">
+                <h2
+                    class="admin text-xl px-6 py-4 inline-flex group items-center"
+                >
                     <button
                         class="admin -rotate-90 inline-block hover:text-primary-100 transition-all duration-300 ease-in-out"
                         @click="collapseSetting"
@@ -477,7 +519,7 @@ function checkAndUpdateContact(formValue,formField){
                     </button>
                     <span
                         class="border-l border-base-30 pl-3 ml-4 inline-flex items-center leading-[1.3]"
-                    >{{ builderStore.settingTitle }}</span
+                        >{{ builderStore.settingTitle }}</span
                     >
                 </h2>
                 <div class="border-b border-base-20"></div>
@@ -572,25 +614,35 @@ function checkAndUpdateContact(formValue,formField){
                                 >
                                     <div class="">
                                         <span
-                                            class=" inline-flex items-center gap-2"
+                                            class="inline-flex items-center gap-2"
                                         >
                                             <span class="font-medium text-sm"
-                                            >Select Image</span
+                                                >Select Image</span
                                             >
                                             <span
-                                                v-if="block.options.image.show_tooltip"
+                                                v-if="
+                                                    block.options.image
+                                                        .show_tooltip
+                                                "
                                                 class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                             >
                                                 <HelpToolSvg />
                                                 <ToolTip
                                                     class="max-w-[200px!important] !z-[99999]"
                                                     :centerMode="true"
-                                                >{{block.options.image.tooltip}}</ToolTip
+                                                    >{{
+                                                        block.options.image
+                                                            .tooltip
+                                                    }}</ToolTip
                                                 >
                                             </span>
                                         </span>
                                         <div class="mt-4">
-                                            <label for="gallery-upload" v-if="!block.options.image.value"
+                                            <label
+                                                for="gallery-upload"
+                                                v-if="
+                                                    !block.options.image.value
+                                                "
                                             >
                                                 <div
                                                     class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
@@ -608,7 +660,7 @@ function checkAndUpdateContact(formValue,formField){
                                                     >
                                                         <span
                                                             class="font-semibold text-primary-100"
-                                                        >Click to
+                                                            >Click to
                                                             upload</span
                                                         >
                                                         or drag and drop
@@ -617,7 +669,10 @@ function checkAndUpdateContact(formValue,formField){
                                             </label>
                                             <div class="mt-2">
                                                 <div
-                                                    v-if="block.options.image.value"
+                                                    v-if="
+                                                        block.options.image
+                                                            .value
+                                                    "
                                                     class="group mx-auto relative max-h-[198px] rounded-lg overflow-hidden"
                                                 >
                                                     <img
@@ -626,16 +681,26 @@ function checkAndUpdateContact(formValue,formField){
                                                                 .value.path
                                                         "
                                                         class="rounded-lg object-cover"
-                                                        :class="block.text=='Site Logo'?'':'w-full h-full'"
+                                                        :class="
+                                                            block.text ==
+                                                            'Site Logo'
+                                                                ? ''
+                                                                : 'w-full h-full'
+                                                        "
                                                     />
                                                 </div>
                                                 <div
                                                     class="mt-4 flex items-center justify-center gap-4"
-                                                    v-if="block.options.image.value"
+                                                    v-if="
+                                                        block.options.image
+                                                            .value
+                                                    "
                                                 >
                                                     <Button
                                                         class="py-2.5 px-6"
-                                                        @click.prevent="toggleGallery(index)"
+                                                        @click.prevent="
+                                                            toggleGallery(index)
+                                                        "
                                                     >
                                                         Replace
                                                     </Button>
@@ -643,7 +708,9 @@ function checkAndUpdateContact(formValue,formField){
                                                     <Button
                                                         :danger="true"
                                                         type="button"
-                                                        @click="removeImage(block)"
+                                                        @click="
+                                                            removeImage(block)
+                                                        "
                                                     >
                                                         Delete
                                                     </Button>
@@ -651,9 +718,12 @@ function checkAndUpdateContact(formValue,formField){
                                             </div>
                                         </div>
                                     </div>
-                                    <div class="" v-if="block.options.image.allow_opacity">
+                                    <div
+                                        class=""
+                                        v-if="block.options.image.allow_opacity"
+                                    >
                                         <label class="text-sm font-medium"
-                                        >Overlay opacity</label
+                                            >Overlay opacity</label
                                         >
                                         <div
                                             class="flex-1 flex gap-4 items-center mt-2.5"
@@ -665,25 +735,21 @@ function checkAndUpdateContact(formValue,formField){
                                                 "
                                                 :tooltips="false"
                                             ></Slider>
-
-                                            <div
-                                                class="openInput inline- items-center text-xs py-1.5 px-1.5 rounded-lg shadow-1 border border-primary-100 text-base-100 whitespace-nowrap"
-                                                contenteditable="false"
-                                                v-numeric-only
-                                                @input="
-                                                    updateAgeRange(
-                                                        (
-                                                            $event.target as HTMLDivElement
-                                                        ).textContent,
-                                                    )
-                                                "
-                                            >
-                                                {{
-                                                    block.options.image.opacity
-                                                        ? block.options.image
+                                            <div class="relative">
+                                                <Input
+                                                    v-inputResize
+                                                    type="number"
+                                                    class="inline-block text-center !appearance-none min-w-[52px] !py-2 !h-auto pl-1 pr-5 text-xs sliderInput"
+                                                    v-model="
+                                                        block.options.image
                                                             .opacity
-                                                        : 0
-                                                }}&nbsp; %
+                                                    "
+                                                />
+
+                                                <span
+                                                    class="absolute top-[8px] right-[7px] text-xs"
+                                                    >%</span
+                                                >
                                             </div>
                                         </div>
                                     </div>
@@ -738,7 +804,7 @@ function checkAndUpdateContact(formValue,formField){
                                 <div class="inline-flex items-center gap-1">
                                     <span
                                         class="text-sm inline-block font-medium"
-                                    >{{ block.text }}
+                                        >{{ block.text }}
                                     </span>
                                     <span
                                         v-if="block.show_tooltip"
@@ -748,7 +814,7 @@ function checkAndUpdateContact(formValue,formField){
                                         <ToolTip
                                             class="max-w-[200px!important] !z-[99999]"
                                             :centerMode="true"
-                                        >{{ block.tooltip }}</ToolTip
+                                            >{{ block.tooltip }}</ToolTip
                                         >
                                     </span>
                                 </div>
@@ -782,13 +848,13 @@ function checkAndUpdateContact(formValue,formField){
                                     >
                                         <template #selected-option="option">
                                             <span>{{
-                                                    snakeToTitle(option.label)
-                                                }}</span>
+                                                snakeToTitle(option.label)
+                                            }}</span>
                                         </template>
                                         <template #option="option">
                                             <span>{{
-                                                    snakeToTitle(option.label)
-                                                }}</span>
+                                                snakeToTitle(option.label)
+                                            }}</span>
                                         </template>
                                         <template v-slot:no-options>
                                             <span></span>
@@ -911,7 +977,7 @@ function checkAndUpdateContact(formValue,formField){
                                 <div class="inline-flex items-center gap-1">
                                     <span
                                         class="text-sm inline-block font-medium"
-                                    >{{ block.text }}
+                                        >{{ block.text }}
                                     </span>
                                     <span
                                         class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
@@ -920,7 +986,7 @@ function checkAndUpdateContact(formValue,formField){
                                         <ToolTip
                                             class="max-w-[200px!important] !z-[99999]"
                                             :centerMode="true"
-                                        >{{ block.description }}</ToolTip
+                                            >{{ block.description }}</ToolTip
                                         >
                                     </span>
                                 </div>
@@ -947,31 +1013,27 @@ function checkAndUpdateContact(formValue,formField){
                                         :tooltips="false"
                                         :name="block.name"
                                         :min="3"
-                                        :max="block.max?block.max:12"
+                                        :max="block.max ? block.max : 12"
                                         :step="3"
                                     ></Slider>
-                                    <div
-                                        class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
-                                        contenteditable="false"
-                                        v-numericOnly
-                                        @input="
-                                            updateAgeRange(
-                                                $event.target.textContent > 12
-                                                    ? 12
-                                                    : $event.target.textContent,
-                                            )
-                                        "
-                                    >
-                                        {{ block.value }}
+
+                                    <div class="relative">
+                                        <Input
+                                            v-inputResize
+                                            type="number"
+                                            class="inline-block text-center !appearance-none min-w-[52px] !py-2 !h-auto !px-1 text-xs sliderInput"
+                                            v-model="block.value"
+                                        />
                                     </div>
                                 </div>
                             </div>
+
                             <div class="mt-6" v-if="block.type == 'repeater'">
                                 <Accordion class="px-6" :is-active="true">
                                     <template #AccodionTitle>
                                         <strong class="text-sm font-semibold">{{
-                                                block.text
-                                            }}</strong>
+                                            block.text
+                                        }}</strong>
                                     </template>
 
                                     <div class="mt-4 space-y-6 px-4 -mx-4">
@@ -1000,19 +1062,19 @@ function checkAndUpdateContact(formValue,formField){
                                                 >
                                                     <label
                                                         class="text-sm font-medium cursor-pointer"
-                                                    >{{
+                                                        >{{
                                                             block.text ==
                                                             "Features"
                                                                 ? feature[2]
-                                                                    .value
+                                                                      .value
                                                                     ? feature[2]
-                                                                        .value
+                                                                          .value
                                                                     : "Feature"
                                                                 : feature[1]
-                                                                    .value
-                                                                    ? feature[1]
                                                                         .value
-                                                                    : "Brand"
+                                                                  ? feature[1]
+                                                                        .value
+                                                                  : "Brand"
                                                         }}</label
                                                     >
                                                 </div>
@@ -1079,7 +1141,7 @@ function checkAndUpdateContact(formValue,formField){
                                                                             :centerMode="
                                                                                 true
                                                                             "
-                                                                        >Recommended
+                                                                            >Recommended
                                                                             image
                                                                             size
                                                                             187px
@@ -1088,19 +1150,21 @@ function checkAndUpdateContact(formValue,formField){
                                                                         >
                                                                     </span>
                                                                 </span>
-                                                                <div class="mt-2">
+                                                                <div
+                                                                    class="mt-2"
+                                                                >
                                                                     <div
                                                                         v-if="
-                                                                                field.value
-                                                                            "
+                                                                            field.value
+                                                                        "
                                                                         class="group mx-auto relative max-h-[198px] rounded-lg overflow-hidden"
                                                                     >
                                                                         <img
                                                                             :src="
-                                                                                    field
-                                                                                        .value
-                                                                                        .path
-                                                                                "
+                                                                                field
+                                                                                    .value
+                                                                                    .path
+                                                                            "
                                                                             class="rounded-lg w-full h-full object-cover"
                                                                         />
                                                                     </div>
@@ -1122,10 +1186,13 @@ function checkAndUpdateContact(formValue,formField){
                                                                         </Button>
 
                                                                         <Button
-                                                                            :danger="true"
+                                                                            :danger="
+                                                                                true
+                                                                            "
                                                                             type="button"
                                                                             @click.prevent="
-                                                                                field.value = null
+                                                                                field.value =
+                                                                                    null
                                                                             "
                                                                         >
                                                                             Delete
@@ -1134,7 +1201,9 @@ function checkAndUpdateContact(formValue,formField){
                                                                 </div>
                                                                 <div
                                                                     class="mt-4"
-                                                                    v-if="!field.value"
+                                                                    v-if="
+                                                                        !field.value
+                                                                    "
                                                                 >
                                                                     <label
                                                                         for="gallery-upload"
@@ -1157,7 +1226,7 @@ function checkAndUpdateContact(formValue,formField){
                                                                             >
                                                                                 <span
                                                                                     class="font-semibold text-primary-100"
-                                                                                >Click
+                                                                                    >Click
                                                                                     to
                                                                                     upload</span
                                                                                 >
@@ -1180,7 +1249,7 @@ function checkAndUpdateContact(formValue,formField){
                                                             <div class="">
                                                                 <label
                                                                     class="text-sm inline-block font-semibold text-base-500 mb-1.5"
-                                                                >{{
+                                                                    >{{
                                                                         field.text
                                                                     }}</label
                                                                 >
@@ -1275,7 +1344,7 @@ function checkAndUpdateContact(formValue,formField){
                                                             <div class="">
                                                                 <label
                                                                     class="text-sm inline-block font-semibold text-base-500 mb-1.5"
-                                                                >{{
+                                                                    >{{
                                                                         field.text
                                                                     }}</label
                                                                 >
@@ -1297,7 +1366,7 @@ function checkAndUpdateContact(formValue,formField){
                                                             <div class="">
                                                                 <label
                                                                     class="inline-block text-sm font-semibold text-base-500 mb-1.5"
-                                                                >{{
+                                                                    >{{
                                                                         field.text
                                                                     }}</label
                                                                 >
@@ -1337,30 +1406,51 @@ function checkAndUpdateContact(formValue,formField){
                             </div>
                             <!--title input field: contact information , header button-->
                             <div
-                                class="px-6 "
+                                class="px-6"
                                 v-if="block.type == 'field_group'"
                             >
                                 <div class="">
-                                    <label class=" block font-medium">{{ block.text }}</label>
-                                    <div class="mt-4 space-y-4" v-for="(field,fieldindex) in block.fields" :key="fieldindex">
-                                        <div class="mt-6" v-if="field.type == 'repeater'">
-                                            <Accordion class="" :is-active="true">
+                                    <label class="block font-medium">{{
+                                        block.text
+                                    }}</label>
+                                    <div
+                                        class="mt-4 space-y-4"
+                                        v-for="(
+                                            field, fieldindex
+                                        ) in block.fields"
+                                        :key="fieldindex"
+                                    >
+                                        <div
+                                            class="mt-6"
+                                            v-if="field.type == 'repeater'"
+                                        >
+                                            <Accordion
+                                                class=""
+                                                :is-active="true"
+                                            >
                                                 <template #AccodionTitle>
-                                                    <strong class="text-sm font-semibold">{{
+                                                    <strong
+                                                        class="text-sm font-semibold"
+                                                        >{{
                                                             field.text
-                                                        }}</strong>
+                                                        }}</strong
+                                                    >
                                                 </template>
 
-                                                <div class="mt-4 space-y-6 px-4 -mx-4">
+                                                <div
+                                                    class="mt-4 space-y-6 px-4 -mx-4"
+                                                >
                                                     <div
                                                         :class="
                                                             showRepeater ==
-                                                            'feature_' + featureindex
+                                                            'feature_' +
+                                                                featureindex
                                                                 ? 'p-3'
                                                                 : 'p-2'
                                                         "
                                                         v-for="(
-                                                            feature, featureindex
+                                                            feature,
+                                                            featureindex
                                                         ) in field.features"
                                                         :key="featureindex"
                                                         class="border border-base-20 rounded-lg transition-all ease-in-out"
@@ -1377,19 +1467,19 @@ function checkAndUpdateContact(formValue,formField){
                                                             >
                                                                 <label
                                                                     class="text-sm font-medium cursor-pointer"
-                                                                >{{
+                                                                    >{{
                                                                         field.text ==
                                                                         "Features"
                                                                             ? feature[2]
-                                                                                .value
+                                                                                  .value
                                                                                 ? feature[2]
-                                                                                    .value
+                                                                                      .value
                                                                                 : "Feature"
                                                                             : feature[1]
-                                                                                .value
-                                                                                ? feature[1]
                                                                                     .value
-                                                                                : "Brand"
+                                                                              ? feature[1]
+                                                                                    .value
+                                                                              : "Brand"
                                                                     }}</label
                                                                 >
                                                             </div>
@@ -1412,7 +1502,9 @@ function checkAndUpdateContact(formValue,formField){
                                                                     class="inline-block text-base-70 hover:text-alert-red cursor-pointer"
                                                                     @click="
                                                                         deleteFeature(
-                                                                            featureindex,index,fieldindex
+                                                                            featureindex,
+                                                                            index,
+                                                                            fieldindex,
                                                                         )
                                                                     "
                                                                     type="button"
@@ -1422,15 +1514,24 @@ function checkAndUpdateContact(formValue,formField){
                                                             </span>
                                                         </div>
                                                         <form
-                                                            v-if="showRepeater == 'feature_' + featureindex"
+                                                            v-if="
+                                                                showRepeater ==
+                                                                'feature_' +
+                                                                    featureindex
+                                                            "
                                                             class="mt-4"
                                                         >
-                                                            <fieldset class="space-y-4">
+                                                            <fieldset
+                                                                class="space-y-4"
+                                                            >
                                                                 <template
                                                                     v-for="(
-                                                                        fieldset, fieldsetindex
+                                                                        fieldset,
+                                                                        fieldsetindex
                                                                     ) in feature"
-                                                                    :key="fieldsetindex"
+                                                                    :key="
+                                                                        fieldsetindex
+                                                                    "
                                                                 >
                                                                     <template
                                                                         v-if="
@@ -1438,35 +1539,57 @@ function checkAndUpdateContact(formValue,formField){
                                                                             'image_picker'
                                                                         "
                                                                     >
-                                                                        <div class="">
+                                                                        <div
+                                                                            class=""
+                                                                        >
                                                                             <span
                                                                                 class="text-sm inline-flex items-center gap-2"
                                                                             >
-                                                                                Select Image
+                                                                                Select
+                                                                                Image
                                                                                 <span
                                                                                     class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
                                                                                 >
                                                                                     <HelpToolSvg />
-                                                                                    <ToolTip class="max-w-[200px!important]" :centerMode="true">
-                                                                                        Recommended image size 187px x 187px
+                                                                                    <ToolTip
+                                                                                        class="max-w-[200px!important]"
+                                                                                        :centerMode="
+                                                                                            true
+                                                                                        "
+                                                                                    >
+                                                                                        Recommended
+                                                                                        image
+                                                                                        size
+                                                                                        187px
+                                                                                        x
+                                                                                        187px
                                                                                     </ToolTip>
                                                                                 </span>
                                                                             </span>
-                                                                            <div class="mt-2">
+                                                                            <div
+                                                                                class="mt-2"
+                                                                            >
                                                                                 <div
                                                                                     v-if="
-                                                                                            fieldset.value
-                                                                                        "
+                                                                                        fieldset.value
+                                                                                    "
                                                                                     class="group mx-auto relative max-h-[198px] rounded-lg overflow-hidden"
                                                                                 >
                                                                                     <img
                                                                                         :src="
-                                                                                                fieldset
-                                                                                                    .value
-                                                                                                    .path
-                                                                                            "
+                                                                                            fieldset
+                                                                                                .value
+                                                                                                .path
+                                                                                        "
                                                                                         class="rounded-lg object-cover"
-                                                                                        :class="fieldset.text=='Affiliation Logo' || fieldset.text =='Recommendation Logo' ?'':'w-full h-full'"
+                                                                                        :class="
+                                                                                            fieldset.text ==
+                                                                                                'Affiliation Logo' ||
+                                                                                            fieldset.text ==
+                                                                                                'Recommendation Logo'
+                                                                                                ? ''
+                                                                                                : 'w-full h-full'
+                                                                                        "
                                                                                     />
                                                                                 </div>
                                                                                 <div
@@ -1479,7 +1602,8 @@ function checkAndUpdateContact(formValue,formField){
                                                                                         class="py-2.5 px-6"
                                                                                         @click.prevent="
                                                                                             toggleFieldsetRepeaterGallery(
-                                                                                                featureindex,index
+                                                                                                featureindex,
+                                                                                                index,
                                                                                             )
                                                                                         "
                                                                                     >
@@ -1487,10 +1611,13 @@ function checkAndUpdateContact(formValue,formField){
                                                                                     </Button>
 
                                                                                     <Button
-                                                                                        :danger="true"
+                                                                                        :danger="
+                                                                                            true
+                                                                                        "
                                                                                         type="button"
                                                                                         @click.prevent="
-                                                                                            fieldset.value = null
+                                                                                            fieldset.value =
+                                                                                                null
                                                                                         "
                                                                                     >
                                                                                         Delete
@@ -1499,7 +1626,9 @@ function checkAndUpdateContact(formValue,formField){
                                                                             </div>
                                                                             <div
                                                                                 class="mt-4"
-                                                                                v-if="!fieldset.value"
+                                                                                v-if="
+                                                                                    !fieldset.value
+                                                                                "
                                                                             >
                                                                                 <label
                                                                                     for="gallery-upload"
@@ -1508,7 +1637,8 @@ function checkAndUpdateContact(formValue,formField){
                                                                                         class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
                                                                                         @click.prevent="
                                                                                             toggleFieldsetRepeaterGallery(
-                                                                                                featureindex,index
+                                                                                                featureindex,
+                                                                                                index,
                                                                                             )
                                                                                         "
                                                                                     >
@@ -1522,7 +1652,7 @@ function checkAndUpdateContact(formValue,formField){
                                                                                         >
                                                                                             <span
                                                                                                 class="font-semibold text-primary-100"
-                                                                                            >Click
+                                                                                                >Click
                                                                                                 to
                                                                                                 upload</span
                                                                                             >
@@ -1542,8 +1672,15 @@ function checkAndUpdateContact(formValue,formField){
                                                                             'icon_selector'
                                                                         "
                                                                     >
-                                                                        <div class="">
-                                                                            <label class="text-sm inline-block font-semibold text-base-500 mb-1.5">{{fieldset.text }}</label>
+                                                                        <div
+                                                                            class=""
+                                                                        >
+                                                                            <label
+                                                                                class="text-sm inline-block font-semibold text-base-500 mb-1.5"
+                                                                                >{{
+                                                                                    fieldset.text
+                                                                                }}</label
+                                                                            >
                                                                             <IconList
                                                                                 class="six-cols"
                                                                                 style="
@@ -1567,7 +1704,9 @@ function checkAndUpdateContact(formValue,formField){
                                                                             <label
                                                                                 class="text-sm inline-block"
                                                                             >
-                                                                                {{fieldset.text }}
+                                                                                {{
+                                                                                    fieldset.text
+                                                                                }}
                                                                             </label>
                                                                             <div
                                                                                 class="relative inline-flex"
@@ -1630,10 +1769,12 @@ function checkAndUpdateContact(formValue,formField){
                                                                             'text'
                                                                         "
                                                                     >
-                                                                        <div class="">
+                                                                        <div
+                                                                            class=""
+                                                                        >
                                                                             <label
                                                                                 class="text-sm inline-block font-semibold text-base-500 mb-1.5"
-                                                                            >{{
+                                                                                >{{
                                                                                     fieldset.text
                                                                                 }}</label
                                                                             >
@@ -1652,10 +1793,12 @@ function checkAndUpdateContact(formValue,formField){
                                                                             'description'
                                                                         "
                                                                     >
-                                                                        <div class="">
+                                                                        <div
+                                                                            class=""
+                                                                        >
                                                                             <label
                                                                                 class="inline-block text-sm font-semibold text-base-500 mb-1.5"
-                                                                            >{{
+                                                                                >{{
                                                                                     fieldset.text
                                                                                 }}</label
                                                                             >
@@ -1680,7 +1823,13 @@ function checkAndUpdateContact(formValue,formField){
                                                     <div class="">
                                                         <button
                                                             class="flex items-center justify-between text-sm font-normal rounded-lg text-primary-100 hover:text-primary-100/80 group cursor-pointer"
-                                                            @click="addField(field.text, index, fieldindex)"
+                                                            @click="
+                                                                addField(
+                                                                    field.text,
+                                                                    index,
+                                                                    fieldindex,
+                                                                )
+                                                            "
                                                         >
                                                             <span
                                                                 class="flex items-center gap-2 group-hover:gap-2.5 transition-all duration-100 ease-in-out"
@@ -1697,10 +1846,12 @@ function checkAndUpdateContact(formValue,formField){
                                             class="flex items-center justify-between"
                                             v-if="field.type == 'switch_toggle'"
                                         >
-                                            <div class="inline-flex items-center gap-1">
+                                            <div
+                                                class="inline-flex items-center gap-1"
+                                            >
                                                 <span
                                                     class="text-sm inline-block font-medium"
-                                                >{{ field.text }}
+                                                    >{{ field.text }}
                                                 </span>
                                                 <span
                                                     class="inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
@@ -1709,7 +1860,9 @@ function checkAndUpdateContact(formValue,formField){
                                                     <ToolTip
                                                         class="max-w-[200px!important] !z-[99999]"
                                                         :centerMode="true"
-                                                    >{{ field.description }}</ToolTip
+                                                        >{{
+                                                            field.description
+                                                        }}</ToolTip
                                                     >
                                                 </span>
                                             </div>
@@ -1720,8 +1873,13 @@ function checkAndUpdateContact(formValue,formField){
                                                 />
                                             </div>
                                         </div>
-                                        <div class="" v-if="field.type == 'text'">
-                                            <label class="text-sm block font-medium">
+                                        <div
+                                            class=""
+                                            v-if="field.type == 'text'"
+                                        >
+                                            <label
+                                                class="text-sm block font-medium"
+                                            >
                                                 {{ field.text }}
                                             </label>
                                             <fieldset class="mt-1.5">
@@ -1729,13 +1887,23 @@ function checkAndUpdateContact(formValue,formField){
                                                     v-model="field.value"
                                                     placeholder="Enter text here"
                                                     type="text"
-                                                    @change="checkAndUpdateContact(field.value,field.name)"
+                                                    @change="
+                                                        checkAndUpdateContact(
+                                                            field.value,
+                                                            field.name,
+                                                        )
+                                                    "
                                                     :name="field.name"
                                                 />
                                             </fieldset>
                                         </div>
-                                        <div class="" v-if="field.type == 'url'">
-                                            <label class="text-sm block font-medium">
+                                        <div
+                                            class=""
+                                            v-if="field.type == 'url'"
+                                        >
+                                            <label
+                                                class="text-sm block font-medium"
+                                            >
                                                 {{ field.text }}
                                             </label>
                                             <fieldset class="mt-1.5">
@@ -1752,12 +1920,13 @@ function checkAndUpdateContact(formValue,formField){
                             </div>
                             <!-- social_network -->
                             <div
-                                class="px-6 "
+                                class="px-6"
                                 v-if="block.type == 'social_network'"
                             >
                                 <div class="">
-
-                                    <label class=" block font-medium" >{{ block.text }}</label>
+                                    <label class="block font-medium">{{
+                                        block.text
+                                    }}</label>
                                     <fieldset class="mt-1.5">
                                         <v-select
                                             v-model="block.value"
@@ -1770,22 +1939,34 @@ function checkAndUpdateContact(formValue,formField){
                                         >
                                             <template #selected-option="option">
                                                 <span>{{
-                                                        snakeToTitle(option.label)
-                                                    }}</span>
+                                                    snakeToTitle(option.label)
+                                                }}</span>
                                             </template>
                                             <template #option="option">
                                                 <span>{{
-                                                        snakeToTitle(option.label)
-                                                    }}</span>
+                                                    snakeToTitle(option.label)
+                                                }}</span>
                                             </template>
                                             <template v-slot:no-options>
                                                 <span></span>
                                             </template>
                                         </v-select>
                                     </fieldset>
-                                    <template  v-for="(site_url,urlindex) in block.url" :key="urlindex">
-                                        <div class=" mt-1.5" v-if="block.value.includes(urlindex)">
-                                            <label class="text-sm inline-block font-medium">
+                                    <template
+                                        v-for="(
+                                            site_url, urlindex
+                                        ) in block.url"
+                                        :key="urlindex"
+                                    >
+                                        <div
+                                            class="mt-1.5"
+                                            v-if="
+                                                block.value.includes(urlindex)
+                                            "
+                                        >
+                                            <label
+                                                class="text-sm inline-block font-medium"
+                                            >
                                                 {{ site_url.text }}
                                             </label>
                                             <fieldset class="mt-1.5">
@@ -1877,16 +2058,19 @@ function checkAndUpdateContact(formValue,formField){
                                             :name="block.name"
                                             class="flex-1"
                                         ></Slider>
-                                        <div
-                                            class="text-primary-100 openInput inline-flex items-center text-xs py-1.5 px-1.5 min-w-[40px] rounded-lg shadow-1 border border-primary-100 whitespace-nowrap"
-                                            contenteditable="false"
-                                            @input="
-                                                updateAgeRange(
-                                                    $event.target.textContent,
-                                                )
-                                            "
-                                        >
-                                            {{ option.value }} px
+
+                                        <div class="relative">
+                                            <Input
+                                                v-inputResize
+                                                type="number"
+                                                class="inline-block text-center !appearance-none min-w-[52px] !py-2 !h-auto pl-1 pr-5 text-xs sliderInput"
+                                                v-model="option.value"
+                                            />
+
+                                            <span
+                                                class="absolute top-[8px] right-[7px] text-xs"
+                                                >px</span
+                                            >
                                         </div>
                                     </div>
                                 </fieldset>
@@ -1955,10 +2139,14 @@ function checkAndUpdateContact(formValue,formField){
         </div>
         <div v-else class="">
             <div class="" v-if="builderStore.showGlobalSettingTab">
-                <EditorGlobalSettingAside @updateColorSettings="updateColorSettings" @updateTypographySettings="updateTypographySettings" @updateScrollToTopSettings="updateScrollToTopSettings" />
+                <EditorGlobalSettingAside
+                    @updateColorSettings="updateColorSettings"
+                    @updateTypographySettings="updateTypographySettings"
+                    @updateScrollToTopSettings="updateScrollToTopSettings"
+                />
             </div>
             <div v-if="builderStore.showSeoSettingTab">
-                <SeoSettingAside @toggleSeoModal="toggleSeoModal"/>
+                <SeoSettingAside @toggleSeoModal="toggleSeoModal" />
             </div>
             <div v-if="builderStore.showPageSettingTab">
                 <div class="">
@@ -1976,3 +2164,10 @@ function checkAndUpdateContact(formValue,formField){
         </div>
     </transition>
 </template>
+<style scoped>
+.sliderInput::-webkit-outer-spin-button,
+.sliderInput::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+</style>
