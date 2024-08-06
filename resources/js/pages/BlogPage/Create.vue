@@ -589,7 +589,7 @@ function fileSelected(file) {
                         </div>
                     </Modal>
                     <div
-                        class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6"
+                        class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6 z-[99999]"
                         v-if="showTempPreviewLink"
                     >
                         <p class="inline-flex items-center">
