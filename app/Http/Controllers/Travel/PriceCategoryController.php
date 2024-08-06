@@ -20,7 +20,7 @@ class PriceCategoryController extends Controller
     {
         $agency = userAgency();
         
-        return Cache::remember('travel_price_category' . $agency->slug, 1 * 24 * 60 * 60, function () use($agency) {
+        return Cache::remember('travel_price_category' . $agency->id, 1 * 24 * 60 * 60, function () use($agency) {
             return PriceCategoryResource::collection(TripPriceCategory::where('agency_id', $agency->id)->get());
         });
     }
@@ -55,7 +55,7 @@ class PriceCategoryController extends Controller
             'status' => 1
         ]);
 
-        Cache::forget('travel_price_category' . $agency->slug);
+        Cache::forget('travel_price_category' . $agency->id);
 
         return ApiResponse::created('Created successfully');
     }
@@ -110,7 +110,7 @@ class PriceCategoryController extends Controller
 
         $category->save();
 
-        Cache::forget('travel_price_category' . $agency->slug);
+        Cache::forget('travel_price_category' . $agency->id);
 
         return ApiResponse::created($message);
     }
@@ -126,7 +126,7 @@ class PriceCategoryController extends Controller
 
         $category->delete();
 
-        Cache::forget('travel_price_category' . $agency->slug);
+        Cache::forget('travel_price_category' . $agency->id);
 
         return ApiResponse::noContent();
     }

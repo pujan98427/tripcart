@@ -30,9 +30,10 @@ class PostController extends Controller
 
     public function store(PostRequest $request): JsonResponse
     {
+        $agency = userAgency();
         $validatedData = $request->validated();
         $validatedData["user_id"] = auth()->id();
-        $validatedData["agency_id"] = userAgency('id');
+        $validatedData["agency_id"] = $agency->id;
         $validatedData["published_on"] = now();
         try {
             DB::beginTransaction();
@@ -45,7 +46,7 @@ class PostController extends Controller
             if ($request->filled('gallery_id')) {
                 GalleryService::storeGalleryAssociations($request->gallery_id, $post->id, Post::class);
             }
-            Cache::forget("posts_list_" . auth()->user()->slug);
+            Cache::forget("posts_list_" . $agency->id);
 
             DB::commit();
             return ApiResponse::success([
@@ -109,18 +110,20 @@ class PostController extends Controller
 
     public function deletePostImage(Request $request): void
     {
-        if ($galleryableId = Post::whereSlug($request->slug)->where('agency_id', userAgency('id'))->first()->id) {
+        $agency = userAgency();
+        if ($galleryableId = Post::whereSlug($request->slug)->where('agency_id', $agency->id)->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, Post::class);
         }
-        Cache::forget("posts_list_" . auth()->user()->slug);
+        Cache::forget("posts_list_" . $agency->id);
 
         ApiResponse::noContent();
     }
 
     public function deleteSelectedPosts(Request $request): void
     {
+        $agency = userAgency();
         Post::where('agency_id', userAgency('id'))->whereIn('slug', $request->post_slugs)->delete();
-        Cache::forget("posts_list_" . auth()->user()->slug);
+        Cache::forget("posts_list_" . $agency->id);
         foreach ($request->post_slugs as $post_slug) {
             Cache::forget($post_slug);
         }
