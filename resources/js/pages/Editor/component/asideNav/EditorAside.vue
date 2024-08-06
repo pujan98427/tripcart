@@ -1021,7 +1021,7 @@ function checkAndUpdateContact(formValue, formField) {
                                         <Input
                                             v-inputResize
                                             type="number"
-                                            class="inline-block text-center !appearance-none min-w-[52px] !py-2 !h-auto px-2 text-xs sliderInput"
+                                            class="inline-block text-center !appearance-none min-w-[52px] !py-2 !h-auto !px-1 text-xs sliderInput"
                                             v-model="block.value"
                                         />
                                     </div>
