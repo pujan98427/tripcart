@@ -21,12 +21,12 @@
             class=" "
         >
             @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
-                <h2 class="text-center section-title text-tc_5xl">
+                <h2 class="text-center section-title text-tc_5xl max-w-[620px] mx-auto">
                     {{ $layout_settings[0]->value }}
                 </h2>
             @endif
             @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-                <p class="mt-2 md:mt-4 lg:text-tc_lg section-description text-center  font-medium">
+                <p class="mt-2 md:mt-4 lg:text-tc_lg section-description text-center  font-medium max-w-[620px] mx-auto">
                     {{ $layout_settings[1]->value }}
                 </p>
             @endif
