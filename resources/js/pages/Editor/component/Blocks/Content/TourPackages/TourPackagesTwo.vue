@@ -229,7 +229,7 @@ function showMoreDestinations(index) {
             class="bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-8 md:py-24 relative"
         >
             <h2
-                class="text-center text-tc_5xl section-title"
+                class="text-center text-tc_5xl section-title max-w-[620px] mx-auto"
                 v-if="
                     props.layout_settings &&
                     props.layout_settings[0] &&
@@ -239,7 +239,7 @@ function showMoreDestinations(index) {
                 {{ props.layout_settings[0].value }}
             </h2>
             <p
-                class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description"
+                class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[620px] mx-auto"
                 v-if="
                     props.layout_settings &&
                     props.layout_settings[1] &&

@@ -147,10 +147,10 @@ const getPostsData = async () => {
         {{ props.style_settings[1]?props.style_settings[1].value:'' }}
     </component>
     <div class="m-[var(--section-spacing)] relative blog-section">
-    <h2 class=" text-center text-tc_5xl section-title" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
+    <h2 class=" text-center text-tc_5xl section-title max-w-[620px] mx-auto" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
         {{props.layout_settings[0].value}}
     </h2>
-    <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium text-[rgb(var(--base-color-60))] section-description" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
+    <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium text-[rgb(var(--base-color-60))] section-description max-w-[620px] mx-auto" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
         {{ props.layout_settings[1].value }}
     </p>
     <div class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
