@@ -33,9 +33,6 @@ class CheckoutController extends Controller
 
     public function index(Request $request)
     {
-        // Forgetting the existing cache of the agency
-        forgetAgencyCache();
-        // Fetching the fresh data
         $agency = agency();
         $currency = $agency->currency;
 
