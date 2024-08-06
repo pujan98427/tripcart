@@ -103,7 +103,7 @@ watch(props, () => {
                     {{props.layout_settings[3].value}}
                 </h2>
                 <div
-                    class="space-y-6 mt-6 text-[clamp(16px,5vw,_var(--descriptionFontSize))] about-description"
+                    class="space-y-6 mt-6 text-[clamp(16px,5vw,_var(--descriptionFontSize))] about-description "
                 >
                     <p
                         v-if="
