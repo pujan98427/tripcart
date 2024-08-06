@@ -90,6 +90,7 @@ export type WebsiteInfo = {
     categories: Array<any>;
     bookingNumber: string | null;
     customDomain: string | null;
+    otherCategory: string | null;
 }
 
 export type Country = {
