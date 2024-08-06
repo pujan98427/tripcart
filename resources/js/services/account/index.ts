@@ -65,7 +65,7 @@ export async function purgeCloudflareCache()
 }
 export async function cacheClear()
 {
-    return await Api().post("/cache-clear");
+    return await Api().post("/clear-cache");
 }
 
 export async function checkSubdomain(formData)
