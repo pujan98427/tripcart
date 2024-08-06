@@ -22,7 +22,7 @@ class Header extends Component
     public $siteTagline = 'Awesome Travels';
     public $showSiteTitle = false;
     public $showSiteTagline = false;
-    public $siteFavicon = '/images/travelLogo.svg';
+    public $siteFavicon = '/images/fav-icon.svg';
     public $menu_id = 'default';
     public $stickyMenu = false;
     public $contact_email = 'email@domain.com';
@@ -71,7 +71,7 @@ class Header extends Component
             $this->siteTagline = $layout_settings && $layout_settings[3]->value?$layout_settings[3]->value:null;
             $this->showSiteTitle = $layout_settings && $layout_settings[4]->value?$layout_settings[4]->value:false;
             $this->showSiteTagline = $layout_settings && $layout_settings[5]->value?$layout_settings[5]->value:false;
-            $this->siteFavicon = $layout_settings && $layout_settings[6]->options && $layout_settings[6]->options->image && $layout_settings[6]->options->image->value?$layout_settings[6]->options->image->value->path:'/images/travelLogo.svg';
+            $this->siteFavicon = $layout_settings && $layout_settings[6]->options && $layout_settings[6]->options->image && $layout_settings[6]->options->image->value?$layout_settings[6]->options->image->value->path:'/images/fav-icon.svg';
             $this->menu_id = $layout_settings && $layout_settings[7] && $layout_settings[7]->menu_id && property_exists($layout_settings[7]->menu_id, 'slug') && $layout_settings[7]->menu_id->slug?$layout_settings[7]->menu_id->slug:null;
             $this->stickyMenu = $layout_settings && $layout_settings[8]->value?$layout_settings[8]->value:false;
             $this->contact_email = $layout_settings && $layout_settings[9]->fields && $layout_settings[9]->fields[0]->value?$layout_settings[9]->fields[0]->value:null;

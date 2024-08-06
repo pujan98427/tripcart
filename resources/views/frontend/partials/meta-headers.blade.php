@@ -84,8 +84,8 @@
     $twitterTitle = $twitterTitle ? $twitterTitle : $title;
     $twitterDescription = $twitterDescription ? $twitterDescription : $description;
     $layoutSettings = layoutSettings();
-    $icon = "";
-    $logo = "";
+    $icon = asset("images/favicon.ico");
+    $logo = asset("images/tripCartLogoMain.svg");
     $contact_telephone = $contact_email = "";
     $siteTitle = $siteName;
     if ($layoutSettings) {
