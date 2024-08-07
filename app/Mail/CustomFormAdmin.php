@@ -2,6 +2,7 @@
 
 namespace App\Mail;
 
+use App\Services\Email\EmailContentFormattingService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
 use Illuminate\Mail\Mailables\Content;
@@ -30,7 +31,7 @@ class CustomFormAdmin extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: $this->mailSetting['email_subject'],
+            subject: EmailContentFormattingService::formatEmailSubject($this->mailSetting, $this->mailData),
         );
     }
 

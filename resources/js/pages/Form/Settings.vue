@@ -155,7 +155,7 @@ const addSmartTag = (text_to_add) => {
                             <option
                                 v-for="(
                                 tag, index
-                            ) in smartTags"
+                            ) in smartTags.subject"
                                 :key="index"
                                 :value="tag"
                             >
@@ -210,7 +210,7 @@ const addSmartTag = (text_to_add) => {
                       <option
                         v-for="(
                                     tag, index
-                                ) in smartTags"
+                                ) in smartTags.content"
                         :key="index"
                         :value="tag"
                       >
