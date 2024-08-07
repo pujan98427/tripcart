@@ -36,7 +36,7 @@ class TravellerCount extends Component
         }
         $this->obtainGroupDiscounts();
         $this->isFirstCategory = $isFirstCategory;
-            $this->updateTravelerCountComponent($category['label']);
+        $this->updateTravelerCountComponent($category['label']);
     }
 
     public function obtainGroupDiscounts(): void

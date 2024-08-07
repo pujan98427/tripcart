@@ -159,28 +159,6 @@ const defaultColors = [
                         :max="setting.text == 'Bottom Offset' ? 400 : 100"
                         :step="1"
                     ></Slider>
-
-                    <!-- <div
-                        class="relative text-center text-xs rounded-lg shadow-1 border border-primary-100 text-base-100"
-                    >
-                        <span
-                            class="inline-block py-1.5 min-w-10 px-1.5 pr-5 openInput"
-                            contenteditable="true"
-                            v-numeric-only
-                            @input="
-                                ($event.target as HTMLDivElement).textContent
-                                    ? (setting.value = (
-                                          $event.target as HTMLDivElement
-                                      ).textContent)
-                                    : setting.value
-                            "
-                        >
-                            {{ setting.value  }}
-                        </span>
-                        <span class="absolute top-[5px] right-1">{{
-                            setting.unit
-                        }}</span>
-                    </div> -->
                     <div
                         class="relative  "
                     >
