@@ -16,7 +16,11 @@ class TripCloneController extends Controller
 {
     public function clone(Trip $trip)
     {
-        $previouslyClonedTrips = Trip:: where("slug", "like", $trip->slug . "%")->get();
+        $previouslyClonedTrips = Trip::query()
+            ->where("agency_id", $trip->agency_id)
+            ->where("slug", "like", $trip->slug . "%")
+            ->get();
+
         $newTrip = $trip->replicateQuietly()->fill([
             "name" => $trip->name . " Copy",
             "slug" => Str::slug($trip->slug) . "-".$previouslyClonedTrips->count(),
