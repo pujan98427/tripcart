@@ -20,12 +20,12 @@
 
 <div class="m-[var(--section-spacing)] relative destination-section">
     @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-        <h2 class="text-center text-tc_5xl section-title max-w-[620px] mx-auto">
+        <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto">
             {{ $layout_settings[1]->value }}
         </h2>
     @endif
     @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
-        <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[620px] mx-auto"> {{ $layout_settings[2]->value }}</p>
+        <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"> {{ $layout_settings[2]->value }}</p>
     @endif
     <div
             class="container-1320 mx-auto  destination-two grid md:grid-cols-2 lg:grid-cols-3 lg:[&>*:nth-child(1)]:col-span-2 lg:[&>*:nth-child(4)]:col-span-2 gap-5 md:gap-[22px] mt-8 md:mt-14 "
