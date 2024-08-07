@@ -14,10 +14,11 @@ use Illuminate\Support\Str;
 
 class TripCloneController extends Controller
 {
-    public function clone(Trip $trip)
+    public function clone($tripId)
     {
+        $trip = Trip::find($tripId);
         $previouslyClonedTrips = Trip::query()
-            ->where("agency_id", $trip->agency_id)
+            ->where("agency_id", userAgency("id"))
             ->where("slug", "like", $trip->slug . "%")
             ->get();
 
