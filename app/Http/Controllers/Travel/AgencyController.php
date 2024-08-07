@@ -370,6 +370,12 @@ class AgencyController extends Controller
                 } else {
                     Cache::forget($inquiry_form_cache_name);
                 }
+            }else{
+                $inquiryForm = TripInquiryForm::where('agency_id', $agency->id)->first();
+                if($inquiryForm){
+                    $inquiryForm->delete();
+                    Cache::forget("trip_inquiry_form_$agency_slug");
+                }
             }
             /*
              * Cache the trip highlight
