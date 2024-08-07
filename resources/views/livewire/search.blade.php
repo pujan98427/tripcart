@@ -1305,11 +1305,11 @@
                                                         $nextDepartures = $trip->nextDepartures();
                                                     @endphp
                                                     @if($nextDepartures && !empty($nextDepartures))
-                                                        <div>
-                                                            <h1>Next Departures</h1>
-                                                            <ul>
+                                                        <div class="mt-2">
+                                                            <span class="text-tc_xs text-[rgb(var(--base-color-100))]">Next Departures</span>
+                                                            <ul class="list-none">
                                                                 @foreach($nextDepartures as $nextDeparture)
-                                                                    <li>{{ $nextDeparture['start']['arrange'] }} ({{ $nextDeparture['available'] }} seats available)</li>
+                                                                    <li class="text-tc_xs leading-[1.71] pl-1.5 "><span class="inline-block text-secondary pr-1.5"><x-svgs.CheckedSmallSvg/></span> {{ $nextDeparture['start']['arrange'] }} <span class="italic">({{ $nextDeparture['available'] }} seats available)</span> </li>
                                                                 @endforeach
                                                             </ul>
                                                         </div>
