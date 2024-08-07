@@ -30,7 +30,9 @@ export const useAccountStore = defineStore("account", {
         timezones: [] as Timezone[],
         countries: [] as Country[],
         companyProfile: {} as Agency,
-        users: [] as Profile[]
+        users: {
+            data: [] as Profile[],
+        }
     }),
     getters: {
 
