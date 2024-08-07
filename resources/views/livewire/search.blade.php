@@ -52,7 +52,7 @@
             border-radius: 9999px;
             height: var(--slider-handle-height, 16px) !important;
             /* right: calc(var(--slider-handle-width, 16px)/2*-1);
-                            top: calc((var(--slider-handle-height, 16px) - var(--slider-height, 6px))/2*-1 + -1px); */
+                                top: calc((var(--slider-handle-height, 16px) - var(--slider-height, 6px))/2*-1 + -1px); */
             width: var(--slider-handle-width, 16px) !important;
         }
 
