@@ -26,7 +26,7 @@ async function purgeCloudflareCache(){
 
 <template>
     <div class=" ">
-        <h2 class="text-3xl text-base-90">Cloudflare Cache</h2>
+        <h2 class="text-3xl text-base-90">Cache</h2>
         <p class="text-base-70 text-sm mt-2">
             If your website does not reflect the changes, please clear the cache here. It takes 30-60 seconds to clear the cache
         </p>
