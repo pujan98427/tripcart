@@ -59,6 +59,17 @@ class TripSummary extends Component
         }else{
             $this->updateTravelerCount($categories[0]['id']);
         }
+        if ($oldData && $oldData['extra']) {
+            foreach ($oldData['extra'] as $extraservice) {
+                foreach ($this->extraServices as $key => $service) {
+                    foreach ($service->extra_service_items  as $service_item) {
+                        if ($extraservice['extra'] == $service_item->slug) {
+                            $this->updateExtraServicePrice($service_item->toArray(), $extraservice['quantity']);
+                        }
+                    }
+                }
+            }
+        }
     }
 
     #[On('update-traveller-count')]

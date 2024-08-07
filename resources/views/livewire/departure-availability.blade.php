@@ -4,7 +4,7 @@
             <h2 class="text-tc_4xl title">Booking</h2>
             <div class="mt-8">
                 <template x-if="dates.selectors.length > 1">
-                    <div class="lg:grid grid-cols-6 gap-4 hidden">
+                    <div class="lg:grid grid-cols-6 gap-4 hidden mb-14">
                         <template
                             x-for="(item, index) in dates.selectors"
                             :key="index"
@@ -24,7 +24,7 @@
                     </div>
                 </template>
                 <select
-                    class="sass-ui lg:hidden border border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-8 w-full rounded-lg"
+                    class="sass-ui lg:hidden border border-[rgb(var(--base-color-30))] mb-7 pl-4 py-2.5 pr-8 w-full rounded-lg"
                     x-model="selectedIndex"
                     x-on:change="selectHandler"
                     aria-labelledby="dates-selector"
@@ -40,14 +40,15 @@
                     </template>
                 </select>
                 <div
-                    class="mt-4 [&>*:not(:first-child)]:pt-7 [&>*:not(:first-child)]:lg:pt-10"
+                    class=" flex flex-col gap-7 lg:gap-10"
                 >
                     <template
                         x-for="(date, index) in dates.dates[selectedIndex]"
                         :key="index"
+                        class="hidden"
                     >
                         <div
-                            class="relative hover:z-[1]"
+                            class="relative hover:z-[1] ["
                             x-data="{ startDate: date.start.start_at, diffInDays: 0 }"
                             x-init="calculateDiffInDays(startDate)"
                             x-show="diffInDays > cutOfTime && (index <= 4 || bookingCardClass)"

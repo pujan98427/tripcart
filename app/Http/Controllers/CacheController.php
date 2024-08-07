@@ -14,9 +14,18 @@ class CacheController extends Controller
             $domain = userAgency('custom_domain');
             $cloudFlare = new CloudFlare();
             $response = $cloudFlare->purgeCache($domain);
-            return response()->json(['success' => 'Cloudflare cache purged successfully.'], 200);
+            return response()->json(['success' => 'Cache purged successfully.'], 200);
         }catch (\Exception $e){
-            return response()->json(['error' => 'Failed to purge Cloudflare cache.'], 500);
+            return response()->json(['error' => 'Failed to purge Cache.'], 500);
+        }
+    }
+    public function cacheClear()
+    {
+        try {
+            Artisan::call('cache:clear');
+            return response()->json(['success' => 'Cache cleared successfully.'], 200);
+        }catch (\Exception $e){
+            return response()->json(['error' => 'Failed to clear cache.'], 500);
         }
     }
     public function cacheClear()

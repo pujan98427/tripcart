@@ -42,7 +42,7 @@
             @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value == "video")
                 @if ($layout_settings[0]->options->video->value)
                     <div
-                        class="h-full w-full object-cover object-center hero-video-wrapper"
+                        class="aspect-[16/9] object-cover object-center hero-video-wrapper"
                     >
                         @php
                             $iframe = $layout_settings[0]->options->video->value;

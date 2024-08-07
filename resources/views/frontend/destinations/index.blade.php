@@ -120,9 +120,9 @@
                     $url .= "/$destination_slug/";
                 @endphp
 
-                <div class="relative rounded-lg group overflow-hidden">
+                <div class="relative aspect-[4/3] rounded-lg group overflow-hidden">
                     <figure
-                        class="w-full rounded-lg h-full min-h-[250px] max-h-[550px] dest-thumbnail"
+                        class=" rounded-lg   dest-thumbnail"
                     >
                         @if ($destination["image"])
                             <img
