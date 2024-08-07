@@ -1301,6 +1301,19 @@
                                                     >
                                                         View Details
                                                     </x-button>
+                                                    @php 
+                                                        $nextDepartures = $trip->nextDepartures();
+                                                    @endphp
+                                                    @if($nextDepartures && !empty($nextDepartures))
+                                                        <div>
+                                                            <h1>Next Departures</h1>
+                                                            <ul>
+                                                                @foreach($nextDepartures as $nextDeparture)
+                                                                    <li>{{ $nextDeparture['start']['arrange'] }} ({{ $nextDeparture['available'] }} seats available)</li>
+                                                                @endforeach
+                                                            </ul>
+                                                        </div>
+                                                    @endif
                                                 </div>
                                             </div>
                                         </div>

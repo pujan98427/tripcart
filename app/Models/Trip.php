@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Services\TripDate\NextDepartureService;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -197,5 +198,16 @@ class Trip extends Model
     public function userTripInfos()
     {
         return $this->hasMany(UserTripInfo::class);
+    }
+    public function nextDepartures()
+    {
+        $pricing   = $this->prices->where('is_default', 1)->first();
+        $dates = $pricing ? NextDepartureService::setDuration($this->duration_value_day, $this->duration_type)
+                ->setBufferTime($this->buffer_time)
+                ->setTripSlug($this->slug)
+                ->queryDomain($this->agency_id)
+                ->setDefaultPriceCategoryId($pricing->trip_price_category_id)
+                ->dates($this->id,3) : '';
+        return $dates;
     }
 }
