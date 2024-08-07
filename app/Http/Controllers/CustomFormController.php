@@ -49,4 +49,9 @@ class CustomFormController extends Controller
     {
         return $this->formService->emailDetail($agency_id);
     }
+
+    public function getCustomForms()
+    {
+        return $this->formService->getCustomForms();
+    }
 }

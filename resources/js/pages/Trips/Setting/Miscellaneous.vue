@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { onBeforeMount, ref } from "vue";
 import { createToaster } from "@/toast";
+import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Button from "@/components/Button.vue";
@@ -93,102 +94,104 @@ onBeforeMount(async () => {
 </script>
 
 <template>
-    <Header />
-    <AsideMenu />
-    <main class="bg-white min-h-full overflow-hidden">
-        <section class="pl-[282px]">
-            <div class="max-w-[1139px] p-8 bg-white mx-auto">
-                <h2 class="text-3xl text-base-90">Miscellaneous Settings</h2>
-                <div
-                    class="border-t border-base-30 mx-[calc(50%_-_50vw)] w-screen my-6"
-                ></div>
-                <form class="space-y-6" @submit.prevent="submitForm">
-                    <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[248px]">
-                            <label
-                                class="text-sm font-semibold text-base-100 block"
-                                for="email_address"
+    <Layout>
+        <Header />
+        <AsideMenu />
+        <main class="bg-white min-h-full overflow-hidden">
+            <section class="pl-[282px]">
+                <div class="max-w-[1139px] p-8 bg-white mx-auto">
+                    <h2 class="text-3xl text-base-90">Miscellaneous Settings</h2>
+                    <div
+                        class="border-t border-base-30 mx-[calc(50%_-_50vw)] w-screen my-6"
+                    ></div>
+                    <form class="space-y-6" @submit.prevent="submitForm">
+                        <div class="flex flex-col tablet-md:flex-row gap-4">
+                            <div class="basis-[248px]">
+                                <label
+                                    class="text-sm font-semibold text-base-100 block"
+                                    for="email_address"
+                                >
+                                    Tour Highlights
+                                </label>
+                            </div>
+                            <ArticleLoader :editor="true" v-if="loader" />
+                            <div
+                                v-if="loadEditor"
+                                class="min-h-[230px]  rounded-lg border w-full border-base-30"
                             >
-                                Tour Highlights
-                            </label>
+                                <Editor
+                                    :tools="{
+                                        unorderedList: {
+                                            class: List,
+                                            inlineToolbar: true,
+                                        },
+                                        paragraph: false,
+                                    }"
+                                    :note="description"
+                                    default-block="unorderedList"
+                                    class=""
+                                    :autofocus="true"
+                                    @save-note="updateValue"
+                                />
+                            </div>
                         </div>
-                        <ArticleLoader :editor="true" v-if="loader" />
-                        <div
-                            v-if="loadEditor"
-                            class="min-h-[230px]  rounded-lg border w-full border-base-30"
-                        >
-                            <Editor
-                                :tools="{
-                                    unorderedList: {
-                                        class: List,
-                                        inlineToolbar: true,
-                                    },
-                                    paragraph: false,
-                                }"
-                                :note="description"
-                                default-block="unorderedList"
-                                class=""
-                                :autofocus="true"
-                                @save-note="updateValue"
-                            />
-                        </div>
-                    </div>
 
-                    <div
-                        class="flex flex-col items-center tablet-md:flex-row gap-4"
-                    >
-                        <div class="basis-[248px]">
-                            <label
-                                class="text-sm font-semibold text-base-100 block"
-                                for="email_address"
-                            >
-                                Inquiry Form
-                            </label>
+                        <div
+                            class="flex flex-col items-center tablet-md:flex-row gap-4"
+                        >
+                            <div class="basis-[248px]">
+                                <label
+                                    class="text-sm font-semibold text-base-100 block"
+                                    for="email_address"
+                                >
+                                    Inquiry Form
+                                </label>
+                            </div>
+                            <div v-if="loadEditor" class="w-full">
+                                <v-select
+                                    v-model="inquiryForm"
+                                    :options="customForms"
+                                    label="title"
+                                    class="w-full text-sm"
+                                    placeholder="Select Filter"
+                                >
+                                    <template #no-options="{}">
+                                        This is the no options slot.
+                                    </template>
+                                </v-select>
+                            </div>
                         </div>
-                        <div v-if="loadEditor" class="w-full">
-                            <v-select
-                                v-model="inquiryForm"
-                                :options="customForms"
-                                label="title"
-                                class="w-full text-sm"
-                                placeholder="Select Filter"
-                            >
-                                <template #no-options="{}">
-                                    This is the no options slot.
-                                </template>
-                            </v-select>
+                        <div
+                            class="flex flex-col items-center tablet-md:flex-row gap-4"
+                        >
+                            <div class="basis-[248px]">
+                                <label
+                                    class="text-sm font-semibold text-base-100 block"
+                                    for="email_address"
+                                >
+                                    Button Label
+                                </label>
+                            </div>
+                            <div class=" w-full">
+                                <Input
+                                    type="text"
+                                    placeholder="Enter Button Label"
+                                    v-model="buttonLabel"
+                                />
+                            </div>
                         </div>
-                    </div>
-                    <div
-                        class="flex flex-col items-center tablet-md:flex-row gap-4"
-                    >
-                        <div class="basis-[248px]">
-                            <label
-                                class="text-sm font-semibold text-base-100 block"
-                                for="email_address"
-                            >
-                                Button Label
-                            </label>
-                        </div>
-                        <div class=" w-full">
-                            <Input
-                                type="text"
-                                placeholder="Enter Button Label"
-                                v-model="buttonLabel"
-                            />
-                        </div>
-                    </div>
-                    <div class="border-t border-base-30 pb-2"></div>
-                    <Button type="submit" classes="py-[11px] px-6 ">
-                        <spinner-svg1
-                            v-if="submitting"
-                            class="inline-block mr-2 mb-1"
-                        />Save
-                    </Button>
-                </form>
-            </div>
-        </section>
-    </main>
+                        <div class="border-t border-base-30 pb-2"></div>
+                        <Button type="submit" classes="py-[11px] px-6 ">
+                            <spinner-svg1
+                                v-if="submitting"
+                                class="inline-block mr-2 mb-1"
+                            />Save
+                        </Button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </Layout>
 </template>
 <style>
 .ce-toolbar__plus {

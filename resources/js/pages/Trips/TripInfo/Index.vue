@@ -6,6 +6,7 @@ import IconList from "@/components/IconList.vue";
 import TableLoader from "@/components/TableLoader.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import ValidationError from "@/components/ValidationError.vue";
+import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import { createToaster } from "@/toast";
@@ -111,9 +112,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
 </script>
 
 <template>
+    <Layout>
     <Header />
     <AsideMenu />
-    <main class="pl-[298px] bg-white overflow-hidden">
+    <main class="pl-[282px] bg-white overflow-hidden">
         <section class="max-w-[1139px] p-8 bg-white mx-auto">
             <h2 class="text-3xl">Tour Info</h2>
             <div
@@ -262,6 +264,7 @@ function errorMessage(index: number, field: string): Array<string | null> {
                     Save
                 </Button>
             </div>
-        </section>
-    </main>
+            </section>
+        </main>
+    </Layout>
 </template>

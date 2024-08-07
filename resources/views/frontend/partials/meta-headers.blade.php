@@ -84,8 +84,8 @@
     $twitterTitle = $twitterTitle ? $twitterTitle : $title;
     $twitterDescription = $twitterDescription ? $twitterDescription : $description;
     $layoutSettings = layoutSettings();
-    $icon = "";
-    $logo = "";
+    $icon = asset("images/favicon.ico");
+    $logo = asset("images/tripCartLogoMain.svg");
     $contact_telephone = $contact_email = "";
     $siteTitle = $siteName;
     if ($layoutSettings) {
@@ -127,6 +127,8 @@
             }
         }
     }
+    $icon = $icon?$icon:asset("images/favicon.ico");
+    $logo = $logo?$logo: asset("images/tripCartLogoMain.svg");
 @endphp
 
 <!-- Title and Description Meta Tags -->
@@ -315,8 +317,8 @@
 
 <!-- Favicon and Apple Touch Icon -->
 @if ($icon)
-    <link rel="shortcut icon" href="{{ $icon }}" type="" />
-    <link rel="icon" href="{{ $icon }}" />
+    <link rel="shortcut icon" href="{{ $icon }}" type="image/x-icon"/>
+    <link rel="icon" href="{{ $icon }}" type="image/x-icon"/>
     <link rel="apple-touch-icon" href="{{ $icon }}" />
     <link rel="apple-touch-startup-image" href="{{ $icon }}" />
     <meta rel="apple-touch-icon-precomposed" content="{{ $icon }}" />

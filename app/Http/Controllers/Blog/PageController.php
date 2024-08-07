@@ -168,16 +168,8 @@ class PageController extends Controller
             $pagesQuery->where("slug", "!=", $request["slug"]);
         }
 
-        $customForms = CustomForm::query()
-            ->select(['id', 'title', 'slug'])
-            ->where('agency_id', userAgency('id'))
-            ->whereIsActive(true)
-            ->latest()
-            ->get();
-
         return ApiResponse::success([
             'pages'         => $pagesQuery->get(),
-            'customForms'   => $customForms,
             'fileUploadUrl' => url("/"),
         ], 'Fetched successfully');
     }

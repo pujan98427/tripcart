@@ -62,7 +62,7 @@ class GalleryService
              */
             $image->storeAs(self::getImageStoragePath(), $filename);
 
-            if (in_array($extension, ["jpeg", "jpg", "png", "webp"])) {
+            if (in_array($extension, ["jpeg", "jpg", "png", "webp","JPEG","JPG","PNG","WEBP"])) {
                 /**
                  * Convert image to webp
                  */

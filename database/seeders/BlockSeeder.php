@@ -568,14 +568,14 @@ class BlockSeeder extends Seeder
                             "type"=>"text",
                             "name"=>"heading",
                             "text" => "Title",
-                            "value" => null,
+                            "value" => "Why Choose Us?",
                             "classes"=>'my-2',
                         ],
                         [
                             "name"=>"description",
                             "type"=>"description",
                             "text" => "Description",
-                            "value" => null,
+                            "value" => "You can change this section from Website Settings > Website Builder > Feature Section.",
                             "classes"=>'border-b my-4',
                         ],
                         [
@@ -1060,7 +1060,7 @@ class BlockSeeder extends Seeder
                             "text" => "Secondary Image",
                             "name"=>"secondary_banner",
                             "options" => [
-                                "image" => ["text" => "Image", "value" => null,"show_tooltip"=>true, "tooltip"=>"Recommended image size:  256px x 354px"]
+                                "image" => ["text" => "Image", "value" => null,"show_tooltip"=>true, "tooltip"=>"This image only works on layout 2 and Recommended image size:  256px x 354px"]
                             ],
                             "value"=>'image',
                             "classes"=>'border-b my-4',

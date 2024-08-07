@@ -278,7 +278,7 @@ function selectThisImage(image, socialType = null) {
                             ></div>
                         </div>
                         <div
-                            class="fixed left-[298px] right-0 bg-white z-[9999] bottom-0"
+                            class="fixed left-[282px] right-0 bg-white z-[9999] bottom-0"
                         >
                             <div class="max-w-[1139px] px-8 pb-8 mx-auto">
                                 <div

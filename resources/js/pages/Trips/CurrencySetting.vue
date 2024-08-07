@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import Layout from "@/layouts/Layout.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import Header from "@/components/Header.vue";
 import Button from "@/components/Button.vue";
@@ -70,58 +71,60 @@ const saveCurrency = async () => {
 </script>
 
 <template>
-    <Header />
+    <Layout>
+        <Header />
 
-    <AsideMenu />
-    <main
-        class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
-    >
-        <section class="max-w-[1139px] p-8 bg-white mx-auto">
-            <h2 class="text-3xl text-base-90">Currency Setting Page</h2>
+        <AsideMenu />
+        <main
+            class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
+        >
+            <section class="max-w-[1139px] p-8 bg-white mx-auto">
+                <h2 class="text-3xl text-base-90">Currency Setting Page</h2>
 
-            <div
-                class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
-            ></div>
+                <div
+                    class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
+                ></div>
 
-            <div v-if="!showSelect" class="mt-6">
-                <ArticleLoader :editor="true" />
-            </div>
-
-            <form v-else @submit.prevent="saveCurrency">
-                <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[200px] inline-flex items-center gap-1.5">
-                        <label
-                            for="currency"
-                            class="text-sm font-semibold text-base-100"
-                        >
-                            Select Currency
-                        </label>
-                    </div>
-                    <div class="w-full">
-                        <v-select
-                            class="w-full text-sm"
-                            v-model="savedCurrency"
-                            :options="currencies"
-                            clearable
-                            selectOnTab
-                            placeholder="select currency"
-                        >
-                            <template v-slot:no-options>
-                                <span></span>
-                            </template>
-                        </v-select>
-                    </div>
+                <div v-if="!showSelect" class="mt-6">
+                    <ArticleLoader :editor="true" />
                 </div>
 
-                <div class="border-t border-base-20 mt-6 mb-8"></div>
+                <form v-else @submit.prevent="saveCurrency">
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div class="basis-[200px] inline-flex items-center gap-1.5">
+                            <label
+                                for="currency"
+                                class="text-sm font-semibold text-base-100"
+                            >
+                                Select Currency
+                            </label>
+                        </div>
+                        <div class="w-full">
+                            <v-select
+                                class="w-full text-sm"
+                                v-model="savedCurrency"
+                                :options="currencies"
+                                clearable
+                                selectOnTab
+                                placeholder="select currency"
+                            >
+                                <template v-slot:no-options>
+                                    <span></span>
+                                </template>
+                            </v-select>
+                        </div>
+                    </div>
 
-                <Button
-                    type="submit"
-                    classes="py-[7px] px-6 block  inline-flex"
-                >
-                    <spinner-svg1 v-if="loading" class="mr-1 mt-0.5" />Save
-                </Button>
-            </form>
-        </section>
-    </main>
+                    <div class="border-t border-base-20 mt-6 mb-8"></div>
+
+                    <Button
+                        type="submit"
+                        classes="py-[7px] px-6 block  inline-flex"
+                    >
+                        <spinner-svg1 v-if="loading" class="mr-1 mt-0.5" />Save
+                    </Button>
+                </form>
+            </section>
+        </main>
+    </Layout>
 </template>

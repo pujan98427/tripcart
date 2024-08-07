@@ -132,14 +132,11 @@ onMounted(async () => {
                 >
                     Back
                 </Button>
-                <Button
+                <Button :loading="submitting"
                     button-type="submit"
-                    classes="py-[11px] px-6 flex !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
+                    classes="py-[11px] px-6 flex items-center  !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
                 >
-                    <SpinnerSvg1
-                        v-if="submitting"
-                        class="mr-1 mt-0.5"
-                    />Complete
+                    Complete
                 </Button>
             </div>
         </form>

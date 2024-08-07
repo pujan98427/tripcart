@@ -40,6 +40,7 @@ async function deleteNavigation(slug){
 </script>
 
 <template>
+    <Layout>
         <Header />
             <AsideMenu />
             <main class="pl-[282px] bg-white min-h-full overflow-hidden">
@@ -179,4 +180,5 @@ async function deleteNavigation(slug){
                
             </section>
         </main>
+    </Layout>
 </template>

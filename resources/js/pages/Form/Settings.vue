@@ -6,6 +6,9 @@ import { storeToRefs } from "pinia";
 import { customFormStore } from "@/store/customFormStore";
 import VSelect from "vue-select";
 import smartTags from "@/helpers/customFormSmartTags";
+import ValidationError from "@/components/ValidationError.vue";
+import HelpToolSvg from "../../svgs/HelpToolSvg.vue";
+import ToolTip from "../../components/ToolTip.vue";
 
 const formStore = customFormStore();
 const { formSettingTabs, formSettingCurrentTab, customForm, fromAddresses } = storeToRefs(formStore);
@@ -14,6 +17,17 @@ const addSmartTagQuill = (text_to_add) => {
     let quill_instance = Quill.find(div);
     var caret = quill_instance.getSelection(true);
     quill_instance.insertText(caret, text_to_add);
+};
+
+const addSmartTag = (text_to_add) => {
+    let input = document.getElementById("notification_subject");
+    let start_position = input.selectionStart;
+    let end_position = input.selectionEnd;
+    input.value = `${input.value.substring(
+        0,
+        start_position
+    )}${text_to_add}${input.value.substring(end_position, input.value.length)}`;
+    input.focus();
 };
 
 </script>
@@ -74,7 +88,18 @@ const addSmartTagQuill = (text_to_add) => {
                 </div>
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[200px] inline-flex items-center gap-1.5">
-                        <label class="text-sm font-semibold text-base-100" for="email_address"> From Address </label>
+                        <label class="text-sm font-semibold text-base-100" for="email_address"> From Email </label>
+                        <span
+                            class="align-middle inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                        >
+                                                <HelpToolSvg />
+                                                <ToolTip
+                                                    class="max-w-[200px!important] !z-[99999]"
+                                                    :centerMode="true"
+                                                >
+                                                    If you want to add a custom email you can do so by going to Email Notifications > Settings and choose other option and fill correct details.
+                                                </ToolTip>
+                                            </span>
                     </div>
                     <div class="flex-1">
                       <v-select
@@ -101,14 +126,63 @@ const addSmartTagQuill = (text_to_add) => {
                         <Input v-model="customForm.form_settings.reply_to" class="w-full" placeholder="%field_id='%'" type="email"/>
                     </div>
                 </div>
-                <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[200px] inline-flex items-center gap-1.5">
-                        <label class="text-sm font-semibold text-base-100" for="email_address"> Email Subject </label>
+<!--                <div class="flex flex-col tablet-md:flex-row gap-4">-->
+<!--                    <div class="basis-[200px] inline-flex items-center gap-1.5">-->
+<!--                        <label class="text-sm font-semibold text-base-100" for="email_address"> Email Subject </label>-->
+<!--                    </div>-->
+<!--                    <div class="flex-1">-->
+<!--                        <Input v-model="customForm.form_settings.email_subject" class="w-full" placeholder="General Inquiry Form" type="text"/>-->
+<!--                    </div>-->
+<!--                </div>-->
+
+                <div class="">
+                    <div class="flex justify-end space-x-2">
+                        <select
+                            id="smart_tag_for_subject"
+                            class="sass-ui !bg-base-20 min-w-[210px] inline-block py-1.5 text-sm rounded-lg px-4 font-semibold text-base-400 mb-2"
+                            @change="
+                            addSmartTag(
+                                (
+                                    $event.target as HTMLSelectElement
+                                ).value
+                            )
+                        "
+                        >
+                            <!-- use select 2 -->
+                            <option value="" selected disabled>
+                                Personalization
+                            </option>
+                            <option
+                                v-for="(
+                                tag, index
+                            ) in smartTags.subject"
+                                :key="index"
+                                :value="tag"
+                            >
+                                {{ tag }}
+                            </option>
+                        </select>
                     </div>
-                    <div class="flex-1">
-                        <Input v-model="customForm.form_settings.email_subject" class="w-full" placeholder="General Inquiry Form" type="text"/>
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div class="basis-[200px] inline-flex items-center gap-1.5">
+                            <label
+                                class="text-sm font-semibold text-base-100"
+                                for="notification_subject"
+                            >
+                                Subject</label
+                            >
+                        </div>
+                        <div class="flex-1">
+                            <Input
+                                id="notification_subject"
+                                v-model="customForm.form_settings.email_subject"
+                                class="w-full"
+                                type="text"
+                            />
+                        </div>
                     </div>
                 </div>
+
 
               <div class="">
                 <div class="flex items-center justify-between">
@@ -120,7 +194,7 @@ const addSmartTagQuill = (text_to_add) => {
                   </label>
                   <div class="space-x-2">
                     <select
-                      class="sass-ui !bg-base-20 min-w-[210px]  inline-block py-1.5  text-sm rounded-lg  px-4 font-semibold text-base-400 "
+                      class="sass-ui !bg-base-20 min-w-[210px] inline-block py-1.5 text-sm rounded-lg  px-4 font-semibold text-base-400"
                       @change="
                                 addSmartTagQuill(
                                     (
@@ -136,7 +210,7 @@ const addSmartTagQuill = (text_to_add) => {
                       <option
                         v-for="(
                                     tag, index
-                                ) in smartTags"
+                                ) in smartTags.content"
                         :key="index"
                         :value="tag"
                       >
@@ -153,14 +227,9 @@ const addSmartTagQuill = (text_to_add) => {
                     theme="snow"
                     toolbar="essential"
                     content-type="html"
-                    style="min-height: 150px;font-size:14px !important;     font-family: inherit;"
+                    style="min-height: 150px;font-size:14px !important; font-family: inherit;"
                   />
                 </div>
-<!--                <ValidationError-->
-<!--                  :errors="-->
-<!--                            formStore.validationErrors?.name-->
-<!--                        "-->
-<!--                />-->
               </div>
 
             </div>
@@ -176,7 +245,7 @@ const addSmartTagQuill = (text_to_add) => {
         leave-from-class="transform opacity-100 scale-100"
         leave-to-class="transform opacity-0 scale-95"
     >
-    <div v-if="formSettingCurrentTab == 'confirmations'" class="space-y-6">
+    <div v-if="formSettingCurrentTab == 'confirmation'" class="space-y-6">
         <div class="">
             <label class="text-sm font-semibold text-base-100" for="email_address"> Successful form submission message </label>
             <textarea v-model="customForm.form_settings.confirmation_message" class="w-full mt-1.5 h-32 border border-base-30 rounded-lg p-4 min-h-[140px]" placeholder="Your text here..."></textarea>

@@ -133,9 +133,9 @@ const deleteTrip = async (tripSlug) => {
     }
 };
 
-const cloneTrip = async (tripSlug) => {
+const cloneTrip = async (tripId) => {
     try {
-        const response = await cloneTripData(tripSlug);
+        const response = await cloneTripData(tripId);
         await fetchTripList();
         toast.success("Cloned Successfully !");
     } catch (error) {
@@ -206,7 +206,7 @@ const isAllChecked = computed(() => {
         <Header />
         <main class="">
             <AsideMenu />
-            <section class="pl-[298px]">
+            <section class="pl-[282px]">
                 <div class="max-w-[1200px] p-8 bg-white mx-auto">
                     <div>
                         <div class="flex items-center justify-between">
@@ -439,7 +439,7 @@ const isAllChecked = computed(() => {
                                                             class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
                                                             @click="
                                                                 cloneTrip(
-                                                                    trip.slug,
+                                                                    trip.id,
                                                                 )
                                                             "
                                                         >

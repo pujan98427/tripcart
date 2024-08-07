@@ -70,6 +70,7 @@ Route::post('/forgot-password', [AuthController::class, 'forgetPassword'])->name
 
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/purge-cache', [CacheController::class, 'purgeCache'])->middleware('throttle:1,60');
+    Route::post('/clear-cache', [CacheController::class, 'cacheClear']);
     Route::get('/user', [AuthController::class, 'authUser']);
     Route::get('/get-dashboard-records', [DashboardController::class, 'getRecords']);
     Route::get('/get-dashboard-bookings/{period}', [DashboardController::class, 'getDashboardBookingsRevenues']);
@@ -110,7 +111,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('trips/{trip}/restore', [TripController::class, 'restore'])->middleware('can:manage_tours');
     Route::post('trips/{tripSlug}/force-delete', [TripController::class, 'forceDelete'])->middleware('can:manage_tours');
     Route::post('trips/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo'])->middleware('can:manage_tours');
-    Route::post('trips/{trip}/clone', [TripCloneController::class, 'clone'])->middleware('can:manage_tours');
+    Route::post('trips/{tripId}/clone', [TripCloneController::class, 'clone'])->middleware('can:manage_tours');
     Route::get('get-durations', [TripController::class, 'getDurations']);
     Route::post('trips/generate-slug', [TripController::class, 'generateSlug']);
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);

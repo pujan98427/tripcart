@@ -29,8 +29,8 @@ export async function deleteMultipleTripData(formData) {
     return await Api().post("/trips/delete-selected-trips", formData);
 }
 
-export async function cloneTripData(tripSlug) {
-    return await Api().post(`/trips/${tripSlug}/clone`);
+export async function cloneTripData(tripId) {
+    return await Api().post(`/trips/${tripId}/clone`);
 }
 
 export async function saveDefaultTrip() {

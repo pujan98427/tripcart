@@ -98,7 +98,8 @@
                         </div>
                         <div class="flex  justify-between">
                             <p class="text-tc_sm text-[rgb(var(--base-color-100))] ">
-                                Add-ons
+                                Extra Services 
+
                                 @foreach($booking->bookkeepings as $keeping)
                                     @if($keeping->accountable_type === 'App\\Models\\ExtraServiceItem')
                                         <span class="block mt-1 text-[rgb(var(--base-color-70))]">{{ $keeping->quantity }} {{ $keeping->accountable->title }} x {{$currency}}{{ $keeping->base_price }}</span>

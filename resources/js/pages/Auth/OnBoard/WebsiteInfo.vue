@@ -61,13 +61,14 @@ const formData = ref<WebsiteInfo>({
     tourType: "",
     categories: [],
     bookingNumber: "",
+    otherCategory: "",
 });
 
 const websiteInfo = ref({
     id: null,
     title: "",
 });
-
+const showOtherCategory = ref(false);
 const showCustomDomain = ref(false);
 
 const onChange = () => {
@@ -81,6 +82,19 @@ const onChange = () => {
     }
     formData.value.stage = websiteInfo.value.title;
 };
+const onChangeCategory = (value) => {
+    if (Array.isArray(value)) {
+        const isAaaGeneralPresent = value.some((item) => item.slug === "other");
+        showOtherCategory.value = isAaaGeneralPresent;
+    }
+};
+const onDeselectCategory = (value) => {
+    if (value && value.slug === "other") {
+        showOtherCategory.value = false;
+        formData.value.otherCategory = "";
+    }
+};
+
 onMounted(async () => {
     await fetchCategories();
     // set the form data
@@ -93,9 +107,14 @@ onMounted(async () => {
         (item) => item.title === formData.value.stage,
     );
 
-    // If custom domain is already added
-    if (formData.value.customDomain) {
+    // If custom domain is added
+    if (store.companyProfile.website_info?.customDomain) {
         showCustomDomain.value = true;
+    }
+
+    // If otherCategory is added
+    if (store.companyProfile.website_info?.otherCategory) {
+        showOtherCategory.value = true;
     }
 });
 
@@ -129,6 +148,7 @@ interface ErrorInterface {
     tourType?: Array<string>;
     categories?: Array<string>;
     bookingNumber?: Array<string>;
+    otherCategory?: Array<string>;
 }
 const validationError = ref<ErrorInterface>({});
 </script>
@@ -211,9 +231,25 @@ const validationError = ref<ErrorInterface>({});
                     :clearable="false"
                     :placeholder="'Select your answer'"
                     :searchable="false"
+                    @option:selected="onChangeCategory"
+                    @option:deselected="onDeselectCategory"
                 >
                 </v-select>
                 <ValidationError :errors="validationError.categories ?? []" />
+            </div>
+            <div class=" " v-if="showOtherCategory">
+                <label class="text-base-100 text-sm font-medium"
+                    >Other Category</label
+                >
+                <Input
+                    type="text"
+                    class="mt-1.5 openInput focus:border-secondary-100"
+                    placeholder="Enter your answer"
+                    v-model="formData.otherCategory"
+                />
+                <ValidationError
+                    :errors="validationError.otherCategory ?? []"
+                />
             </div>
             <div class=" ">
                 <label class="text-base-100 text-sm font-medium"

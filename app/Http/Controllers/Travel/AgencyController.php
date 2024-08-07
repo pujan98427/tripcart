@@ -28,6 +28,8 @@ use App\Services\InitialResourceCreatorService;
 use Exception;
 use Illuminate\Support\Facades\DB;
 
+use function PHPUnit\Framework\isEmpty;
+
 class AgencyController extends Controller
 {
     public function store(AgencyStoreRequest $request): JsonResponse
@@ -97,6 +99,7 @@ class AgencyController extends Controller
             "tourType" => "nullable|string",
             "categories" => "required|array",
             "bookingNumber" => "nullable|string",
+            "otherCategory" => "nullable|string",
         ], [
             'customDomain.url' => 'Website link should be a valid domain (https://example.com)'
         ]);
@@ -115,11 +118,12 @@ class AgencyController extends Controller
             "categories" => $request->categories,
             "bookingNumber" => $request->bookingNumber,
             "customDomain" => $request->customDomain,
+            "otherCategory" => $request->otherCategory,
         ];
         $agency->website_info = json_encode($websiteInfo);
         $agency->save();
         $cache_key = clientDomainKey();
-        Cache::forget("agency_".$cache_key);
+        Cache::forget("agency_" . $cache_key);
         return ApiResponse::created('Website info saved successfully');
     }
     public function storeAgencyAddress(Request $request)
@@ -143,7 +147,7 @@ class AgencyController extends Controller
         $agency->save();
 
         $cache_key = clientDomainKey();
-        Cache::forget("agency_".$cache_key);
+        Cache::forget("agency_" . $cache_key);
         return ApiResponse::created('Agency address saved successfully');
     }
 
@@ -187,15 +191,12 @@ class AgencyController extends Controller
         }
 
         $agency->currency = $request->currency;
-        $agency_cache_key = "";
-        if (isDomain()) {
-            $agency_cache_key = "$agency->domain." . env('HOSTING_DOMAIN');
-        } else {
-            $agency_cache_key = str_replace(array("http://", "https://"), "", $agency->custom_domain);
-        }
-        Cache::forget("agency_$agency_cache_key");
         $agency->save();
-
+        
+        $cache_key = "agency_" . authUserDomainKey();
+        if(Cache::has($cache_key)){
+            Cache::forget($cache_key);
+        }
         return ApiResponse::success([], "Saved Successfully");
     }
 
@@ -357,25 +358,30 @@ class AgencyController extends Controller
             $highlight->description = $request->description;
             $highlight->save();
 
-            $inquiryForm = [];
-            if ($request->has('inquiryForm') && $customForm = CustomForm::where(['agency_id' => $agency->id, 'slug' => $request->inquiryForm['slug']])->first()) {
+            $agency_slug = slug($agency->title);
+            if ($request->has('inquiryForm') && !empty($request->inquiryForm) && $customForm = CustomForm::where(['agency_id' => $agency->id, 'slug' => $request->inquiryForm['slug']])->first()) {
                 $inquiryForm = TripInquiryForm::updateOrCreate(
                     ['agency_id' => $agency->id],
-                    ['custom_form_id' => $customForm->id, 'button_label' => $request->button_label ?? 'Inquire Now']
+                    ['custom_form_id' => $customForm->id, 'button_label' => $request->button_label ?? 'Ask a Question']
                 );
+                $inquiry_form_cache_name = "trip_inquiry_form_$agency_slug";
+                if ($inquiryForm) {
+                    Cache::put($inquiry_form_cache_name, $inquiryForm);
+                } else {
+                    Cache::forget($inquiry_form_cache_name);
+                }
+            }else{
+                $inquiryForm = TripInquiryForm::where('agency_id', $agency->id)->first();
+                if($inquiryForm){
+                    $inquiryForm->delete();
+                    Cache::forget("trip_inquiry_form_$agency_slug");
+                }
             }
             /*
              * Cache the trip highlight
              */
-            $agency_slug = slug($agency->title);
             $activity_cache_name = "trip_highlight_$agency_slug";
             Cache::put($activity_cache_name, $highlight);
-            $inquiry_form_cache_name = "trip_inquiry_form_$agency_slug";
-            if ($inquiryForm) {
-                Cache::put($inquiry_form_cache_name, $inquiryForm);
-            } else {
-                Cache::forget($inquiry_form_cache_name);
-            }
 
             return ApiResponse::successObject($highlight, 'Tour highlight saved successfully');
         } catch (\Exception $e) {
