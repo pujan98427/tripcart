@@ -15,8 +15,10 @@ class ExtraServiceItem extends Component
     public int $quantity = 0;
     public $currency = '';
     public $showFullDescription = false;
+    public $oldData = [];
+    public $loopIndex = 0;
 
-    public function mount($extraService, $extra_service_items, $currency)
+    public function mount($extraService, $extra_service_items, $currency, $oldData, $loopIndex)
     {
         $this->extraService = $extraService;
         $this->extra_service_items = $extra_service_items;
@@ -32,6 +34,14 @@ class ExtraServiceItem extends Component
             }else{
                 $this->activeItem->image = null;
             }
+        }
+        if ($oldData && array_key_exists($loopIndex, $oldData['extra']) && $oldData['extra'][$loopIndex]['quantity']) {
+            $this->item = ModelsExtraServiceItem::where('slug',$oldData['extra'][$loopIndex]['extra'])->first();
+            $this->activeItem = $defaultItem;
+            $this->quantity = $oldData['extra'][$loopIndex]['quantity'];
+            $this->updateQuantity();
+        }else{
+            $this->oldData = 0;
         }
     }
 
