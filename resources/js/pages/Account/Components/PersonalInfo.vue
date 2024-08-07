@@ -25,7 +25,9 @@ const store = useAccountStore();
 const toast = createToaster();
 
 const profile = ref<Profile>(<Profile>{});
-const validationErrors = ref<UpdateProfileValidation>(<UpdateProfileValidation>{});
+const validationErrors = ref<UpdateProfileValidation>(
+    <UpdateProfileValidation>{},
+);
 const usernameLoading = ref(false);
 const usernameResponseMessage = ref(null);
 const usernameAvailable = ref(false);
@@ -36,31 +38,31 @@ const securityKey = ref("");
 
 const checkUsernameDf = useDebounceFn(() => {
     checkUsername();
-}, 500)
+}, 500);
 
-async function checkUsername(){
-    if(!profile.value.username) {
+async function checkUsername() {
+    if (!profile.value.username) {
         usernameResponseMessage.value = null;
         usernameAvailable.value = false;
         return;
     }
     usernameLoading.value = true;
     usernameResponseMessage.value = null;
-    try{
+    try {
         const formData = {
-            username: profile.value.username
+            username: profile.value.username,
         };
-        const response = await store.dispatchCheckUsername(formData)
-        if(response.data.status === 'success'){
+        const response = await store.dispatchCheckUsername(formData);
+        if (response.data.status === "success") {
             usernameResponseMessage.value = response.data.message;
             usernameAvailable.value = true;
-        }else{
+        } else {
             usernameResponseMessage.value = response.data.message;
             usernameAvailable.value = false;
         }
-    }catch (error){
+    } catch (error) {
         toast.error("something went wrong.");
-    }finally {
+    } finally {
         usernameLoading.value = false;
     }
 }
@@ -69,10 +71,10 @@ async function fileSelection(file: Image) {
     profile.value.avatar = file.path;
 }
 
-async function updateProfile(){
+async function updateProfile() {
     profileSubmitting.value = true;
-    try{
-        const formData = {...profile.value}
+    try {
+        const formData = { ...profile.value };
         const response = await store.dispatchUpdateProfile(formData);
         validationErrors.value = {};
         usernameLoading.value = false;
@@ -80,10 +82,10 @@ async function updateProfile(){
         usernameAvailable.value = false;
         toast.success(response.data.message);
         await authStore.fetchUser();
-    }catch (error){
+    } catch (error) {
         validationErrors.value = error.response.data.errors;
         toast.error(error.response.data.message);
-    }finally {
+    } finally {
         profileSubmitting.value = false;
     }
 }
@@ -95,33 +97,39 @@ const confirmDelete = async () => {
     deleteSubmitting.value = true;
     try {
         const formData = {
-            security_key: securityKey.value
-        }
-        const response  = await store.dispatchDeleteAgencyProfile(formData)
-        if (response){
+            security_key: securityKey.value,
+        };
+        const response = await store.dispatchDeleteAgencyProfile(formData);
+        if (response) {
             toast.success(response.data.message);
             window.location.reload();
         }
-    }catch (error) {
+    } catch (error) {
         toast.error(error.response.data.message);
-    }finally {
+    } finally {
         deleteSubmitting.value = false;
     }
 };
 
 onMounted(() => {
     profile.value = authStore.user;
-    if(!profile.value.timezone_id){
+    if (!profile.value.timezone_id) {
         profile.value.timezone_id = 38;
     }
-})
+});
 </script>
 
 <template>
     <div class=" ">
         <!--Delete Modal-->
-        <div class="fixed z-[9999] top-0 left-0 bottom-0 right-0" v-if="showDeleteModal">
-            <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-90 opacity-50" @click.prevent="toggleDeleteModal"></div>
+        <div
+            class="fixed z-[9999] top-0 left-0 bottom-0 right-0"
+            v-if="showDeleteModal"
+        >
+            <div
+                class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-90 opacity-50"
+                @click.prevent="toggleDeleteModal"
+            ></div>
             <div class="flex justify-center items-center h-full w-full p-4">
                 <div class="z-1 w-full max-w-[631px]">
                     <!-- 504 -->
@@ -130,21 +138,48 @@ onMounted(() => {
                             <h2 class="text-xl text-base-100">
                                 Are you sure you want to delete?
                             </h2>
-                            <button class="text-alert-red hover:opacity-70" @click.prevent="toggleDeleteModal">
+                            <button
+                                class="text-alert-red hover:opacity-70"
+                                @click.prevent="toggleDeleteModal"
+                            >
                                 <CrossSvg />
                             </button>
                         </div>
-                        <div class="text-[#C53C32] mt-6 border-y font-medium border-[#F17168] py-3.5 px-6 -ml-6 w-[calc(100%_+_48px)] bg-[#FEE8E7]">
-                            This action <span class="font-medium">CANNOT</span>  be undone!
+                        <div
+                            class="text-[#C53C32] mt-6 border-y font-medium border-[#F17168] py-3.5 px-6 -ml-6 w-[calc(100%_+_48px)] bg-[#FEE8E7]"
+                        >
+                            This action
+                            <span class="font-medium">CANNOT</span> be undone!
                         </div>
-                        <p class="mt-6 ">
-                            It will permanently delete your website. Please type <strong class="font-medium uppercase">{{ store.companyProfile.title }}</strong> in the box to confirm.
+                        <p class="mt-6">
+                            It will permanently delete your website. Please type
+                            <strong class="font-medium uppercase">{{
+                                store.companyProfile.title
+                            }}</strong>
+                            in the box to confirm.
                         </p>
-                        <Input type="text" class="mt-6 min-h-[56px]" :placeholder="store.companyProfile.title ?? 'Type here...'" v-model="securityKey"/>
+                        <Input
+                            type="text"
+                            class="mt-6 min-h-[56px]"
+                            :placeholder="
+                                store.companyProfile.title ?? 'Type here...'
+                            "
+                            v-model="securityKey"
+                        />
 
-                        <div class="flex items-center justify-end mt-6 space-x-4">
-                            <Button class="w-full flex justify-center" :danger="true" @click="confirmDelete">
-                                <spinner-svg1 class="mr-1 mt-0.5" v-if="deleteSubmitting"/>  <span>I Understand, Delete My Account</span>
+                        <div
+                            class="flex items-center justify-end mt-6 space-x-4"
+                        >
+                            <Button
+                                class="w-full flex justify-center"
+                                :danger="true"
+                                @click="confirmDelete"
+                            >
+                                <spinner-svg1
+                                    class="mr-1 mt-0.5"
+                                    v-if="deleteSubmitting"
+                                />
+                                <span>I Understand, Delete My Account</span>
                             </Button>
                         </div>
                     </div>
@@ -152,8 +187,11 @@ onMounted(() => {
             </div>
         </div>
 
-
-        <select-file ref="selectAvatar" title="Select Avatar" @file-selected="fileSelection"/>
+        <select-file
+            ref="selectAvatar"
+            title="Select Avatar"
+            @file-selected="fileSelection"
+        />
         <h2 class="text-3xl text-base-90">Profile</h2>
         <p class="text-base-70 text-sm mt-2">
             Manage settings for your personal profile.
@@ -164,87 +202,179 @@ onMounted(() => {
         <form class="space-y-6" @submit.prevent="updateProfile">
             <div class="flex flex-col md:flex-row gap-4">
                 <div class="basis-[248px]">
-                    <label for="trip" class="text-sm  font-semibold text-base-100">Profile Picture
+                    <label
+                        for="trip"
+                        class="text-sm font-semibold text-base-100"
+                        >Profile Picture
                         <span
-                                                class="align-middle inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
-                                            >
-                                                <HelpToolSvg />
-                                                <ToolTip
-                                                    class="max-w-[200px!important] !z-[99999]"
-                                                    :centerMode="true"
-                                                >Recommended image size
-                                                    200px x 200px</ToolTip
-                                                >
-                                            </span>
-
+                            class="align-middle inline-block text-base-50 group hover:text-primary-100 relative cursor-pointer"
+                        >
+                            <HelpToolSvg />
+                            <ToolTip
+                                class="max-w-[200px!important] !z-[99999]"
+                                :centerMode="true"
+                                >Recommended image size 200px x 200px</ToolTip
+                            >
+                        </span>
                     </label>
                 </div>
                 <div class="flex-1">
                     <div class="flex items-center gap-4">
-                        <img v-if="profile.avatar" class="w-20 h-20 rounded-lg object-cover" :src="profile.avatar" alt="Rounded avatar" />
-                        <img v-else class="w-20 h-20 rounded-lg" src="/images/avatar.png" alt="Rounded avatar" />
-                        <ButtonOutline class="px-6 py-3 text-sm" @click.prevent="$refs.selectAvatar.openDialog()">Upload Avatar</ButtonOutline>
+                        <img
+                            v-if="profile.avatar"
+                            class="w-20 h-20 rounded-lg object-cover"
+                            :src="profile.avatar"
+                            alt="Rounded avatar"
+                        />
+                        <img
+                            v-else
+                            class="w-20 h-20 rounded-lg"
+                            src="/images/avatar.png"
+                            alt="Rounded avatar"
+                        />
+                        <ButtonOutline
+                            class="px-6 py-3 text-sm"
+                            @click.prevent="$refs.selectAvatar.openDialog()"
+                            >Upload Avatar</ButtonOutline
+                        >
                     </div>
                 </div>
             </div>
             <!-- form field -->
             <div class="flex flex-col md:items-center md:flex-row gap-4">
                 <div class="basis-[248px]">
-                    <label for="trip" class="text-sm font-semibold text-base-100">Username</label>
+                    <label
+                        for="trip"
+                        class="text-sm font-semibold text-base-100"
+                        >Username</label
+                    >
                 </div>
                 <div class="flex-1">
-                    <Input v-model="profile.username" type="text" class="" placeholder="Enter username" @input="checkUsernameDf"/>
-                    <ValidationError v-if="validationErrors.username" :errors="validationErrors.username" />
-                    <small v-if="usernameLoading" class="flex mt-1"><spinner-svg1 class="mr-1 mt-0.5" v-if="!profileSubmitting"/>Checking...</small>
-                    <small v-if="usernameResponseMessage && usernameAvailable" class="flex text-green-700 mt-1"><span><checked-svg class="mr-1 mt-0.5 h-5"/></span>{{ usernameResponseMessage }}</small>
-                    <small v-if="usernameResponseMessage && !usernameAvailable" class="flex text-red-500 mt-1"><span><cross-svg class="mr-1 mt-0.5 h-5"/></span>{{ usernameResponseMessage }}</small>
+                    <Input
+                        v-model="profile.username"
+                        type="text"
+                        class=""
+                        placeholder="Enter username"
+                        @input="checkUsernameDf"
+                    />
+                    <ValidationError
+                        v-if="validationErrors.username"
+                        :errors="validationErrors.username"
+                    />
+                    <small v-if="usernameLoading" class="flex mt-1"
+                        ><spinner-svg1
+                            class="mr-1 mt-0.5"
+                            v-if="!profileSubmitting"
+                        />Checking...</small
+                    >
+                    <small
+                        v-if="usernameResponseMessage && usernameAvailable"
+                        class="flex text-green-700 mt-1"
+                        ><span><checked-svg class="mr-1 mt-0.5 h-5" /></span
+                        >{{ usernameResponseMessage }}</small
+                    >
+                    <small
+                        v-if="usernameResponseMessage && !usernameAvailable"
+                        class="flex text-red-500 mt-1"
+                        ><span><cross-svg class="mr-1 mt-0.5 h-5" /></span
+                        >{{ usernameResponseMessage }}</small
+                    >
                 </div>
             </div>
             <!-- form field -->
             <div class="flex flex-col md:items-center md:flex-row gap-4">
                 <div class="basis-[248px]">
-                    <label for="trip" class="text-sm font-semibold text-base-100">First Name</label>
+                    <label
+                        for="trip"
+                        class="text-sm font-semibold text-base-100"
+                        >First Name</label
+                    >
                 </div>
                 <div class="flex-1">
-                    <Input v-model="profile.first_name" type="text" placeholder="Enter first name"/>
-                    <ValidationError v-if="validationErrors.first_name" :errors="validationErrors.first_name" />
+                    <Input
+                        v-model="profile.first_name"
+                        type="text"
+                        placeholder="Enter first name"
+                    />
+                    <ValidationError
+                        v-if="validationErrors.first_name"
+                        :errors="validationErrors.first_name"
+                    />
                 </div>
             </div>
             <div class="flex flex-col md:items-center md:flex-row gap-4">
                 <div class="basis-[248px]">
-                    <label for="trip" class="text-sm font-semibold text-base-100">Last Name</label>
+                    <label
+                        for="trip"
+                        class="text-sm font-semibold text-base-100"
+                        >Last Name</label
+                    >
                 </div>
                 <div class="flex-1">
-                    <Input v-model="profile.last_name" type="text" placeholder="Enter last name"/>
-                    <ValidationError v-if="validationErrors.last_name" :errors="validationErrors.last_name" />
+                    <Input
+                        v-model="profile.last_name"
+                        type="text"
+                        placeholder="Enter last name"
+                    />
+                    <ValidationError
+                        v-if="validationErrors.last_name"
+                        :errors="validationErrors.last_name"
+                    />
                 </div>
             </div>
             <!-- form field -->
             <div class="flex flex-col md:items-center md:flex-row gap-4">
                 <div class="basis-[248px]">
-                    <label for="trip" class="text-sm font-semibold text-base-100">Email</label>
+                    <label
+                        for="trip"
+                        class="text-sm font-semibold text-base-100"
+                        >Email</label
+                    >
                 </div>
                 <div class="flex-1">
-                    <Input v-model="profile.email" type="email" placeholder="Enter email address" :disabled="profile.email_verified"/>
-                    <ValidationError v-if="validationErrors.email" :errors="validationErrors.email" />
+                    <Input
+                        v-model="profile.email"
+                        type="email"
+                        placeholder="Enter email address"
+                        :disabled="profile.email_verified"
+                    />
+                    <ValidationError
+                        v-if="validationErrors.email"
+                        :errors="validationErrors.email"
+                    />
                 </div>
             </div>
             <!-- form field -->
             <div class="flex flex-col md:flex-row gap-4">
                 <div class="basis-[248px]">
-                    <label for="trip" class="text-sm font-semibold text-base-100">Bio</label>
+                    <label
+                        for="trip"
+                        class="text-sm font-semibold text-base-100"
+                        >Bio</label
+                    >
                 </div>
                 <div class="flex-1 5">
-                    <textarea v-model="profile.bio" v-autoResize rows="2"
-                              class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded-lg shadow-1 py-2.5 px-4"
-                              placeholder="Enter your bio here..."></textarea>
-                    <ValidationError v-if="validationErrors.bio" :errors="validationErrors.bio" />
+                    <textarea
+                        v-model="profile.bio"
+                        v-autoResize
+                        rows="2"
+                        class="mt-1.5 w-full border border-base-30 min-h-[180px] text-sm rounded-lg shadow-1 py-2.5 px-4"
+                        placeholder="Enter your bio here..."
+                    ></textarea>
+                    <ValidationError
+                        v-if="validationErrors.bio"
+                        :errors="validationErrors.bio"
+                    />
                 </div>
             </div>
             <!-- form field -->
             <div class="flex md:items-center flex-col md:flex-row gap-4">
                 <div class="basis-[248px]">
-                    <label for="trip" class="text-sm font-semibold text-base-100">Timezone</label>
+                    <label
+                        for="trip"
+                        class="text-sm font-semibold text-base-100"
+                        >Timezone</label
+                    >
                 </div>
                 <div class="flex-1 5">
                     <v-select
@@ -254,61 +384,140 @@ onMounted(() => {
                         label="text"
                         placeholder="Select timezone"
                         v-model="profile.timezone_id"
-                        :reduce="timezone => timezone.id">
+                        :reduce="(timezone) => timezone.id"
+                    >
                         <template v-slot:option="option">
                             <span>{{ option.text }}</span>
                         </template>
                     </v-select>
-                    <ValidationError v-if="validationErrors.timezone" :errors="validationErrors.timezone" />
+                    <ValidationError
+                        v-if="validationErrors.timezone"
+                        :errors="validationErrors.timezone"
+                    />
                 </div>
             </div>
             <!-- form field -->
             <div class="flex flex-col md:flex-row gap-4">
                 <div class="basis-[248px]">
-                    <label for="trip" class="text-sm font-semibold text-base-100">Social Media Profiles</label>
+                    <label
+                        for="trip"
+                        class="text-sm font-semibold text-base-100"
+                        >Social Media Profiles</label
+                    >
                 </div>
                 <div class="flex-1 space-y-4">
                     <div class=" ">
-                        <label for="trip" class="text-sm font-medium text-base-90">Facebook</label>
-                        <Input v-model="profile.facebook_link" type="url" class="mt-1.5" placeholder="Paste link here..." />
-                        <ValidationError v-if="validationErrors.facebook_link" :errors="validationErrors.facebook_link" />
+                        <label
+                            for="trip"
+                            class="text-sm font-medium text-base-90"
+                            >Facebook</label
+                        >
+                        <Input
+                            v-model="profile.facebook_link"
+                            type="url"
+                            class="mt-1.5"
+                            placeholder="Paste link here..."
+                        />
+                        <ValidationError
+                            v-if="validationErrors.facebook_link"
+                            :errors="validationErrors.facebook_link"
+                        />
                     </div>
                     <div class="">
-                        <label for="trip" class="text-sm font-medium text-base-90">LinkedIn</label>
-                        <Input v-model="profile.linkedin_link" type="url" class="mt-1.5" placeholder="Paste link here..." />
-                        <ValidationError v-if="validationErrors.linkedin_link" :errors="validationErrors.linkedin_link" />
+                        <label
+                            for="trip"
+                            class="text-sm font-medium text-base-90"
+                            >LinkedIn</label
+                        >
+                        <Input
+                            v-model="profile.linkedin_link"
+                            type="url"
+                            class="mt-1.5"
+                            placeholder="Paste link here..."
+                        />
+                        <ValidationError
+                            v-if="validationErrors.linkedin_link"
+                            :errors="validationErrors.linkedin_link"
+                        />
                     </div>
                     <div class=" ">
-                        <label for="trip" class="text-sm font-medium text-base-90">Instagram</label>
-                        <Input v-model="profile.instagram_link" type="url" class="mt-1.5" placeholder="Paste link here..." />
-                        <ValidationError v-if="validationErrors.instagram_link" :errors="validationErrors.instagram_link" />
+                        <label
+                            for="trip"
+                            class="text-sm font-medium text-base-90"
+                            >Instagram</label
+                        >
+                        <Input
+                            v-model="profile.instagram_link"
+                            type="url"
+                            class="mt-1.5"
+                            placeholder="Paste link here..."
+                        />
+                        <ValidationError
+                            v-if="validationErrors.instagram_link"
+                            :errors="validationErrors.instagram_link"
+                        />
                     </div>
                     <div class=" ">
-                        <label for="trip" class="text-sm font-medium text-base-90">Twitter(X)</label>
-                        <Input v-model="profile.twitter_link" type="url" class="mt-1.5" placeholder="Paste link here..." />
-                        <ValidationError v-if="validationErrors.twitter_link" :errors="validationErrors.twitter_link" />
+                        <label
+                            for="trip"
+                            class="text-sm font-medium text-base-90"
+                            >Twitter(X)</label
+                        >
+                        <Input
+                            v-model="profile.twitter_link"
+                            type="url"
+                            class="mt-1.5"
+                            placeholder="Paste link here..."
+                        />
+                        <ValidationError
+                            v-if="validationErrors.twitter_link"
+                            :errors="validationErrors.twitter_link"
+                        />
                     </div>
                     <div class=" ">
-                        <label for="trip" class="text-sm font-medium text-base-90">Youtube</label>
-                        <Input v-model="profile.youtube_link" type="url" class="mt-1.5" placeholder="Paste link here..." />
-                        <ValidationError v-if="validationErrors.youtube_link" :errors="validationErrors.youtube_link" />
+                        <label
+                            for="trip"
+                            class="text-sm font-medium text-base-90"
+                            >Youtube</label
+                        >
+                        <Input
+                            v-model="profile.youtube_link"
+                            type="url"
+                            class="mt-1.5"
+                            placeholder="Paste link here..."
+                        />
+                        <ValidationError
+                            v-if="validationErrors.youtube_link"
+                            :errors="validationErrors.youtube_link"
+                        />
                     </div>
                 </div>
             </div>
             <!-- form field -->
             <div class="border-t border-base-30 pb-2"></div>
 
-            <Button type="submit" class="px-6 py-1.5 flex"><spinner-svg1 class="mr-1 mt-0.5" v-if="profileSubmitting"/> Update </Button>
+            <Button type="submit" class="px-6 py-1.5 flex"
+                ><spinner-svg1 class="mr-1 mt-0.5" v-if="profileSubmitting" />
+                Update
+            </Button>
         </form>
-        <div v-if="can('travel_admin')" class="bg-[#FCF1F0] rounded-lg p-8 flex justify-between items-center mt-8">
+        <div
+            v-if="can('travel_admin')"
+            class="bg-[#FCF1F0] rounded-lg p-8 flex justify-between items-center mt-8"
+        >
             <div class="">
                 <h3 class="text-alert-red tex-lg">Danger Zone</h3>
                 <p class="text-sm text-base-70 mt-2">
                     Be Careful. Account deletion cannot be undone.
                 </p>
             </div>
-            <ButtonOutline @click.prevent="toggleDeleteModal" class="px-6 py-3 text-sm bg-white text-base-70 group hover:!text-white hover:!border-alert-red hover:!bg-alert-red">
-                <span class="text-alert-red group-hover:text-inherit"><DeleteSvg /></span>
+            <ButtonOutline
+                @click.prevent="toggleDeleteModal"
+                class="px-6 py-3 text-sm bg-white text-base-70 group hover:!text-white hover:!border-alert-red hover:!bg-alert-red"
+            >
+                <span class="text-alert-red group-hover:text-inherit"
+                    ><DeleteSvg
+                /></span>
                 Delete Account
             </ButtonOutline>
         </div>
