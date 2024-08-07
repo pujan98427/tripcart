@@ -17,8 +17,8 @@ import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import ArticleLoader from "@/components/ArticleLoader.vue";
 import Api from "@/services/Api.ts";
 import { useEventBus } from "@/eventBus";
-const { emitEvent, onEvent, offEvent } = useEventBus();
-
+const { onEvent, offEvent } = useEventBus();
+import { AxiosError, AxiosResponse } from "axios";
 import {
     deletePostImage,
     getParent,
@@ -30,8 +30,7 @@ import {
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types.ts";
 import { useAccountStore } from "@/store/account.store.ts";
-import Editor from "@/components/Editor.vue";
-import { getAllTools } from "@/editorjs/editorTools.ts";
+import PageEditor from "@/components/PageEditor.vue";
 
 const router = useRouter();
 const editTitle = ref(false);
@@ -47,6 +46,10 @@ const authStore = useAuthStore();
 const postSeo = ref(false);
 const showTempPreviewLink = ref(false);
 const tempPreviewMessage = ref("");
+const customFormModal = ref(false);
+const customForms = ref([]);
+const selectedCustomForm = ref(null);
+const addCustomForm = ref(null);
 let seoSocialType = ref(null);
 const originalImageId = ref(null);
 let seoSelectedImage = ref({
@@ -326,7 +329,6 @@ const saveNote = (note) => {
     formData.value.description = note;
 };
 
-const selectedEditorTools = getAllTools();
 
 const submitForm = (publishedVal) => {
     formData.value.published = publishedVal;
@@ -484,12 +486,11 @@ function PostTitle(text) {
                                 <strong>{{ formData.published_on }}.</strong>
                             </p>
                             <div class="py-14 text-lg">
-                                <Editor
+                                <PageEditor
                                     v-if="loaded"
                                     :note="formData.description"
+                                    :customForm="true"
                                     @save-note="saveNote"
-                                    :tools="selectedEditorTools"
-                                    :galleryImageTool="true"
                                 />
                             </div>
 

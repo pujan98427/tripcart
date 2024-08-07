@@ -247,4 +247,16 @@ class CustomFormService
 
         return ApiResponse::success($details, "Integration found");
     }
+
+    public function getCustomForms()
+    {
+        $customForms = CustomForm::query()
+            ->select(['id', 'title', 'slug'])
+            ->where('agency_id', userAgency('id'))
+            ->whereIsActive(true)
+            ->latest()
+            ->get();
+
+        return ApiResponse::success($customForms, "Custom forms fetched successfully");
+    }
 }
