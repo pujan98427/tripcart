@@ -24,8 +24,10 @@
                 </div>
 
                 <h2 class="text-5xl font-medium">
-                    Let's create your Password
+                    Welcome {{ $user->first_name ?? '' }},
                 </h2>
+                <p class="text-lg mt-2 font-medium">Let's create your Password</p>
+
                 <form action="/reset-password" method="post">
                     <div class="space-y-6 mt-4">
                         @csrf
