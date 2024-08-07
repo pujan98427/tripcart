@@ -23,6 +23,7 @@ class TripResource extends JsonResource
             $thumbnail = asset($defaultImage->image->thumbnail);
         }
         return [
+            'id' => $this->id,
             'name' => ucfirst($this->name),
             'slug' => $this->slug,
             'image' => $path,

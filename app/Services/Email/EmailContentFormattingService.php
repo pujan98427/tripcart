@@ -1,0 +1,101 @@
+<?php
+
+namespace App\Services\Email;
+
+class EmailContentFormattingService
+{
+    /**
+     * Formats the email subject by replacing placeholders with actual data.
+     *
+     * @param array $mailSetting Configuration settings for the email, including subject template.
+     * @param array $mailData Data related to the email, such as recipient's name and other details.
+     * @return string The formatted email subject.
+     */
+    public static function formatEmailSubject($mailSetting, $mailData): string
+    {
+        $emailSubjectTemplate = $mailSetting['email_subject'];
+        $name = $mailData['name'] ?? '';
+        $nameParts = explode(' ', $name);
+
+        $emailSubject = self::replacePlaceholders($emailSubjectTemplate, [
+            '{full_name}' => $name,
+            '{first_name}' => $nameParts[0] ?? '',
+            '{last_name}' => $nameParts[count($nameParts) - 1] ?? ''
+        ]);
+
+        return $emailSubject;
+    }
+
+    /**
+     * Formats the email message by replacing placeholders with actual data and generating the inquiry content.
+     *
+     * @param array $mailSetting Configuration settings for the email, including message template.
+     * @param array $mailData Data related to the email, such as recipient's name and other details.
+     * @return string The formatted email message.
+     */
+    public static function formatEmailMessage($mailSetting, $mailData): string
+    {
+        $emailMessageTemplate = $mailSetting['email_message'];
+        $name = $mailData['name'] ?? '';
+        $nameParts = explode(' ', $name);
+
+        $inquiryContent = self::generateInquiryContent($mailData);
+
+        $emailMessage = self::replacePlaceholders($emailMessageTemplate, [
+            '{full_name}' => $name,
+            '{first_name}' => $nameParts[0] ?? '',
+            '{last_name}' => $nameParts[count($nameParts) - 1] ?? '',
+            '{inquiry_content}' => $inquiryContent
+        ]);
+
+        return $emailMessage;
+    }
+
+    /**
+     * Replaces placeholders in a template string with corresponding values.
+     *
+     * @param string $template The template string containing placeholders.
+     * @param array $placeholders An associative array of placeholders and their replacements.
+     * @return string The string with placeholders replaced by actual values.
+     */
+    private static function replacePlaceholders(string $template, array $placeholders): string
+    {
+        foreach ($placeholders as $placeholder => $replacement) {
+            $template = str_replace($placeholder, $replacement, $template);
+        }
+
+        return $template;
+    }
+
+    /**
+     * Generates the HTML content for inquiry details.
+     *
+     * @param array $mailData Data related to the email, including inquiry details.
+     * @return string The generated HTML string for inquiry content.
+     */
+    private static function generateInquiryContent($mailData): string
+    {
+        $inquiryContent = '<div class="mt-4"><ul>';
+        foreach ($mailData as $key => $value) {
+            if (!self::isExcludedField($key)) {
+                $formattedValue = is_array($value) ? implode(', ', $value) : $value;
+                $inquiryContent .= '<li><strong>' . ucwords($key) . ':</strong> ' . $formattedValue . '</li>';
+            }
+        }
+        $inquiryContent .= '</ul></div>';
+
+        return $inquiryContent;
+    }
+
+    /**
+     * Determines whether a given field should be excluded from the inquiry content.
+     *
+     * @param string $field The field name to check.
+     * @return bool True if the field should be excluded, false otherwise.
+     */
+    private static function isExcludedField(string $field): bool
+    {
+        $excludedFields = ['_token', 'name', 'email', 'custom_form_id', 'g-recaptcha-response'];
+        return in_array($field, $excludedFields, true);
+    }
+}
