@@ -13,12 +13,12 @@
 
 <div id="userBlockLayout-{{$componentIndex}}" class="m-[var(--section-spacing)] relative tour-package-section" >
     @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
-        <h2 class="text-center text-tc_5xl section-title max-w-[620px] mx-auto">
+        <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto">
             {{ $layout_settings[0]->value }}
         </h2>
     @endif
     @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-        <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[620px] mx-auto">
+        <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto">
             {{ $layout_settings[1]->value }}
         </p>
     @endif

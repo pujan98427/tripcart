@@ -59,7 +59,7 @@ watch( props, () => {
     </component>
     <div  class="mt-10 md:mt-24 relative feature-section">
         <h2
-            class="text-center text-tc_5xl section-title max-w-[620px] mx-auto"
+            class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
             v-if="
                 props.layout_settings &&
                 props.layout_settings[0] &&
@@ -69,7 +69,7 @@ watch( props, () => {
             {{ props.layout_settings[0].value }}
         </h2>
         <p
-            class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[620px] mx-auto"
+            class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
             v-if="
                 props.layout_settings &&
                 props.layout_settings[1] &&
