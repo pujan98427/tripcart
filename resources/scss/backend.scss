@@ -518,7 +518,7 @@ input.simple-checkbox1 {
 input.simple-checkbox2 {
     &:checked {
         @apply accent-primary-100;
-
+        &+.checkbox-toggle,
         &+label {
             @apply border-primary-100 bg-primary-10 relative;
 

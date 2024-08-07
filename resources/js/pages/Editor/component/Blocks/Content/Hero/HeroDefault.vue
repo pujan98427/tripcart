@@ -65,29 +65,32 @@ watch(props, () => {
             ? props.style_settings[1].options["description"].value + "px"
             : "16px";
 });
-
+const getYouTubeVideoId = (url) => {
+    const match = url.match(/youtube\.com\/(?:embed|watch\?v=|v\/|.+\?v=|.+\/)([^"&?\/\s]{11})|youtu\.be\/([^"&?\/\s]{11})/);
+    return match ? (match[1] || match[2]) : null;
+};
 const autoplayVideo = computed(() => {
     let iframeCode = props.layout_settings[0].options["video"].value;
     let doc = new DOMParser().parseFromString(iframeCode, "text/html");
     let iframe = doc.querySelector("iframe");
+
     if (iframe) {
         let src = iframe.src;
-        if (src.includes("youtube")) {
-            let videoId = src
-                .split("/")
-                [src.split("/").length - 1].split("?")[0];
+        if (src.includes("youtube.com")) {
+            let videoId = getYouTubeVideoId(src);
+            if (videoId) {
+                iframe.src = src.includes("?")
+                    ? `${src}&mute=1&autoplay=1&loop=1&playlist=${videoId}`
+                    : `${src}?mute=1&autoplay=1&loop=1&playlist=${videoId}`;
+            }
+        } else if (src.includes("vimeo.com")) {
             iframe.src = src.includes("?")
-                ? `${
-                      src.split("?")[0]
-                  }?mute=1&autoplay=1&loop=1&playlist=${videoId}`
-                : `${src}?mute=1&autoplay=1&loop=1&playlist=${videoId}`;
-        } else if (src.includes("vimeo")) {
-            iframe.src = src.includes("?")
-                ? `${src}&autoplay=true&loop=true&muted=true`
-                : `${src}?autoplay=true&loop=true&muted=true`;
+                ? `${src}&autoplay=1&loop=1&muted=1`
+                : `${src}?autoplay=1&loop=1&muted=1`;
         }
         return doc.body.innerHTML;
     }
+
     return iframeCode;
 });
 
@@ -138,9 +141,9 @@ const overlayComputed = computed(() => {
                     <div
                         v-if="props.layout_settings[0].options['video'].value"
                         v-html="autoplayVideo"
-                        class="aspect-[16/9] object-cover object-center hero-video-wrapper"
+                        class="aspect-[16/9] 
+                           hero-video-wrapper"
                     ></div>
-                
                     <img
                     v-else
                         src="/images/static/hero_bg.jpg"
@@ -364,7 +367,11 @@ const overlayComputed = computed(() => {
 </template>
 <style>
     .hero-section iframe{
-    width:100%; height:100%; } 
+    width:100%; height:100%;
+    display: flex;
+    border: 0;
+    margin: 0;
+ } 
 
     .hero-alignment[alignment="left"] .hero-alignment{ text-align:left; }
     .hero-section[alignment="center"] .hero-alignment {

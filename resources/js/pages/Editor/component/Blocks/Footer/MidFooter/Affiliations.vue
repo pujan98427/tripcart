@@ -19,16 +19,16 @@ const props = withDefaults(defineProps<PropsInterface>(), {
         </div>
         <div class="flex items-center gap-4" v-else>
             <figure class="basis-7">
-                <img src="/images/travelLogo.svg" alt="Affiliated With" title="Affiliated With">
+                <img src="/images/fav-icon.svg" alt="Affiliated With" title="Affiliated With">
             </figure>
             <figure class="basis-7">
-                <img src="/images/travelLogo.svg" alt="Affiliated With" title="Affiliated With">
+                <img src="/images/fav-icon.svg" alt="Affiliated With" title="Affiliated With">
             </figure>
             <figure class="basis-7">
-                <img src="/images/travelLogo.svg" alt="Affiliated With" title="Affiliated With">
+                <img src="/images/fav-icon.svg" alt="Affiliated With" title="Affiliated With">
             </figure>
             <figure class="basis-7">
-                <img src="/images/travelLogo.svg" alt="Affiliated With" title="Affiliated With">
+                <img src="/images/fav-icon.svg" alt="Affiliated With" title="Affiliated With">
             </figure>
         </div>
 
