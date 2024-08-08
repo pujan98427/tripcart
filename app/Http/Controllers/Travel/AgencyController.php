@@ -359,16 +359,22 @@ class AgencyController extends Controller
             $highlight->save();
 
             $agency_slug = slug($agency->title);
-            if ($request->has('inquiryForm') && !isEmpty($request->inquiryForm) && $request->has('custom_form_id') && !isEmpty($request->custom_form_id) && $customForm = CustomForm::where(['agency_id' => $agency->id, 'slug' => $request->inquiryForm['slug']])->first()) {
+            if ($request->has('inquiryForm') && !empty($request->inquiryForm) && $customForm = CustomForm::where(['agency_id' => $agency->id, 'slug' => $request->inquiryForm['slug']])->first()) {
                 $inquiryForm = TripInquiryForm::updateOrCreate(
                     ['agency_id' => $agency->id],
-                    ['custom_form_id' => $customForm->id, 'button_label' => $request->button_label ?? 'Inquire Now']
+                    ['custom_form_id' => $customForm->id, 'button_label' => $request->button_label ?? 'Ask a Question']
                 );
                 $inquiry_form_cache_name = "trip_inquiry_form_$agency_slug";
                 if ($inquiryForm) {
                     Cache::put($inquiry_form_cache_name, $inquiryForm);
                 } else {
                     Cache::forget($inquiry_form_cache_name);
+                }
+            }else{
+                $inquiryForm = TripInquiryForm::where('agency_id', $agency->id)->first();
+                if($inquiryForm){
+                    $inquiryForm->delete();
+                    Cache::forget("trip_inquiry_form_$agency_slug");
                 }
             }
             /*

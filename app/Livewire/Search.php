@@ -172,6 +172,10 @@ class Search extends Component
                 ->select('id', 'slug', 'name','description')
                 ->first();
 
+                if(is_null($activity)){
+                    abort(404);
+                }
+
             $this->filterActivities[] = $activity->id;
             $this->title = $activity->name;
             $this->description = $activity->description;

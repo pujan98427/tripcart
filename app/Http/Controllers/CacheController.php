@@ -28,4 +28,13 @@ class CacheController extends Controller
             return response()->json(['error' => 'Failed to clear cache.'], 500);
         }
     }
+    public function cacheClear()
+    {
+        try {
+            Artisan::call('cache:clear');
+            return response()->json(['success' => 'Cache cleared successfully.'], 200);
+        }catch (\Exception $e){
+            return response()->json(['error' => 'Failed to clear cache.'], 500);
+        }
+    }
 }

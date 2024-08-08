@@ -31,7 +31,7 @@ class PaymentGatewaySeeder extends Seeder
         ];
         array_walk($paymentGateways, fn ($paymentGateway) => PaymentGateway::query()->firstOrCreate($paymentGateway));
         $this->call([
-            BankTransferSeeder::class,
+            // BankTransferSeeder::class,
             PaymentGatewaysIconSeeder::class,
             GatewayMethodSeeder::class,
         ]);
