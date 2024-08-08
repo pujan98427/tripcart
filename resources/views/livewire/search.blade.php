@@ -106,7 +106,7 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         <div class="filter-item"
-                            x-data="{ activeDuration:@json(!in_array('startDuration',array_keys($params)))}">
+                            x-data="{ activeDuration:@json(!in_array('startDuration',array_keys($params)))}" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDuration = !activeDuration">
                                 <h3 class="  filter-item__title">
@@ -140,8 +140,42 @@
                             </div>
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+                        <div class="filter-item" x-data="{ activeDate: true }" x-cloak>
+                            <div class="flex items-center justify-between filter-toggle cursor-pointer"
+                                x-on:click="activeDate = !activeDate">
+                                <h3 class="filter-item__title"> Departure Dates </h3>
+                                <span
+                                    class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out "
+                                    :class="activeDate ? 'rotate-180' : 'rotate-0'">
+                                    <x-svgs.ChevronDownSvg />
+                                </span>
+                            </div>
+                            <div class="overflow-hidden transition-all text-tc_sm filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
+                                :class="activeDate ? 'hide' : ''" >
+                                <ul class="mt-4 space-y-6">
+                                    @foreach ($monthLists as $key=>$date)
+                                    <li class="flex gap-3 items-center justify-between">
+                                        <label class="inline-flex gap-3 items-center" for="{{$date}}">
+                                            <input wire:model.live="filterDates" type="radio" name="filterDate" id="{{$date}}" value="{{$date}}"
+                                                class="h-4 w-4 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput" 
+                                                />
+
+                                                <span class="cursor-pointer" >
+                                                    {{$key}}
+                                                </span>
+                                        </label>
+                                        <span class="text-tc_sm text-[rgb(var(--base-color-50))]">
+                                          1
+                                        </span>
+
+                                    </li>
+                                    @endforeach
+                                </ul>
+                            </div>
+                        </div>
+                        <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         <div class="filter-item"
-                            x-data="{ activePrice: @json(!in_array('minPrice',array_keys($params))) }">
+                            x-data="{ activePrice: @json(!in_array('minPrice',array_keys($params))) }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activePrice = !activePrice">
                                 <h3 class="  filter-item__title">
@@ -177,7 +211,7 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         <div class="filter-item"
-                            x-data="{ activeDestination: @json(!in_array('destination',array_keys($params))) }">
+                            x-data="{ activeDestination: @json(!in_array('destination',array_keys($params))) }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDestination = !activeDestination">
                                 <h3 class="  filter-item__title">
@@ -325,35 +359,7 @@
                         </div>
 
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-                        <div class="filter-item" x-data="{ activeDate: true }">
-                            <div class="flex items-center justify-between filter-toggle cursor-pointer"
-                                x-on:click="activeDate = !activeDate">
-                                <h3 class="filter-item__title"> Departure Dates </h3>
-                                <span
-                                    class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out "
-                                    :class="activeDate ? 'rotate-180' : 'rotate-0'">
-                                    <x-svgs.ChevronDownSvg />
-                                </span>
-                            </div>
-                            <div class="overflow-hidden transition-all text-tc_sm filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
-                                :class="activeDate ? 'hide' : ''">
-                                <ul class="mt-4 space-y-6">
-                                    @foreach ($monthLists as $key=>$date)
-                                    <li class="flex gap-3 items-center">
-                                        <input wire:model.live="filterDates" type="radio" name="filterDate" id="{{$date}}" value="{{$date}}"
-                                            class="h-4 w-4 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput" 
-                                            />
-                                        <label class="cursor-pointer" for="{{$date}}">
-                                            {{$key}}
-                                        </label>
-                                    </li>
-                                    @endforeach
-                                </ul>
-                            </div>
-                        </div>
-
-                        <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-                        <div class="filter-item" x-data="{ activeDifficulty: true }">
+                        <div class="filter-item" x-data="{ activeDifficulty: true }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDifficulty = !activeDifficulty">
                                 <h3 class="  filter-item__title">
