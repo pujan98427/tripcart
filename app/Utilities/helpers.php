@@ -49,6 +49,30 @@ if (!function_exists('decode')) {
     }
 }
 
+if (!function_exists('generateMonthlyArray')) {
+    function generateMonthlyArray() {
+        // Initialize the starting date and end date
+        $startDate = new DateTime('first day of this month'); // 'first day of this month' gives the current month
+        $endDate = new DateTime('first day of this month');
+        $endDate->modify('+11 months'); // Add 11 months to cover till July next year
+
+        // Initialize an empty array to store the result
+        $monthlyArray = [];
+
+        // Loop through each month from start to end date
+        while ($startDate <= $endDate) {
+            $key = $startDate->format('F, Y'); // Format for the key 'Month, Year'
+            $value = $startDate->format('Y-m'); // Format for the value 'YYYY-MM'
+
+            // Add the formatted date to the array
+            $monthlyArray[$key] = $value;
+
+            // Move to the next month
+            $startDate->modify('+1 month');
+        }
+        return $monthlyArray;
+    }
+}
 
 if (!function_exists('storageOrigin')) {
     function storageOrigin($origin = 'gallery', $userID = '')
