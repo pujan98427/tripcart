@@ -245,7 +245,7 @@ class Search extends Component
     #[Layout('layouts.app')]
     public function render()
     {
-        return view('livewire.search', ['trips' => $this->applySearch(),"params" => request()->all(), 'monthLists' => generateMonthlyArray()]);
+        return view('livewire.search', ['trips' => $this->applySearch(),"params" => request()->all(), 'monthLists' => $this->getMonthlyTripCounts()]);
     }
 
     private function applySearch()
@@ -306,6 +306,39 @@ class Search extends Component
             ->orderBy($this->sortField, $this->sortDirection)
             ->paginate(config('travel-sass.search_per_page'));
     }
+    
+    private function getMonthlyTripCounts()
+    {
+        $monthlyDates = generateMonthlyArray();
+        $result = [];
+
+        foreach ($monthlyDates as $key => $date) {
+            list($year, $month) = explode('-', $date);
+
+            $tripCount = Trip::query()
+                ->where('agency_id', agency('id'))
+                ->where('is_published', true)
+                ->where('initial_factory', false)
+                ->whereHas('dates', function ($query) use ($year, $month) {
+                    $query->where(function ($subQuery) use ($year, $month) {
+                        $subQuery->whereYear('starting_at', '<=', $year)
+                                ->whereYear('repeat_ends_at', '>=', $year)
+                                ->where(function ($innerQuery) use ($month) {
+                                    $innerQuery->whereMonth('starting_at', '<=', $month)
+                                                ->orWhere(function ($deepInnerQuery) use ($month) {
+                                                    $deepInnerQuery->whereMonth('repeat_ends_at', '>=', $month);
+                                                });
+                                });
+                    });
+                })
+                ->count();
+
+            $result[$key] = ['date' => $date, 'count' => $tripCount];
+        }
+
+        return $result;
+    }
+
 
     public function rendered($view, $html)
     {

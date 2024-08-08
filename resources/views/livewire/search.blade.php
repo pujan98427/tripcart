@@ -153,10 +153,10 @@
                             <div class="overflow-hidden transition-all text-tc_sm filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
                                 :class="activeDate ? 'hide' : ''" >
                                 <ul class="mt-4 space-y-6">
-                                    @foreach ($monthLists as $key=>$date)
+                                    @foreach ($monthLists as $key=>$month)
                                     <li class="flex gap-3 items-center justify-between">
-                                        <label class="inline-flex gap-3 items-center" for="{{$date}}">
-                                            <input wire:model.live="filterDates" type="radio" name="filterDate" id="{{$date}}" value="{{$date}}"
+                                        <label class="inline-flex gap-3 items-center" for="{{$month['date']}}">
+                                            <input wire:model.live="filterDates" type="radio" name="filterDate" id="{{$month['date']}}" value="{{$month['date']}}"
                                                 class="h-4 w-4 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput" 
                                                 />
 
@@ -165,7 +165,7 @@
                                                 </span>
                                         </label>
                                         <span class="text-tc_sm text-[rgb(var(--base-color-50))]">
-                                          1
+                                            {{$month['count']}}
                                         </span>
 
                                     </li>
@@ -654,13 +654,13 @@
                                                 <div class="overflow-hidden transition-all text-tc_sm filter-content duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)]"
                                                     :class="activeDate ? 'hide' : ''">
                                                     <ul class="mt-4 space-y-6">
-                                                        @foreach ($monthLists as $key=>$date)
+                                                        @foreach ($monthLists as $key=>$month)
                                                         <li class="flex gap-3 items-center">
-                                                            <input type="radio" name="payment_type" id="{{$date}}"
-                                                                value="{{$date}}"
+                                                            <input type="radio" name="payment_type" id="{{$month['date']}}"
+                                                                value="{{$month['date']}}"
                                                                 class="h-4 w-4 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput" />
 
-                                                            <label class="   cursor-pointer" for="{{$date}}">
+                                                            <label class="   cursor-pointer" for="{{$month['date']}}">
                                                                 {{$key}}
                                                             </label>
                                                         </li>
