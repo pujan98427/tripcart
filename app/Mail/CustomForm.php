@@ -5,6 +5,7 @@ namespace App\Mail;
 use App\Services\Email\EmailContentFormattingService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
+use Illuminate\Mail\Mailables\Address;
 use Illuminate\Mail\Mailables\Content;
 use Illuminate\Mail\Mailables\Envelope;
 use Illuminate\Queue\SerializesModels;
@@ -30,8 +31,16 @@ class CustomForm extends Mailable
      */
     public function envelope(): Envelope
     {
+//        return new Envelope(
+//            subject: EmailContentFormattingService::formatEmailSubject($this->mailSetting, $this->mailData),
+//        );
+//
         return new Envelope(
-            subject: EmailContentFormattingService::formatEmailSubject($this->mailSetting, $this->mailData),
+            new Address($this->mailSetting['from_address'], $this->mailSetting['from_name']),
+            replyTo: [
+                new Address($this->mailSetting['reply_to'], $this->mailSetting['from_name']),
+            ],
+            subject: EmailContentFormattingService::formatEmailSubject($this->mailSetting, $this->mailData)
         );
     }
 
@@ -48,6 +57,7 @@ class CustomForm extends Mailable
             ]
         );
     }
+
 
     /**
      * Get the attachments for the message.
