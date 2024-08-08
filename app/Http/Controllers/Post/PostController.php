@@ -10,6 +10,7 @@ use App\Models\Post;
 use App\Models\PostCategory;
 use App\Models\User;
 use App\Response\ApiResponse;
+use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Http\Request;
@@ -63,16 +64,16 @@ class PostController extends Controller
 
     }
 
-    public function show(string $slug): JsonResponse
+    public function show(string $slug, CustomFormService $customFormService): JsonResponse
     {
+        $post = Post::query()
+            ->with('galleries')
+            ->whereSlug($slug)
+            ->where('agency_id', userAgency('id'))
+            ->first();
+        $post->description = $customFormService->decodeDescription(data_get($post, 'description'));
         return ApiResponse::success([
-            'post' => new PostResource(
-                Post::query()
-                    ->with('galleries')
-                    ->whereSlug($slug)
-                    ->where('agency_id', userAgency('id'))
-                    ->first()
-            )
+            'post' => new PostResource($post)
         ]);
     }
 

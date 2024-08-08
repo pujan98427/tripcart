@@ -18,6 +18,7 @@ import Modal from "@/components/Modal.vue";
 import Api from "@/services/Api.ts";
 import { AxiosError, AxiosResponse } from "axios";
 import RadioToggle from "@/components/RadioToggle.vue";
+import Button from "@/components/Button.vue";
 
 interface PropsInterface {
   note?: object;

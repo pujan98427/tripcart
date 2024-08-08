@@ -247,6 +247,7 @@ class PageController extends Controller
                 $mapper                        = new SeoMapper();
                 $seoMataHeaders                = $mapper->toArray($seoMataHeader);
             }
+            $post->description    = json_encode(app(CustomFormService::class)->decodeDescription($post->description, \agency("id"), true));
             $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $agency->user_id) : null;
 
             return view(
