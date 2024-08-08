@@ -10,7 +10,7 @@
                         {{ $notifiable->first_name ?? '' }},
                     </p>
                     <div class="mt-8">
-                        We wanted to let you know that your TripCart account password has been successfully reset. You can now log in to your account using your new password.
+                        We wanted to let you know that your Tripcart account password has been successfully reset. You can now log in to your account using your new password.
                     </div>
                     <div class="mt-4">
                         <a href="#" class="font-semibold block text-[rgb(var(--primary-color-100))]" target="_blank" rel="noopener">
@@ -24,7 +24,7 @@
                         If you encounter any issues or have any questions, feel free to contact our support team at {{ $supportEmail ?? '' }} . We are here to assist you.
                     </div>
                     <div class="mt-4">
-                        Thank you for choosing  {{ config('app.name') ?? 'TripCart' }}.
+                        Thank you for choosing  {{ config('app.name') ?? 'Tripcart' }}.
                         We look forward to helping you create and manage your professional travel booking website.
                     </div>
                     <div class="mt-8">

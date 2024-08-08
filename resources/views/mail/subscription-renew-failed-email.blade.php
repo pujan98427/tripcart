@@ -10,7 +10,7 @@
                         {{ $notifiable->first_name ?? '' }},
                     </p>
                     <div class="mt-8">
-                        We regret to inform you that there was an issue processing the payment for your TripCart subscription {{$operation}}.
+                        We regret to inform you that there was an issue processing the payment for your Tripcart subscription {{$operation}}.
                     </div>
                     <div class="mt-8">
                         Subscription plan: {{ $planName ?? '' }}

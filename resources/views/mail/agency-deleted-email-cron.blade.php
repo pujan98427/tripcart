@@ -10,7 +10,7 @@
                         {{ $notifiable->first_name ?? '' }},
                     </p>
                     <div class="mt-8">
-                        We regret to inform you that your TripCart website has been deleted due to the non-renewal of your subscription.
+                        We regret to inform you that your Tripcart website has been deleted due to the non-renewal of your subscription.
 
                     </div>
                     <div class="mt-4">

@@ -10,7 +10,7 @@
                         {{ $notifiable->first_name ?? '' }},
                     </p>
                     <div class="mt-8">
-                        We noticed that your TripCart subscription has not been renewed for the past 7 days. As a reminder, your account and website are scheduled for deletion if the subscription is not renewed soon.
+                        We noticed that your Tripcart subscription has not been renewed for the past 7 days. As a reminder, your account and website are scheduled for deletion if the subscription is not renewed soon.
                     </div>
                     <div class="mt-8">
                         To prevent your site from being deleted, please renew your subscription as soon as possible.

@@ -10,7 +10,7 @@
                         {{ $notifiable->first_name ?? '' }},
                     </p>
                     <div class="mt-8">
-                        This is a final reminder that your TripCart subscription has not been renewed for the past 28 days.
+                        This is a final reminder that your Tripcart subscription has not been renewed for the past 28 days.
                         <strong>Your website is scheduled for deletion in 48 hours if the subscription is not renewed.</strong>
                     </div>
                     <div class="mt-8">

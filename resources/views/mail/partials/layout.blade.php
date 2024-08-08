@@ -75,7 +75,7 @@
                     <td class="content-cell" align="center" style="margin-top: 16px">
                         <p style="margin-top: 16px; color: #3e3e3e">
                             This is an automated email from
-                            {{ config("app.name", "TripCart") }}. Please do not
+                            {{ config("app.name", "Tripcart") }}. Please do not
                             reply to this email.
                         </p>
                     </td>
