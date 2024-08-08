@@ -248,6 +248,13 @@ class PageController extends Controller
                 $seoMataHeaders                = $mapper->toArray($seoMataHeader);
             }
             $post->description    = json_encode(app(CustomFormService::class)->decodeDescription($post->description, \agency("id"), true));
+            $customFormIds = [];
+            if (!empty($description = json_decode($post->description, true))) {
+                $formIds       = collect($description["blocks"])->where("type", "customForm")->map(function ($block) {
+                    return $block["data"]["customFormId"];
+                });
+                $customFormIds = $formIds->toArray();
+            }
             $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $agency->user_id) : null;
 
             return view(
@@ -264,6 +271,7 @@ class PageController extends Controller
                     'domain'              => $domain,
                     'navigations'         => $agency->navigationMenuProvider(),
                     'seoMataHeaders'      => $seoMataHeaders,
+                    'customFormIds'       => $customFormIds,
                 ]
             );
         }
