@@ -11,6 +11,7 @@ import {
     getAgencyUsers,
     getUserById,
     purgeCloudflareCache,
+    cacheClear,
     storeAgencyAddress,
     storeUserAgency,
     storeWebsiteInfo,
@@ -29,7 +30,9 @@ export const useAccountStore = defineStore("account", {
         timezones: [] as Timezone[],
         countries: [] as Country[],
         companyProfile: {} as Agency,
-        users: [] as Profile[]
+        users: {
+            data: [] as Profile[],
+        }
     }),
     getters: {
 
@@ -93,6 +96,9 @@ export const useAccountStore = defineStore("account", {
         },
         async purgeCloudflareCache() {
             return await purgeCloudflareCache();
+        },
+        async cacheClear() {
+            return await cacheClear();
         },
         async dispatchCheckSubdomainAvailability(payload) {
             return await checkSubdomain(payload);

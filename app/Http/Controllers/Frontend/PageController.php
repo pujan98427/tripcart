@@ -131,7 +131,7 @@ class PageController extends Controller
         $domain              = $agency->domain;
         $seo                 = data_get($agency, "seo");
         $agencyDomainURL     = agencyDomainURL();
-        $site_url            = "$agencyDomainURL/$seo->activity";
+        $site_url            = "$agencyDomainURL/$seo->page";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
 
         $page = BlogPage::query()
@@ -247,6 +247,7 @@ class PageController extends Controller
                 $mapper                        = new SeoMapper();
                 $seoMataHeaders                = $mapper->toArray($seoMataHeader);
             }
+            $post->description    = json_encode(app(CustomFormService::class)->decodeDescription($post->description, \agency("id"), true));
             $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $agency->user_id) : null;
 
             return view(

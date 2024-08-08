@@ -105,18 +105,20 @@ class PageController extends Controller
 
     public function deleteBlogPageImage(Request $request): void
     {
-        if ($galleryableId = BlogPage::whereSlug($request->slug)->where('agency_id', userAgency('id'))->first()->id) {
+        $agency = userAgency();
+        if ($galleryableId = BlogPage::whereSlug($request->slug)->where('agency_id', $agency->id)->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, BlogPage::class);
         }
-        Cache::forget("pages_list_" . auth()->user()->slug);
+        Cache::forget("pages_list_" . $agency->id);
 
         ApiResponse::noContent();
     }
 
     public function deleteSelectedPages(Request $request): void
     {
-        BlogPage::whereIn('slug', $request->blog_page_slugs)->where('agency_id', userAgency('id'))->delete();
-        Cache::forget("blog_pages_list_" . auth()->user()->slug);
+        $agency = userAgency();
+        BlogPage::whereIn('slug', $request->blog_page_slugs)->where('agency_id', $agency->id)->delete();
+        Cache::forget("blog_pages_list_" . $agency->id);
         foreach ($request->blog_page_slugs as $page_slug) {
             Cache::forget($page_slug);
         }
@@ -168,16 +170,8 @@ class PageController extends Controller
             $pagesQuery->where("slug", "!=", $request["slug"]);
         }
 
-        $customForms = CustomForm::query()
-            ->select(['id', 'title', 'slug'])
-            ->where('agency_id', userAgency('id'))
-            ->whereIsActive(true)
-            ->latest()
-            ->get();
-
         return ApiResponse::success([
             'pages'         => $pagesQuery->get(),
-            'customForms'   => $customForms,
             'fileUploadUrl' => url("/"),
         ], 'Fetched successfully');
     }

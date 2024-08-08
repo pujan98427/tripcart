@@ -18,18 +18,15 @@ import Api from "@/services/Api.ts";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import PageEditor from "@/components/PageEditor.vue";
 import { useAccountStore } from "@/store/account.store.ts";
-import Modal from "@/components/Modal.vue";
-import RadioToggle from "@/components/RadioToggle.vue";
-import Button from "@/components/Button.vue";
 import { AxiosError, AxiosResponse } from "axios";
 import { useEventBus } from "@/eventBus";
-const { emitEvent, onEvent, offEvent } = useEventBus();
+import { Image } from "@/services/gallery/types.ts";
+const { onEvent, offEvent } = useEventBus();
 
 const editTitle = ref(false);
 const slug = ref(null);
 const route = useRoute();
 const btnText = ref("Publish");
-// const fileUploadUrl = ref("");
 const createMode = ref(true);
 const loaded = ref(false);
 const submitting = ref(false);
@@ -46,35 +43,12 @@ const originalImageId = ref(null);
 const selectedImage = ref(null);
 const showTempPreviewLink = ref(false);
 const tempPreviewMessage = ref("");
-const customFormModal = ref(false);
-const customForms = ref([]);
-const selectedCustomForm = ref(null);
-const addCustomForm = ref(null);
 
 let seoSelectedImage = ref({
     facebook: null,
     twitter: null,
 });
-const insertImageToEditor = ref(false);
-let editorImage = ref(null);
 
-const selectCustomForm = async (form) => {
-    selectedCustomForm.value = form;
-    customFormModal.value = false;
-    let customFormHtml = [],
-        customFormId = null;
-    await Api()
-        .post("blog-page/get-custom-form", { slug: form })
-        .then((response: AxiosResponse) => {
-            customFormHtml = response.data.data.customFormHtml;
-            customFormId = response.data.data.customFormId;
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
-    addCustomForm.value.addCustomForm(customFormHtml, customFormId);
-};
 
 function toggleSeoModal() {
     pageSeo.value = !pageSeo.value;
@@ -333,8 +307,6 @@ const fetchParentData = (slug = null) => {
         .post("blog-page/get-parent-data", { slug: slug })
         .then((response: AxiosResponse) => {
             pages.value = response.data.data.pages;
-            // fileUploadUrl.value = response.data.data.fileUploadUrl;
-            customForms.value = response.data.data.customForms;
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -366,62 +338,38 @@ const removeImageFromGallery = (id): void => {
  * Modal functions
  */
 const pageCover = ref(null);
+
 const toggleImageModalPost = (args = null): void => {
-    //check if socialType is object
-    if (typeof args == "object" && args != null) {
-        seoSocialType = args.socialType;
-        editorImage = args;
-        insertImageToEditor.value = true;
-    } else {
-        seoSocialType = args;
-    }
+    seoSocialType = args;
     validationErrors.value.images = [];
     pageCover.value.openDialog(seoSocialType);
 };
 
-const addForm = (args = null) => {
-    customFormModal.value = true;
-    addCustomForm.value = args;
-};
 
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
     pageSeo.value = false;
 }
 
-function selectThisImage(image, socialType = null) {
+function selectThisImage(image: Image, socialType = null) {
     seoSocialType = socialType;
-
     if (seoSocialType && socialType != "image") {
-        seoSelectedImage.value[socialType] = image;
+        seoSelectedImage.value[seoSocialType] = image;
     } else {
-        // check if image is being inserted to editor
-        if (insertImageToEditor.value) {
-            editorImage.showImage(image.path, image.caption);
-            insertImageToEditor.value = false;
-        } else {
-            selectedImage.value = image;
-        }
+        selectedImage.value = image;
     }
 }
+
 
 const removeSeoSelectedImage = (socialType) => {
     seoSelectedImage.value[socialType] = null;
 };
 
-const imageId = ref(null);
 
 function PageTitle(text) {
     formData.value.title = text;
 }
 
-function closeModal() {
-    customFormModal.value = false;
-}
-
-function fileSelected(file) {
-    console.log(file);
-}
 </script>
 <template>
     <layout>
@@ -529,9 +477,6 @@ function fileSelected(file) {
                                     :note="formData.description"
                                     :customForm="true"
                                     @save-note="saveNote"
-                                    :selectedImage="selectedImage"
-                                    @toggleImageModal="toggleImageModalPost"
-                                    @showCustomFormModal="addForm"
                                 />
                             </div>
                         </div>
@@ -551,45 +496,8 @@ function fileSelected(file) {
                         @selectSeoImage="selectThisImage"
                         class="!z-[999999]"
                     />
-                    <Modal
-                        @addForm="addForm"
-                        title="Select form"
-                        v-if="customFormModal"
-                        :maxHeight="'min-h-[300px]'"
-                        @close-modal="closeModal"
-                    >
-                        <div class="border-b border-base-30 my-6"></div>
-                        <div class="">
-                            <div class="space-y-6 pb-20">
-                                <div
-                                    class="flex items-center gap-2"
-                                    v-for="(customForm, index) in customForms"
-                                >
-                                    <RadioToggle
-                                        name="customForm"
-                                        :label="customForm.title"
-                                        :value="customForm.slug"
-                                        @click="
-                                            selectedCustomForm = customForm.slug
-                                        "
-                                    ></RadioToggle>
-                                </div>
-                            </div>
-
-                            <div
-                                class="absolute bg-white text-right p-4 left-0 bottom-3 right-0"
-                            >
-                                <Button
-                                    type="button"
-                                    class=""
-                                    @click="selectCustomForm(selectedCustomForm)"
-                                    >Select</Button
-                                >
-                            </div>
-                        </div>
-                    </Modal>
                     <div
-                        class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6"
+                        class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] rounded-lg py-3 px-6 z-[99999]"
                         v-if="showTempPreviewLink"
                     >
                         <p class="inline-flex items-center">

@@ -2,17 +2,23 @@
 import EditorJS from "@editorjs/editorjs";
 import Header from "@editorjs/header";
 import Delimiter from "@editorjs/delimiter";
-import LinkTool from "@editorjs/link";
 import RawTool from "@editorjs/raw";
 import Quote from "@editorjs/quote";
 import Table from "@editorjs/table";
 import Checklist from "@editorjs/checklist";
 import NestedList from "@editorjs/nested-list";
 import Embed from "@editorjs/embed";
-import { ref } from "vue";
+import { onMounted, ref } from "vue";
 import Marker from "@editorjs/marker";
+import { Image } from "@/services/gallery/types.ts";
 import GalleryImage from "../editorjs/GalleryImage";
 import CustomForm from "../editorjs/CustomForm";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import Modal from "@/components/Modal.vue";
+import Api from "@/services/Api.ts";
+import { AxiosError, AxiosResponse } from "axios";
+import RadioToggle from "@/components/RadioToggle.vue";
+import Button from "@/components/Button.vue";
 
 interface PropsInterface {
   note?: object;
@@ -26,11 +32,13 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 
 const emits = defineEmits([
   "saveNote",
-  "showCustomFormModal",
-  "toggleImageModal"
 ]);
 
 const notes = ref(props.note);
+const customFormModal = ref(false);
+const customForms = ref([]);
+const selectedCustomForm = ref(null);
+const addCustomForm = ref(null);
 const editorId = props?.note?.time
   ? props.note.time
   : Math.floor(Math.random() * 10000);
@@ -46,10 +54,6 @@ const tools = {
       defaultStyle: "unordered"
     }
   },
-  // LinkTool: {
-  //   class: LinkTool,
-  //   inlineToolbar: true
-  // },
   RawTool: {
     class: RawTool,
     inlineToolbar: true
@@ -97,7 +101,7 @@ const tools = {
   image: {
     class: GalleryImage,
     config: {
-      onToggleImageModal: (data) => emits("toggleImageModal", data)
+      onToggleImageModal: (data) => toggleImageModal(data)
     },
     inlineToolbar: true
   },
@@ -112,7 +116,7 @@ if(props.customForm) {
   tools.customForm = {
     class: CustomForm,
     config: {
-      showCustomFormModal: (data) => emits("showCustomFormModal", data)
+      showCustomFormModal: (data) => addForm(data)
     }
   }
 }
@@ -129,11 +133,6 @@ const editor = new EditorJS({
   },
   data: notes.value
 });
-//
-// const emits = defineEmits<{
-//     (event: "saveNote", value: object): object;
-//     toggleImageModalPost;
-// }>();
 
 
 const getTrimmedText = (text) => {
@@ -179,12 +178,98 @@ function autoSave(): void {
     emits("saveNote", notes.value);
   });
 }
+let editorImage = ref(null);
+const imageModal = ref(null);
+const toggleImageModal = (args = null): void => {
+    editorImage = args;
+    imageModal.value.openDialog();
+};
+function selectThisImage(image: Image, socialType = null) {
+    editorImage.showImage(image.path, image.caption);
+}
+
+const addForm = (args = null) => {
+    customFormModal.value = true;
+    addCustomForm.value = args;
+};
+function closeModal() {
+    customFormModal.value = false;
+}
+
+const selectCustomForm = async (form) => {
+    selectedCustomForm.value = form;
+    customFormModal.value = false;
+    let customFormHtml = [],
+        customFormId = null;
+    await Api()
+        .post("blog-page/get-custom-form", { slug: form })
+        .then((response: AxiosResponse) => {
+            customFormHtml = response.data.data.customFormHtml;
+            customFormId = response.data.data.customFormId;
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            toast.error(error.response.data.message);
+        });
+    addCustomForm.value.addCustomForm(customFormHtml, customFormId);
+};
+
+onMounted(() => {
+    Api()
+        .get("custom-forms")
+        .then((response: AxiosResponse) => {
+            customForms.value = response.data.data;
+        })
+        .catch((error: AxiosError) => {
+            // @ts-expect-error
+            toast.error(error.response.data.message);
+        });
+});
+
 </script>
 
 <template>
   <div v-if="editorId" class="editorx_body">
     <div :id="'editorjs' + editorId" class />
   </div>
+    <Teleport to="body">
+        <select-file ref="imageModal" @file-selected="selectThisImage" />
+        <Modal
+            v-if="customFormModal"
+            :maxHeight="'min-h-[300px]'"
+            title="Select form"
+            @addForm="addForm"
+            @close-modal="closeModal"
+        >
+            <div class="border-b border-base-30 my-6"></div>
+            <div class="">
+                <div class="space-y-6 pb-20">
+                    <div
+                        class="flex items-center gap-2"
+                        v-for="(customForm, index) in customForms"
+                    >
+                        <RadioToggle
+                            name="customForm"
+                            :label="customForm.title"
+                            :value="customForm.slug"
+                            @click="selectedCustomForm = customForm.slug"
+                        ></RadioToggle>
+                    </div>
+                </div>
+
+                <div
+                    class="absolute bg-white text-right p-4 left-0 bottom-3 right-0"
+                >
+                    <Button
+                        type="button"
+                        class=""
+                        @click="selectCustomForm(selectedCustomForm)"
+                        >Select</Button
+                    >
+                </div>
+            </div>
+        </Modal>
+    </Teleport>
   <!--    <editorjs-render v-if="notes" :blocks="notes.blocks" />-->
 </template>
 <style scoped>

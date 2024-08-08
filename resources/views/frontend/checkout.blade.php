@@ -67,6 +67,7 @@
                             ></div>
                             <livewire:extra-service
                                 :extra-services="$extraServices"
+                                :oldData="old()"
                                 :currency="$currency"
                             />
                         </div>

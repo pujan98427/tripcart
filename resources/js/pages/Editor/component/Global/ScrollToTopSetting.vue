@@ -1,5 +1,5 @@
 <script lang="ts" setup>
-import { onMounted, ref, watch,onUnmounted } from "vue";
+import { onMounted, ref, watch, onUnmounted } from "vue";
 import { ColorPicker } from "vue-color-kit";
 import {
     fetchGlobalSettings,
@@ -62,7 +62,6 @@ const emitAfterClickOutside = (event) => {
         for (let key in scrollToTopSettings.value) {
             scrollToTopSettings.value[key].showColorPicker = false;
         }
-       
     }
 };
 
@@ -75,11 +74,15 @@ onUnmounted(() => {
 });
 
 const emits = defineEmits(["updateScrollToTopSettings"]);
-watch(scrollToTopSettings, (updatedData) => {
-    if (updatedData) {
-        emits("updateScrollToTopSettings", scrollToTopSettings.value);
-    }
-}, { deep: true });
+watch(
+    scrollToTopSettings,
+    (updatedData) => {
+        if (updatedData) {
+            emits("updateScrollToTopSettings", scrollToTopSettings.value);
+        }
+    },
+    { deep: true },
+);
 async function getSetting() {
     try {
         const response = await fetchGlobalSettings();
@@ -135,30 +138,40 @@ const defaultColors = [
 <template>
     <div class="pb-24">
         <ListLoader v-if="isLoading" class="px-6" />
-        <template v-for="(setting, index) in scrollToTopSettings" v-else :key="index">
+        <template
+            v-for="(setting, index) in scrollToTopSettings"
+            v-else
+            :key="index"
+        >
             <!--                    Slider settings  -->
             <div v-if="setting.type === 'slider'" class="px-6 mt-6">
                 <div class="flex justify-between items-center gap">
                     <label class="text-sm">{{ setting.text }}</label>
                     <div
                         class="flex justify-between items-center gap-2 text-sm"
-                    >
-                    </div>
+                    ></div>
                 </div>
                 <div class="flex-1 flex gap-4 items-center mt-4">
                     <Slider
                         v-model="setting.value"
                         :tooltips="false"
                         :min="3"
-                        :max="setting.text=='Bottom Offset' ? 400:100"
+                        :max="setting.text == 'Bottom Offset' ? 400 : 100"
                         :step="1"
                     ></Slider>
                     <div
-                        v-numericOnly
-                        class="text-primary-100 openInput inline-flex justify-center items-center min-w-[40px] text-xs px-1 py-1.5 rounded-lg shadow-1 border border-primary-100 whitespace-nowrap focus:font-medium"
-                        contenteditable="true"
+                        class="relative  "
                     >
-                        {{ setting.value }} {{ setting.unit }}
+                        <Input 
+                            v-inputResize
+                            type="number"
+                            class="inline-block text-center !appearance-none min-w-[52px] !py-2 !h-auto pl-1 pr-5 text-xs   sliderInput "
+                            v-model="setting.value"
+                        />
+                            
+                        <span class="absolute top-[8px] right-[7px] text-xs">{{
+                            setting.unit
+                        }}</span>
                     </div>
                 </div>
             </div>
@@ -232,3 +245,11 @@ const defaultColors = [
         </Button>
     </div>
 </template>
+<style scoped>
+
+.sliderInput::-webkit-outer-spin-button,
+.sliderInput::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+</style>

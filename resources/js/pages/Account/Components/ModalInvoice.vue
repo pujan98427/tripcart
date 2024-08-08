@@ -99,7 +99,7 @@ async function getInvoice() {
                             <figure class="">
                                 <img
                                     class="ml-auto"
-                                    src="/images/travelLogo.svg"
+                                    src="/images/fav-icon.svg"
                                     alt=""
                                 />
                             </figure>

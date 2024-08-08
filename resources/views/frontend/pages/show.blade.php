@@ -15,7 +15,7 @@
 
     @supports (animation-timeline: view()){
     .editor-content img{
-      
+
         animation:fade-in2 linear forwards;
         animation-timeline:view();
         animation-range:entry -100px;
@@ -23,7 +23,7 @@
 }
 @keyframes fade-in2{
     from {
-       
+
     opacity: 0;
     scale: 0.95;
   }
@@ -108,7 +108,7 @@
         </div>
     --}}
     @if(session('message'))
-    <div id="toast-body" class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out" style="display: block;">
+    <div id="toast-body" class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]" style="display: block;">
        <div class="rounded py-4 px-6 font-medium text-tc_xs bg-[#F6FEF9] border border-[#12B76A]">
            <p>{{ session('message') }}</p>
        </div>

@@ -482,7 +482,7 @@ const fetchSeo = async (): void => {
 };
 
 const setDestinationParent = (parent, child) => {
-    if (!generalTrip.value.destinations.includes(parent.name)) {
+    if (!generalTrip.value.destinations.includes(parent.name) && !generalTrip.value.destinations.includes(child.name)) {
         generalTrip.value.destinations.push(parent.name);
     }
     if (!generalTrip.value.destinations.includes(child.name)) {
@@ -851,14 +851,16 @@ const selectedEditorTools = getAllTools();
                                         v-for="destination in savedDestinations"
                                         class=""
                                     >
-                                        <div
+                                        <label
                                             :class="
                                                 destination.child_destinations
                                                     .length > 0
                                                     ? 'border-b border-base-30'
                                                     : ''
                                             "
-                                            class="flex items-center p-4 hover:bg-gray-50 rounded-t-lg"
+                                            class="flex items-center p-4 hover:bg-gray-50 rounded-t-lg cursor-pointer"
+                                            :for="destination.slug"
+                                            
                                         >
                                             <span
                                                 class="inline-flex items-center"
@@ -872,18 +874,18 @@ const selectedEditorTools = getAllTools();
                                                     class="hidden simple-checkbox2"
                                                     type="checkbox"
                                                 />
-                                                <label
+                                                <span
                                                     :for="destination.slug"
-                                                    class="rounded-[3px] border border-base-30 w-4 h-4 cursor-pointer"
-                                                ></label>
+                                                    class="rounded-[3px] border border-base-30 w-4 h-4 cursor-pointer checkbox-toggle"
+                                                ></span>
                                             </span>
-                                            <label
+                                            <span
                                                 :for="destination.slug"
-                                                class="text-base-100 ml-2 text-sm cursor-pointer font-medium"
+                                                class="text-base-100 ml-2 text-sm cursor-pointer font-medium checkbox-toggle"
                                             >
                                                 {{ destination.name }}
-                                            </label>
-                                        </div>
+                                            </span>
+                                        </label>
 
                                         <div
                                             v-for="child in destination.child_destinations"
@@ -891,21 +893,21 @@ const selectedEditorTools = getAllTools();
                                                 destination.child_destinations
                                                     .length > 0
                                             "
-                                            class="flex items-center my-1 mx-4 py-4 px-4 hover:bg-gray-50 -lg"
+                                            :id="child.slug"
+                                            @click="
+                                                setDestinationParent(
+                                                    destination,
+                                                    child,
+                                                )
+                                            "
+                                            class="flex items-center my-1 mx-4 py-4 px-4 hover:bg-gray-50 -lg cursor-pointer"
                                         >
                                             <span class="flex items-center">
                                                 <input
-                                                    :id="child.slug"
                                                     v-model="
                                                         generalTrip.destinations
                                                     "
                                                     :value="child.name"
-                                                    @click="
-                                                        setDestinationParent(
-                                                            destination,
-                                                            child,
-                                                        )
-                                                    "
                                                     class="hidden simple-checkbox2"
                                                     type="checkbox"
                                                 />
