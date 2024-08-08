@@ -325,12 +325,11 @@
                         </div>
 
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-                        <div class="filter-item" x-data="{ activeDate: @json(!in_array('date',array_keys($params))) }">
+                        <div class="filter-item" x-data="{ activeDate: true }">
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDate = !activeDate">
                                 <h3 class="  filter-item__title">
-                                    Starting Dates
-
+                                    Choose a Date
                                 </h3>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out "
@@ -343,10 +342,10 @@
                                 <ul class="mt-4 space-y-6">
                                     @foreach ($monthLists as $key=>$date)
                                     <li class="flex gap-3 items-center">
-                                        <input type="radio" name="payment_type" id="{{$date}}" value="{{$date}}"
-                                            class="h-4 w-4 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput" />
-
-                                        <label class="   cursor-pointer" for="{{$date}}">
+                                        <input wire:model.live="filterDates" type="radio" name="filterDate" id="{{$date}}" value="{{$date}}"
+                                            class="h-4 w-4 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput" 
+                                            />
+                                        <label class="cursor-pointer" for="{{$date}}">
                                             {{$key}}
                                         </label>
                                     </li>
