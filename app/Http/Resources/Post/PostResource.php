@@ -27,7 +27,7 @@ class PostResource extends JsonResource
             'status'           => (bool)$this->status,
             'published'        => (bool)$this->published,
             'published_on'     => Carbon::parse($this->published_on)->format("jS, M Y"),
-            'description'      => json_decode($this->description),
+            'description'      => is_string($this->description) ? json_decode($this->description): $this->description,
             'post_categories'  => $this->postCategories,
             'post_category_id' => $this->postCategories->pluck("id"),
             'author'           => $this->author,
