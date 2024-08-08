@@ -58,10 +58,10 @@ class BookingService extends SetterService
             'subtotal'           => (int)$total + (int)$discount,
             'discount'           => (int)$discount,
             'amount'             => (int)$total,
-            'paid_amount'        => $paymentType== PaymentGatewayType::BANK_TRANSFER->value|| $paymentType== PaymentGatewayType::BOOK_NOW_AND_PAY_LATER->value?0:(int)$total,
+            'paid_amount'        => 0,
             'starts_at'          => $startDate,
             'ends_at'            => $endDate,
-            'is_payment_settled' => $paymentType== PaymentGatewayType::BANK_TRANSFER->value|| $paymentType== PaymentGatewayType::BOOK_NOW_AND_PAY_LATER->value?0:1
+            'is_payment_settled' => 0
         ]);
 
         static::bookkeeping($booking);
