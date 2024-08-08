@@ -1,4 +1,6 @@
 import { createRouter, createWebHistory } from "vue-router";
+
+import { fetchUserData } from "@/services/account";
 import routes from "./routes";
 
 const router = createRouter({
@@ -7,7 +9,7 @@ const router = createRouter({
     scrollBehavior(to, from, savedPosition) {
         if (savedPosition) {
             return savedPosition;
-        }  else {
+        } else {
             return { top: 0 };
         }
     }
@@ -15,17 +17,30 @@ const router = createRouter({
 
 router.beforeEach(async (to, from, next) => {
     document.title = `Travel Engine - ${to.meta.title}`;
+
+    /**
+     * Check if user is subscribed / trial remaining days
+     * If not subscribed, redirect to plans page
+     * If subscribed, redirect to dashboard
+     */
+    checkSubscription(to) ? next() : next({ name: "plans" });
+});
+
+async function checkSubscription(to) {
     const trialRemainingDays = JSON.parse(localStorage.getItem("trialRemainingDays"));
     const isSubscribed = JSON.parse(localStorage.getItem("isSubscribed"));
-    if(!trialRemainingDays && !isSubscribed && !['login','plans','register', 'verify-email','forget-password','password-notification'].includes(to.name.trim())){
-        // if(trialRemainingDays==null && isSubscribed==null){
-        //     window.location.reload();
-        // }
-        next({
-            name: "plans"
-        });
+    if (!trialRemainingDays && !isSubscribed && !["login", "plans", "register", "verify-email", "forget-password", "password-notification"].includes(to.name.trim())) {
+        if (trialRemainingDays == null && isSubscribed == null) {
+            const response = await fetchUserData();
+            if (response.data.data) {
+                localStorage.setItem("trialRemainingDays", response.data.data.trial_remaining_days);
+                localStorage.setItem("isSubscribed", response.data.data.is_subscribed);
+                return true;
+            }
+        }
+        return false;
     }
-    next();
-});
+    return true;
+}
 
 export default router;

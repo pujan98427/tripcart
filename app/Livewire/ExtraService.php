@@ -7,12 +7,13 @@ class ExtraService extends Component
 {
     public $extraServices = [];
     public $currency = '';
+    public $oldData = [];
 
-    public function mount($extraServices, $currency)
+    public function mount($extraServices, $currency, $oldData)
     {
         $this->extraServices = $extraServices;
         $this->currency = $currency;
-
+        $this->oldData = $oldData;
         $defaultExtraService = $extraServices->first();
 
         if ($defaultExtraService) {

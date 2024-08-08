@@ -5,7 +5,7 @@
             <h3 class="text-tc_xl">{{$extraService->title}}</h3>
             <select class="sass-ui text-tc_xs border-2 border-[rgb(var(--base-color-30))] pl-4 py-2.5 pr-10  rounded-xl" wire:change="selectedItems($event.target.value)">
                 @foreach($extra_service_items as $item)
-                    <option value="{{$item}}">{{$item->title}}</option>
+                    <option value="{{$item}}" {{ $activeItem->id == $item->id?'selected':'' }}>{{$item->title}}</option>
                 @endforeach
             </select>
         </div>

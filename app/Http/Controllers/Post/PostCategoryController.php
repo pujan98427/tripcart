@@ -33,15 +33,16 @@ class PostCategoryController extends Controller
 
     public function store(PostCategoryRequest $request): JsonResponse
     {
+        $agency = userAgency();
         $validatedData = $request->validated();
         $validatedData["user_id"] = auth()->id();
-        $validatedData["agency_id"] = userAgency('id');
+        $validatedData["agency_id"] = $agency->id;
         $postCategory = PostCategory::create($validatedData);
 
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $postCategory->id, PostCategory::class);
         }
-        Cache::forget("post_category_list_" . auth()->user()->slug);
+        Cache::forget("post_category_list_" . $agency->id);
         return ApiResponse::success([
             'label' => $postCategory->name,
             'id' => $postCategory->id,

@@ -303,7 +303,8 @@ class AuthController extends Controller
     {
         try {
             $reset = PasswordReset::where('token', $token)->firstOrFail();
-            return view('auth.reset-password', ['token' => $token, 'reset' => $reset]);
+            $user = User::where('email', $reset->email)->firstOrFail();
+            return view('auth.reset-password', ['token' => $token, 'reset' => $reset, 'user' => $user]);
         } catch (ModelNotFoundException | \Exception $exception) {
             return redirect('/dashboard');
         }

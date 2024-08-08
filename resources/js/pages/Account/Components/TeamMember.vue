@@ -51,7 +51,7 @@ const checkAllUsers = () => {
 };
 
 const isAllChecked = computed(() => {
-    return checkedUsers.value.length === store.users?.length;
+    return checkedUsers.value.length === store.users.data.length;
 });
 
 const confirmDelete = async () => {
@@ -280,6 +280,7 @@ watch(
                                         </router-link>
 
                                         <span
+                                            v-if="can('travel_admin')"
                                             class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
                                             @click="toggleDeleteModal(items.id)"
                                         >
