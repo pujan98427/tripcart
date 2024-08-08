@@ -147,7 +147,7 @@
             <div class="shadow-15 bg-white max-w-[1098px] mx-auto md:flex md:items-center p-4 rounded-2xl">
                 <div
                     class="flex search-item items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30">
-                    <span class="inline-block pr-2">
+                    <span class="inline-block pr-2 text-base-50">
                         <svg fill="none" height="20" viewBox="0 0 20 20" width="20"
                             xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -171,7 +171,7 @@
                 </div>
                 <div
                     class="flex items-center search-item flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30">
-                    <span class="inline-block pr-2">
+                    <span class="inline-block pr-2 text-base-50">
                         <svg fill="none" height="19" viewBox="0 0 13 19" width="13"
                             xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -189,7 +189,7 @@
 
                 <div
                     class="flex search-item items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30">
-                    <span class="inline-block pr-2">
+                    <span class="inline-block pr-2 text-base-50">
                         <svg fill="none" height="16" viewBox="0 0 20 16" width="20"
                             xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -204,7 +204,7 @@
                 </div>
 
                 <div class="flex search-item items-center flex-1 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3">
-                    <span class="inline-block pr-2">
+                    <span class="inline-block pr-2 text-base-50">
                         <svg fill="none" height="20" viewBox="0 0 20 20" width="20"
                             xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -217,7 +217,7 @@
                 </div>
                 
                 <div class="flex search-item items-center flex-1 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3">
-                    <span class="inline-block pr-2">
+                    <span class="inline-block pr-2 text-base-50">
                         <svg fill="none" height="20" viewBox="0 0 20 20" width="20"
                             xmlns="http://www.w3.org/2000/svg">
                             <path
