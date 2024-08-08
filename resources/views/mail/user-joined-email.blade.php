@@ -5,10 +5,10 @@
         <tr>
             <td class="content-cell">
                 <div class="p-8 bg-white border-base-30 rounded-lg">
-                    <h1>
+                    <p>
                         Hello
                         {{ $admin->first_name ?? '' }},
-                    </h1>
+                    </p>
                     @if(!blank($roles))
                         <div class="mt-8">
                             {{ $user->first_name ?? '' }} has
@@ -31,7 +31,7 @@
                             Best regards,
                             <br />
                             <strong>
-                                {{ config("app.name", 'TripCart') }}
+                                {{ config("app.name", 'Tripcart') }} Team
                             </strong>
                         </div>
                 </div>

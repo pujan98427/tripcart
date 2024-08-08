@@ -46,7 +46,7 @@ class UserJoinedNotification extends Notification
                 'user' => $this->user,
                 'roles' => $this->roles,
             ])
-            ->subject("{$this->user->first_name } has joined your team.");
+            ->subject("{$this->user->first_name } {$this->user->last_name} has joined your team.");
     }
 
     /**
