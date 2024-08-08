@@ -7,6 +7,7 @@ use App\Http\Resources\Frontend\TripResource;
 use App\Http\Resources\SeoMapper;
 use App\Models\Agency;
 use App\Models\BlogPage;
+use App\Models\CustomForm;
 use App\Models\CustomTripInfo;
 use App\Models\Trip;
 use App\Models\TripHighlight;
@@ -140,8 +141,12 @@ class TripFrontController extends Controller
                     ->get();
                 $trip = (new TripResource($trip))->resolve();
                 $inquiryFormInfo = [];
+                $formId = null;
                 if ($inquiryForm = TripInquiryForm::filterByAgency()->first()) {
                     $customForm = $this->formService->showClient($inquiryForm);
+                    // Sending the custom form id to the frontend
+                    $customFormData = CustomForm::with('fields')->find($inquiryForm->custom_form_id);
+                    $formId = $customFormData ? $customFormData->id : null;
                     if ($customForm) {
                         $inquiryFormInfo = $customForm;
                     }
@@ -176,6 +181,7 @@ class TripFrontController extends Controller
                     "seoMataHeaders"         => $seoMataHeaders,
                     "inquiryFormInfo"         => $inquiryFormInfo,
                     "related_trips"         => $related_trips,
+                    "formId"                => $formId,
                 ]);
             } else {
                 abort(404);

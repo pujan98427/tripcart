@@ -234,6 +234,10 @@
 
 @push("scripts")
     <script src="https://www.google.com/recaptcha/api.js" defer></script>
+    <script>
+        function onSubmit{{$formId}}(token) {
+            document.getElementById(`CustomForm{{ $formId }}`).submit();
+        }
+    </script>
 @endpush
-
 @vite("resources/js/multi_editor.js")
