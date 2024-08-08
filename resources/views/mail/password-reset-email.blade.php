@@ -5,10 +5,10 @@
         <tr>
             <td class="content-cell">
                 <div class="p-8 bg-white border-base-30 rounded-lg">
-                    <h1>
+                    <p>
                         Hello
                         {{ $notifiable->first_name ?? '' }},
-                    </h1>
+                    </p>
                     <div class="mt-8">
                         We wanted to let you know that your TripCart account password has been successfully reset. You can now log in to your account using your new password.
                     </div>
@@ -31,7 +31,7 @@
                         Best regards,
                         <br />
                         <strong>
-                            {{ config('app.name') ?? 'TripCart' }}
+                            {{ config('app.name') ?? 'TripCart' }} Team
                         </strong>
                     </div>
                 </div>

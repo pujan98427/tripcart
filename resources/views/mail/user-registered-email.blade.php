@@ -5,10 +5,10 @@
         <tr>
             <td class="content-cell">
                 <div class="p-8 bg-white border-base-30 rounded-lg">
-                    <h1>
+                    <p>
                         Hello
                         {{ $notifiable->first_name ?? '' }},
-                    </h1>
+                    </p>
                     <div class="mt-8">
                         Welcome to {{config('app.name' ?? 'TripCart')}}! We're excited to have you join our community of travel enthusiasts and professionals.
                     </div>

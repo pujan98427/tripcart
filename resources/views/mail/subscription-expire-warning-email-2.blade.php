@@ -5,10 +5,10 @@
         <tr>
             <td class="content-cell">
                 <div class="p-8 bg-white border-base-30 rounded-lg">
-                    <h1>
+                    <p>
                         Dear
                         {{ $notifiable->first_name ?? '' }},
-                    </h1>
+                    </p>
                     <div class="mt-8">
                         This is a final reminder that your TripCart subscription has not been renewed for the past 28 days.
                         <strong>Your website is scheduled for deletion in 48 hours if the subscription is not renewed.</strong>
@@ -36,7 +36,7 @@
                         Best regards,
                         <br />
                         <strong>
-                            {{ config('app.name') ?? 'TripCart' }}
+                            {{ config('app.name') ?? 'TripCart' }} Team
                         </strong>
                     </div>
                 </div>

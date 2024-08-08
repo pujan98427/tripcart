@@ -5,10 +5,10 @@
         <tr>
             <td class="content-cell">
                 <div class="p-8 bg-white border-base-30 rounded-lg">
-                    <h1>
+                    <p>
                         Dear
                         {{ $notifiable->first_name ?? '' }},
-                    </h1>
+                    </p>
                     <div class="mt-8">
                         Congratulations on subscribing to {{ optional($subscription->plan)->title ?? '' }}!
                         We are thrilled to have you as a premium member and look forward to helping you take your travel business to new heights.
@@ -22,7 +22,7 @@
                         Best regards,
                         <br />
                         <strong>
-                            {{ config('app.name') ?? 'TripCart' }}
+                            {{ config('app.name') ?? 'TripCart' }} Team
                         </strong>
                     </div>
                 </div>

@@ -5,10 +5,10 @@
         <tr>
             <td class="content-cell">
                 <div class="p-8 bg-white border-base-30 rounded-lg">
-                    <h1>
+                    <p>
                         Hello
                         {{ $notifiable->first_name ?? '' }},
-                    </h1>
+                    </p>
                     <div class="mt-8">
                         We received a request to reset the password for your TripCart account. If you did not make this request, please disregard this email.
                         If you did request a password reset, please follow the instructions below to regain access to your account.
@@ -32,7 +32,7 @@
                         Best regards,
                         <br />
                         <strong>
-                            {{ config('app.name') ?? 'TripCart' }}
+                            {{ config('app.name') ?? 'TripCart' }} Team
                         </strong>
                     </div>
                 </div>
