@@ -31,7 +31,7 @@
                         Best regards,
                         <br />
                         <strong>
-                            {{ config('app.name') ?? 'TripCart' }} Team
+                            {{ config('app.name') ?? 'Tripcart' }} Team
                         </strong>
                     </div>
                 </div>
