@@ -1,5 +1,10 @@
 @php($formId = "CustomForm".($customFormFields->first()?$customFormFields->first()->id: \Illuminate\Support\Str::random(5)))
-<form action="{{ str_replace("http://", "http://", route("page.form")) }}" class="custom_form" method="POST" id="{{ $formId }}">
+@if(app()->environment("production"))
+    @php($url = str_replace("http://", "https://", route("page.form")))
+@else
+    @php($url = route("page.form"))
+@endif
+<form action="{{$url }}" class="custom_form" method="POST" id="{{ $formId }}">
     @csrf
     <input type="hidden" name="custom_form_id"
            value="{{ $customFormFields->first()?$customFormFields->first()->id:null }}" />

@@ -297,5 +297,32 @@
         </div>
     @endif
 
+    @if(session('message'))
+        <div id="toast-body" class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]" style="display: block;">
+        <div class="rounded py-4 px-6 font-medium text-tc_xs bg-[#F6FEF9] border border-[#12B76A]">
+            <p>{{ session('message') }}</p>
+        </div>
+        </div>
+        <script>
+            setTimeout(function() {
+                var toastBody = document.getElementById('toast-body');
+                if (toastBody) {
+                    toastBody.style.display = 'none';
+                }
+            }, 5000);
+        </script>
+    @endif
+
 @endsection
+@push('scripts')
+    <script src="https://www.google.com/recaptcha/api.js" defer></script>
+    <script>
+        @foreach($customFormIds as $customFormId)
+            function onSubmitCustomForm{{ $customFormId }}(token) {
+                document.getElementById("CustomForm{{ $customFormId }}").submit();
+            }
+        @endforeach
+    </script>
+@endpush
+
 @vite('resources/js/editor.js')

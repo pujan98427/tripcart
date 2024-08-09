@@ -248,7 +248,15 @@ class PageController extends Controller
                 $mapper = new SeoMapper();
                 $seoMataHeaders = $mapper->toArray($seoMataHeader);
             }
-            $post->description = json_encode(app(CustomFormService::class)->decodeDescription($post->description, \agency("id"), true));
+          
+            $post->description    = json_encode(app(CustomFormService::class)->decodeDescription($post->description, \agency("id"), true));
+            $customFormIds = [];
+            if (!empty($description = json_decode($post->description, true))) {
+                $formIds       = collect($description["blocks"])->where("type", "customForm")->map(function ($block) {
+                    return $block["data"]["customFormId"];
+                });
+                $customFormIds = $formIds->toArray();
+            }
             $post->featured_image = $post->galleries->count() ? GalleryService::getFullImagePathWithUser($post->galleries->first()->image, $agency->user_id) : null;
 
             return view(
@@ -261,10 +269,11 @@ class PageController extends Controller
                     'related_posts' => $relatedPosts,
                     'breadcrumbs' => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
-                    'site_url' => $site_url,
-                    'domain' => $domain,
-                    'navigations' => $agency->navigationMenuProvider(),
-                    'seoMataHeaders' => $seoMataHeaders,
+                    'site_url'            => $site_url,
+                    'domain'              => $domain,
+                    'navigations'         => $agency->navigationMenuProvider(),
+                    'seoMataHeaders'      => $seoMataHeaders,
+                    'customFormIds'       => $customFormIds,
                 ]
             );
         }

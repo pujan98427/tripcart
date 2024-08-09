@@ -1,14 +1,14 @@
 <div class="flex max-[767px]:justify-between text-tc_xs">
     <strong class="font-semibold  flex-[0_0_110px] ">Activities:</strong>
     <span id="activities-show-less-{{$tripId}}">
-            @foreach ($activities->slice(0,3) as $activity)
+            @foreach ($activities->slice(0,2) as $activity)
             <a href='{{ "/$seoActivitySlug/$activity->slug/" }}' class="hover:text-[rgba(var(--primary-color-100),0.9)]">
                     {{ $activity->name }}</a>{{$loop->last ? '' : ', '}}
         @endforeach
 
-        @if ($activities->count() > 3)
+        @if ($activities->count() > 2)
             @php
-                $remainingCount = $activities->count()-3;
+                $remainingCount = $activities->count()-2;
             @endphp
             <button
                 class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] font-normal"

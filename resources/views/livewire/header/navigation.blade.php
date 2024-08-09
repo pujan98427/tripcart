@@ -102,7 +102,7 @@
                     >
                         @if (count($navigation["links"]) < 1)
                             <a
-                                href="{{ $navigation["link"] ? "$navigation[link]/" : ($navigation["custom_link"] ?: "#") }}"
+                                href="{{ $navigation["link"] ? str_replace('//','/', "$navigation[link]/") : ($navigation["custom_link"] ?: "#") }}"
                                 aria-label=" {{ $navigation["name"] }}"
                                 class="text-[clamp(16px,5vw,var(--siteNavigationMenuFontSize))] text-base-100 group-hover:[rgb(var(--primary-color-100))]"
                             >
