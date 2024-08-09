@@ -19,9 +19,9 @@ class EmailContentFormattingService
      * @param array $mailData Data related to the email, such as recipient's name and other details.
      * @return string The formatted email subject.
      */
-    public static function formatEmailSubject($mailSetting, $mailData): string
+    public static function formatEmailSubject($mailSetting, $mailData, $isForAdmin=false): string
     {
-        $emailSubjectTemplate = $mailSetting['email_subject'];
+        $emailSubjectTemplate = $isForAdmin?$mailSetting['admin_notification_subject']:$mailSetting['email_subject'];
         $name = $mailData['name'] ?? '';
         $nameParts = explode(' ', $name);
 
@@ -107,7 +107,7 @@ class EmailContentFormattingService
         return in_array($field, $excludedFields, true);
     }
 
-    public static function sendMail($mailSettings, $mailData)
+    public static function sendMail($mailSettings, $mailData, $agency)
     {
         $sender_information = [
             'to_email' => $mailData['email'],
@@ -126,12 +126,12 @@ class EmailContentFormattingService
             'body' => self::formatEmailMessage($mailSettings, $mailData),
         ];
 
-        self::setConfig();
+        self::setConfig($agency);
 
         Mail::to($sender_information['to_email'])
             ->send(new MasterEmailFormat(static::$email_header_footer_setting, $sender_information, $basic_info));
     }
-    private static function setConfig()
+    private static function setConfig($agency)
     {
         $globalEmailSequence = null;
 
@@ -147,9 +147,8 @@ class EmailContentFormattingService
             'footer_note' => $footerNote,
         ];
 
-        $user = auth()->user();
+        $user = $agency->user;
         $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
-
         if ($userIntegration) {
             if ($userIntegration && $userIntegration->integration_type == 'other') {
                 $smtpConfig = $user->smtp;
