@@ -168,11 +168,11 @@
                                     {{ $post->title }}
                                 </a>
                             </h2>
+                            @if ($post->short_description)
                             <p class="mt-2  ">
-                                @if ($post->short_description)
                                     {!! $post->short_description !!}...
+                                </p>
                                 @endif
-                            </p>
                             <a
                                 href="{{ route("page.show", ["slug" => $post->slug]) }}/"
                                 class="mt-3 text-tc_sm inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)]  group"

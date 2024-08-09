@@ -1,5 +1,4 @@
-@extends('layouts.master')
-
+@extends("layouts.master")
 
 <style>
     :root {
@@ -12,77 +11,103 @@
         }
     }
 </style>
-@section('meta')
-    @include('frontend.partials.meta-headers', ['section_title' => 'Blogs'])
+@section("meta")
+    @include("frontend.partials.meta-headers", ["section_title" => "Blogs"])
 @endsection
-@section('content')
-@livewire('header', ['navigations' => $navigations])
+
+@section("content")
+    @livewire("header", ["navigations" => $navigations])
 
     <div class="">
-        <div class="header-bg  bg-base-10">
+        <div class="header-bg bg-base-10">
             <div class="container-1320 mx-auto pt-6">
-                @if ($breadcrumb_settings['enabled'])
-                <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
+                @if ($breadcrumb_settings["enabled"])
+                    <livewire:bread-crumb
+                        :breadcrumbs="$breadcrumbs"
+                        :breadcrumb_settings="$breadcrumb_settings"
+                    />
                 @endif
-
             </div>
-            <div class="w-[min(calc(100%_-_32px),_873px)] mx-auto pt-8 pb-16 md:pt-14 md:pb-24">
+            <div
+                class="w-[min(calc(100%_-_32px),_873px)] mx-auto pt-8 pb-16 md:pt-14 md:pb-24"
+            >
                 <h1 class="text-tc_6xl text-center">Blog</h1>
             </div>
-
         </div>
         <div class=" ">
             <div class="container-1320 mx-auto">
-
                 {{-- Trip Info Section --}}
-                <div class=" grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
-                    @foreach($posts as $post)
+                <div
+                    class="grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
+                >
+                    @foreach ($posts as $post)
                         <div>
-                            <figure class='aspect-[4/3] overflow-hidden'>
-                                <a href="{{ route("page.show", ["slug" => $post->slug]) }}/">
+                            <figure class="aspect-[4/3] overflow-hidden">
+                                <a
+                                    href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                >
                                     @if ($post->featured_image)
-                                    <img src="{{ $post->featured_image }}"
-                                         width="100%"
-                                         class="rounded-t-2xl w-full h-full object-cover" alt="" srcset="">
-
+                                        <img
+                                            src="{{ $post->featured_image }}"
+                                            width="100%"
+                                            class="rounded-t-2xl w-full h-full object-cover"
+                                            alt=""
+                                            srcset=""
+                                        />
                                     @else
                                         <img
-                                        src="/images/blocks/blog/blog-2.jpg"
-                                        alt="blog fallback image"
-                                        class="rounded-t-2xl w-full h-full fallback-img "
-                                    />
+                                            src="/images/blocks/blog/blog-2.jpg"
+                                            alt="blog fallback image"
+                                            class="rounded-t-2xl w-full h-full fallback-img"
+                                        />
                                     @endif
                                 </a>
                             </figure>
-                            <div class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl">
+                            <div
+                                class="px-6 pt-4 pb-8 border border-[rgb(var(--base-color-30))] rounded-b-2xl"
+                            >
                                 <div class="flex items-center flex-wrap gap-2">
-                                  
-                                        @foreach ($post->postCategories as $postCategory)
+                                    @foreach ($post->postCategories as $postCategory)
                                         @if ($postCategory->parent_id)
-                                            <a href="{{ route("child_category.index", ["parentSlug" => $postCategory->parentPostCategory->slug, "slug" => $postCategory->slug]) }}/" class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
+                                            <a
+                                                href="{{ route("child_category.index", ["parentSlug" => $postCategory->parentPostCategory->slug, "slug" => $postCategory->slug]) }}/"
+                                                class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
+                                            >
+                                                {{ $postCategory->title }}
+                                            </a>
                                         @else
-                                            <a href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/" class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]">{{ $postCategory->title }}</a>
+                                            <a
+                                                href="{{ route("category.index", ["slug" => $postCategory->slug]) }}/"
+                                                class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-tc_xs font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
+                                            >
+                                                {{ $postCategory->title }}
+                                            </a>
                                         @endif
-                                        @endforeach
-                                    
+                                    @endforeach
                                 </div>
-                                <h2 class="text-tc_lg mt-4 ">
-                                    <a href="{{ route("page.show", ["slug" => $post->slug]) }}/"
-                                        class="hover:text-[rgb(var(--primary-color-100))]">
+                                <h2 class="text-tc_lg mt-4">
+                                    <a
+                                        href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                        class="hover:text-[rgb(var(--primary-color-100))]"
+                                    >
                                         {{ $post->title }}
                                     </a>
                                 </h2>
-                                <p class="mt-2  ">
-                                    @if ($post->short_description)
+                                @if ($post->short_description)
+                                    <p class="mt-2">
                                         {!! $post->short_description !!}...
-                                    @endif
-                                </p>
-                                <a href="{{ route("page.show", ["slug" => $post->slug]) }}/"
-                                    class="mt-3 text-tc_sm inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)]  group">
-                                    Read more <span
-                                        class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1">
-                                        <x-svgs.ArrowRightSvg />
+                                    </p>
+                                @endif
 
+                                <a
+                                    href="{{ route("page.show", ["slug" => $post->slug]) }}/"
+                                    class="mt-3 text-tc_sm inline-flex items-center gap-1 font-semibold text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] group"
+                                >
+                                    Read more
+                                    <span
+                                        class="inline-block transition-all ease-in-out ml-0 group-hover:ml-1"
+                                    >
+                                        <x-svgs.ArrowRightSvg />
                                     </span>
                                 </a>
                             </div>
@@ -90,16 +115,11 @@
                     @endforeach
                 </div>
 
-                 <div class="mt-8">
-{{--                     {{ $paginated_posts->onEachSide(1)->links('livewire.pagination') }}--}}
-                     {{ $paginated_posts->onEachSide(1)->links() }}
+                <div class="mt-8">
+                    {{-- {{ $paginated_posts->onEachSide(1)->links('livewire.pagination') }} --}}
+                    {{ $paginated_posts->onEachSide(1)->links() }}
                 </div>
             </div>
         </div>
-
-
     </div>
-
-
 @endsection
-
