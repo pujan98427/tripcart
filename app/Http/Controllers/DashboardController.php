@@ -18,9 +18,6 @@ class DashboardController extends Controller
         try {
 //            bookings
             $bookings = Booking::query()
-                // ->whereHas("user", function ($query) {
-                //     $query->where("agency_id", userAgency('id'));
-                // })
                 ->where("agency_id", userAgency('id'))
                 ->get();
             $last_month_bookings = $this->filterBookings($bookings, now()->subMonth()->startOfMonth(), now()->subMonth()->endOfMonth());
@@ -39,7 +36,7 @@ class DashboardController extends Controller
             $data["booking_value"] = $bookings->sum("amount");
             $data["booking_value_difference"] = $this->getDifferenceVsLastMonth($last_month_bookings->sum("amount"), $current_month_bookings->sum("amount"));
 
-            $data["recent_bookings"] = DashboardResource::collection($bookings->sortByDesc("created_at")->take(10));
+            $data["recent_bookings"] = DashboardResource::collection($bookings->sortByDesc("id")->take(10));
             $data["upcoming_departures"] = DashboardResource::collection($bookings->where("starts_at", ">=", now()->format("Y-m-d"))->sortBy("starts_at"));
 
 //            get array of year to date bookings
@@ -98,6 +95,11 @@ class DashboardController extends Controller
      */
     public function getBookingsAndRevenues(Collection|array $bookings, int $startAt, int $endAt, string $timeFrame, Carbon $startTime, string $period, array $data = []): array
     {
+        if ($bookings instanceof Collection) {
+            $bookings = $bookings->filter(function ($booking) {
+                return $booking->completedPayment;
+            });
+        }
         $data["chart_bookings"] = [];
         $data["chart_labels"] = [];
         $data["chart_revenues"] = [];
@@ -135,9 +137,6 @@ class DashboardController extends Controller
     {
         $bookings = $bookings ?? Booking::query()
         ->where("agency_id", userAgency('id'))
-        // ->whereHas("user", function ($query) {
-        //     $query->where("agency_id", userAgency('id'));
-        // })
         ->get();
 
         $timeFrame = "month";

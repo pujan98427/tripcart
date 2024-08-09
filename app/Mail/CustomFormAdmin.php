@@ -32,10 +32,12 @@ class CustomFormAdmin extends Mailable
      */
     public function envelope(): Envelope
     {
+        $user = $this->agency->user;
+        $name = $user->first_name . ' ' . $user->last_name;
         return new Envelope(
             new Address($this->mailSetting->from_address, $this->mailSetting->from_name),
             replyTo: [new Address($this->mailData['email'], $this->mailData['name'])],
-            subject: EmailContentFormattingService::formatEmailSubject($this->mailSetting, $this->mailData, true),
+            subject: EmailContentFormattingService::formatEmailSubject($this->mailSetting, $name, true),
         );
     }
 

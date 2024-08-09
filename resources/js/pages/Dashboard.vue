@@ -161,7 +161,7 @@ async function handleDateFilter(date, type) {
                                 </router-link>
                                 before the trial ends.
                             </p>
-                         
+
                         </div>
                     </div>
                     <div class="grid gap-5 grid-cols-3">
@@ -884,7 +884,7 @@ async function handleDateFilter(date, type) {
                                                             :to="{
                                                                 name: 'single-booking-report',
                                                                 params: {
-                                                                    slug: booking.booking_id,
+                                                                    slug: booking.slug,
                                                                 },
                                                             }"
                                                             class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
