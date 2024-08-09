@@ -10,7 +10,7 @@
                         {{ $user->first_name ?? '' }},
                     </h1>
                     <div class="mt-8">
-                        {{ $authUser->first_name ?? '' }}
+                        {{ $authUser->first_name ?? '' }} {{ $authUser->last_name ?? '' }}
                         has invited you to join
                         {{ $agency->title ?? '' }}.
                     </div>
