@@ -4,6 +4,7 @@ namespace App\Services\Email;
 
 use App\Http\Resources\Email\EmailSequenceGlobalResource;
 use App\Mail\MasterEmailFormat;
+use App\Models\CustomFormSetting;
 use App\Models\EmailIntegration;
 use App\Models\EmailSequenceGlobal;
 use Illuminate\Support\Facades\Config;
@@ -16,12 +17,12 @@ class EmailContentFormattingService
     /**
      * Formats the email subject by replacing placeholders with actual data.
      *
-     * @param array $mailSetting Configuration settings for the email, including subject template.
+     * @param array|CustomFormSetting $mailSetting Configuration settings for the email, including subject template.
      * @param $name
      * @param bool $isForAdmin
      * @return string The formatted email subject.
      */
-    public static function formatEmailSubject(array $mailSetting, $name, bool $isForAdmin = false): string
+    public static function formatEmailSubject(CustomFormSetting|array $mailSetting, $name, bool $isForAdmin = false): string
     {
         $emailSubjectTemplate = $isForAdmin ? $mailSetting['admin_notification_subject'] : $mailSetting['email_subject'];
         $nameParts = explode(' ', $name);
