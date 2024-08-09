@@ -147,7 +147,7 @@
             <div class="shadow-15 bg-white max-w-[1098px] mx-auto md:flex md:items-center p-4 rounded-2xl">
                 <div
                     class="flex search-item items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30">
-                    <span class="inline-block pr-2">
+                    <span class="inline-block pr-2 text-base-50">
                         <svg fill="none" height="20" viewBox="0 0 20 20" width="20"
                             xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -171,7 +171,7 @@
                 </div>
                 <div
                     class="flex items-center search-item flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30">
-                    <span class="inline-block pr-2">
+                    <span class="inline-block pr-2 text-base-50">
                         <svg fill="none" height="19" viewBox="0 0 13 19" width="13"
                             xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -189,7 +189,7 @@
 
                 <div
                     class="flex search-item items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30">
-                    <span class="inline-block pr-2">
+                    <span class="inline-block pr-2 text-base-50">
                         <svg fill="none" height="16" viewBox="0 0 20 16" width="20"
                             xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -204,7 +204,7 @@
                 </div>
 
                 <div class="flex search-item items-center flex-1 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3">
-                    <span class="inline-block pr-2">
+                    <span class="inline-block pr-2 text-base-50">
                         <svg fill="none" height="20" viewBox="0 0 20 20" width="20"
                             xmlns="http://www.w3.org/2000/svg">
                             <path
@@ -214,6 +214,19 @@
                         </svg>
                     </span>
                     <x-select type="Duration" :options="['2 Days' => '[0,2]', '6 Days' => '[0,6]', '8 Days' => '[0,8]', '10 Days' => '[0,10]']" />
+                </div>
+                
+                <div class="flex search-item items-center flex-1 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3">
+                    <span class="inline-block pr-2 text-base-50">
+                        <svg fill="none" height="20" viewBox="0 0 20 20" width="20"
+                            xmlns="http://www.w3.org/2000/svg">
+                            <path
+                                d="M17.5 8.33317H2.5M13.3333 1.6665V4.99984M6.66667 1.6665V4.99984M7.5 13.3332L9.16667 14.9998L12.9167 11.2498M6.5 18.3332H13.5C14.9001 18.3332 15.6002 18.3332 16.135 18.0607C16.6054 17.821 16.9878 17.4385 17.2275 16.9681C17.5 16.4334 17.5 15.7333 17.5 14.3332V7.33317C17.5 5.93304 17.5 5.23297 17.2275 4.69819C16.9878 4.22779 16.6054 3.84534 16.135 3.60565C15.6002 3.33317 14.9001 3.33317 13.5 3.33317H6.5C5.09987 3.33317 4.3998 3.33317 3.86502 3.60565C3.39462 3.84534 3.01217 4.22779 2.77248 4.69819C2.5 5.23297 2.5 5.93304 2.5 7.33317V14.3332C2.5 15.7333 2.5 16.4334 2.77248 16.9681C3.01217 17.4385 3.39462 17.821 3.86502 18.0607C4.3998 18.3332 5.09987 18.3332 6.5 18.3332Z"
+                                stroke="currentcolor" stroke-linecap="round" stroke-linejoin="round"
+                                stroke-width="1.67" />
+                        </svg>
+                    </span>
+                    <x-select type="Choose a date" :options="$dateLists" />
                 </div>
 
                 <div class="flex items-center search-item basis-[57px]">
@@ -241,6 +254,7 @@
     let maxPrice = null;
     let startDuration = null;
     let endDuration = null;
+    let date = null;
 
     document.addEventListener('DOMContentLoaded', function() {
         window.addEventListener('selected', function(event) {
@@ -262,6 +276,10 @@
             }
             if (event.detail.type === "Destinations") {
                 filterDestination = event.detail.value;
+                generateUrl();
+            }
+            if (event.detail.type === "Choose a date") {
+                date = event.detail.value;
                 generateUrl();
             }
         });
@@ -289,7 +307,9 @@
         if (endDuration !== null) {
             baseUrl += '&endDuration=' + endDuration;
         }
-
+        if (date !== null) {
+            baseUrl += '&date=' + date;
+        }
         document.getElementById('searchButton').href = baseUrl;
     }
 </script>

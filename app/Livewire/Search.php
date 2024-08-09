@@ -48,6 +48,7 @@ class Search extends Component
     public $filterDestinations = [];
     public $filterActivities = [];
     public $filterDifficultyLevels = [];
+    public $filterDates = "";
     public $filterDurations = [];
     public $filterStartDuration = null;
     public $filterEndDuration = null;
@@ -69,6 +70,9 @@ class Search extends Component
 
     public function mount(): void
     {
+        if(request()->has('date')){
+            $this->filterDates = request()->get('date');
+        }
         $agency = Agency::with([
             'user', 'user.Seo', 'defaultOfManyMenu' => fn ($q) => $q->with([
                 'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
@@ -241,7 +245,7 @@ class Search extends Component
     #[Layout('layouts.app')]
     public function render()
     {
-        return view('livewire.search', ['trips' => $this->applySearch()]);
+        return view('livewire.search', ['trips' => $this->applySearch(),"params" => request()->all(), 'monthLists' => $this->getMonthlyTripCounts()]);
     }
 
     private function applySearch()
@@ -274,6 +278,22 @@ class Search extends Component
             })
             ->when(!empty($this->filterDifficultyLevels), function ($query) {
                 $query->whereIn('difficulty_level_id', $this->filterDifficultyLevels);
+            })->when(!empty($this->filterDates), function ($query) {
+                $filterDates = $this->filterDates;        
+                list($year, $month) = explode('-', $filterDates);
+                $query->whereHas('dates', function ($q) use ($year, $month) {
+                    $q->where(function ($query) use ($year, $month) {
+                        $query->where(function ($subQuery) use ($year, $month) {
+                            $subQuery->whereYear('starting_at', '<=', $year)->whereYear('repeat_ends_at', '>=', $year)
+                                    ->where(function ($innerQuery) use ($month) {
+                                        $innerQuery->whereMonth('starting_at', '<=', $month)
+                                        ->orWhere(function ($deepInnerQuery) use ($month) {
+                                            $deepInnerQuery->whereMonth('repeat_ends_at', '>=', $month);
+                                        });
+                                    });
+                        });
+                    });
+                });
             })
             ->when(!empty($this->filterDurations), function ($query) {
                 $query->whereBetween('duration_value_day', $this->filterDurations);
@@ -286,6 +306,39 @@ class Search extends Component
             ->orderBy($this->sortField, $this->sortDirection)
             ->paginate(config('travel-sass.search_per_page'));
     }
+    
+    private function getMonthlyTripCounts()
+    {
+        $monthlyDates = generateMonthlyArray();
+        $result = [];
+
+        foreach ($monthlyDates as $key => $date) {
+            list($year, $month) = explode('-', $date);
+
+            $tripCount = Trip::query()
+                ->where('agency_id', agency('id'))
+                ->where('is_published', true)
+                ->where('initial_factory', false)
+                ->whereHas('dates', function ($query) use ($year, $month) {
+                    $query->where(function ($subQuery) use ($year, $month) {
+                        $subQuery->whereYear('starting_at', '<=', $year)
+                                ->whereYear('repeat_ends_at', '>=', $year)
+                                ->where(function ($innerQuery) use ($month) {
+                                    $innerQuery->whereMonth('starting_at', '<=', $month)
+                                                ->orWhere(function ($deepInnerQuery) use ($month) {
+                                                    $deepInnerQuery->whereMonth('repeat_ends_at', '>=', $month);
+                                                });
+                                });
+                    });
+                })
+                ->count();
+
+            $result[$key] = ['date' => $date, 'count' => $tripCount];
+        }
+
+        return $result;
+    }
+
 
     public function rendered($view, $html)
     {
@@ -326,6 +379,7 @@ class Search extends Component
         $this->reset('filterDestinations');
         $this->reset('filterActivities');
         $this->reset('filterDifficultyLevels');
+        $this->reset('filterDates');
         $this->reset('sortField');
         $this->reset('sortDirection');
         $this->reset('filterDurations');
