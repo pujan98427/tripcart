@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { onMounted, ref } from "vue";
+import { onMounted, ref, watch } from "vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
@@ -111,12 +111,40 @@ const confirmDelete = async () => {
     }
 };
 
+
+const userTimezoneFormatted= () => {
+    // Get the UTC offset in minutes and convert it to hours and minutes
+    const offset = new Date().getTimezoneOffset();
+    const offsetHours = Math.floor(Math.abs(offset) / 60);
+    const offsetMinutes = Math.abs(offset) % 60;
+    const sign = offset <= 0 ? "+" : "-";
+    // Format the UTC offset as (UTC±hh:mm)
+    const utcOffset = `UTC${sign}${String(offsetHours).padStart(2, '0')}:${String(offsetMinutes).padStart(2, '0')}`;
+    return utcOffset;
+}
+
 onMounted(() => {
-    profile.value = authStore.user;
-    if (!profile.value.timezone_id) {
-        profile.value.timezone_id = 38;
-    }
+    profile.value = authStore.user;    
 });
+
+
+watch(
+    () => store.timezones,
+    (newVal, oldVal) => {
+        if (newVal.length > 0) {
+            if (!profile.value.timezone_id) {
+                const timeZone = userTimezoneFormatted();
+                const matchedTimezone = newVal.find((el) => el.text.includes(timeZone));
+                if(matchedTimezone){
+                    profile.value.timezone_id = matchedTimezone.id;
+                }else{
+                    profile.value.timezone_id = 38;
+                }             
+            }
+        }
+    },
+    { immediate: true },
+);
 </script>
 
 <template>

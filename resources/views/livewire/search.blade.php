@@ -141,7 +141,10 @@
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
                         @php
-                            $isDateAvailable = isset($params) && !in_array('startDuration',array_keys($params));
+                            $isDateAvailable = false;
+                            if(isset($params)){
+                                $isDateAvailable = in_array('date',array_keys($params));
+                            }
                         @endphp
                         <div class="filter-item" x-data="{ activeDate: {{ $isDateAvailable ? 'false' : 'true' }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
@@ -964,20 +967,34 @@
                                         </div>
                                         @endif
 
-                                        <x-button class="mt-4 block py-2.5 tour-btn text-center" link="true"
-                                            href='{{ "/$seoTripSlug/$trip->slug/" }}'>
-                                            View Details
-                                        </x-button>
+                                                    <x-button class="mt-4 block py-2.5 tour-btn text-center"
+                                                        link="true" href='{{ "/$seoTripSlug/$trip->slug/" }}'>
+                                                        View Details
+                                                    </x-button>
+                                                    @php 
+                                                        $nextDepartures = $trip->nextDepartures();
+                                                    @endphp
+                                                    @if($nextDepartures && !empty($nextDepartures))
+                                                        <div class="mt-2">
+                                                            <span class="text-tc_xs leading-[1.71] text-[rgb(var(--base-color-100))]">Next Departures</span>
+                                                            <ul class="list-none">
+                                                                @foreach($nextDepartures as $nextDeparture)
+                                                                    <li class="text-tc_xs leading-[1.71] pl-1.5 "><span class="inline-block text-secondary-100 pr-1.5"><x-svgs.CheckedSmallSvg/></span> {{ $nextDeparture['start']['arrange'] }} <span class="italic">({{ $nextDeparture['available'] }} seats available)</span> </li>
+                                                                @endforeach
+                                                            </ul>
+                                                        </div>
+                                                    @endif
+                                                </div>
+                                            </div>
+                                        </div>
+                                        @if (!$loop->last)
+                                            <div
+                                                class="border-dashed border-b border-[rgb(var(--base-color-30))] mt-6">
+                                            </div>
+                                        @endif
                                     </div>
-                                </div>
+                                @endforeach
                             </div>
-                            @if (!$loop->last)
-                            <div class="border-dashed border-b border-[rgb(var(--base-color-30))] mt-6">
-                            </div>
-                            @endif
-                        </div>
-                        @endforeach
-                    </div>
 
                     <div class="mt-8 pagination">
                         {{ $trips->onEachSide(1)->links('livewire.pagination') }}
