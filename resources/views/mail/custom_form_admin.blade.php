@@ -5,9 +5,9 @@
         <tr>
             <td class="content-cell">
                 <div class="p-8 bg-white border-base-30 rounded-lg">
-                    <h1>
+                    <p>
                         Hello {{ $agency->user->first_name }} {{ $agency->user->last_name }},
-                    </h1>
+                    </p>
                     <div class="mt-8">
                        You have received a form submission on {{ $agency->title }}
                     </div>

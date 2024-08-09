@@ -37,7 +37,7 @@ class AgencyDeletedNotificationCron extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject("Your ".config('app.name', 'TripCart')." Website has been deleted!")
+            ->subject("Your ".config('app.name', 'Tripcart')." Website has been deleted!")
             ->markdown("mail.agency-deleted-email-cron", [
                 'notifiable' =>$notifiable,
                 'supportEmail' => $this->supportEmail

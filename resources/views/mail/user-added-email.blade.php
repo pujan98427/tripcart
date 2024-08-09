@@ -5,12 +5,12 @@
         <tr>
             <td class="content-cell">
                 <div class="p-8 bg-white border-base-30 rounded-lg">
-                    <h1>
+                    <p>
                         Hello
                         {{ $user->first_name ?? '' }},
-                    </h1>
+                    </p>
                     <div class="mt-8">
-                        {{ $authUser->first_name ?? '' }} {{ $authUser->last_name ?? '' }}
+                        {{ $authUser->first_name ?? '' }} {{ $authUser->lat_name ?? '' }}
                         has invited you to join
                         {{ $agency->title ?? '' }}.
                     </div>

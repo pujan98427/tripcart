@@ -5,12 +5,12 @@
         <tr>
             <td class="content-cell">
                 <div class="p-8 bg-white border-base-30 rounded-lg">
-                    <h1>
+                    <p>
                         Hello
                         {{ $notifiable->first_name ?? '' }},
-                    </h1>
+                    </p>
                     <div class="mt-8">
-                        Welcome to {{config('app.name' ?? 'TripCart')}}! We're excited to have you join our community of travel enthusiasts and professionals.
+                        Welcome to {{config('app.name' ?? 'Tripcart')}}! We're excited to have you join our community of travel enthusiasts and professionals.
                     </div>
                     <div class="mt-4">
                         To complete your registration and activate your account, please verify your email address by clicking the link below:
@@ -30,7 +30,7 @@
                         Best regards,
                         <br />
                         <strong>
-                            {{ config("app.name", 'TripCart') }} Team
+                            {{ config("app.name", 'Tripcart') }} Team
                         </strong>
                     </div>
                 </div>

@@ -37,7 +37,7 @@ class PasswordResetNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject("Your ".config('app.name', 'TripCart')." Password Has Been Successfully Reset")
+            ->subject("Your ".config('app.name', 'Tripcart')." Password Has Been Successfully Reset")
                     ->markdown('mail.password-reset-email', [
                         'notifiable' => $notifiable,
                         'supportEmail' => $this->supportEmail,

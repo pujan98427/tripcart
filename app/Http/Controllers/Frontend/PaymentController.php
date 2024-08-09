@@ -42,7 +42,7 @@ class PaymentController extends Controller
         return view('frontend.payment.fail', ['home' => route('agency.home'),'navigations' => $navigations]);
     }
 
-    public function cancel(string $domain, Payment $payment, Request $request): View
+    public function cancel(Payment $payment, Request $request): View
     {
         $domain = agencyDomain();
         $checkoutURI = route('trip.detail', [
@@ -57,6 +57,10 @@ class PaymentController extends Controller
             $message = 'Your payment has been cancelled';
         }
         $navigations = agency()->navigationMenuProvider();
+        $booking = Booking::where('id', $payment->booking->id)->first();
+        $booking->travellers()->delete();
+        $booking->bookkeepings()->delete();
+        $booking->delete();
 
         return view('frontend.payment.cancel', [
             'payment' => $payment,
@@ -88,6 +92,9 @@ class PaymentController extends Controller
                 $credential_data = $paymentGateway->userCredentials->first();
                 $bankDetails = $credential_data && $credential_data->value ? $credential_data->value : '';
             }
+        }
+        if ($paymentDetail->paymentGateway->name=='Paypal' || $paymentDetail->paymentGateway->name=='Stripe') {
+            $booking->update(['is_payment_settled' => 1,'paid_amount' => $booking->amount]);
         }
         $travellerSumAmount = 0;
         $extraServiceSumAmount = 0;
