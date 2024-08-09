@@ -147,15 +147,10 @@ if (!function_exists('layoutSettings')) {
 
 
 if (!function_exists('userAgencyUsages')) {
-    function userAgencyUsages($userID = '')
+    function userAgencyUsages()
     {
-        $userID = $userID ? $userID : auth()->id();
-        if ($user = User::find($userID)) {
-            $agencyID = $user->agency_id;
-        } else {
-            $agencyID = agency('id');
-        }
-        $rootDirectory = "public/agency-{$agencyID}";
+        $storageOrigin = storageOrigin();
+        $rootDirectory = "public/$storageOrigin";
         if (Storage::exists($rootDirectory)) {
             $sizeInBytes = directorySize($rootDirectory);
             $sizeInKb    = $sizeInBytes / 1024; // Size in KB
