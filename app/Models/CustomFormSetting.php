@@ -11,6 +11,7 @@ class CustomFormSetting extends Model
     protected $fillable = [
         'custom_form_id',
         'admin_notification_to_address',
+        'admin_notification_subject',
         'from_name',
         'from_address',
         'reply_to',

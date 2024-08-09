@@ -287,7 +287,7 @@ class PageController extends Controller
         try {
             if ($customFormSetting) {
                 Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting, $request->all(), $agency));
-//                EmailContentFormattingService::sendMail($customFormSetting, $request->all());
+                EmailContentFormattingService::sendMail($customFormSetting, $request->all(),$agency);
             }
         } catch (\Exception $exception) {
             dd($exception);
