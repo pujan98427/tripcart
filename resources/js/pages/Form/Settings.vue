@@ -76,7 +76,7 @@ const addSmartTag = (text_to_add, element) => {
             <div>
                 <div class="flex justify-end space-x-2">
                     <select
-                        id="smart_tag_for_subject"
+                        id="smart_tag_for_admin_subject"
                         class="sass-ui !bg-base-20 min-w-[210px] inline-block py-1.5 text-sm rounded-lg px-4 font-semibold text-base-400 mb-2"
                         @change="
                         addSmartTag(
