@@ -39,7 +39,9 @@
         <div class="absolute inset-0">
             @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value == 'video')
                 @if ($layout_settings[0]->options->video->value)
-                    <div class="aspect-[16/9] object-cover object-center hero-video-wrapper">
+                    <div
+                        class="aspect-[16/9] object-cover object-center hero-video-wrapper"
+                    >
                         @php
                             $iframe = $layout_settings[0]->options->video->value;
                             $explode_string = explode('src', $iframe);

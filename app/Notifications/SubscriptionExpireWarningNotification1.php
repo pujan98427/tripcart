@@ -41,7 +41,7 @@ class SubscriptionExpireWarningNotification1 extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject("Urgent: Renew Your ".config('app.name', 'TripCart')." Subscription to Avoid Site Deletion")
+            ->subject("Urgent: Renew Your ".config('app.name', 'Tripcart')." Subscription to Avoid Site Deletion")
             ->markdown("mail.subscription-expire-warning-email-1", [
                 'notifiable' =>$notifiable,
                 'planName' => $this->planName,

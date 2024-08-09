@@ -32,7 +32,7 @@ class AuthServiceProvider extends ServiceProvider
         VerifyEmail::toMailUsing(
             function ($notifiable, $url) {
                 return (new MailMessage)
-                    ->subject("Verify Your ".config('app.name', 'TripCart')." Account")
+                    ->subject("Verify Your ".config('app.name', 'Tripcart')." Account")
                     ->markdown('mail.user-registered-email', [
                         'notifiable' => $notifiable,
                         'url' => $url
