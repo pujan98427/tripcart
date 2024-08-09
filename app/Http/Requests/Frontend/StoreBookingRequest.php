@@ -30,7 +30,7 @@ class StoreBookingRequest extends FormRequest
             'category.*.categoryDiscountAmount' => ['required', 'numeric', 'min:0'],
             'category.*.quantity' => ['required', 'integer', 'min:1'],
             'extra' => ['nullable', 'array', 'min:0'],
-            'extra.*.extra' => ['required', 'string', 'min:2'],
+            'extra.*.extra' => ['required', 'string', 'min:1'],
             'extra.*.price' => ['required', 'numeric', 'min:0'],
             'extra.*.quantity' => ['required', 'integer', 'min:1'],
             'person' => ['required', 'array', 'min:1'],
