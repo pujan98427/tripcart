@@ -180,7 +180,7 @@ const getDestinationsData = async () => {
         >
             <template v-if="showDummyData">
                 <div v-for="(item,index) in 3" class="relative group overflow-hidden">
-                    <figure class="rounded-lg aspect-square flex items-center justify-center dest-thumbnail">
+                    <figure class="rounded-lg aspect-[5/6] flex items-center justify-center dest-thumbnail">
                         <img
                             :src="`/images/blocks/destination/destination-0.jpg`"
                             alt="destination fallback image"
@@ -239,13 +239,13 @@ const getDestinationsData = async () => {
                             :src="destination.image"
                             alt=""
                             v-if="destination.image"
-                            class="rounded-lg aspect-[4/3]    object-cover"
+                            class="rounded-lg aspect-[5/6]    object-cover"
                         />
                         <img
                             v-else
                             :src="`/images/blocks/destination/destination-0.jpg`"
                             alt="destination fallback image"
-                            class="rounded-lg aspect-[4/3] h-full object-cover"
+                            class="rounded-lg aspect-[5/6] h-full object-cover"
                         />
                     </figure>
                     <div class="absolute bottom-0 text-center left-0 right-0">

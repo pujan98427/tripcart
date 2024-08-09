@@ -35,7 +35,7 @@
                             <img
                                 src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                                 alt=""
-                                class="rounded-lg aspect-[4/3] object-cover"
+                                class="rounded-lg aspect-[5/6] object-cover"
                             />
 
                         </a>
@@ -43,7 +43,7 @@
                     <img
                     src="{{'/images/blocks/destination/destination-1.jpg'}}"
                     alt="destination fallback image"
-                    class="rounded-lg aspect-[4/3] h-full"
+                    class="rounded-lg aspect-[5/6] h-full"
                 />
                     @endif
                 </figure>
