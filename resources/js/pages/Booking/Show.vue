@@ -19,6 +19,7 @@ import "vue-select/dist/vue-select.css";
 import ValidationError from "@/components/ValidationError.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import Checkbox from "@/components/CheckBox.vue";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 
 const location = useRoute();
 const router = useRouter();
@@ -328,7 +329,13 @@ function goBack(): void {
       <section class="overflow-hidden pl-[282px]">
         <div class="max-w-[1200px]  p-8 bg-white l:mx-auto">
           <div class="flex items-center justify-between gap-4">
-            <div class="flex gap-4">
+            <div class="flex gap-4 items-center">
+                <router-link
+                  :to="{ name: 'booking-report' }"
+                  class="hover:text-primary-100 border-r border-base-30 mr-4 pr-6"
+                >
+                  <ArrowLeftSvg />
+                </router-link>
                 <h2 class="text-3xl">
                 #{{ booking.booking_id }} - {{ booking.travelers.leader.name }}
                 </h2>
@@ -340,7 +347,7 @@ function goBack(): void {
                 </span>
             </div>
             <div class="inline-flex gap-4">
-              <Button :outline="true" @click="editable = true">Edit</Button>
+              <Button :outline="true" @click="editable = !editable">{{ editable ? 'Cancel' : 'Edit' }}</Button>
               <Button @click="updateBooking" v-show="editable" class="inline-flex"><spinner-svg1 v-if="loading" class="mr-1 mt-0.5"/>Save</Button>
             </div>
           </div>

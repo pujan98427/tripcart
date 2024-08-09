@@ -37,9 +37,10 @@ class Hero extends ComponentBuilder
 
         $pageToRender = data_get($userPageBlock, 'blockLayout.identifier');
         $componentIndex =  str_replace('=', '',base64_encode(strval($userPageBlock->id)));
+        $dateLists = generateMonthlyArray();
         return Blade::render(
             'builder.' . $pageToRender,
-            compact('layout_settings', 'style_settings','componentIndex', 'userDestinations', 'userActivities', 'userSeo')
+            compact('layout_settings', 'style_settings','componentIndex', 'userDestinations', 'userActivities', 'userSeo','dateLists')
         );
     }
 }
