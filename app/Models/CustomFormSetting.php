@@ -18,4 +18,9 @@ class CustomFormSetting extends Model
         'email_message',
         'confirmation_message',
     ];
+
+    public function customForm()
+    {
+        return $this->belongsTo(CustomForm::class);
+    }
 }

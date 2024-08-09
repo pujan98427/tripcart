@@ -8,7 +8,6 @@ use App\Http\Requests\Frontend\CustomFormRequest;
 use App\Http\Resources\Blog\PageResource;
 use App\Http\Resources\SeoMapper;
 use App\Jobs\GenerateSitemap;
-use App\Mail\CustomForm;
 use App\Mail\CustomFormAdmin;
 use App\Models\Agency;
 use App\Models\BlogPage;
@@ -16,6 +15,7 @@ use App\Models\CustomFormSetting;
 use App\Models\PageSeoSetting;
 use App\Models\PageSocialSeoSetting;
 use App\Models\Post;
+use App\Services\Email\EmailContentFormattingService;
 use App\Services\Form\CustomFormService;
 use App\Services\GalleryService;
 use App\Services\UserPageBlock\UserPageBlockService;
@@ -61,7 +61,8 @@ class PageController extends Controller
             ->header('Content-Type', 'application/xml');
     }
 
-    public function robots(){
+    public function robots()
+    {
         $lines = [
             'User-agent: *',
         ];
@@ -107,8 +108,8 @@ class PageController extends Controller
         $navigations = $agency->navigationMenuProvider();
 
         $renderedHtmlComponents = $this->userPageBlockService->renderPage($pageType, $agency->user_id);
-        $domain                 = $agency->domain;
-        $seoMataHeaders         = $this->seoMetaHeaders();
+        $domain = $agency->domain;
+        $seoMataHeaders = $this->seoMetaHeaders();
         return view('organization.home_builder', compact('domain', 'navigations', 'renderedHtmlComponents', 'seoMataHeaders'));
     }
 
@@ -117,21 +118,21 @@ class PageController extends Controller
         $seoMataHeaders = [];
         if ($seoMataHeader = PageSeoSetting::filterByAgency()->filterByHome()->whereNull('seoable_id')->first()) {
             $seoMataHeader->socialSettings = PageSocialSeoSetting::with('galleries')->filterByAgency()->filterByHome()->whereNull('seoable_id')->get();
-            $mapper                        = new SeoMapper();
-            $seoMataHeaders                = $mapper->toArray($seoMataHeader);
+            $mapper = new SeoMapper();
+            $seoMataHeaders = $mapper->toArray($seoMataHeader);
         }
         return $seoMataHeaders;
     }
 
     public function show(Request $request, $slug)
     {
-        $slug                = $request->route('slug');
-        $parentSlug          = $request->route('parentSlug');
-        $agency              = agency();
-        $domain              = $agency->domain;
-        $seo                 = data_get($agency, "seo");
-        $agencyDomainURL     = agencyDomainURL();
-        $site_url            = "$agencyDomainURL/$seo->page";
+        $slug = $request->route('slug');
+        $parentSlug = $request->route('parentSlug');
+        $agency = agency();
+        $domain = $agency->domain;
+        $seo = data_get($agency, "seo");
+        $agencyDomainURL = agencyDomainURL();
+        $site_url = "$agencyDomainURL/$seo->page";
         $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
 
         $page = BlogPage::query()
@@ -160,32 +161,32 @@ class PageController extends Controller
 
             $customFormIds = [];
             if (!empty($description = json_decode($page->description, true))) {
-                $formIds       = collect($description["blocks"])->where("type", "customForm")->map(function ($block) {
+                $formIds = collect($description["blocks"])->where("type", "customForm")->map(function ($block) {
                     return $block["data"]["customFormId"];
                 });
                 $customFormIds = $formIds->toArray();
             }
 
-            $page->description    = json_encode(app(CustomFormService::class)->decodeDescription($page->description, \agency("id"), true));
+            $page->description = json_encode(app(CustomFormService::class)->decodeDescription($page->description, \agency("id"), true));
             $page->featured_image = $page->galleries->count() ? GalleryService::getFullImagePathWithUser($page->galleries->first()->image, $agency->user_id) : null;
-            $seoMataHeaders       = [];
-            $seoMataHeader        = $page->seoSetting;
+            $seoMataHeaders = [];
+            $seoMataHeader = $page->seoSetting;
             if ($seoMataHeader) {
                 $seoMataHeader->socialSettings = $page->seoSocialSetting;
-                $mapper                        = new SeoMapper();
-                $seoMataHeaders                = $mapper->toArray($seoMataHeader);
+                $mapper = new SeoMapper();
+                $seoMataHeaders = $mapper->toArray($seoMataHeader);
             }
 
             return view(
                 'frontend.pages.show',
                 [
-                    'page'                => new PageResource($page, true),
-                    'customFormIds'       => $customFormIds,
-                    'breadcrumbs'         => $breadcrumbs,
+                    'page' => new PageResource($page, true),
+                    'customFormIds' => $customFormIds,
+                    'breadcrumbs' => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
-                    'site_url'            => $site_url,
-                    'navigations'         => $agency->navigationMenuProvider(),
-                    'seoMataHeaders'      => $seoMataHeaders,
+                    'site_url' => $site_url,
+                    'navigations' => $agency->navigationMenuProvider(),
+                    'seoMataHeaders' => $seoMataHeaders,
                 ]
             );
         } else {
@@ -241,12 +242,13 @@ class PageController extends Controller
             ];
 
             $seoMataHeaders = [];
-            $seoMataHeader  = $post->seoSetting;
+            $seoMataHeader = $post->seoSetting;
             if ($seoMataHeader) {
                 $seoMataHeader->socialSettings = $post->seoSocialSetting;
-                $mapper                        = new SeoMapper();
-                $seoMataHeaders                = $mapper->toArray($seoMataHeader);
+                $mapper = new SeoMapper();
+                $seoMataHeaders = $mapper->toArray($seoMataHeader);
             }
+          
             $post->description    = json_encode(app(CustomFormService::class)->decodeDescription($post->description, \agency("id"), true));
             $customFormIds = [];
             if (!empty($description = json_decode($post->description, true))) {
@@ -260,12 +262,12 @@ class PageController extends Controller
             return view(
                 'frontend.posts.show',
                 [
-                    'seo'                 => $seo,
-                    'post'                => $post,
-                    'previous_post'       => $previousPost,
-                    'next_post'           => $nextPost,
-                    'related_posts'       => $relatedPosts,
-                    'breadcrumbs'         => $breadcrumbs,
+                    'seo' => $seo,
+                    'post' => $post,
+                    'previous_post' => $previousPost,
+                    'next_post' => $nextPost,
+                    'related_posts' => $relatedPosts,
+                    'breadcrumbs' => $breadcrumbs,
                     'breadcrumb_settings' => $breadcrumb_settings,
                     'site_url'            => $site_url,
                     'domain'              => $domain,
@@ -280,12 +282,15 @@ class PageController extends Controller
     public function pageForm(CustomFormRequest $request)
     {
         $customFormSetting = CustomFormSetting::query()->where("custom_form_id", $request->custom_form_id)->first();
+        $agency = $customFormSetting->customForm->agency;
+
         try {
-            if($customFormSetting){
-                Mail::to($request["email"])->queue(new CustomForm($customFormSetting, $request->all()));
-                Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting, $request->all()));
+            if ($customFormSetting) {
+                Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting, $request->all(), $agency));
+//                EmailContentFormattingService::sendMail($customFormSetting, $request->all());
             }
         } catch (\Exception $exception) {
+            dd($exception);
             Log::channel('mail')->error($exception);
         }
         return back()->with('message', $customFormSetting->confirmation_message ?? "Submitted Successfully!");
