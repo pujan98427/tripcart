@@ -40,7 +40,7 @@ class CustomForm extends Mailable
             replyTo: [
                 new Address($this->mailSetting['reply_to'], $this->mailSetting['from_name']),
             ],
-            subject: EmailContentFormattingService::formatEmailSubject($this->mailSetting, $this->mailData)
+            subject: EmailContentFormattingService::formatEmailSubject($this->mailSetting, $this->mailData['name']),
         );
     }
 

@@ -12,26 +12,25 @@ use Illuminate\Support\Facades\Mail;
 class EmailContentFormattingService
 {
     private static array $email_header_footer_setting;
+
     /**
      * Formats the email subject by replacing placeholders with actual data.
      *
      * @param array $mailSetting Configuration settings for the email, including subject template.
-     * @param array $mailData Data related to the email, such as recipient's name and other details.
+     * @param $name
+     * @param bool $isForAdmin
      * @return string The formatted email subject.
      */
-    public static function formatEmailSubject($mailSetting, $mailData, $isForAdmin=false): string
+    public static function formatEmailSubject(array $mailSetting, $name, bool $isForAdmin = false): string
     {
-        $emailSubjectTemplate = $isForAdmin?$mailSetting['admin_notification_subject']:$mailSetting['email_subject'];
-        $name = $mailData['name'] ?? '';
+        $emailSubjectTemplate = $isForAdmin ? $mailSetting['admin_notification_subject'] : $mailSetting['email_subject'];
         $nameParts = explode(' ', $name);
 
-        $emailSubject = self::replacePlaceholders($emailSubjectTemplate, [
+        return self::replacePlaceholders($emailSubjectTemplate, [
             '{full_name}' => $name,
             '{first_name}' => $nameParts[0] ?? '',
             '{last_name}' => $nameParts[count($nameParts) - 1] ?? ''
         ]);
-
-        return $emailSubject;
     }
 
     /**
@@ -117,12 +116,12 @@ class EmailContentFormattingService
 
         static::$email_header_footer_setting = [
             'header_image' => null,
-            'header_text'   => userAgency('title'),
+            'header_text' => $agency->title,
             'footer_note' => null,
         ];
 
         $basic_info = [
-            'subject' => self::formatEmailSubject($mailSettings, $mailData),
+            'subject' => self::formatEmailSubject($mailSettings, $mailData['name']),
             'body' => self::formatEmailMessage($mailSettings, $mailData),
         ];
 
@@ -131,24 +130,25 @@ class EmailContentFormattingService
         Mail::to($sender_information['to_email'])
             ->send(new MasterEmailFormat(static::$email_header_footer_setting, $sender_information, $basic_info));
     }
+
     private static function setConfig($agency)
     {
         $globalEmailSequence = null;
 
-        if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', userAgency("id"))->first()) {
+        if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', $agency->id)->first()) {
             $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
         }
         $headerImage = $globalEmailSequence ? $globalEmailSequence['image'] : null;
-        $footerNote = $globalEmailSequence ? $globalEmailSequence['footer_note'] : agency("title");
+        $footerNote = $globalEmailSequence ? $globalEmailSequence['footer_note'] : $agency->title;
 
         static::$email_header_footer_setting = [
             'header_image' => $headerImage,
-            'header_text'   => userAgency('title'),
+            'header_text' => $agency->title,
             'footer_note' => $footerNote,
         ];
 
         $user = $agency->user;
-        $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
+        $userIntegration = EmailIntegration::select(['integration_type', 'sender_name', 'sender_email'])->where('user_id', $user->id)->first();
         if ($userIntegration) {
             if ($userIntegration && $userIntegration->integration_type == 'other') {
                 $smtpConfig = $user->smtp;
@@ -156,7 +156,7 @@ class EmailContentFormattingService
                     'transport' => 'smtp',
                     'host' => $smtpConfig->host,
                     'port' => $smtpConfig->port,
-                    'encryption'=>'tls',
+                    'encryption' => 'tls',
                     'username' => $smtpConfig->username,
                     'password' => $smtpConfig->password,
                 ]);

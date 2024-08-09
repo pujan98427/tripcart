@@ -20,7 +20,12 @@ import ValidationError from "@/components/ValidationError.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import Checkbox from "@/components/CheckBox.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import PreviewSvg from "@/svgs/PreviewSvg.vue";
+import { useAuthStore } from "@/store/useAuthStore.ts";
+import { useSeoStore } from "@/store/seo.store.ts";
 
+const authStore = useAuthStore();
+const seoStore = useSeoStore();
 const location = useRoute();
 const router = useRouter();
 const toast = createToaster();
@@ -39,6 +44,7 @@ const booking = ref<Booking>({
     booking_id: 0,
     trip: {
         name: "",
+        slug: "",
         duration: "",
         group_discounts: {}
     },
@@ -123,6 +129,7 @@ interface Booking {
   booking_id: number;
   trip: {
     name: string;
+    slug: string;
     duration: string;
     group_discounts: object;
   };
@@ -267,7 +274,10 @@ const addTraveller = (): void => {
   });
 };
 
-onMounted(fetchBooking);
+onMounted(() => {
+  fetchBooking();
+  seoStore.dispatchGetSeoData();
+});
 
 const updateBooking = (): void => {
     loading.value = true;
@@ -327,7 +337,7 @@ function goBack(): void {
     <main>
       <AsideMenu />
       <section class="overflow-hidden pl-[282px]">
-        <div class="max-w-[1200px]  p-8 bg-white l:mx-auto">
+        <div class="max-w-[1200px]  p-8 bg-white mx-auto">
           <div class="flex items-center justify-between gap-4">
             <div class="flex gap-4 items-center">
                 <router-link
@@ -355,7 +365,23 @@ function goBack(): void {
           <div class="border-t border-base-30 mb-8 mt-6 mx-[calc(50%_-_50vw)] w-screen"></div>
           <div class="flex gap-8">
             <div class="flex-1">
-              <h3 class="text-xl  mb-6">{{ booking.trip.name }} - {{ booking.trip.duration }}</h3>
+              <h3 class="text-xl  mb-6">{{ booking.trip.name }} - {{ booking.trip.duration }}
+                  <a
+                        :href="`${authStore.user.agency_domain}/${seoStore.seoData.trip}/${booking.trip.slug}/`"
+                        target="_blank"
+                        class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                    >
+                        <PreviewSvg />
+                        <span
+                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                        >
+                            <span
+                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                            ></span>
+                            Preview
+                        </span>
+                  </a>
+              </h3>
               <form action="  ">
                 <div class="grid gap-4 grid-cols-3">
                   <div class="">

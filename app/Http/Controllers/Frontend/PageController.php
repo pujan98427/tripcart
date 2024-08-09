@@ -248,7 +248,7 @@ class PageController extends Controller
                 $mapper = new SeoMapper();
                 $seoMataHeaders = $mapper->toArray($seoMataHeader);
             }
-          
+
             $post->description    = json_encode(app(CustomFormService::class)->decodeDescription($post->description, \agency("id"), true));
             $customFormIds = [];
             if (!empty($description = json_decode($post->description, true))) {
@@ -290,7 +290,6 @@ class PageController extends Controller
                 EmailContentFormattingService::sendMail($customFormSetting, $request->all(),$agency);
             }
         } catch (\Exception $exception) {
-            dd($exception);
             Log::channel('mail')->error($exception);
         }
         return back()->with('message', $customFormSetting->confirmation_message ?? "Submitted Successfully!");

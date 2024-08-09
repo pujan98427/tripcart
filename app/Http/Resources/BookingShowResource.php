@@ -21,6 +21,7 @@ class BookingShowResource extends JsonResource
         return [
             'trip'       => [
                 'name'            => $this->trip->name,
+                'slug'            => $this->trip->slug,
                 'duration'        => $this->trip->duration_value_day . ' ' . Str::plural($this->trip->duration_type, $this->trip->duration_value_day),
                 'group_discount'  => $this->trip->group_discount,
                 'group_discounts' => $this->trip->groupDiscounts->map(function ($discount) {

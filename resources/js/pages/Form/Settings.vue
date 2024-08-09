@@ -28,6 +28,7 @@ const addSmartTag = (text_to_add, element) => {
         start_position
     )}${text_to_add}${input.value.substring(end_position, input.value.length)}`;
     input.focus();
+    input.dispatchEvent(new Event("input", { bubbles: true }));
 };
 
 </script>
