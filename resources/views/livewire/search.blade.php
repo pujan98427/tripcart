@@ -140,7 +140,10 @@
                             </div>
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
-                        <div class="filter-item" x-data="{ activeDate: true }" x-cloak>
+                        @php
+                            $isDateAvailable = isset($params) && !in_array('startDuration',array_keys($params));
+                        @endphp
+                        <div class="filter-item" x-data="{ activeDate: {{ $isDateAvailable ? 'false' : 'true' }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDate = !activeDate">
                                 <h3 class="filter-item__title"> Departure Dates </h3>
