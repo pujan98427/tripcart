@@ -19,8 +19,8 @@ const addSmartTagQuill = (text_to_add) => {
     quill_instance.insertText(caret, text_to_add);
 };
 
-const addSmartTag = (text_to_add) => {
-    let input = document.getElementById("notification_subject");
+const addSmartTag = (text_to_add, element) => {
+    let input = document.getElementById(element);
     let start_position = input.selectionStart;
     let end_position = input.selectionEnd;
     input.value = `${input.value.substring(
@@ -73,12 +73,41 @@ const addSmartTag = (text_to_add) => {
                     <Input v-model="customForm.form_settings.admin_notification_to_address" class="w-full" placeholder="Email address" type="email"/>
                 </div>
             </div>
-            <div class="flex flex-col tablet-md:flex-row gap-4">
-                <div class="basis-[200px] inline-flex items-center gap-1.5">
-                    <label class="text-sm font-semibold text-base-100" for="admin_notification_subject">Subject</label>
+            <div>
+                <div class="flex justify-end space-x-2">
+                    <select
+                        id="smart_tag_for_subject"
+                        class="sass-ui !bg-base-20 min-w-[210px] inline-block py-1.5 text-sm rounded-lg px-4 font-semibold text-base-400 mb-2"
+                        @change="
+                        addSmartTag(
+                            (
+                                $event.target as HTMLSelectElement
+                            ).value, 'admin_notification_subject'
+                        )
+                    "
+                    >
+                        <!-- use select 2 -->
+                        <option value="" selected disabled>
+                            Personalization
+                        </option>
+                        <option
+                            v-for="(
+                            tag, index
+                        ) in smartTags.subject"
+                            :key="index"
+                            :value="tag"
+                        >
+                            {{ tag }}
+                        </option>
+                    </select>
                 </div>
-                <div class="flex-1">
-                    <Input id="admin_notification_subject" v-model="customForm.form_settings.admin_notification_subject" class="w-full" type="text"/>
+                <div class="flex flex-col tablet-md:flex-row gap-4">
+                    <div class="basis-[200px] inline-flex items-center gap-1.5">
+                        <label class="text-sm font-semibold text-base-100" for="admin_notification_subject">Subject</label>
+                    </div>
+                    <div class="flex-1">
+                        <Input id="admin_notification_subject" v-model="customForm.form_settings.admin_notification_subject" class="w-full" type="text"/>
+                    </div>
                 </div>
             </div>
         </div>
@@ -152,7 +181,7 @@ const addSmartTag = (text_to_add) => {
                             addSmartTag(
                                 (
                                     $event.target as HTMLSelectElement
-                                ).value
+                                ).value, 'notification_subject'
                             )
                         "
                         >
