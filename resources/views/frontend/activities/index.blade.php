@@ -92,7 +92,7 @@
     <div class="container-1320 mx-auto mt-8 md:mt-14">
         <div class=" grid-cols-3 gap-5 hidden md:grid">
             @foreach ($activities as $activity)
-                <div class="relative  aspect-[4/3] rounded-lg group overflow-hidden">
+                <div class="relative  aspect-[5/6] rounded-lg group overflow-hidden">
 
                     <figure class="w-full h-full act-thumbnail">
                         @if ($activity['image'])

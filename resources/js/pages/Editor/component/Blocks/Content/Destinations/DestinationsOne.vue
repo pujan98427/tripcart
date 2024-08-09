@@ -156,7 +156,7 @@ const getDestinationsData = async () => {
                         <img
                             :src="`/images/blocks/destination/destination-1.jpg`"
                             alt="destination fallback image"
-                            class="rounded-lg aspect-[4/3] h-full"
+                            class="rounded-lg aspect-[5/6] h-full"
                         />
                     </figure>
                     <div class="translate-y-0 group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out">
@@ -203,13 +203,13 @@ const getDestinationsData = async () => {
                             :src="destination.image"
                             alt=""
                             v-if="destination.image"
-                            class="rounded-lg aspect-[4/3] object-cover "
+                            class="rounded-lg aspect-[5/6] object-cover "
                         />
                         <img
                             v-else
                             :src="`/images/blocks/destination/destination-1.jpg`"
                             alt="destination fallback image"
-                            class="rounded-lg aspect-[4/3] h-full"
+                            class="rounded-lg aspect-[5/6] h-full"
                         />
                     </figure>
                     <div class="translate-y-0 group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out">

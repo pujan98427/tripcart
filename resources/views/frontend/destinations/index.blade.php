@@ -120,7 +120,7 @@
                     $url .= "/$destination_slug/";
                 @endphp
 
-                <div class="relative aspect-[4/3] rounded-lg group overflow-hidden">
+                <div class="relative aspect-[5/6] rounded-lg group overflow-hidden">
                     <figure
                         class=" rounded-lg   dest-thumbnail"
                     >
