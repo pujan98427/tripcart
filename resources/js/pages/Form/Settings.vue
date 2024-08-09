@@ -73,6 +73,14 @@ const addSmartTag = (text_to_add) => {
                     <Input v-model="customForm.form_settings.admin_notification_to_address" class="w-full" placeholder="Email address" type="email"/>
                 </div>
             </div>
+            <div class="flex flex-col tablet-md:flex-row gap-4">
+                <div class="basis-[200px] inline-flex items-center gap-1.5">
+                    <label class="text-sm font-semibold text-base-100" for="admin_notification_subject">Subject</label>
+                </div>
+                <div class="flex-1">
+                    <Input id="admin_notification_subject" v-model="customForm.form_settings.admin_notification_subject" class="w-full" type="text"/>
+                </div>
+            </div>
         </div>
         <div class="border border-base-30 rounded-lg pt-4 px-6 pb-6">
             <h3 class="text-xl">Customer Notification</h3>
