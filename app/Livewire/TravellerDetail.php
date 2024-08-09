@@ -13,6 +13,7 @@ class TravellerDetail extends Component
     public $group_travellers = [];
     public $errors;
     public $oldData=[];
+    public $currentyear;
 
     public array $travellers = [];
 
@@ -23,6 +24,7 @@ class TravellerDetail extends Component
         $this->show_category = $show_category;
         $this->errors = $errors;
         $this->oldData = $oldData;
+        $this->currentyear = date('Y');
     }
 
     public function render()

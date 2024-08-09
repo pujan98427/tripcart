@@ -27,7 +27,7 @@ const isLoading = ref(false);
 const emailGlobal = ref<EmailGlobal>({
     gallery_id: null,
     image: "",
-    footer_note: "<p>This is an automated email. You are receiving this email because you booked a tour on our website.</p><p>© 2024 TripCart. All rights reserved.</p>",
+    footer_note: "<p>This is an automated email. You are receiving this email because you booked a tour on our website.</p><p>© 2024 Tripcart. All rights reserved.</p>",
     previous_image_id: ""
 });
 

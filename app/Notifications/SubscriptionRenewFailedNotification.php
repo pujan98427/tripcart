@@ -41,7 +41,7 @@ class SubscriptionRenewFailedNotification extends Notification
     public function toMail(object $notifiable): MailMessage
     {
         return (new MailMessage)
-            ->subject("Your ".config('app.name', 'TripCart')." Subscription $this->operation failed!")
+            ->subject("Your ".config('app.name', 'Tripcart')." Subscription $this->operation failed!")
             ->markdown("mail.subscription-renew-failed-email", [
                 'notifiable' =>$notifiable,
                 'operation' => $this->operation,

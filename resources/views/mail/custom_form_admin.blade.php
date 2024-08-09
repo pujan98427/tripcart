@@ -5,16 +5,16 @@
         <tr>
             <td class="content-cell">
                 <div class="p-8 bg-white border-base-30 rounded-lg">
-                    <h1>
-                        Hello Admin,
-                    </h1>
+                    <p>
+                        Hello {{ $agency->user->first_name }} {{ $agency->user->last_name }},
+                    </p>
                     <div class="mt-8">
-                        Form submission received from {{ $mailData["name"] }}.
+                       You have received a form submission on {{ $agency->title }}
                     </div>
                     <div class="mt-4">
-                        Here's a summary of the information provided:
+                        Here are the details of the submission:
                         @foreach($mailData as $key => $value)
-                            @if(!in_array($key, ["_token", "name", "email", "custom_form_id", "g-recaptcha-response"]))
+                            @if(!in_array($key, ["_token", "custom_form_id", "g-recaptcha-response"]))
                                 <div class="mt-2">
                                     <strong>
                                         {{ ucwords($key) }} :
@@ -28,7 +28,7 @@
                         Best regards,
                         <br />
                         <strong>
-                            {{ $mailSetting["from_address"] }}
+                            Tripcart Team
                         </strong>
                     </div>
                 </div>

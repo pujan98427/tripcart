@@ -1,7 +1,7 @@
 <?php
 
 namespace App\Mail;
-
+use Illuminate\Mail\Mailables\Address;
 use App\Services\Email\EmailContentFormattingService;
 use Illuminate\Bus\Queueable;
 use Illuminate\Mail\Mailable;
@@ -15,14 +15,16 @@ class CustomFormAdmin extends Mailable
 
     private $mailSetting;
     private $mailData;
+    private $agency;
 
     /**
      * Create a new message instance.
      */
-    public function __construct($mailSetting, $mailData)
+    public function __construct($mailSetting, $mailData, $agency)
     {
         $this->mailSetting = $mailSetting;
-        $this->mailData    = $mailData;
+        $this->mailData = $mailData;
+        $this->agency = $agency;
     }
 
     /**
@@ -31,7 +33,9 @@ class CustomFormAdmin extends Mailable
     public function envelope(): Envelope
     {
         return new Envelope(
-            subject: EmailContentFormattingService::formatEmailSubject($this->mailSetting, $this->mailData),
+            new Address($this->mailSetting->from_address, $this->mailSetting->from_name),
+            replyTo: [new Address($this->mailData['email'], $this->mailData['name'])],
+            subject: EmailContentFormattingService::formatEmailSubject($this->mailSetting, $this->mailData, true),
         );
     }
 
@@ -44,7 +48,8 @@ class CustomFormAdmin extends Mailable
             markdown: 'mail.custom_form_admin',
             with: [
                 'mailSetting' => $this->mailSetting,
-                'mailData'    => $this->mailData,
+                'mailData' => $this->mailData,
+                'agency' => $this->agency,
             ]
         );
     }

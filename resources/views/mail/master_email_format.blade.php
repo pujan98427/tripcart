@@ -404,6 +404,12 @@
                                             src="{{ $email_header_footer_setting['header_image'] }}"
                                             alt="Tripcart logo"
                                         />
+                                    @elseif(isset($email_header_footer_setting['header_text']) && ($email_header_footer_setting['header_text'] != null))
+                                        <span
+                                            class="text-tc_xl text-[rgb(var(--base-color-80))] font-medium"
+                                            style="font-size: 1.25em"
+                                            >{{ $email_header_footer_setting['header_text'] }}
+                                        </span>
                                     @else
                                         <img
                                             width="526"
@@ -446,37 +452,41 @@
                             </td>
                         </tr>
 
-                        <x-mail::footer>
-                            <table
-                                style="
-                                    margin-top: 16px;
-                                    margin-bottom: 10px;
-                                    color: #4a5578;
-                                "
-                                width="100%"
-                                align="center"
-                                cellpadding="0"
-                                cellspacing="0"
-                                role="presentation"
-                            >
-                                <td
-                                    class="default-header-color body"
+                        @if($email_header_footer_setting['footer_note'])
+                            <x-mail::footer>
+                                <table
+                                    style="
+                                        margin-top: 16px;
+                                        margin-bottom: 10px;
+                                        color: #4a5578;
+                                    "
                                     width="100%"
+                                    align="center"
                                     cellpadding="0"
                                     cellspacing="0"
-                                    style="
-                                        border: hidden !important;
-                                        font-size: 12px;
-                                    "
+                                    role="presentation"
                                 >
-                                    <p
-                                        class="text-center max-w-[470px] mx-auto"
-                                    >
-                                        {!! $email_header_footer_setting['footer_note'] !!}
-                                    </p>
-                                </td>
-                            </table>
-                        </x-mail::footer>
+                                    <tr>
+                                        <td
+                                            class="default-header-color body"
+                                            width="100%"
+                                            cellpadding="0"
+                                            cellspacing="0"
+                                            style="
+                                                border: hidden !important;
+                                                font-size: 12px;
+                                            "
+                                        >
+                                            <p
+                                                class="text-center max-w-[470px] mx-auto"
+                                            >
+                                                {!! $email_header_footer_setting['footer_note'] !!}
+                                            </p>
+                                        </td>
+                                    </tr>
+                                </table>
+                            </x-mail::footer>
+                        @endif
                     </table>
                 </td>
             </tr>

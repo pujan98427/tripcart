@@ -5,12 +5,12 @@
         <tr>
             <td class="content-cell">
                 <div class="p-8 bg-white border-base-30 rounded-lg">
-                    <h1>
+                    <p>
                         Dear
                         {{ $notifiable->first_name ?? '' }},
-                    </h1>
+                    </p>
                     <div class="mt-8">
-                        We regret to inform you that your TripCart website has been deleted due to the non-renewal of your subscription.
+                        We regret to inform you that your Tripcart website has been deleted due to the non-renewal of your subscription.
 
                     </div>
                     <div class="mt-4">
@@ -26,7 +26,7 @@
                         Best regards,
                         <br />
                         <strong>
-                            {{ config('app.name') ?? 'TripCart' }}
+                            {{ config('app.name') ?? 'Tripcart' }} Team
                         </strong>
                     </div>
                 </div>

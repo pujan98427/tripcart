@@ -5,12 +5,12 @@
         <tr>
             <td class="content-cell">
                 <div class="p-8 bg-white border-base-30 rounded-lg">
-                    <h1>
+                    <p>
                         Hello
                         {{ $notifiable->first_name ?? '' }},
-                    </h1>
+                    </p>
                     <div class="mt-8">
-                        We received a request to reset the password for your TripCart account. If you did not make this request, please disregard this email.
+                        We received a request to reset the password for your Tripcart account. If you did not make this request, please disregard this email.
                         If you did request a password reset, please follow the instructions below to regain access to your account.
                         To reset your password, click on the link below:
                     </div>
@@ -26,13 +26,13 @@
                         If you encounter any issues or have any questions, feel free to contact our support team at {{ $supportEmail ?? '' }} . We are here to assist you.
                     </div>
                     <div class="mt-4">
-                        Thank you for choosing  {{ config('app.name') ?? 'TripCart' }}. We look forward to helping you create and manage your professional travel booking website.
+                        Thank you for choosing  {{ config('app.name') ?? 'Tripcart' }}. We look forward to helping you create and manage your professional travel booking website.
                     </div>
                     <div class="mt-8">
                         Best regards,
                         <br />
                         <strong>
-                            {{ config('app.name') ?? 'TripCart' }}
+                            {{ config('app.name') ?? 'Tripcart' }} Team
                         </strong>
                     </div>
                 </div>

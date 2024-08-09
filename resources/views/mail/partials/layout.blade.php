@@ -27,6 +27,9 @@
         .p-8 {
             padding: 2rem;-
         }
+        .text-base {
+            font-size: 16px;
+        }
         @media only screen and (max-width: 600px) {
             .inner-body {
                 width: 100% !important;
@@ -52,13 +55,13 @@
                 <header class="mt-10 mb-6 max-w-[526px] mx-auto max-h-[150px] overflow-hidden">
                     <h1 class="text-center">
                         <a href="{{ config('app.url', "") }}" target="_blank" rel="noopener noreferrer nofollow" class="inline-block">
-                            <img class="" src="https://travel-saas2.codewingsaas.com/images/TravelSassLogoPng.png" alt="Tripcart logo" />
+                            <img class="" src="{{ asset('images/tripCartLogoPng.png') }}" alt="Tripcart logo" />
                         </a>
                     </h1>
                 </header>
                 <!-- Email Body -->
                 <tr>
-                    <td class="body" width="100%" cellpadding="0" cellspacing="0" style="border: hidden !important">
+                    <td class="body text-base" width="100%" cellpadding="0" cellspacing="0" style="border: hidden !important">
                         @yield('body')
                     </td>
                 </tr>
@@ -72,7 +75,7 @@
                     <td class="content-cell" align="center" style="margin-top: 16px">
                         <p style="margin-top: 16px; color: #3e3e3e">
                             This is an automated email from
-                            {{ config("app.name", "TripCart") }}. Please do not
+                            {{ config("app.name", "Tripcart") }}. Please do not
                             reply to this email.
                         </p>
                     </td>

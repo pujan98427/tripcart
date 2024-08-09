@@ -5,14 +5,14 @@
         <strong class="font-semibold   flex-[0_0_110px] ">Destinations:</strong>
     @endif
     <span id="destinations-show-less-{{$tripId}}" :class="showMoreData ? 'hidden' : 'block'">
-            @foreach ($destinations->slice(0,3) as $destination)
-            <a href='{{ "/$seoDestinationSlug/$destination->slug/" }}' aria-label="link"  hover:text-[rgb(var(--primary-color-100))]">
+            @foreach ($destinations->slice(0,2) as $destination)
+            <a href='{{ "/$seoDestinationSlug/$destination->slug/" }}' aria-label="link"  class=" hover:text-[rgb(var(--primary-color-100))]">
                     {{ $destination->name }}</a>{{$loop->last ? '' : ', '}}
         @endforeach
 
-        @if ($destinations->count() > 3)
+        @if ($destinations->count() > 2)
             @php
-                $remainingCount = $destinations->count()-3;
+                $remainingCount = $destinations->count()-2;
             @endphp
             <button
                 class="admin text-[rgb(var(--primary-color-100))] hover:text-[rgba(var(--primary-color-100),0.9)] font-normal"
@@ -26,7 +26,7 @@
 
     >
             @foreach ($destinations as $destination)
-            <a href='{{ "/$seoDestinationSlug/$destination->slug/" }}'   hover:text-[rgba(var(--primary-color-100),0.9)]">
+            <a href='{{ "/$seoDestinationSlug/$destination->slug/" }}'   class=" hover:text-[rgb(var(--primary-color-100))]">
                     {{ $destination->name }}</a>{{$loop->last ? '' : ', '}}
         @endforeach
             <button

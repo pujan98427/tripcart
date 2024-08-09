@@ -26,7 +26,7 @@
                     <div class="flex gap-4 items-center mt-3">
                         <select
                                 class=" max-w-[120px] sass-ui text-tc_sm border-2 h-14 border-[rgb(var(--base-color-30))] pl-4 py-2 pr-8 w-full rounded-xl"
-                                name="person[{{ $loop->index }}][honorific]" form="checkout-form" />
+                                name="person[{{ $loop->index }}][honorific]" form="checkout-form" required/>
                         <option value=''>Title</option>
                         <option {{ isset($oldData['person'][$loop->index]['honorific']) && $oldData['person'][$loop->index]['honorific'] == 'Mr.' ? 'selected' : '' }}>Mr.</option>
                         <option {{ isset($oldData['person'][$loop->index]['honorific']) && $oldData['person'][$loop->index]['honorific'] == 'Mrs.' ? 'selected' : '' }}>Mrs.</option>
@@ -35,11 +35,13 @@
                         <input placeholder="First Name" type="text"
                                name="person[{{ $loop->index }}][firstName]"
                                form="checkout-form"
+                               required
                                value="{{ $oldData['person'][$loop->index]['firstName'] ?? '' }}"
                                class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4" />
                         <input placeholder="Last Name" type="text"
                                name="person[{{ $loop->index }}][lastName]"
                                form="checkout-form"
+                               required
                                value="{{ $oldData['person'][$loop->index]['lastName'] ?? '' }}"
                                class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4" />
                     </div>
@@ -63,6 +65,7 @@
                             <input placeholder="Email Address" type="email"
                                    name="person[{{ $loop->index }}][email]"
                                    form="checkout-form"
+                                   required
                                    value="{{ $oldData['person'][$loop->index]['email'] ?? '' }}"
                                    class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                             @if ($errors)
@@ -78,6 +81,7 @@
                             <input placeholder="+1 1234567890" type="text"
                                    name="person[{{ $loop->index }}][phone]"
                                    form="checkout-form"
+                                   required
                                    value="{{ $oldData['person'][$loop->index]['phone'] ?? '' }}"
                                    class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                             @if ($errors)
@@ -98,17 +102,24 @@
                                    name="person[{{ $loop->index }}][dob_day]"
                                    form="checkout-form"
                                    max="31"
+                                   min="1"
+                                   required
                                    value="{{ $oldData['person'][$loop->index]['dob_day'] ?? '' }}"
                                    class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                             <input placeholder="MM" type="number"
                                    name="person[{{ $loop->index }}][dob_month]"
                                    form="checkout-form"
                                    max="12"
+                                   min="1"
+                                   required
                                    value="{{ $oldData['person'][$loop->index]['dob_month'] ?? '' }}"
                                    class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                             <input placeholder="YYYY" type="number"
                                    name="person[{{ $loop->index }}][dob_year]"
                                    form="checkout-form"
+                                   required
+                                   min="1900"
+                                   max="{{ $currentyear }}"
                                    value="{{ $oldData['person'][$loop->index]['dob_year'] ?? '' }}"
                                    class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
                         </div>

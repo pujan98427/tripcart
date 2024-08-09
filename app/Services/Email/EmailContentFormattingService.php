@@ -2,8 +2,16 @@
 
 namespace App\Services\Email;
 
+use App\Http\Resources\Email\EmailSequenceGlobalResource;
+use App\Mail\MasterEmailFormat;
+use App\Models\EmailIntegration;
+use App\Models\EmailSequenceGlobal;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Mail;
+
 class EmailContentFormattingService
 {
+    private static array $email_header_footer_setting;
     /**
      * Formats the email subject by replacing placeholders with actual data.
      *
@@ -11,9 +19,9 @@ class EmailContentFormattingService
      * @param array $mailData Data related to the email, such as recipient's name and other details.
      * @return string The formatted email subject.
      */
-    public static function formatEmailSubject($mailSetting, $mailData): string
+    public static function formatEmailSubject($mailSetting, $mailData, $isForAdmin=false): string
     {
-        $emailSubjectTemplate = $mailSetting['email_subject'];
+        $emailSubjectTemplate = $isForAdmin?$mailSetting['admin_notification_subject']:$mailSetting['email_subject'];
         $name = $mailData['name'] ?? '';
         $nameParts = explode(' ', $name);
 
@@ -97,5 +105,62 @@ class EmailContentFormattingService
     {
         $excludedFields = ['_token', 'name', 'email', 'custom_form_id', 'g-recaptcha-response'];
         return in_array($field, $excludedFields, true);
+    }
+
+    public static function sendMail($mailSettings, $mailData, $agency)
+    {
+        $sender_information = [
+            'to_email' => $mailData['email'],
+            'from_email' => $mailSettings['reply_to'],
+            'user_name' => $mailSettings['from_name'],
+        ];
+
+        static::$email_header_footer_setting = [
+            'header_image' => null,
+            'header_text'   => userAgency('title'),
+            'footer_note' => null,
+        ];
+
+        $basic_info = [
+            'subject' => self::formatEmailSubject($mailSettings, $mailData),
+            'body' => self::formatEmailMessage($mailSettings, $mailData),
+        ];
+
+        self::setConfig($agency);
+
+        Mail::to($sender_information['to_email'])
+            ->send(new MasterEmailFormat(static::$email_header_footer_setting, $sender_information, $basic_info));
+    }
+    private static function setConfig($agency)
+    {
+        $globalEmailSequence = null;
+
+        if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', userAgency("id"))->first()) {
+            $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
+        }
+        $headerImage = $globalEmailSequence ? $globalEmailSequence['image'] : null;
+        $footerNote = $globalEmailSequence ? $globalEmailSequence['footer_note'] : agency("title");
+
+        static::$email_header_footer_setting = [
+            'header_image' => $headerImage,
+            'header_text'   => userAgency('title'),
+            'footer_note' => $footerNote,
+        ];
+
+        $user = $agency->user;
+        $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
+        if ($userIntegration) {
+            if ($userIntegration && $userIntegration->integration_type == 'other') {
+                $smtpConfig = $user->smtp;
+                Config::set('mail.mailers.smtp', [
+                    'transport' => 'smtp',
+                    'host' => $smtpConfig->host,
+                    'port' => $smtpConfig->port,
+                    'encryption'=>'tls',
+                    'username' => $smtpConfig->username,
+                    'password' => $smtpConfig->password,
+                ]);
+            }
+        }
     }
 }

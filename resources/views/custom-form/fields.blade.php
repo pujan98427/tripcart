@@ -73,7 +73,7 @@
             @if ($recaptchaVersion == "v2-checkbox")
                 <div class="g-recaptcha" data-size="inline" data-sitekey="{{$siteKey}}"></div>
             @endif
-            <button x-data={spinner:false} @if ($recaptchaVersion == "v3" || $recaptchaVersion == "v2-invisible") data-sitekey="{{$siteKey}}" data-callback='onSubmit{{$formId}}' @endif @click='spinner=true' class="g-recaptcha bg-primary-100 p-5 inline-flex items-center gap-2 text-white text-tc_xs font-semibold py-3 rounded-lg">
+            <button x-data={spinner:false} @if ($recaptchaVersion == "v3" || $recaptchaVersion == "v2-invisible") data-sitekey="{{$siteKey}}" data-callback='onSubmit{{$id}}' @endif @click='spinner=true' class="g-recaptcha bg-primary-100 p-5 inline-flex items-center gap-2 text-white text-tc_xs font-semibold py-3 rounded-lg">
                 {{ in_array(Route::currentRouteName(), ['trip.detail']) ? 'Send the Question' : 'Submit' }} <span x-show="spinner"> <x-svgs.SpinnerSvg /> </span>
             </button>
         </div>

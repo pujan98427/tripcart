@@ -95,6 +95,7 @@ export const customFormStore = defineStore("customFormStore", () => {
         ],
         form_settings: {
             admin_notification_to_address: "",
+            admin_notification_subject: "",
             from_name: "",
             from_address: "",
             reply_to: "",

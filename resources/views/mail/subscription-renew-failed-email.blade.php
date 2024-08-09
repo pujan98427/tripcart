@@ -5,12 +5,12 @@
         <tr>
             <td class="content-cell">
                 <div class="p-8 bg-white border-base-30 rounded-lg">
-                    <h1>
+                    <p>
                         Dear
                         {{ $notifiable->first_name ?? '' }},
-                    </h1>
+                    </p>
                     <div class="mt-8">
-                        We regret to inform you that there was an issue processing the payment for your TripCart subscription {{$operation}}.
+                        We regret to inform you that there was an issue processing the payment for your Tripcart subscription {{$operation}}.
                     </div>
                     <div class="mt-8">
                         Subscription plan: {{ $planName ?? '' }}
@@ -35,7 +35,7 @@
                         Best regards,
                         <br />
                         <strong>
-                            {{ config('app.name') ?? 'TripCart' }}
+                            {{ config('app.name') ?? 'Tripcart' }} Team
                         </strong>
                     </div>
                 </div>

@@ -59,9 +59,9 @@ class CustomFormService
                 $siteKey          = null;
                 $recaptchaVersion = null;
                 $feature          = Feature::where('agency_id', agency('id'))->first();
-                if ($feature && $feature->is_reCaptcha_enabled==true){
-                    $siteKey          = !isEmpty($feature->reCaptcha_site_key) ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
-                    $recaptchaVersion = !isEmpty($feature->reCaptcha_version) ? json_decode($feature->reCaptcha_version)->value : null;
+                if ($feature && $feature->is_reCaptcha_enabled){
+                    $siteKey          = $feature->reCaptcha_site_key ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
+                    $recaptchaVersion = $feature->reCaptcha_version ? json_decode($feature->reCaptcha_version)->value : null;
                 }
                 $mappedData = CustomFormResource::collection([$form])->resolve();
                 $formData = view('custom-form.fields')->with('id',$form->id)->with('formData',$mappedData[0])->with('siteKey',$siteKey)->with('recaptchaVersion',$recaptchaVersion)->render();
@@ -196,7 +196,7 @@ class CustomFormService
                     $feature          = Feature::where('agency_id', $agencyId)->first();
                     if ($feature && $feature->reCaptcha_version){
                         $siteKey          = $feature->is_reCaptcha_enabled ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
-                        $recaptchaVersion = $feature->is_reCaptcha_enabled ? json_decode( )->value : null;
+                        $recaptchaVersion = $feature->is_reCaptcha_enabled ? json_decode($feature->reCaptcha_version)->value : null;
                     }
                 }
                 $block->data->html = view("fields", compact('customFormFields', 'renderForFrontend', 'siteKey', 'recaptchaVersion'))->render();

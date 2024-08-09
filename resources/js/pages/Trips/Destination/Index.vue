@@ -383,6 +383,7 @@ const saveNote = (note) => {
                             </Button>
                         </div>
                     </div>
+
                     <div class="" v-if="loading">
                         <TableLoader />
                     </div>
@@ -685,19 +686,16 @@ const saveNote = (note) => {
                                             >
                                                 <span class="line-clamp-2">
                                                     <editorjs-render
-                                                      v-if="
+                                                        v-if="
                                                             child.description &&
-                                                            child
-                                                                .description
+                                                            child.description
                                                                 .blocks &&
-                                                            child
-                                                                .description
+                                                            child.description
                                                                 .blocks.length >
                                                                 0
                                                         "
-                                                      :blocks="[
-                                                            child
-                                                                .description
+                                                        :blocks="[
+                                                            child.description
                                                                 .blocks[0],
                                                         ]"
                                                     />

@@ -38,11 +38,16 @@ class CustomForm extends Model
 
     public function scopeFilterByUserAgency($query)
     {
-        return $query->where('agency_id', userAgency('id'));     
+        return $query->where('agency_id', userAgency('id'));
     }
-    
+
     public function scopeFilterByAgency($query)
     {
-        return $query->where('agency_id', agency('id'));     
+        return $query->where('agency_id', agency('id'));
+    }
+
+    public function agency()
+    {
+        return $this->belongsTo(Agency::class);
     }
 }
