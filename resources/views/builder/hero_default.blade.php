@@ -1,3 +1,72 @@
+<link rel="stylesheet" href="{{ asset('noUiSlider/dist/nouislider.css') }}" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<style>
+    .noUi-target {
+        --range-height: 8px;
+        --range-radius: 4px;
+        --inner-bg: #E5E5E5;
+        --slider-handle-height: 24px;
+        --slider-handle-width: 24px;
+        --slider-handle-bg box-shadow: 0px 4px 8px -2px rgba(16, 24, 40, 0.1), 0px 2px 4px -2px rgba(16, 24, 40, 0.06);
+        --slider-handle-border: 1.5px solid rgb(var(--primary-color-100));
+    }
+
+    .noUi-target {
+        border-radius: var(--range-radius);
+        background: var(--inner-bg);
+        border: 0;
+    }
+
+    .noUi-horizontal .noUi-handle {
+        top: -9px;
+    }
+
+    .noUi-horizontal,
+    .noUi-connects {
+        height: var(--range-height);
+    }
+
+    .noUi-connect {
+        background: rgb(var(--primary-color-100, #2A85FF));
+        border-radius: var(--range-radius);
+    }
+
+    .noUi-target .noUi-handle:after,
+    .noUi-handle:before {
+        display: none;
+    }
+
+    .noUi-handle {
+        cursor: grab;
+        background: var(--slider-handle-bg, #fff) !important;
+        border: var(--slider-handle-border, 0) !important;
+        border-radius: 9999px;
+        height: var(--slider-handle-height, 16px) !important;
+        /* right: calc(var(--slider-handle-width, 16px)/2*-1);
+                                    top: calc((var(--slider-handle-height, 16px) - var(--slider-height, 6px))/2*-1 + -1px); */
+        width: var(--slider-handle-width, 16px) !important;
+    }
+
+    .noUi-handle .noUi-active {
+        cursor: grabbing;
+    }
+
+    .filter-content {
+        overflow-y: hidden;
+        max-height: 1500px !important;
+        transition: max-height 0.5s ease-in-out;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+    }
+
+    .filter-content.hide {
+        max-height: 0 !important;
+        transition: max-height 0.5s ease-in-out;
+        animation-iteration-count: infinite;
+        animation-direction: alternate;
+    }
+</style>
 <style>
     [id='userBlockLayout-{{ $componentIndex }}'] {
         --headingFontSize: {{ $style_settings && $style_settings[1] && $style_settings[1]->options ? $style_settings[1]->options->title->value . 'px' : '64px' }};
@@ -39,9 +108,7 @@
         <div class="absolute inset-0">
             @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value == 'video')
                 @if ($layout_settings[0]->options->video->value)
-                    <div
-                        class="aspect-[16/9] object-cover object-center hero-video-wrapper"
-                    >
+                    <div class="aspect-[16/9] object-cover object-center hero-video-wrapper">
                         @php
                             $iframe = $layout_settings[0]->options->video->value;
                             $explode_string = explode('src', $iframe);
@@ -201,8 +268,56 @@
                         </svg>
                     </span>
 
-                    <x-select type="Budget" :options="['Below $200' => '[0,200]', 'Above $200' => '[200,0]']" />
+                    <div x-data="{
+                        open: false,
+                        toggle() {
+                            this.open = !this.open;
+                            if (this.open) this.$refs.button.focus();
+                            else this.close();
+                        },
+                        close(focusAfter = null) {
+                            this.open = false;
+                            if (focusAfter) focusAfter.focus();
+                        }
+                    }" x-on:keydown.escape.prevent.stop="close($refs.button)"
+                        x-on:focusin.window="! $refs.panel.contains($event.target) && close()" class="relative w-full">
+                        <button x-ref="button" x-on:click="toggle()" :aria-expanded="open.toString()" type="button"
+                            class="flex items-center justify-between font-normal gap-2 bg-white py-2.5 w-full">
+                            <span x-html="budgetLable"></span>
+                            <span class="inline-block text-base-50 rotate-180">
+                                <x-svgs.ChevronDownSvg />
+                            </span>
+                        </button>
+                        <ul x-ref="panel" x-show="open" x-transition.origin.top.left
+                            x-on:click.outside="close($refs.button)" style="display: none"
+                            class="absolute [&>*:not(:last-child)]:border-b left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]">
 
+                            <li
+                                class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] text-tc_xs hover:bg-[rgba(var(--primary-color-100),0.1)]">
+                                <div class="filter-item" x-data="{ activePrice: true }">
+                                    <div
+                                        class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] filter-content">
+                                        <div class="mt-4">
+                                            <div class="pr-[18px] pl-[7px]">
+                                                <div class="budgetSlider" wire:ignore></div>
+                                            </div>
+                                            <div
+                                                class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold">
+                                                <span
+                                                    class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">
+                                                    0
+                                                </span>
+                                                <span
+                                                    class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">
+                                                    2000
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
                 </div>
 
                 <div class="flex search-item items-center flex-1 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3">
@@ -215,9 +330,63 @@
                                 stroke-width="1.67" />
                         </svg>
                     </span>
-                    <x-select type="Duration" :options="['2 Days' => '[0,2]', '6 Days' => '[0,6]', '8 Days' => '[0,8]', '10 Days' => '[0,10]']" />
+
+                    <div x-data="{
+                        open: false,
+                        toggle() {
+                            this.open = !this.open;
+                            if (this.open) this.$refs.button.focus();
+                            else this.close();
+                        },
+                        close(focusAfter = null) {
+                            this.open = false;
+                            if (focusAfter) focusAfter.focus();
+                        }
+                    }" x-on:keydown.escape.prevent.stop="close($refs.button)"
+                        x-on:focusin.window="! $refs.panel.contains($event.target) && close()"
+                        class="relative w-full">
+                        <button x-ref="button" x-on:click="toggle()" :aria-expanded="open.toString()" type="button"
+                            class="flex items-center justify-between font-normal gap-2 bg-white py-2.5 w-full">
+                            <span x-html="durationLable"></span>
+                            <span class="inline-block text-base-50 rotate-180">
+                                <x-svgs.ChevronDownSvg />
+                            </span>
+                        </button>
+                        <ul x-ref="panel" x-show="open" x-transition.origin.top.left
+                            x-on:click.outside="close($refs.button)" style="display: none"
+                            class="absolute [&>*:not(:last-child)]:border-b left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]">
+
+                            <li
+                                class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] text-tc_xs hover:bg-[rgba(var(--primary-color-100),0.1)]">
+                                <div class="filter-item" x-data="{ activePrice: true }">
+                                    <div
+                                        class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] filter-content">
+                                        <div class="mt-4">
+                                            <div class="pr-[18px] pl-[7px]">
+                                                <div class="durationSlider" wire:ignore></div>
+                                            </div>
+                                            <div
+                                                class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold">
+                                                <span
+                                                    class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">
+                                                    0
+                                                </span>
+                                                <span
+                                                    class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]">
+                                                    20
+                                                </span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </li>
+                        </ul>
+                    </div>
+
+
+                    {{-- <x-select type="Duration" :options="['2 Days' => '[0,2]', '6 Days' => '[0,6]', '8 Days' => '[0,8]', '10 Days' => '[0,10]']" /> --}}
                 </div>
-                
+
                 <div class="flex search-item items-center flex-1 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3">
                     <span class="inline-block pr-2 text-base-50">
                         <svg fill="none" height="20" viewBox="0 0 20 20" width="20"
@@ -249,7 +418,10 @@
     @endif
 </section>
 
+<script src="{{ asset('noUiSlider/dist/nouislider.js') }}"></script>
 <script>
+    let budgetLable = 'Budget';
+    let durationLable = 'Duration';
     let filterDestination = null;
     let filterActivity = null;
     let minPrice = null;
@@ -257,6 +429,67 @@
     let startDuration = null;
     let endDuration = null;
     let date = null;
+
+    const budgetSlider = document.querySelectorAll('.budgetSlider');
+    budgetSlider.forEach(function(budgetSlider) {
+        noUiSlider.create(budgetSlider, {
+            start: [0, 2000],
+            step: 10,
+            connect: true,
+            range: {
+                min: 0,
+                max: 2000,
+            },
+            format: {
+                to: function(value) {
+                    return value.toFixed();
+                },
+                from: function(value) {
+                    return value;
+                }
+            }
+        });
+        budgetSlider.noUiSlider.on('set', setBudget);
+    });
+
+    const durationSlider = document.querySelectorAll('.durationSlider');
+    durationSlider.forEach(function(durationSlider) {
+        noUiSlider.create(durationSlider, {
+            start: [0, 10],
+            step: 1,
+            connect: true,
+            range: {
+                min: 0,
+                max: 10,
+            },
+            format: {
+                to: function(value) {
+                    return value.toFixed();
+                },
+                from: function(value) {
+                    return value;
+                }
+            }
+        });
+        durationSlider.noUiSlider.on('set', setDuration);
+    });
+
+    function setBudget(values) {
+        budgetLable = 'Budget';
+        minPrice = values[0];
+        maxPrice = values[1];
+        generateUrl();
+    }
+
+    function setDuration(values) {
+        console.log({
+            values
+        })
+        durationLable = 'Duration';
+        startDuration = values[0];
+        endDuration = values[1];
+        generateUrl();
+    }
 
     document.addEventListener('DOMContentLoaded', function() {
         window.addEventListener('selected', function(event) {
