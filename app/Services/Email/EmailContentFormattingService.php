@@ -27,7 +27,7 @@ class EmailContentFormattingService
         $emailSubjectTemplate = $isForAdmin ? $mailSetting['admin_notification_subject'] : $mailSetting['email_subject'];
         $nameParts = explode(' ', $name);
 
-        return self::replacePlaceholders($emailSubjectTemplate, [
+        return self::replacePlaceholders($emailSubjectTemplate ?? "General Inquiry Form", [
             '{full_name}' => $name,
             '{first_name}' => $nameParts[0] ?? '',
             '{last_name}' => $nameParts[count($nameParts) - 1] ?? ''
@@ -44,6 +44,9 @@ class EmailContentFormattingService
     public static function formatEmailMessage($mailSetting, $mailData): string
     {
         $emailMessageTemplate = $mailSetting['email_message'];
+        if (empty($emailMessageTemplate)) {
+            return '';
+        }
         $name = $mailData['name'] ?? '';
         $nameParts = explode(' ', $name);
 
@@ -103,7 +106,7 @@ class EmailContentFormattingService
      */
     private static function isExcludedField(string $field): bool
     {
-        $excludedFields = ['_token', 'name', 'email', 'custom_form_id', 'g-recaptcha-response'];
+        $excludedFields = ['_token', 'custom_form_id', 'g-recaptcha-response'];
         return in_array($field, $excludedFields, true);
     }
 
@@ -129,7 +132,7 @@ class EmailContentFormattingService
         self::setConfig($agency);
 
         Mail::to($sender_information['to_email'])
-            ->send(new MasterEmailFormat(static::$email_header_footer_setting, $sender_information, $basic_info));
+            ->queue(new MasterEmailFormat(static::$email_header_footer_setting, $sender_information, $basic_info));
     }
 
     private static function setConfig($agency)

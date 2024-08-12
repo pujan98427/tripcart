@@ -258,6 +258,7 @@ export const customFormStore = defineStore("customFormStore", () => {
     function initializeFormSetting() {
         customForm.value.form_settings = {
             admin_notification_to_address: adminEmail,
+            admin_notification_subject: "New Inquiry Form Submission",
             from_name: fromName,
             from_address: fromAddress.value,
             reply_to: adminEmail,
