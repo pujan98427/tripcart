@@ -92,7 +92,6 @@
                     @if ($service['quantity'] > 0)
                         <div class="flex justify-between gap-4 mt-4">
                             <div class="max-w-[220px]">
-                                <label class="max-w-[210px] w-full leading-[1.5] text-tc_sm" for="">{{ $service['title'] }}</label>
                                 <div class="[rgb(var(--base-color-80))] text-tc_xs">
                                     {{ $service['service_title'] }}
                                     <span class="[rgb(var(--base-color-80))] pt-1">{{ $service['quantity'] }} x

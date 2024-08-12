@@ -143,7 +143,7 @@
                                 name='person[{{ $loop->index }}][nationality]' form="checkout-form">
                             <option value=''>Select Nationality</option>
                             @foreach($_nationalities as $nationality)
-                                <option {{ isset($oldData['person'][$loop->index]['nationality']) && $oldData['person'][$loop->index]['nationality'] == $nationality ? 'selected' : '' }}>{{$nationality}}</option>
+                                <option {{ isset($oldData['person'][$traveller_index]['nationality']) && $oldData['person'][$traveller_index]['nationality'] == $nationality ? 'selected' : '' }}>{{$nationality}}</option>
                             @endforeach
                         </select>
                         @if ($errors)

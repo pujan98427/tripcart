@@ -40,12 +40,12 @@ const colorSettings = ref({
     },
     heading: {
         title: "Heading(H1-H6)",
-        color: "#000000",
+        color: "#111322",
         showColorPicker: false,
     },
     body_text: {
         title: "Body Text",
-        color: "#000000",
+        color: "#404968",
         showColorPicker: false,
     },
 });

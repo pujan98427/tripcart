@@ -162,13 +162,10 @@ class RepeatDateService
         // Getting the trip date with prices and group discounts
         $tripDate = TripDate::where('id',$tripPrice->trip_date_id)->with(['prices' => fn ($query) => $query->with('groupDiscounts')])->first();
 
-        // Getting the default price category
-        $priceCategory = TripPriceCategory::where('agency_id', agency('id'))->where('is_default', 1)->first();
-
         // Added the date group discounts in a single variable
-        $groupDiscounts = $tripDate->prices->flatMap(function ($price) use ($priceCategory) {
+        $groupDiscounts = $tripDate->prices->flatMap(function ($price) {
             $groupDiscountData = [];
-            if ($price->trip_price_category_id == $priceCategory->id) {
+            if ($price->trip_price_category_id == static::$defaultPriceCategoryId) {
                 foreach($price->groupDiscounts as $discount){
                     $tempData = [
                         'id' => $discount->discountable_id,

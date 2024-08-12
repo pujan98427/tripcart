@@ -365,12 +365,12 @@ const styles = reactive<Styles>({
         },
         heading: {
             title: "",
-            color: "0,0,0",
+            color: "17, 19, 34",
             showColorPicker: false,
         },
         body_text: {
             title: "",
-            color: "0,0,0",
+            color: "64, 73, 104",
             showColorPicker: false,
         },
     },
@@ -553,9 +553,9 @@ watch(globalSettings, (newData) => {
         globalSettings?.color_setting?.brand?.color.includes('#') ? convertHexToRgb(globalSettings?.color_setting?.brand?.color) :
             "42, 133, 255";
         styles.colorSettings.heading.color =
-        globalSettings?.color_setting?.heading?.color.includes('#') ? convertHexToRgb(globalSettings?.color_setting?.heading?.color) : "0,0,0";
+        globalSettings?.color_setting?.heading?.color.includes('#') ? convertHexToRgb(globalSettings?.color_setting?.heading?.color) : "17, 19, 34";
         styles.colorSettings.body_text.color =
-        globalSettings?.color_setting?.body_text?.color.includes('#') ? convertHexToRgb(globalSettings?.color_setting?.body_text?.color) : "0,0,0";
+        globalSettings?.color_setting?.body_text?.color.includes('#') ? convertHexToRgb(globalSettings?.color_setting?.body_text?.color) : "64, 73, 104";
         styles.scrollToTopSetting.enable_scroll_to_top.value =
             globalSettings?.scroll_to_top_setting?.enable_scroll_to_top
                 ?.value ?? true;
