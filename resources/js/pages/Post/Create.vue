@@ -577,6 +577,7 @@ function PostTitle(text) {
                         <p class="inline-flex items-center">
                             {{ tempPreviewMessage }}
                             <a
+                                v-if="formData.published"
                                 :href="postUrl"
                                 class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
                                 target="_blank"
