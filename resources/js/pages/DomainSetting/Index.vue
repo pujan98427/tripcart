@@ -53,7 +53,7 @@ const updateDomain = async (): void => {
         is_saved.value = !is_saved.value;
         toast.success("Updated successfully");
     }catch (error) {
-        if (error.response.status == 422) {
+        if (error.response?.data?.message) {
             toast.error(error.response.data.message);
         }
     }

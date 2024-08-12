@@ -59,7 +59,7 @@ class ApiResponse
     public static function error(
         array $data = [],
         string $message = null,
-        int $statusCode = Response::HTTP_NOT_FOUND
+        int $statusCode = Response::HTTP_INTERNAL_SERVER_ERROR
     ): JsonResponse {
         return response()->json([
             'status' => 'error',
