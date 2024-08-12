@@ -18,7 +18,7 @@ class Header extends Component
     public $navigations = [];
     public $siteLogo = null;
     public $siteLogoWidth = 120;
-    public $siteTitle = 'TravelSass';
+    public $siteTitle = 'Tripcart';
     public $siteTagline = 'Awesome Travels';
     public $showSiteTitle = false;
     public $showSiteTagline = false;

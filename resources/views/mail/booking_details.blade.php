@@ -1,6 +1,6 @@
 <div class="hr mt-5 mb-6"></div>
 <strong class="text-6xl block text-center">Booking Confirmed!</strong>
-<p class="  mt-2 text-center">Order Number #{{ $booking->slug }}</p>
+<p class="  mt-2 text-center">Order Number #{{ $booking->booking_id }}</p>
 <div class="hr mt-6 mb-8"></div>
 <strong class="text-tc_lg text-center block my-8">Payment Summary:</strong>
 <div class="space-y-4">
@@ -30,7 +30,6 @@
     <div class="flex justify-between">
         <p class="w-2/4">
             Extra Services 
-
             @foreach ($booking->bookkeepings as $keeping)
                 @if ($keeping->accountable_type === "App\\Models\\ExtraServiceItem")
                     <span class="block [rgb(var(--base-color-80))] mt-1">

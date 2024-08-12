@@ -409,7 +409,7 @@
                                         width="auto"
                                         height="auto"
                                         class=""
-                                        src="https://saas.codewingproducts.com/images/TravelSassLogoMain.svg"
+                                        src="{{ asset('images/tripCartLogoPng.png') }}"
                                         alt="Tripcart logo"
                                     />
                                 @endif
