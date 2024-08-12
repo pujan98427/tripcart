@@ -229,8 +229,16 @@ class AgencyController extends Controller
             $agency = userAgency();
 
             $this->validate($request, [
-                'subdomain' => "required|unique:agencies,domain,{$agency->id}",
-                'custom_domain' => 'nullable|url|not_regex:/\b(?:https?:\/\/)?(?:www\.)?[^.\s]*\.codewingproducts\.com(?:\/[^\s]*)?\b/'
+                'subdomain' => [
+                    'required',
+                    Rule::unique('agencies', 'domain')->ignore($agency->id),
+                ],
+                'custom_domain' => [
+                    'nullable',
+                    'url',
+                    Rule::unique('agencies', 'custom_domain')->ignore($agency->id),
+                    'not_regex:/\b(?:https?:\/\/)?(?:www\.)?[^.\s]*\.(codewingproducts\.com|tripcart\.com|tripcart\.site)(?:\/[^\s]*)?\b/',
+                ],
             ]);
 
             /**
@@ -257,7 +265,7 @@ class AgencyController extends Controller
             /*
              * Add DNS record to Cloudflare
              */
-            if (!blank($request->custom_domain)) {
+            if (!blank($request->custom_domain) && config('travel-sass.server_ip')) {
                 $cloudFlare = new CloudFlare();
                 $cloudFlareResponse = $cloudFlare->addDnsRecord($request->custom_domain, config('travel-sass.server_ip'), 'A');
 
@@ -282,7 +290,7 @@ class AgencyController extends Controller
 
             return ApiResponse::created('Updated successfully');
         } catch (\Exception $e) {
-            return ApiResponse::error([], $e->getMessage());
+            return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
 
