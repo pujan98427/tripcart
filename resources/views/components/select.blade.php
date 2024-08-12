@@ -19,7 +19,7 @@
     },
 }" x-on:keydown.escape.prevent.stop="close($refs.button)"
     x-on:focusin.window="! $refs.panel.contains($event.target) && close()" x-id="['dropdown-button']"
-    class="relative w-full {{ $class }}">
+    class=" w-full {{ $class }}">
     <button x-ref="button" x-on:click="toggle()" :aria-expanded="open.toString()" type="button"
         class="flex items-center justify-between font-normal gap-2 bg-white  w-full">
         <span x-html="selected"></span>
