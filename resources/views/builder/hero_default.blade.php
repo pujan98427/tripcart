@@ -242,9 +242,9 @@
                 class="shadow-15 bg-white max-w-[1098px] mx-auto md:flex md:items-center p-4 rounded-2xl"
             >
                 <div
-                    class="flex search-item text-tc_sm items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
+                    class=" relative pl-7 search-item text-tc_sm   flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
                 >
-                    <span class="inline-block pr-2 text-base-50">
+                    <span class="inline-block absolute top-[4px] left-0 text-base-50">
                         <x-svgs.NavigationPointerSvg />
                     </span>
 
@@ -265,9 +265,9 @@
                     <x-select type="Destinations" :options="$destinations" />
                 </div>
                 <div
-                    class="flex items-center text-tc_sm search-item flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
+                    class="relative pl-7 text-tc_sm search-item flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
                 >
-                    <span class="inline-block pr-2 text-base-50">
+                    <span class="inline-block absolute top-[4px] left-0  text-base-50">
                         <x-svgs.HikingSvg />
                     </span>
 
@@ -281,12 +281,12 @@
                 </div>
 
                 <div
-                    class="flex search-item text-tc_sm relative items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
+                    class="relative pl-7 text-tc_sm  items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
                     x-data="budgetComponent()"
                     x-on:keydown.escape.prevent.stop="close($refs.button)"
                     x-on:focusin.window="! $refs.panel.contains($event.target) && close()"
                 >
-                    <span class="inline-block pr-2 text-base-50">
+                    <span class="inline-block absolute top-[6px] left-0 text-base-50">
                         <x-svgs.BankNoteSvg />
                     </span>
                     <button
@@ -347,9 +347,9 @@
                 </div>
 
                 <div
-                    class="flex items-center text-tc_sm search-item flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
+                    class="relative pl-7 text-tc_sm search-item flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
                 >
-                    <span class="inline-block pr-2 text-base-50">
+                    <span class="inline-block absolute top-1 left-0 text-base-50">
                         <x-svgs.ClockSvg />
                     </span>
 
@@ -432,9 +432,9 @@
                 </div>
 
                 <div
-                    class="flex search-item items-center flex-1 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 text-tc_sm"
+                    class="relative pl-7 search-item  flex-1 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 text-tc_sm"
                 >
-                    <span class="inline-block pr-2 text-base-50">
+                    <span class="inline-block absolute top-[4px] left-0 text-base-50">
                        <x-svgs.CalenderCheckSvg />
                     </span>
                     <x-select type="Choose a date" :options="$dateLists" />
