@@ -57,7 +57,7 @@
                         @endforeach
                     @endif
                 </div>
-                @if ($traveller === $this->primary_category && $loop->index == 0)
+                @if ($loop->index == 0)
                     <div class="flex gap-4 md:gap-6 flex-col md:flex-row">
                         <div class="space-y-3 flex-1">
                             <label class="font-semibold text-tc_sm">Email Address <span
