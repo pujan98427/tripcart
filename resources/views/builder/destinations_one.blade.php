@@ -14,7 +14,7 @@
         <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"> {{ $layout_settings[2]->value }}</p>
     @endif
     <div
-        class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3  gap-[22px] mt-8 md:mt-14"
+        class="container-1320 mx-auto flex flex-wrap justify-center  gap-[22px] mt-8 md:mt-14"
     >
         @foreach ($destinations as $index=>$destination)
             @php
@@ -27,8 +27,8 @@
                 $url .= "/$destination_slug/";
             @endphp
             <div
-                v-for="item in 3"
-                class="relative group ">
+                
+                class="relative group sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]">
                 <figure class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out flex items-center justify-center min-h-[280px]thumbnail">
                     @if ($destination->defaultImage)
                         <a  href="{{ $url }}" aria-label="link">

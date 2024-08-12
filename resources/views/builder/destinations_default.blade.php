@@ -17,7 +17,7 @@
         </p>
     @endif
     <div
-        class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
+        class="container-1320 mx-auto flex flex-wrap justify-center gap-5 md:gap-[22px] mt-8 md:mt-14"
     >
         @foreach ($destinations as  $index=>$destination)
             @php
@@ -30,7 +30,7 @@
                 $url .= "/$destination_slug/";
             @endphp
             <div
-                class="relative group overflow-hidden rounded-lg">
+                class="relative group overflow-hidden rounded-lg sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]">
                 <figure class="rounded-lg  overflow-hidden flex items-center justify-center dest-thumbnail">
                     @if ($destination->defaultImage)
                     <a  href="{{ $url }}" aria-label="link">

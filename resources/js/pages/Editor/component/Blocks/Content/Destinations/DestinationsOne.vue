@@ -144,12 +144,12 @@ const getDestinationsData = async () => {
             {{ props.layout_settings[2].value }}
         </p>
         <div
-            class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14"
+            class="container-1320 mx-auto flex flex-wrap justify-center gap-5 md:gap-[22px] mt-8 md:mt-14"
         >
             <template v-if="showDummyData">
                 <div
                     v-for="(item,index) in 3"
-                    class="relative group "
+                    class="relative group sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]"
                 >
                 <!-- group-hover:h-[calc(100%_-_50px)] h-full -->
                     <figure class="rounded-lg flex items-center justify-center dest-thumbnail">
@@ -195,7 +195,7 @@ const getDestinationsData = async () => {
             <template v-else>
                 <div
                     v-for="(destination,index) in destinationsData" :key="index"
-                    class="relative group "
+                    class="relative group sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]"
                 >
                 <!-- group-hover:h-[calc(100%_-_50px)] h-full -->
                     <figure class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out flex items-center justify-center min-h-[280px]thumbnail">
