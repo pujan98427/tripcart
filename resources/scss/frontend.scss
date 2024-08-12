@@ -1,10 +1,11 @@
 
 :is(h1,h2,h3,h4,h5,h6):not(.admin,.text-white,.text-\[rgb\(var\(--white-color\)\)\],.text-\[rgb\(var\(--footerTextColor\)\)\]){
-    @apply font-semibold;
+   
     color: rgb(var(--base-color-100));
 }
 
 :is(h1,h2,h3,h4,h5,h6){
+    @apply font-semibold;
     font-family: var(--tripCart-heading-fontFamily, "Inter");
 
 }

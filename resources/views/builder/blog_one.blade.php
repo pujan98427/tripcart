@@ -49,7 +49,7 @@
                         </div>
                     </figure>
                     <div class="pt-6 px-6">
-                        <h2 class="text-tc_2xl">
+                        <h2 class="text-tc_4xl">
                             <a
                                 href="{{ route("page.show", ["slug" => $posts->first()->slug]) }}/"   aria-label="link"
                                 class="hover:text-[rgb(var(--primary-color-100))]"

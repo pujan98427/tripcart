@@ -247,7 +247,7 @@ const getPostsData = async () => {
                                     >{{ category.title }}</a>
                                 </div>
                             </div>
-                            <h2 class="text-xl " :class="postsData[0].post_categories.length>0 ?? 'mt-3'"><a href="" class="hover:text-[rgb(var(--primary-color-100))] blog-title">{{ post.title }}</a></h2>
+                            <h2 class="text-tc_lg " :class="postsData[0].post_categories.length>0 ?? 'mt-3'"><a href="" class="hover:text-[rgb(var(--primary-color-100))] blog-title">{{ post.title }}</a></h2>
                         </div>
                     </div>
                 </template>
