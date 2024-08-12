@@ -75,9 +75,7 @@ class ProcessSequenceEntriesJob implements ShouldQueue
                         ->specifyTime(30)
                         ->generate('minutes');
                 }else{
-                    $time = DelayDateTimeService::timestamp($time)
-                        ->specifyTime(1)
-                        ->generate('minute');
+                    return;
                 }
             }
             SequenceEntry::create([
