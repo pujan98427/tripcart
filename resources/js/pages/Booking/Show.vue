@@ -839,8 +839,8 @@ function goBack(): void {
                     >Starts on:</label
                     >
                     <strong class="flex-1 ">
-                      Kathmandu, Nepal {{ booking.date.start }}</strong
-                    >
+                        {{ booking.date.start }}
+                    </strong>
                   </div>
                   <div
                     class="flex text-sm justify-between gap-3"
@@ -849,8 +849,8 @@ function goBack(): void {
                     >Ends on:</label
                     >
                     <strong class="flex-1 ">
-                      Kathmandu, Nepal {{ booking.date.end }}</strong
-                    >
+                        {{ booking.date.end }}
+                    </strong>
                   </div>
                   <div
                     class="flex text-sm justify-between gap-3"
