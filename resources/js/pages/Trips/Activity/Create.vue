@@ -268,7 +268,7 @@ const saveNote = (note) => {
                             >
                                 <router-link
                                   :to="{ name: 'activity-listing' }"
-                                  class="hover:text-primary-100 border-r border-base-30 mr-4 pr-6"
+                                  class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
                                 >
                                   <ArrowLeftSvg />
                                 </router-link>

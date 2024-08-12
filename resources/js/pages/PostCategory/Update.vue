@@ -295,7 +295,7 @@ const previewUrl = computed(() => {
                                     <div class="flex items-center">
                                         <router-link
                                             :to="{ name: 'post-category' }"
-                                            class="hover:text-primary-100 border-r border-base-30 mr-4 pr-6"
+                                            class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
                                         >
                                             <ArrowLeftSvg />
                                         </router-link>
