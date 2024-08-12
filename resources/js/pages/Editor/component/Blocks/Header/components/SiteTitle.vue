@@ -13,9 +13,9 @@ interface PropsInterface {
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
-    site_logo: "/images/TravelSassLogoMain.svg",
+    site_logo: "/images/tripCartLogoMain.svg",
     site_logo_width: "120",
-    site_title: "Travel SaaS",
+    site_title: "Tripcart",
     site_tagline: "Awesome Site",
     show_title: false,
     show_tagline: false,

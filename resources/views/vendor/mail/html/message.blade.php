@@ -2,7 +2,7 @@
 {{-- Header --}}
 <x-slot:header>
 <x-mail::header :url="config('app.url')">
-    <img class="" src="https://travel-saas2.codewingsaas.com/images/TravelSassLogoPng.png" alt="Tripcart logo" />
+    <img class="" src="{{ asset('images/tripCartLogoPng.png') }}" alt="Tripcart logo" />
 </x-mail::header>
 </x-slot:header>
 

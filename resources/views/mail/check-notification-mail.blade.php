@@ -144,7 +144,7 @@
                                                     <a href="" target="_blank" rel="noopener noreferrer nofollow"
                                                         class=" inline-block">
                                                         <img width="auto" height="32" class=""
-                                                            src="https://saas.codewingproducts.com/images/TravelSassLogoMain.svg"
+                                                            src="{{ asset('images/tripCartLogoPng.png') }}"
                                                             alt="Tripcart logo"></a>
                                                 </h1>
 

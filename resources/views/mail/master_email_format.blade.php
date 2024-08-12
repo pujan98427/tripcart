@@ -33,7 +33,7 @@
                 }
             }
             p {
-                font-size: 14px !important;
+                font-size: 16px !important;
                 color: #556575 !important;
             }
 
@@ -268,11 +268,6 @@
                 line-height: 1.2;
             }
 
-            .  {
-                font-size: 1.125em;
-                line-height: 1.6;
-            }
-
             .text-tc_lg {
                 font-size: 1.25em;
                 line-height: 1.6;
@@ -398,8 +393,6 @@
                                 >
                                     @if ($email_header_footer_setting['header_image'] != null)
                                         <img
-                                            width="526"
-                                            height="150"
                                             class=""
                                             src="{{ $email_header_footer_setting['header_image'] }}"
                                             alt="Tripcart logo"
@@ -412,10 +405,8 @@
                                         </span>
                                     @else
                                         <img
-                                            width="526"
-                                            height="150"
                                             class=""
-                                            src="{{ asset('images/TravelSassLogoPng.png') }}"
+                                            src="{{ asset('images/tripCartLogoPng.png') }}"
                                             alt="Tripcart logo"
                                         />
                                     @endif
