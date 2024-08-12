@@ -73,13 +73,6 @@ onBeforeMount(async () => {
             permission[val.name] = true;
         });
         userAccess.value = permission;
-        // if (
-        //     userAccess.value.hasOwnProperty("manage_posts") &&
-        //     userAccess.value.hasOwnProperty("manage_pages") &&
-        //     userAccess.value.hasOwnProperty("manage_tours")
-        // ) {
-        //     adminAccess.value = true;
-        // }
     }
 });
 </script>
