@@ -261,7 +261,11 @@ class AuthController extends Controller
             $user->user_type = UserType::TRAVELAGENT;
             $user->save();
 
+            /**
+             * Store user to Brevo
+             */
             ProcessBrevoJob::dispatch(config('travel-sass.trip_cart_user_list_id'), $user->email, $user->first_name, $user->last_name);
+
             /*
              * Assign roles to user
              */

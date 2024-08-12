@@ -11,8 +11,8 @@ import {
     Profile,
     UpdateProfileValidation,
     UserAccess,
-} from "@/services/account/types.ts";
-import { useAccountStore } from "@/store/account.store.ts";
+} from "@/services/account/types";
+import { useAccountStore } from "@/store/account.store";
 import { createToaster } from "@/toast";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { useRoute, useRouter } from "vue-router";
@@ -54,8 +54,9 @@ async function storeUser() {
 }
 
 function setAdminAccess(value: boolean) {
-    adminAccess.value = value;
+    userAccess.value.admin_access = value;
     if (value === true) {
+        userAccess.value.admin_access = true;
         userAccess.value.manage_tours = true;
         userAccess.value.manage_posts = true;
         userAccess.value.manage_pages = true;
@@ -72,13 +73,6 @@ onBeforeMount(async () => {
             permission[val.name] = true;
         });
         userAccess.value = permission;
-        if (
-            userAccess.value.hasOwnProperty("manage_posts") &&
-            userAccess.value.hasOwnProperty("manage_pages") &&
-            userAccess.value.hasOwnProperty("manage_tours")
-        ) {
-            adminAccess.value = true;
-        }
     }
 });
 </script>
@@ -191,7 +185,7 @@ onBeforeMount(async () => {
                                 Allow Admin Access</label
                             >
                             <SwitchToggle
-                                v-model="adminAccess"
+                                v-model="userAccess.admin_access"
                                 @update:model-value="setAdminAccess"
                             />
                         </div>

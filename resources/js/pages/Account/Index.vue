@@ -2,7 +2,7 @@
 import GoBackButton from "@/pages/Trips/nav/GoBackButton.vue";
 import Header from "@/components/Header.vue";
 import { useRoute, useRouter } from "vue-router";
-import { onMounted, shallowRef } from "vue";
+import { getCurrentInstance, onMounted, shallowRef } from "vue";
 import BillingSvg from "@/svgs/BillingSvg.vue";
 import UserEditSvg from "@/svgs/UserEditSvg.vue";
 import AccountSettingSvg from "@/svgs/AccountSettingSvg.vue";
@@ -12,21 +12,68 @@ import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 
 const accountStore = useAccountStore();
 const router = useRouter();
+const { proxy } = getCurrentInstance();
+const menuItems = shallowRef([]);
 
-const menuItems = shallowRef([
+const allMenuItems = [
     { type: "Header", label: "Account Setting", icon: UserCircleSvg },
     { type: "ITEM", label: "Personal Info", to: { name: "personal-info" } },
-    { type: "ITEM", label: "Company Info", to: { name: "company-info" } },
+    {
+        type: "ITEM",
+        label: "Company Info",
+        to: { name: "company-info" },
+        permission: "admin_access | travel_admin",
+    },
     { type: "ITEM", label: "Change Password", to: { name: "change-password" } },
-    { type: "Header", label: "User Management", icon: UserEditSvg },
-    { type: "ITEM", label: "Team Member", to: { name: "team-management" } },
-    { type: "Header", label: "Billing", icon: BillingSvg },
-    { type: "ITEM", label: "Plans", to: { name: "plans" } },
-    { type: "ITEM", label: "Payment History", to: { name: "payment-history" } },
-    { type: "Header", label: "Misc Settings", icon: AccountSettingSvg },
-    { type: "ITEM", label: "Usage", to: { name: "accountUsage" } },
-    { type: "ITEM", label: "Cache Settings", to: { name: "cache-settings" } },
-]);
+    {
+        type: "Header",
+        label: "User Management",
+        icon: UserEditSvg,
+        permission: "admin_access | travel_admin",
+    },
+    {
+        type: "ITEM",
+        label: "Team Member",
+        to: { name: "team-management" },
+        permission: "admin_access | travel_admin",
+    },
+    {
+        type: "Header",
+        label: "Billing",
+        icon: BillingSvg,
+        permission: "admin_access | travel_admin",
+    },
+    {
+        type: "ITEM",
+        label: "Plans",
+        to: { name: "plans" },
+        permission: "admin_access | travel_admin",
+    },
+    {
+        type: "ITEM",
+        label: "Payment History",
+        to: { name: "payment-history" },
+        permission: "admin_access | travel_admin",
+    },
+    {
+        type: "Header",
+        label: "Misc Settings",
+        icon: AccountSettingSvg,
+        permission: "admin_access | travel_admin",
+    },
+    {
+        type: "ITEM",
+        label: "Usage",
+        to: { name: "accountUsage" },
+        permission: "admin_access",
+    },
+    {
+        type: "ITEM",
+        label: "Cache Settings",
+        to: { name: "cache-settings" },
+        permission: "admin_access",
+    },
+];
 
 const route = useRoute();
 const checkActiveRoute = (item) => {
@@ -38,8 +85,18 @@ async function initData() {
     await accountStore.dispatchGetAgencyProfile();
 }
 
+const initializeMenuItems = async () => {
+    menuItems.value = allMenuItems.filter((item) => {
+        if (item.type !== "DIVIDER" && item.permission) {
+            return proxy.can(item.permission.toString());
+        }
+        return true;
+    });
+};
+
 onMounted(() => {
     initData();
+    initializeMenuItems();
 });
 </script>
 
@@ -58,7 +115,7 @@ onMounted(() => {
                 >
             </div>
             <ul class="pb-10 d-menu-list mx-4 text-sm">
-                <template v-for="(item, i) in menuItems" :key="item">
+                <template v-for="(item, i) in menuItems" :key="i">
                     <li
                         v-if="item.type === 'Header'"
                         class="d-menu-list-content relative cursor-pointer font-medium text-base-50 hyphen"
