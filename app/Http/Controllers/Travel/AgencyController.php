@@ -70,11 +70,7 @@ class AgencyController extends Controller
 
             // add agencyId to user
             $authUser->agency_id = $agency->id;
-            $authUser->save();
-
-            if (blank($request->agency_id)) {
-                InitialResourceCreatorService::initialResourceCreate($authUser, $agency);
-            }
+            $authUser->save();            
 
             // Adding default price categories
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {
@@ -145,7 +141,11 @@ class AgencyController extends Controller
         $agency->country_id = $request->country;
         $agency->is_configured = true;
         $agency->save();
-
+        
+        $authUser = auth()->user();
+        if ($agency) {
+            InitialResourceCreatorService::initialResourceCreate($authUser, $agency);
+        }
         $cache_key = clientDomainKey();
         Cache::forget("agency_" . $cache_key);
         return ApiResponse::created('Agency address saved successfully');
