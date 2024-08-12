@@ -24,7 +24,7 @@ import {
     deletePostCategoryImage,
     getParentPostCategory,
     getSinglePostCategory,
-    updatePostCategoryData
+    updatePostCategoryData,
 } from "@/services/post";
 import { getSeoData } from "@/services/seo";
 import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
@@ -111,7 +111,12 @@ const removeSelectedImage = () => {
 };
 
 const generateSlug = (name): string => {
-    return name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-');
+    return name
+        .trim()
+        .toLowerCase()
+        .replace(/\s+/g, "-")
+        .replace(/[^a-z0-9-]/g, "")
+        .replace(/-{2,}/g, "-");
 };
 
 watch(
@@ -124,8 +129,10 @@ watch(
 const fetchParentPostCategory = async (): void => {
     try {
         const response = await getParentPostCategory();
-        parentCategories.value = response.data.data.parentPostCategories.filter((item) => item.slug !== routeSlug.value);
-    }catch (error) {
+        parentCategories.value = response.data.data.parentPostCategories.filter(
+            (item) => item.slug !== routeSlug.value,
+        );
+    } catch (error) {
         toast.error(error.response.data.message);
     }
 };
@@ -145,7 +152,7 @@ const fetchSinglePostCategory = async (): void => {
             originalImageId.value = imageId;
         }
         loaded.value = true;
-    }catch (e) {
+    } catch (e) {
         toast.error("Unable to fetch data");
     }
 };
@@ -180,9 +187,9 @@ const updatePostCategory = async (): void => {
         };
         toast.success("Updated successfully");
         routeSlug.value = formData.value.slug;
-    }catch (error) {
+    } catch (error) {
         validationErrors.value = error.response.data.errors;
-    }finally {
+    } finally {
         submitting.value = false;
     }
 };
@@ -191,8 +198,8 @@ const fetchSeo = async (): void => {
     try {
         const response = await getSeoData();
         seoData.value = response.data.data;
-    }catch (error) {
-        console.log(error.message)
+    } catch (error) {
+        console.log(error.message);
     }
 };
 
@@ -205,7 +212,7 @@ const removeImageFromGallery = async (id): void => {
             });
             originalImageId.value = "";
             toast.success("Deleted successfully");
-        }catch (e) {
+        } catch (e) {
             toast.error("Unable to delete image");
         }
         removeSelectedImage();
@@ -222,7 +229,7 @@ function closeModal2() {
     ErrorModal.value = false;
 }
 
-function selectThisImage(image, socialType:string = null) {
+function selectThisImage(image, socialType: string = null) {
     seoSocialType.value = socialType;
 
     if (seoSocialType.value) {
@@ -255,11 +262,11 @@ const updateSlug = (slug) => {
     formData.value.slug = generateSlug(slug);
 };
 const previewUrl = computed(() => {
-  if(formData.value.parent_slug){
-    return `${authStore.user.agency_domain}/${seoData.value.post_category ?? ''}/${formData.value.parent_slug}/${formData.value.slug}/`;
-  }else{
-    return `${authStore.user.agency_domain}/${seoData.value.post_category ?? ''}/${formData.value.slug}/`;
-  }
+    if (formData.value.parent_slug) {
+        return `${authStore.user.agency_domain}/${seoData.value.post_category ?? ""}/${formData.value.parent_slug}/${formData.value.slug}/`;
+    } else {
+        return `${authStore.user.agency_domain}/${seoData.value.post_category ?? ""}/${formData.value.slug}/`;
+    }
 });
 </script>
 
@@ -268,7 +275,11 @@ const previewUrl = computed(() => {
         <Header />
         <main class="">
             <AsideMenu />
-            <select-file ref="categoryImage" title="Featured Image" @file-selected="selectThisImage"/>
+            <select-file
+                ref="categoryImage"
+                title="Featured Image"
+                @file-selected="selectThisImage"
+            />
             <section class="pl-[282px]">
                 <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <div class="">
@@ -282,40 +293,44 @@ const previewUrl = computed(() => {
                                     class="flex items-center justify-between gap-4"
                                 >
                                     <div class="flex items-center">
-                                      <router-link
-                                        :to="{ name: 'post-category' }"
-                                        class="hover:text-primary-100 border-r border-base-30 mr-4 pr-6"
-                                      >
-                                        <ArrowLeftSvg />
-                                      </router-link>
-                                      <h2
-                                        class="text-3xl openInput CategoryTitle"
-                                        placeholder="Add title"
-                                        contenteditable="true"
-                                        @input="CategoryTitle($event.target.innerText)"
-                                        autofocus
-                                      >
-                                        {{ formData.title }}
-                                      </h2>
+                                        <router-link
+                                            :to="{ name: 'post-category' }"
+                                            class="hover:text-primary-100 border-r border-base-30 mr-4 pr-6"
+                                        >
+                                            <ArrowLeftSvg />
+                                        </router-link>
+                                        <h2
+                                            class="text-3xl openInput CategoryTitle"
+                                            placeholder="Add title"
+                                            contenteditable="true"
+                                            @input="
+                                                CategoryTitle(
+                                                    $event.target.innerText,
+                                                )
+                                            "
+                                            autofocus
+                                        >
+                                            {{ formData.title }}
+                                        </h2>
                                     </div>
                                     <div class="flex items-center gap-4">
-                                       <a
-                                          :href="previewUrl"
-                                          class="inline-block text-base-100 hover:text-primary-100 ml-1.5 cursor-pointer"
-                                          target="_blank"
-                                      >
-                                          <PreviewSvg />
-                                      </a>
-                                      <button
-                                          class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
-                                          @click.prevent="toggleSeoModal"
-                                      >
-                                          <span>
-                                              <RankSvg />
-                                          </span>
-                                          SEO
-                                      </button>
-                                  </div>
+                                        <a
+                                            :href="previewUrl"
+                                            class="inline-block text-base-100 hover:text-primary-100 ml-1.5 cursor-pointer"
+                                            target="_blank"
+                                        >
+                                            <PreviewSvg />
+                                        </a>
+                                        <button
+                                            class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
+                                            @click.prevent="toggleSeoModal"
+                                        >
+                                            <span>
+                                                <RankSvg />
+                                            </span>
+                                            SEO
+                                        </button>
+                                    </div>
                                 </div>
                                 <ValidationError
                                     :errors="validationErrors.title"
@@ -358,27 +373,48 @@ const previewUrl = computed(() => {
                                         </div>
                                     </div>
 
-                                    <div class="flex flex-col tablet-md:flex-row gap-4">
-                                        <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                            <label class="text-sm font-semibold text-base-100" for="email_address">
+                                    <div
+                                        class="flex flex-col tablet-md:flex-row gap-4"
+                                    >
+                                        <div
+                                            class="basis-[248px] inline-flex items-center gap-1.5"
+                                        >
+                                            <label
+                                                class="text-sm font-semibold text-base-100"
+                                                for="email_address"
+                                            >
                                                 Select Parent
                                             </label>
                                         </div>
                                         <div class="flex-1">
                                             <v-select
-                                                :disabled="formData.children.length"
+                                                :disabled="
+                                                    formData.children.length
+                                                "
                                                 v-model="formData.parent_id"
                                                 :options="parentCategories"
                                                 class="w-full text-sm"
                                                 clearable
                                                 selectOnTab
-                                                :placeholder="formData.children.length ? 'Parent Category' : 'Select Parent Destination'"
-                                                :reduce="parent_category => parent_category.id">
+                                                :placeholder="
+                                                    formData.children.length
+                                                        ? 'Parent Category'
+                                                        : 'Select Parent Destination'
+                                                "
+                                                :reduce="
+                                                    (parent_category) =>
+                                                        parent_category.id
+                                                "
+                                            >
                                                 <template v-slot:no-options>
                                                     <span></span>
                                                 </template>
                                             </v-select>
-                                            <ValidationError :errors="validationErrors.parent_id" />
+                                            <ValidationError
+                                                :errors="
+                                                    validationErrors.parent_id
+                                                "
+                                            />
                                         </div>
                                     </div>
 
@@ -393,19 +429,30 @@ const previewUrl = computed(() => {
                                                 Description
                                             </label>
                                         </div>
-                                        <div class="border-t border-base-20 mt-4 pt-6">
-                                          <Editor
-                                            :note="formData.description"
-                                            @save-note="saveNote"
-                                          />
+                                        <div
+                                            class="border-t border-base-20 mt-4 pt-6"
+                                        >
+                                            <Editor
+                                                :note="formData.description"
+                                                @save-note="saveNote"
+                                            />
                                         </div>
                                     </div>
 
-                                    <div class="border-b border-base-20 my-8"></div>
+                                    <div
+                                        class="border-b border-base-20 my-8"
+                                    ></div>
 
                                     <div class="flex gap-4">
-                                        <Button class="py-2.5 px-6 inline-flex" type="submit" @click="isPostCategoryDraft = false">
-                                            <spinner-svg1 v-if="submitting" class="mt-0.5 mr-1"/>Update
+                                        <Button
+                                            class="py-2.5 px-6 inline-flex"
+                                            type="submit"
+                                            @click="isPostCategoryDraft = false"
+                                        >
+                                            <spinner-svg1
+                                                v-if="submitting"
+                                                class="mt-0.5 mr-1"
+                                            />Update
                                         </Button>
                                     </div>
                                 </div>
@@ -427,20 +474,29 @@ const previewUrl = computed(() => {
                                                 <ToolTip
                                                     class="max-w-[200px!important]"
                                                     :centerMode="true"
-                                                >Recommended image size
-                                                1920px x 350px</ToolTip
+                                                    >Recommended image size
+                                                    1920px x 350px</ToolTip
                                                 >
                                             </span>
                                         </div>
                                         <div class="mt-1" v-if="!selectedImage">
                                             <div
                                                 class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
-                                                @click.prevent="$refs.categoryImage.openDialog()">
-                                                <span class="inline-block text-center text-primary-100">
+                                                @click.prevent="
+                                                    $refs.categoryImage.openDialog()
+                                                "
+                                            >
+                                                <span
+                                                    class="inline-block text-center text-primary-100"
+                                                >
                                                     <UploadSvg />
                                                 </span>
                                                 <p class="text-sm">
-                                                    <span class="font-semibold text-primary-100">Open Image Gallery</span>
+                                                    <span
+                                                        class="font-semibold text-primary-100"
+                                                        >Open Image
+                                                        Gallery</span
+                                                    >
                                                 </p>
                                             </div>
                                         </div>
@@ -459,7 +515,12 @@ const previewUrl = computed(() => {
                                                 class="mt-4 flex items-center justify-center gap-4"
                                                 v-if="selectedImage"
                                             >
-                                                <Button class="py-2.5 px-6" @click.prevent="$refs.categoryImage.openDialog()">
+                                                <Button
+                                                    class="py-2.5 px-6"
+                                                    @click.prevent="
+                                                        $refs.categoryImage.openDialog()
+                                                    "
+                                                >
                                                     Replace
                                                 </Button>
 
@@ -493,7 +554,10 @@ const previewUrl = computed(() => {
                         page-type="post_category"
                         style="z-index: 9999"
                         @closeModal="closeSeoModal"
-                        @openSeoGallery="(socialType) => $refs.categoryImage.openDialog(socialType)"
+                        @openSeoGallery="
+                            (socialType) =>
+                                $refs.categoryImage.openDialog(socialType)
+                        "
                         @selectSeoImage="selectThisImage"
                     />
                 </div>

@@ -80,14 +80,14 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('check-username', [AuthController::class, 'checkUsername']);
         Route::post('check-subdomain', [AuthController::class, 'checkSubdomain']);
         Route::post('update-profile', [AuthController::class, 'updateProfile']);
-        Route::get('get-agency-profile', [AuthController::class, 'getAgencyProfile']);
-        Route::post('update-agency-profile', [AuthController::class, 'updateAgencyProfile']);
+        Route::get('get-agency-profile', [AuthController::class, 'getAgencyProfile'])->middleware('can:admin_access');
+        Route::post('update-agency-profile', [AuthController::class, 'updateAgencyProfile'])->middleware('can:admin_access');
         Route::post('delete-agency-account', [AuthController::class, 'deleteAccount']);
-        Route::post('add-user', [AuthController::class, 'storeAgencyUser']);
-        Route::get('list-users', [AuthController::class, 'listAgencyUsers']);
+        Route::post('add-user', [AuthController::class, 'storeAgencyUser'])->middleware('can:admin_access');
+        Route::get('list-users', [AuthController::class, 'listAgencyUsers'])->middleware('can:admin_access');
         Route::get('get-user-by-id/{userId}', [AuthController::class, 'getUserById']);
-        Route::post('delete-agency-user', [AuthController::class, 'deleteAgencyUser']);
-        Route::post('agency-usages', [AuthController::class, 'AgencyUsages']);
+        Route::post('delete-agency-user', [AuthController::class, 'deleteAgencyUser'])->middleware('can:admin_access');
+        Route::post('agency-usages', [AuthController::class, 'AgencyUsages'])->middleware('can:admin_access');
     });
 
     Route::prefix('travel')->group(function () {

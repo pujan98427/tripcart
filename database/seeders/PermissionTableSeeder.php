@@ -4,6 +4,7 @@ namespace Database\Seeders;
 
 use Illuminate\Database\Console\Seeds\WithoutModelEvents;
 use Illuminate\Database\Seeder;
+use Illuminate\Support\Facades\DB;
 use Spatie\Permission\Models\Permission;
 
 class PermissionTableSeeder extends Seeder
@@ -13,8 +14,12 @@ class PermissionTableSeeder extends Seeder
      */
     public function run(): void
     {
-        Permission::create(['name' => 'manage_tours']);
-        Permission::create(['name' => 'manage_posts']);
-        Permission::create(['name' => 'manage_pages']);
+        /**
+         * Truncate the permissions table.
+         */
+        Permission::firstOrCreate(['name' => 'manage_tours', 'guard_name' => 'web']);
+        Permission::firstOrCreate(['name' => 'manage_posts', 'guard_name' => 'web']);
+        Permission::firstOrCreate(['name' => 'manage_pages', 'guard_name' => 'web']);
+        Permission::firstOrCreate(['name' => 'admin_access', 'guard_name' => 'web']);
     }
 }

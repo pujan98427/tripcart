@@ -134,7 +134,8 @@ export type PasswordUpdate = {
 export type UserAccess = {
     manage_posts: boolean,
     manage_pages: boolean,
-    manage_tours: boolean
+    manage_tours: boolean,
+    admin_access: boolean,
 }
 
 export type ListRequestPayload = {
