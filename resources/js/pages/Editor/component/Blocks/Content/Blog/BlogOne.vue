@@ -240,6 +240,7 @@ const getPostsData = async () => {
                         />
                         </figure>
                         <div class="px-6">
+                            
                             <div class=" inline-flex items-center gap-6" v-if="postsData[0].post_categories.length>0">
                                 <div class="flex items-center flex-wrap gap-2 category-list">
                                     <a href="" class="rounded-[30px] text-tc_xs px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"

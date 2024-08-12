@@ -105,7 +105,7 @@
                                 </div>
                             </div>
                             @endif
-                            <h2 class="text-tc_lg  blog-title {{$post->postCategories->count() > 0 ??'mt-3'}}">
+                            <h2 class="text-tc_lg  blog-title {{$post->postCategories->count() > 0 ?'mt-3':''}}">
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug]) }}/"   aria-label="link"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
