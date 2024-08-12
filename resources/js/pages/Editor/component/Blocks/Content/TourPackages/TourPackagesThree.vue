@@ -184,19 +184,19 @@ function showMoreDestinations(index) {
                 {{ props.layout_settings[1].value }}
             </p>
             <div
-                class="container-1320 mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-x-[22px] sm:gap-y-16 mt-8 sm:mt-14"
+                class="container-1320 mx-auto flex flex-wrap justify-center gap-5 sm:gap-x-[22px] sm:gap-y-16 mt-8 sm:mt-14"
             >
                 <template v-if="showDummyData">
                     <div
                         v-for="item in (props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value?props.layout_settings[2].value:6)"
-                        class="bg-white border border-base-30 rounded-3xl transition-all ease-in-out"
+                        class="bg-white border sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full border-base-30 rounded-3xl transition-all ease-in-out"
                     >
                         <figure class="relative rounded-3xl z-[2]">
                             <div class="relative overflow-hidden">
                                 <img  
                                     src="/images/blocks/blog/blog-5.jpg"
                                     alt="tour fallback-image"
-                                    class="rounded-t-3xl"
+                                    class="rounded-t-3xl aspect-[4/3] "
                                 />
                             </div>
                             <span
@@ -319,18 +319,18 @@ function showMoreDestinations(index) {
                 <template v-else>
                     <div
                         v-for="(trip,index) in tripsData" :key="index"
-                        class="bg-white border border-base-30 rounded-3xl transition-all ease-in-out"
+                        class="bg-white border sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full border-base-30 rounded-3xl transition-all ease-in-out"
                     >
                         <figure class="relative rounded-3xl z-[2] tour-thumbnail">
                             <div class="relative overflow-hidden">
                                 <img
                                 :src="trip.default_image"
-                                class="rounded-t-2xl aspect-video object-cover" alt="" srcset=""
+                                class="rounded-t-2xl aspect-[4/3]  object-cover" alt="" srcset=""
                                 v-if="trip.default_image">
                                 <img   v-else
                                     src="/images/blocks/blog/blog-5.jpg"
                                     alt="tour fallback-image"
-                                    class="rounded-t-2xl "
+                                    class="rounded-t-2xl aspect-[4/3] "
                                 />
                                 <div
                                 class="absolute rotate-45 right-[-3px] bottom-[23px] bg-transparent w-[90px] h-[71px] rounded-full shadow-[27px_0px_0px_-10px_#fff] fallback-img"

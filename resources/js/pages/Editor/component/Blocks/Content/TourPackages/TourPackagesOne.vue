@@ -232,8 +232,9 @@ function showMoreDestinations(index) {
         <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
             {{ props.layout_settings[1].value }}
         </p>
+        <!-- grid sm:grid-cols-2 lg:grid-cols-3 -->
         <div
-            class="container-1320 mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-[22px] mt-8 sm:mt-14"
+            class="container-1320 mx-auto  flex flex-wrap justify-center gap-5 sm:gap-[22px] mt-8 sm:mt-14"
         >
             <template v-if="showDummyData">
                 <div
@@ -243,12 +244,13 @@ function showMoreDestinations(index) {
                         ? props.layout_settings[2].value
                         : 6"
                     :key="item"
+                    class="sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full"
                 >
                     <figure>
                         <img  
                             src="/images/blocks/blog/blog-2.jpg"
                             alt="tour fallback image"
-                            class="rounded-t-lg "
+                            class="rounded-t-2xl aspect-[4/3] "
                                    
                         />
                         <div
@@ -388,18 +390,18 @@ function showMoreDestinations(index) {
                 </div>
             </template>
             <template v-else>
-                <div v-for="(trip, index) in tripsData" :key="index">
+                <div v-for="(trip, index) in tripsData" :key="index"  class="sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full">
                     <figure class="relative tour-thumbnail">
                         <img
                             :src="trip.default_image"
-                            class="rounded-t-2xl aspect-video object-cover"
+                            class="rounded-t-2xl aspect-[4/3]  object-cover"
                             alt=""
                             v-if="trip.default_image"
                         />
                         <img  v-else
                             src="/images/blocks/blog/blog-2.jpg"
                             alt="tour fallback image"
-                            class="rounded-t-lg "
+                            class="rounded-t-2xl aspect-[4/3] "
                         />
                         <div
                             class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2    before:-top-0.5 before:right-[5px]  before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-[5px]  after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:border-[var(--batchBackgroundColor)] before:border-[var(--batchBackgroundColor)] after:[filter:brightness(0.8)] before:[filter:brightness(0.8)] tour-badge"

@@ -26,18 +26,18 @@
             </p>
         @endif
         <div
-            class="container-1320 mx-auto grid sm:grid-cols-2 md:grid-cols-3 gap-5 sm:gap-x-[22px] smd:gap-y-16 mt-8 sm:mt-14"
+            class="container-1320 mx-auto flex flex-wrap justify-center gap-5 sm:gap-x-[22px] smd:gap-y-16 mt-8 sm:mt-14"
         >
         @foreach ($trips as $trip)
             <div
-                class="bg-white border border-base-30 rounded-3xl transition-all ease-in-out">
+                class="bg-white border border-base-30 rounded-3xl transition-all ease-in-out sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]">
                 <figure class="relative rounded-3xl z-[2] tour-thumbnail">
                     <div class="relative overflow-hidden">
                         @if ($trip->defaultImage)
                         <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}" aria-label="link">
                             <img
                             src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $trip->user_id) . DIRECTORY_SEPARATOR . $trip->defaultImage->image->image) }}"
-                            class="rounded-t-2xl aspect-video object-cover" alt="" srcset="">
+                            class="rounded-t-2xl aspect-[4/3] object-cover" alt="" srcset="">
                         </a>
                             @else
                             <img  

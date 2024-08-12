@@ -217,7 +217,7 @@ function showMoreDestinations(index) {
                     {{ props.layout_settings[1].value }}
                 </p>
                 <div
-                    class="container-1320 mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-[22px] mt-8 sm:mt-14"
+                    class="container-1320 mx-auto flex flex-wrap justify-center  gap-5 sm:gap-[22px] mt-8 sm:mt-14"
                 >
                     <template v-if="showDummyData">
                         <div
@@ -226,13 +226,13 @@ function showMoreDestinations(index) {
                             props.layout_settings[2].value
                                 ? props.layout_settings[2].value
                                 : 6"
-                            class="bg-white shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out"
+                            class="bg-white shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full"
                         >
                             <figure class="relative">
                                 <img 
                                     src="/images/blocks/blog/blog-1.jpg"
                                     alt="tour fallback image"
-                                    class="rounded-t-lg "
+                                    class="rounded-t-2xl aspect-[4/3]  object-cover"
                                    
                                 />
                                 <div
@@ -373,12 +373,12 @@ function showMoreDestinations(index) {
                         <div
                             v-for="(trip, index) in tripsData"
                             :key="index"
-                            class="bg-white shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out"
+                            class="bg-white shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full"
                         >
                             <figure class="relative tour-thumbnail">
                                 <img
                                     alt=""
-                                    class="rounded-t-2xl aspect-video object-cover"
+                                    class="rounded-t-2xl aspect-[4/3]  object-cover"
                                     :src="trip.default_image"
                                     srcset=""
                                     v-if="trip.default_image"
@@ -386,7 +386,7 @@ function showMoreDestinations(index) {
                                 <img  v-else
                                     src="/images/blocks/blog/blog-1.jpg"
                                     alt="tour fallback image"
-                                    class="rounded-t-lg "
+                                    class="rounded-t-2xl aspect-[4/3]  object-cover "
                                    
                                 />
                                 <div

@@ -31,10 +31,10 @@
                 </p>
             @endif
                 <div
-                    class="container-1320 mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-[22px] mt-8 sm:mt-14"
+                    class="container-1320 mx-auto flex flex-wrap justify-center gap-5 sm:gap-[22px] mt-8 sm:mt-14"
                 >
                 @foreach($trips as $trip)
-                    <div class="bg-[rgba(var(--white-color),1)] shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out">
+                    <div class="bg-[rgba(var(--white-color),1)] sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full shadow-[0px_0px_0px_0px)_rgba(0,_0,_0,_0)] hover:shadow-16 rounded-2xl transition-all ease-in-out">
                         <figure class="relative aspect-[4/3] tour-thumbnail">
                             <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}" class="block " aria-label="link">
                             @if ($trip->defaultImage)

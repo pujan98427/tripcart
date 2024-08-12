@@ -26,11 +26,11 @@
             </p>
         @endif
         <div
-            class="container-1320 mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-14 sm:gap-x-[22px] sm:gap-y-16  mt-14"
+            class="container-1320 mx-auto flex flex-wrap justify-center gap-14 sm:gap-x-[22px] sm:gap-y-16  mt-14"
         >
             @foreach ($trips as $trip)
                 <div
-                    class="bg-white border border-base-30  rounded-2xl transition-all ease-in-out">
+                    class="bg-white border border-base-30  rounded-2xl transition-all ease-in-out sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]">
                     <figure class="relative mx-4 rounded-2xl -mt-6 tour-thumbnail before:contents-[''] before:absolute before:rounded-2xl before:top-0 before:left-0 before:right-0 before:bottom-0 before:bg-[linear-gradient(180deg,_rgba(0,_0,_0,_0.00)_69.43%,_rgba(0,_0,_0,_0.80)_100%)]">
                         @if ($trip->defaultImage)
                         <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}" aria-label="link">
