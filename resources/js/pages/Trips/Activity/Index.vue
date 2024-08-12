@@ -370,7 +370,6 @@ const saveNote = (note) => {
                             </Button>
                         </div>
                     </div>
-                    <transition name="slide-up" appear>
                         <div class="" v-if="loading">
                             <TableLoader />
                         </div>
@@ -646,7 +645,7 @@ const saveNote = (note) => {
                                 @buttonClicked="paginationData"
                             ></Pagination>
                         </template>
-                    </transition>
+                    
                 </div>
                 <PageSeoSetting
                     v-if="activitySeo && accountStore.companyProfile.id"
