@@ -415,7 +415,7 @@
                                             width="526"
                                             height="150"
                                             class=""
-                                            src="https://travel-saas.codewingsaas.com/images/TravelSassLogoPng.png"
+                                            src="{{ asset('images/TravelSassLogoPng.png') }}"
                                             alt="Tripcart logo"
                                         />
                                     @endif
