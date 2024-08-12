@@ -132,7 +132,8 @@ onMounted(async () => {
                 >
                     Back
                 </Button>
-                <Button :loading="submitting"
+                <Button
+                    :loading="submitting"
                     button-type="submit"
                     classes="py-[11px] px-6 flex items-center  !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
                 >

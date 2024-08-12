@@ -9,6 +9,7 @@ import AccountSettingSvg from "@/svgs/AccountSettingSvg.vue";
 import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 import { useAccountStore } from "@/store/account.store";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
+import useAuthHelper from "@/composables/useAuthHelper";
 
 const accountStore = useAccountStore();
 const router = useRouter();
@@ -93,8 +94,9 @@ const initializeMenuItems = async () => {
         return true;
     });
 };
-
+const authHelper = useAuthHelper();
 onMounted(() => {
+    authHelper.redirectIfAuthenticated();
     initData();
     initializeMenuItems();
 });
