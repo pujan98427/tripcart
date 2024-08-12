@@ -14,7 +14,7 @@
     <div class="  [background:linear-gradient(0deg,rgba(10,180,81,0.50)0%,_rgba(10,180,81,0.50)100%),#000]">
         <div class="flex justify-center items-center h-screen overflow-auto">
             <div class=" max-w-[610px] w-full bg-white py-10 px-6  md:px-10 rounded-lg my-10 mx-4">
-                <div class="mb-4 " v-once>
+                <div class="mb-4 ">
                     <h1 class="inline-flex text-tc_4xl">
                         <a href="props.location" class="inline-block">
                             <img width="246" height="56" class="mx-auto w-full" src="/images/tripCartLogoMain.svg"
