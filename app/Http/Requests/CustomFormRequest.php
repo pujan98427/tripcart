@@ -24,19 +24,21 @@ class CustomFormRequest extends FormRequest
     {
         return [
             'title'               => ['required', 'string', 'max:255'],
-            'slug'                => ['required', 'string', 'max:255', Rule::unique("custom_forms")->ignore($this->slug, 'slug')],
+            'slug'                => [
+                'required', 'string', 'max:255', Rule::unique("custom_forms")->ignore($this->slug, 'slug')
+            ],
             'is_active'           => ['required'],
             'form_fields'         => ['required'],
             'form_fields.*.label' => ['required', 'string', 'max:255'],
             'form_settings'       => ['required'],
-            'form_settings.*'       => ['required', 'string'],
+            'form_settings.*'     => ['required', 'string'],
         ];
     }
 
     public function attributes(): array
     {
         return [
-            'slug' => 'link',
+            'slug'                => 'link',
             'is_active'           => 'status',
             'form_fields.*.label' => 'label',
         ];
@@ -45,14 +47,14 @@ class CustomFormRequest extends FormRequest
     public function messages(): array
     {
         return [
-            'form_settings.admin_notification_subject.required' => 'Admin Notification Subject is required',
+            'form_settings.admin_notification_subject.required'    => 'Admin Notification Subject is required',
             'form_settings.admin_notification_to_address.required' => 'Admin Notification To Address is required',
-            'form_settings.confirmation_message.required' => 'Confirmation Message is required',
-            'form_settings.email_message.required' => 'Email Message is required',
-            'form_settings.email_subject.required' => 'Email Subject is required',
-            'form_settings.from_address.required' => 'From Address is required',
-            'form_settings.from_name.required' => 'From Name is required',
-            'form_settings.reply_to.required' => 'Reply To is required',
+            'form_settings.confirmation_message.required'          => 'Confirmation Message is required',
+            'form_settings.email_message.required'                 => 'Email Message is required',
+            'form_settings.email_subject.required'                 => 'Email Subject is required',
+            'form_settings.from_address.required'                  => 'From Address is required',
+            'form_settings.from_name.required'                     => 'From Name is required',
+            'form_settings.reply_to.required'                      => 'Reply To is required',
         ];
     }
 }
