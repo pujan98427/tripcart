@@ -30,14 +30,12 @@ class ProcessTripPriceCategoryJob implements ShouldQueue
     {
         $categories = ['Adult', 'Child'];
         foreach ($categories as $category) {
-            TripPriceCategory::create([
+            TripPriceCategory::updateOrCreate(['agency_id' => $this->agencyId, 'slug' => strtolower($category)],[
                 'user_id'             => $this->id,
-                'agency_id'           => $this->agencyId,
                 'label'               => $category,
-                'slug'                => strtolower($category),
                 'is_default'          => $category === 'Adult',
                 'is_system_populated' => 1,
-                'status'              => $category === 'Adult' ? 1 : 0, // Only setting status of 'adult' category to active in default
+                'status'              => $category === 'Adult' ? 1 : 0,
             ]);
         }
     }

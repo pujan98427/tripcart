@@ -44,12 +44,10 @@ class PriceCategoryController extends Controller
 
         $agency = userAgency();
         
-        TripPriceCategory::create([
-            'user_id' => auth()->id(),
-            'agency_id' => $agency->id,
+        TripPriceCategory::updateOrCreate(['agency_id' => $agency->id, 'slug' => Str::slugify(TripPriceCategory::class, $request->name)],[
+            'user_id' => auth()->id(),            
             'label' => $request->name,
             'localized' => $request->name,
-            'slug' => Str::slugify(TripPriceCategory::class, $request->name),
             'is_default' => 0,
             'is_system_populated' => 0,
             'status' => 1

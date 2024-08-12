@@ -46,7 +46,7 @@ class InitialResourceCreatorService
                 'is_active' => 1
             ],
         ];
-        array_walk($globalDestinations, fn ($destination) => $user->destinations()->create($destination));
+        array_walk($globalDestinations, fn ($destination) => $user->destinations()->updateOrCreate(['agency_id' => $agency->id, 'slug' => $destination['slug']], $destination));
         return;
     }
     /*
@@ -70,14 +70,15 @@ class InitialResourceCreatorService
                 'is_active' => 1
             ],
         ];
-        array_walk($globalActivities, fn ($activity) => $user->activities()->create($activity));
+        array_walk($globalActivities, fn ($activity) => $user->activities()->updateOrCreate(['agency_id' => $agency->id,'slug' => $activity['slug']],$activity));
         return;
     }
 
     public static function createSeo($user, $agency): void
     {
-        $user->seo()->create([
-            'agency_id'              => $agency->id,
+        $user->seo()->updateOrCreate([
+            'agency_id'              => $agency->id
+        ],[
             'trip'                   => 'tour',
             'destination'            => 'destinations',
             'activity'               => 'activities',
@@ -98,7 +99,10 @@ class InitialResourceCreatorService
     {
         $globalInfos = TripInfo::get();
         foreach ($globalInfos as $info) {
-            $user->custom_trip_infos()->create([
+            $user->custom_trip_infos()->updateOrCreate([
+                'agency_id' => $agency->id,
+                'slug'      => Str::slug($info->name)
+            ],[
                 'name'      => $info->name,
                 'slug'      => Str::slug($info->name),
                 'order'     => $info->order,
@@ -134,7 +138,7 @@ class InitialResourceCreatorService
                 'description' => "Physical training before the tour should begin no later than 2 months before, as you will have a height of 3,000 meters above sea level and more. Hiking is from 6 km daily with an average pace that can be maintained for hours. It is important to have physical fitness & endurance. You will also need the right gear and clothes according to the weather."
             ],
         ];
-        array_walk($globalDifficultyLevels, fn ($difficulty) => $user->difficulty_levels()->create($difficulty));
+        array_walk($globalDifficultyLevels, fn ($difficulty) => $user->difficulty_levels()->updateOrCreate(['agency_id' => $agency->id, 'slug' => $difficulty['slug']], $difficulty));
         return;
     }
 
@@ -240,13 +244,16 @@ class InitialResourceCreatorService
                 'is_default'       => false,
             ],
         ];
-        array_walk($globalEmailTemplates, fn ($email_template) => $user->emailSequenceEmails()->create($email_template));
+        array_walk($globalEmailTemplates, fn ($email_template) => $user->emailSequenceEmails()->updateOrCreate(['agency_id' => $agency->id,'type' => $email_template['type'], 'name' => $email_template['name']], $email_template));
         return;
     }
 
     public static function createTermsConditionPage($agency)
     {
-        BlogPage::create([
+        BlogPage::updateOrCreate([
+            "agency_id" => $agency->id,
+            "slug" => "terms-and-conditions"
+        ],[
             "title" => "Terms & conditions",
             "slug" => "terms-and-conditions",
             "status" => true,
