@@ -264,7 +264,7 @@ const saveNote = (note) => {
                     <form v-if="loaded" @submit.prevent="getFormName">
                         <div>
                             <div
-                                class="flex items-center justify-between gap-4"
+                                class="flex items-center justify-between "
                             >
                                 <router-link
                                   :to="{ name: 'activity-listing' }"

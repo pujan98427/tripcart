@@ -180,7 +180,7 @@ const requireSeo = ref(false);
                         <form @submit.prevent="createPostCategory">
                             <div>
                                 <div
-                                    class="flex items-center justify-between gap-4"
+                                    class="flex items-center justify-between "
                                 >
                                     <router-link
                                       :to="{ name: 'post-category' }"

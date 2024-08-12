@@ -49,7 +49,7 @@
                         </div>
                     </figure>
                     <div class="pt-6 px-6">
-                        <h2 class="text-tc_2xl">
+                        <h2 class="text-tc_4xl">
                             <a
                                 href="{{ route("page.show", ["slug" => $posts->first()->slug]) }}/"   aria-label="link"
                                 class="hover:text-[rgb(var(--primary-color-100))]"
@@ -57,9 +57,11 @@
                                 {{ $posts->first()->title }}
                             </a>
                         </h2>
+                        @if($posts->first()->short_description)
                         <p class="mt-2  ">
                             {{ $posts->first()->short_description }}
                         </p>
+                        @endif
                     </div>
                 </div>
             </div>
@@ -89,6 +91,7 @@
                             </a>
                         </figure>
                         <div class="px-6 flex-1">
+                            @if( $post->postCategories->count() > 0)
                             <div class="inline-flex items-center gap-6">
                                 <div class="flex items-center flex-wrap gap-2 category-list">
                                     @foreach ($post->postCategories as $category)
@@ -101,7 +104,8 @@
                                     @endforeach
                                 </div>
                             </div>
-                            <h2 class="text-tc_lg mt-3 blog-title">
+                            @endif
+                            <h2 class="text-tc_lg  blog-title {{$post->postCategories->count() > 0 ?'mt-3':''}}">
                                 <a
                                     href="{{ route("page.show", ["slug" => $post->slug]) }}/"   aria-label="link"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
