@@ -241,14 +241,14 @@ const getPostsData = async () => {
                         </figure>
                         <div class="px-6">
                             
-                            <div class=" inline-flex items-center gap-6" v-if="postsData[0].post_categories.length>0">
+                            <div class=" inline-flex items-center gap-6" v-if="post.post_categories.length>0">
                                 <div class="flex items-center flex-wrap gap-2 category-list">
                                     <a href="" class="rounded-[30px] text-tc_xs px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
-                                    v-for="(category,category_index) in postsData[0].post_categories" :key="category_index"
+                                    v-for="(category,category_index) in post.post_categories" :key="category_index"
                                     >{{ category.title }}</a>
                                 </div>
                             </div>
-                            <h2 class="text-tc_lg " :class="postsData[0].post_categories.length>0 ?? 'mt-3'"><a href="" class="hover:text-[rgb(var(--primary-color-100))] blog-title">{{ post.title }}</a></h2>
+                            <h2 class="text-tc_lg " :class="post.post_categories.length>0 ? 'mt-3':''"><a href="" class="hover:text-[rgb(var(--primary-color-100))] blog-title">{{ post.title }}</a></h2>
                         </div>
                     </div>
                 </template>
