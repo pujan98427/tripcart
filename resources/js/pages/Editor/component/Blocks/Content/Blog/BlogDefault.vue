@@ -153,9 +153,9 @@ const getPostsData = async () => {
     <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium text-[rgb(var(--base-color-60))] section-description max-w-[870px] mx-auto" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
         {{ props.layout_settings[1].value }}
     </p>
-    <div class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 md:gap-[22px] mt-8 md:mt-14">
+    <div class="container-1320 mx-auto flex flex-wrap justify-center gap-5 md:gap-[22px] mt-8 md:mt-14">
         <template v-if="showDummyData">
-            <div class=" "
+            <div class="sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] "
             v-for="(item,index) in 3" >
                 <figure>
                     
@@ -188,7 +188,7 @@ const getPostsData = async () => {
             </div>
         </template>
         <template v-else>
-            <div class=" "
+            <div class=" sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]"
             v-for="(post,index) in postsData" :key="index" >
                 <figure class="blog-thumbnail rounded-t-l overflow-hidden">
                     <img
