@@ -176,10 +176,10 @@ const getDestinationsData = async () => {
             {{ props.layout_settings[2].value }}
         </p>
         <div
-            class="container-1320 mx-auto grid md:grid-cols-2 lg:grid-cols-3 gap-5 auto-rows-auto content-start grid-row md:gap-[22px] mt-8 md:mt-14"
+            class="container-1320 mx-auto flex flex-wrap justify-center gap-5 auto-rows-auto content-start grid-row md:gap-[22px] mt-8 md:mt-14"
         >
             <template v-if="showDummyData">
-                <div v-for="(item,index) in 3" class="relative group overflow-hidden">
+                <div v-for="(item,index) in 3" class="relative group overflow-hidden sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]">
                     <figure class="rounded-lg aspect-[5/6] flex items-center justify-center dest-thumbnail">
                         <img
                             :src="`/images/blocks/destination/destination-0.jpg`"
@@ -230,7 +230,7 @@ const getDestinationsData = async () => {
                 <div
                     v-for="(destination, index) in destinationsData"
                     :key="index"
-                    class="relative group overflow-hidden"
+                    class="relative group overflow-hidden sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]"
                 >
                     <figure
                         class="rounded-lg  overflow-hidden flex items-center justify-center dest-thumbnail"
