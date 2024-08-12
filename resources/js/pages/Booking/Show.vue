@@ -339,10 +339,10 @@ function goBack(): void {
       <section class="overflow-hidden pl-[282px]">
         <div class="max-w-[1200px]  p-8 bg-white mx-auto">
           <div class="flex items-center justify-between gap-4">
-            <div class="flex gap-4 items-center">
+            <div class="flex items-center">
                 <router-link
                   :to="{ name: 'booking-report' }"
-                  class="hover:text-primary-100 border-r border-base-30 mr-4 pr-6"
+                  class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
                 >
                   <ArrowLeftSvg />
                 </router-link>
