@@ -249,7 +249,7 @@ function showMoreDestinations(index) {
                 {{ props.layout_settings[1].value }}
             </p>
             <div
-                class="container-1320 mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-14 sm:gap-x-[22px] sm:gap-y-16 mt-14"
+                class="container-1320 mx-auto flex flex-wrap justify-center  gap-14 sm:gap-x-[22px] sm:gap-y-16 mt-14"
             >
                 <template v-if="showDummyData">
                     <div
@@ -258,7 +258,7 @@ function showMoreDestinations(index) {
                         props.layout_settings[2].value
                             ? props.layout_settings[2].value
                             : 6"
-                        class="bg-white border border-base-30 rounded-2xl transition-all ease-in-out"
+                        class="bg-white border sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full border-base-30 rounded-2xl transition-all ease-in-out"
                     >
                         <figure
                             class="relative px-4 rounded-2xl -mt-6 before:contents-[''] before:absolute before:rounded-2xl before:top-0 before:left-0 before:right-0 before:bottom-0 before:bg-[linear-gradient(180deg,_rgba(0,_0,_0,_0.00)_69.43%,_rgba(0,_0,_0,_0.80)_100%)]"
@@ -266,7 +266,7 @@ function showMoreDestinations(index) {
                             <img
                                 src="/images/blocks/blog/blog-3.jpg"
                                 alt="tour fallback-image"
-                                class="rounded-2xl tour-thumbnail shadow-[0px_24px_16px_-16px_rgba(0,_0,_0,_0.32)]"
+                                class="rounded-2xl aspect-[4/3]  tour-thumbnail shadow-[0px_24px_16px_-16px_rgba(0,_0,_0,_0.32)]"
                             />
                             <!-- bg-[linear-gradient(30.59deg,_#E38415_20.8%,_#F59F18_84.66%)] -->
                             <div
@@ -416,7 +416,7 @@ function showMoreDestinations(index) {
                     <div
                         v-for="(trip, index) in tripsData"
                         :key="index"
-                        class="bg-white border border-base-30 rounded-2xl transition-all ease-in-out"
+                        class="bg-white border sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full border-base-30 rounded-2xl transition-all ease-in-out"
                     >
                         <figure
                             class="relative mx-4 rounded-2xl -mt-6 before:contents-[''] before:absolute before:rounded-2xl before:top-0 before:left-0 before:right-0 before:bottom-0 before:bg-[linear-gradient(180deg,_rgba(0,_0,_0,_0.00)_69.43%,_rgba(0,_0,_0,_0.80)_100%)]"
@@ -424,7 +424,7 @@ function showMoreDestinations(index) {
                             <img
                                 v-if="trip.default_image"
                                 :src="trip.default_image"
-                                class="rounded-2xl aspect-video object-cover tour-thumbnail shadow-[0px_24px_16px_-16px_rgba(0,_0,_0,_0.32)]"
+                                class="rounded-2xl aspect-[4/3]  object-cover tour-thumbnail shadow-[0px_24px_16px_-16px_rgba(0,_0,_0,_0.32)]"
                                 alt=""
                                 srcset=""
                             />
@@ -432,7 +432,7 @@ function showMoreDestinations(index) {
                                 v-else
                                 src="/images/blocks/blog/blog-3.jpg"
                                 alt="tour fallback-image"
-                                class="rounded-2xl tour-thumbnail shadow-[0px_24px_16px_-16px_rgba(0,_0,_0,_0.32)]"
+                                class="rounded-2xl aspect-[4/3]  tour-thumbnail shadow-[0px_24px_16px_-16px_rgba(0,_0,_0,_0.32)]"
                             />
                             <div class="absolute bottom-0 left-0 right-0 p-4">
                                 <span

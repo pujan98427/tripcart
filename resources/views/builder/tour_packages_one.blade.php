@@ -23,10 +23,10 @@
         </p>
     @endif
     <div
-        class="container-1320 mx-auto grid sm:grid-cols-2 lg:grid-cols-3 gap-5 sm:gap-[22px] mt-8 sm:mt-14"
+        class="container-1320 mx-auto flex flex-wrap justify-center gap-5 sm:gap-[22px] mt-8 sm:mt-14"
     >
         @foreach ($trips as $trip)
-            <div>
+            <div class="sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]">
                 <figure class="relative aspect-[4/3] tour-thumbnail">
                     <a href="{{ '/' . $seoTripSlug . '/' . $trip->slug }}"  aria-label="link">
                         @if ($trip->defaultImage)
