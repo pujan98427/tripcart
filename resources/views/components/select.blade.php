@@ -21,7 +21,7 @@
     x-on:focusin.window="! $refs.panel.contains($event.target) && close()" x-id="['dropdown-button']"
     class="relative w-full {{ $class }}">
     <button x-ref="button" x-on:click="toggle()" :aria-expanded="open.toString()" type="button"
-        class="flex items-center justify-between font-normal gap-2 bg-white py-2.5 w-full">
+        class="flex items-center justify-between font-normal gap-2 bg-white  w-full">
         <span x-html="selected"></span>
         <span class="inline-block text-base-50 rotate-180">
             <x-svgs.ChevronDownSvg />
@@ -32,7 +32,7 @@
         class="absolute [&>*:not(:last-child)]:border-b left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]">
         @foreach ($options as $option => $value)
             <li x-on:click="select('{{ $option }}', '{{ $value }}', '{{ $type }}')"
-                class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] text-tc_xs hover:bg-[rgba(var(--primary-color-100),0.1)]">
+                class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))]  hover:bg-[rgba(var(--primary-color-100),0.1)]">
                 {!! $option !!}
             </li>
         @endforeach
