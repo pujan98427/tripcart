@@ -266,8 +266,8 @@
 
                     <div x-ref="panel" x-show="open" x-transition.origin.top.left
                         x-on:click.outside="close($refs.button)" style="display: none"
-                        class="absolute [&>*:not(:last-child)]:border-b top-full left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]">
-                        <div class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] text-tc_xs">
+                        class="absolute top-full left-0 w-full rounded bg-white shadow-md z-[999]">
+                        <div class="cursor-pointer px-4 py-2.5 text-left">
                             <div class="filter-item" x-data="{ activePrice: true }">
                                 <div
                                     class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] filter-content">
@@ -275,8 +275,7 @@
                                         <div class="pr-[18px] pl-[7px]">
                                             <div class="budgetSlider" wire:ignore></div>
                                         </div>
-                                        <div
-                                            class="flex gap-1 items-center justify-between mt-4 text-tc_xs font-semibold">
+                                        <div class="flex gap-1 items-center justify-between mt-4 font-semibold">
                                             <span
                                                 class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
                                                 x-html="minPrice"></span>
@@ -291,50 +290,46 @@
                     </div>
                 </div>
 
-                <div
-                    class="relative pl-7 text-tc_sm search-item flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30">
+                <div class="relative pl-7 text-tc_sm search-item flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 border-base-30"
+                    x-data="durationComponent()" x-on:keydown.escape.prevent.stop="close($refs.button1)"
+                    x-on:focusin.window="! $refs.panel1.contains($event.target) && close()">
                     <span class="inline-block absolute top-1 left-0 text-base-50">
                         <x-svgs.ClockSvg />
                     </span>
-
-                    <div x-data="durationComponent()" x-on:keydown.escape.prevent.stop="close($refs.button)"
-                        x-on:focusin.window="! $refs.panel.contains($event.target) && close()" class="relative w-full">
-                        <button x-ref="button" x-on:click="toggle()" :aria-expanded="open.toString()" type="button"
-                            class="flex items-center justify-between font-normal gap-2 bg-white w-full">
-                            <span x-html="durationLable"></span>
-                            <span class="inline-block text-base-50 rotate-180">
-                                <x-svgs.ChevronDownSvg />
-                            </span>
-                        </button>
-                        <ul x-ref="panel" x-show="open" x-transition.origin.top.left
-                            x-on:click.outside="close($refs.button)" style="display: none"
-                            class="absolute [&>*:not(:last-child)]:border-b left-0 mt-2 list-none w-full rounded bg-white shadow-md z-[999]">
-                            <li
-                                class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))] text-tc_xs hover:bg-[rgba(var(--primary-color-100),0.1)]">
-                                <div class="filter-item" x-data="{ activePrice: true }">
-                                    <div
-                                        class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] filter-content">
-                                        <div class="mt-4">
-                                            <div class="pr-[18px] pl-[7px]">
-                                                <div class="durationSlider" wire:ignore></div>
-                                            </div>
-                                            <div
-                                                class="flex gap-1 items-center justify-between mt-4 text-tc_xxs font-semibold">
-                                                <span
-                                                    class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
-                                                    x-html="startDuration">
-                                                </span>
-                                                <span
-                                                    class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
-                                                    x-html="endDuration">
-                                                </span>
-                                            </div>
+                    <button x-ref="button1" x-on:click="toggle()" :aria-expanded="open.toString()" type="button"
+                        class="flex items-center justify-between font-normal gap-2 bg-white w-full">
+                        <span x-html="durationLable"></span>
+                        <span class="inline-block text-base-50 rotate-180">
+                            <x-svgs.ChevronDownSvg />
+                        </span>
+                    </button>
+                    <div x-ref="panel1" x-show="open" x-transition.origin.top.left
+                        x-on:click.outside="close($refs.button1)" style="display: none"
+                        class="absolute left-0  w-full rounded bg-white shadow-md z-[999]">
+                        <div class="cursor-pointer px-4 py-2.5 text-left border-[rgb(var(--base-color-30))]  ">
+                            <div class="filter-item" x-data="{ activePrice: true }">
+                                <div
+                                    class="transition-all duration-[350ms] ease-[cubic-bezier(0.5,0,0,1.25)] filter-content">
+                                    <div class="mt-4">
+                                        <div class="pr-[18px] pl-[7px]">
+                                            <div class="durationSlider" wire:ignore></div>
+                                        </div>
+                                        <div class="flex gap-1 items-center justify-between mt-4 font-semibold">
+                                            <span
+                                                class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
+                                                x-html="startDuration">
+                                            </span>
+                                            <span
+                                                class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
+                                                x-html="endDuration">
+                                            </span>
                                         </div>
                                     </div>
                                 </div>
-                            </li>
-                        </ul>
+                            </div>
+                        </div>
                     </div>
+
                 </div>
 
                 <div class="relative pl-7 search-item  flex-1 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-3 md:mr-3 text-tc_sm">
@@ -364,7 +359,6 @@
 
 <script src="{{ asset('noUiSlider/dist/nouislider.js') }}"></script>
 <script>
-    // let durationLable = 'Duration';
     let filterDestination = null;
     let filterActivity = null;
     let minPrice = null;
@@ -378,7 +372,7 @@
             open: false,
             budgetLable: 'Budget',
             minPrice: 0,
-            maxPrice: 2000,
+            maxPrice: 4000,
             toggle() {
                 this.open = !this.open;
                 if (this.open) {
@@ -396,12 +390,12 @@
                 const budgetSlider = this.$refs.panel.querySelector('.budgetSlider');
                 if (!budgetSlider.noUiSlider) {
                     noUiSlider.create(budgetSlider, {
-                        start: [0, 2000],
+                        start: [0, 4000],
                         step: 10,
                         connect: true,
                         range: {
                             min: 0,
-                            max: 2000,
+                            max: 4000,
                         },
 
                         format: {
@@ -426,16 +420,18 @@
         };
     }
 
+
+
     function durationComponent() {
         return {
             open: false,
             durationLable: 'Duration',
             startDuration: 0,
-            endDuration: 20,
+            endDuration: 15,
             toggle() {
                 this.open = !this.open;
                 if (this.open) {
-                    this.$refs.button.focus();
+                    this.$refs.button1.focus();
                     this.initSlider();
                 } else {
                     this.close();
@@ -446,15 +442,16 @@
                 if (focusAfter) focusAfter.focus();
             },
             initSlider() {
-                const durationSlider = document.querySelectorAll('.durationSlider');
-                durationSlider.forEach(function(durationSlider) {
+                const durationSlider = this.$refs.panel1.querySelector('.durationSlider');
+                if (!durationSlider.noUiSlider) {
+
                     noUiSlider.create(durationSlider, {
-                        start: [0, 10],
+                        start: [0, 15],
                         step: 1,
                         connect: true,
                         range: {
                             min: 0,
-                            max: 10,
+                            max: 15,
                         },
                         format: {
                             to: function(value) {
@@ -473,28 +470,9 @@
                         endDuration = values[1];
                         generateUrl();
                     });
-                });
+                }
             },
         };
-    }
-
-
-
-    function setBudget(values) {
-        budgetLable = 'Budget';
-        minPrice = values[0];
-        maxPrice = values[1];
-        generateUrl();
-    }
-
-    function setDuration(values) {
-        console.log({
-            values,
-        });
-        durationLable = 'Duration';
-        startDuration = values[0];
-        endDuration = values[1];
-        generateUrl();
     }
 
     document.addEventListener('DOMContentLoaded', function() {
