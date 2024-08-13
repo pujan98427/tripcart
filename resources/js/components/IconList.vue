@@ -6,10 +6,12 @@ import vSelect from 'vue-select';
 import 'vue-select/dist/vue-select.css';
 interface IconProp {
     icon?: string;
+    showText?: boolean;
 }
 
 const props = withDefaults(defineProps<IconProp>(), {
     icon: '',
+    showText: true,
 });
 const selectedIcon = ref(props.icon);
 defineEmits(['update:icon']);
@@ -30,7 +32,7 @@ defineEmits(['update:icon']);
         <template #selected-option="option">
             <div class="flex gap-2 items-center">
                 <i :class="`text-lg fas fa-${option.label}`"></i>
-                <span>{{option.label}}</span>
+                <span v-if="props.showText">{{option.label}}</span>
             </div>
         </template>
         <template #option="option" >
