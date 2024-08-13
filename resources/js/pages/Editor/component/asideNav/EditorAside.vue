@@ -1254,13 +1254,14 @@ function checkAndUpdateContact(formValue, formField) {
                                                                     }}</label
                                                                 >
                                                                 <IconList
-                                                                    class="six-cols"
+                                                                    class="six-cols text-sm"
                                                                     style="
                                                                         --vs-border-radius: 8px;
                                                                     "
                                                                     v-model="
                                                                         field.value
                                                                     "
+                                                                    :showText='false'
                                                                 />
                                                             </div>
                                                         </template>
