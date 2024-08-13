@@ -123,6 +123,7 @@ onMounted(async () => {
         emitEvent("enableLink");
         // await router.push({ name: "website-info" });
     }
+    await store.dispatchGetCurrentCountry();
 });
 </script>
 

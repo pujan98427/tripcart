@@ -101,7 +101,9 @@ class AgencyController extends Controller
             "bookingNumber" => "nullable|string",
             "otherCategory" => "nullable|string",
         ], [
-            'customDomain.url' => 'Website link should be a valid domain (https://example.com)'
+            'customDomain.url' => 'Website link should be a valid domain (https://example.com).',
+            'customDomain.unique' => 'This domain is already taken.',
+            'categories.required' => 'At least one industry is required.'
         ]);
 
         /*
@@ -134,6 +136,7 @@ class AgencyController extends Controller
             "state" => "nullable|string",
             "zip" => "nullable|string",
             "country" => "required",
+            "timezone_id" => "nullable|integer"
         ]);
 
         $agency = userAgency();
@@ -145,6 +148,15 @@ class AgencyController extends Controller
         $agency->country_id = $request->country;
         $agency->is_configured = true;
         $agency->save();
+
+        /**
+         * Save User's timezone
+         */
+        if ($request->timezone_id) {
+            $user = auth()->user();
+            $user->timezone_id = $request->timezone_id;
+            $user->save();
+        }
 
         $cache_key = clientDomainKey();
         Cache::forget("agency_" . $cache_key);
@@ -192,9 +204,9 @@ class AgencyController extends Controller
 
         $agency->currency = $request->currency;
         $agency->save();
-        
+
         $cache_key = "agency_" . authUserDomainKey();
-        if(Cache::has($cache_key)){
+        if (Cache::has($cache_key)) {
             Cache::forget($cache_key);
         }
         return ApiResponse::success([], "Saved Successfully");
@@ -370,9 +382,9 @@ class AgencyController extends Controller
                 } else {
                     Cache::forget($inquiry_form_cache_name);
                 }
-            }else{
+            } else {
                 $inquiryForm = TripInquiryForm::where('agency_id', $agency->id)->first();
-                if($inquiryForm){
+                if ($inquiryForm) {
                     $inquiryForm->delete();
                     Cache::forget("trip_inquiry_form_$agency_slug");
                 }
