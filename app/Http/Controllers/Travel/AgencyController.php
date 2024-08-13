@@ -27,6 +27,7 @@ use App\Models\TripInquiryForm;
 use App\Services\InitialResourceCreatorService;
 use Exception;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\RateLimiter;
 
 use function PHPUnit\Framework\isEmpty;
 
@@ -70,11 +71,7 @@ class AgencyController extends Controller
 
             // add agencyId to user
             $authUser->agency_id = $agency->id;
-            $authUser->save();
-
-            if (blank($request->agency_id)) {
-                InitialResourceCreatorService::initialResourceCreate($authUser, $agency);
-            }
+            $authUser->save();            
 
             // Adding default price categories
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {
@@ -145,7 +142,11 @@ class AgencyController extends Controller
         $agency->country_id = $request->country;
         $agency->is_configured = true;
         $agency->save();
-
+        
+        $authUser = auth()->user();
+        if ($agency) {
+            InitialResourceCreatorService::initialResourceCreate($authUser, $agency);
+        }
         $cache_key = clientDomainKey();
         Cache::forget("agency_" . $cache_key);
         return ApiResponse::created('Agency address saved successfully');
@@ -225,12 +226,23 @@ class AgencyController extends Controller
 
     public function updateDomain(Request $request)
     {
+        if (RateLimiter::tooManyAttempts(throttleKey('domain-update'), 5)) {
+            return ApiResponse::error([], 'Too many requests, please try again later.', Response::HTTP_TOO_MANY_REQUESTS);
+        }
         try {
             $agency = userAgency();
 
             $this->validate($request, [
-                'subdomain' => "required|unique:agencies,domain,{$agency->id}",
-                'custom_domain' => 'nullable|url|not_regex:/\b(?:https?:\/\/)?(?:www\.)?[^.\s]*\.codewingproducts\.com(?:\/[^\s]*)?\b/'
+                'subdomain' => [
+                    'required',
+                    Rule::unique('agencies', 'domain')->ignore($agency->id),
+                ],
+                'custom_domain' => [
+                    'nullable',
+                    'url',
+                    Rule::unique('agencies', 'custom_domain')->ignore($agency->id),
+                    'not_regex:/\b(?:https?:\/\/)?(?:www\.)?[^.\s]*\.(codewingproducts\.com|tripcart\.com|tripcart\.site)(?:\/[^\s]*)?\b/',
+                ],
             ]);
 
             /**
@@ -257,7 +269,7 @@ class AgencyController extends Controller
             /*
              * Add DNS record to Cloudflare
              */
-            if (!blank($request->custom_domain)) {
+            if (!blank($request->custom_domain) && config('travel-sass.server_ip')) {
                 $cloudFlare = new CloudFlare();
                 $cloudFlareResponse = $cloudFlare->addDnsRecord($request->custom_domain, config('travel-sass.server_ip'), 'A');
 
@@ -279,12 +291,15 @@ class AgencyController extends Controller
              */
             Cache::forget($agency->domain . '__default_navigation');
             Cache::forget($agency->domain . '__default_of_many_menu');
-
+            /**
+             * Throttle the request only if successful
+             */
+            RateLimiter::hit(throttleKey('domain-update'), 60);
             return ApiResponse::created('Updated successfully');
         } catch (\Exception $e) {
-            return ApiResponse::error([], $e->getMessage());
+            return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
-    }
+    }    
 
     function checkConnection(Request $request)
     {
