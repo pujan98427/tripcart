@@ -79,9 +79,9 @@ watch( props, () => {
             {{ props.layout_settings[1].value }}
         </p>
         <div
-            class="container-1320 mx-auto grid md:grid-cols-3 gap-10 md:gap-[22px] mt-8 md:mt-14"
+            class="container-1320 mx-auto flex flex-wrap justify-center gap-6 sm:gap-x-12 lg:gap-x-[86px] sm:gap-y-12 mt-8 md:mt-14"
             v-if="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].features">
-            <div v-for="(feature, index) in props.layout_settings[2].features" :key="index" class="text-center"
+            <div v-for="(feature, index) in props.layout_settings[2].features" :key="index" class="text-center sm:max-w-[calc(50%_-_25px)] lg:max-w-[calc(33.33%_-_58px)]"
 
             >
                 <span
