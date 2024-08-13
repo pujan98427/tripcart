@@ -34,9 +34,11 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Password;
 use App\Http\Controllers\Controller;
+use App\Models\Country;
 use App\Models\GatewayMethodConset;
 use App\Models\SequenceEntry;
 use App\Notifications\PasswordResetRequestNotification;
+use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
@@ -562,5 +564,15 @@ class AuthController extends Controller
             $validator->errors()->add('email', "We can't find a user with that email address.");
             return throw new ValidationException($validator);
         }
+    }
+
+    public function getCurrentCountry()
+    {
+        $country = null;
+        $response = Http::get('https://api.country.is')->json();
+        if ($response) {
+            $country = Country::where('iso2', $response['country'])->first();
+        }
+        return ApiResponse::success(compact('country'), 'Country fetched successfully', 200);
     }
 }

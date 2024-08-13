@@ -2,6 +2,7 @@ import { Agency, ListRequestPayload, PasswordUpdate, Profile, UserAccess } from 
 import { Country, Timezone } from "../services/other/types";
 import {
     addAgencyUsers,
+    cacheClear,
     checkSubdomain,
     checkUsername,
     deleteAgencyProfile,
@@ -9,9 +10,9 @@ import {
     fetchAgencyUsages,
     getAgencyProfile,
     getAgencyUsers,
+    getCurrentCountry,
     getUserById,
     purgeCloudflareCache,
-    cacheClear,
     storeAgencyAddress,
     storeUserAgency,
     storeWebsiteInfo,
@@ -113,7 +114,10 @@ export const useAccountStore = defineStore("account", {
         },
 
         async dispatchSaveAgency(formData) {
-            return storeUserAgency(formData);
+            return await storeUserAgency(formData);
+        },
+        async dispatchGetCurrentCountry() {
+            return await getCurrentCountry();
         }
     },
 });
