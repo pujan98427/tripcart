@@ -13,20 +13,25 @@
 @endif
 
 <div id="userBlockLayout-{{$componentIndex}}" class="mt-10 md:mt-24 relative feature-section">
-    @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
-        <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto">
-            {{ $layout_settings[0]->value }}
-        </h2>
-    @endif
-    @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-        <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto">
-            {{ $layout_settings[1]->value }}
-        </p>
+    @if($layout_settings && $layout_settings[0] && $layout_settings[0]->value || $layout_settings && $layout_settings[1] && $layout_settings[1]->value)
+    <div class="container-1320 mx-auto">
+        @if ($layout_settings && $layout_settings[0] && $layout_settings[0]->value)
+            <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto">
+                {{ $layout_settings[0]->value }}
+            </h2>
+        @endif
+        @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
+            <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto">
+                {{ $layout_settings[1]->value }}
+            </p>
+        @endif
+
+    </div>
     @endif
     @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->features)
-        <div class="container-1320 mx-auto grid md:grid-cols-3 gap-10 md:gap-[22px] mt-8 md:mt-14">
+        <div class="container-1320 mx-auto flex flex-wrap justify-center gap-6 sm:gap-x-12 lg:gap-x-[86px] sm:gap-y-12 mt-8 md:mt-14">
             @foreach ($layout_settings[2]->features as $feature)
-                <div class="text-center">
+                <div class="text-center sm:max-w-[calc(50%_-_25px)] lg:max-w-[calc(33.33%_-_58px)]">
                     @php
                         //change hex to rgb
                         $hex = $feature[1] && $feature[1]->value ?$feature[1]->value:'#000000';

@@ -14,6 +14,18 @@ use Illuminate\Support\Str;
 use Laravel\Cashier\Cashier;
 use Stripe\Stripe;
 
+/**
+ * Generate the throttle key.
+ *
+ * @return string
+ */
+if (!function_exists('throttleKey')) {
+    function throttleKey($key='')
+    {
+        return Str::lower(request()->ip()) . "|$key";
+    }
+}
+
 if (!function_exists('encode')) {
     function encode($data = '')
     {

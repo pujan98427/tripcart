@@ -102,7 +102,7 @@ const props = defineProps<{
 }>();
 
 const emitAfterClickOutside = (event) => {
-   
+
     const classNames = [
         ".postSetting",
         ".postSettingIcon",

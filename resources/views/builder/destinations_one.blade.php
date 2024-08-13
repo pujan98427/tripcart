@@ -5,72 +5,96 @@
 @endif
 
 <div class="m-[var(--section-spacing)] relative destination-section">
-    @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
-        <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto">
-            {{ $layout_settings[1]->value }}
-        </h2>
+    @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value || $layout_settings && $layout_settings[2] && $layout_settings[2]->value)
+        <div class="container-1320 mx-auto">
+            @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
+                <h2
+                    class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
+                >
+                    {{ $layout_settings[1]->value }}
+                </h2>
+            @endif
+
+            @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
+                <p
+                    class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+                >
+                    {{ $layout_settings[2]->value }}
+                </p>
+            @endif
+        </div>
     @endif
-    @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
-        <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"> {{ $layout_settings[2]->value }}</p>
-    @endif
+
     <div
-        class="container-1320 mx-auto flex flex-wrap justify-center  gap-[22px] mt-8 md:mt-14"
+        class="container-1320 mx-auto flex flex-wrap justify-center gap-[22px] mt-8 md:mt-14"
     >
-        @foreach ($destinations as $index=>$destination)
+        @foreach ($destinations as $index => $destination)
             @php
                 $parent_destination_slug = optional($destination->parentDestination)->slug;
                 $destination_slug = $destination->slug;
                 $url = "/$seoDestinationSlug";
-                if (!empty($parent_destination_slug)) {
+                if (! empty($parent_destination_slug)) {
                     $url .= "/$parent_destination_slug";
                 }
                 $url .= "/$destination_slug/";
             @endphp
+
             <div
-                
-                class="relative group sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]">
-                <figure class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out flex items-center justify-center min-h-[280px]thumbnail">
+                class="relative group sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]"
+            >
+                <figure
+                    class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out flex items-center justify-center min-h-[280px]thumbnail"
+                >
                     @if ($destination->defaultImage)
-                        <a  href="{{ $url }}" aria-label="link">
+                        <a href="{{ $url }}" aria-label="link">
                             <img
-                                src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
+                                src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin("gallery", $destination->user_id) . DIRECTORY_SEPARATOR . $destination->defaultImage->image->image) }}"
                                 alt=""
                                 class="rounded-lg aspect-[5/6] object-cover"
                             />
-
                         </a>
                     @else
-                    <img
-                    src="{{'/images/blocks/destination/destination-1.jpg'}}"
-                    alt="destination fallback image"
-                    class="rounded-lg aspect-[5/6] h-full"
-                />
+                        <img
+                            src="{{ "/images/blocks/destination/destination-1.jpg" }}"
+                            alt="destination fallback image"
+                            class="rounded-lg aspect-[5/6] h-full"
+                        />
                     @endif
                 </figure>
-                <div class="translate-y-0 md:group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out">
-                    <div
-                        class="pt-4 md:pt-8  text-center "
-                    >
+                <div
+                    class="translate-y-0 md:group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out"
+                >
+                    <div class="pt-4 md:pt-8 text-center">
                         <div
-                            class="group-hover:translate-y-0  duration-300 transition-all ease-in-out"
+                            class="group-hover:translate-y-0 duration-300 transition-all ease-in-out"
                         >
                             <h3 class="text-tc_xl text-base-100 dest-title">
                                 <a
-                                    class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link"
+                                    class="hover:text-[rgb(var(--primary-color-100))]"
+                                    aria-label="link"
                                     href="{{ $url }}"
-                                >{{ $destination->name }}</a
                                 >
+                                    {{ $destination->name }}
+                                </a>
                             </h3>
 
-                            <p class="[rgb(var(--base-color-80))] mt-2   dest-description">
-                                {{ $destination->trips_count }} tour{{$destination->trips_count > 1 ? 's' : ''}}
+                            <p
+                                class="[rgb(var(--base-color-80))] mt-2 dest-description"
+                            >
+                                {{ $destination->trips_count }}
+                                tour{{ $destination->trips_count > 1 ? "s" : "" }}
                             </p>
                         </div>
                         <div
                             class="relative mt-4 md:translate-y-[97px] md:opacity-0 md:group-hover:opacity-100 md:group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
                         >
                             @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
-                                <x-button link="true" outline="true" href="{{ $url }}"   class="inline-block py-[7px] px-6 dest-btn">
+                                <x-button
+                                    link="true"
+                                    outline="true"
+                                    href="{{ $url }}"
+                                    class="inline-block py-[7px] px-6 dest-btn"
+                                >
                                     {{ $layout_settings[4]->value }}
                                 </x-button>
                             @endif
@@ -82,9 +106,14 @@
     </div>
     <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
         @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value)
-            <x-button link="true" href="{{ $layout_settings && $layout_settings[6] && $layout_settings[6]->value?$layout_settings[6]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn">
+            <x-button
+                link="true"
+                href="{{ $layout_settings && $layout_settings[6] && $layout_settings[6]->value?$layout_settings[6]->value:'#' }}"
+                outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"
+                class="inline-block group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
+            >
                 {{ $layout_settings[5]->value }}
             </x-button>
-            @endif
+        @endif
     </div>
 </div>
