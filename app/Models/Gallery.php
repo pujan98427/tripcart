@@ -41,7 +41,9 @@ class Gallery extends Model
     protected static function booted(): void
     {
         static::deleted(function (Gallery $gallery) {
-            Storage::delete(GalleryService::getImageStoragePath(). DIRECTORY_SEPARATOR.$gallery->image);
+            Storage::delete(GalleryService::getImageStoragePath() . DIRECTORY_SEPARATOR . $gallery->image);
+            $thumbnailPath = str_replace('storage', 'public', $gallery->thumbnail);
+            Storage::delete($thumbnailPath);
         });
     }
 }

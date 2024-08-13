@@ -115,8 +115,4 @@ class GalleryController extends Controller
         }
         return ApiResponse::success([], "Thumbnail generated successfully");
     }
-
-    // $thumbnail = GalleryService::generateThumbnail($file);
-    // $gallery->update(['thumbnail' => $thumbnail]);
-    // return ApiResponse::success([], "Thumbnail generated successfully");
 }
