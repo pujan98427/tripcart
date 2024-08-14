@@ -110,8 +110,10 @@ class GalleryController extends Controller
                 $thumbnailImage->save($thumbnailPath);
 
                 $image->thumbnail = $thumbnailPath;
-                $image->save();
+            } else {
+                $image->thumbnail = null;
             }
+            $image->save();
         }
         return ApiResponse::success([], "Thumbnail generated successfully");
     }
