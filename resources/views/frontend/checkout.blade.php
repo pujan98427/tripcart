@@ -228,7 +228,13 @@
                                                             class="  text-[rgb(var(--base-color-100))] cursor-pointer"
                                                             for="{{ $paymentGateway["type"] }}"
                                                         >
-                                                            {{ $paymentGateway->name }}
+                                                            @if($paymentGateway->name=='PayPal')
+                                                                Pay with {{ $paymentGateway->name }}
+                                                                @elseif($paymentGateway->name=='Stripe')
+                                                                Pay by Card
+                                                                @else
+                                                                {{ $paymentGateway->name }}
+                                                            @endif
                                                         </label>
                                                     </span>
                                                     <img
