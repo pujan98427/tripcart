@@ -134,6 +134,8 @@ function datePricingGenerator(): Array<T> {
             sellingType: price?.sellingType ?? "per_person",
             crossedPrice: price?.crossedPrice ?? null,
             isSellingPriceChanged: false,
+            minPax: price?.minPax ?? null,
+            maxPax: price?.maxPax ?? null,
             discounts: [],
         };
     });
@@ -150,6 +152,7 @@ function createDate(date: string): void {
         return;
     }
 
+    console.log(useTrip.pricing);
     dates.value.push({
         startingDate: selectedDate,
         totalPax: useTrip?.pricing[0]?.maxPax ?? null,
@@ -375,7 +378,7 @@ function groupDiscountInDate(
     if (!dates.value[dateIndex].pricing[priceIndex].discounts.length) {
         dates.value[dateIndex].pricing[priceIndex].discounts.push({
             min: 1,
-            max: dates.value[dateIndex].totalPax,
+            max: dates.value[dateIndex].totalPax ?? dates.value[dateIndex].pricing[priceIndex].maxPax,
             amount:
                 dates.value[dateIndex].pricing[priceIndex].sellingPrice ?? null,
         });
@@ -404,7 +407,7 @@ function calculatePriceDiscount(discountIndex: string | number): void {
     if (datePriceMaxPax !== 0 && datePriceMaxPax <= currentMaxValue) {
         dates.value[selectedDateIndex.value].pricing[
             selectedPriceIndex.value
-        ].discounts[discountIndex].max = datePriceMaxPax;
+        ].discounts[discountIndex].max = datePriceMaxPax ?? dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].maxPax;
 
         dates.value[selectedDateIndex.value].pricing[
             selectedPriceIndex.value
@@ -431,7 +434,7 @@ function calculatePriceDiscount(discountIndex: string | number): void {
                     selectedPriceIndex.value
                 ].discounts.push({
                     min: currentMaxValue + 1,
-                    max: dates.value[selectedDateIndex.value].totalPax ?? null,
+                    max: dates.value[selectedDateIndex.value].totalPax ?? dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].maxPax,
                     amount:
                         dates.value[selectedDateIndex.value].pricing[
                             selectedPriceIndex.value
@@ -458,7 +461,7 @@ function calculatePriceDiscount(discountIndex: string | number): void {
                 selectedPriceIndex.value
             ].discounts.push({
                 min: currentMaxValue + 1,
-                max: dates.value[selectedDateIndex.value].totalPax,
+                max: dates.value[selectedDateIndex.value].totalPax ?? dates.value[selectedDateIndex.value].pricing[selectedPriceIndex.value].maxPax,
                 amount: dates.value[selectedDateIndex.value].pricing[
                     selectedPriceIndex.value
                 ].sellingPrice,
