@@ -20,6 +20,7 @@ const formData = ref({
     state: "",
     city: "",
     zipCode: "",
+    timezone_id: 38,
 });
 const saveAgencyAddress = async () => {
     submitting.value = true;
@@ -35,13 +36,44 @@ const saveAgencyAddress = async () => {
         submitting.value = false;
     }
 };
+
+const userTimezoneFormatted = () => {
+    // Get the UTC offset in minutes and convert it to hours and minutes
+    const offset = new Date().getTimezoneOffset();
+    const offsetHours = Math.floor(Math.abs(offset) / 60);
+    const offsetMinutes = Math.abs(offset) % 60;
+    const sign = offset <= 0 ? "+" : "-";
+    // Format the UTC offset as (UTC±hh:mm)
+    const utcOffset = `UTC${sign}${String(offsetHours).padStart(2, "0")}:${String(offsetMinutes).padStart(2, "0")}`;
+    return utcOffset;
+};
+
 onMounted(async () => {
     await store.dispatchGetCountries();
+    await store.dispatchGetTimezones();
     formData.value.country = store.companyProfile.country_id;
     formData.value.streetAddress = store.companyProfile.address1;
     formData.value.state = store.companyProfile.state;
     formData.value.city = store.companyProfile.city;
     formData.value.zipCode = store.companyProfile.zipcode;
+
+    /**
+     * Set Current country of user
+     */
+    const result = await store.dispatchGetCurrentCountry();
+    formData.value.country = result.data.data.country.id;
+
+    /**
+     * Set current timezone of user
+     */
+    const timeZone = userTimezoneFormatted();
+    const matchedTimezone = await store.timezones.find((el) =>
+        el.text.includes(timeZone),
+    );
+
+    if (matchedTimezone) {
+        formData.value.timezone_id = matchedTimezone.id;
+    }
 });
 </script>
 
@@ -132,7 +164,8 @@ onMounted(async () => {
                 >
                     Back
                 </Button>
-                <Button :loading="submitting"
+                <Button
+                    :loading="submitting"
                     button-type="submit"
                     classes="py-[11px] px-6 flex items-center  !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
                 >
