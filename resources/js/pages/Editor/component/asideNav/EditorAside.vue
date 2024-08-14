@@ -494,6 +494,7 @@ function checkAndUpdateContact(formValue, formField) {
         }
     }
 }
+
 </script>
 
 <template>
@@ -506,8 +507,8 @@ function checkAndUpdateContact(formValue, formField) {
         leave-from-class="transform opacity-100 scale-100"
         leave-to-class="transform opacity-0 scale-95"
     >
-        <div v-if="builderStore.openSettingTab" class="">
-            <div class="sticky top-0 bg-white z-[9999]">
+        <div v-if="builderStore.openSettingTab" >
+            <div class="sticky top-0 bg-white z-[9999] " >
                 <h2
                     class="admin text-xl px-6 py-4 inline-flex group items-center"
                 >
@@ -1254,7 +1255,7 @@ function checkAndUpdateContact(formValue, formField) {
                                                                     }}</label
                                                                 >
                                                                 <IconList
-                                                                    class="six-cols text-sm"
+                                                                    class="six-cols"
                                                                     style="
                                                                         --vs-border-radius: 8px;
                                                                     "
@@ -1690,6 +1691,7 @@ function checkAndUpdateContact(formValue, formField) {
                                                                                 v-model="
                                                                                     fieldset.value
                                                                                 "
+                                                                                  :showText='false'
                                                                             />
                                                                         </div>
                                                                     </template>
@@ -2138,7 +2140,7 @@ function checkAndUpdateContact(formValue, formField) {
                 </div>
             </div>
         </div>
-        <div v-else class="">
+        <div v-else >
             <div class="" v-if="builderStore.showGlobalSettingTab">
                 <EditorGlobalSettingAside
                     @updateColorSettings="updateColorSettings"
@@ -2170,5 +2172,8 @@ function checkAndUpdateContact(formValue, formField) {
 .sliderInput::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
+}
+.pujan {
+    box-shadow: 0 4px 2px -2px gray;
 }
 </style>
