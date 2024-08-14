@@ -325,7 +325,7 @@ function selectThisImage(image, socialType = null) {
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
                             >
-                                App’s Name</label
+                                Payment Gateway Name</label
                             >
                         </div>
                         <div class="flex-1">
@@ -347,7 +347,7 @@ function selectThisImage(image, socialType = null) {
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
                             >
-                                App’s Website</label
+                                Payment Gateway Website</label
                             >
                         </div>
                         <div class="flex-1">
