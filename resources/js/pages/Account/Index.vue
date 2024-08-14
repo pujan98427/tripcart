@@ -93,7 +93,6 @@ const initializeMenuItems = async () => {
         return true;
     });
 };
-
 onMounted(() => {
     initData();
     initializeMenuItems();

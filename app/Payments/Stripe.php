@@ -37,7 +37,7 @@ class Stripe extends Payment
                             'price_data' => [
                                 'currency' => $currency,
                                 'product_data' => [
-                                    'name' => 'Booking for id: ' . $this->booking->id,
+                                    'name' => $this->booking->trip->name,
                                 ],
                                 'unit_amount' => $orderAmount * 100,
                             ],
@@ -64,7 +64,7 @@ class Stripe extends Payment
                             'price_data' => [
                                 'currency' => $currency,
                                 'product_data' => [
-                                    'name' => 'Booking for id: ' . $this->booking->id,
+                                    'name' => $this->booking->trip->name,
                                 ],
                                 'unit_amount' => $orderAmount * 100,
                             ],
