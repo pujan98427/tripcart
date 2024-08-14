@@ -214,16 +214,20 @@
                                                                 ? $defaultConsent["payment_gateway_id"]
                                                                 : "";
                                                         @endphp
-
-                                                        <input
-                                                            type="radio"
-                                                            name="payment_type"
-                                                            id="{{ $paymentGateway["type"] }}"
-                                                            value="{{ $paymentGateway->type }}"
-                                                            class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput"
-                                                            @if($paymentGateway['id']==$payment_gateway_id) checked @endif
-                                                        />
-                                                        
+                                                        <label class="relative flex items-center rounded-full cursor-pointer">
+                                                            <input
+                                                                type="radio"
+                                                                name="payment_type"
+                                                                id="{{ $paymentGateway["type"] }}"
+                                                                value="{{ $paymentGateway->type }}"
+                                                                class=" peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all   checked:border-[rgb(var(--primary-color-100))]  "
+                                                                @if($paymentGateway['id']==$payment_gateway_id) checked @endif
+                                                            />
+                                                            <span
+                                                                class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]">
+                                                               
+                                                            </span>
+                                                        </label>
                                                         <label
                                                             class="  text-[rgb(var(--base-color-100))] cursor-pointer"
                                                             for="{{ $paymentGateway["type"] }}"
