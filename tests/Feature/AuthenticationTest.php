@@ -19,7 +19,7 @@ class AuthenticationTest extends TestCase
         $payload = [
             'first_name' => 'John',
             'last_name' => 'Doe',
-            'email' => 'jonn'.time().'@example.com',
+            'email' => 'jonn' . time() . '@example.com',
             'password' => 'password',
             'password_confirmation' => 'password',
         ];
@@ -34,7 +34,7 @@ class AuthenticationTest extends TestCase
         $payload = [
             'first_name' => 'John',
             'last_name' => 'Doe',
-            'email' => 'jonn'.time().'@example.com',
+            'email' => 'jonn' . time() . '@example.com',
             'password' => 'password',
             'password_confirmation' => 'password1',
         ];
@@ -48,7 +48,7 @@ class AuthenticationTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $response = $this->json('POST','/login', [
+        $response = $this->json('POST', '/login', [
             'email' => $user->email,
             'password' => 'password',
         ]);
@@ -60,7 +60,7 @@ class AuthenticationTest extends TestCase
     {
         $user = User::factory()->create();
 
-        $response = $this->json('POST','/login', [
+        $response = $this->json('POST', '/login', [
             'email' => $user->email,
             'password' => 'wrong-password',
         ]);
@@ -78,7 +78,7 @@ class AuthenticationTest extends TestCase
     public function test_authenticated_user_can_get_user_data(): void
     {
         $user = $this->createUser();
-        $response = $this->actingAs($user)->json('GET','/api/v1/user');
+        $response = $this->actingAs($user)->json('GET', '/api/v1/user');
 
         $response->assertStatus(200);
     }
@@ -97,7 +97,7 @@ class AuthenticationTest extends TestCase
 
     public function test_unauthenticated_user_cannot_change_password(): void
     {
-        $response = $this->json('POST','/api/v1/auth/password-change', [
+        $response = $this->json('POST', '/api/v1/auth/password-change', [
             'old_password' => 'password',
             'new_password' => 'new_password',
             'new_password_confirmation' => 'new_password',
@@ -109,7 +109,7 @@ class AuthenticationTest extends TestCase
     public function test_authenticated_user_cannot_change_password_if_old_password_mismatch(): void
     {
         $user = $this->createUser();
-        $response = $this->actingAs($user)->json('POST','/api/v1/auth/password-change', [
+        $response = $this->actingAs($user)->json('POST', '/api/v1/auth/password-change', [
             'old_password' => 'mistake_password',
             'new_password' => 'new_password',
             'new_password_confirmation' => 'new_password',
@@ -124,5 +124,46 @@ class AuthenticationTest extends TestCase
         $response = $this->actingAs($user)->json('POST', '/logout');
 
         $response->assertStatus(204);
+    }
+
+    public function test_unauthenticated_user_cannot_logout(): void
+    {
+        $response = $this->json('POST', '/logout');
+
+        $response->assertStatus(401);
+    }
+
+    public function test_check_unique_username()
+    {
+
+        $user = User::factory()->create();
+        $response = $this->actingAs($user)->json('POST', '/api/v1/auth/check-username', [
+            'username' => $user->username,
+        ]);
+        $response->assertStatus(422);
+    }
+
+    public function test_check_unique_subdomain()
+    {
+        $user = User::factory()->create();
+        $response = $this->actingAs($user)->json('POST', '/api/v1/auth/check-subdomain', [
+            'subdomain' => $user->subdomain,
+        ]);
+
+        $response->assertStatus(422);
+    }
+
+    public function test_authenticated_user_can_update_profile()
+    {
+        $user = $this->createUser();
+        $response = $this->actingAs($user)->json('POST', '/api/v1/auth/update-profile', [
+            'first_name' => 'John',
+            'last_name' => 'Doe',
+            'email' => 'jonn' . time() . '@example.com',
+            'username' => 'johndoe',
+            'subdomain' => 'johndoe',
+        ]);
+
+        $response->assertStatus(200);
     }
 }

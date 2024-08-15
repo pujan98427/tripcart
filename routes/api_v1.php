@@ -61,8 +61,8 @@ use Illuminate\Support\Facades\Route;
 |--------------------------------------------------------------------------
 */
 
-Route::get('/countries', [\App\Http\Controllers\CountryColtroller::class, 'getCountries']);
-Route::get('/timezones', [\App\Http\Controllers\CountryColtroller::class, 'getTimezones']);
+Route::get('/countries', [\App\Http\Controllers\CountryController::class, 'getCountries']); // tested
+Route::get('/timezones', [\App\Http\Controllers\CountryController::class, 'getTimezones']); // tested
 Route::post('/upload-file', [FileController::class, 'upload']);
 Route::post('/delete-file', [FileController::class, 'delete']);
 Route::get('/fetch-url', [FileController::class, 'authUser']);
@@ -76,10 +76,10 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/get-dashboard-bookings/{period}', [DashboardController::class, 'getDashboardBookingsRevenues']);
 
     Route::prefix('auth')->group(function () {
-        Route::post('password-change', [AuthController::class, 'changePassword']);
-        Route::post('check-username', [AuthController::class, 'checkUsername']);
-        Route::post('check-subdomain', [AuthController::class, 'checkSubdomain']);
-        Route::post('update-profile', [AuthController::class, 'updateProfile']);
+        Route::post('password-change', [AuthController::class, 'changePassword']); // tested
+        Route::post('check-username', [AuthController::class, 'checkUsername']); // tested
+        Route::post('check-subdomain', [AuthController::class, 'checkSubdomain']); // tested
+        Route::post('update-profile', [AuthController::class, 'updateProfile']); // tested
         Route::get('get-agency-profile', [AuthController::class, 'getAgencyProfile'])->middleware('can:admin_access');
         Route::post('update-agency-profile', [AuthController::class, 'updateAgencyProfile'])->middleware('can:admin_access');
         Route::post('delete-agency-account', [AuthController::class, 'deleteAccount']);
