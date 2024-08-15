@@ -4,14 +4,17 @@ namespace App\Services\TripDate;
 
 use App\Enums\DateRepeatInEnum;
 use App\Models\Agency;
+use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripDatePrice;
 use App\Models\TripPriceCategory;
+use App\Services\Booking\BookingService;
 use App\Services\RRule\Recurrence;
 use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
 use Carbon\Carbon;
 use Illuminate\Support\Collection;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class RepeatDateService
@@ -48,6 +51,10 @@ class RepeatDateService
             $startingDate = Carbon::parse($startingDate);
         }
 
+        $tripDate = TripDate::where('slug', $dateSlug)->first();
+        $trip = Trip::where('id', $tripDate->trip_id)->first();
+        $bookingsCount = static::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate);
+        $availabilityCount = $tripDate->total_pax ? $tripDate->total_pax - $bookingsCount : null;
         return [
             'start' => [
                 'day' => static::$daysInWeek[$startingDate->format('w')],
@@ -58,7 +65,7 @@ class RepeatDateService
             'end' => static::endDateGenerator(clone $startingDate),
             'price' => static::$datePrice,
             'datePriceDiscount' => static::$dateGroupDiscounts,
-            'available' => $availability,
+            'available' => $availabilityCount,
             'booking' => static::checkoutURIUsingStatic(
                 static::useStaticAgencyHomePage(static::$agency),
                 static::$tripSlug,
@@ -192,5 +199,15 @@ class RepeatDateService
         ];
 
         return new static;
+    }
+
+    public static function getAvailableBookingCount($tripId, $tripDateId, $startAt) : int
+    {
+        $bookingsCount = DB::table('trip_booking_status')->where('trip_id', $tripId)
+            ->where('trip_date_id', $tripDateId)
+            ->where('starts_at', $startAt)
+            ->sum('booking_count');
+        
+        return $bookingsCount;
     }
 }

@@ -195,6 +195,7 @@ class CheckoutController extends Controller
 
         $booking = BookingService::save($request->amount, $request->discount, $request->query('on'), Carbon::createFromFormat('d M, Y (D)', $tripDates["end"])->format('Y-m-d'), $trip->id, $request->payment_type);
 
+        // Inserting data in pivot table
         $bookingStatus = DB::table('trip_booking_status')->insert([
             'trip_id' => $trip->id,
             'trip_date_id' => $date->id,
