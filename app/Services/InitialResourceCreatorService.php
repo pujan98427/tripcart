@@ -30,6 +30,7 @@ class InitialResourceCreatorService
         static::createDefaultEmailTemplate($user, $agency);
         static::createDefaultPaymentGateway($agency);
         static::createInquiryForm($user, $agency);
+        static::createContactForm($user, $agency);
         static::createDefaultHomePage($user, $agency);
     }
 
@@ -46,9 +47,12 @@ class InitialResourceCreatorService
                 'is_active' => 1
             ],
         ];
-        array_walk($globalDestinations, fn ($destination) => $user->destinations()->updateOrCreate(['agency_id' => $agency->id, 'slug' => $destination['slug']], $destination));
+        array_walk($globalDestinations, fn($destination) => $user->destinations()->updateOrCreate([
+            'agency_id' => $agency->id, 'slug' => $destination['slug']
+        ], $destination));
         return;
     }
+
     /*
      * Trials period setting for user
      */
@@ -70,15 +74,17 @@ class InitialResourceCreatorService
                 'is_active' => 1
             ],
         ];
-        array_walk($globalActivities, fn ($activity) => $user->activities()->updateOrCreate(['agency_id' => $agency->id,'slug' => $activity['slug']],$activity));
+        array_walk($globalActivities, fn($activity) => $user->activities()->updateOrCreate([
+            'agency_id' => $agency->id, 'slug' => $activity['slug']
+        ], $activity));
         return;
     }
 
     public static function createSeo($user, $agency): void
     {
         $user->seo()->updateOrCreate([
-            'agency_id'              => $agency->id
-        ],[
+            'agency_id' => $agency->id
+        ], [
             'trip'                   => 'tour',
             'destination'            => 'destinations',
             'activity'               => 'activities',
@@ -102,7 +108,7 @@ class InitialResourceCreatorService
             $user->custom_trip_infos()->updateOrCreate([
                 'agency_id' => $agency->id,
                 'slug'      => Str::slug($info->name)
-            ],[
+            ], [
                 'name'      => $info->name,
                 'slug'      => Str::slug($info->name),
                 'order'     => $info->order,
@@ -138,7 +144,9 @@ class InitialResourceCreatorService
                 'description' => "Physical training before the tour should begin no later than 2 months before, as you will have a height of 3,000 meters above sea level and more. Hiking is from 6 km daily with an average pace that can be maintained for hours. It is important to have physical fitness & endurance. You will also need the right gear and clothes according to the weather."
             ],
         ];
-        array_walk($globalDifficultyLevels, fn ($difficulty) => $user->difficulty_levels()->updateOrCreate(['agency_id' => $agency->id, 'slug' => $difficulty['slug']], $difficulty));
+        array_walk($globalDifficultyLevels, fn($difficulty) => $user->difficulty_levels()->updateOrCreate([
+            'agency_id' => $agency->id, 'slug' => $difficulty['slug']
+        ], $difficulty));
         return;
     }
 
@@ -244,7 +252,9 @@ class InitialResourceCreatorService
                 'is_default'       => false,
             ],
         ];
-        array_walk($globalEmailTemplates, fn ($email_template) => $user->emailSequenceEmails()->updateOrCreate(['agency_id' => $agency->id,'type' => $email_template['type'], 'name' => $email_template['name']], $email_template));
+        array_walk($globalEmailTemplates, fn($email_template) => $user->emailSequenceEmails()->updateOrCreate([
+            'agency_id' => $agency->id, 'type' => $email_template['type'], 'name' => $email_template['name']
+        ], $email_template));
         return;
     }
 
@@ -252,16 +262,16 @@ class InitialResourceCreatorService
     {
         BlogPage::updateOrCreate([
             "agency_id" => $agency->id,
-            "slug" => "terms-and-conditions"
-        ],[
-            "title" => "Terms & conditions",
-            "slug" => "terms-and-conditions",
-            "status" => true,
-            "published" => true,
-            "description" => "",
-            "agency_id" => $agency->id,
-            "user_id" => auth()->id(),
-            "author_id" => auth()->id(),
+            "slug"      => "terms-and-conditions"
+        ], [
+            "title"        => "Terms & conditions",
+            "slug"         => "terms-and-conditions",
+            "status"       => true,
+            "published"    => true,
+            "description"  => "",
+            "agency_id"    => $agency->id,
+            "user_id"      => auth()->id(),
+            "author_id"    => auth()->id(),
             "published_on" => now()
         ]);
     }
@@ -271,86 +281,145 @@ class InitialResourceCreatorService
         $paymentGateway = PaymentGateway::where('type', PaymentGatewayType::BOOK_NOW_AND_PAY_LATER)->first();
 
         if ($paymentGateway) {
-            $page = BlogPage::where('slug', 'LIKE', "%terms-%")->first();
+            $page   = BlogPage::where('slug', 'LIKE', "%terms-%")->first();
             $pageId = $page ? $page->id : null;
             GatewayMethodConset::updateOrCreate(
                 [
-                    'agency_id' => $agency->id,
+                    'agency_id'                  => $agency->id,
                     'default_payment_gateway_id' => $paymentGateway->id,
                 ],
                 [
-                    'privacy_consent' => 'I agree to ',
-                    'gateway_methods' => [],
-                    'is_default' => true,
+                    'privacy_consent'         => 'I agree to ',
+                    'gateway_methods'         => [],
+                    'is_default'              => true,
                     'terms_condition_page_id' => $pageId,
                 ]
             );
         }
     }
+
     public static function createInquiryForm($user, $agency): void
     {
         $inquiryForm = ModelsCustomForm::updateOrCreate(
             [
                 'agency_id' => $agency->id,
-                'slug' => 'inquiry-form-2',
+                'slug'      => 'inquiry-form-2',
             ],
             [
-                'title' => 'Inquiry Form',
+                'title'     => 'Inquiry Form',
                 'is_active' => true,
             ]
         );
         if ($inquiryForm) {
             $inquiryForm->Fields()->createMany([
                 [
-                    'label' => 'Name',
-                    'slug' => 'name',
-                    'type' => 'text',
+                    'label'       => 'Name',
+                    'slug'        => 'name',
+                    'type'        => 'text',
                     'is_required' => true,
-                    'is_active' => true,
+                    'is_active'   => true,
                 ],
                 [
-                    'label' => 'Email',
-                    'slug' => 'email',
-                    'type' => 'email',
+                    'label'       => 'Email',
+                    'slug'        => 'email',
+                    'type'        => 'email',
                     'is_required' => true,
-                    'is_active' => true,
+                    'is_active'   => true,
                 ],
                 [
-                    'label' => 'Subject',
-                    'slug' => 'subject',
-                    'type' => 'text',
+                    'label'       => 'Subject',
+                    'slug'        => 'subject',
+                    'type'        => 'text',
                     'is_required' => true,
-                    'is_active' => true,
+                    'is_active'   => true,
                 ],
                 [
-                    'label' => 'Message',
-                    'slug' => 'message',
-                    'type' => 'textarea',
+                    'label'       => 'Message',
+                    'slug'        => 'message',
+                    'type'        => 'textarea',
                     'is_required' => true,
-                    'is_active' => true,
+                    'is_active'   => true,
                 ],
             ]);
             $inquiryForm->formSettings()->create([
                 "admin_notification_to_address" => $user->email,
-                "reply_to" => $user->email,
-                "from_name" => $agency->title,
-                "from_address" => config('travel-sass.notification_email'),
-                "email_subject" => 'General Inquiry',
-                "confirmation_message" => 'Thank you for submitting your Message. We will contact you soon.',
-                "email_message" => '<p>Dear {first_name},</p><p>Thank you for reaching out to us. We have received your inquiry and appreciate your interest. Our team is currently reviewing your request and will get back to you as soon as possible.</p>',
+                "admin_notification_subject"    => "General Inquiry",
+                "reply_to"                      => $user->email,
+                "from_name"                     => $agency->title,
+                "from_address"                  => config('travel-sass.notification_email'),
+                "email_subject"                 => 'General Inquiry',
+                "confirmation_message"          => 'Thank you for submitting your Message. We will contact you soon.',
+                "email_message"                 => '<p>Dear {first_name},</p><p>Thank you for reaching out to us. We have received your inquiry and appreciate your interest. Our team is currently reviewing your request and will get back to you as soon as possible.</p>',
             ]);
             $inquiryForm->inquiryForm()->create([
-                'agency_id' => $agency->id,
+                'agency_id'    => $agency->id,
                 'button_label' => "Ask a Question",
             ]);
         }
     }
 
+    public static function createContactForm($user, $agency): void
+    {
+        $contactForm = ModelsCustomForm::updateOrCreate(
+            [
+                'agency_id' => $agency->id,
+                'slug'      => 'contact-form',
+            ],
+            [
+                'title'     => 'Contact Form',
+                'is_active' => true,
+            ]
+        );
+        if ($contactForm) {
+            $contactForm->Fields()->createMany([
+                [
+                    'label'       => 'Name',
+                    'slug'        => 'name',
+                    'type'        => 'text',
+                    'is_required' => true,
+                    'is_active'   => true,
+                ],
+                [
+                    'label'       => 'Email',
+                    'slug'        => 'email',
+                    'type'        => 'email',
+                    'is_required' => true,
+                    'is_active'   => true,
+                ],
+                [
+                    'label'       => 'Subject',
+                    'slug'        => 'subject',
+                    'type'        => 'text',
+                    'is_required' => true,
+                    'is_active'   => true,
+                ],
+                [
+                    'label'       => 'Message',
+                    'slug'        => 'message',
+                    'type'        => 'textarea',
+                    'is_required' => true,
+                    'is_active'   => true,
+                ],
+            ]);
+            $contactForm->formSettings()->create([
+                "admin_notification_to_address" => $user->email,
+                "admin_notification_subject"    => "Contact Form",
+                "reply_to"                      => $user->email,
+                "from_name"                     => $agency->title,
+                "from_address"                  => config('travel-sass.notification_email'),
+                "email_subject"                 => 'Contact Form',
+                "confirmation_message"          => 'Thank you for submitting your Message. We will contact you soon.',
+                "email_message"                 => '<p>Dear {first_name},</p><p>Thank you for reaching out to us. We have received your message and appreciate your interest. Our team is currently reviewing your request and will get back to you as soon as possible.</p>',
+            ]);
+        }
+    }
+
+
     public static function createDefaultHomePage($user, $agency): void
     {
-        $page = Page::where('identifier', PageType::HOME)->first();
+        $page                 = Page::where('identifier', PageType::HOME)->first();
         $pageLayoutRepository = new PageLayoutRepository();
-        $pageLayout = $pageLayoutRepository->getFirstLayout($page->id);
+        $pageLayout           = $pageLayoutRepository->getFirstLayout($page->id);
 
         $pageLayout->userPageLayouts()->updateOrCreate(
             [
@@ -364,20 +433,20 @@ class InitialResourceCreatorService
             $blockLayoutIds     = $pageLayout->blockLayouts->pluck('id');
             $userPageBlocksData = [];
             foreach ($blockLayoutIds as $index => $blockLayoutId) {
-                $block_layout         = BlockLayout::whereId($blockLayoutId)->first();
-                $block                = $block_layout ? $block_layout->block : null;
-                $layout_settings      = $block->layout_settings ? json_decode($block->layout_settings) : null;
-                $style_settings       = $block->style_settings ? json_decode($block->style_settings) : null;
-                if ($block->identifier==='header') {
+                $block_layout    = BlockLayout::whereId($blockLayoutId)->first();
+                $block           = $block_layout ? $block_layout->block : null;
+                $layout_settings = $block->layout_settings ? json_decode($block->layout_settings) : null;
+                $style_settings  = $block->style_settings ? json_decode($block->style_settings) : null;
+                if ($block->identifier === 'header') {
                     $layout_settings[2]->value = $agency->title;
                 }
                 if ($block->identifier === 'mid_footer') {
-                    $layout_settings[4]->features[2][1]->value = ($agency->address1?$agency->address1:'')
-                                        .($agency->address2?', '.$agency->address2:'')
-                                        .($agency->city?', '.$agency->city:'')
-                                        .($agency->state?', '.$agency->state:'')
-                                        .($agency->zipcode?', '.$agency->zipcode:'')
-                                        .($agency->countryDetails?', '.$agency->countryDetails->name:'');
+                    $layout_settings[4]->features[2][1]->value = ($agency->address1 ? $agency->address1 : '')
+                        .($agency->address2 ? ', '.$agency->address2 : '')
+                        .($agency->city ? ', '.$agency->city : '')
+                        .($agency->state ? ', '.$agency->state : '')
+                        .($agency->zipcode ? ', '.$agency->zipcode : '')
+                        .($agency->countryDetails ? ', '.$agency->countryDetails->name : '');
                 }
                 if ($block->identifier === 'footer') {
                     $layout_settings[0]->value = "Copyright © ".$agency->created_at->format('Y')."-{current_year}";
@@ -388,7 +457,9 @@ class InitialResourceCreatorService
                     'block_layout_id' => $blockLayoutId,
                     'order'           => $index + 1,
                     'agency_id'       => $agency->id,
-                    'settings'        => $block ? json_encode([['layout_settings' => $layout_settings], ['style_settings' => $style_settings]]) : null,
+                    'settings'        => $block ? json_encode([
+                        ['layout_settings' => $layout_settings], ['style_settings' => $style_settings]
+                    ]) : null,
                 ];
             }
 
