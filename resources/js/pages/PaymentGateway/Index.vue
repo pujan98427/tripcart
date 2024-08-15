@@ -314,6 +314,13 @@ function selectThisImage(image, socialType = null) {
                 title="Request Payment Gateway Integration "
                 @closeModal="closeModal"
             >
+                <p
+                    class="mt-1 text-base-70 text-sm"
+                >
+                    Is your preferred payment gateway not available on our platform? 
+                    No worries! Fill out this form to request the integration of your chosen payment gateway. 
+                    Our team will review your request and work to incorporate the payment gateway.
+                </p>
                 <div class="border-b border-base-30 my-6"></div>
                 <form class="space-y-6">
                     <!-- field -->
@@ -415,7 +422,7 @@ function selectThisImage(image, socialType = null) {
                 </p>
                 <p class="mt-1 text-base-70 text-sm" v-else>
                     You can
-                    <a href="" class="text-primary-100"> refer to this guide</a>
+                    <a :href="gateway.name=='stripe'?'https://stripe.com/':'https://www.paypal.com/home'" class="text-primary-100" target="_blank" rel="noopener noreferrer nofollow"> refer to this guide</a>
                     to obtain the necessary keys.
                 </p>
                 <div class="border-b border-base-30 my-6"></div>
