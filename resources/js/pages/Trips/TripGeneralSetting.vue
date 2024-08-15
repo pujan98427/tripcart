@@ -828,9 +828,9 @@ const selectedEditorTools = getAllTools();
                                 </p>
                                 <span
                                     :class="
-                                        showDropdown ? 'rotate-180' : 'rotate-0'
+                                        showDropdown ? '[transform:rotate(180deg)_scale(0.75)] ' : '[transform:rotate(0deg)_scale(0.75)] '
                                     "
-                                    class="absolute transition-all scale-75 duration-300 ease-in-out right-[14px] inline-block top-4 text-base-50"
+                                    class="absolute transition-all  duration-300 ease-in-out right-[14px] inline-block top-4 text-base-50"
                                 >
                                     <ChevronFatDownSvg />
                                 </span>

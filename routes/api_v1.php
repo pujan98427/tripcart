@@ -88,6 +88,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('get-user-by-id/{userId}', [AuthController::class, 'getUserById']);
         Route::post('delete-agency-user', [AuthController::class, 'deleteAgencyUser'])->middleware('can:admin_access');
         Route::post('agency-usages', [AuthController::class, 'AgencyUsages'])->middleware('can:admin_access');
+        Route::get('current-country', [AuthController::class, 'getCurrentCountry']);
     });
 
     Route::prefix('travel')->group(function () {

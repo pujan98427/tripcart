@@ -37,11 +37,11 @@ const stage = [
     },
     {
         id: 2,
-        title: " I want to start a travel business but haven’t started yet.",
+        title: "I want to start a travel business but haven't started yet.",
     },
     {
         id: 3,
-        title: " I am running a travel business but don’t have a website.",
+        title: "I am running a travel business but don't have a website.",
     },
 ];
 

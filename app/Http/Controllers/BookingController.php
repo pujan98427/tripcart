@@ -23,7 +23,9 @@ class BookingController extends Controller
 
     public function show(string $slug)
     {
-        $booking = Booking::with(['trip', 'travellers', 'leadTraveller', 'completedPayment' => fn($q) => $q->with('paymentGateway')])
+        $booking = Booking::with([
+            'trip', 'travellers', 'leadTraveller', 'completedPayment' => fn($q) => $q->with('paymentGateway')
+        ])
             ->where('agency_id', userAgency('id'))
             ->where('slug', $slug)
             ->first();
@@ -39,7 +41,8 @@ class BookingController extends Controller
 
         $price_details    = [];
         $extra_services   = [];
-        $price_categories = TripPriceCategory::select("id", "slug", "label", "agency_id", "status")->where('agency_id', userAgency('id'))->where("status", 1)->get();
+        $price_categories = TripPriceCategory::select("id", "slug", "label", "agency_id", "status")->where('agency_id',
+            userAgency('id'))->where("status", 1)->get();
         $trip_prices      = $booking->trip->prices;
 
         foreach ($booking->bookkeepings as $bookkeeping) {
@@ -54,8 +57,10 @@ class BookingController extends Controller
             }
             if ($bookkeeping->accountable_type == "App\Models\ExtraServiceItem") {
                 $extra_services[] = [
-                    "title" => $bookkeeping->accountable->title ?? "Deleted Add On",
-                    "cost"  => $bookkeeping->base_price * $bookkeeping->quantity,
+                    "title"      => $bookkeeping->accountable->title ?? "Deleted Add On",
+                    "cost"       => $bookkeeping->base_price * $bookkeeping->quantity,
+                    "quantity"   => $bookkeeping->quantity,
+                    "base_price" => $bookkeeping->base_price,
                 ];
             }
         }
@@ -99,32 +104,35 @@ class BookingController extends Controller
                 return $bookkeeping;
             });
 
-            $booking->subtotal    = $bookkeepings->sum("subtotal");
-            $booking->discount    = $bookkeepings->sum("discount");
-            $booking->amount      = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
-            if ( array_key_exists("mark_complete",$request["booking"])) {
+            $booking->subtotal = $bookkeepings->sum("subtotal");
+            $booking->discount = $bookkeepings->sum("discount");
+            $booking->amount   = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
+            if (array_key_exists("mark_complete", $request["booking"])) {
                 $booking->paid_amount = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
                 $booking->incompletedPayment()->update(['status' => PaymentStatusType::COMPLETED]);
-            }elseif($booking->completedPayment) {
+            } elseif ($booking->completedPayment) {
                 $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
             }
-            $booking->starts_at   = Carbon::parse($request["booking"]["date"]["start"]);
-            $booking->ends_at     = Carbon::parse($request["booking"]["date"]["end"]);
-            $booking->created_at  = Carbon::parse($request["booking"]["date"]["booked"]);
-            $booking->note        = $request["booking"]["note"] ?? "";
+            $booking->starts_at  = Carbon::parse($request["booking"]["date"]["start"]);
+            $booking->ends_at    = Carbon::parse($request["booking"]["date"]["end"]);
+            $booking->created_at = Carbon::parse($request["booking"]["date"]["booked"]);
+            $booking->note       = $request["booking"]["note"] ?? "";
             $booking->save();
 
             $booking->travellers()->delete();
 
-            $booking->travellers()->createMany(collect($request["booking"]["travelers"]["list"])->map(function ($traveller) {
+            $booking->travellers()->createMany(collect($request["booking"]["travelers"]["list"])->map(function (
+                $traveller
+            ) {
                 $dob = $traveller["dob"];
 
                 return [
                     "honorific"   => $traveller["honorific"],
-                    "full_name"   => $traveller["first_name"] . " " . $traveller["last_name"],
+                    "full_name"   => $traveller["first_name"]." ".$traveller["last_name"],
                     "email"       => $traveller["email"],
                     "phone"       => $traveller["phone"],
-                    "dob"         => Carbon::createFromFormat("Y-m-d", $dob["year"] . "-" . $dob["month"] . "-" . $dob["day"])->toDateTimeString(),
+                    "dob"         => Carbon::createFromFormat("Y-m-d",
+                        $dob["year"]."-".$dob["month"]."-".$dob["day"])->toDateTimeString(),
                     "nationality" => $traveller["country"],
                 ];
             })->toArray());

@@ -156,16 +156,18 @@ function errorMessage(index: number, field: string): Array<string | null> {
             <section class="pl-[282px]">
                 <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <form @submit.prevent="createExtraService">
-                        <div class="flex items-center justify-left">
+                        <div class="flex items-baseline justify-left">
                             <router-link :to="{ name: 'trip-extra-services' }" class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4">
                                 <ArrowLeftSvg />
                             </router-link>
-                            <h2 class="text-xl text-base-90">Add New Add-ons</h2>
+                            <div class="">
+                                <h2 class="text-xl text-base-90">Add New Add-ons</h2>
+                                <subdued>
+                                    Add one or more of this add-on. Traveller will be
+                                    able to select one of the option.
+                                </subdued>
+                            </div>
                         </div>
-                        <subdued>
-                            Add one or more of this add-on. Traveller will be
-                            able to select one of the option.
-                        </subdued>
                         <div class="border-t border-base-20 mt-4 mb-10"></div>
                         <input
                             type="text"

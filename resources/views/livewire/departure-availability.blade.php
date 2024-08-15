@@ -51,7 +51,7 @@
                             class="relative hover:z-[1] ["
                             x-data="{ startDate: date.start.start_at, diffInDays: 0 }"
                             x-init="calculateDiffInDays(startDate)"
-                            x-show="diffInDays > cutOfTime && (index <= 4 || bookingCardClass)"
+                            x-show="diffInDays > cutOfTime"
                             x-transition:enter="ease-out duration-300"
                             x-transition:enter-start="opacity-0 transform translate-y-4"
                             x-transition:enter-end="opacity-100 transform translate-y-0"
@@ -239,34 +239,6 @@
                         </div>
                     </template>
                 </div>
-                <template x-if="dates.dates[selectedIndex].length > 5">
-                    <div
-                        class="text-center"
-                        :class="[bookingButtonSelfClass, '']"
-                    >
-                        {{--
-                            <x-button
-                            type="button"
-                            class="mt-6 lg:mt-8 py-3 px-10"
-                            x-on:click="toggleBookingCards(false)"
-                            >
-                            Show More Upcoming Dates
-                            </x-button>
-                        --}}
-                        <x-button
-                            type="button"
-                            class="mt-6 lg:mt-8 py-3 px-10 upcoming-date-btn"
-                            x-on:click="toggleBookingCards"
-                        >
-                            <span x-show="!bookingCardClass">
-                                Show More Upcoming Dates
-                            </span>
-                            <span x-show="bookingCardClass">
-                                Show Less Upcoming Dates
-                            </span>
-                        </x-button>
-                    </div>
-                </template>
             </div>
         </div>
     </div>
@@ -278,7 +250,6 @@
             dates: @json($dates),
             groupDiscounts: @json($groupDiscounts),
             currency: @json($currency),
-            bookingCardClass: false,
             // bookingButtonSelfClass: 'block',
             selectedIndex: 0,
             cutOfTime: @json($cutOfTime) || 0,
@@ -292,18 +263,12 @@
                 this.dates.selectors[index].current = true;
                 this.prevIndex = this.selectedIndex;
                 this.selectedIndex = index;
-                this.bookingCardClass = true;
-                this.toggleBookingCards();
             },
             selectHandler() {
                 if (this.prevIndex !== null) {
                     this.dates.selectors[this.prevIndex].current = false;
                 }
                 this.dates.selectors[this.selectedIndex].current = true;
-                this.toggleBookingCards(false);
-            },
-            toggleBookingCards(reverse = false) {
-                this.bookingCardClass = !this.bookingCardClass;
             },
             calculateDiffInDays(startDate) {
                 let now = new Date().setHours(0, 0, 0, 0);

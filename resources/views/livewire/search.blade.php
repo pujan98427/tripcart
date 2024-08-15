@@ -161,19 +161,31 @@
                                 <ul class="mt-4 space-y-6">
                                     @foreach ($monthLists as $key=>$month)
                                     <li class="flex gap-3 items-center justify-between">
-                                        <label class="inline-flex gap-3 items-center" for="{{$month['date']}}">
-                                            <input wire:model.live="filterDates" type="radio" name="filterDate" id="{{$month['date']}}" value="{{$month['date']}}"
-                                                class="h-4 w-4 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput" 
+                                 
+                                    
+                                        <label class="inline-flex gap-3 items-center"   for="{{$month['date']}}">
+                                            <span class="relative flex items-center rounded-full cursor-pointer " >
+                                                <input
+                                                    type="radio"
+                                                wire:model.live="filterDates" type="radio" name="filterDate" id="{{$month['date']}}" value="{{$month['date']}}"
+                                                    class=" peer relative h-5 w-5 cursor-pointer appearance-none openInput  rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all duration-300 ease-in-out  checked:border-[rgb(var(--primary-color-100))]  "
                                                 />
-
-                                                <span class="cursor-pointer" >
-                                                    {{$key}}
+                                                <span
+                                                    class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]">
+                                                 
                                                 </span>
+                                            </span>
+                                            <span
+                                                class="  text-[rgb(var(--base-color-100))] cursor-pointer"
+                                                
+                                            >
+                                            {{$key}}
+                                            </span>
+                                        
                                         </label>
                                         <span class="text-tc_sm text-[rgb(var(--base-color-50))]">
                                             {{$month['count']}}
                                         </span>
-
                                     </li>
                                     @endforeach
                                 </ul>

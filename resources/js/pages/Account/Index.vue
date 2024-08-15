@@ -93,7 +93,6 @@ const initializeMenuItems = async () => {
         return true;
     });
 };
-
 onMounted(() => {
     initData();
     initializeMenuItems();
@@ -178,7 +177,7 @@ onMounted(() => {
             </ul>
         </div>
     </aside>
-    <main class="pl-[265px] bg-white min-h-full overflow-hidden">
+    <main class="pl-[265px] bg-white min-h-full overflow-x-hidden">
         <section class="flex-1 h-full relative">
             <div class="max-w-[1139px] p-8 bg-white mx-auto">
                 <router-view />

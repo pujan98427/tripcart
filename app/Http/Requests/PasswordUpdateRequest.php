@@ -28,8 +28,8 @@ class PasswordUpdateRequest extends FormRequest
             'old_password.required' => 'The old password is required.',
             'old_password.current_password' => 'The current password does not match.',
             'new_password.required' => 'The new password is required.',
-            'password_confirmation.required' => 'The confirmation password is required.',
-            'password_confirmation.confirmed' => 'The confirmation password does not match with the new password.'
+            'password_confirmation.required' => 'The password confirmation is required.',
+            'password_confirmation.confirmed' => 'The password confirmation does not match the new password.'
         ];
     }
 }
