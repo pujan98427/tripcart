@@ -145,7 +145,6 @@ class AgencyController extends Controller
         $agency->country_id = $request->country;
         $agency->is_configured = true;
         $agency->save();
-      
         /**
          * Save User's timezone
          */
@@ -154,12 +153,10 @@ class AgencyController extends Controller
             $user->timezone_id = $request->timezone_id;
             $user->save();
         }
-        
         $authUser = auth()->user();
         if ($agency) {
             InitialResourceCreatorService::initialResourceCreate($authUser, $agency);
         }
-
         $cache_key = clientDomainKey();
         Cache::forget("agency_" . $cache_key);
         return ApiResponse::created('Agency address saved successfully');

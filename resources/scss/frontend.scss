@@ -37,7 +37,7 @@ body {
 
     &:focus,
     &:focus-visible {
-        @apply outline-none;
+        @apply outline-0;
         box-shadow: none !important;
     }
 }

@@ -15,7 +15,9 @@ class SearchBooking extends Filter
                     $searchVal = str_replace('Mr. ', '', $filterValue);
                 } else if(str_contains($filterValue, 'Ms.')){
                     $searchVal = str_replace('Ms. ', '', $filterValue);
-                } else if(str_contains($filterValue, 'Mrs.')){
+                } else if(str_contains($filterValue, 'Miss')){
+                    $searchVal = str_replace('Miss ', '', $filterValue);
+                }else if(str_contains($filterValue, 'Mrs.')){
                     $searchVal = str_replace('Mrs. ', '', $filterValue);
                 }  else if(str_contains($filterValue, '#')){
                     $searchVal = str_replace('#', '', $filterValue);

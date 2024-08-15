@@ -16,7 +16,6 @@ const selectedCode = ref(null);
 const submitting = ref(false);
 const companyProfile = ref<Agency>(<Agency>{});
 const validationErrors = ref<UpdateAgencyValidation>(<UpdateAgencyValidation>{});
-
 async function getCountryCode(e = null, value = null){
     let input;
     if (value){
@@ -60,7 +59,7 @@ onMounted(async () => {
 </script>
 
 <template>
-    <div class=" ">
+    <div class="companyInfo ">
         <h2 class="text-3xl text-base-90">Company Profile</h2>
 
         <p class="text-base-70 text-sm mt-2">
@@ -71,17 +70,17 @@ onMounted(async () => {
         ></div>
         <form class="space-y-6" @submit.prevent="saveAgencyProfile">
             <div class="flex flex-col md:items-center md:flex-row gap-4">
-                <div class="basis-[248px]">
+                <div class="md:basis-[248px]">
                     <label for="trip" class="text-sm font-semibold text-base-100">Business Name</label>
                 </div>
-                <div class="flex-1">
+                <div class="md:flex-1">
                     <Input v-model="companyProfile.title" type="text" class="" placeholder="Enter company name"/>
                     <ValidationError v-if="validationErrors.title" :errors="validationErrors.title" />
                 </div>
             </div>
 
             <div class="flex md:items-center flex-col md:flex-row gap-4">
-                <div class="basis-[248px]">
+                <div class="md:basis-[248px]">
                     <label for="trip" class="text-sm font-semibold text-base-100">Phone Number</label>
                 </div>
                 <div class="flex-1 5">
@@ -102,11 +101,11 @@ onMounted(async () => {
             </div>
             <!-- form field -->
             <div class="flex flex-col md:flex-row gap-4">
-                <div class="basis-[248px]">
+                <div class="md:basis-[248px]">
                     <label for="trip" class="text-sm font-semibold text-base-100">Address</label>
                 </div>
                 <div class="flex-1 space-y-4">
-                    <div class="flex gap-6">
+                    <div class="flex flex-col md:flex-row gap-6">
                         <div class="flex-1">
                             <label for="trip" class="text-sm font-medium text-base-90">Address 1</label>
                             <Input v-model="companyProfile.address1" type="text" class="mt-1.5" placeholder="Enter address" />
@@ -118,7 +117,7 @@ onMounted(async () => {
                             <ValidationError v-if="validationErrors.address2" :errors="validationErrors.address2" />
                         </div>
                     </div>
-                    <div class="flex gap-6">
+                    <div class="flex-col md:flex-row gap-6">
                         <div class="flex-1">
                             <label for="trip" class="text-sm font-medium text-base-90">City</label>
                             <Input v-model="companyProfile.city" type="text" class="mt-1.5" placeholder="Enter city name" />
@@ -130,7 +129,7 @@ onMounted(async () => {
                             <ValidationError v-if="validationErrors.state" :errors="validationErrors.state" />
                         </div>
                     </div>
-                    <div class="flex gap-6">
+                    <div class="flex flex-col md:flex-row gap-6">
                         <div class="flex-1">
                             <label for="trip" class="text-sm font-medium text-base-90">Country</label>
                             <v-select
@@ -166,4 +165,8 @@ onMounted(async () => {
     </div>
 </template>
 
-<style scoped></style>
+<style >
+#app:has(.companyInfo) {
+    height: 100%;
+}
+</style>
