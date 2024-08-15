@@ -65,10 +65,10 @@ const updateFeatureStatus = (section, value) => {
             <section class="pl-[282px] overflow-hidden">
                 <div class="max-w-[1200px] p-8 bg-white mx-auto">
                     <div class="">
-                        <h2 class="text-3xl text-base-90">Features</h2>
+                        <h2 class="text-3xl text-base-90">Tools</h2>
 
                         <p class="text-base-70 text-sm mt-2">
-                            Add powerful features to your website.
+                            Add powerful tools to your website.
                         </p>
                         <div
                             class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "
