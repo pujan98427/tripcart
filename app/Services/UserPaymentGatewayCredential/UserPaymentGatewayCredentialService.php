@@ -96,8 +96,10 @@ class UserPaymentGatewayCredentialService
     {
         return GatewayMethodConset::query()->filterByAgency()->with(['termsConditionPage'=>function($query){
             $query->select('id','title','slug');
+        },'privacyPolicyPage'=>function($query){
+            $query->select('id','title','slug');
         }])->where('is_default', true)
-        ->select('default_payment_gateway_id as payment_gateway_id','privacy_consent','terms_condition_page_id')
+        ->select('default_payment_gateway_id as payment_gateway_id','privacy_consent','terms_condition_page_id','privacy_policy_page_id')
         ->first();
     }
 }
