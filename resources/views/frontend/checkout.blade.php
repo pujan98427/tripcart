@@ -280,8 +280,11 @@
                                                 >
                                                     {{ optional($defaultConsent->termsConditionPage)->title }}
                                                 </a>
-                                                @if(optional($defaultConsent->privacyPolicyPage)->slug)
-                                                    and
+                                                @if(optional($defaultConsent->termsConditionPage)->slug && optional($defaultConsent->privacyPolicyPage)->slug)
+                                                and
+                                                @endif
+
+                                                @if(optional($defaultConsent->privacyPolicyPage)->slug)                                                    
                                                     <a
                                                         href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
                                                         class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
