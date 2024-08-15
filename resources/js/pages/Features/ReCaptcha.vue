@@ -7,7 +7,7 @@ const router = useRouter();
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
-import GoBackButton from "../Trips/nav/GoBackButton.vue";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import Input from "@/components/Input.vue";
 import Button from "@/components/Button.vue";
 import AddSvg from "@/svgs/AddSvg.vue";
@@ -98,9 +98,15 @@ async function storeRedirection() {
             <section class="pl-[282px] overflow-hidden">
                 <div class="max-w-[1200px] over px-8 py-4 bg-white mx-auto">
                     <div class="">
-                        <GoBackButton @back="router.push({ name: 'features' })"
-                            >Back to Features</GoBackButton
-                        >
+                        <div class="flex items-center text-base-90 font-medium">
+                            <router-link
+                                :to="{ name: 'features' }"
+                                class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
+                                >
+                                    <ArrowLeftSvg />
+                            </router-link>
+                            Back
+                        </div>
                         <div
                             class="border-t border-base-30 mt-4 mb-6 mx-[calc(50%_-_50vw)] w-screen"
                         ></div>
