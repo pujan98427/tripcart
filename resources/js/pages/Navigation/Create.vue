@@ -195,11 +195,11 @@ function errorMessage(
                     <h2 class="text-3xl">
                         <router-link
                             :to="{ name: 'navigation' }"
-                            class="inline-flex items-center gap-4 hover:text-primary-100"
+                            class="inline-flex items-center border-r border-base-30 gap-4 mr-4 pr-4 hover:text-primary-100"
                         >
                             <ArrowLeftSvg />
-                            {{ computedMenuTitle }}
                         </router-link>
+                        {{ computedMenuTitle }}
                     </h2>
 
                     <div class="border-b border-base-20 my-6"></div>
