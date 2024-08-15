@@ -4,207 +4,147 @@ namespace App\Traits\Checkout;
 
 trait CheckoutTraits
 {
-    /**
-     * Calculates group discounts for a specific price category ID.
-     *
-     * @param int $id
-     * @return void
-     */
-    public function calculateGroupDiscount(int $id): void
-    {
-        if ($this->hasGroupDiscount($this->dateWithPrice->prices, $id)) {
-            $this->applyDiscountsFromDateWithPrice($id);
-        } else {
-            $this->applyDiscountsFromTrip($id);
-        }
-    }    
-
-    /**
-     * Calculates decreasing group discounts for a specific price category ID.
-     *
-     * @param int $id
-     * @return void
-     */
-    public function calculateDecreasingGroupDiscount(int $id): void
-    {
-        if ($this->hasGroupDiscount($this->dateWithPrice->prices, $id)) {
-            $this->applyDecreasingDiscountsFromDateWithPrice($id);
-        } else {
-            $this->applyDecreasingDiscountsFromTrip($id);
-        }
-    }
-
-    /**
-     * Calculates the subtotal and discount for travelers.
-     *
-     * @return void
-     */
     private function generateSubtotalAndDiscount(): void
     {
         $this->travellerSubtotal = 0;
         $this->travellerDiscount = 0;
 
         foreach ($this->initialPriceForReference as $price) {
-            $category = $price['category'];
-            $crossedPrice = (int) $price['crossed_price'];
-            $sellingPrice = (int) $price['selling_price'];
-            $travellerCount = $this->travellerDetail[$category];
-
-            // Accumulate subtotal and discount
-            $this->travellerSubtotal += $travellerCount * $crossedPrice;
-            $this->travellerDiscount += $this->calculateDiscount($crossedPrice, $sellingPrice, $travellerCount);
+            $this->updateSubtotal($price);
+            $this->updateDiscount($price);
         }
     }
 
-    /**
-     * Calculates the discount based on crossed and selling prices.
-     *
-     * @param int $crossedPrice
-     * @param int $sellingPrice
-     * @param int $travellerCount
-     * @return int
-     */
-    private function calculateDiscount(int $crossedPrice, int $sellingPrice, int $travellerCount): int
+    private function updateSubtotal(array $price): void
     {
+        $category = $price['category'];
+        $crossedPrice = (int) $price['crossed_price'];
+        $this->travellerSubtotal += $this->travellerDetail[$category] * $crossedPrice;
+    }
+
+    private function updateDiscount(array $price): void
+    {
+        $crossedPrice = (int) $price['crossed_price'];
+        $sellingPrice = (int) $price['selling_price'];
         $discount = $crossedPrice > $sellingPrice ? $crossedPrice - $sellingPrice : 0;
-        return $travellerCount * $discount;
+        $this->travellerDiscount += $this->travellerDetail[$price['category']] * $discount;
     }
 
-    /**
-     * Checks if there is a group discount for the given price category.
-     *
-     * @param \Illuminate\Database\Eloquent\Collection $prices
-     * @param int $id
-     * @return bool
-     */
-    private function hasGroupDiscount($prices, int $id): bool
+    public function calculateGroupDiscount(int $id): void
     {
-        foreach ($prices as $price) {
-            if ($price->trip_price_category_id === $id && $price->groupDiscounts->isNotEmpty()) {
-                return true;
-            }
-        }
-        return false;
-    }
+        $hasDateGroupDiscount = $this->applyDateGroupDiscount($id);
 
-    /**
-     * Updates the selling price for a given category in the initial price reference.
-     *
-     * @param int $id
-     * @param float $price
-     * @return void
-     */
-    private function updateInitialPriceForCategory(int $id, float $price): void
-    {
-        foreach ($this->initialPriceForReference as &$value) {
-            if ($value['category'] === $id) {
-                $value['selling_price'] = $price;
-            }
+        if (!$hasDateGroupDiscount) {
+            $this->applyTripGroupDiscount($id);
         }
     }
 
-    /**
-     * Applies discounts to the initial prices based on the provided discounts and count.
-     *
-     * @param array $discounts
-     * @param int $count
-     * @param int $id
-     * @return void
-     */
-    private function applyDiscounts(array $discounts, int $count, int $id): void
+    private function applyDateGroupDiscount(int $id): bool
     {
-        $isDiscountLastIndex = count($discounts) - 1;
+        $hasDateGroupDiscount = false;
 
-        foreach ($discounts as $index => $discount) {
-            // Check if discount is applicable
-            if (($isDiscountLastIndex === $index && $discount->min_person <= $count && $discount->max_person === null) ||
-                ($discount->min_person <= $count && $count <= $discount->max_person)
-            ) {
-                $this->updateInitialPriceForCategory($id, $discount->price);
-            }
-        }
-    }
+        if ($this->dateWithPrice->prices->count() > 0) {
+            foreach ($this->dateWithPrice->prices as $price) {
+                if ($price->trip_price_category_id === $id && $price->groupDiscounts->count() > 0) {
+                    $count = $this->travellerDetail[$id];
+                    $hasDateGroupDiscount = true;
 
-    /**
-     * Applies discounts from date-specific prices.
-     *
-     * @param int $id
-     * @return void
-     */
-    private function applyDiscountsFromDateWithPrice(int $id): void
-    {
-        foreach ($this->dateWithPrice->prices as $price) {
-            if ($price->trip_price_category_id === $id) {
-                $count = $this->travellerDetail[$id];
-                $this->applyDiscounts($price->groupDiscounts->toArray(), $count, $id);
-            }
-        }
-    }
-
-    /**
-     * Applies discounts from trip-specific prices and resets price if no discount applies.
-     *
-     * @param int $id
-     * @return void
-     */
-    private function applyDiscountsFromTrip(int $id): void
-    {
-        foreach ($this->trip->prices as $tripPrice) {
-            if ($tripPrice->has_group_discount && $tripPrice->trip_price_category_id === $id && $tripPrice->groupDiscounts->isNotEmpty()) {
-                $count = $this->travellerDetail[$id];
-                $this->applyDiscounts($tripPrice->groupDiscounts->toArray(), $count, $id);
-            } else {
-                $this->resetPriceForCategory($id, $tripPrice);
-            }
-        }
-    }
-
-    /**
-     * Resets the selling price for a category based on trip price.
-     *
-     * @param int $id
-     * @param $tripPrice
-     * @return void
-     */
-    private function resetPriceForCategory(int $id, $tripPrice): void
-    {
-        foreach ($this->initialPriceForReference as $priceIndex => $value) {
-            if ($tripPrice->selling_price === $this->dateWithPrice->prices[$priceIndex]->selling_price) {
-                if ($value['category'] === $id) {
-                    $this->initialPriceForReference[$priceIndex]['selling_price'] = $tripPrice->selling_price;
+                    $this->updateSellingPriceWithDiscount($price->groupDiscounts, $count, $id);
                 }
             }
         }
-    }    
 
-    /**
-     * Applies decreasing group discounts from date-specific prices.
-     *
-     * @param int $id
-     * @return void
-     */
-    private function applyDecreasingDiscountsFromDateWithPrice(int $id): void
+        return $hasDateGroupDiscount;
+    }
+
+    private function applyTripGroupDiscount(int $id): void
     {
-        foreach ($this->dateWithPrice->prices as $price) {
-            if ($price->trip_price_category_id === $id) {
+        foreach ($this->trip->prices as $tripPrice) {
+            if (!$tripPrice->has_group_discount) {
+                continue;
+            }
+
+            if ($tripPrice->trip_price_category_id === $id && $tripPrice->groupDiscounts->count() > 0) {
                 $count = $this->travellerDetail[$id];
-                $this->applyDiscounts($price->groupDiscounts->toArray(), $count, $id);
+                $this->updateSellingPriceWithDiscount($tripPrice->groupDiscounts, $count, $id, $tripPrice->selling_price);
+            } else {
+                $this->resetSellingPrice($id, $tripPrice->selling_price);
             }
         }
     }
 
-    /**
-     * Applies decreasing group discounts from trip-specific prices.
-     *
-     * @param int $id
-     * @return void
-     */
-    private function applyDecreasingDiscountsFromTrip(int $id): void
+    private function updateSellingPriceWithDiscount($discounts, int $count, int $id, $sellingPrice = null): void
+    {
+        $isDiscountLastIndex = $discounts->count() - 1;
+
+        foreach ($discounts as $index => $discount) {
+            if ($this->isApplicableDiscount($index, $isDiscountLastIndex, $discount, $count)) {
+                $this->updatePriceReference($id, $discount->price, $sellingPrice);
+            }
+        }
+    }
+
+    private function isApplicableDiscount(int $index, int $isDiscountLastIndex, $discount, int $count): bool
+    {
+        return ($isDiscountLastIndex === $index && $discount->min_person <= $count && $discount->max_person === null)
+            || ($discount->min_person <= $count && $count <= $discount->max_person);
+    }
+
+    private function updatePriceReference(int $id, float $newPrice, $sellingPrice = null): void
+    {
+        foreach ($this->initialPriceForReference as $index => $value) {
+            if ($value['category'] === $id && ($sellingPrice === null || $this->dateWithPrice->prices[$index]->selling_price === $sellingPrice)) {
+                $this->initialPriceForReference[$index]['selling_price'] = $newPrice;
+            }
+        }
+    }
+
+    private function resetSellingPrice(int $id, float $sellingPrice): void
+    {
+        foreach ($this->initialPriceForReference as $index => $value) {
+            if ($value['category'] === $id) {
+                $this->initialPriceForReference[$index]['selling_price'] = $sellingPrice;
+            }
+        }
+    }
+
+    public function calculateDecreasingGroupDiscount(int $id): void
+    {
+        $hasGroupDiscount = $this->applyDateGroupDiscountForDecreasing($id);
+
+        if (!$hasGroupDiscount) {
+            $this->applyTripGroupDiscountForDecreasing($id);
+        }
+    }
+
+    private function applyDateGroupDiscountForDecreasing(int $id): bool
+    {
+        $hasGroupDiscount = false;
+
+        if ($this->dateWithPrice->prices->count() > 0) {
+            foreach ($this->dateWithPrice->prices as $price) {
+                if ($price->trip_price_category_id === $id && $price->groupDiscounts->count() > 0) {
+                    $count = $this->travellerDetail[$id];
+                    $hasGroupDiscount = true;
+
+                    $this->updateSellingPriceWithDiscount($price->groupDiscounts, $count, $id);
+                }
+            }
+        }
+
+        return $hasGroupDiscount;
+    }
+
+    private function applyTripGroupDiscountForDecreasing(int $id): void
     {
         foreach ($this->trip->prices as $price) {
-            if ($price->has_group_discount && $price->trip_price_category_id === $id) {
+            if (!$price->has_group_discount) {
+                continue;
+            }
+
+            if ($price->trip_price_category_id === $id && $price->groupDiscounts->count() > 0) {
                 $count = $this->travellerDetail[$id];
-                $this->applyDiscounts($price->groupDiscounts->toArray(), $count, $id);
+                $this->updateSellingPriceWithDiscount($price->groupDiscounts, $count, $id);
             }
         }
     }
