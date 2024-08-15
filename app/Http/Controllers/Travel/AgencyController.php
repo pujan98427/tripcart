@@ -152,22 +152,6 @@ class AgencyController extends Controller
         return ApiResponse::created('Agency address saved successfully');
     }
 
-    public function createTermsConditionPage($agency)
-    {
-        BlogPage::create([
-            "title" => "Terms & conditions",
-            "slug" => "terms-conditions",
-            "status" => true,
-            "published" => true,
-            "description" => "",
-            "agency_id" => $agency->id,
-            "user_id" => auth()->id(),
-            "author_id" => auth()->id(),
-            "published_on" => now()
-        ]);
-    }
-
-
     public function getCurrencyList()
     {
         return $this->getCurrenciesOrCheckSymbol('list');
