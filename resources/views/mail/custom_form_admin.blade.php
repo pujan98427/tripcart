@@ -1,4 +1,4 @@
-@extends('mail.partials.layout')
+@extends('mail.partials.layout', ['hasCustomFooter' => true])
 @section('body')
     <table class="inner-body" align="center" width="570" cellpadding="0" cellspacing="0" role="presentation">
         <!-- Body content -->
