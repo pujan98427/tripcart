@@ -422,7 +422,7 @@ function selectThisImage(image, socialType = null) {
                 </p>
                 <p class="mt-1 text-base-70 text-sm" v-else>
                     You can
-                    <a :href="gateway.name=='stripe'?'https://stripe.com/':'https://www.paypal.com/home'" class="text-primary-100" target="_blank" rel="noopener noreferrer nofollow"> refer to this guide</a>
+                    <a :href="gateway.name=='Stripe'?'https://stripe.com/':'https://www.paypal.com/home'" class="text-primary-100" target="_blank" rel="noopener noreferrer nofollow"> refer to this guide</a>
                     to obtain the necessary keys.
                 </p>
                 <div class="border-b border-base-30 my-6"></div>
