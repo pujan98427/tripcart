@@ -24,13 +24,22 @@
                             <strong>Message:</strong> {{ $messages }}
                         </div>
                         <div class="mt-2">
-                            <strong>Agency:</strong> {{ $agency }}
+                            <strong>Agency:</strong> {{ $agency->title }}
+                        </div>
+                        <div class="mt-2">
+                            <strong>Name:</strong> {{ $agency->user->fullname }}
+                        </div>
+                        <div class="mt-2">
+                            <strong>Email:</strong> {{ $agency->user->email }}
+                        </div>
+                        <div class="mt-2">
+                            <strong>Site:</strong> {{ $agency->custom_domain ?? $agency->domain }}
                         </div>
                     </div>
                     <div class="mt-8">
                         Best regards,
                         <br />
-                        <strong>{{$agency}}</strong>
+                        <strong>{{$agency->user->fullname}}</strong>
                     </div>
                 </div>
             </td>

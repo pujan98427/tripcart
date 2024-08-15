@@ -24,7 +24,7 @@ class PaymentGatewayService
     public function sendRequestPaymentGatewayMail(array $request): bool
     {
         try {
-            $request['agency'] = userAgency('title');
+            $request['agency'] = userAgency();
             foreach(['hello@raushanjaiswal.com','nabinjaiswal@gmail.com'] as $recipient){
                 Mail::to($recipient)->send(new RequestPaymentGateway($request));
             }
