@@ -5,14 +5,13 @@ namespace Tests\Feature;
 use App\Models\User;
 use Illuminate\Foundation\Testing\RefreshDatabase;
 use Illuminate\Foundation\Testing\WithFaker;
+use Laravel\Socialite\Facades\Socialite;
+use Tests\InitTrait;
 use Tests\TestCase;
 
 class AuthenticationTest extends TestCase
 {
-    public function createUser()
-    {
-        return User::factory()->create();
-    }
+    use RefreshDatabase, InitTrait;
 
     public function test_user_can_register()
     {
@@ -46,7 +45,7 @@ class AuthenticationTest extends TestCase
 
     public function test_admin_can_login()
     {
-        $user = User::factory()->create();
+        $user = $this->initUser()["user"];
 
         $response = $this->json('POST', '/login', [
             'email' => $user->email,
@@ -58,7 +57,7 @@ class AuthenticationTest extends TestCase
 
     public function test_admin_cannot_login_with_wrong_credentials()
     {
-        $user = User::factory()->create();
+        $user = $this->initUser()["user"];
 
         $response = $this->json('POST', '/login', [
             'email' => $user->email,
@@ -77,7 +76,7 @@ class AuthenticationTest extends TestCase
 
     public function test_authenticated_user_can_get_user_data(): void
     {
-        $user = $this->createUser();
+        $user = $this->initUser()["user"];
         $response = $this->actingAs($user)->json('GET', '/api/v1/user');
 
         $response->assertStatus(200);
@@ -85,7 +84,7 @@ class AuthenticationTest extends TestCase
 
     public function test_authenticated_user_can_change_password(): void
     {
-        $user = $this->createUser();
+        $user = $this->initUser()["user"];
         $response = $this->actingAs($user)->json('POST', '/api/v1/auth/password-change', [
             'old_password' => 'password',
             'new_password' => 'new_password',
@@ -108,7 +107,7 @@ class AuthenticationTest extends TestCase
 
     public function test_authenticated_user_cannot_change_password_if_old_password_mismatch(): void
     {
-        $user = $this->createUser();
+        $user = $this->initUser()["user"];
         $response = $this->actingAs($user)->json('POST', '/api/v1/auth/password-change', [
             'old_password' => 'mistake_password',
             'new_password' => 'new_password',
@@ -120,7 +119,7 @@ class AuthenticationTest extends TestCase
 
     public function test_authenticated_user_can_logout(): void
     {
-        $user = $this->createUser();
+        $user = $this->initUser()["user"];
         $response = $this->actingAs($user)->json('POST', '/logout');
 
         $response->assertStatus(204);
@@ -135,8 +134,7 @@ class AuthenticationTest extends TestCase
 
     public function test_check_unique_username()
     {
-
-        $user = User::factory()->create();
+        $user = $this->initUser()["user"];
         $response = $this->actingAs($user)->json('POST', '/api/v1/auth/check-username', [
             'username' => $user->username,
         ]);
@@ -145,7 +143,7 @@ class AuthenticationTest extends TestCase
 
     public function test_check_unique_subdomain()
     {
-        $user = User::factory()->create();
+        $user = $this->initUser()["user"];
         $response = $this->actingAs($user)->json('POST', '/api/v1/auth/check-subdomain', [
             'subdomain' => $user->subdomain,
         ]);
@@ -155,7 +153,7 @@ class AuthenticationTest extends TestCase
 
     public function test_authenticated_user_can_update_profile()
     {
-        $user = $this->createUser();
+        $user = $this->initUser()["user"];
         $response = $this->actingAs($user)->json('POST', '/api/v1/auth/update-profile', [
             'first_name' => 'John',
             'last_name' => 'Doe',
@@ -163,6 +161,30 @@ class AuthenticationTest extends TestCase
             'username' => 'johndoe',
             'subdomain' => 'johndoe',
         ]);
+
+        $response->assertStatus(200);
+    }
+
+    public function test_get_current_country()
+    {
+        $user = $this->initUser()["user"];
+        $response = $this->actingAs($user)->json('GET', '/api/v1/auth/current-country');
+        $response->assertStatus(200);
+    }
+
+    /**
+     * oAuth tests
+     */
+    public function test_user_can_be_redirected_to_google()
+    {
+        $response = $this->get('/api/v1/oauth/google');
+
+        $response->assertStatus(200);
+    }
+
+    public function test_google_callback()
+    {
+        $response = $this->get('/api/v1/oauth/google/callback');
 
         $response->assertStatus(200);
     }

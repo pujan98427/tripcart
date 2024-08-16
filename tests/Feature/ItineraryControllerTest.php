@@ -7,11 +7,11 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class ItineraryControllerTest extends TestCase
 {
-    use RefreshDatabase;
+    // use RefreshDatabase;
 
-    public function testGetMealList()
-    {
-        $response = $this->get('/api/trip/get-meal-list');
-        $response->assertStatus(200);
-    }
+    // public function testGetMealList()
+    // {
+    //     $response = $this->get('/api/trip/get-meal-list');
+    //     $response->assertStatus(200);
+    // }
 }

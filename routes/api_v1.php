@@ -88,7 +88,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('get-user-by-id/{userId}', [AuthController::class, 'getUserById']);
         Route::post('delete-agency-user', [AuthController::class, 'deleteAgencyUser'])->middleware('can:admin_access');
         Route::post('agency-usages', [AuthController::class, 'AgencyUsages'])->middleware('can:admin_access');
-        Route::get('current-country', [AuthController::class, 'getCurrentCountry']);
+        Route::get('current-country', [AuthController::class, 'getCurrentCountry']); // tested
     });
 
     Route::prefix('travel')->group(function () {
@@ -170,7 +170,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('delete-activity-image', [ActivityController::class, 'deleteActivityImage']);
         Route::post('activities-page-builder', [ActivityController::class, 'getActivitiesForPageBuilder']);
         Route::post('delete-selected-activities', [ActivityController::class, 'deleteSelectedActivities']);
-        Route::apiResource('activities', ActivityController::class);
+        Route::apiResource('activities', ActivityController::class); //
 
         Route::get('get-meal-list', [ItineraryController::class, 'getMealList']);
         Route::post('create-trip-infos/{trip_slug}', [TripInfoController::class, 'createTripInfo']);
@@ -333,5 +333,5 @@ Route::middleware('auth:sanctum')->group(function () {
         });
 });
 
-Route::get('oauth/google', [OAuthController::class, 'toGoogle']);
-Route::get('oauth/google/callback', [OAuthController::class, 'fromGoogle'])->name('google.callback');
+Route::get('oauth/google', [OAuthController::class, 'toGoogle']); //tested
+Route::get('oauth/google/callback', [OAuthController::class, 'fromGoogle'])->name('google.callback'); //tested

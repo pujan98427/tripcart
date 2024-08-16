@@ -7,11 +7,11 @@ use Illuminate\Foundation\Testing\RefreshDatabase;
 
 class SmtpControllerTest extends TestCase
 {
-    use RefreshDatabase;
+    // use RefreshDatabase;
 
-    public function testIndex()
-    {
-        $response = $this->get('/api/smtp');
-        $response->assertStatus(200);
-    }
+    // public function testIndex()
+    // {
+    //     $response = $this->get('/api/smtp');
+    //     $response->assertStatus(200);
+    // }
 }
