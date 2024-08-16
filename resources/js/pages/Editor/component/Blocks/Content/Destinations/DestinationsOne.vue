@@ -144,7 +144,7 @@ const getDestinationsData = async () => {
             {{ props.layout_settings[2].value }}
         </p>
         <div
-            class="container-1320 mx-auto flex flex-wrap justify-center gap-5 md:gap-[22px] mt-8 md:mt-14"
+            class="container-1320 mx-auto flex flex-wrap justify-center gap-y-8 gap-x-[22px]  mt-8 md:mt-14"
         >
             <template v-if="showDummyData">
                 <div
@@ -179,7 +179,7 @@ const getDestinationsData = async () => {
                                 </p>
                             </div>
                             <div
-                                class="relative mt-4 translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
+                                class="absolute group:relative mt-4 w-full translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
                             >
                                 <a
                                     v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
@@ -232,7 +232,7 @@ const getDestinationsData = async () => {
                                 </p>
                             </div>
                             <div
-                                class="absolute group:relative mt-4 translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
+                                class="absolute group:relative mt-4 w-full translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
                             >
                                 <a
                                     v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
