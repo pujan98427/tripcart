@@ -22,17 +22,9 @@ class CounterComponent extends Component
 
     public function mount(int $categoryId, string $title, bool $isInitialCategory, Collection $tripPrices, $oldCount=0): void
     {
-        // $this->max_pax = null;
-
         $this->isAllowed = true;
         $this->categoryId = $categoryId;
         $this->title = $title;
-        // foreach ($tripPrices as $price) {
-        //     if($this->categoryId == $price->trip_price_category_id){
-        //         $this->max_pax = $price->max_pax;
-        //         break;
-        //     }
-        // }
         if($isInitialCategory){
             $this->travellerCount++;
             $this->dispatch('update-traveller-count-component', $this->title);
