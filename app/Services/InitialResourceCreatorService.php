@@ -4,13 +4,11 @@ namespace App\Services;
 
 use App\Enums\PageType;
 use App\Enums\PaymentGatewayType;
-use App\Mail\CustomForm;
 use App\Models\BlockLayout;
 use App\Models\BlogPage;
 use App\Models\CustomForm as ModelsCustomForm;
 use App\Models\GatewayMethodConset;
 use App\Models\Page;
-use App\Models\Payment;
 use App\Models\PaymentGateway;
 use App\Models\TripInfo;
 use App\Repositories\PageLayoutRepository;
@@ -303,7 +301,7 @@ class InitialResourceCreatorService
         $inquiryForm = ModelsCustomForm::updateOrCreate(
             [
                 'agency_id' => $agency->id,
-                'slug'      => 'inquiry-form-2',
+                'slug'      => 'inquiry-form',
             ],
             [
                 'title'     => 'Inquiry Form',
@@ -363,17 +361,18 @@ class InitialResourceCreatorService
         $contactForm = ModelsCustomForm::updateOrCreate(
             [
                 'agency_id' => $agency->id,
-                'slug'      => 'contact-form',
+                'slug'      => 'contact',
             ],
             [
-                'title'     => 'Contact Form',
+                'title'     => 'Contact',
                 'is_active' => true,
             ]
         );
         if ($contactForm) {
+            $contactForm->Fields()->delete();
             $contactForm->Fields()->createMany([
                 [
-                    'label'       => 'Name',
+                    'label'       => 'Full Name',
                     'slug'        => 'name',
                     'type'        => 'text',
                     'is_required' => true,
@@ -401,7 +400,7 @@ class InitialResourceCreatorService
                     'is_active'   => true,
                 ],
             ]);
-            $contactForm->formSettings()->create([
+            $settings = [
                 "admin_notification_to_address" => $user->email,
                 "admin_notification_subject"    => "Contact Form",
                 "reply_to"                      => $user->email,
@@ -410,7 +409,12 @@ class InitialResourceCreatorService
                 "email_subject"                 => 'Contact Form',
                 "confirmation_message"          => 'Thank you for submitting your Message. We will contact you soon.',
                 "email_message"                 => '<p>Dear {first_name},</p><p>Thank you for reaching out to us. We have received your message and appreciate your interest. Our team is currently reviewing your request and will get back to you as soon as possible.</p>',
-            ]);
+            ];
+            if ($contactForm->formSettings) {
+                $contactForm->formSettings()->update($settings);
+            } else {
+                $contactForm->formSettings()->create($settings);
+            }
         }
     }
 
