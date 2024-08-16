@@ -93,7 +93,7 @@ const insertImportFile = (target: HTMLIFrameElement, file: string) => {
 <template>
     <div class="tripcart-iframe mx-auto transition-all duration-300 ease-in-out ">
         <div
-            :style="{ maxHeight: containerStyle.maxHeight }"
+           
             v-show="$slots.default"
             class="min-h-[calc(100%_-_79px)] h-full"
         >

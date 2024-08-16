@@ -23,13 +23,30 @@ async function init() {
 
 onMounted(() => {
     init();
+    if (import.meta.env.VITE_DISABLE_INSPECT === "true") {
+        document.addEventListener("contextmenu", function (event) {
+            event.preventDefault();
+        });
+
+        // Disable F12, Ctrl+Shift+I, Ctrl+Shift+J, Ctrl+U
+        document.addEventListener("keydown", function (event) {
+            if (
+                event.key === "F12" ||
+                (event.ctrlKey &&
+                    event.shiftKey &&
+                    (event.key === "I" || event.key === "J")) ||
+                (event.ctrlKey && event.key === "U")
+            ) {
+                event.preventDefault();
+            }
+        });
+    }
 });
 </script>
 
 <template>
     <router-view v-if="!loading" />
     <Preloader v-else />
-    
 </template>
 <style lang="scss" scoped>
 .fade-enter-active,

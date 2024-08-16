@@ -116,7 +116,7 @@ onMounted(() => {
             responsiveSize.value = 'w-full'
         }
         else if(data == 'tablet'){
-            responsiveSize.value = 'w-[769px]'
+            responsiveSize.value = 'w-[767px]'
         }
         else if(data == 'mobile'){
             responsiveSize.value = 'w-[420px]'
@@ -875,7 +875,7 @@ const scrollAside = () => {
                             :style="{
                                 '--colorpicker-test': builderStore.color,
                             }"
-                            class="max-w-[1386px] p-8 mx-auto"
+                            class="max-w-[1386px] p-4 sm:p-8 mx-auto"
                         >
                             <div
                                 class="max-w-[860px] mx-auto"
@@ -1043,7 +1043,7 @@ body:has(.builder-frontend){
 .w-\[420px\] {
     width: 420px;
 }
-.w-\[769px\] {
-    width: 769px;
+.w-\[767px\] {
+    width: 767px;
 }
 </style>
