@@ -4,6 +4,7 @@ namespace App\Livewire;
 
 use Illuminate\Database\Eloquent\Collection;
 use Livewire\Component;
+use Livewire\Attributes\On;
 
 class CounterComponent extends Component
 {
@@ -11,6 +12,8 @@ class CounterComponent extends Component
     public int $travellerCount = 0;
 
     public ?int $max_pax = null;
+
+    public $isAllowed = true;
     public ?int $categoryId = null;
 
     public bool $isInitialCategory = false;
@@ -19,15 +22,17 @@ class CounterComponent extends Component
 
     public function mount(int $categoryId, string $title, bool $isInitialCategory, Collection $tripPrices, $oldCount=0): void
     {
-        $this->max_pax = null;
+        // $this->max_pax = null;
+
+        $this->isAllowed = true;
         $this->categoryId = $categoryId;
         $this->title = $title;
-        foreach ($tripPrices as $price) {
-            if($this->categoryId == $price->trip_price_category_id){
-                $this->max_pax = $price->max_pax;
-                break;
-            }
-        }
+        // foreach ($tripPrices as $price) {
+        //     if($this->categoryId == $price->trip_price_category_id){
+        //         $this->max_pax = $price->max_pax;
+        //         break;
+        //     }
+        // }
         if($isInitialCategory){
             $this->travellerCount++;
             $this->dispatch('update-traveller-count-component', $this->title);
@@ -51,9 +56,15 @@ class CounterComponent extends Component
         return view('livewire.counter-component');
     }
 
+    #[On('update-is-allowed')]
+    public function updateIsAllowed($val = true)
+    {
+        $this->isAllowed = $val;
+    }
+
     public function addNum(): void
     {
-        if($this->max_pax === null || $this->travellerCount < $this->max_pax){
+        if($this->isAllowed){
             $this->travellerCount++;
             $this->dispatch('update-traveller-count-component', $this->title);
             $this->dispatch('update-traveller-count', type: 'add', id: $this->categoryId);
@@ -63,7 +74,7 @@ class CounterComponent extends Component
     public function subNum(): void
     {
         if($this->travellerCount > 0){
-            if ($this->max_pax === null || $this->travellerCount <= $this->max_pax) {
+            if ($this->isAllowed) {
                 $this->travellerCount--;
                 $this->dispatch('update-traveller-count-component', $this->title, 'sub');
                 $this->dispatch('update-traveller-count', type: 'sub', id: $this->categoryId);

@@ -8,6 +8,7 @@ use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class BookingService extends SetterService
@@ -132,5 +133,15 @@ class BookingService extends SetterService
             }
         }
         return $requiredFormattedCurrencyCode;
+    }
+
+    public static function getAvailableBookingCount($tripId, $tripDateId, $startAt) : int
+    {
+        $bookingsCount = DB::table('trip_booking_status')->where('trip_id', $tripId)
+        ->where('trip_date_id', $tripDateId)
+        ->where('starts_at', $startAt)
+        ->sum('booking_count');
+        
+        return $bookingsCount;
     }
 }
