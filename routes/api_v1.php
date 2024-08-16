@@ -58,6 +58,14 @@ use Illuminate\Support\Facades\Route;
 /*
 |--------------------------------------------------------------------------
 | API Routes Version One
+| Prefix: /api/v1
+|--------------------------------------------------------------------------
+*/
+
+
+/*
+|--------------------------------------------------------------------------
+| Public Routes
 |--------------------------------------------------------------------------
 */
 
@@ -67,7 +75,15 @@ Route::post('/upload-file', [FileController::class, 'upload']);
 Route::post('/delete-file', [FileController::class, 'delete']);
 Route::get('/fetch-url', [FileController::class, 'authUser']);
 Route::post('/forgot-password', [AuthController::class, 'forgetPassword'])->name('user-forgot-password')->middleware('throttle:1,1');
+Route::get('oauth/google', [OAuthController::class, 'toGoogle']); //tested
+Route::get('oauth/google/callback', [OAuthController::class, 'fromGoogle'])->name('google.callback'); //tested
 
+
+/*
+|--------------------------------------------------------------------------
+| Auth Routes
+|--------------------------------------------------------------------------
+*/
 Route::middleware('auth:sanctum')->group(function () {
     Route::post('/purge-cache', [CacheController::class, 'purgeCache'])->middleware('throttle:1,60');
     Route::post('/clear-cache', [CacheController::class, 'cacheClear']);
@@ -75,7 +91,9 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/get-dashboard-records', [DashboardController::class, 'getRecords']);
     Route::get('/get-dashboard-bookings/{period}', [DashboardController::class, 'getDashboardBookingsRevenues']);
 
-    //
+    /**
+     * User Profile APIs
+     */
     Route::prefix('auth')->group(function () {
         Route::post('password-change', [AuthController::class, 'changePassword']);
         Route::post('check-username', [AuthController::class, 'checkUsername']);
@@ -92,6 +110,10 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('current-country', [AuthController::class, 'getCurrentCountry']);
     });
 
+    /**
+     * Travel APIs
+     * OnBoarding APIs
+     */
     Route::prefix('travel')->group(function () {
         Route::get('categories', CategoryController::class);
         Route::post('agency', [AgencyController::class, 'store']);
@@ -101,59 +123,47 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('price-categories', PriceCategoryController::class);
     });
 
+    /**
+     * Agency APIs
+     */
     Route::get('currencies', [AgencyController::class, 'getCurrencyList']);
     Route::post('currency', [AgencyController::class, 'saveCurrency']);
     Route::get('/saved-currency', [AgencyController::class, 'getSavedCurrency']);
+    Route::get('get-inquiry-form', [AgencyController::class, 'getInquiryForm']);
+    Route::post('save-trip-highlight', [AgencyController::class, 'storeTripHighlight']);
+    Route::get('get-trip-highlight', [AgencyController::class, 'getTripHighlight']);
+    Route::get('domain', [AgencyController::class, 'getDomain']);
+    Route::post('check-connection', [AgencyController::class, 'checkConnection']);
+    Route::put('domain', [AgencyController::class, 'updateDomain']);
+
+    /**
+     * Navigation APIs
+     */
     Route::get('navigations/lists', [AgencyNavigationController::class, 'navigation']);
     Route::get('navigations/get-navigation-lists', [AgencyNavigationController::class, 'getNavigationLists']);
     Route::get('navigations-details/{id}', [AgencyNavigationController::class, 'getNavigationById']);
     Route::apiResource('navigations', AgencyNavigationController::class);
-    Route::get('trips/all-trips', [TripController::class, 'allTrips'])->middleware('can:manage_tours');
-    Route::post('trips/trips-page-builder', [TripController::class, 'getTripsForPageBuilder']);
-    Route::post('trips/{trip}/restore', [TripController::class, 'restore'])->middleware('can:manage_tours');
-    Route::post('trips/{tripSlug}/force-delete', [TripController::class, 'forceDelete'])->middleware('can:manage_tours');
-    Route::post('trips/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo'])->middleware('can:manage_tours');
-    Route::post('trips/{tripId}/clone', [TripCloneController::class, 'clone'])->middleware('can:manage_tours');
-    Route::get('get-durations', [TripController::class, 'getDurations']);
-    Route::post('trips/generate-slug', [TripController::class, 'generateSlug']);
-    Route::get('get-trip-activities', [TripController::class, 'getActivities']);
-    Route::apiResource('extra-services', ExtraServiceController::class);
-    Route::get('extra-services-parent', [ExtraServiceController::class, 'getExtraService']);
-    Route::get('extra-services-with-items/{services}', [ExtraServiceController::class, 'getExtraServicesWithItems']);
-    Route::post('extra-services/{slug}/update-status', [ExtraServiceController::class, 'updateStatus']);
-    Route::delete('extra-services-item/{slug}', [ExtraServiceItemController::class, 'destroy']);
-    Route::post('extra-service-items/{service}', [ExtraServiceItemController::class, 'store']);
-    Route::get('single-extra-service/{service}', [ExtraServiceController::class, 'show']);
-    Route::delete('extra-service/{service}', [ExtraServiceController::class, 'delete']);
-    Route::get('trip-extra-service/{trip}', [TripController::class, 'getTripExtraService']);
-    Route::post('trip-extra-service/{trip}/{service}', [TripController::class, 'saveTripExtraService']);
-    Route::post('clear-trip-extra-service/{trip}', [TripController::class, 'clearTripExtraService']);
-    Route::post('trips/delete-selected-trips', [TripController::class, 'deleteSelectedTrips'])->middleware('can:manage_tours');
+
+    /**
+     * Trip APIs
+     */
     Route::apiResource('trips', TripController::class)->middleware('can:manage_tours');
+    Route::prefix("trips")->group(function () {
+        Route::post('/trips-page-builder', [TripController::class, 'getTripsForPageBuilder']);
+        Route::post('/generate-slug', [TripController::class, 'generateSlug']);
 
-    Route::get('get-seo', [SeoController::class, 'index']);
-    Route::put('seo', [SeoController::class, 'update']);
-    Route::put('seo/detail', [SeoController::class, 'updateDetail']);
-    Route::get('domain', [AgencyController::class, 'getDomain']);
-    Route::post('check-connection', [AgencyController::class, 'checkConnection']);
-    Route::put('domain', [AgencyController::class, 'updateDomain']);
-    Route::get('get-difficulty-level', [DifficultyController::class, 'getDifficultyLevel']);
-    Route::post('difficulty-levels/store', [DifficultyController::class, 'storeDifficulty']);
-    Route::apiResource('difficulty-levels', DifficultyController::class)->except(['create', 'show', 'edit']);
-    Route::get('get-trip-highlight', [AgencyController::class, 'getTripHighlight']);
-    Route::get('get-inquiry-form', [AgencyController::class, 'getInquiryForm']);
-    Route::post('save-trip-highlight', [AgencyController::class, 'storeTripHighlight']);
-
-    Route::prefix('gallery')->group(function () {
-        Route::get('get-uploaded-images', [GalleryController::class, 'getImages']);
-        Route::get('get-uploaded-images-for-gallery', [GalleryController::class, 'getImagesForGallery']);
-        Route::post('upload-image', [GalleryController::class, 'uploadImage']);
-        Route::delete('delete-image/{id}', [GalleryController::class, 'deleteImage']);
-        Route::delete('delete-galleryable/{id}', [GalleryController::class, 'deletegalleryableImage']);
-        Route::post('delete-selected-images', [GalleryController::class, 'deleteSelectedImages']);
-        Route::put('update-image-info/{id}', [GalleryController::class, 'updateImageInfo']);
+        /**
+         * Access Level:: Manage Tours
+         */
+        Route::middleware("can:manage_tours")->group(function () {
+            Route::get('/all-trips', [TripController::class, 'allTrips']);
+            Route::post('/{trip}/restore', [TripController::class, 'restore']);
+            Route::post('/{tripSlug}/force-delete', [TripController::class, 'forceDelete']);
+            Route::post('/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo']);
+            Route::post('/{tripId}/clone', [TripCloneController::class, 'clone']);
+            Route::post('/delete-selected-trips', [TripController::class, 'deleteSelectedTrips']);
+        });
     });
-
     Route::prefix('trip')->middleware('can:manage_tours')->group(function () {
         Route::get('default', [TripController::class, 'default']);
         Route::get('check-if-trip-exists/{slug}', [TripController::class, 'checkIfTripExists']);
@@ -178,7 +188,6 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('trip-infos', GlobalTripInfoController::class)->except(['show', 'create', 'edit']);
         Route::get('get-trip-info', [TripInfoController::class, 'index']);
     });
-
     Route::prefix('trip/{slug}')->middleware('can:manage_tours')->group(function () {
         Route::post('publish', [TripController::class, 'publish']);
         Route::post('draft', [TripController::class, 'draft']);
@@ -203,7 +212,54 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::apiResource('dates', TripDateController::class);
     });
 
+    /**
+     * Trip Extra Service APIs
+     */
+    Route::apiResource('extra-services', ExtraServiceController::class);
+    Route::get('extra-services-parent', [ExtraServiceController::class, 'getExtraService']);
+    Route::get('extra-services-with-items/{services}', [ExtraServiceController::class, 'getExtraServicesWithItems']);
+    Route::post('extra-services/{slug}/update-status', [ExtraServiceController::class, 'updateStatus']);
+    Route::delete('extra-services-item/{slug}', [ExtraServiceItemController::class, 'destroy']);
+    Route::post('extra-service-items/{service}', [ExtraServiceItemController::class, 'store']);
+    Route::get('single-extra-service/{service}', [ExtraServiceController::class, 'show']);
+    Route::delete('extra-service/{service}', [ExtraServiceController::class, 'delete']);
+    Route::get('trip-extra-service/{trip}', [TripController::class, 'getTripExtraService']);
+    Route::post('trip-extra-service/{trip}/{service}', [TripController::class, 'saveTripExtraService']);
+    Route::post('clear-trip-extra-service/{trip}', [TripController::class, 'clearTripExtraService']);
+    Route::get('get-durations', [TripController::class, 'getDurations']);
+    Route::get('get-trip-activities', [TripController::class, 'getActivities']);
 
+    /**
+     * Trip SEO APIs
+     */
+    Route::get('get-seo', [SeoController::class, 'index']);
+    Route::put('seo', [SeoController::class, 'update']);
+    Route::put('seo/detail', [SeoController::class, 'updateDetail']);
+
+    /**
+     * Trip Difficulty Level APIs
+     */
+    Route::get('get-difficulty-level', [DifficultyController::class, 'getDifficultyLevel']);
+    Route::post('difficulty-levels/store', [DifficultyController::class, 'storeDifficulty']);
+    Route::apiResource('difficulty-levels', DifficultyController::class)->except(['create', 'show', 'edit']);
+
+
+    /**
+     * Gallery APIs
+     */
+    Route::prefix('gallery')->group(function () {
+        Route::get('get-uploaded-images', [GalleryController::class, 'getImages']);
+        Route::get('get-uploaded-images-for-gallery', [GalleryController::class, 'getImagesForGallery']);
+        Route::post('upload-image', [GalleryController::class, 'uploadImage']);
+        Route::delete('delete-image/{id}', [GalleryController::class, 'deleteImage']);
+        Route::delete('delete-galleryable/{id}', [GalleryController::class, 'deletegalleryableImage']);
+        Route::post('delete-selected-images', [GalleryController::class, 'deleteSelectedImages']);
+        Route::put('update-image-info/{id}', [GalleryController::class, 'updateImageInfo']);
+    });
+
+    /**
+     * Payment Gateway APIs
+     */
     Route::controller(PaymentGatewayController::class)
         ->prefix('payment-gateways')
         ->as('payment-gateways.')
@@ -221,40 +277,50 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::get('/agency-payment-gateways', 'getPaymentGateways')->name('get-payment-gateways');
             Route::post('/{type}/update-status', 'updateStatus')->name('update-status');
         });
-
-
-
     Route::prefix('user-payment-gateway-credentials')->group(function () {
         Route::get('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'show']);
         Route::post('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'store']);
         Route::delete('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'destroy']);
     });
-
     Route::get('user-payment-gateways', UserPaymentGatewayController::class);
 
+    /**
+     * Booking APIs
+     */
     Route::get('bookings', [BookingController::class, 'index']);
     Route::get('bookings/{slug}', [BookingController::class, 'show']);
     Route::put('bookings/{slug}', [BookingController::class, 'update']);
 
+    /**
+     * Page Builder APIs
+     */
+    Route::middleware("can:manage_pages")->group(function () {
+        Route::get('/pages', [PageController::class, 'index'])->middleware('can:manage_pages');
+        Route::post('delete-selected-blog-pages', [BlogPageController::class, 'deleteSelectedPages']);
+        Route::post('delete-blog-page-image', [BlogPageController::class, 'deleteBlogPageImage']);
+        Route::post('blog-page/clone', [BlogPageController::class, 'clone']);
+        Route::post('blog-page/get-parent-data', [BlogPageController::class, 'getParentData']);
+        Route::post('blog-page/get-custom-form', [BlogPageController::class, 'getCustomForm']);
+        Route::apiResource('/blog-pages', BlogPageController::class);
+        Route::get('/blocks', [BlockController::class, 'index']);
+    });
     Route::prefix('page-seo-settings')->group(function () {
         Route::get('{seoableId}/{seoableType}/{agencyId}', [PageSeoSettingController::class, 'show']);
         Route::post('/', [PageSeoSettingController::class, 'store']);
     });
-
     Route::prefix('page-social-seo-settings')->group(function () {
         Route::get('{seoableId}/{agencyId}/{seoableType}/{type}', [PageSocialSeoSettingController::class, 'show']);
         Route::delete('{pageSocialSeoSetting}', [PageSocialSeoSettingController::class, 'deleteImage']);
         Route::post('/', [PageSocialSeoSettingController::class, 'store']);
     });
 
-    Route::get('/pages', [PageController::class, 'index'])->middleware('can:manage_pages');
-    Route::get('/blocks', [BlockController::class, 'index']);
-
+    /**
+     * Post APIs
+     */
     Route::get('/post-category/get-parent-post-categories', [PostCategoryController::class, 'getParentPostCategories'])->middleware('can:manage_posts');
     Route::post('delete-selected-post-categories', [PostCategoryController::class, 'deleteSelectedPostCategories'])->middleware('can:manage_posts');
     Route::post('delete-post-category-image', [PostCategoryController::class, 'deleteImage'])->middleware('can:manage_posts');
     Route::apiResource('post-categories', PostCategoryController::class)->middleware('can:manage_posts');
-
     Route::post('delete-selected-posts', [PostController::class, 'deleteSelectedPosts'])->middleware('can:manage_posts');
     Route::post('delete-post-image', [PostController::class, 'deletePostImage'])->middleware('can:manage_posts');
     Route::post('post/clone', [PostController::class, 'clone'])->middleware('can:manage_posts');
@@ -263,19 +329,16 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('posts/post-page-builder', [PostController::class, 'getPostsForPageBuilder']);
     Route::apiResource('/posts', PostController::class)->middleware('can:manage_posts');
 
-
-    Route::post('delete-selected-blog-pages', [BlogPageController::class, 'deleteSelectedPages'])->middleware('can:manage_pages');
-    Route::post('delete-blog-page-image', [BlogPageController::class, 'deleteBlogPageImage'])->middleware('can:manage_pages');
-    Route::post('blog-page/clone', [BlogPageController::class, 'clone'])->middleware('can:manage_pages');
-    Route::post('blog-page/get-parent-data', [BlogPageController::class, 'getParentData'])->middleware('can:manage_pages');
-    Route::post('blog-page/get-custom-form', [BlogPageController::class, 'getCustomForm'])->middleware('can:manage_pages');
-    Route::apiResource('/blog-pages', BlogPageController::class)->middleware('can:manage_pages');
-
-
+    /**
+     * User Page Block APIs
+     */
     Route::post('/user-page-blocks/{page}', [UserPageBlockController::class, 'store']);
     Route::get('/user-page-blocks/{page}', [UserPageBlockController::class, 'index']);
     Route::delete('/user-page-blocks/{userPageBlock}', [UserPageBlockController::class, 'destroy']);
 
+    /**
+     * Email Integration APIs
+     */
     Route::prefix('email-settings')->group(function () {
         Route::get('/', [EmailIntegrationController::class, 'index']);
         Route::post('/', [EmailIntegrationController::class, 'store']);
@@ -297,11 +360,17 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::delete('/notifications/{notification_id}', [EmailNotificationController::class, 'destroy']);
     });
 
+    /**
+     * Global Settings APIs
+     */
     Route::prefix('global-settings')->group(function () {
         Route::get('/', [GlobalSettingController::class, 'index']);
         Route::post('/', [GlobalSettingController::class, 'store']);
     });
 
+    /**
+     * Billing APIs
+     */
     Route::prefix('billing')->group(function () {
         Route::get('/', [BillingController::class, 'index']);
         Route::get('invoices', [InvoiceController::class, 'index']);
@@ -310,6 +379,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('upcoming', [InvoiceController::class, 'upcoming']);
     });
 
+    /**
+     * Feature APIs
+     */
     Route::prefix('features')->group(function () {
         Route::get('/', [FeatureController::class, 'index']);
         Route::get('/feature-with-redirection', [FeatureRedirectionController::class, 'index']);
@@ -318,6 +390,9 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('/redirection/multi-delete', [FeatureRedirectionController::class, 'multiDelete']);
     });
 
+    /**
+     * CustomForm APIs
+     */
     Route::controller(CustomFormController::class)
         ->prefix('custom-forms')
         ->as('custom-forms.')
@@ -333,6 +408,3 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::delete('/{form_slug}/fields/{field_slug}', 'destroyField')->name('destroy.field');
         });
 });
-
-Route::get('oauth/google', [OAuthController::class, 'toGoogle']); //tested
-Route::get('oauth/google/callback', [OAuthController::class, 'fromGoogle'])->name('google.callback'); //tested
