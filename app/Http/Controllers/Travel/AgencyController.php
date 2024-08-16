@@ -71,7 +71,7 @@ class AgencyController extends Controller
 
             // add agencyId to user
             $authUser->agency_id = $agency->id;
-            $authUser->save();            
+            $authUser->save();
 
             // Adding default price categories
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {
@@ -145,7 +145,7 @@ class AgencyController extends Controller
         $agency->country_id = $request->country;
         $agency->is_configured = true;
         $agency->save();
-      
+
         /**
          * Save User's timezone
          */
@@ -154,7 +154,7 @@ class AgencyController extends Controller
             $user->timezone_id = $request->timezone_id;
             $user->save();
         }
-        
+
         $authUser = auth()->user();
         if ($agency) {
             InitialResourceCreatorService::initialResourceCreate($authUser, $agency);
@@ -312,7 +312,7 @@ class AgencyController extends Controller
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
-    }    
+    }
 
     function checkConnection(Request $request)
     {

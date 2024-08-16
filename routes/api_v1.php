@@ -75,11 +75,12 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/get-dashboard-records', [DashboardController::class, 'getRecords']);
     Route::get('/get-dashboard-bookings/{period}', [DashboardController::class, 'getDashboardBookingsRevenues']);
 
+    //
     Route::prefix('auth')->group(function () {
-        Route::post('password-change', [AuthController::class, 'changePassword']); // tested
-        Route::post('check-username', [AuthController::class, 'checkUsername']); // tested
-        Route::post('check-subdomain', [AuthController::class, 'checkSubdomain']); // tested
-        Route::post('update-profile', [AuthController::class, 'updateProfile']); // tested
+        Route::post('password-change', [AuthController::class, 'changePassword']);
+        Route::post('check-username', [AuthController::class, 'checkUsername']);
+        Route::post('check-subdomain', [AuthController::class, 'checkSubdomain']);
+        Route::post('update-profile', [AuthController::class, 'updateProfile']);
         Route::get('get-agency-profile', [AuthController::class, 'getAgencyProfile'])->middleware('can:admin_access');
         Route::post('update-agency-profile', [AuthController::class, 'updateAgencyProfile'])->middleware('can:admin_access');
         Route::post('delete-agency-account', [AuthController::class, 'deleteAccount']);
@@ -88,7 +89,7 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::get('get-user-by-id/{userId}', [AuthController::class, 'getUserById']);
         Route::post('delete-agency-user', [AuthController::class, 'deleteAgencyUser'])->middleware('can:admin_access');
         Route::post('agency-usages', [AuthController::class, 'AgencyUsages'])->middleware('can:admin_access');
-        Route::get('current-country', [AuthController::class, 'getCurrentCountry']); // tested
+        Route::get('current-country', [AuthController::class, 'getCurrentCountry']);
     });
 
     Route::prefix('travel')->group(function () {
