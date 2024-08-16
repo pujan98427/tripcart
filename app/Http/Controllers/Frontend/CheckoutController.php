@@ -200,7 +200,7 @@ class CheckoutController extends Controller
             'trip_id' => $trip->id,
             'trip_date_id' => $date->id,
             'booking_count' => count($request->person),
-            'starts_at' => $date->starting_at,
+            'starts_at' => $request->on,
         ]);
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
