@@ -105,13 +105,28 @@ const { emitEvent, onEvent, offEvent } = useEventBus();
 const builderStore = useBuilderStore();
 const accountStore = useAccountStore();
 const authStore = useAuthStore();
-
+const  responsiveSize= ref('w-full');
 onMounted(() => {
     onEvent("removeSeoSelectedImage", (data) => {
         removeSeoSelectedImage(data?.socialType);
     });
+    onEvent("responsiveToggler", (data) => {
+ 
+        if(data == 'desktop'){
+            responsiveSize.value = 'w-full'
+        }
+        else if(data == 'tablet'){
+            responsiveSize.value = 'w-[769px]'
+        }
+        else if(data == 'mobile'){
+            responsiveSize.value = 'w-[420px]'
+        }
+       
+    });
+    
     getSetting();
 });
+
 onUnmounted(() => {
     offEvent("removeSeoSelectedImage");
 });
@@ -132,6 +147,7 @@ const secondaryImage = ref(false);
 const repeatorIndex = ref(0);
 const blockIndex = ref(0);
 const isFieldSet = ref(false);
+
 
 function handleCustomizer() {
     toggleCustomizer.value = !toggleCustomizer.value;
@@ -836,18 +852,22 @@ const scrollAside = () => {
                     </button>
                 </div>
             </aside>
+
             <div
                 :class="
                     toggleCustomizer
                         ? 'pl-[320px]'
                         : 'pl-0 transition-all ease-in-out'
+
+                
                 "
-                class="builder-frontend base-font-size  [font-family:var(--tripCart-fontFamily)]"
+                class="builder-frontend base-font-size   [font-family:var(--tripCart-fontFamily)]"
             >
                 <Iframe
                     :styles="[
                         'body{white-space: pre-wrap;margin:0}',
                     ]"
+                    :class="responsiveSize"
                 >
                     <section>
                         <div
@@ -1019,5 +1039,11 @@ const scrollAside = () => {
 }
 body:has(.builder-frontend){
     overflow: hidden;
+}
+.w-\[420px\] {
+    width: 420px;
+}
+.w-\[769px\] {
+    width: 769px;
 }
 </style>
