@@ -9,6 +9,7 @@ const authStore = useAuthStore();
 const galleryStore = useGalleryStore();
 const accountStore = useAccountStore();
 const loading = ref(false);
+const showContextMenu = ref(import.meta.env.VITE_DISABLE_INSPECT);
 
 async function init() {
     loading.value = true;
@@ -23,7 +24,7 @@ async function init() {
 
 onMounted(() => {
     init();
-    if (import.meta.env.VITE_DISABLE_INSPECT === true) {
+    if (showContextMenu.value == "true") {
         document.addEventListener("contextmenu", function (event) {
             event.preventDefault();
         });
