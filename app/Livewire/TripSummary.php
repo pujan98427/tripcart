@@ -10,6 +10,7 @@ use Livewire\Component;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Computed;
 use App\Traits\Checkout\CheckoutTraits;
+use DateTime;
 
 class TripSummary extends Component
 {
@@ -51,7 +52,8 @@ class TripSummary extends Component
         $this->priceCategories = $categories;
         $this->extraServices = $extraServices;
         $this->type = $type;
-        $bookingsCount = BookingService::getAvailableBookingCount($trip->id, $this->dateWithPrice->id, $this->dateWithPrice->starting_at->format('Y-m-d'));
+        $formattedStartDate = DateTime::createFromFormat('d M, Y (D)', $this->tripDates['start'])->format('Y-m-d');
+        $bookingsCount = BookingService::getAvailableBookingCount($trip->id, $this->dateWithPrice->id, $formattedStartDate);
         $this->maxPax = $this->dateWithPrice->total_pax ? $this->dateWithPrice->total_pax - $bookingsCount : null;
         $this->currency = $currency;
         $this->generateInitialPrice();
@@ -131,7 +133,7 @@ class TripSummary extends Component
             $total += $count;
         }
 
-        if($total >= $this->maxPax){
+        if($total >= $this->maxPax && $this->maxPax){
             $this->dispatch('update-is-allowed', false);
         }else{
             $this->dispatch('update-is-allowed', true);
