@@ -23,7 +23,7 @@ async function init() {
 
 onMounted(() => {
     init();
-    if (import.meta.env.VITE_DISABLE_INSPECT === "true") {
+    if (import.meta.env.VITE_DISABLE_INSPECT === true) {
         document.addEventListener("contextmenu", function (event) {
             event.preventDefault();
         });
