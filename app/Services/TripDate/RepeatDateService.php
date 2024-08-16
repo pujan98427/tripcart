@@ -200,14 +200,4 @@ class RepeatDateService
 
         return new static;
     }
-
-    public static function getAvailableBookingCount($tripId, $tripDateId, $startAt) : int
-    {
-        $bookingsCount = DB::table('trip_booking_status')->where('trip_id', $tripId)
-            ->where('trip_date_id', $tripDateId)
-            ->where('starts_at', $startAt)
-            ->sum('booking_count');
-        
-        return $bookingsCount;
-    }
 }
