@@ -7,13 +7,13 @@
         display: none;
     }
     .booking-container .booking-item{
-        z-index: 1;
+        z-index: 2;
         position: relative;
 
     }
     .booking-container .booking-item:hover ~ .booking-item ,
     .booking-container .booking-item:hover + .booking-item {
-        z-index: 0;
+        z-index: 1;
     }
 </style>
 @section("content")
