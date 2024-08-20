@@ -47,6 +47,7 @@ class ProcessSequenceEntriesJob implements ShouldQueue
         $booking = Booking::where('id', $this->resourceId)->first();
         $sequences = EmailSequenceEmail::where('agency_id', $user->agency_id)->where('is_active',1)->get();
         foreach ($sequences as $key=>$sequence) {
+            $create_sequence = true;
             if ($sequence->is_active === 0) {
                 return;
             }
@@ -70,40 +71,48 @@ class ProcessSequenceEntriesJob implements ShouldQueue
                         ->specifyTime($sequence->trigger_duration)
                         ->generate(Str::lower(Str::upper($sequence->trigger_unit)));
             }else{
-                if ($sequence->name=="Payment Pending" && $this->paymentProcessor!=="Book Now & Pay Later" && ($booking && $booking->amount !== $booking->paid_amount)) {
-                    $time = DelayDateTimeService::timestamp($time)
-                        ->specifyTime(30)
-                        ->generate('minutes');
+                if ($sequence->name=="Payment Pending" ) {
+                    if ($this->paymentProcessor!=="Book Now & Pay Later" && ($booking && $booking->amount !== $booking->paid_amount)) {
+                        $time = DelayDateTimeService::timestamp($time)
+                            ->specifyTime(30)
+                            ->generate('minutes');
+                    }else{
+                        $create_sequence = false;
+                    }
                 }else{
-                    return;
+                    $time = DelayDateTimeService::timestamp($time)
+                        ->specifyTime(1)
+                        ->generate('minute');
                 }
             }
-            SequenceEntry::create([
-                'agency_id' => $user->agency_id,
-                'user_id' => $this->userId, // is this needed?
-                'resourceable_type' => $this->resourceType,
-                'resourceable_id' => $this->resourceId,
-                'customer_details' =>json_encode(
-                    [
-                        'name' => $sequence->type=='admin'?$user->name:$this->customerName,
-                        'email' => $sequence->type=='admin'?$user->email:$this->customerEmail
-                    ]
-                ),
-                'booking_info'=>json_encode(
-                    [
-                        'payment_processor' => $this->paymentProcessor??null,
-                        'ends_on' => $this->endsOn??null,
-                        'trip' => $this->trip??null,
-                        'traveller_sum_amount' => $this->travellerSumAmount??null,
-                        'extra_service_sum_amount' => $this->extraServiceSumAmount??null,
-                        'currency' => $this->currency??null
-                    ]
-                ),
-                'sequence_email_id' => $sequence->id,
-                'is_pending' => false,
-                'is_executed' => false,
-                'execute_at' => $time,
-            ]);
+            if ($create_sequence) {
+                SequenceEntry::create([
+                    'agency_id' => $user->agency_id,
+                    'user_id' => $this->userId, // is this needed?
+                    'resourceable_type' => $this->resourceType,
+                    'resourceable_id' => $this->resourceId,
+                    'customer_details' =>json_encode(
+                        [
+                            'name' => $sequence->type=='admin'?$user->name:$this->customerName,
+                            'email' => $sequence->type=='admin'?$user->email:$this->customerEmail
+                        ]
+                    ),
+                    'booking_info'=>json_encode(
+                        [
+                            'payment_processor' => $this->paymentProcessor??null,
+                            'ends_on' => $this->endsOn??null,
+                            'trip' => $this->trip??null,
+                            'traveller_sum_amount' => $this->travellerSumAmount??null,
+                            'extra_service_sum_amount' => $this->extraServiceSumAmount??null,
+                            'currency' => $this->currency??null
+                        ]
+                    ),
+                    'sequence_email_id' => $sequence->id,
+                    'is_pending' => false,
+                    'is_executed' => false,
+                    'execute_at' => $time,
+                ]);
+            }
         }
     }
 }
