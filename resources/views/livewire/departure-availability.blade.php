@@ -59,7 +59,7 @@
                             >
                                 <template x-if="date.datePriceDiscount.length > 0 || groupDiscounts.length > 0">
                                     <div
-                                        class="absolute inline-block -top-2 group-discount"
+                                        class="absolute inline-block -top-2 z-50 group-discount"
                                     >
                                         <button
                                             class="font-semibold   capitalize peer px-3 py-1.5 rounded-2xl whitespace-nowrap inline-block text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)] text-tc_xs relative z-[0]"
@@ -68,7 +68,7 @@
                                         </button>
 
                                         <div
-                                            class="absolute opacity-0 origin-[50%_0] peer-hover:visible peer-hover:opacity-100 peer-hover:auto peer-hover:scale-100 peer-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 md:left-2/4 top-[calc(100%_+_10px)] md:-translate-x-2/4 mt-2 w-[300px] sm:w-96 rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 focus:outline-none [transition:all_0.2s_cubic-bezier(0.5,_0,_0,_1.25),opacity_0.15s_ease-out] text-tc_sm z-10"
+                                            class="absolute invisible peer-hover:visible opacity-0 origin-[50%_0]  peer-hover:opacity-100 peer-hover:auto peer-hover:scale-100 peer-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 md:left-2/4 top-[calc(100%_+_10px)] md:-translate-x-2/4 mt-2 w-[300px] sm:w-96 rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 focus:outline-none [transition:all_0.2s_cubic-bezier(0.5,_0,_0,_1.25),opacity_0.15s_ease-out] text-tc_sm z-10"
                                         >
                                             <span
                                                 class="border-[12px] -top-6 inline-block drop-shadow-1 absolute left-10 sm:left-2/4 -translate-x-2/4 border-transparent border-b-white"
