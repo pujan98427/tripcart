@@ -6,6 +6,15 @@
     .trip-detail-page .sticky-menu{
         display: none;
     }
+    .booking-container .booking-item{
+        z-index: 1;
+        position: relative;
+
+    }
+    .booking-container .booking-item:hover ~ .booking-item ,
+    .booking-container .booking-item:hover + .booking-item {
+        z-index: 0;
+    }
 </style>
 @section("content")
     @livewire("header", ["navigations" => $navigations])

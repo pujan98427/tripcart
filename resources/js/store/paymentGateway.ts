@@ -14,6 +14,7 @@ export const useGatewayStore = defineStore("useGatewayStore", () => {
         gateway_methods: [],
         privacy_consent: "I agree to ",
         terms_condition_page: {},
+        privacy_policy_page: {},
     });
 
     const gatewayModal = ref({
@@ -51,6 +52,7 @@ export const useGatewayStore = defineStore("useGatewayStore", () => {
             gateway_methods: [],
             privacy_consent: "I agree to ",
             terms_condition_page: {},
+            privacy_policy_page: {},
         };
     }
 
