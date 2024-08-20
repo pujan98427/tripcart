@@ -26,7 +26,7 @@
     @endif
 
     <div
-        class="container-1320 mx-auto flex flex-wrap justify-center gap-[22px] mt-8 md:mt-14"
+        class="container-1320 mx-auto flex flex-wrap justify-center gap-y-8 gap-x-[22px] mt-8 md:mt-14"
     >
         @foreach ($destinations as $index => $destination)
             @php
@@ -86,7 +86,7 @@
                             </p>
                         </div>
                         <div
-                            class="relative mt-4 md:translate-y-[97px] md:opacity-0 md:group-hover:opacity-100 md:group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
+                            class="absolute group:relative mt-4 w-full md:translate-y-[97px] md:opacity-0 md:group-hover:opacity-100 md:group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
                         >
                             @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
                                 <x-button

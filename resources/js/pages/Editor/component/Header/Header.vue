@@ -6,6 +6,9 @@ import BlogSvg from "@/svgs/BlogSvg.vue";
 
 import { pascalCase } from "change-case";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
+import DesktopSvg from "@/svgs/DesktopSvg.vue";
+import TabletSvg from "@/svgs/TabletSvg.vue";
+import MobileSvg from "@/svgs/MobileSvg.vue";
 
 export default {
     components: { HomeSvg, BlogSvg },
@@ -22,14 +25,16 @@ import { onMounted, ref, watch } from "vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
-import EyeSvg from "@/svgs/EyeSvg.vue";
+import { useEventBus } from "@/eventBus";
 import Button from "@/components/Button.vue";
 import { useBuilderStore } from "@/store/useBuilderStore.js";
 import { storeToRefs } from "pinia";
 import { useRouter } from "vue-router";
 
+const { emitEvent } = useEventBus();
 const router = useRouter();
 const expandDropdown = ref<boolean>(false);
+const responsiveMode = ref('desktop');
 const counter = ref<number>(1);
 const builderStore = useBuilderStore();
 const { selectedPageId } = storeToRefs(builderStore);
@@ -84,6 +89,11 @@ function changeToDefaut() {
         name: "dashboard",
     });
 }
+
+function responsiveToggler(mode: string) {
+    responsiveMode.value = mode;
+    emitEvent("responsiveToggler", responsiveMode.value);
+}
 </script>
 
 <template>
@@ -125,6 +135,26 @@ function changeToDefaut() {
             </v-select>
         </div>
         <div class="flex items-center gap-6">
+        <div class="flex items-center gap-2 p-1 rounded-lg bg-primary-10">
+            <span class=" rounded-md p-2 cursor-pointer hover:bg-white hover:shadow-1 "
+                @click="responsiveToggler('desktop')"
+                :class="responsiveMode === 'desktop' ? 'bg-white shadow-1' : ''"
+            >
+                <DesktopSvg />
+            </span>
+            <span class=" rounded-md p-2 cursor-pointer hover:bg-white hover:shadow-1"
+            @click="responsiveToggler('tablet')"
+              :class="responsiveMode === 'tablet' ? 'bg-white shadow-1' : ''"
+            >
+                <TabletSvg />
+            </span>
+            <span class=" rounded-md p-2 cursor-pointer hover:bg-white hover:shadow-1"
+            @click="responsiveToggler('mobile')"
+              :class="responsiveMode === 'mobile' ? 'bg-white shadow-1' : ''"
+            >
+               <MobileSvg />
+            </span>
+        </div>
             <a
                 target="_blank"
                 :href="getPreviewUrl()"
