@@ -50,7 +50,7 @@ v-model="durationRange[1]"
         <div class="border-b border-base-30 my-6"></div>
         <div class="">
             <div class="flex items-center justify-between">
-                <h3 class="text-lg">Departure Dates</h3>
+                <h3 class="text-lg"> Dates</h3>
                 <span class="text-base-50">
                     <ChevronDownSvg />
                 </span>
