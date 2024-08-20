@@ -184,7 +184,11 @@
             style="
                 {{ $layout_settings[0]->value == 'image' || $layout_settings[0]->value == 'video' ? $imageOverlay : '' }}
             ">
-            <div class="relative container-1320 mx-auto py-[100px] md:pt-[170px] md:pb-[276px]">
+            <div class="relative container-1320 mx-auto pb-[100px] pt-[60px] md:pt-[170px]
+            {{$layout_settings[0]->value == 'video' ? 'md:pb-[220px]' : 'md:pb-[276px]'}}
+            "
+            
+            >
                 <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                 <div class="relative max-w-[634px] hero-alignment" style="">
                     @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)

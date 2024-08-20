@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, nextTick, watchEffect } from "vue";
+import { ref, computed, nextTick, onMounted } from "vue";
 import { useElementSize } from "@vueuse/core";
 import { iframeProps } from "./helper/iframe";
 
@@ -8,8 +8,8 @@ const props = defineProps(iframeProps);
 const iframeRef = ref<HTMLIFrameElement>();
 const hasLoad = ref(false);
 const iframeBody = ref();
+
 const { height: bodyHeight } = useElementSize(iframeBody);
-console.log('height', bodyHeight);
 
 const onLoad = () => {
     nextTick(() => {
@@ -28,11 +28,8 @@ const onLoad = () => {
             iframeBody.value = iframeRef.value?.contentWindow?.document.body;
         });
     });
+    
 };
-
-
-
-
 const containerStyle = computed(() => {
     const width = props.width === "auto" ? "100%" : props.width;
     const height =
@@ -88,6 +85,7 @@ const insertImportFile = (target: HTMLIFrameElement, file: string) => {
             ?.appendChild(fileEl);
     }
 };
+
 </script>
 
 <template>
@@ -102,9 +100,9 @@ const insertImportFile = (target: HTMLIFrameElement, file: string) => {
                 class="tripcart-iframe__body"
                 :style="iframeStyle"
                 :onload="onLoad"
-                sandbox="allow-same-origin"
+                sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-top-navigation"
 
-            />
+            >
             <Teleport
                 v-if="hasLoad"
                 :to="iframeRef?.contentWindow?.document.head"
@@ -117,6 +115,7 @@ const insertImportFile = (target: HTMLIFrameElement, file: string) => {
             >
                 <slot />
             </Teleport>
+            </iframe>
         </div>
     </div>
 </template>

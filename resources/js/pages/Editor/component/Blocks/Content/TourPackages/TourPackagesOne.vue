@@ -381,7 +381,7 @@ function showMoreDestinations(index) {
                             </ul>
                         </div>
                         <div class="border-t border-base-30 my-6"></div>
-                        <div class="flex items-center justify-between gap-4">
+                        <div class="flex items-center flex-wrap justify-between gap-4">
                             <span class="inline-flex items-start gap-2">
                                 <del class="text-alert-red text-text-tc_sm crossed-price">$499</del>
                                 <strong class="text-tc_4xl selling-price">$339</strong>
@@ -604,7 +604,7 @@ function showMoreDestinations(index) {
                             </ul>
                         </div>
                         <div class="border-t border-base-30 my-6"></div>
-                        <div class="flex items-center justify-between gap-4">
+                        <div class="flex items-center flex-wrap justify-between gap-4">
                             <span
                                 class="inline-flex items-start flex-wrap gap-2 flex-1"
                             >

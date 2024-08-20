@@ -308,7 +308,7 @@ function showMoreDestinations(index) {
                                 </ul>
                             </div>
                             <div class="border-t border-base-30 separator my-6"></div>
-                            <div class="flex items-center justify-between gap-4">
+                            <div class="flex items-center flex-wrap justify-between gap-4">
                                 <span class="inline-flex items-start gap-2">
                                     <del class="text-tc_sm text-alert-red crossed-price">$499</del>
                                     <strong class="text-tc_4xl selling-price">$339</strong>
@@ -479,7 +479,7 @@ function showMoreDestinations(index) {
                                 </ul>
                             </div>
                             <div class="border-t border-base-30 my-6 separator"></div>
-                            <div class="flex items-center justify-between gap-4">
+                            <div class="flex items-center flex-wrap justify-between gap-4">
                                 <span class="inline-flex items-start gap-2">
                                     <del class="text-tc_sm text-alert-red crossed-price" v-if="trip.default_price !== null">{{ currency }}{{ trip.default_price.crossed_price }}</del>
                                     <strong class="text-tc_4xl selling-price" v-if="trip.default_price!== null">{{ currency }}{{ trip.default_price.selling_price }}</strong>

@@ -71,35 +71,45 @@ watch(props, () => {
             ? props.style_settings[1].options["description"].value + "px"
             : "16px";
 });
-const getYouTubeVideoId = (url) => {
-    const match = url.match(/youtube\.com\/(?:embed|watch\?v=|v\/|.+\?v=|.+\/)([^"&?\/\s]{11})|youtu\.be\/([^"&?\/\s]{11})/);
-    return match ? (match[1] || match[2]) : null;
-};
+// const getYouTubeVideoId = (url) => {
+//     const match = url.match(/(?:youtube\.com\/(?:embed|watch\?v=|v\/|.+\?v=|.+\/)|youtu\.be\/)([^"&?\/\s]{11})/);
+//     return match ? match[1] : null;
+// };
+
 const autoplayVideo = computed(() => {
-    let iframeCode = props.layout_settings[0].options["video"].value;
-    let doc = new DOMParser().parseFromString(iframeCode, "text/html");
-    let iframe = doc.querySelector("iframe");
+      let iframeCode = props.layout_settings[0].options.video.value;
+      let doc = new DOMParser().parseFromString(iframeCode, "text/html");
+      let iframe = doc.querySelector("iframe");
 
-    if (iframe) {
+      if (iframe) {
         let src = iframe.src;
-        if (src.includes("youtube.com")) {
-            let videoId = getYouTubeVideoId(src);
-            if (videoId) {
-                iframe.src = src.includes("?")
-                    ? `${src}&mute=1&autoplay=1&loop=1&playlist=${videoId}`
-                    : `${src}?mute=1&autoplay=1&loop=1&playlist=${videoId}`;
-            }
-        } else if (src.includes("vimeo.com")) {
-            iframe.src = src.includes("?")
-                ? `${src}&autoplay=1&loop=1&muted=1`
-                : `${src}?autoplay=1&loop=1&muted=1`;
+
+        // Check if the src contains 'youtube' or 'vimeo'
+        if (src.includes('youtube')) {
+          let videoId = src.split('/').pop().split('?')[0];
+          src = src.includes('?')
+            ? `${src}&mute=1&autoplay=1&loop=1&playlist=${videoId}`
+            : `${src}?mute=1&autoplay=1&loop=1&playlist=${videoId}`;
+        } else if (src.includes('vimeo')) {
+          src = src.includes('?')
+            ? `${src}&autoplay=true&loop=true&muted=true`
+            : `${src}?autoplay=true&loop=true&muted=true`;
         }
-        return doc.body.innerHTML;
-    }
 
-    return iframeCode;
-});
+        iframe.src = src;
 
+        // Ensure the iframe has the allow-scripts permission
+        let sandbox = iframe.getAttribute('sandbox') || '';
+        if (!sandbox.includes('allow-scripts allow-same-origin')) {
+          sandbox += 'allow-scripts allow-same-origin';
+        }
+        iframe.setAttribute('sandbox', sandbox.trim());
+
+        return iframe.outerHTML;
+      }
+
+      return iframeCode;
+    });
 const overlayComputed = computed(() => {
     if(styles.textAlignment == 'left'){
         return {
@@ -147,9 +157,9 @@ const overlayComputed = computed(() => {
                     <div
                         v-if="props.layout_settings[0].options['video'].value"
                         v-html="autoplayVideo"
-                        class="aspect-[16/9] 
-                           hero-video-wrapper"
+                        class="aspect-[16/9] max-xl:h-full object-cover object-center hero-video-wrapper"
                     ></div>
+                    
                     <img
                     v-else
                         src="/images/static/hero_bg.jpg"
@@ -187,11 +197,11 @@ const overlayComputed = computed(() => {
             :class="'relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_'+props.layout_settings[0].options['image'].opacity+')]'"
             -->
             <div
-                :class="'relative '"
+                class="relative bg-overlay "
                 :style="(props.layout_settings[0].value=='image' || props.layout_settings[0].value=='video') ? overlayComputed : '' "
             >
                 <div
-                    class="relative container-1320 mx-auto py-[100px] md:pt-[170px] "
+                    class="relative container-1320 mx-auto pb-[100px] pt-[60px] md:pt-[170px] "
                     :class="(props.layout_settings[0].value == 'video') ? 'md:pb-[220px]' : 'md:pb-[276px]'"
                 >
                     <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
@@ -332,6 +342,7 @@ const overlayComputed = computed(() => {
     display: flex;
     border: 0;
     margin: 0;
+    
  } 
 
     .hero-alignment[alignment="left"] .hero-alignment{ text-align:left; }
