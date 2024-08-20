@@ -715,7 +715,6 @@
                                                     x-on:click="activeDate = !activeDate">
                                                     <h3 class="  filter-item__title">
                                                          Dates
-
                                                     </h3>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out "
