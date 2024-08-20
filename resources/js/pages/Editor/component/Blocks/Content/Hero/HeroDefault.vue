@@ -169,7 +169,7 @@ const overlayComputed = computed(() => {
                                 .alt_text
                         "
                         v-if="props.layout_settings[0].options['image'].value"
-                        class="object-cover mx-auto hero-image-wrapper"
+                        class="object-cover  w-full h-full mx-auto hero-image-wrapper"
                     />
                   
                     <img  v-else
@@ -217,7 +217,7 @@ const overlayComputed = computed(() => {
                                 props.layout_settings[4] &&
                                 props.layout_settings[4].value
                                     ? props.layout_settings[4].value
-                                    : '#'
+                                    :'javascript:void(0)'
                             "
                         >
                             {{ props.layout_settings[3].value }}

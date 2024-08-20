@@ -202,7 +202,7 @@
 
                     @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
                         <x-button link="true"
-                            href="{{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value ? $layout_settings[4]->value : '#' }}"
+                            href="{{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value ? $layout_settings[4]->value :'javascript:void(0)' }}"
                             outline="true"
                             class="inline-block px-10 outline-btn py-3.5 mt-8 [&:not(:hover)]:!text-[rgb(var(--base-color-80))] font-semibold !border-none">
                             {{ $layout_settings[3]->value }}
