@@ -24,6 +24,13 @@ class GatewayMethodConsetResource extends JsonResource
                 'slug' => optional($this->consent)->termsConditionPage->slug,
             ];
         }
+        $privacyPolicyPage = [];
+        if (optional($this->consent)->privacyPolicyPage) {
+            $privacyPolicyPage = [
+                'title' => optional($this->consent)->privacyPolicyPage->title,
+                'slug' => optional($this->consent)->privacyPolicyPage->slug,
+            ];
+        }
         return [
             'default_gateway' => [
                 'name' => $this->name,
@@ -32,6 +39,7 @@ class GatewayMethodConsetResource extends JsonResource
             'gateway_methods' => optional($this->consent)->gateway_methods??[],
             'privacy_consent' => optional($this->consent)->privacy_consent,
             'terms_condition_page' => $termsConditionPage,
+            'privacy_policy_page' => $privacyPolicyPage,
             'is_default' => optional($this->consent)->is_default,
         ];
     }
