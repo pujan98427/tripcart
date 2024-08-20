@@ -89,7 +89,7 @@ watch(props, () => {
                     <p v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value">{{props.layout_settings[4].value}}</p>
                 </div>
                 <a
-                    :href="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].value ? props.layout_settings[6].value : '#'"
+                    :href="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].value ? props.layout_settings[6].value :'javascript:void(0)'"
                     class="inline-block text-tc_sm group rounded-lg mt-10 py-3.5 px-6 section-btn"
                     v-if="props.layout_settings &&
                         props.layout_settings[5] &&

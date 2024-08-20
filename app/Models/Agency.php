@@ -113,6 +113,11 @@ class Agency extends Model
                     'name' => 'Blog',
                     'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->post),
                     'links' => []
+                ],
+                [
+                    'name' => 'Contact',
+                    'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/contact'),
+                    'links' => []
                 ]
             ];
         });
@@ -128,7 +133,7 @@ class Agency extends Model
             }, function ($query) use ($domain) {
                 return $query->whenDomainNotPresent($domain);
             });
-        }        
+        }
     }
 
     // Define the query scope for when domain is present

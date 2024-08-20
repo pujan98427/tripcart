@@ -674,7 +674,7 @@ async function handleDateFilter(date, type) {
                                                             class="inline-block whitespace-nowrap text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
                                                             :class="
                                                                 departure.status ===
-                                                                'Booked'
+                                                                'Completed'
                                                                     ? 'text-alert-green bg-[#E6F5EE]'
                                                                     : 'text-[#F79009] bg-[#FFF6EB]'
                                                             "
@@ -862,7 +862,7 @@ async function handleDateFilter(date, type) {
                                                             class="inline-block whitespace-nowrap text-xs font-medium px-3 py-0.5 rounded-2xl capitalize"
                                                             :class="
                                                                 booking.status ===
-                                                                'Booked'
+                                                                'Completed'
                                                                     ? 'text-alert-green bg-[#E6F5EE]'
                                                                     : 'text-[#F79009] bg-[#FFF6EB]'
                                                             "

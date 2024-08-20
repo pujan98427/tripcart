@@ -14,8 +14,8 @@ const toast = createToaster();
 const selectedIntegrationData = ref<Array<any>>([]);
 const selectedIntegration = ref({ label: "Trip Cart Managed Email Service", identifier: "custom" });
 const IntegrationData = ref([
-    { label: "Trip Cart Managed Email Service", identifier: "custom" },
-    { label: "Other", identifier: "other" },
+    { label: "Tripcart", identifier: "custom" },
+    { label: "Other SMTP", identifier: "other" },
 ]);
 const currentSetting = computed(() => {
     switch (selectedIntegration.value?.identifier) {
@@ -122,7 +122,7 @@ const testConnection = async () => {
                     class="text-sm font-semibold text-base-100"
                     for="email_address"
                 >
-                    Choose Email Provider
+                    Email SMTP Provider
                 </label>
             </div>
             <div class="flex-1">
@@ -138,6 +138,9 @@ const testConnection = async () => {
                         <span></span>
                     </template>
                 </v-select>
+                <p class="text-xs mt-2">
+                    We recommend setting up your own SMTP to ensure customers receive emails directly from your address. Using <a class="text-primary-100" href="https://www.brevo.com/free-smtp-server/?tap_a=30591-fb13f0&tap_s=1054413-360ed8" target="_blank" rel="noopener noreferrer">Brevo</a>, you can send up to 300 emails per day for free.
+                </p>
                 <ValidationError />
             </div>
         </div>

@@ -658,8 +658,6 @@ function goBack(): void {
                     <tr
                       class="rounded-t-2xl bg-base-10 border-b border-base-20"
                     >
-
-
                       <th
                         class="px-6 py-3 text-base-70 font-medium text-sm text-center"
                       >
@@ -670,6 +668,11 @@ function goBack(): void {
                       >
                         Add-on
                       </th>
+                        <th
+                            class="px-6 py-3 text-base-70 font-medium text-sm text-left"
+                        >
+                            Qty
+                        </th>
                       <th
                         class="px-6 py-3 text-base-70 font-medium text-sm w-[130px]"
                       >
@@ -695,6 +698,12 @@ function goBack(): void {
                         >
                           {{ add_on.title }}
                         </td>
+
+                      <td
+                          class="px-6 py-4 text-sm min-w-[200px] text-base-100"
+                      >
+                          {{ add_on.quantity }}
+                      </td>
 
                         <td
                           class="px-6 py-4 text-sm text-center text-base-70 "
@@ -886,6 +895,21 @@ function goBack(): void {
                       ${{ detail.cost }}</strong
                     >
                   </div>
+
+                    <div
+                        v-for="add_on in add_ons"
+                        class="flex text-sm justify-between gap-3"
+                    >
+                        <div class="basis-[190px]">
+                            <label class="block "
+                            >{{ add_on.title }}</label
+                            >
+                            <span class="text-base-70 ">{{ add_on.quantity }} x ${{ add_on.base_price }} </span>
+                        </div>
+                        <strong class="flex-1 text-right">
+                            ${{ add_on.cost }}</strong
+                        >
+                    </div>
                   <!--                  <div-->
                   <!--                    class="flex text-sm justify-between gap-3"-->
                   <!--                  >-->

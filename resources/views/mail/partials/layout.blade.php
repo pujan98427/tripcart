@@ -68,21 +68,26 @@
             </table>
         </td>
     </tr>
-    <tr>
-        <td class="body" width="100%" cellpadding="0" cellspacing="0" style="border: hidden !important">
-            <table class="footer" align="center" width="570" cellpadding="0" cellspacing="0" role="presentation">
-                <tr>
-                    <td class="content-cell" align="center" style="margin-top: 16px">
-                        <p style="margin-top: 16px; color: #3e3e3e">
-                            This is an automated email from
-                            {{ config("app.name", "Tripcart") }}. Please do not
-                            reply to this email.
-                        </p>
-                    </td>
-                </tr>
-            </table>
-        </td>
-    </tr>
+    <!-- Email Footer -->
+    @php($hasCustomFooter = $hasCustomFooter ?? false)
+    @if(!$hasCustomFooter)
+        <tr>
+            <td class="body" width="100%" cellpadding="0" cellspacing="0" style="border: hidden !important">
+                <table class="footer" align="center" width="570" cellpadding="0" cellspacing="0" role="presentation">
+                    <tr>
+                        <td class="content-cell" align="center" style="margin-top: 16px">
+                            <p style="margin-top: 16px; color: #3e3e3e">
+                                This is an automated email from
+                                {{ config("app.name", "Tripcart") }}. Please do not
+                                reply to this email.
+                            </p>
+                        </td>
+                    </tr>
+                </table>
+            </td>
+        </tr>
+    @endif
+
 </table>
 </body>
 </html>

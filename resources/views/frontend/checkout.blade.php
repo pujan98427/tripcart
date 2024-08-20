@@ -214,21 +214,31 @@
                                                                 ? $defaultConsent["payment_gateway_id"]
                                                                 : "";
                                                         @endphp
-
-                                                        <input
-                                                            type="radio"
-                                                            name="payment_type"
-                                                            id="{{ $paymentGateway["type"] }}"
-                                                            value="{{ $paymentGateway->type }}"
-                                                            class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput"
-                                                            @if($paymentGateway['id']==$payment_gateway_id) checked @endif
-                                                        />
-                                                        
+                                                        <label class="relative flex items-center rounded-full cursor-pointer">
+                                                            <input
+                                                                type="radio"
+                                                                name="payment_type"
+                                                                id="{{ $paymentGateway["type"] }}"
+                                                                value="{{ $paymentGateway->type }}"
+                                                                class=" peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all   checked:border-[rgb(var(--primary-color-100))]  "
+                                                                @if($paymentGateway['id']==$payment_gateway_id) checked @endif
+                                                            />
+                                                            <span
+                                                                class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]">
+                                                               
+                                                            </span>
+                                                        </label>
                                                         <label
                                                             class="  text-[rgb(var(--base-color-100))] cursor-pointer"
                                                             for="{{ $paymentGateway["type"] }}"
                                                         >
-                                                            {{ $paymentGateway->name }}
+                                                            @if($paymentGateway->name=='PayPal')
+                                                                Pay with {{ $paymentGateway->name }}
+                                                                @elseif($paymentGateway->name=='Stripe')
+                                                                Pay by Card
+                                                                @else
+                                                                {{ $paymentGateway->name }}
+                                                            @endif
                                                         </label>
                                                     </span>
                                                     <img
@@ -270,6 +280,19 @@
                                                 >
                                                     {{ optional($defaultConsent->termsConditionPage)->title }}
                                                 </a>
+                                                @if(optional($defaultConsent->termsConditionPage)->slug && optional($defaultConsent->privacyPolicyPage)->slug)
+                                                and
+                                                @endif
+
+                                                @if(optional($defaultConsent->privacyPolicyPage)->slug)                                                    
+                                                    <a
+                                                        href="/{{ optional($defaultConsent->privacyPolicyPage)->slug }}"
+                                                        class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
+                                                        target="_blank"
+                                                    >
+                                                        {{ optional($defaultConsent->privacyPolicyPage)->title }}
+                                                    </a>
+                                                @endif
                                                 .
                                             </label>
                                         </div>

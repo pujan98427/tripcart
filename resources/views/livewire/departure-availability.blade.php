@@ -1,3 +1,4 @@
+
 <div>
     <div x-data="bookingComponent()" x-init="init">
         <div>
@@ -40,7 +41,7 @@
                     </template>
                 </select>
                 <div
-                    class=" flex flex-col gap-7 lg:gap-10"
+                    class=" flex flex-col gap-7 lg:gap-10 booking-container"
                 >
                     <template
                         x-for="(date, index) in dates.dates[selectedIndex]"
@@ -48,32 +49,26 @@
                         class="hidden"
                     >
                         <div
-                            class="relative hover:z-[1] ["
+                            class=" booking-item "
                             x-data="{ startDate: date.start.start_at, diffInDays: 0 }"
                             x-init="calculateDiffInDays(startDate)"
-                            x-show="diffInDays > cutOfTime && (index <= 4 || bookingCardClass)"
-                            x-transition:enter="ease-out duration-300"
-                            x-transition:enter-start="opacity-0 transform translate-y-4"
-                            x-transition:enter-end="opacity-100 transform translate-y-0"
-                            x-transition:leave="ease-in duration-200"
-                            x-transition:leave-start="opacity-100 transform translate-y-0"
-                            x-transition:leave-end="opacity-0 transform translate-y-4"
+                            x-show="diffInDays > cutOfTime"
                         >
                             <div
-                                class="transition transform bg-[rgb(var(--white-color))] shadow-4 z-0 px-6 pt-10 pb-6 rounded-2xl"
+                                class="transition  transform  shadow-4  px-6 pt-10 pb-6 rounded-2xl"
                             >
                                 <template x-if="date.datePriceDiscount.length > 0 || groupDiscounts.length > 0">
                                     <div
-                                        class="absolute inline-block -top-2 group-discount"
+                                        class="absolute inline-block -top-2 z-50 group-discount"
                                     >
                                         <button
-                                            class="font-semibold relative z-[0] capitalize peer px-3 py-1.5 rounded-2xl whitespace-nowrap inline-block text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)] text-tc_xs"
+                                            class="font-semibold   capitalize peer px-3 py-1.5 rounded-2xl whitespace-nowrap inline-block text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)] text-tc_xs relative z-[0]"
                                         >
                                             Group Discount Available
                                         </button>
 
                                         <div
-                                            class="absolute opacity-0 origin-[50%_0] peer-hover:visible peer-hover:opacity-100 peer-hover:auto peer-hover:scale-100 peer-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 md:left-2/4 top-[calc(100%_+_10px)] md:-translate-x-2/4 mt-2 w-[300px] sm:w-96 rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 focus:outline-none [transition:all_0.2s_cubic-bezier(0.5,_0,_0,_1.25),opacity_0.15s_ease-out] text-tc_sm z-10"
+                                            class="absolute invisible peer-hover:visible opacity-0 origin-[50%_0]  peer-hover:opacity-100 peer-hover:auto peer-hover:scale-100 peer-hover:translate-y-0 scale-[0.75] translate-y-[19px] property left-0 md:left-2/4 top-[calc(100%_+_10px)] md:-translate-x-2/4 mt-2 w-[300px] sm:w-96 rounded-2xl bg-[rgb(var(--white-color))] drop-shadow-1 focus:outline-none [transition:all_0.2s_cubic-bezier(0.5,_0,_0,_1.25),opacity_0.15s_ease-out] text-tc_sm z-10"
                                         >
                                             <span
                                                 class="border-[12px] -top-6 inline-block drop-shadow-1 absolute left-10 sm:left-2/4 -translate-x-2/4 border-transparent border-b-white"
@@ -239,34 +234,6 @@
                         </div>
                     </template>
                 </div>
-                <template x-if="dates.dates[selectedIndex].length > 5">
-                    <div
-                        class="text-center"
-                        :class="[bookingButtonSelfClass, '']"
-                    >
-                        {{--
-                            <x-button
-                            type="button"
-                            class="mt-6 lg:mt-8 py-3 px-10"
-                            x-on:click="toggleBookingCards(false)"
-                            >
-                            Show More Upcoming Dates
-                            </x-button>
-                        --}}
-                        <x-button
-                            type="button"
-                            class="mt-6 lg:mt-8 py-3 px-10 upcoming-date-btn"
-                            x-on:click="toggleBookingCards"
-                        >
-                            <span x-show="!bookingCardClass">
-                                Show More Upcoming Dates
-                            </span>
-                            <span x-show="bookingCardClass">
-                                Show Less Upcoming Dates
-                            </span>
-                        </x-button>
-                    </div>
-                </template>
             </div>
         </div>
     </div>
@@ -278,7 +245,6 @@
             dates: @json($dates),
             groupDiscounts: @json($groupDiscounts),
             currency: @json($currency),
-            bookingCardClass: false,
             // bookingButtonSelfClass: 'block',
             selectedIndex: 0,
             cutOfTime: @json($cutOfTime) || 0,
@@ -292,18 +258,12 @@
                 this.dates.selectors[index].current = true;
                 this.prevIndex = this.selectedIndex;
                 this.selectedIndex = index;
-                this.bookingCardClass = true;
-                this.toggleBookingCards();
             },
             selectHandler() {
                 if (this.prevIndex !== null) {
                     this.dates.selectors[this.prevIndex].current = false;
                 }
                 this.dates.selectors[this.selectedIndex].current = true;
-                this.toggleBookingCards(false);
-            },
-            toggleBookingCards(reverse = false) {
-                this.bookingCardClass = !this.bookingCardClass;
             },
             calculateDiffInDays(startDate) {
                 let now = new Date().setHours(0, 0, 0, 0);
@@ -314,3 +274,4 @@
         };
     }
 </script>
+

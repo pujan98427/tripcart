@@ -152,11 +152,11 @@ const getPostsData = async () => {
     <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium text-[rgb(var(--base-color-60))] section-description max-w-[870px] mx-auto"  v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
         {{ props.layout_settings[1].value }}
     </p>
-    <div class="container-1320 mx-auto grid md:grid-cols-2  gap-5 md:gap-8 lg:gap-14 mt-8 md:mt-14">
+    <div class="container-1320 mx-auto grid md:grid-cols-2 gap-5 md:gap-8 lg:gap-14 mt-8 md:mt-14">
         <template v-if="showDummyData">
             <div class="">
                     <div class=" " >
-                        <figure class="relative">
+                        <figure class="elative blog-thumbnail">
                             <img 
                             src="/images/blocks/blog/blog-l-3.jpg"
                             alt="blog fallback-image"
@@ -180,7 +180,7 @@ const getPostsData = async () => {
             </div>
             <div class="space-y-8" >
                     <div class="flex items-center " v-for="(i,index) in 4" :key="i">
-                        <figure class="max-w-[202px] h-[135px] overflow-hidden w-full">
+                        <figure class="max-w-[135px] md:max-w-[202px] h-[135px] rounded-2xl overflow-hidden w-full">
                            
                             <img 
                             :src="`/images/blocks/blog/blog-${index}.jpg`"
@@ -228,10 +228,10 @@ const getPostsData = async () => {
                         </div>
                     </div>
             </div>
-            <div class="space-y-8" >
+            <div class="space-y-6 sm:space-y-8" >
                 <template v-for="(post,index) in postsData" :key="index">
                     <div class="flex items-center "  v-if="index!==0">
-                        <figure class="max-w-[202px] h-[135px] rounded-2xl overflow-hidden blog-thumbnail" :class="post.featured_image ? '':'w-full  '" >
+                        <figure class="max-w-[150px] sm:max-w-[202px] h-[135px] rounded-2xl overflow-hidden blog-thumbnail" :class="post.featured_image ? '':'w-full  '" >
                             <img  :src="post.featured_image" class="rounded-2xl object-cover" alt="" srcset="" v-if="post.featured_image">
                             <img  v-else
                             :src="`/images/blocks/blog/blog-${index}.jpg`"
@@ -239,7 +239,7 @@ const getPostsData = async () => {
                             class="rounded-2xl "
                         />
                         </figure>
-                        <div class="px-6">
+                        <div class="px-6 flex-1">
                             
                             <div class=" inline-flex items-center gap-6" v-if="post.post_categories.length>0">
                                 <div class="flex items-center flex-wrap gap-2 category-list">
@@ -272,7 +272,7 @@ const getPostsData = async () => {
                 props.layout_settings[5] &&
                 props.layout_settings[5].value
                     ? props.layout_settings[5].value
-                    : '#'
+                    : 'javascript:void(0)'
             "
         >
             {{ props.layout_settings[4].value }}

@@ -112,7 +112,7 @@ watch(props, () => {
                             props.layout_settings[6] &&
                             props.layout_settings[6].value
                                 ? props.layout_settings[6].value
-                                : '#'
+                                :'javascript:void(0)'
                         "
                         v-if="props.layout_settings &&
                         props.layout_settings[5] &&

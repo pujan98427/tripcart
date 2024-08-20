@@ -16,17 +16,17 @@ class PaymentGatewaySeeder extends Seeder
             [
                 'name' => 'PayPal',
                 'type' => 'paypal',
-                'description' => 'PayPal is the faster, safer way to send and receive money or make an online payment.'
+                'description' => 'Accept credit cards and other payments through PayPal.'
             ],
             [
                 'name' => 'Stripe',
                 'type' => 'stripe',
-                'description' => 'Stripe powers online and in-person payment processing and financial solutions for businesses of all sizes.'
+                'description' => 'Accept credit cards and other payments through Stripe.'
             ],
             [
                 'name' => 'Book Now & Pay Later',
                 'type' => 'book_now_and_pay_later',
-                'description' => 'Book now and pay later.'
+                'description' => 'Allow booking without payment.'
             ]
         ];
         array_walk($paymentGateways, fn ($paymentGateway) => PaymentGateway::query()->firstOrCreate($paymentGateway));

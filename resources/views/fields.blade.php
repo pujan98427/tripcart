@@ -47,14 +47,7 @@
                     @endif
 
                     @if ($field->type === "textarea")
-                        <textarea
-                            class="w-full mt-2 border text-tc_xs placeholder:text-base-40 border-base-30 rounded-lg small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]"
-                            placeholder="{{ $field->placeholder }}"
-                            name="{{ $field->slug }}"
-                        >
-                        {{ old($field->slug) }}
-                        </textarea
-                        >
+                        <textarea class="w-full mt-2 border text-tc_xs placeholder:text-base-40 border-base-30 rounded-lg small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]"  placeholder="{{ $field->placeholder }}" name="{{ $field->slug }}">{{ old($field->slug) }}</textarea>
                     @endif
 
                     @if ($field->type == "radio")

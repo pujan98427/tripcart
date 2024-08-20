@@ -29,8 +29,9 @@
                                 name="person[{{ $loop->index }}][honorific]" form="checkout-form" required/>
                         <option value=''>Title</option>
                         <option {{ isset($oldData['person'][$loop->index]['honorific']) && $oldData['person'][$loop->index]['honorific'] == 'Mr.' ? 'selected' : '' }}>Mr.</option>
-                        <option {{ isset($oldData['person'][$loop->index]['honorific']) && $oldData['person'][$loop->index]['honorific'] == 'Mrs.' ? 'selected' : '' }}>Mrs.</option>
                         <option {{ isset($oldData['person'][$loop->index]['honorific']) && $oldData['person'][$loop->index]['honorific'] == 'Ms.' ? 'selected' : '' }}>Ms.</option>
+                        <option {{ isset($oldData['person'][$loop->index]['honorific']) && $oldData['person'][$loop->index]['honorific'] == 'Mrs.' ? 'selected' : '' }}>Mrs.</option>
+                        <option {{ isset($oldData['person'][$loop->index]['honorific']) && $oldData['person'][$loop->index]['honorific'] == 'Miss' ? 'selected' : '' }}>Miss</option>
                         </select>
                         <input placeholder="First Name" type="text"
                                name="person[{{ $loop->index }}][firstName]"

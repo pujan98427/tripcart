@@ -105,8 +105,14 @@
                             </div>
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+                        @php
+                            $isDurationAvailable = false;
+                            if(isset($params)){
+                                $isDurationAvailable = in_array('startDuration',array_keys($params));
+                            }
+                        @endphp
                         <div class="filter-item"
-                            x-data="{ activeDuration:@json(!in_array('startDuration',array_keys($params)))}" x-cloak>
+                            x-data="{ activeDuration: {{ $isDurationAvailable ? 'false' : 'true' }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDuration = !activeDuration">
                                 <h3 class="  filter-item__title">
@@ -149,7 +155,7 @@
                         <div class="filter-item" x-data="{ activeDate: {{ $isDateAvailable ? 'false' : 'true' }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDate = !activeDate">
-                                <h3 class="filter-item__title"> Departure Dates </h3>
+                                <h3 class="filter-item__title"> Dates </h3>
                                 <span
                                     class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out "
                                     :class="activeDate ? 'rotate-180' : 'rotate-0'">
@@ -161,27 +167,45 @@
                                 <ul class="mt-4 space-y-6">
                                     @foreach ($monthLists as $key=>$month)
                                     <li class="flex gap-3 items-center justify-between">
-                                        <label class="inline-flex gap-3 items-center" for="{{$month['date']}}">
-                                            <input wire:model.live="filterDates" type="radio" name="filterDate" id="{{$month['date']}}" value="{{$month['date']}}"
-                                                class="h-4 w-4 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI openInput" 
+                                 
+                                    
+                                        <label class="inline-flex gap-3 items-center"   for="{{$month['date']}}">
+                                            <span class="relative flex items-center rounded-full cursor-pointer " >
+                                                <input
+                                                    type="radio"
+                                                wire:model.live="filterDates" type="radio" name="filterDate" id="{{$month['date']}}" value="{{$month['date']}}"
+                                                    class=" peer relative h-5 w-5 cursor-pointer appearance-none openInput  rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all duration-300 ease-in-out  checked:border-[rgb(var(--primary-color-100))]  "
                                                 />
-
-                                                <span class="cursor-pointer" >
-                                                    {{$key}}
+                                                <span
+                                                    class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]">
+                                                 
                                                 </span>
+                                            </span>
+                                            <span
+                                                class="  text-[rgb(var(--base-color-100))] cursor-pointer"
+                                                
+                                            >
+                                            {{$key}}
+                                            </span>
+                                        
                                         </label>
                                         <span class="text-tc_sm text-[rgb(var(--base-color-50))]">
                                             {{$month['count']}}
                                         </span>
-
                                     </li>
                                     @endforeach
                                 </ul>
                             </div>
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+                        @php
+                            $isPriceAvailable = false;
+                            if(isset($params)){
+                                $isPriceAvailable = in_array('minPrice',array_keys($params));
+                            }
+                        @endphp
                         <div class="filter-item"
-                            x-data="{ activePrice: @json(!in_array('minPrice',array_keys($params))) }" x-cloak>
+                            x-data="{ activePrice: {{ $isPriceAvailable ? 'false' : 'true' }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activePrice = !activePrice">
                                 <h3 class="  filter-item__title">
@@ -216,8 +240,14 @@
                             </div>
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+                        @php
+                            $isDestinationAvailable = false;
+                            if(isset($params)){
+                                $isDestinationAvailable = in_array('destination',array_keys($params));
+                            }
+                        @endphp
                         <div class="filter-item"
-                            x-data="{ activeDestination: @json(!in_array('destination',array_keys($params))) }" x-cloak>
+                            x-data="{ activeDestination: {{ $isDestinationAvailable ? 'false' : 'true' }} }" x-cloak>
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeDestination = !activeDestination">
                                 <h3 class="  filter-item__title">
@@ -285,8 +315,14 @@
                             </div>
                         </div>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+                        @php
+                            $isActivityAvailable = false;
+                            if(isset($params)){
+                                $isActivityAvailable = in_array('activity',array_keys($params));
+                            }
+                        @endphp
                         <div class="filter-item"
-                            x-data="{ activeActivities: @json(!in_array('activity',array_keys($params))) }">
+                            x-data="{ activeActivities: {{ $isActivityAvailable ? 'false' : 'true' }} }">
                             <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                 x-on:click="activeActivities = !activeActivities">
                                 <h3 class="  filter-item__title">
@@ -458,8 +494,14 @@
                                                 </button>
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+                                            @php
+                                                $isDurationAvailable = false;
+                                                if(isset($params)){
+                                                    $isDurationAvailable = in_array('startDuration',array_keys($params));
+                                                }
+                                            @endphp
                                             <div class="filter-item"
-                                                x-data="{ activeDuration: @json(!in_array('startDuration',array_keys($params))) }">
+                                                x-data="{ activeDuration: {{ $isDurationAvailable ? 'false' : 'true' }} }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDuration = !activeDuration">
                                                     <h3 class="  filter-item__title">
@@ -496,8 +538,14 @@
                                                 </div>
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+                                            @php
+                                                $isPriceAvailable = false;
+                                                if(isset($params)){
+                                                    $isPriceAvailable = in_array('minPrice',array_keys($params));
+                                                }
+                                            @endphp
                                             <div class="filter-item"
-                                                x-data="{ activePrice: @json(!in_array('minPrice',array_keys($params))) }">
+                                                x-data="{ activePrice: {{ $isPriceAvailable ? 'false' : 'true' }} }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activePrice = !activePrice">
                                                     <h3 class="  filter-item__title">
@@ -530,8 +578,14 @@
                                                 </div>
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+                                            @php
+                                                $isDestinationAvailable = false;
+                                                if(isset($params)){
+                                                    $isDestinationAvailable = in_array('destination',array_keys($params));
+                                                }
+                                            @endphp
                                             <div class="filter-item"
-                                                x-data="{ activeDestination: @json(!in_array('destination',array_keys($params))) }">
+                                                x-data="{ activeDestination: {{ $isDestinationAvailable ? 'false' : 'true' }} }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDestination = !activeDestination">
                                                     <h3 class="  filter-item__title">
@@ -602,8 +656,14 @@
                                                 </div>
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+                                            @php
+                                                $isActivityAvailable = false;
+                                                if(isset($params)){
+                                                    $isActivityAvailable = in_array('activity',array_keys($params));
+                                                }
+                                            @endphp
                                             <div class="filter-item"
-                                                x-data="{ activeActivities: @json(!in_array('activity',array_keys($params))) }">
+                                                x-data="{ activeActivities: {{ $isActivityAvailable ? 'false' : 'true' }} }">
                                                 <div class="flex items-center justify-between cursor-pointer"
                                                     x-on:click="activeActivities = !activeActivities">
                                                     <h3 class="  filter-item__title">
@@ -643,13 +703,18 @@
                                                 </div>
                                             </div>
                                             <div class="border-b border-[rgb(var(--base-color-30))] my-6"></div>
+                                            @php
+                                                $isDepartureDateAvailable = false;
+                                                if(isset($params)){
+                                                    $isDepartureDateAvailable = in_array('date',array_keys($params));
+                                                }
+                                            @endphp
                                             <div class="filter-item"
-                                                x-data="{ activeDate: @json(!in_array('date',array_keys($params))) }">
+                                                x-data="{ activeDate: {{ $isDepartureDateAvailable ? 'false' : 'true' }} }">
                                                 <div class="flex items-center justify-between filter-toggle cursor-pointer"
                                                     x-on:click="activeDate = !activeDate">
                                                     <h3 class="  filter-item__title">
-                                                        Starting Dates
-
+                                                         Dates
                                                     </h3>
                                                     <span
                                                         class="text-[rgb(var(--base-color-50))] toggle-button transition duration-300 ease-in-out "

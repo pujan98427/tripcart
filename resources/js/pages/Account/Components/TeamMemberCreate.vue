@@ -6,6 +6,7 @@ import UserCheckSvg from "@/svgs/UserCheckSvg.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import TripSvg from "@/svgs/TripSvg.vue";
 import PinSvg from "@/svgs/PinSvg.vue";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import FileSvg from "@/svgs/FileSvg.vue";
 import {
     Profile,
@@ -79,10 +80,15 @@ onBeforeMount(async () => {
 
 <template>
     <div class=" ">
-        <h2 class="text-3xl text-base-90" v-if="route.params.id">
-            Update User
+        <h2 class="text-3xl text-base-90 flex items-center">
+            <router-link
+                :to="{ name: 'team-management' }"
+                class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
+                >
+                <ArrowLeftSvg />
+            </router-link>
+            {{ route.params.id ? 'Update User' : 'Add New User'}}
         </h2>
-        <h2 class="text-3xl text-base-90" v-else>Add New User</h2>
         <p class="text-base-70 text-sm mt-2">
             New user account creation and site access.
         </p>
