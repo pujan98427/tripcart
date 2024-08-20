@@ -1,3 +1,4 @@
+
 <div>
     <div x-data="bookingComponent()" x-init="init">
         <div>
@@ -40,7 +41,7 @@
                     </template>
                 </select>
                 <div
-                    class=" flex flex-col gap-7 lg:gap-10"
+                    class=" flex flex-col gap-7 lg:gap-10 booking-container"
                 >
                     <template
                         x-for="(date, index) in dates.dates[selectedIndex]"
@@ -48,26 +49,20 @@
                         class="hidden"
                     >
                         <div
-                            class="relative hover:z-[1] ["
+                            class=" booking-item "
                             x-data="{ startDate: date.start.start_at, diffInDays: 0 }"
                             x-init="calculateDiffInDays(startDate)"
                             x-show="diffInDays > cutOfTime"
-                            x-transition:enter="ease-out duration-300"
-                            x-transition:enter-start="opacity-0 transform translate-y-4"
-                            x-transition:enter-end="opacity-100 transform translate-y-0"
-                            x-transition:leave="ease-in duration-200"
-                            x-transition:leave-start="opacity-100 transform translate-y-0"
-                            x-transition:leave-end="opacity-0 transform translate-y-4"
                         >
                             <div
-                                class="transition transform bg-[rgb(var(--white-color))] shadow-4 z-0 px-6 pt-10 pb-6 rounded-2xl"
+                                class="transition  transform  shadow-4  px-6 pt-10 pb-6 rounded-2xl"
                             >
                                 <template x-if="date.datePriceDiscount.length > 0 || groupDiscounts.length > 0">
                                     <div
                                         class="absolute inline-block -top-2 group-discount"
                                     >
                                         <button
-                                            class="font-semibold relative z-[0] capitalize peer px-3 py-1.5 rounded-2xl whitespace-nowrap inline-block text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)] text-tc_xs"
+                                            class="font-semibold   capitalize peer px-3 py-1.5 rounded-2xl whitespace-nowrap inline-block text-[rgb(var(--primary-color-100))] hover:bg-[rgba(var(--primary-color-100),0.3)] bg-[rgba(var(--primary-color-100),0.2)] text-tc_xs relative z-[0]"
                                         >
                                             Group Discount Available
                                         </button>
@@ -279,3 +274,4 @@
         };
     }
 </script>
+
