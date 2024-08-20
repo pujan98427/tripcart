@@ -105,11 +105,19 @@ watch(
             gatewayMethodConsent.value =  {...defaultGateway};
         }
         if(!gatewayMethodConsent.value.terms_condition_page?.slug){
-            const defaultPage = pages.value.find(page => (
+            const defaultTermConditionPage = pages.value.find(page => (
                 page.slug == 'terms-conditions'
             ));   
-            if(defaultPage){
-                gatewayMethodConsent.value.terms_condition_page = {...defaultPage};
+            if(defaultTermConditionPage){
+                gatewayMethodConsent.value.terms_condition_page = {...defaultTermConditionPage};
+            }
+        }
+        if(!gatewayMethodConsent.value.privacy_policy_page?.slug){
+            const defaultPrivacyPolicyPage = pages.value.find(page => (
+                page.slug == 'privacy-policy'
+            ));   
+            if(defaultPrivacyPolicyPage){
+                gatewayMethodConsent.value.privacy_policy_page = {...defaultPrivacyPolicyPage};
             }
         }
         if(!gatewayMethodConsent.value.privacy_consent){
@@ -195,9 +203,24 @@ watch(
                         track-by="slug"
                         :clearable="false"
                         :searchable="false"
-                    />
-
-                
+                    />                
+            </div>
+        </div>
+        <div class="flex flex-col md:items-center tablet-md:flex-row gap-4">
+            <div class="basis-[248px] gap-1.5">
+                <label class="text-sm font-semibold text-base-100"> Privacy Policy </label>
+            </div>
+            <div class="flex-1 ">
+                    
+                    <v-select
+                        v-model="gatewayMethodConsent.privacy_policy_page"
+                        :options="pages"
+                        label="title"
+                        class="max-w-[355px] w-full text-sm font-medium"
+                        track-by="slug"
+                        :clearable="false"
+                        :searchable="false"
+                    />                
             </div>
         </div>
         <div class="border-t border-base-20 pt-2"></div>

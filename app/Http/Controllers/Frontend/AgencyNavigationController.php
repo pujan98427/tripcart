@@ -129,7 +129,7 @@ class AgencyNavigationController extends Controller
                 'links' => $linkService->posts(data_get($seo, 'post'))
             ],
             [
-                'label' => 'Page',
+                'label' => 'Contact',
                 'links' => $linkService->pages()
             ]
         ], 200);

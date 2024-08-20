@@ -18,6 +18,7 @@ class GatewayConsentRequest extends FormRequest
             'gateway_methods' => ['nullable'],
             'privacy_consent' => ['nullable'],
             'terms_condition_page' => ['nullable'],
+            'privacy_policy_page' => ['nullable'],
         ];
     }
 }
