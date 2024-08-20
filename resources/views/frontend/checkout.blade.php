@@ -157,6 +157,7 @@
                                 id="checkout-form"
                             >
                                 @csrf
+                                <input type="hidden" name="reference" value="{{request()->has('reference')?request()->reference:'' }}">
                                 <div class="mt-8">
                                     {{-- <label class="font-semibold ">Choose Payment Option </label> --}}
                                     <div class="mt-3">
