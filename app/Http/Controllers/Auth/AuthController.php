@@ -575,4 +575,20 @@ class AuthController extends Controller
         }
         return ApiResponse::success(compact('country'), 'Country fetched successfully', 200);
     }
+
+    public function setGuestPassword(Request $request)
+    {
+        $inputPassword = $request->input('password');
+
+        /**
+         * get site password from agency
+         */
+        $password = agency()->site_password ?? "tripcart";
+
+        if ($inputPassword === $password) {
+            session(['guest_session_id' => \Illuminate\Support\Str::uuid()->toString()]);
+            return redirect()->intended('/');
+        }
+        return back()->withErrors(['password' => 'Invalid password']);
+    }
 }
