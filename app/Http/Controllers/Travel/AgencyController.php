@@ -35,26 +35,6 @@ class AgencyController extends Controller
 {
     public function store(AgencyStoreRequest $request): JsonResponse
     {
-        //        $category = TravelCategory::where('slug', $request->category)->first();
-        //
-        //        if (!$category) {
-        //            return ApiResponse::error([], 'Category not found');
-        //        }
-
-        //        $domain = Str::slug($request->title);
-        //        $domainConfigured = true;
-        //        $loopCount = 1;
-
-        //        while ($domainConfigured) {
-        //            $domainCount = Agency::where('domain', $domain)->count();
-        //            if ($domainCount === 0) {
-        //                $domainConfigured = false;
-        //            } else {
-        //                $domain .= '-' . $loopCount;
-        //                $loopCount++;
-        //            }
-        //        }
-
         $authUser = auth()->user();
         try {
             DB::beginTransaction();
