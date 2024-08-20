@@ -7,11 +7,14 @@ use App\Enums\PaymentGatewayType;
 use App\Models\BlockLayout;
 use App\Models\BlogPage;
 use App\Models\CustomForm as ModelsCustomForm;
+use App\Models\EmailIntegration;
+use App\Models\EmailSequenceGlobal;
 use App\Models\GatewayMethodConset;
 use App\Models\Page;
 use App\Models\PaymentGateway;
 use App\Models\TripInfo;
 use App\Repositories\PageLayoutRepository;
+use Carbon\Carbon;
 use Illuminate\Support\Str;
 
 class InitialResourceCreatorService
@@ -253,6 +256,22 @@ class InitialResourceCreatorService
         array_walk($globalEmailTemplates, fn($email_template) => $user->emailSequenceEmails()->updateOrCreate([
             'agency_id' => $agency->id, 'type' => $email_template['type'], 'name' => $email_template['name']
         ], $email_template));
+        EmailIntegration::updateOrCreate([
+            'agency_id' => $agency->id,
+                ],[
+            'user_id' => $user->id,
+            'integration_type' => 'custom',
+            'sender_name' => $agency->title,
+            'sender_email' => $user->email,
+        ]);
+        $current_year = Carbon::now()->format('Y');
+        $address = ($agency->address1?$agency->address1:'').($agency->address2?', '.$agency->address2:'').($agency->city?', '.$agency->city:'').($agency->state?', '.$agency->state:'').($agency->zipcode?', '.$agency->zipcode:'').($agency->countryDetails?', '.$agency->countryDetails->name:'');
+        EmailSequenceGlobal::updateOrCreate([
+            'agency_id' => $agency->id,
+        ],[
+            'user_id' => $user->id,
+            'footer_note' => "<p>© $current_year $agency->title.</p><p>$address</p>",
+        ]);
         return;
     }
 
