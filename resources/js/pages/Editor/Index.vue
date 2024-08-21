@@ -70,6 +70,7 @@ export default {
         MidFooterOneComponent,
         MidFooterTwoComponent,
     },
+    inheritAttrs: false,
     methods: {
         getBlockComponent(blockCode) {
             if (blockCode) {
@@ -81,7 +82,7 @@ export default {
 </script>
 
 <script lang="ts" setup>
-import { ref, onMounted, onUnmounted, reactive, watch } from "vue";
+import { ref, onMounted, onUnmounted, reactive, watch,useAttrs } from "vue";
 import Layout from "@/layouts/Layout.vue";
 import Header from "./component/Header/Header.vue";
 import EditorAside from "./component/asideNav/EditorAside.vue";
@@ -106,6 +107,7 @@ const builderStore = useBuilderStore();
 const accountStore = useAccountStore();
 const authStore = useAuthStore();
 const  responsiveSize= ref('w-full');
+const attrs = useAttrs()
 onMounted(() => {
     onEvent("removeSeoSelectedImage", (data) => {
         removeSeoSelectedImage(data?.socialType);
@@ -809,9 +811,9 @@ const scrollAside = () => {
 
         <!-- add unit of sizes here not in watch() in all -->
     </component>
-    <div class="bg-[#F7F7F7] h-full">
+    <div class="bg-[#F7F7F7] h-full" >
         <Header />
-        <main class="">
+        <main class="" v-bind="attrs">
             <aside
                 :class="toggleCustomizer ? 'w-[320px]' : ''"
                 class="fixed top-0 bg-white border-r border-base-30 bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
@@ -903,46 +905,50 @@ const scrollAside = () => {
                                     "
                                 >
                                     <transition name="slide-up" appear>
-                                        <editor-selection
-                                            v-if="
-                                                userBlockLayout.block_name !==
-                                                'Bottom Footer'
-                                            "
-                                            :block-layout-count="
-                                                userBlockLayout.block_layout_count
-                                            "
-                                            :index="index"
-                                            :key="index"
-                                            :user-block-id="userBlockLayout.id"
-                                            :user-block-type="
-                                                userBlockLayout.block_type
-                                            "
-                                            @handle-customizer-for-block-layout="
-                                                handleCustomizerForBlockLayout
-                                            "
-                                        >
-                                            {{ userBlockLayout.name }}
-                                        </editor-selection>
+                                        <div>
+                                            <editor-selection
+                                                v-if="
+                                                    userBlockLayout.block_name !==
+                                                    'Bottom Footer'
+                                                "
+                                                :block-layout-count="
+                                                    userBlockLayout.block_layout_count
+                                                "
+                                                :index="index"
+                                                :key="index"
+                                                :user-block-id="userBlockLayout.id"
+                                                :user-block-type="
+                                                    userBlockLayout.block_type
+                                                "
+                                                @handle-customizer-for-block-layout="
+                                                    handleCustomizerForBlockLayout
+                                                "
+                                            >
+                                                {{ userBlockLayout.name }}
+                                            </editor-selection>
+                                        </div>
                                     </transition>
 
                                     <transition name="slide-up" appear>
-                                        <component
-                                            :is="
-                                                getBlockComponent(
-                                                    userBlockLayout.identifier,
-                                                )
-                                            "
-                                            :id="'userBlockLayout-' + index"
-                                            :index="index"
-                                            :layout_settings="
-                                                userBlockLayout.layout_settings
-                                            "
-                                            :name="userBlockLayout.name"
-                                            :style_settings="
-                                                userBlockLayout.style_settings
-                                            "
-                                            :user-block-id="userBlockLayout.id"
-                                        />
+                                        <div>
+                                            <component
+                                                :is="
+                                                    getBlockComponent(
+                                                        userBlockLayout.identifier,
+                                                    )
+                                                "
+                                                :index="index"
+                                                :layout_settings="
+                                                    userBlockLayout.layout_settings
+                                                "
+                                                :name="userBlockLayout.name"
+                                                :style_settings="
+                                                    userBlockLayout.style_settings
+                                                "
+                                                :user-block-id="userBlockLayout.id"
+                                                
+                                            />
+                                        </div>
                                     </transition>
                                 </section>
                             </template>
