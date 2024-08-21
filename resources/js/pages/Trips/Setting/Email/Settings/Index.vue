@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Button from "@/components/Button.vue";
+import TableLoader from "@/components/TableLoader.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import Input from "@/components/Input.vue";
 import { ref, computed, onMounted, watch } from "vue";
@@ -11,6 +12,7 @@ import { createToaster } from '@/toast';
 import { getEmailSetting, saveEmailSetting, testEmailConfig } from "@/services/trip";
 
 const toast = createToaster();
+const loading = ref(true);
 const selectedIntegrationData = ref<Array<any>>([]);
 const selectedIntegration = ref({ label: "Trip Cart Managed Email Service", identifier: "custom" });
 const IntegrationData = ref([
@@ -102,6 +104,8 @@ const fetchEamilSettings = async () => {
         selectedIntegration.value = IntegrationData.value.find((integration) => integration.identifier === response.data.data.user_detail.integration_type);
     }catch (e) {
         toast.error("Error while fetching email settings");
+    }finally {
+        loading.value = false;
     }
 }
 
@@ -115,7 +119,10 @@ const testConnection = async () => {
 };
 </script>
 <template>
-    <div class="mt-6">
+    <div class="" v-if="loading">
+        <TableLoader />
+    </div>
+    <div class="mt-6" v-else>
         <div class="flex flex-col tablet-md:flex-row gap-4">
             <div class="basis-[200px] inline-flex items-center gap-1.5">
                 <label
