@@ -945,6 +945,7 @@ const scrollAside = () => {
                                                     userBlockLayout.style_settings
                                                 "
                                                 :user-block-id="userBlockLayout.id"
+                                                
                                             />
                                         </div>
                                     </transition>

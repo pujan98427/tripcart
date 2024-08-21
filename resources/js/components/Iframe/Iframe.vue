@@ -4,11 +4,9 @@ import { useElementSize } from "@vueuse/core";
 import { iframeProps } from "./helper/iframe";
 
 const props = defineProps(iframeProps);
-
 const iframeRef = ref<HTMLIFrameElement>();
 const hasLoad = ref(false);
 const iframeBody = ref();
-
 const { height: bodyHeight } = useElementSize(iframeBody);
 
 const onLoad = () => {
@@ -30,16 +28,7 @@ const onLoad = () => {
     });
     
 };
-const containerStyle = computed(() => {
-    const width = props.width === "auto" ? "100%" : props.width;
-    const height =
-        props.height === "auto" ? `${bodyHeight.value}px` : props.height;
-    return {
-        width,
-        height,
-        maxHeight: props.maxHeight,
-    };
-});
+
 
 const cloneParentHead = () => {
     const parentHead = iframeRef.value?.contentWindow?.parent.document.head;
@@ -98,7 +87,7 @@ const insertImportFile = (target: HTMLIFrameElement, file: string) => {
             <iframe
                 ref="iframeRef"
                 class="tripcart-iframe__body"
-                :style="iframeStyle"
+               
                 :onload="onLoad"
                 sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-top-navigation allow-presentation"
 
