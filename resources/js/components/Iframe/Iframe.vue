@@ -100,7 +100,7 @@ const insertImportFile = (target: HTMLIFrameElement, file: string) => {
                 class="tripcart-iframe__body"
                 :style="iframeStyle"
                 :onload="onLoad"
-                sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-top-navigation"
+                sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-top-navigation allow-presentation"
 
             >
             <Teleport
