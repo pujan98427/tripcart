@@ -81,9 +81,9 @@ class EmailIntegrationController extends Controller
 
     public function testEmailConfig()
     {
-        $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', auth()->id())->first();
+        $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('agency_id', auth()->user()->agency_id)->first();
         if ($userIntegration && $userIntegration->integration_type == 'other') {
-            $smtpConfig = auth()->user()->smtp;
+            $smtpConfig = auth()->user()->agency->smtp;
             Config::set('mail.mailers.smtp.host', $smtpConfig->host);
             Config::set('mail.mailers.smtp.port', $smtpConfig->port);
             Config::set('mail.mailers.smtp.username', $smtpConfig->username);
@@ -92,17 +92,27 @@ class EmailIntegrationController extends Controller
             Config::set('mail.from.address', auth()->user()->email);
             Config::set('mail.from.name', auth()->user()->name);
 
-            try {
-                // Send a test email
-                Mail::raw('This is a test email.', function ($message){
-                    $message->to(auth()->user()->email)
-                            ->subject('Test Email');
-                });
+        }else{
+            $mail_config = config('travel-sass.secondary_smtp_config');
+            Config::set('mail.mailers.smtp', [
+                'transport' => $mail_config['transport'],
+                'host' => $mail_config['host'],
+                'port' => $mail_config['port'],
+                'encryption'=>$mail_config['encryption'],
+                'username' => $mail_config['username'],
+                'password' => $mail_config['password'],
+            ]);
+        }
+        try {
+            // Send a test email
+            Mail::raw('This is a test email.', function ($message){
+                $message->to(auth()->user()->email)
+                        ->subject('Test Email');
+            });
 
-                return response()->json(['status' => 'success', 'message' => 'Email sent successfully.']);
-            } catch (\Exception $e) {
-                return response()->json(['status' => 'error', 'message' => 'Failed to send email.', 'error' => $e->getMessage()]);
-            }
+            return response()->json(['status' => 'success', 'message' => 'Email sent successfully.']);
+        } catch (\Exception $e) {
+            return response()->json(['status' => 'error', 'message' => 'Failed to send email.', 'error' => $e->getMessage()]);
         }
     }
 }

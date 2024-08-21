@@ -164,6 +164,16 @@ class EmailContentFormattingService
                     'username' => $smtpConfig->username,
                     'password' => $smtpConfig->password,
                 ]);
+            }else{
+                $mail_config = config('travel-sass.secondary_smtp_config');
+                Config::set('mail.mailers.smtp', [
+                    'transport' => $mail_config['transport'],
+                    'host' => $mail_config['host'],
+                    'port' => $mail_config['port'],
+                    'encryption'=>$mail_config['encryption'],
+                    'username' => $mail_config['username'],
+                    'password' => $mail_config['password'],
+                ]);
             }
         }
     }

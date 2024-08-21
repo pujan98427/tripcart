@@ -159,7 +159,7 @@ class InitialResourceCreatorService
                 'agency_id'        => $agency->id,
                 'name'             => 'Tour Booked',
                 'subject'          => 'New Tour order has been received for {tour_name}',
-                'body'             => "<p>Dear Admin,</p><p><br></p><p>A new tour booking has been made on your website. The booking details are listed below:</p><p><br></p>{booking_details}<p><br></p><p>Please click here to view the booking details on your dashboard.</p><p><br></p><p>Thank You,</p>",
+                'body'             => "<p>Dear Admin,</p><p><br></p><p>A new tour booking has been made on {site_name}. The booking details are listed below:</p><p><br></p>{booking_details}<p><br></p><p>Please click here to view the booking details on your dashboard.</p><p><br></p><p>Thank You,</p>",
                 'is_scheduled'     => false,
                 'trigger'          => 'booking',
                 'trigger_timing'   => 'after',
