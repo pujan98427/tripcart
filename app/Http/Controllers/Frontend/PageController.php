@@ -12,6 +12,7 @@ use App\Mail\CustomFormAdmin;
 use App\Models\Agency;
 use App\Models\BlogPage;
 use App\Models\CustomForm;
+use App\Models\CustomFormField;
 use App\Models\CustomFormSetting;
 use App\Models\Feature;
 use App\Models\PageSeoSetting;
@@ -336,14 +337,18 @@ class PageController extends Controller
 
     public function pageForm(CustomFormRequest $request)
     {
-        $customFormSetting = CustomFormSetting::query()->where("custom_form_id", $request->custom_form_id)->first();
+        $customFormSetting = CustomFormSetting::query()->where("custom_form_id", $request["custom_form_id"])->first();
         $agency            = $customFormSetting->customForm->agency;
+        $customFormFields = CustomFormField::query()
+            ->where("custom_form_id", $request["custom_form_id"])
+            ->pluck( "label", "slug");
         try {
             if ($customFormSetting) {
-                Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting, $request->all(), $agency));
-                EmailContentFormattingService::sendMail($customFormSetting, $request->all(), $agency);
+                Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting, $request->all(), $agency, $customFormFields));
+                EmailContentFormattingService::sendMail($customFormSetting, $request->all(), $agency, $customFormFields);
             }
         } catch (\Exception $exception) {
+
             Log::channel('mail')->error($exception);
         }
         return back()->with('message', $customFormSetting->confirmation_message ?? "Submitted Successfully!");
