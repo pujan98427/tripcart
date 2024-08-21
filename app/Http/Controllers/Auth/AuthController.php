@@ -52,6 +52,7 @@ class AuthController extends Controller
 
     public function changePassword(PasswordUpdateRequest $request): JsonResponse
     {
+        DB::beginTransaction();
         try {
             $user = User::where('id', auth()->id())->first();
 
@@ -68,7 +69,24 @@ class AuthController extends Controller
             $user->password = Hash::make($request->new_password);
             $user->save();
 
+            DB::commit();
+
             return ApiResponse::success([], 'Password changed successfully.', 200);
+        } catch (ModelNotFoundException | \Exception $exception) {
+            DB::rollBack();
+            return ApiResponse::error([], $exception->getMessage(), 200);
+        }
+    }
+
+    public function changeSitePassword(Request $request): JsonResponse
+    {
+        DB::beginTransaction();
+        try {
+            $agency = userAgency();
+            $agency->site_password = $request->site_password;
+            $agency->save();
+            DB::commit();
+            return ApiResponse::success([], 'Site password changed successfully.', 200);
         } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();
             return ApiResponse::error([], $exception->getMessage(), 200);

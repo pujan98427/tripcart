@@ -13,7 +13,7 @@ export async function updateAgencyProfile(formData) {
 }
 
 export async function getAgencyProfile() {
-    return await Api().get("/auth/get-agency-profile",);
+    return await Api().get("/auth/get-agency-profile");
 }
 
 export async function checkUsername(formData) {
@@ -24,12 +24,23 @@ export async function updatePassword(formData) {
     return await Api().post("/auth/password-change", formData);
 }
 
+export async function updateSitePassword(formData) {
+    return await Api().post("/auth/site-password-change", formData);
+}
+
 export async function deleteAgencyProfile(formData) {
     return await Api().post("/auth/delete-agency-account", formData);
 }
 
 export async function getAgencyUsers(payload: ListRequestPayload) {
-    return await Api().get("/auth/list-users?page=" + payload.page + "&filter=" + payload.filter + "&perPage=" + payload.perPage);
+    return await Api().get(
+        "/auth/list-users?page=" +
+            payload.page +
+            "&filter=" +
+            payload.filter +
+            "&perPage=" +
+            payload.perPage,
+    );
 }
 export async function addAgencyUsers(formData) {
     return await Api().post("/auth/add-user", formData);

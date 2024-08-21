@@ -76,6 +76,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('/get-dashboard-bookings/{period}', [DashboardController::class, 'getDashboardBookingsRevenues']);
 
     Route::prefix('auth')->group(function () {
+        Route::post('site-password-change', [AuthController::class, 'changeSitePassword']);
         Route::post('password-change', [AuthController::class, 'changePassword']);
         Route::post('check-username', [AuthController::class, 'checkUsername']);
         Route::post('check-subdomain', [AuthController::class, 'checkSubdomain']);

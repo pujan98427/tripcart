@@ -19,7 +19,7 @@ class GuestSession
          * Extract the host from the URL
          */
         $host = $request->getHost();
-        $baseDomain = 'tripcart.test';
+        $baseDomain = 'tripcart.site';
 
         /**
          * Check if the host is localhost or user is authenticated
