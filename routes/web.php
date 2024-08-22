@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Billing\StripeCheckoutController;
 use App\Http\Controllers\GalleryController;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\Route;
 
 /*
@@ -9,6 +10,11 @@ use Illuminate\Support\Facades\Route;
 | Web Routes
 |--------------------------------------------------------------------------
 */
+
+Route::get('/guest-password', function () {
+    return view('guest-password');
+})->name('password.page');
+Route::post('/guest-password', [\App\Http\Controllers\Auth\AuthController::class, 'setGuestPassword'])->name('guest.password');
 
 Route::get('/generate-thumbnail', [GalleryController::class, 'generateThumbnail'])->name('thumbnail');
 Route::get('/reset-password/{token}', [\App\Http\Controllers\Auth\AuthController::class, 'getResetPassword'])->name('password.reset')->middleware('guest');

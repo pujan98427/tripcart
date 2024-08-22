@@ -52,6 +52,7 @@ class AuthController extends Controller
 
     public function changePassword(PasswordUpdateRequest $request): JsonResponse
     {
+        DB::beginTransaction();
         try {
             $user = User::where('id', auth()->id())->first();
 
@@ -68,7 +69,24 @@ class AuthController extends Controller
             $user->password = Hash::make($request->new_password);
             $user->save();
 
+            DB::commit();
+
             return ApiResponse::success([], 'Password changed successfully.', 200);
+        } catch (ModelNotFoundException | \Exception $exception) {
+            DB::rollBack();
+            return ApiResponse::error([], $exception->getMessage(), 200);
+        }
+    }
+
+    public function changeSitePassword(Request $request): JsonResponse
+    {
+        DB::beginTransaction();
+        try {
+            $agency = userAgency();
+            $agency->site_password = $request->site_password;
+            $agency->save();
+            DB::commit();
+            return ApiResponse::success([], 'Site password changed successfully.', 200);
         } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();
             return ApiResponse::error([], $exception->getMessage(), 200);
@@ -574,5 +592,21 @@ class AuthController extends Controller
             $country = Country::where('iso2', $response['country'])->first();
         }
         return ApiResponse::success(compact('country'), 'Country fetched successfully', 200);
+    }
+
+    public function setGuestPassword(Request $request)
+    {
+        $inputPassword = $request->input('password');
+
+        /**
+         * get site password from agency
+         */
+        $password = agency()->site_password ?? "tripcart";
+
+        if ($inputPassword === $password) {
+            session(['guest_session_id' => \Illuminate\Support\Str::uuid()->toString()]);
+            return redirect()->intended('/');
+        }
+        return back()->withErrors(['password' => 'Invalid password']);
     }
 }
