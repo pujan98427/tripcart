@@ -243,4 +243,9 @@ class Agency extends Model
     {
         return $this->hasOne(Smtp::class, 'agency_id');
     }
+
+    public function getSubDomainAttribute()
+    {
+        return $this->domain. '.' . env('HOSTING_DOMAIN_URL');
+    }
 }

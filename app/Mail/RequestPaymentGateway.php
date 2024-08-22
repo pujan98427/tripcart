@@ -38,10 +38,10 @@ class RequestPaymentGateway extends Mailable
         return new Content(
             markdown: 'mail.request_payment_gateway',
             with: [
-                'appName' => $this->mailData['name'],
+                'appName'    => $this->mailData['name'],
                 'appWebsite' => $this->mailData['website'],
-                'messages' => $this->mailData['message'],
-                'agency' => $this->mailData['agency'],
+                'messages'   => $this->mailData['message'],
+                'agency'     => $this->mailData['agency'],
             ]
         );
     }
