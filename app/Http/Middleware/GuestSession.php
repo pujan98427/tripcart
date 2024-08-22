@@ -19,36 +19,37 @@ class GuestSession
          * Extract the host from the URL
          */
         $host = $request->getHost();
-        $baseDomainLive = 'tripcart.site';
-        $baseDomainStage = 'codewingproducts.com';
+        $baseDomains = ['tripcart.site', 'codewingproducts.com', 'tripcart.test'];
 
         /**
-         * Check if the host is localhost or user is authenticated
-         * If true, proceed with the request
+         * Allow access for localhost or authenticated users
          */
-        if ($host == 'localhost' or $host == '127.0.0.1' or auth()->check()) {
+        if (in_array($host, ['localhost', '127.0.0.1']) || auth()->check()) {
             return $next($request);
-        } else {
+        }
 
-            /**
-             * Check if the host is a subdomain of the base domain
-             */
-
-            if (($host !== $baseDomainLive && str_ends_with($host, '.' . $baseDomainLive)) or ($host !== $baseDomainStage && str_ends_with($host, '.' . $baseDomainStage))) {
+        /**
+         * Check if the host is a subdomain of the base domains
+         */
+        foreach ($baseDomains as $baseDomain) {
+            if ($host !== $baseDomain && str_ends_with($host, '.' . $baseDomain)) {
 
                 /**
-                 * We're on a subdomain of tripcart.site
-                 * Check if the guest is authenticated using a session ID
-                 * Redirect to the password page if not authenticated
+                 * Redirect to password page if the guest is not authenticated using a session ID
                  */
                 if (!$request->session()->has('guest_session_id')) {
                     return redirect()->route('password.page')->with('subdomain', $host);
                 }
+
+                /**
+                 * No need to check further if a match is found
+                 */
+                break;
             }
         }
 
         /**
-         * If authenticated, proceed with the request
+         * Proceed with the request if all checks are passed
          */
         return $next($request);
     }
