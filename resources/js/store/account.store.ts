@@ -1,4 +1,10 @@
-import { Agency, ListRequestPayload, PasswordUpdate, Profile, UserAccess } from "../services/account/types";
+import {
+    Agency,
+    ListRequestPayload,
+    PasswordUpdate,
+    Profile,
+    UserAccess,
+} from "../services/account/types";
 import { Country, Timezone } from "../services/other/types";
 import {
     addAgencyUsers,
@@ -18,7 +24,8 @@ import {
     storeWebsiteInfo,
     updateAgencyProfile,
     updatePassword,
-    updateProfile
+    updateProfile,
+    updateSitePassword,
 } from "../services/account";
 import { getCountries, getTimezones } from "../services/other";
 
@@ -33,11 +40,9 @@ export const useAccountStore = defineStore("account", {
         companyProfile: {} as Agency,
         users: {
             data: [] as Profile[],
-        }
+        },
     }),
-    getters: {
-
-    },
+    getters: {},
     actions: {
         async dispatchGetCountries() {
             if (!this.countries.length) {
@@ -69,6 +74,9 @@ export const useAccountStore = defineStore("account", {
         },
         async dispatchChangePassword(formData: PasswordUpdate) {
             return await updatePassword(formData);
+        },
+        async dispatchChangeSitePassword(formData) {
+            return await updateSitePassword(formData);
         },
 
         async dispatchDeleteAgencyProfile(formData: { security_key: string }) {
@@ -118,6 +126,6 @@ export const useAccountStore = defineStore("account", {
         },
         async dispatchGetCurrentCountry() {
             return await getCurrentCountry();
-        }
+        },
     },
 });

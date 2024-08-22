@@ -125,6 +125,7 @@ class TestEmailFormatService
             'user_name' => $user_name,
             'to_email' => $user?->email,
             'from_email' => $user?->email,
+            'sender_address' => 'notifications@tripcart.site',
         ];
         $email_header_footer_setting = [
             'header_image' => $headerImage,
@@ -133,6 +134,7 @@ class TestEmailFormatService
         $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
         if ($userIntegration && $userIntegration->integration_type == 'other') {
             $smtpConfig = $user->smtp;
+            $sender_information['sender_address'] = $userIntegration->sender_email;
             Config::set('mail.mailers.smtp', [
                 'transport' => 'smtp',
                 'host' => $smtpConfig->host,
@@ -140,6 +142,16 @@ class TestEmailFormatService
                 'encryption'=>'tls',
                 'username' => $smtpConfig->username,
                 'password' => $smtpConfig->password,
+            ]);
+        }else{
+            $mail_config = config('travel-sass.secondary_smtp_config');
+            Config::set('mail.mailers.smtp', [
+                'transport' => $mail_config['transport'],
+                'host' => $mail_config['host'],
+                'port' => $mail_config['port'],
+                'encryption'=>$mail_config['encryption'],
+                'username' => $mail_config['username'],
+                'password' => $mail_config['password'],
             ]);
         }
 

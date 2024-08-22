@@ -14,7 +14,7 @@ import { getEmailSetting, saveEmailSetting, testEmailConfig } from "@/services/t
 const toast = createToaster();
 const loading = ref(true);
 const selectedIntegrationData = ref<Array<any>>([]);
-const selectedIntegration = ref({ label: "Trip Cart Managed Email Service", identifier: "custom" });
+const selectedIntegration = ref({ label: "Tripcart", identifier: "custom" });
 const IntegrationData = ref([
     { label: "Tripcart", identifier: "custom" },
     { label: "Other SMTP", identifier: "other" },

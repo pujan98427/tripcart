@@ -100,8 +100,8 @@ const autoplayVideo = computed(() => {
 
         // Ensure the iframe has the allow-scripts permission
         let sandbox = iframe.getAttribute('sandbox') || '';
-        if (!sandbox.includes('allow-scripts allow-same-origin')) {
-          sandbox += 'allow-scripts allow-same-origin';
+        if (!sandbox.includes('allow-scripts allow-same-origin allow-presentation')) {
+          sandbox += 'allow-scripts allow-same-origin allow-presentation';
         }
         iframe.setAttribute('sandbox', sandbox.trim());
 

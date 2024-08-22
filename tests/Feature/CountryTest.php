@@ -8,12 +8,13 @@ use Tests\TestCase;
 
 class CountryTest extends TestCase
 {
+    use RefreshDatabase;
     /**
      * A basic feature test example.
      */
     public function test_countries_listing(): void
     {
-        $response = $this->json('GET','/countries');
+        $response = $this->json('GET', '/countries');
 
         $response->assertStatus(200);
     }

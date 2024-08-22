@@ -238,4 +238,9 @@ class Agency extends Model
     {
         return $this->belongsTo(Country::class, 'country_id');
     }
+
+    public function smtp()
+    {
+        return $this->hasOne(Smtp::class, 'agency_id');
+    }
 }

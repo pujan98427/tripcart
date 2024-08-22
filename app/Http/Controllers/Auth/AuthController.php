@@ -42,6 +42,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Stripe\OAuth;
 
 class AuthController extends Controller
 {
@@ -52,6 +53,7 @@ class AuthController extends Controller
 
     public function changePassword(PasswordUpdateRequest $request): JsonResponse
     {
+        DB::beginTransaction();
         try {
             $user = User::where('id', auth()->id())->first();
 
@@ -68,7 +70,24 @@ class AuthController extends Controller
             $user->password = Hash::make($request->new_password);
             $user->save();
 
+            DB::commit();
+
             return ApiResponse::success([], 'Password changed successfully.', 200);
+        } catch (ModelNotFoundException | \Exception $exception) {
+            DB::rollBack();
+            return ApiResponse::error([], $exception->getMessage(), 200);
+        }
+    }
+
+    public function changeSitePassword(Request $request): JsonResponse
+    {
+        DB::beginTransaction();
+        try {
+            $agency = userAgency();
+            $agency->site_password = $request->site_password;
+            $agency->save();
+            DB::commit();
+            return ApiResponse::success([], 'Site password changed successfully.', 200);
         } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();
             return ApiResponse::error([], $exception->getMessage(), 200);
@@ -155,22 +174,39 @@ class AuthController extends Controller
         try {
             if (strtolower($request->security_key) === strtolower($agency->title)) {
                 /*
-             * Send agency site deleted email to admin
-             */
+                 * Send agency site deleted email to admin
+                 */
                 $feedBackUrl = config('travel-sass.feedback_url');
                 $admin = User::find($agency->user_id);
                 $admin->notify(new AgencyDeletedNotification($feedBackUrl));
 
-                $gateways = GatewayMethodConset::where('agency_id', $agency->id)->delete();
+                /*
+                 * Delete agency related data
+                 */
+                GatewayMethodConset::where('agency_id', $agency->id)->delete();
 
                 /*
-            * Delete user
-            */
+                 * Delete user
+                 * Delete oAuth provider
+                 * Remove avatar
+                 */
+                $allAgencyUsers = User::where('agency_id', $agency->id)->get();
+                foreach ($allAgencyUsers as $user) {
+                    if (!blank($user->avatar)) {
+                        Storage::delete($user->avatar);
+                    }
+                    OAuthProvider::where('user_id', $user->id)->delete();
+                    $user->delete();
+                }
+
+                /*
+                 * Delete agency main user
+                 */
                 User::where('agency_id', $agency->id)->delete();
 
                 /*
-             * Delete agency and oAuth provider
-             */
+                 * Delete agency
+                 */
                 $agency->delete();
 
                 $request->session()->flush();
@@ -574,5 +610,21 @@ class AuthController extends Controller
             $country = Country::where('iso2', $response['country'])->first();
         }
         return ApiResponse::success(compact('country'), 'Country fetched successfully', 200);
+    }
+
+    public function setGuestPassword(Request $request)
+    {
+        $inputPassword = $request->input('password');
+
+        /**
+         * get site password from agency
+         */
+        $password = agency()->site_password ?? "tripcart";
+
+        if ($inputPassword === $password) {
+            session(['guest_session_id' => \Illuminate\Support\Str::uuid()->toString()]);
+            return redirect()->intended('/');
+        }
+        return back()->withErrors(['password' => 'Invalid password']);
     }
 }
