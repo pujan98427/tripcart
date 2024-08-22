@@ -71,6 +71,32 @@ class BookingService extends SetterService
         return $booking;
     }
 
+    public static function bookingCount($trip,$date,$request): void
+    {
+
+        $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $trip->id, 'trip_date_id' => $date->id])->whereDate('starts_at', $request->on)->first();
+        if ($bookingStatus) {
+            // Increment the booking count if a record exists
+            DB::table('trip_booking_status')
+                ->where([
+                    'trip_id' => $trip->id,
+                    'trip_date_id' => $date->id,
+                ])
+                ->whereDate('starts_at', $request->on)
+                ->update([
+                    'booking_count' => (int)$bookingStatus->booking_count + count($request->person)
+                ]);
+        } else {
+            // Create a new booking status record if none exists
+            DB::table('trip_booking_status')->insert([
+                'trip_id' => $trip->id,
+                'trip_date_id' => $date->id,
+                'booking_count' => count($request->person),
+                'starts_at' => $request->on,
+            ]);
+        }
+    }
+
     /**
      * Store the bookkeeping information, which includes tour price categories and extra services.
      *
