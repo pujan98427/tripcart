@@ -90,7 +90,7 @@ watch( props, () => {
                 <div class="space-y-6 widget ">
                     <div class="" v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true)">
                         <figure class="site-logo">
-                            <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="#" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value" >
+                            <a class="inline-block no-underline max-w-[var(--logoMaxWidth)] " href="javascript:void(0);" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image && props.layout_settings[1].options.image.value" >
                                 <img
                                     alt=" Logo"
                                     class="mx-auto "
@@ -98,7 +98,7 @@ watch( props, () => {
                                 />
                             </a>
                             <template v-else>
-                                <a href="#" class="inline-block no-underline max-w-[var(--logoMaxWidth)]" v-if="builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[0] && builderStore.userBlockLayouts[0].layout_settings[0].options && builderStore.userBlockLayouts[0].layout_settings[0].options.image && builderStore.userBlockLayouts[0].layout_settings[0].options.image.value">
+                                <a href="javascript:void(0);" class="inline-block no-underline max-w-[var(--logoMaxWidth)]" v-if="builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[0] && builderStore.userBlockLayouts[0].layout_settings[0].options && builderStore.userBlockLayouts[0].layout_settings[0].options.image && builderStore.userBlockLayouts[0].layout_settings[0].options.image.value">
                                     <img
                                         alt=" Logo"
                                         class="mx-auto "
@@ -123,7 +123,7 @@ watch( props, () => {
                                     :class="`fas fa-${field && field[0].value ?field[0].value:'phone-volume'}`"
                                 ></i>
                             </span>
-                            <a :href="field && field[2].value? field[2].value:'#'" class="field-title">{{ field && field[1].value ?field[1].value:'' }}</a>
+                            <a  :target="field && field[2].value ? '_blank' : '_self'" :href="field && field[2].value? field[2].value:'javascript:void(0);'" class="field-title">{{ field && field[1].value ?field[1].value:'' }}</a>
                         </div>
                     </div>
                 </div>
