@@ -42,6 +42,7 @@ use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Validator;
 use Illuminate\Validation\Rule;
 use Illuminate\Validation\ValidationException;
+use Stripe\OAuth;
 
 class AuthController extends Controller
 {
@@ -173,22 +174,39 @@ class AuthController extends Controller
         try {
             if (strtolower($request->security_key) === strtolower($agency->title)) {
                 /*
-             * Send agency site deleted email to admin
-             */
+                 * Send agency site deleted email to admin
+                 */
                 $feedBackUrl = config('travel-sass.feedback_url');
                 $admin = User::find($agency->user_id);
                 $admin->notify(new AgencyDeletedNotification($feedBackUrl));
 
-                $gateways = GatewayMethodConset::where('agency_id', $agency->id)->delete();
+                /*
+                 * Delete agency related data
+                 */
+                GatewayMethodConset::where('agency_id', $agency->id)->delete();
 
                 /*
-            * Delete user
-            */
+                 * Delete user
+                 * Delete oAuth provider
+                 * Remove avatar
+                 */
+                $allAgencyUsers = User::where('agency_id', $agency->id)->get();
+                foreach ($allAgencyUsers as $user) {
+                    if (!blank($user->avatar)) {
+                        Storage::delete($user->avatar);
+                    }
+                    OAuthProvider::where('user_id', $user->id)->delete();
+                    $user->delete();
+                }
+
+                /*
+                 * Delete agency main user
+                 */
                 User::where('agency_id', $agency->id)->delete();
 
                 /*
-             * Delete agency and oAuth provider
-             */
+                 * Delete agency
+                 */
                 $agency->delete();
 
                 $request->session()->flush();
