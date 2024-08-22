@@ -235,6 +235,14 @@ class AuthController extends Controller
                 if (blank($agencyData->site_password)) {
                     $agencyData->site_password = \Illuminate\Support\Str::random(6);
                     $agencyData->save();
+
+                    /**
+                     * Clear agency cache
+                     */
+                    $cache_key = "agency_" . authUserDomainKey();
+                    if (Cache::has($cache_key)) {
+                        Cache::forget($cache_key);
+                    }
                 }
 
                 $agency = new AgencyResource($agencyData);
