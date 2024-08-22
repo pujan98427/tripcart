@@ -116,6 +116,7 @@ class EmailContentFormattingService
             'to_email' => $mailData['email'],
             'from_email' => $mailSettings['reply_to'],
             'user_name' => $mailSettings['from_name'],
+            'sender_address'=>'notifications@tripcart.site',
         ];
 
         static::$email_header_footer_setting = [
@@ -156,6 +157,7 @@ class EmailContentFormattingService
         if ($userIntegration) {
             if ($userIntegration && $userIntegration->integration_type == 'other') {
                 $smtpConfig = $user->smtp;
+                $sender_information['sender_address'] = $userIntegration->sender_email;
                 Config::set('mail.mailers.smtp', [
                     'transport' => 'smtp',
                     'host' => $smtpConfig->host,

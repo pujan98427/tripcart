@@ -125,6 +125,7 @@ class TestEmailFormatService
             'user_name' => $user_name,
             'to_email' => $user?->email,
             'from_email' => $user?->email,
+            'sender_address' => 'notifications@tripcart.site',
         ];
         $email_header_footer_setting = [
             'header_image' => $headerImage,
@@ -133,6 +134,7 @@ class TestEmailFormatService
         $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
         if ($userIntegration && $userIntegration->integration_type == 'other') {
             $smtpConfig = $user->smtp;
+            $sender_information['sender_address'] = $userIntegration->sender_email;
             Config::set('mail.mailers.smtp', [
                 'transport' => 'smtp',
                 'host' => $smtpConfig->host,
