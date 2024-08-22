@@ -24,7 +24,7 @@ class GuestSession
         /**
          * Allow access for localhost or authenticated users
          */
-        if (in_array($host, ['localhost', '127.0.0.1']) || auth()->check()) {
+        if (in_array($host, ['localhost', '127.0.0.1']) || auth()->check() || !env('SITE_PROTECT')) {
             return $next($request);
         }
 
