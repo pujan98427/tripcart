@@ -67,11 +67,12 @@ class AgencyController extends Controller
             $agency->title = $request->name;
             $agency->domain = $request->subdomain;
             $agency->currency = '$';
+            $agency->site_password = Str::random(6);
             $agency->save();
 
             // add agencyId to user
             $authUser->agency_id = $agency->id;
-            $authUser->save();            
+            $authUser->save();
 
             // Adding default price categories
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {
@@ -293,7 +294,7 @@ class AgencyController extends Controller
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
-    }    
+    }
 
     function checkConnection(Request $request)
     {

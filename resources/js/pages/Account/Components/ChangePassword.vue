@@ -213,8 +213,7 @@ onMounted(() => {
             </Button>
         </form>
 
-        <form class="space-y-6 mt-8" @submit.prevent="changeSitePassword">
-            <!-- form field -->
+        <!-- <form class="space-y-6 mt-8" @submit.prevent="changeSitePassword">
             <div class="flex flex-col md:items-center md:flex-row gap-4">
                 <div class="basis-[248px]">
                     <label
@@ -246,7 +245,7 @@ onMounted(() => {
             >
                 Update
             </Button>
-        </form>
+        </form> -->
     </div>
 </template>
 
