@@ -148,7 +148,6 @@ Route::middleware('auth:sanctum')->group(function () {
     /**
      * Trip APIs
      */
-    Route::apiResource('trips', TripController::class)->middleware('can:manage_tours');
     Route::prefix("trips")->group(function () {
         Route::post('/trips-page-builder', [TripController::class, 'getTripsForPageBuilder']);
         Route::post('/generate-slug', [TripController::class, 'generateSlug']);
@@ -165,6 +164,8 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post('/delete-selected-trips', [TripController::class, 'deleteSelectedTrips']);
         });
     });
+    Route::apiResource('trips', TripController::class)->middleware('can:manage_tours');
+
     Route::prefix('trip')->middleware('can:manage_tours')->group(function () {
         Route::get('default', [TripController::class, 'default']);
         Route::get('check-if-trip-exists/{slug}', [TripController::class, 'checkIfTripExists']);
@@ -186,8 +187,8 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::get('get-meal-list', [ItineraryController::class, 'getMealList']);
         Route::post('create-trip-infos/{trip_slug}', [TripInfoController::class, 'createTripInfo']);
-        Route::apiResource('trip-infos', GlobalTripInfoController::class)->except(['show', 'create', 'edit']);
         Route::get('get-trip-info', [TripInfoController::class, 'index']);
+        Route::apiResource('trip-infos', GlobalTripInfoController::class)->except(['show', 'create', 'edit']);
     });
     Route::prefix('trip/{slug}')->middleware('can:manage_tours')->group(function () {
         Route::post('publish', [TripController::class, 'publish']);
@@ -216,7 +217,6 @@ Route::middleware('auth:sanctum')->group(function () {
     /**
      * Trip Extra Service APIs
      */
-    Route::apiResource('extra-services', ExtraServiceController::class);
     Route::get('extra-services-parent', [ExtraServiceController::class, 'getExtraService']);
     Route::get('extra-services-with-items/{services}', [ExtraServiceController::class, 'getExtraServicesWithItems']);
     Route::post('extra-services/{slug}/update-status', [ExtraServiceController::class, 'updateStatus']);
@@ -229,6 +229,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('clear-trip-extra-service/{trip}', [TripController::class, 'clearTripExtraService']);
     Route::get('get-durations', [TripController::class, 'getDurations']);
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
+    Route::apiResource('extra-services', ExtraServiceController::class);
 
     /**
      * Trip SEO APIs
@@ -302,8 +303,8 @@ Route::middleware('auth:sanctum')->group(function () {
         Route::post('blog-page/clone', [BlogPageController::class, 'clone']);
         Route::post('blog-page/get-parent-data', [BlogPageController::class, 'getParentData']);
         Route::post('blog-page/get-custom-form', [BlogPageController::class, 'getCustomForm']);
-        Route::apiResource('/blog-pages', BlogPageController::class);
         Route::get('/blocks', [BlockController::class, 'index']);
+        Route::apiResource('/blog-pages', BlogPageController::class);
     });
     Route::prefix('page-seo-settings')->group(function () {
         Route::get('{seoableId}/{seoableType}/{agencyId}', [PageSeoSettingController::class, 'show']);
