@@ -28,6 +28,9 @@ class TripFrontController extends Controller
     }
     public function tripDetail(Request $request, $slug)
     {
+        if (session()->has('payment-success-trip')) {
+            session()->forget('payment-success-trip');
+        }
         $trip_url = explode('/', $request->path())[0];
 
         $agency = Agency::with([
