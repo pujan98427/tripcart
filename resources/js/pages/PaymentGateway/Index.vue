@@ -332,7 +332,9 @@ function selectThisImage(image, socialType = null) {
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
                             >
-                                Payment Gateway Name</label
+                                Payment Gateway Name
+                                <span class="text-alert-red">*</span>
+                                </label
                             >
                         </div>
                         <div class="flex-1">
@@ -354,7 +356,9 @@ function selectThisImage(image, socialType = null) {
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
                             >
-                                Payment Gateway Website</label
+                                Payment Gateway Website
+                                <span class="text-alert-red">*</span>
+                                </label
                             >
                         </div>
                         <div class="flex-1">
@@ -376,7 +380,7 @@ function selectThisImage(image, socialType = null) {
                                 class="text-sm font-semibold text-base-100"
                                 for="email_address"
                             >
-                                Message
+                                Message <span class="text-alert-red">*</span>
                             </label>
                         </div>
                         <div class="mt-4">

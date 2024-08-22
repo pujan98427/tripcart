@@ -17,13 +17,16 @@ class EmailContentFormattingService
     /**
      * Formats the email subject by replacing placeholders with actual data.
      *
-     * @param array|CustomFormSetting $mailSetting Configuration settings for the email, including subject template.
+     * @param  array|CustomFormSetting  $mailSetting  Configuration settings for the email, including subject template.
      * @param                         $name
-     * @param bool                    $isForAdmin
+     * @param  bool  $isForAdmin
      * @return string The formatted email subject.
      */
-    public static function formatEmailSubject(CustomFormSetting|array $mailSetting, $name, bool $isForAdmin = false): string
-    {
+    public static function formatEmailSubject(
+        CustomFormSetting|array $mailSetting,
+        $name,
+        bool $isForAdmin = false
+    ): string {
         $emailSubjectTemplate = $isForAdmin ? $mailSetting['admin_notification_subject'] : $mailSetting['email_subject'];
         $nameParts            = explode(' ', $name);
 
@@ -37,8 +40,8 @@ class EmailContentFormattingService
     /**
      * Formats the email message by replacing placeholders with actual data and generating the inquiry content.
      *
-     * @param array $mailSetting Configuration settings for the email, including message template.
-     * @param array $mailData    Data related to the email, such as recipient's name and other details.
+     * @param  array  $mailSetting  Configuration settings for the email, including message template.
+     * @param  array  $mailData  Data related to the email, such as recipient's name and other details.
      * @return string The formatted email message.
      */
     public static function formatEmailMessage($mailSetting, $mailData, $customFormFields): string
@@ -65,8 +68,8 @@ class EmailContentFormattingService
     /**
      * Replaces placeholders in a template string with corresponding values.
      *
-     * @param string $template     The template string containing placeholders.
-     * @param array  $placeholders An associative array of placeholders and their replacements.
+     * @param  string  $template  The template string containing placeholders.
+     * @param  array  $placeholders  An associative array of placeholders and their replacements.
      * @return string The string with placeholders replaced by actual values.
      */
     private static function replacePlaceholders(string $template, array $placeholders): string
@@ -81,12 +84,12 @@ class EmailContentFormattingService
     /**
      * Generates the HTML content for inquiry details.
      *
-     * @param array $mailData Data related to the email, including inquiry details.
+     * @param  array  $mailData  Data related to the email, including inquiry details.
      * @return string The generated HTML string for inquiry content.
      */
     private static function generateInquiryContent($mailData, $customFormFields): string
     {
-        $inquiryContent = '<div class="mt-4"><ul>';
+        $inquiryContent = '<div class="mt-4"><ul style="list-style-type: none">';
         foreach ($mailData as $key => $value) {
             if (!self::isExcludedField($key)) {
                 $formattedValue = is_array($value) ? implode(', ', $value) : $value;
@@ -101,7 +104,7 @@ class EmailContentFormattingService
     /**
      * Determines whether a given field should be excluded from the inquiry content.
      *
-     * @param string $field The field name to check.
+     * @param  string  $field  The field name to check.
      * @return bool True if the field should be excluded, false otherwise.
      */
     private static function isExcludedField(string $field): bool
@@ -114,10 +117,10 @@ class EmailContentFormattingService
     public static function sendMail($mailSettings, $mailData, $agency, $customFormFields)
     {
         $sender_information = [
-            'to_email'   => $mailData['email'],
-            'from_email' => $mailSettings['reply_to'],
-            'user_name' => $mailSettings['from_name'],
-            'sender_address'=>'notifications@tripcart.site',
+            'to_email'       => $mailData['email'],
+            'from_email'     => $mailSettings['reply_to'],
+            'user_name'      => $mailSettings['from_name'],
+            'sender_address' => 'notifications@tripcart.site',
 
         ];
 
@@ -155,10 +158,12 @@ class EmailContentFormattingService
         ];
 
         $user            = $agency->user;
-        $userIntegration = EmailIntegration::select(['integration_type', 'sender_name', 'sender_email'])->where('user_id', $user->id)->first();
+        $userIntegration = EmailIntegration::select([
+            'integration_type', 'sender_name', 'sender_email'
+        ])->where('user_id', $user->id)->first();
         if ($userIntegration) {
             if ($userIntegration && $userIntegration->integration_type == 'other') {
-                $smtpConfig = $user->smtp;
+                $smtpConfig                           = $user->smtp;
                 $sender_information['sender_address'] = $userIntegration->sender_email;
                 Config::set('mail.mailers.smtp', [
                     'transport'  => 'smtp',
@@ -168,15 +173,15 @@ class EmailContentFormattingService
                     'username'   => $smtpConfig->username,
                     'password'   => $smtpConfig->password,
                 ]);
-            }else{
+            } else {
                 $mail_config = config('travel-sass.secondary_smtp_config');
                 Config::set('mail.mailers.smtp', [
-                    'transport' => $mail_config['transport'],
-                    'host' => $mail_config['host'],
-                    'port' => $mail_config['port'],
-                    'encryption'=>$mail_config['encryption'],
-                    'username' => $mail_config['username'],
-                    'password' => $mail_config['password'],
+                    'transport'  => $mail_config['transport'],
+                    'host'       => $mail_config['host'],
+                    'port'       => $mail_config['port'],
+                    'encryption' => $mail_config['encryption'],
+                    'username'   => $mail_config['username'],
+                    'password'   => $mail_config['password'],
                 ]);
             }
         }
