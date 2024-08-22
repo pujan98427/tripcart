@@ -3,6 +3,10 @@ import DropdownCard from "./DropdownCard.vue";
 import { ref } from "vue";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
+import LockSvg from "@/svgs/LockSvg.vue";
+import Input from "./Input.vue";
+import CopySvg from "@/svgs/CopySvg.vue";
+import LinkSvg from "@/svgs/LinkSvg.vue";
 
 const authStore = useAuthStore();
 const counter = ref<number>(1);
@@ -26,6 +30,11 @@ function outsideClicked() {
             counter.value++;
         }
     }
+}
+function copyToClipboard() {
+    const inputText = document.querySelector(".site-pwd");
+    inputText.select();
+    navigator.clipboard.writeText(inputText.value)
 }
 </script>
 
@@ -93,16 +102,27 @@ function outsideClicked() {
                     <a
                         :href="authStore.user?.agency_domain"
                         target="_blank"
-                        class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-50 hover:bg-primary-100 hover:text-white"
+                        class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center text-primary-100 gap-3 font-semibold text-sm bg-primary-20 text-base-50 hover:bg-primary-100 hover:text-white"
                     >
+                    <span class=""> <LinkSvg  /> </span>
                         {{ authStore.user?.agency?.title }}
                     </a>
-                    <a
+                    <div class="flex mt-2" v-if="authStore.user?.agency?.site_password">
+                        <span class="relative">
+                            <span class="absolute top-2.5 left-2 text-base-50"><LockSvg /></span>
+                            <Input ref="passwordInput" readonly   class="pl-11 site-pwd openInput font-medium text-base-50 rounded-r-[0]"
+                            :value="authStore.user?.agency?.site_password" />
+                        </span>
+                        <span class="border border-base-30 p-2.5 cursor-pointer rounded-r-lg text-primary-100"  @click="copyToClipboard">
+                            <CopySvg />
+                        </span>
+                    </div>
+                    <!-- <a
                         href="#"
                         class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-50 hover:bg-primary-100 hover:text-white"
                     >
                         {{ authStore.user?.agency?.site_password }}
-                    </a>
+                    </a> -->
                 </div>
             </DropdownCard>
         </transition>
