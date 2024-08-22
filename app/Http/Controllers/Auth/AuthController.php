@@ -619,7 +619,7 @@ class AuthController extends Controller
         /**
          * get site password from agency
          */
-        $password = agency()->site_password ?? "tripcart";
+        $password = agency()->site_password;
 
         if ($inputPassword === $password) {
             session(['guest_session_id' => \Illuminate\Support\Str::uuid()->toString()]);
