@@ -408,8 +408,6 @@
                                 "priceValidUntil": "{{ $tripEndDate }}",
                                 "itemCondition": "http://schema.org/NewCondition",
                                 "availability": "http://schema.org/InStock",
-                                "discount": "{{$pricing['starting_price'] - $pricing['discount_price'] }}",
-                                "discountCurrency": "{{ $currency }}",
                                 "seller": {
                                     "@type": "Organization",
                                     "name": "{{ $siteTitle }}"
