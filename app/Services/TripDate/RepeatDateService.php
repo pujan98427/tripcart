@@ -54,7 +54,7 @@ class RepeatDateService
         $tripDate = TripDate::where('slug', $dateSlug)->first();
         $trip = Trip::where('id', $tripDate->trip_id)->first();
         $bookingsCount = BookingService::getAvailableBookingCount($trip->id, $tripDate->id, $startingDate->format('Y-m-d'));
-        $availabilityCount = $tripDate->total_pax ? $tripDate->total_pax - $bookingsCount : null;
+        $availabilityCount = $tripDate->total_pax ? (int)$tripDate->total_pax - $bookingsCount : null;
         return [
             'start' => [
                 'day' => static::$daysInWeek[$startingDate->format('w')],
