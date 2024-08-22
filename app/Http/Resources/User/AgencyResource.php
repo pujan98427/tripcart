@@ -36,6 +36,7 @@ class AgencyResource extends JsonResource
             "cloudflare_nameserver_1" => $this->cloudflare_nameserver_1,
             "cloudflare_nameserver_2" => $this->cloudflare_nameserver_2,
             "website_info" => $this->website_info ? json_decode($this->website_info, true) : null,
+            "site_password" => $this->site_password ?? 'tripcart'
         ];
     }
 }

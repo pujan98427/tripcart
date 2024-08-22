@@ -129,18 +129,35 @@ class EmailTemplateFormattingService
             'subject' => $formattedEmailContent['formattedSubject'],
             'body' => $finalModifiedBody,
         ];
-        $headerImage = $emailSequenceGlobal?$emailSequenceGlobal['image']:null;
-        $footerNote = $emailSequenceGlobal?$emailSequenceGlobal['footer_note']:null;
+        $headerText = null;
         $user_name = $user?->first_name . ' ' . $user?->last_name;
-
-        $sender_information = [
-            'user_name' => $user_name,
-            'to_email' => $client?->email,
-            'from_email' => $user?->email,
-        ];
+        if ($entry->sequenceEmail->type=='admin') {
+            $sender_information = [
+                'user_name' => 'Tripcart',
+                'to_email' => $user?->email,
+                'from_email' => 'notifications@tripcart.site',
+                'sender_address'=>'notifications@tripcart.site',
+            ];
+            $headerImage = 'https://app.tripcart.com/images/tripCartLogoPng.png';
+            $footerNote = "This is an automated email from Tripcart. Please do not reply to this email.";
+        }else{
+            $sender_information = [
+                'user_name' => $user_name,
+                'to_email' => $client?->email,
+                'from_email' => $user?->email,
+                'sender_address'=>'notifications@tripcart.site',
+            ];
+            $headerImage = $emailSequenceGlobal?$emailSequenceGlobal['image']:null;
+            if ($headerImage===null) {
+                $agency = Agency::where('user_id', $user->id)->first();
+                $headerText = $agency->title;
+            }
+            $footerNote = $emailSequenceGlobal?$emailSequenceGlobal['footer_note']:null;
+        }
         $email_header_footer_setting = [
             'header_image' => $headerImage,
             'footer_note' => $footerNote,
+            'header_text' => $headerText,
         ];
         $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
         if ($userIntegration) {
@@ -148,6 +165,7 @@ class EmailTemplateFormattingService
             $sender_information['user_name'] = $userIntegration->sender_name;
             if ($userIntegration && $userIntegration->integration_type == 'other') {
                 $smtpConfig = $user->smtp;
+                $sender_information['sender_address'] = $userIntegration->sender_email;
                 Config::set('mail.mailers.smtp', [
                     'transport' => 'smtp',
                     'host' => $smtpConfig->host,
@@ -155,6 +173,16 @@ class EmailTemplateFormattingService
                     'encryption'=>'tls',
                     'username' => $smtpConfig->username,
                     'password' => $smtpConfig->password,
+                ]);
+            }else{
+                $mail_config = config('travel-sass.secondary_smtp_config');
+                Config::set('mail.mailers.smtp', [
+                    'transport' => $mail_config['transport'],
+                    'host' => $mail_config['host'],
+                    'port' => $mail_config['port'],
+                    'encryption'=>$mail_config['encryption'],
+                    'username' => $mail_config['username'],
+                    'password' => $mail_config['password'],
                 ]);
             }
         }

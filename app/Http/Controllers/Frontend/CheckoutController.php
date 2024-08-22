@@ -34,6 +34,17 @@ class CheckoutController extends Controller
 
     public function index(Request $request)
     {
+        if (session()->has('payment-success-trip')) {
+            $sessionTrip = session('payment-success-trip.trip');
+            $sessionReference = session('payment-success-trip.reference');
+            $requestTrip = request()->get('trip');
+            $requestReference = request()->get('reference');
+            if ($sessionTrip === $requestTrip && $sessionReference === $requestReference) {
+                session()->forget('payment-success-trip');
+                return redirect(route('trip.detail',$requestTrip));
+            }
+        }
+
         $agency = agency();
         $currency = $agency->currency;
 

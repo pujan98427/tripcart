@@ -201,7 +201,7 @@
                             @endif
                         </h2>
                         <div class="border-b border-[rgb(var(--base-color-30))]"></div>
-                        <div class="flex items-center justify-between mt-6">
+                        <div class="flex  justify-between mt-6">
                             <div class="space-y-6">
                                 <div>
                                     <span class=" text-tc_sm text-[rgb(var(--base-color-70))]">Full Name:</span>

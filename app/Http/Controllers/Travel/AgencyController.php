@@ -35,26 +35,6 @@ class AgencyController extends Controller
 {
     public function store(AgencyStoreRequest $request): JsonResponse
     {
-        //        $category = TravelCategory::where('slug', $request->category)->first();
-        //
-        //        if (!$category) {
-        //            return ApiResponse::error([], 'Category not found');
-        //        }
-
-        //        $domain = Str::slug($request->title);
-        //        $domainConfigured = true;
-        //        $loopCount = 1;
-
-        //        while ($domainConfigured) {
-        //            $domainCount = Agency::where('domain', $domain)->count();
-        //            if ($domainCount === 0) {
-        //                $domainConfigured = false;
-        //            } else {
-        //                $domain .= '-' . $loopCount;
-        //                $loopCount++;
-        //            }
-        //        }
-
         $authUser = auth()->user();
         try {
             DB::beginTransaction();
@@ -71,7 +51,7 @@ class AgencyController extends Controller
 
             // add agencyId to user
             $authUser->agency_id = $agency->id;
-            $authUser->save();            
+            $authUser->save();
 
             // Adding default price categories
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {
@@ -145,6 +125,7 @@ class AgencyController extends Controller
         $agency->country_id = $request->country;
         $agency->is_configured = true;
         $agency->save();
+
         /**
          * Save User's timezone
          */
@@ -153,6 +134,7 @@ class AgencyController extends Controller
             $user->timezone_id = $request->timezone_id;
             $user->save();
         }
+
         $authUser = auth()->user();
         if ($agency) {
             InitialResourceCreatorService::initialResourceCreate($authUser, $agency);
@@ -161,22 +143,6 @@ class AgencyController extends Controller
         Cache::forget("agency_" . $cache_key);
         return ApiResponse::created('Agency address saved successfully');
     }
-
-    public function createTermsConditionPage($agency)
-    {
-        BlogPage::create([
-            "title" => "Terms & conditions",
-            "slug" => "terms-conditions",
-            "status" => true,
-            "published" => true,
-            "description" => "",
-            "agency_id" => $agency->id,
-            "user_id" => auth()->id(),
-            "author_id" => auth()->id(),
-            "published_on" => now()
-        ]);
-    }
-
 
     public function getCurrencyList()
     {
@@ -309,7 +275,7 @@ class AgencyController extends Controller
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
-    }    
+    }
 
     function checkConnection(Request $request)
     {

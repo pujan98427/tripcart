@@ -22,8 +22,7 @@ class ActivityController extends Controller
 {
     public function __construct(
         private readonly ActivityRepository $activityRepository,
-    ) {
-    }
+    ) {}
 
     public function index(Request $request): AnonymousResourceCollection
     {
@@ -63,7 +62,7 @@ class ActivityController extends Controller
             'id' => $activity->id,
             'label' => $activity->name,
             'slug' => $activity->slug,
-            ],'Created successfully');
+        ], 'Created successfully');
     }
 
     public function show(string $slug): JsonResponse
@@ -117,7 +116,7 @@ class ActivityController extends Controller
             Cache::forget($activity->slug);
             Cache::forget("activities_list_" . slug($agency->title));
         }
-        return ApiResponse::noContent();
+        return ApiResponse::noContent(200);
     }
 
     public function deleteActivityImage(Request $request): void
@@ -128,7 +127,7 @@ class ActivityController extends Controller
         }
         Cache::forget("activities_list_" . slug($agency->title));
 
-        ApiResponse::noContent();
+        ApiResponse::noContent(200);
     }
 
     public function deleteSelectedActivities(Request $request): void
@@ -139,18 +138,17 @@ class ActivityController extends Controller
         foreach ($request->activity_slugs as $activity_slug) {
             Cache::forget($activity_slug);
         }
-        ApiResponse::noContent();
+        ApiResponse::noContent(200);
     }
 
     public function getActivitiesForPageBuilder(Request $request)
     {
-        $count = $request->count?($request->count):6;
-        $layout_settings = $request->layout_settings?($request->layout_settings):null;
-        if ($layout_settings && $layout_settings[3]['activities_id'])
-        {
+        $count = $request->count ? ($request->count) : 6;
+        $layout_settings = $request->layout_settings ? ($request->layout_settings) : null;
+        if ($layout_settings && $layout_settings[3]['activities_id']) {
             $activity_ids = Arr::pluck($layout_settings[3]['activities_id'], 'id');
-            $activities = $this->activityRepository->getActivities(auth()->user()->id,$activity_ids);
-        }else{
+            $activities = $this->activityRepository->getActivities(auth()->user()->id, $activity_ids);
+        } else {
             $activities = $this->activityRepository->getActivities(auth()->user()->id);
         }
         return ActivityResource::collection($activities);

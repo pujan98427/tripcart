@@ -23,7 +23,7 @@ class PaymentGatewayMethodRepository
     public function activePaymentGateways(): Collection
     {
         return PaymentGateway::query()
-            ->with('consent.termsConditionPage')
+            ->with(['consent.termsConditionPage','consent.privacyPolicyPage'])
             ->where('is_active', true)
             ->get();
     }
@@ -36,9 +36,13 @@ class PaymentGatewayMethodRepository
         try {
             if (issetVal($data['default_gateway']['type']) && $defaultGateway = PaymentGateway::where('type', $data['default_gateway']['type'])->first()) {
                 $default_payment_gateway_id = $defaultGateway->id;
-                $page_id = NULL;
+                $terms_condition_page_id = NULL;
                 if (issetVal($data['terms_condition_page'], 'slug') && $page = BlogPage::filterByUserAgency()->where('slug', $data['terms_condition_page']['slug'])->first()) {
-                    $page_id = $page->id;
+                    $terms_condition_page_id = $page->id;
+                }
+                $privacy_policy_page_id = NULL;
+                if (issetVal($data['privacy_policy_page'], 'slug') && $page = BlogPage::filterByUserAgency()->where('slug', $data['privacy_policy_page']['slug'])->first()) {
+                    $privacy_policy_page_id = $page->id;
                 }
                 GatewayMethodConset::updateOrCreate(
                     [
@@ -49,7 +53,8 @@ class PaymentGatewayMethodRepository
                         'privacy_consent' => $data['privacy_consent'],
                         'gateway_methods' => $data['gateway_methods'],
                         'is_default' => true,
-                        'terms_condition_page_id' => $page_id
+                        'terms_condition_page_id' => $terms_condition_page_id,
+                        'privacy_policy_page_id' => $privacy_policy_page_id
                     ]
                 );
                 GatewayMethodConset::where('default_payment_gateway_id', '!=', $default_payment_gateway_id)->update(['is_default' => false]);
