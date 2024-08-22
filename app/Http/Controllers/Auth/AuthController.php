@@ -225,9 +225,18 @@ class AuthController extends Controller
     {
         try {
             $authUser = auth()->user();
-            //            load agency with user relation and select only id and email
+            // load agency with user relation and select only id and email
             $agencyData = $authUser->agency ? $authUser->agency->load('user:id,first_name,last_name,email') : null;
             if (!blank($agencyData)) {
+
+                /**
+                 * Generate site password if not available
+                 */
+                if (blank($agencyData->site_password)) {
+                    $agencyData->site_password = \Illuminate\Support\Str::random(6);
+                    $agencyData->save();
+                }
+
                 $agency = new AgencyResource($agencyData);
                 return ApiResponse::successObject($agency, 'success', 200);
             } else {
@@ -619,7 +628,7 @@ class AuthController extends Controller
         /**
          * get site password from agency
          */
-        $password = agency()->site_password ?? "tripcart";
+        $password = agency()->site_password;
 
         if ($inputPassword === $password) {
             session(['guest_session_id' => \Illuminate\Support\Str::uuid()->toString()]);
