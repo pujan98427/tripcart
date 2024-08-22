@@ -19,8 +19,8 @@ class GuestSession
          * Extract the host from the URL
          */
         $host = $request->getHost();
-        $baseDomain = 'tripcart.site';
-        return redirect()->route('password.page')->with('subdomain', $host);
+        $baseDomainLive = 'tripcart.site';
+        $baseDomainStage = 'codewingproducts.com';
 
         /**
          * Check if the host is localhost or user is authenticated
@@ -33,7 +33,8 @@ class GuestSession
             /**
              * Check if the host is a subdomain of the base domain
              */
-            if ($host !== $baseDomain && str_ends_with($host, '.' . $baseDomain)) {
+
+            if (($host !== $baseDomainLive && str_ends_with($host, '.' . $baseDomainLive)) or ($host !== $baseDomainStage && str_ends_with($host, '.' . $baseDomainStage))) {
 
                 /**
                  * We're on a subdomain of tripcart.site
