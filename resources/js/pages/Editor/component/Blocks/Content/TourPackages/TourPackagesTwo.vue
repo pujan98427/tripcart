@@ -228,26 +228,18 @@ function showMoreDestinations(index) {
         <div
             class="bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-8 md:py-24 relative"
         >
-            <h2
-                class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
-                v-if="
-                    props.layout_settings &&
-                    props.layout_settings[0] &&
-                    props.layout_settings[0].value
-                "
-            >
-                {{ props.layout_settings[0].value }}
-            </h2>
-            <p
-                class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
-                v-if="
-                    props.layout_settings &&
-                    props.layout_settings[1] &&
-                    props.layout_settings[1].value
-                "
-            >
-                {{ props.layout_settings[1].value }}
-            </p>
+        <div class="container-1320 mx-auto">
+                    <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
+                        {{ props.layout_settings[0].value }}
+                    </h2>
+                    <p
+                        class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+                        v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value"
+                    >
+                        {{ props.layout_settings[1].value }}
+                    </p>
+
+                </div>
             <div
                 class="container-1320 mx-auto flex flex-wrap justify-center  gap-14 sm:gap-x-[22px] sm:gap-y-16 mt-14"
             >
@@ -689,7 +681,7 @@ function showMoreDestinations(index) {
                         props.layout_settings[5] &&
                         props.layout_settings[5].value
                             ? props.layout_settings[5].value
-                            : '#'
+                            :'javascript:void(0)'
                     "
                 >
                     {{ props.layout_settings[4].value }}

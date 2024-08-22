@@ -106,6 +106,9 @@
             .mt-4 {
                 margin-top: 1em;
             }
+            .text-base{
+                font-size:16px;
+            }
 
             .text-base-100 {
                 color: rgab(17, 19, 34, 1);
@@ -436,7 +439,7 @@
                                     <tr>
                                         <td class="content-cell">
                                             <div
-                                                class="p-8 text-tc_xs bg-white border-base-30 rounded-lg space-y-4"
+                                                class="p-8 text-base bg-white border-base-30 rounded-lg space-y-4"
                                             >
                                                 {{ Illuminate\Mail\Markdown::parse($basic_info["body"]) }}
                                             </div>

@@ -109,7 +109,7 @@ watch(props, () => {
                                 props.layout_settings[5] &&
                                 props.layout_settings[5].value
                                     ? props.layout_settings[5].value
-                                    : '#'
+                                    : 'javascript:void(0)'
                             "
                             class="inline-block text-tc_sm rounded-lg mt-8 font-medium transition-all bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] py-3.5 px-6 cta-btn"
                         >

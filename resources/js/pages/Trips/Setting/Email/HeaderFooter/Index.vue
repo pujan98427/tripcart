@@ -23,7 +23,7 @@ interface SequenceGlobalError {
     image?: Array<string>;
     footer_note?: Array<string>;
 }
-const isLoading = ref(false);
+const isLoading = ref(true);
 const emailGlobal = ref<EmailGlobal>({
     gallery_id: null,
     image: "",

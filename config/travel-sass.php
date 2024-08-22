@@ -83,4 +83,15 @@ return [
         'key' => env('ENCRYPTION_KEY','my_secret_key'),
         'iv' => env('ENCRYPTION_IV','1234567890123456'),
     ],
+    /**
+     *     Secondary Mail SMTP Config
+     */
+    'secondary_smtp_config'=>[
+        'transport' => 'smtp',
+        'host' => 'smtp.maileroo.com',
+        'port' => '587',
+        'encryption'=>'tls',
+        'username' => 'notifications@tripcart.site',
+        'password' => 'd7f802322352c0e4eaa57b33',
+    ],
 ];

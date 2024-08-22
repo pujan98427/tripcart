@@ -226,12 +226,18 @@ function showMoreDestinations(index) {
         {{ props.style_settings[3]?props.style_settings[3].value:'' }}
     </component>
     <div class="m-[var(--section-spacing)] relative tour-package-section">
-        <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"   v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
-            {{ props.layout_settings[0].value }}
-        </h2>
-        <p class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">
-            {{ props.layout_settings[1].value }}
-        </p>
+        <div class="container-1320 mx-auto">
+                    <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
+                        {{ props.layout_settings[0].value }}
+                    </h2>
+                    <p
+                        class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+                        v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value"
+                    >
+                        {{ props.layout_settings[1].value }}
+                    </p>
+
+                </div>
         <!-- grid sm:grid-cols-2 lg:grid-cols-3 -->
         <div
             class="container-1320 mx-auto  flex flex-wrap justify-center gap-5 sm:gap-[22px] mt-8 sm:mt-14"
@@ -375,7 +381,7 @@ function showMoreDestinations(index) {
                             </ul>
                         </div>
                         <div class="border-t border-base-30 my-6"></div>
-                        <div class="flex items-center justify-between gap-4">
+                        <div class="flex items-center flex-wrap justify-between gap-4">
                             <span class="inline-flex items-start gap-2">
                                 <del class="text-alert-red text-text-tc_sm crossed-price">$499</del>
                                 <strong class="text-tc_4xl selling-price">$339</strong>
@@ -598,7 +604,7 @@ function showMoreDestinations(index) {
                             </ul>
                         </div>
                         <div class="border-t border-base-30 my-6"></div>
-                        <div class="flex items-center justify-between gap-4">
+                        <div class="flex items-center flex-wrap justify-between gap-4">
                             <span
                                 class="inline-flex items-start flex-wrap gap-2 flex-1"
                             >
@@ -640,7 +646,7 @@ function showMoreDestinations(index) {
                     props.layout_settings[5] &&
                     props.layout_settings[5].value
                         ? props.layout_settings[5].value
-                        : '#'
+                        :'javascript:void(0)'
                 "
             >
                 {{ props.layout_settings[4].value }}
