@@ -12,7 +12,7 @@
 
 <body class="antialiased">
     <div class="[background:linear-gradient(0deg,rgba(10,180,81,0.50)0%,_rgba(10,180,81,0.50)100%),#000]">
-        <div class="flex justify-center items-center h-screen overflow-auto">
+        <div class="flex justify-center items-center flex-col h-screen overflow-auto">
             <div class=" max-w-[610px] w-full bg-white py-10 px-6  md:px-10 rounded-lg my-10 mx-4">
                 <div class="mb-4 ">
                     <h1 class="inline-flex text-tc_4xl">
@@ -24,9 +24,9 @@
                 </div>
 
                 <h2 class="text-5xl font-medium">
-                    Welcome {{ $user->first_name ?? '' }},
+                    Enter site password
                 </h2>
-                <p class="text-lg mt-2 font-medium">Let's create your Password</p>
+               
 
                 <form action="{{ url('/guest-password') }}" method="post">
                     <div class="space-y-6 mt-4">
@@ -35,7 +35,7 @@
                         <div class="mb-4 pw-hide relative">
                             <input
                                 class="py-2.5 px-4 rounded-lg  shadow-1 h-11 openInput focus:border-secondary-100 border border-base-30 w-full text-tc_xs text-base-100 placeholder-base-50"
-                                name="password" placeholder="New Password" type="password" />
+                                name="password" placeholder="Enter site password" type="password" />
                             @error('password')
                                 <small class="text-danger">{{ $message }}</small>
                             @enderror
@@ -47,6 +47,17 @@
                         </Button>
                     </div>
             </div>
+            <p v-if="props.is_register" 
+            class="text-white text-sm max-w-[360px] mx-auto font-medium text-center"
+                    >
+                    Are you the site owner?
+                  
+                    <a
+                    href="/login"
+                            class=""
+                        > Log in here! </a>
+                     
+        </p>
         </div>
     </div>
 </body>

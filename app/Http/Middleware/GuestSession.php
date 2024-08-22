@@ -20,6 +20,7 @@ class GuestSession
          */
         $host = $request->getHost();
         $baseDomain = 'tripcart.site';
+        return redirect()->route('password.page')->with('subdomain', $host);
 
         /**
          * Check if the host is localhost or user is authenticated
