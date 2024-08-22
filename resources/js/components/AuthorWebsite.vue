@@ -34,7 +34,7 @@ function outsideClicked() {
 function copyToClipboard() {
     const inputText = document.querySelector(".site-pwd");
     inputText.select();
-    navigator.clipboard.writeText(inputText.value)
+    navigator.clipboard.writeText(inputText.value);
 }
 </script>
 
@@ -104,16 +104,29 @@ function copyToClipboard() {
                         target="_blank"
                         class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center text-primary-100 gap-3 font-semibold text-sm bg-primary-20 text-base-50 hover:bg-primary-100 hover:text-white"
                     >
-                    <span class=""> <LinkSvg  /> </span>
+                        <span class=""> <LinkSvg /> </span>
                         {{ authStore.user?.agency?.title }}
                     </a>
-                    <div class="flex mt-2" v-if="authStore.user?.agency?.site_password">
+                    <div
+                        class="flex mt-2"
+                        v-if="authStore.user?.agency?.site_password"
+                    >
                         <span class="relative">
-                            <span class="absolute top-2.5 left-2 text-base-50"><LockSvg /></span>
-                            <Input ref="passwordInput" readonly   class="pl-11 site-pwd openInput font-medium text-base-50 rounded-r-[0]"
-                            :value="authStore.user?.agency?.site_password" />
+                            <span class="absolute top-2.5 left-2 text-base-50"
+                                ><LockSvg
+                            /></span>
+                            <Input
+                                ref="passwordInput"
+                                readonly
+                                class="pl-11 site-pwd openInput font-medium text-base-50 rounded-r-[0]"
+                                :value="authStore.user?.agency?.site_password"
+                            />
                         </span>
-                        <span class="border border-base-30 p-2.5 cursor-pointer rounded-r-lg text-primary-100"  @click="copyToClipboard">
+                        <span
+                            title="Copy site password"
+                            class="border border-base-30 p-2.5 cursor-pointer rounded-r-lg text-primary-100"
+                            @click="copyToClipboard"
+                        >
                             <CopySvg />
                         </span>
                     </div>
