@@ -115,6 +115,7 @@ const insertImportFile = (target: HTMLIFrameElement, file: string) => {
         width: 100%;
         border: 0;
         height: 100vh;
+        padding-bottom: 79px;
     }
 }
 
