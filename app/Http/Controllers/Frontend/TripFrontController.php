@@ -74,8 +74,11 @@ class TripFrontController extends Controller
                             $answer        = data_get((json_decode($faq->faqable->description, true) ?? [])["blocks"], "0.data.text");
                             $faq_schemas[] = [
                                 '@type'    => "Question",
-                                'question' => $faq->faqable->title,
-                                'answer'   => $answer,
+                                'name' => $faq->faqable->title,
+                                'acceptedAnswer'   => [
+                                    '@type'    => "Answer",
+                                    'text' => $answer
+                                ],
                             ];
                         }
                     }
