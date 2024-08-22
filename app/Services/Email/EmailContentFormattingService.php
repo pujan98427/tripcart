@@ -18,19 +18,19 @@ class EmailContentFormattingService
      * Formats the email subject by replacing placeholders with actual data.
      *
      * @param array|CustomFormSetting $mailSetting Configuration settings for the email, including subject template.
-     * @param $name
-     * @param bool $isForAdmin
+     * @param                         $name
+     * @param bool                    $isForAdmin
      * @return string The formatted email subject.
      */
     public static function formatEmailSubject(CustomFormSetting|array $mailSetting, $name, bool $isForAdmin = false): string
     {
         $emailSubjectTemplate = $isForAdmin ? $mailSetting['admin_notification_subject'] : $mailSetting['email_subject'];
-        $nameParts = explode(' ', $name);
+        $nameParts            = explode(' ', $name);
 
         return self::replacePlaceholders($emailSubjectTemplate ?? "General Inquiry Form", [
-            '{full_name}' => $name,
+            '{full_name}'  => $name,
             '{first_name}' => $nameParts[0] ?? '',
-            '{last_name}' => $nameParts[count($nameParts) - 1] ?? ''
+            '{last_name}'  => $nameParts[count($nameParts) - 1] ?? '',
         ]);
     }
 
@@ -38,25 +38,25 @@ class EmailContentFormattingService
      * Formats the email message by replacing placeholders with actual data and generating the inquiry content.
      *
      * @param array $mailSetting Configuration settings for the email, including message template.
-     * @param array $mailData Data related to the email, such as recipient's name and other details.
+     * @param array $mailData    Data related to the email, such as recipient's name and other details.
      * @return string The formatted email message.
      */
-    public static function formatEmailMessage($mailSetting, $mailData): string
+    public static function formatEmailMessage($mailSetting, $mailData, $customFormFields): string
     {
         $emailMessageTemplate = $mailSetting['email_message'];
         if (empty($emailMessageTemplate)) {
             return '';
         }
-        $name = $mailData['name'] ?? '';
+        $name      = $mailData['name'] ?? '';
         $nameParts = explode(' ', $name);
 
-        $inquiryContent = self::generateInquiryContent($mailData);
+        $inquiryContent = self::generateInquiryContent($mailData, $customFormFields);
 
         $emailMessage = self::replacePlaceholders($emailMessageTemplate, [
-            '{full_name}' => $name,
-            '{first_name}' => $nameParts[0] ?? '',
-            '{last_name}' => $nameParts[count($nameParts) - 1] ?? '',
-            '{inquiry_content}' => $inquiryContent
+            '{full_name}'       => $name,
+            '{first_name}'      => $nameParts[0] ?? '',
+            '{last_name}'       => $nameParts[count($nameParts) - 1] ?? '',
+            '{inquiry_content}' => $inquiryContent,
         ]);
 
         return $emailMessage;
@@ -65,8 +65,8 @@ class EmailContentFormattingService
     /**
      * Replaces placeholders in a template string with corresponding values.
      *
-     * @param string $template The template string containing placeholders.
-     * @param array $placeholders An associative array of placeholders and their replacements.
+     * @param string $template     The template string containing placeholders.
+     * @param array  $placeholders An associative array of placeholders and their replacements.
      * @return string The string with placeholders replaced by actual values.
      */
     private static function replacePlaceholders(string $template, array $placeholders): string
@@ -84,13 +84,13 @@ class EmailContentFormattingService
      * @param array $mailData Data related to the email, including inquiry details.
      * @return string The generated HTML string for inquiry content.
      */
-    private static function generateInquiryContent($mailData): string
+    private static function generateInquiryContent($mailData, $customFormFields): string
     {
         $inquiryContent = '<div class="mt-4"><ul>';
         foreach ($mailData as $key => $value) {
             if (!self::isExcludedField($key)) {
                 $formattedValue = is_array($value) ? implode(', ', $value) : $value;
-                $inquiryContent .= '<li><strong>' . ucwords($key) . ':</strong> ' . $formattedValue . '</li>';
+                $inquiryContent .= '<li><strong>'.ucwords($customFormFields[$key]).':</strong> '.$formattedValue.'</li>';
             }
         }
         $inquiryContent .= '</ul></div>';
@@ -107,27 +107,29 @@ class EmailContentFormattingService
     private static function isExcludedField(string $field): bool
     {
         $excludedFields = ['_token', 'custom_form_id', 'g-recaptcha-response'];
+
         return in_array($field, $excludedFields, true);
     }
 
-    public static function sendMail($mailSettings, $mailData, $agency)
+    public static function sendMail($mailSettings, $mailData, $agency, $customFormFields)
     {
         $sender_information = [
-            'to_email' => $mailData['email'],
+            'to_email'   => $mailData['email'],
             'from_email' => $mailSettings['reply_to'],
             'user_name' => $mailSettings['from_name'],
             'sender_address'=>'notifications@tripcart.site',
+
         ];
 
         static::$email_header_footer_setting = [
             'header_image' => null,
-            'header_text' => $agency->title,
-            'footer_note' => null,
+            'header_text'  => $agency->title,
+            'footer_note'  => null,
         ];
 
         $basic_info = [
             'subject' => self::formatEmailSubject($mailSettings, $mailData['name']),
-            'body' => self::formatEmailMessage($mailSettings, $mailData),
+            'body'    => self::formatEmailMessage($mailSettings, $mailData, $customFormFields),
         ];
 
         self::setConfig($agency);
@@ -144,27 +146,27 @@ class EmailContentFormattingService
             $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
         }
         $headerImage = $globalEmailSequence ? $globalEmailSequence['image'] : null;
-        $footerNote = $globalEmailSequence ? $globalEmailSequence['footer_note'] : $agency->title;
+        $footerNote  = $globalEmailSequence ? $globalEmailSequence['footer_note'] : $agency->title;
 
         static::$email_header_footer_setting = [
             'header_image' => $headerImage,
-            'header_text' => $agency->title,
-            'footer_note' => $footerNote,
+            'header_text'  => $agency->title,
+            'footer_note'  => $footerNote,
         ];
 
-        $user = $agency->user;
+        $user            = $agency->user;
         $userIntegration = EmailIntegration::select(['integration_type', 'sender_name', 'sender_email'])->where('user_id', $user->id)->first();
         if ($userIntegration) {
             if ($userIntegration && $userIntegration->integration_type == 'other') {
                 $smtpConfig = $user->smtp;
                 $sender_information['sender_address'] = $userIntegration->sender_email;
                 Config::set('mail.mailers.smtp', [
-                    'transport' => 'smtp',
-                    'host' => $smtpConfig->host,
-                    'port' => $smtpConfig->port,
+                    'transport'  => 'smtp',
+                    'host'       => $smtpConfig->host,
+                    'port'       => $smtpConfig->port,
                     'encryption' => 'tls',
-                    'username' => $smtpConfig->username,
-                    'password' => $smtpConfig->password,
+                    'username'   => $smtpConfig->username,
+                    'password'   => $smtpConfig->password,
                 ]);
             }else{
                 $mail_config = config('travel-sass.secondary_smtp_config');
