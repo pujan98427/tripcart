@@ -54,7 +54,11 @@ class CustomFormService
     public function showClient($inquiryForm)
     {
         try {
-            $form = CustomForm::with('fields')->find($inquiryForm->custom_form_id);
+            $form = CustomForm::query()
+                ->withWhereHas('fields', function ($query) {
+                    $query->where('is_active', true);
+                })
+                ->find($inquiryForm->custom_form_id);
             if ($form) {
                 $siteKey          = null;
                 $recaptchaVersion = null;
@@ -63,8 +67,14 @@ class CustomFormService
                     $siteKey          = $feature->reCaptcha_site_key ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
                     $recaptchaVersion = $feature->reCaptcha_version ? json_decode($feature->reCaptcha_version)->value : null;
                 }
-                $mappedData = CustomFormResource::collection([$form])->resolve();
-                $formData = view('custom-form.fields')->with('id',$form->id)->with('formData',$mappedData[0])->with('siteKey',$siteKey)->with('recaptchaVersion',$recaptchaVersion)->render();
+//                $mappedData = CustomFormResource::collection([$form])->resolve();
+                $formData = view('fields')
+                    ->with('renderForFrontend',true)
+                    ->with('customFormFields', $form->fields)
+                    ->with('siteKey',$siteKey)
+                    ->with('recaptchaVersion',$recaptchaVersion)
+                    ->render();
+//                $formData = view('custom-form.fields')->with('id',$form->id)->with('formData',$mappedData[0])->with('siteKey',$siteKey)->with('recaptchaVersion',$recaptchaVersion)->render();
                 return ['siteKey'=>$siteKey, 'recaptchaVersion'=>$recaptchaVersion, 'title'=>$form->title, 'form'=>$formData, 'button_label'=>$inquiryForm->button_label];
             }
         } catch (\Exception $e) {
@@ -212,7 +222,7 @@ class CustomFormService
     {
         $customFormFields = CustomForm::query()
             ->join('custom_form_fields as cff', 'custom_forms.id', '=', 'cff.custom_form_id')
-            ->select("custom_forms.id", "cff.label", "cff.type", "cff.slug", "cff.options", "cff.placeholder", "cff.is_required")
+            ->select("cff.id","custom_forms.id as custom_form_id", "cff.label", "cff.type", "cff.slug", "cff.options", "cff.placeholder", "cff.is_required")
             ->where('agency_id', $agencyId ?? userAgency('id'))
             ->where('cff.is_active', true)
             ->where('custom_forms.' . $idColumn, $idValue)
