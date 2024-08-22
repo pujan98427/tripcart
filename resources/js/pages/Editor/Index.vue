@@ -1025,14 +1025,7 @@ const scrollAside = () => {
 [draggable="true"] {
     @apply shadow-9 bg-white hover:bg-white;
 }
-// .fade-enter-active,
-// .face-leave-active {
-//     transition: opacity 200ms ease-out;
-// }
-// .fade-enter-from,
-// .fade-leave-to {
-//     @apply opacity-0 scale-95;
-// }
+
 
 .outline-option-wrapper {
     &:hover,
