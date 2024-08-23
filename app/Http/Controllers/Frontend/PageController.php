@@ -69,22 +69,33 @@ class PageController extends Controller
     {
         $lines = [
             'User-agent: *',
+            'Disallow: /vendor/',
+            'Disallow: /storage/',
+            'Disallow: /public/',
+            'Disallow: /resources/',
+            'Disallow: /config/',
+            'Disallow: /database/',
+            'Disallow: /tests/',
+            'Disallow: /node_modules/',
+            'Disallow: /composer.lock',
+            'Disallow: /package.json',
+            'Disallow: /artisan',
+            'Disallow: /webpack.mix.js',
+            'Disallow: /server.php',
+            'Disallow: /routes/',
+            'Disallow: /logs/',
+            'Disallow: /bootstrap/',  
+            '',
+            'Allow: /',
+            'Allow: /public/index.php',
+            'Allow: /public/build/',
+            'Allow: /public/css/',
+            'Allow: /public/js/',
+            'Allow: /public/images/',
+            'Allow: /public/fonts/',
+            '',
+            'Sitemap: '.secureURL("sitemap.xml")
         ];
-        if (app()->environment('production') && !isDomain()) {
-            $lines[] = 'Disallow: /config/';
-            $lines[] = 'Disallow: /storage/';
-            $lines[] = 'Disallow: /login/';
-            $lines[] = 'Disallow: /register/';
-            $lines[] = 'Disallow: /forget-password/';
-            $lines[] = 'Disallow: /password-notification/';
-            $lines[] = 'Disallow: /verify-email/';
-            $lines[] = 'Disallow: /agency-info/';
-            $lines[] = 'Allow: /';
-            $lines[] = 'Sitemap: '.secureURL("sitemap.xml");
-        } else {
-            $lines[] = 'Disallow: /';
-        }
-
         $content = implode("\n", $lines);
 
         return response($content, 200)

@@ -20,7 +20,7 @@
         $robots = "follow, $robots";
     }
     // SEO meta tags
-    $type = issetVal($seoMataHeaders["type"] ?? "");
+    $type = issetVal($seoMataHeaders["type"] ?? "Trip");
     $section_title = $section_title ?? "";
     $title = issetVal($seoMataHeaders["title"] ?? $section_title);
     $nitroVerify = issetVal($seoMataHeaders["nitro_verify"] ?? "");
@@ -131,7 +131,7 @@
     $logo = $logo?$logo: asset("images/tripCartLogoMain.svg");
 
     $tripEndDate = null;
-    if(isset($dates)){
+    if(isset($dates) && count($dates)) {
         $dateIndex = count($dates) - 1;
         $nestedIndex = count($dates[$dateIndex]) - 1;
         $endDateValue = $dates[$dateIndex][$nestedIndex]['end']['date'] ?? null;
