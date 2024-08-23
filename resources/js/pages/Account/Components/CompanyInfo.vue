@@ -108,12 +108,14 @@ onMounted(async () => {
                 </div>
                 <div class="flex-1 5">
                     <div class="flex max-w-[419px] w-full">
-                        <div class="relative">
+                 
+                    <div class="relative mt-1.5">
+                        <div class="absolute">
                             <Input
                                 v-model="companyProfile.phone_code"
                                 type="text"
                                 name="hs-leading-icon"
-                                class="max-w-[130px] w-full pl-9 !rounded-r-[0] py-3 px-4 rounded-lg text-sm"
+                                class="max-w-[90px] w-full pl-9 !rounded-r-[0] py-3 px-4 rounded-lg text-sm"
                                 placeholder="Code"
                                 @keyup="getCountryCode"
                                 @keydown="getCountryCode"
@@ -133,10 +135,11 @@ onMounted(async () => {
                         <Input
                             v-model="companyProfile.phone_number"
                             type="number"
-                            class="!rounded-l-[0]"
+                            class="pl-[115px] phone-number"
                             placeholder="Enter phone number"
                         />
                     </div>
+                </div>
                     <ValidationError
                         v-if="validationErrors.phone_number"
                         :errors="validationErrors.phone_number"
@@ -189,7 +192,7 @@ onMounted(async () => {
                             />
                         </div>
                     </div>
-                    <div class="flex-col md:flex-row gap-6">
+                    <div class=" flex flex-col md:flex-row gap-6">
                         <div class="flex-1">
                             <label
                                 for="trip"
@@ -292,5 +295,14 @@ onMounted(async () => {
 <style>
 #app:has(.companyInfo) {
     height: 100%;
+}
+.phone-number::-webkit-outer-spin-button,
+.phone-number::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.phone-number[type=number] {
+  -moz-appearance: textfield;
 }
 </style>

@@ -172,7 +172,7 @@ const getImageIndexes = () => {
                             <img
                                 :src="`/images/blocks/destination-2/destination-${index%4}.jpg`"
                                 alt="destination fallback image"
-                                class="rounded-lg"
+                                class="rounded-lg "
                             />
                         </figure>
                         <div class="absolute bottom-0  left-0 right-0">
@@ -226,7 +226,7 @@ const getImageIndexes = () => {
                             v-else
                                 :src="`/images/blocks/destination-2/destination-${index%4}.jpg`"
                                 alt="destination fallback image"
-                                class="rounded-lg"
+                                class="rounded-lg h-full w-full object-cover"
                             />
                         </figure>
                         <div class="absolute bottom-0  left-0 right-0">
