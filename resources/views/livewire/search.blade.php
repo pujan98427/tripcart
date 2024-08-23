@@ -167,8 +167,8 @@
                                 <ul class="mt-4 space-y-6">
                                     @foreach ($monthLists as $key=>$month)
                                     <li class="flex gap-3 items-center justify-between">
-                                 
-                                    
+
+
                                         <label class="inline-flex gap-3 items-center"   for="{{$month['date']}}">
                                             <span class="relative flex items-center rounded-full cursor-pointer " >
                                                 <input
@@ -178,16 +178,16 @@
                                                 />
                                                 <span
                                                     class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]">
-                                                 
+
                                                 </span>
                                             </span>
                                             <span
                                                 class="  text-[rgb(var(--base-color-100))] cursor-pointer"
-                                                
+
                                             >
                                             {{$key}}
                                             </span>
-                                        
+
                                         </label>
                                         <span class="text-tc_sm text-[rgb(var(--base-color-50))]">
                                             {{$month['count']}}
@@ -1036,7 +1036,7 @@
                                                         link="true" href='{{ "/$seoTripSlug/$trip->slug/" }}'>
                                                         View Details
                                                     </x-button>
-                                                    @php 
+                                                    @php
                                                         $nextDepartures = $trip->nextDepartures();
                                                     @endphp
                                                     @if($nextDepartures && !empty($nextDepartures))
