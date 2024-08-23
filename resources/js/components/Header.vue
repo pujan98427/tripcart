@@ -14,7 +14,7 @@ import AuthorWebsite from '@/components/AuthorWebsite.vue';
     >
     <SiteBranding
             :location="{ name: 'dashboard' }"
-            class="max-w-[200px] "
+            class="max-w-[150px] "
             white
         />
         <div class="flex items-center gap-6">
