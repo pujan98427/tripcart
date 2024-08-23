@@ -467,9 +467,6 @@ function showMoreDestinations(index) {
                         <div
                             class="inline-flex text-tc_sm items-center flex-wrap dest-list"
                         >
-                            <!-- <a class="hover:text-[rgb(var(--primary-color-100))]" href="javascript:void(0);" v-for="(destination,destinationindex) in trip.destinations" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
-                                    <a href="javascript:void(0);">add rest of destinations here</a> -->
-
                             <a
                                 class="hover:text-[rgb(var(--primary-color-100))]"
                                 href="javascript:void(0);"
