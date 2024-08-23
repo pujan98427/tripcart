@@ -226,8 +226,8 @@ export async function saveEmailSetting(formData) {
     return await Api().post("/email-settings", formData);
 }
 
-export async function testEmailConfig() {
-    return await Api().post("/email-settings/test-email-config");
+export async function testEmailConfig(payload) {
+    return await Api().post("/email-settings/test-email-config", payload);
 }
 
 export async function getSmtpSetting() {
