@@ -211,33 +211,7 @@ class InitialResourceCreatorService
                 'agency_id'        => $agency->id,
                 'name'             => 'Abandon Cart',
                 'subject'          => "We Noticed You Didn't Complete Your Booking - How Can We Help?",
-                'body'             => "<p>Dear {customer_first_name},</p>
-                                        <p><br></p>
-                                        <p>We noticed that you were in the process of booking {tour_name}, but it looks like you didn't complete your reservation. If there's anything we can do to assist you, we're here to help!</p>
-                                        <p><br></p>
-                                        <p>Below are the details of the booking:</p>
-                                        <p><br></p>
-                                        {booking_details}
-                                        <p><br></p>
-                                        <p>If you faced any issues or have questions that prevented you from completing your booking, please let us know. We're committed to ensuring that your experience with us is smooth and enjoyable.</p>
-                                        <p><br></p>
-                                        <p><b>How We Can Assist You:</b></p>
-                                        <p><br></p>
-                                        <ul>
-                                        <li><b>Answer Any Questions:</b> If you have any questions about the tour, pricing, or itinerary, feel free to reach out.</li>
-                                        <li><b>Resolve Any Issues:</b> If you experienced any technical difficulties or concerns, we're ready to assist.</li>
-                                        <li><b>Special Requests:</b> Do you have any special requirements or requests? Let us know, and we'll do our best to accommodate them.</li>
-                                        </ul>
-                                        <p><br></p>
-                                        <p>You can complete your booking by clicking the link below:</p><br/>
-                                        <p>[Link to your site]</p>
-                                        <p><br></p>
-                                        <p>If you'd like to discuss your booking or need further assistance, please don't hesitate to contact us by replying to this email.</p>
-                                        <p><br></p>
-                                        <p>We value your intrest in our tours and look forward to helping you finalize your booking.</p>
-                                        <p><br></p>
-                                        <p>Warm regards,</p>
-                                        <p>{site_name} Team</p>",
+                'body'             => "<p>Dear {customer_first_name},</p><p><br></p><p>We noticed that you were in the process of booking {tour_name}, but it looks like you didn't complete your reservation. If there's anything we can do to assist you, we're here to help!</p><p><br></p><p>Below are the details of the booking:</p><p><br></p>{booking_details}<p><br></p><p>If you faced any issues or have questions that prevented you from completing your booking, please let us know. We're committed to ensuring that your experience with us is smooth and enjoyable.</p><p><br></p><p><b>How We Can Assist You:</b></p><p><br></p><ul><li><span style='background-color: transparent;'><b>Answer Any Questions:</b> If you have any questions about the tour, pricing, or itinerary, feel free to reach out.</span></li><li><span style='background-color: transparent;'><b>Resolve Any Issues:</b> If you experienced any technical difficulties or concerns, we're ready to assist.</span></li><li><span style='background-color: transparent;'><b>Special Requests:</b> Do you have any special requirements or requests? Let us know, and we'll do our best to accommodate them.</span></li></ul><p><br></p><p>You can complete your booking by clicking the link below:</p><br/><p>[Link to your site]</p><p><br></p><p>If you'd like to discuss your booking or need further assistance, please don't hesitate to contact us by replying to this email.</p><p><br></p><p>We value your intrest in our tours and look forward to helping you finalize your booking.</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
                 'is_scheduled'     => false,
                 'trigger'          => 'booking',
                 'trigger_timing'   => 'after',
@@ -265,26 +239,7 @@ class InitialResourceCreatorService
                 'agency_id'        => $agency->id,
                 'name'             => 'Ask Review',
                 'subject'          => 'How was your tour? We would love your feedback!',
-                'body'             => "<p>Dear {customer_first_name},</p>
-                                        <p><br></p>
-                                        <p>We hope you enjoyed your recent {tour_name} with us! Your experience is important to us, and we would love to hear your thoughts.</p>
-                                        <p><br></p>
-                                        <p>If you could take a few moments to share your feedback, it would help us continue to improve and provide the best possible experiences for our travelers.</p>
-                                        <p><br></p>
-                                        <p>We're interested in knowing:</p>
-                                        <p><br></p>
-                                        <ul>
-                                        <li>What you enjoyed most about the tour</li>
-                                        <li>Any areas where we could improve</li>
-                                        <li>Your overall experience with our service</li>
-                                        </ul>
-                                        <p><br></p>
-                                        <p>Your review helps us and other travelers who are considering joining our tours. We truly appreciate your time and insights.</p>
-                                        <p><br></p>
-                                        <p>Thank you for choosing us, and we hope to see you on another adventure soon!</p>
-                                        <p><br></p>
-                                        <p>Warm regards,</p>
-                                        <p>{site_name} Team</p>",
+                'body'             => "<p>Dear {customer_first_name},</p><p><br></p><p>We hope you enjoyed your recent {tour_name} with us! Your experience is important to us, and we would love to hear your thoughts.</p><p><br></p><p>If you could take a few moments to share your feedback, it would help us continue to improve and provide the best possible experiences for our travelers.</p><p><br></p><p>We're interested in knowing:</p><p><br></p><ul><li><span style='background-color: transparent;'>What you enjoyed most about the tour</span></li><li><span style='background-color: transparent;'>Any areas where we could improve</span></li><li><span style='background-color: transparent;'>Your overall experience with our service</span></li></ul><p><br></p><p>Your review helps us and other travelers who are considering joining our tours. We truly appreciate your time and insights.</p><p><br></p><p>Thank you for choosing us, and we hope to see you on another adventure soon!</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
                 'is_scheduled'     => true,
                 'trigger'          => 'booking',
                 'trigger_timing'   => 'After Tour End Date',
