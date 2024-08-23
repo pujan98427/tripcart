@@ -32,6 +32,7 @@ const { gateway, gatewayModal } = storeToRefs(useGateway);
 const toast = createToaster();
 const paymentGateways = ref<Array<any>>([]);
 const loading = ref(true);
+const loadingPaymentRequest = ref(false);
 const currentIntegration = ref({
     label: "Payment Gateways",
     key: "payment-gateways",
@@ -77,6 +78,7 @@ const fetchPaymentGateways = async (): void => {
 };
 const sendRequestPayment = async (): void => {
     try {
+        loadingPaymentRequest.value = true;
         const response = await savePaymentRequest({ ...formData.value });
         toast.success(response.data.message);
         formData.value = {
@@ -89,8 +91,10 @@ const sendRequestPayment = async (): void => {
             website: [],
             message: [],
         };
+        loadingPaymentRequest.value = false;
         closeModal();
     } catch (error) {
+        loadingPaymentRequest.value = false;
         if (error.response?.status !== 422) {
             toast.error(error.response.data.message);
         }
@@ -317,8 +321,8 @@ function selectThisImage(image, socialType = null) {
                 <p
                     class="mt-1 text-base-70 text-sm"
                 >
-                    Is your preferred payment gateway not available on our platform? 
-                    No worries! Fill out this form to request the integration of your chosen payment gateway. 
+                    Is your preferred payment gateway not available on our platform?
+                    No worries! Fill out this form to request the integration of your chosen payment gateway.
                     Our team will review your request and work to incorporate the payment gateway.
                 </p>
                 <div class="border-b border-base-30 my-6"></div>
@@ -395,9 +399,10 @@ function selectThisImage(image, socialType = null) {
                         </div>
                     </div>
                     <div class="border-b border-base-30"></div>
-                    <div class="flex gap-4">
+                    <div class="">
                         <Button
-                            class="px-6 py-2"
+                            :loading="loadingPaymentRequest"
+                            class="px-6 py-2 flex items-center gap-1"
                             type="button"
                             @click="sendRequestPayment"
                         >

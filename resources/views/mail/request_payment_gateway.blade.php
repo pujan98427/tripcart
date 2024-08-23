@@ -10,18 +10,21 @@
                         Hello Admin,
                     </p>
                     <div class="mt-8">
-                        We would like to request the setup of a new payment gateway for our application.
+                        The following customer requested a new payment gateway for Tripcart.
                     </div>
                     <div class="mt-4">
                         Here are the details:
                         <div class="mt-2">
-                            <strong>App Name:</strong> {{ $appName }}
+                            <strong>Payment Gateway:</strong> {{ $appName }}
                         </div>
                         <div class="mt-2">
-                            <strong>App Website:</strong> <a href="{{$appWebsite}}">{{ $appWebsite }}</a>
+                            <strong>Website:</strong> <a href="{{$appWebsite}}">{{ $appWebsite }}</a>
                         </div>
                         <div class="mt-2">
                             <strong>Message:</strong> {{ $messages }}
+                        </div>
+                        <div class="mt-2">
+                            ------------------------------------------
                         </div>
                         <div class="mt-2">
                             <strong>Agency:</strong> {{ $agency->title }}
@@ -33,7 +36,7 @@
                             <strong>Email:</strong> {{ $agency->user->email }}
                         </div>
                         <div class="mt-2">
-                            <strong>Site:</strong> {{ $agency->custom_domain ?? $agency->domain }}
+                            <strong>Site URL:</strong> {{ $agency->custom_domain ?? $agency->sub_domain }}
                         </div>
                     </div>
                     <div class="mt-8">
