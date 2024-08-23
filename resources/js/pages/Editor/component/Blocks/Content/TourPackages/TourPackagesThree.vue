@@ -216,12 +216,12 @@ function showMoreDestinations(index) {
                             class="px-6 relative z-[2] -mt-4 pt-4 pb-8 rounded-tl-3xl rounded-b-3xl bg-[rgb(var(--white-color))]"
                         >
                             <div class="text-tc_sm inline-flex items-center dest-list">
-                                <a class="hover:text-[rgb(var(--primary-color-100))]" href="javascript:void()">Solukhumbu</a
+                                <a class="hover:text-[rgb(var(--primary-color-100))]" href="javascript:void(0);">Solukhumbu</a
                                 >,
-                                <a class="hover:text-[rgb(var(--primary-color-100))]" href="javascript:void()">Nepal</a>
+                                <a class="hover:text-[rgb(var(--primary-color-100))]" href="javascript:void(0);">Nepal</a>
                             </div>
                             <h3 class="text-xl mt-2 tour-title">
-                                <a class="hover:text-[rgb(var(--primary-color-100))]" href="javascript:void()"
+                                <a class="hover:text-[rgb(var(--primary-color-100))]" href="javascript:void(0);"
                                     >Everest Base Camp Trek Without Lukla Flight</a
                                 >
                             </h3>
@@ -315,7 +315,7 @@ function showMoreDestinations(index) {
                                 </span>
                                 <a
                                     class="inline-block text-tc_sm group rounded-lg font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
-                                    href="javascript:void()"
+                                    href="javascript:void(0);"
                                     >View Details</a
                                 >
                             </div>
@@ -356,7 +356,7 @@ function showMoreDestinations(index) {
                             class="px-6 relative z-[2] -mt-4 pt-4 pb-8 rounded-tl-3xl rounded-b-3xl bg-[rgb(var(--white-color))]"
                         >
                             <div class="text-tc_sm inline-flex items-center flex-wrap dest-list">
-                                <a class="hover:text-[rgb(var(--primary-color-100))]" href="javascript:void()" v-for="(destination,destinationindex) in trip.destinations.slice(0, 3)" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
+                                <a class="hover:text-[rgb(var(--primary-color-100))]" href="javascript:void(0);" v-for="(destination,destinationindex) in trip.destinations.slice(0, 3)" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
                                    
                                     <transition
                                     enter-active-class="transition-opacity duration-500 "
@@ -373,7 +373,7 @@ function showMoreDestinations(index) {
                                             "
                                         >
                                             <a
-                                                href="javascript:void()"
+                                                href="javascript:void(0);"
                                                 v-for="(
                                                     destination,
                                                     destinationindex
@@ -405,7 +405,7 @@ function showMoreDestinations(index) {
                             </button>
                             </div>
                             <h3 class="text-tc_lg mt-2 tour-title">
-                                <a class="hover:text-[rgb(var(--primary-color-100))]" href="javascript:void()"
+                                <a class="hover:text-[rgb(var(--primary-color-100))]" href="javascript:void(0);"
                                 >{{ trip.name }}</a
                                 >
                             </h3>
@@ -500,7 +500,7 @@ function showMoreDestinations(index) {
                                 </span>
                                 <a
                                     class="inline-block text-tc_sm group rounded-lg font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
-                                    href="javascript:void()"
+                                    href="javascript:void(0);"
                                 >View Details</a
                                 >
                             </div>

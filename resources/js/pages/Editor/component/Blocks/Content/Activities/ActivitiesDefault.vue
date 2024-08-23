@@ -189,7 +189,7 @@ const getActivitiesData = async () => {
                         <h3 class="text-tc_xl act-title">
                             <a
                                 class="hover:text-[rgb(var(--primary-color-100))]"
-                                href="javascript:void()"
+                                href="javascript:void(0);"
                                 >Adventure
                             </a>
                         </h3>
@@ -222,7 +222,7 @@ const getActivitiesData = async () => {
                         <h3 class="text-tc_xl act-title">
                             <a
                                 class="hover:text-[rgb(var(--primary-color-100))]"
-                                href="javascript:void()"
+                                href="javascript:void(0);"
                                 >{{ activity.name }}
                             </a>
                         </h3>
@@ -264,7 +264,7 @@ const getActivitiesData = async () => {
                     props.layout_settings[5] &&
                     props.layout_settings[5].value
                         ? props.layout_settings[5].value
-                        : 'javascript:void(0)'
+                        : 'javascript:void(0);'
                 "
                 >{{ props.layout_settings[4].value }}</a
             >

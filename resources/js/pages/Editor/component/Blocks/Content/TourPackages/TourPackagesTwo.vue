@@ -708,7 +708,7 @@ function showMoreDestinations(index) {
                         props.layout_settings[5] &&
                         props.layout_settings[5].value
                             ? props.layout_settings[5].value
-                            : 'javascript:void(0)'
+                            : 'javascript:void(0);'
                     "
                 >
                     {{ props.layout_settings[4].value }}

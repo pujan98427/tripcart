@@ -65,7 +65,7 @@
                             @endif
                         </div>
                         @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
-                            <x-button link="true" href="{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value :'javascript:void(0)'}}" outline="true" class=" inline-block mt-8 py-3.5 px-6 !border-none [&:not(:hover)]:!text-[rgb(var(--base-color-80))] cta-btn">
+                            <x-button link="true" href="{{$layout_settings && $layout_settings[5] && $layout_settings[5]->value ? $layout_settings[5]->value :'javascript:void(0);'}}" outline="true" class=" inline-block mt-8 py-3.5 px-6 !border-none [&:not(:hover)]:!text-[rgb(var(--base-color-80))] cta-btn">
                                 {{ $layout_settings[4]->value }}
                             </x-button>
                         @endif

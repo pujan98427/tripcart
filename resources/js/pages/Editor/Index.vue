@@ -82,7 +82,7 @@ export default {
 </script>
 
 <script lang="ts" setup>
-import { ref, onMounted, onUnmounted, reactive, watch,useAttrs } from "vue";
+import { ref, onMounted, onUnmounted, reactive, watch, useAttrs } from "vue";
 import Layout from "@/layouts/Layout.vue";
 import Header from "./component/Header/Header.vue";
 import EditorAside from "./component/asideNav/EditorAside.vue";
@@ -106,26 +106,22 @@ const { emitEvent, onEvent, offEvent } = useEventBus();
 const builderStore = useBuilderStore();
 const accountStore = useAccountStore();
 const authStore = useAuthStore();
-const  responsiveSize= ref('w-full');
-const attrs = useAttrs()
+const responsiveSize = ref("w-full");
+const attrs = useAttrs();
 onMounted(() => {
     onEvent("removeSeoSelectedImage", (data) => {
         removeSeoSelectedImage(data?.socialType);
     });
     onEvent("responsiveToggler", (data) => {
- 
-        if(data == 'desktop'){
-            responsiveSize.value = 'w-full'
+        if (data == "desktop") {
+            responsiveSize.value = "w-full";
+        } else if (data == "tablet") {
+            responsiveSize.value = "w-[767px]";
+        } else if (data == "mobile") {
+            responsiveSize.value = "w-[420px]";
         }
-        else if(data == 'tablet'){
-            responsiveSize.value = 'w-[767px]'
-        }
-        else if(data == 'mobile'){
-            responsiveSize.value = 'w-[420px]'
-        }
-       
     });
-    
+
     getSetting();
 });
 
@@ -149,7 +145,6 @@ const secondaryImage = ref(false);
 const repeatorIndex = ref(0);
 const blockIndex = ref(0);
 const isFieldSet = ref(false);
-
 
 function handleCustomizer() {
     toggleCustomizer.value = !toggleCustomizer.value;
@@ -750,68 +745,7 @@ const scrollAside = () => {
 </script>
 
 <template>
-    <component :is="'style'">
-        :root{ --primary-color-100:{{ styles.colorSettings.brand.color }};
-        --base-color-100:{{ styles.colorSettings.heading.color }};
-        --base-color-80:{{ styles.colorSettings.body_text.color }};
-        --button-font-size:
-        <!-- {{
-            styles.buttonSetting.font_size.value +
-            styles.buttonSetting.font_size.unit
-        }} -->
-        --button-font-color:--white-color; --button-bg-color:{{
-            styles.colorSettings.brand.color
-        }}; --button-border-color:{{ styles.colorSettings.brand.color }};
-        --button-hover-font-color: {{ styles.colorSettings.brand.color }};
-        --button-hover-bg-color:--white-color; --button-border-radius:8px ;
-        --text-base:{{
-            styles.typographySetting.base_font.font_size.value +
-            styles.typographySetting.base_font.font_size.unit
-        }};
-        <!-- --tripCart-heading-fontFamily:{{
-            styles.typographySetting.heading_font.font_family.value
-        }}; -->
-        --heading-h1-size:{{
-            styles.typographySetting.heading_font.heading_type.h1.font_size
-                .value + styles.typographySetting.heading_font.font.unit
-        }}; --heading-h2-size:{{
-            styles.typographySetting.heading_font.heading_type.h2.font_size
-                .value + styles.typographySetting.heading_font.font.unit
-        }}; --heading-h3-size:{{
-            styles.typographySetting.heading_font.heading_type.h3.font_size
-                .value + styles.typographySetting.heading_font.font.unit
-        }}; --heading-h4-size:{{
-            styles.typographySetting.heading_font.heading_type.h4.font_size
-                .value + styles.typographySetting.heading_font.font.unit
-        }}; --heading-h5-size:{{
-            styles.typographySetting.heading_font.heading_type.h5.font_size
-                .value + styles.typographySetting.heading_font.font.unit
-        }}; --heading-h6-size:{{
-            styles.typographySetting.heading_font.heading_type.h6.font_size
-                .value + styles.typographySetting.heading_font.font.unit
-        }}; --scroll-to-top-bg: {{ styles.scrollToTopSetting.bg_color.color }};
-        --scroll-to-top-size:
-        {{
-            styles.scrollToTopSetting.size.value +
-            styles.scrollToTopSetting.size.unit
-        }}; --scroll-to-top-right-offset:
-        {{
-            styles.scrollToTopSetting.right_offset.value +
-            styles.scrollToTopSetting.right_offset.unit
-        }}; --scroll-to-top-bottom-offset:
-        {{
-            styles.scrollToTopSetting.bottom_offset.value +
-            styles.scrollToTopSetting.bottom_offset.unit
-        }}; } .builder-frontend{ --tripCart-fontFamily:
-        {{ styles.typographySetting.base_font.font_family.value }};
-        --tripCart-heading-fontFamily:
-        {{ styles.typographySetting.heading_font.font_family.value }};
-        h1,h2,h3,h4,h5,h6{ font-family: var(--tripCart-heading-fontFamily); } }
-        .base-font-size{ font-size: var(--text-base); }
-
-        <!-- add unit of sizes here not in watch() in all -->
-    </component>
-    <div class="bg-[#F7F7F7] h-full" >
+    <div class="bg-[#F7F7F7] h-full">
         <Header />
         <main class="" v-bind="attrs">
             <aside
@@ -860,18 +794,94 @@ const scrollAside = () => {
                     toggleCustomizer
                         ? 'pl-[320px]'
                         : 'pl-0 transition-all ease-in-out'
-
-                
                 "
-                class="builder-frontend base-font-size   [font-family:var(--tripCart-fontFamily)]"
+                class="builder-content"
             >
                 <Iframe
-                    :styles="[
-                        'body{white-space: pre-wrap;margin:0}',
-                    ]"
+                    :styles="['body{white-space: pre-wrap;margin:0}']"
                     :class="responsiveSize"
                 >
-                    <section>
+                    <component :is="'style'">
+                        :root{ --primary-color-100:{{
+                            styles.colorSettings.brand.color
+                        }}; --base-color-100:{{
+                            styles.colorSettings.heading.color
+                        }}; --base-color-80:{{
+                            styles.colorSettings.body_text.color
+                        }}; --button-font-size:
+                        <!-- {{
+            styles.buttonSetting.font_size.value +
+            styles.buttonSetting.font_size.unit
+        }} -->
+                        --button-font-color:--white-color; --button-bg-color:{{
+                            styles.colorSettings.brand.color
+                        }}; --button-border-color:{{
+                            styles.colorSettings.brand.color
+                        }}; --button-hover-font-color:
+                        {{ styles.colorSettings.brand.color }};
+                        --button-hover-bg-color:--white-color;
+                        --button-border-radius:8px ; --text-base:{{
+                            styles.typographySetting.base_font.font_size.value +
+                            styles.typographySetting.base_font.font_size.unit
+                        }};
+                        <!-- --tripCart-heading-fontFamily:{{
+            styles.typographySetting.heading_font.font_family.value
+        }}; -->
+                        --heading-h1-size:{{
+                            styles.typographySetting.heading_font.heading_type
+                                .h1.font_size.value +
+                            styles.typographySetting.heading_font.font.unit
+                        }}; --heading-h2-size:{{
+                            styles.typographySetting.heading_font.heading_type
+                                .h2.font_size.value +
+                            styles.typographySetting.heading_font.font.unit
+                        }}; --heading-h3-size:{{
+                            styles.typographySetting.heading_font.heading_type
+                                .h3.font_size.value +
+                            styles.typographySetting.heading_font.font.unit
+                        }}; --heading-h4-size:{{
+                            styles.typographySetting.heading_font.heading_type
+                                .h4.font_size.value +
+                            styles.typographySetting.heading_font.font.unit
+                        }}; --heading-h5-size:{{
+                            styles.typographySetting.heading_font.heading_type
+                                .h5.font_size.value +
+                            styles.typographySetting.heading_font.font.unit
+                        }}; --heading-h6-size:{{
+                            styles.typographySetting.heading_font.heading_type
+                                .h6.font_size.value +
+                            styles.typographySetting.heading_font.font.unit
+                        }}; --scroll-to-top-bg:
+                        {{ styles.scrollToTopSetting.bg_color.color }};
+                        --scroll-to-top-size:
+                        {{
+                            styles.scrollToTopSetting.size.value +
+                            styles.scrollToTopSetting.size.unit
+                        }}; --scroll-to-top-right-offset:
+                        {{
+                            styles.scrollToTopSetting.right_offset.value +
+                            styles.scrollToTopSetting.right_offset.unit
+                        }}; --scroll-to-top-bottom-offset:
+                        {{
+                            styles.scrollToTopSetting.bottom_offset.value +
+                            styles.scrollToTopSetting.bottom_offset.unit
+                        }}; } .builder-frontend{ --tripCart-fontFamily:
+                        {{
+                            styles.typographySetting.base_font.font_family
+                                .value
+                        }}; --tripCart-heading-fontFamily:
+                        {{
+                            styles.typographySetting.heading_font.font_family
+                                .value
+                        }}; h1,h2,h3,h4,h5,h6{ font-family:
+                        var(--tripCart-heading-fontFamily); } } .base-font-size{
+                        font-size: var(--text-base); }
+
+                        <!-- add unit of sizes here not in watch() in all -->
+                    </component>
+                    <section
+                        class="builder-frontend base-font-size [font-family:var(--tripCart-fontFamily)]"
+                    >
                         <div
                             v-if="builderStore.userBlockLayouts"
                             :style="{
@@ -916,7 +926,9 @@ const scrollAside = () => {
                                                 "
                                                 :index="index"
                                                 :key="index"
-                                                :user-block-id="userBlockLayout.id"
+                                                :user-block-id="
+                                                    userBlockLayout.id
+                                                "
                                                 :user-block-type="
                                                     userBlockLayout.block_type
                                                 "
@@ -945,8 +957,9 @@ const scrollAside = () => {
                                                 :style_settings="
                                                     userBlockLayout.style_settings
                                                 "
-                                                :user-block-id="userBlockLayout.id"
-                                                
+                                                :user-block-id="
+                                                    userBlockLayout.id
+                                                "
                                             />
                                         </div>
                                     </transition>
@@ -1026,7 +1039,6 @@ const scrollAside = () => {
     @apply shadow-9 bg-white hover:bg-white;
 }
 
-
 .outline-option-wrapper {
     &:hover,
     &:focus-visible,
@@ -1036,7 +1048,7 @@ const scrollAside = () => {
         }
     }
 }
-body:has(.builder-frontend){
+body:has(.builder-content) {
     overflow: hidden;
 }
 .w-\[420px\] {

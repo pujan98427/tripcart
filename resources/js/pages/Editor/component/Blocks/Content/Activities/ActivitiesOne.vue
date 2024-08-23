@@ -161,7 +161,7 @@ const getActivitiesData = async () => {
                         <h3 class="text-tc_lg act-title">
                             <a
                                 class="hover:text-[rgb(var(--primary-color-100))]"
-                                href="javascript:void()"
+                                href="javascript:void(0);"
                             >Adventure
                             </a>
                         </h3>
@@ -195,7 +195,7 @@ const getActivitiesData = async () => {
                         <h3 class="text-tc_lg act-title">
                             <a
                                 class="hover:text-[rgb(var(--primary-color-100))]"
-                                href="javascript:void()"
+                                href="javascript:void(0);"
                             >{{ activity.name }}
                             </a>
                         </h3>

@@ -259,19 +259,19 @@ function showMoreDestinations(index) {
                                 <div class="inline-flex items-center dest-list">
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
-                                        href="javascript:void()"
+                                        href="javascript:void(0);"
                                         >Solukhumbu</a
                                     >,
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
-                                        href="javascript:void()"
+                                        href="javascript:void(0);"
                                         >Nepal</a
                                     >
                                 </div>
                                 <h3 class="text-xl mt-2 tour-title">
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
-                                        href="javascript:void()"
+                                        href="javascript:void(0);"
                                         >Everest Base Camp Trek Without Lukla
                                         Flight</a
                                     >
@@ -436,7 +436,7 @@ function showMoreDestinations(index) {
                                 >
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
-                                        href="javascript:void()"
+                                        href="javascript:void(0);"
                                         v-for="(
                                             destination, destinationindex
                                         ) in trip.destinations.slice(0, 3)"
@@ -462,7 +462,7 @@ function showMoreDestinations(index) {
                                             "
                                         >
                                             <a
-                                                href="javascript:void()"
+                                                href="javascript:void(0);"
                                                 v-for="(
                                                     destination,
                                                     destinationindex
@@ -494,7 +494,7 @@ function showMoreDestinations(index) {
                                 <h3 class="text-tc_lg mt-2 tour-title">
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
-                                        href="javascript:void()"
+                                        href="javascript:void(0);"
                                         >{{ trip.name }}</a
                                     >
                                 </h3>
@@ -671,7 +671,7 @@ function showMoreDestinations(index) {
                         props.layout_settings[5] &&
                         props.layout_settings[5].value
                             ? props.layout_settings[5].value
-                            : 'javascript:void(0)'
+                            : 'javascript:void(0);'
                     "
                 >
                     {{ props.layout_settings[4].value }}

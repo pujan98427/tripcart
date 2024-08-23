@@ -185,7 +185,7 @@ const getImageIndexes = () => {
                                     <h3 class="text-white dest-title">
                                         <a
                                             class="hover:text-[rgb(var(--primary-color-100))]"
-                                            href="javascript:void()"
+                                            href="javascript:void(0);"
                                         >Nepal</a
                                         >
                                     </h3>
@@ -239,7 +239,7 @@ const getImageIndexes = () => {
                                     <h3 class="text-white dest-title">
                                         <a
                                             class="hover:text-[rgb(var(--primary-color-100))]"
-                                            href="javascript:void()"
+                                            href="javascript:void(0);"
                                         >{{ destination.name }}</a
                                         >
                                     </h3>
@@ -278,6 +278,6 @@ const getImageIndexes = () => {
             >
         </div>
     </div>
-    <!--    </section>-->
+
 </template>
 
