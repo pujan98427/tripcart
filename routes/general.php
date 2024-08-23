@@ -22,8 +22,6 @@ Route::group(['middleware' => ['domain-validator', 'redirection', 'guest.auth']]
     Route::get('/', [PageController::class, 'index'])->name('agency.home');
     Route::get('/sitemap.xml', [PageController::class, 'sitemap'])->name('agency.sitemap');
     Route::get('/robots.txt', [PageController::class, 'robots'])->name('agency.robots');
-    //    Route::get('/blog', [PostController::class, 'blog'])->name('agency.blog');
-    //    Route::get('/blog/{slug}', [PostController::class, 'show'])->name('posts.show');
     Route::get('/author/{username}', [AuthorController::class, 'index'])->name('author.index');
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');

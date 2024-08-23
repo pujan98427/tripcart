@@ -22,7 +22,6 @@ class InitialResourceCreatorService
     public static function initialResourceCreate($user, $agency): void
     {
         static::agencyTrialEnds($agency);
-        static::createTermsConditionPage($agency);
         static::createDestination($user, $agency);
         static::createActivity($user, $agency);
         static::createSeo($user, $agency);
@@ -31,7 +30,8 @@ class InitialResourceCreatorService
         static::createDefaultEmailTemplate($user, $agency);
         static::createDefaultPaymentGateway($agency);
         static::createInquiryForm($user, $agency);
-        static::createContactForm($user, $agency);
+        $contactFormId = static::createContactForm($user, $agency);
+        static::createTermsConditionPage($agency, $contactFormId);
         static::createDefaultHomePage($user, $agency);
     }
 
@@ -268,53 +268,69 @@ class InitialResourceCreatorService
         ], $email_template));
         EmailIntegration::updateOrCreate([
             'agency_id' => $agency->id,
-                ],[
-            'user_id' => $user->id,
+        ], [
+            'user_id'          => $user->id,
             'integration_type' => 'custom',
-            'sender_name' => $agency->title,
-            'sender_email' => $user->email,
+            'sender_name'      => $agency->title,
+            'sender_email'     => $user->email,
         ]);
         $current_year = Carbon::now()->format('Y');
-        $address = ($agency->address1?$agency->address1:'').($agency->address2?', '.$agency->address2:'').($agency->city?', '.$agency->city:'').($agency->state?', '.$agency->state:'').($agency->zipcode?', '.$agency->zipcode:'').($agency->countryDetails?', '.$agency->countryDetails->name:'');
+        $address      = ($agency->address1 ? $agency->address1 : '').($agency->address2 ? ', '.$agency->address2 : '').($agency->city ? ', '.$agency->city : '').($agency->state ? ', '.$agency->state : '').($agency->zipcode ? ', '.$agency->zipcode : '').($agency->countryDetails ? ', '.$agency->countryDetails->name : '');
         EmailSequenceGlobal::updateOrCreate([
             'agency_id' => $agency->id,
-        ],[
-            'user_id' => $user->id,
+        ], [
+            'user_id'     => $user->id,
             'footer_note' => "<p>© $current_year $agency->title.</p><p>$address</p>",
         ]);
         return;
     }
 
-    public static function createTermsConditionPage($agency)
+    public static function createTermsConditionPage($agency, $contactFormId): void
     {
-        BlogPage::updateOrCreate([
-            "agency_id" => $agency->id,
-            "slug"      => "terms-and-conditions"
-        ],[
-            "title"        => "Terms & conditions",
-            "slug"         => "terms-and-conditions",
-            "status"       => true,
-            "published"    => true,
-            "description"  => "",
-            "agency_id"    => $agency->id,
-            "user_id"      => auth()->id(),
-            "author_id"    => auth()->id(),
-            "published_on" => now()
-        ]);
-        BlogPage::updateOrCreate([
-            "agency_id" => $agency->id,
-            "slug" => "privacy-policy"
-        ],[
-            "title" => "Privacy Policy",
-            "slug" => "privacy-policy",
-            "status" => true,
-            "published" => true,
-            "description" => "",
-            "agency_id" => $agency->id,
-            "user_id" => auth()->id(),
-            "author_id" => auth()->id(),
-            "published_on" => now()
-        ]);
+//        $composerJson = json_decode(file_get_contents(base_path('composer.json')), true);
+//        $editorJsVersion = $composerJson['require']['alaminfirdows/laravel-editorjs'] ?? '';
+//        $cleanedVersion = preg_replace('/[^0-9.]/', '', $editorJsVersion);
+//        $finalVersion = $cleanedVersion ?: '2.30.2';
+
+        $pages = [
+            [
+                'title' => 'Terms & conditions',
+                'slug'  => 'terms-and-conditions',
+            ],
+            [
+                'title' => 'Privacy Policy',
+                'slug'  => 'privacy-policy',
+            ],
+            [
+                'title'       => 'Contact',
+                'slug'        => 'contact',
+                'description' => json_encode([
+                    'time'    => now()->timestamp,
+                    'blocks'  => [
+                        [
+                            'id'   => Str::random(10),
+                            'type' => 'customForm',
+                            'data' => [
+                                'customFormId' => $contactFormId
+                            ]
+                        ]
+                    ],
+                    'version' => '2.30.2'
+                ]),
+            ],
+        ];
+
+        array_walk($pages, fn($page) => BlogPage::updateOrCreate([
+            'agency_id' => $agency->id, 'slug' => $page['slug']
+        ], array_merge($page, [
+            'status'       => true,
+            'published'    => true,
+            'description'  => $page['description'] ?? '',
+            'agency_id'    => $agency->id,
+            'user_id'      => $agency->user_id,
+            'author_id'    => $agency->user_id,
+            'published_on' => now()
+        ])));
     }
     public static function createDefaultPaymentGateway($agency): void
     {
@@ -322,18 +338,13 @@ class InitialResourceCreatorService
 
         if ($paymentGateway) {
             $page   = BlogPage::where('slug', 'LIKE', "%terms-%")->first();
-            $page   = BlogPage::where('slug', 'LIKE', "%terms-%")->first();
             $pageId = $page ? $page->id : null;
             GatewayMethodConset::updateOrCreate(
                 [
                     'agency_id'                  => $agency->id,
-                    'agency_id'                  => $agency->id,
                     'default_payment_gateway_id' => $paymentGateway->id,
                 ],
                 [
-                    'privacy_consent'         => 'I agree to ',
-                    'gateway_methods'         => [],
-                    'is_default'              => true,
                     'privacy_consent'         => 'I agree to ',
                     'gateway_methods'         => [],
                     'is_default'              => true,
@@ -353,7 +364,6 @@ class InitialResourceCreatorService
             ],
             [
                 'title'     => 'Inquiry Form',
-                'title'     => 'Inquiry Form',
                 'is_active' => true,
             ]
         );
@@ -363,44 +373,28 @@ class InitialResourceCreatorService
                     'label'       => 'Name',
                     'slug'        => 'name',
                     'type'        => 'text',
-                    'label'       => 'Name',
-                    'slug'        => 'name',
-                    'type'        => 'text',
                     'is_required' => true,
-                    'is_active'   => true,
                     'is_active'   => true,
                 ],
                 [
                     'label'       => 'Email',
                     'slug'        => 'email',
                     'type'        => 'email',
-                    'label'       => 'Email',
-                    'slug'        => 'email',
-                    'type'        => 'email',
                     'is_required' => true,
-                    'is_active'   => true,
                     'is_active'   => true,
                 ],
                 [
                     'label'       => 'Subject',
                     'slug'        => 'subject',
                     'type'        => 'text',
-                    'label'       => 'Subject',
-                    'slug'        => 'subject',
-                    'type'        => 'text',
                     'is_required' => true,
-                    'is_active'   => true,
                     'is_active'   => true,
                 ],
                 [
                     'label'       => 'Message',
                     'slug'        => 'message',
                     'type'        => 'textarea',
-                    'label'       => 'Message',
-                    'slug'        => 'message',
-                    'type'        => 'textarea',
                     'is_required' => true,
-                    'is_active'   => true,
                     'is_active'   => true,
                 ],
             ]);
@@ -413,23 +407,15 @@ class InitialResourceCreatorService
                 "email_subject"                 => 'General Inquiry',
                 "confirmation_message"          => 'Thank you for submitting your Message. We will contact you soon.',
                 "email_message"                 => '<p>Dear {first_name},</p><p>Thank you for reaching out to us. We have received your inquiry and appreciate your interest. Our team is currently reviewing your request and will get back to you as soon as possible.</p>',
-                "admin_notification_subject"    => "General Inquiry",
-                "reply_to"                      => $user->email,
-                "from_name"                     => $agency->title,
-                "from_address"                  => config('travel-sass.notification_email'),
-                "email_subject"                 => 'General Inquiry',
-                "confirmation_message"          => 'Thank you for submitting your Message. We will contact you soon.',
-                "email_message"                 => '<p>Dear {first_name},</p><p>Thank you for reaching out to us. We have received your inquiry and appreciate your interest. Our team is currently reviewing your request and will get back to you as soon as possible.</p>',
             ]);
             $inquiryForm->inquiryForm()->create([
-                'agency_id'    => $agency->id,
                 'agency_id'    => $agency->id,
                 'button_label' => "Ask a Question",
             ]);
         }
     }
 
-    public static function createContactForm($user, $agency): void
+    public static function createContactForm($user, $agency): int|null
     {
         $contactForm = ModelsCustomForm::updateOrCreate(
             [
@@ -447,6 +433,7 @@ class InitialResourceCreatorService
                     'label'       => 'Name',
                     'slug'        => 'name',
                     'type'        => 'text',
+                    'placeholder' => 'Enter your name',
                     'is_required' => true,
                     'is_active'   => true,
                 ],
@@ -454,6 +441,7 @@ class InitialResourceCreatorService
                     'label'       => 'Email',
                     'slug'        => 'email',
                     'type'        => 'email',
+                    'placeholder' => 'Enter your email',
                     'is_required' => true,
                     'is_active'   => true,
                 ],
@@ -461,6 +449,7 @@ class InitialResourceCreatorService
                     'label'       => 'Subject',
                     'slug'        => 'subject',
                     'type'        => 'text',
+                    'placeholder' => 'Enter your subject',
                     'is_required' => true,
                     'is_active'   => true,
                 ],
@@ -468,6 +457,7 @@ class InitialResourceCreatorService
                     'label'       => 'Message',
                     'slug'        => 'message',
                     'type'        => 'textarea',
+                    'placeholder' => 'Enter your message',
                     'is_required' => true,
                     'is_active'   => true,
                 ],
@@ -482,16 +472,17 @@ class InitialResourceCreatorService
                 "confirmation_message"          => 'Thank you for submitting your Message. We will contact you soon.',
                 "email_message"                 => '<p>Dear {first_name},</p><p>Thank you for reaching out to us. We have received your message and appreciate your interest. Our team is currently reviewing your request and will get back to you as soon as possible.</p>',
             ]);
+
+            return $contactForm->id;
         }
+        return null;
     }
 
 
     public static function createDefaultHomePage($user, $agency): void
     {
         $page                 = Page::where('identifier', PageType::HOME)->first();
-        $page                 = Page::where('identifier', PageType::HOME)->first();
         $pageLayoutRepository = new PageLayoutRepository();
-        $pageLayout           = $pageLayoutRepository->getFirstLayout($page->id);
         $pageLayout           = $pageLayoutRepository->getFirstLayout($page->id);
 
         $pageLayout->userPageLayouts()->updateOrCreate(
@@ -530,9 +521,6 @@ class InitialResourceCreatorService
                     'block_layout_id' => $blockLayoutId,
                     'order'           => $index + 1,
                     'agency_id'       => $agency->id,
-                    'settings'        => $block ? json_encode([
-                        ['layout_settings' => $layout_settings], ['style_settings' => $style_settings]
-                    ]) : null,
                     'settings'        => $block ? json_encode([
                         ['layout_settings' => $layout_settings], ['style_settings' => $style_settings]
                     ]) : null,
