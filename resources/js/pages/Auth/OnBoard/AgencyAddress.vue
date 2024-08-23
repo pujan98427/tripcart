@@ -158,7 +158,7 @@ async function getCountryCode(e = null, value = null) {
                                 v-model="formData.phone_code"
                                 type="text"
                                 name="hs-leading-icon"
-                                class="max-w-[90px] w-full pl-9 !rounded-r-[0] py-3 px-4 rounded-lg text-sm"
+                                class="max-w-[90px] w-full pl-9 !rounded-r-[0] py-3 px-4 rounded-lg text-sm openInput focus:border-secondary-100"
                                 placeholder="Code"
                                 @keyup="getCountryCode"
                                 @keydown="getCountryCode"
@@ -178,7 +178,7 @@ async function getCountryCode(e = null, value = null) {
                         <Input
                             v-model="formData.phone_number"
                             type="number"
-                            class="pl-[115px] phone-number"
+                            class="pl-[115px] phone-number openInput focus:border-secondary-100"
                             placeholder="phone number"
                         />
                     </div>
