@@ -250,7 +250,7 @@ const overlayComputed = computed(() => {
                                 props.layout_settings[4] &&
                                 props.layout_settings[4].value
                                     ? props.layout_settings[4].value
-                                    : 'javascript:void(0)'
+                                    : 'javascript:void(0);'
                             "
                         >
                             {{ props.layout_settings[3].value }}

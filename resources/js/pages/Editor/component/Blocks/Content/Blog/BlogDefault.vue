@@ -190,12 +190,12 @@ const getPostsData = async () => {
                             class="flex items-center flex-wrap gap-2 category-list"
                         >
                             <a
-                                href="javascript:void(0)"
+                                href="javascript:void(0);"
                                 class="rounded-[30px] px-4 min-w-fit inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                 >Lifestyle</a
                             >
                             <a
-                                href="javascript:void(0)"
+                                href="javascript:void(0);"
                                 class="rounded-[30px] min-w-fit px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                 >Hiking</a
                             >
@@ -342,7 +342,7 @@ const getPostsData = async () => {
                     props.layout_settings[5] &&
                     props.layout_settings[5].value
                         ? props.layout_settings[5].value
-                        : 'javascript:void(0)'
+                        : 'javascript:void(0);'
                 "
             >
                 {{ props.layout_settings[4].value }}

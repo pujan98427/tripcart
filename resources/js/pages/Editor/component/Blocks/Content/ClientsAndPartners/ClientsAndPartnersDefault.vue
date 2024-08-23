@@ -36,7 +36,7 @@ watch( props, () => {
     </component>
     <div class="m-[var(--section-spacing)] relative partner-section">
         <div class=" container-1320 mx-auto">
-            <h2 class=" text-center text-tc_sm  relative before:content-[''] before:absolute before:top-[50%] before:-translate-y-[50%] before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:z-[0] section-title" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
+            <h2 class=" text-center text-tc_sm  relative before:content-[''] before:absolute before:top-[50%] before:-translate-y-[50%] before:left-0 before:w-full before:h-[1px] before:bg-white-color before:z-[0] section-title" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
                 <span class="bg-[#F7F7F7] relative text-[clamp(16px,5vw,_var(--titleFontSize))]  inline-block px-6">
                     {{ props.layout_settings[0].value }}
                 </span>
@@ -46,7 +46,7 @@ watch( props, () => {
                     <div class="basis-[245px]" v-for="(brand, index) in props.layout_settings[1].features" :key="index"
                         >
                         <figure class="thumbnail" v-if="brand[0].value">
-                            <a :href="brand[2].value?brand[2].value:'javascript:void(0);'" target="_blank">
+                            <a :href="brand[2].value?brand[2].value:'javascript:void(0);'" :target="brand[2].value?'_blank':'_self'">
                                 <img :src="brand[0].value.path"
                                     class=" " :alt="brand[1].value" srcset="">
                             </a>

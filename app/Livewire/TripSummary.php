@@ -4,11 +4,13 @@ namespace App\Livewire;
 
 use App\Models\Trip;
 use App\Models\TripDate;
+use App\Services\Booking\BookingService;
 use Illuminate\Support\Collection;
 use Livewire\Component;
 use Livewire\Attributes\On;
 use Livewire\Attributes\Computed;
 use App\Traits\Checkout\CheckoutTraits;
+use DateTime;
 
 class TripSummary extends Component
 {
@@ -25,6 +27,8 @@ class TripSummary extends Component
     public $priceCategories = [];
 
     public $dateWithPrice = [];
+
+    public $maxPax = 0;
 
     public array $travellerDetail = [];
 
@@ -48,6 +52,9 @@ class TripSummary extends Component
         $this->priceCategories = $categories;
         $this->extraServices = $extraServices;
         $this->type = $type;
+        $formattedStartDate = DateTime::createFromFormat('d M, Y (D)', $this->tripDates['start'])->format('Y-m-d');
+        $bookingsCount = BookingService::getAvailableBookingCount($trip->id, $this->dateWithPrice->id, $formattedStartDate);
+        $this->maxPax = $this->dateWithPrice->total_pax ? $this->dateWithPrice->total_pax - $bookingsCount : null;
         $this->currency = $currency;
         $this->generateInitialPrice();
         if ($oldData && $oldData['category']) {
@@ -124,6 +131,12 @@ class TripSummary extends Component
 
         foreach ($this->travellerDetail as $count) {
             $total += $count;
+        }
+
+        if($total >= $this->maxPax && $this->maxPax){
+            $this->dispatch('update-is-allowed', false);
+        }else{
+            $this->dispatch('update-is-allowed', true);
         }
 
         return $total;

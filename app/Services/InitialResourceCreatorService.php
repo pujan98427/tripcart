@@ -32,7 +32,6 @@ class InitialResourceCreatorService
         static::createDefaultPaymentGateway($agency);
         static::createInquiryForm($user, $agency);
         static::createContactForm($user, $agency);
-        static::createContactForm($user, $agency);
         static::createDefaultHomePage($user, $agency);
     }
 
@@ -98,8 +97,6 @@ class InitialResourceCreatorService
         $user->seo()->updateOrCreate([
             'agency_id' => $agency->id
         ], [
-            'agency_id' => $agency->id
-        ], [
             'trip'                   => 'tour',
             'destination'            => 'destinations',
             'activity'               => 'activities',
@@ -123,7 +120,7 @@ class InitialResourceCreatorService
             $user->custom_trip_infos()->updateOrCreate([
                 'agency_id' => $agency->id,
                 'slug'      => Str::slug($info->name)
-            ], [], [
+            ], [
                 'name'      => $info->name,
                 'slug'      => Str::slug($info->name),
                 'order'     => $info->order,
@@ -178,7 +175,7 @@ class InitialResourceCreatorService
                 'agency_id'        => $agency->id,
                 'name'             => 'Tour Booked',
                 'subject'          => 'New tour booking- {tour_name}',
-                'body'             => "<p>Dear Admin,</p><p><br></p><p>A new tour booking has been made on {site_name}. The booking details are listed below:</p><p><br></p>{booking_details}<p><br></p><p>Please click here to view the booking details on your dashboard.</p><p><br></p><p>Thank You,</p>",
+                'body'             => "<p>Dear Admin,</p><p><br></p><p>We are excited to inform you that a new booking has been successfully completed on {site_name}. Below are the details of the confirmed booking:</p><p><br></p>{booking_details}<p><br></p><p>If you need any further assistance or have questions, feel free to contact our support team at <a href='mailto:support@tripcart.com'>support@tripcart.com</a></p><p><br></p><p>Thank you for choosing Tripcart to power your booking experience.</p>",
                 'is_scheduled'     => false,
                 'trigger'          => 'booking',
                 'trigger_timing'   => 'after',
@@ -190,9 +187,9 @@ class InitialResourceCreatorService
             [
                 'type'             => 'admin',
                 'agency_id'        => $agency->id,
-                'name'             => 'Payment Pending',
-                'subject'          => 'Payment Pending for {tour_name}',
-                'body'             => "<p>Dear Admin,</p><p><br></p><p>The tour payment is pending. The booking details are as follows:</p><p><br></p>{booking_details}<p><br></p><p>Please click here to view the booking details on your dashboard.</p><p><br></p><p>Thank You,</p>",
+                'name'             => 'Abandon Cart',
+                'subject'          => 'Abandon Cart - {tour_name}',
+                'body'             => "<p>Dear Admin,</p><p><br></p><p>We wanted to bring to your attention that a potential booking on {site_name} was recently abandoned before completion. Below are the details of the booking:</p><p><br></p>{booking_details}<p><br></p><p>This booking is important as it indicates a strong interest from the traveller(s). We recommend reaching out to them directly to see if there's anything you can assist with to complete their booking or answer any questions they may have.</p><p><br/></p><p>If you need any further assistance or have questions, feel free to contact our support team at <a href='mailto:support@tripcart.com'>support@tripcart.com</a></p><p><br></p><p>Thank you for choosing Tripcart to power your tour booking experience.</p>",
                 'is_scheduled'     => false,
                 'trigger'          => 'booking',
                 'trigger_timing'   => 'after',
@@ -205,8 +202,8 @@ class InitialResourceCreatorService
                 'type'             => 'customer',
                 'agency_id'        => $agency->id,
                 'name'             => 'Booking Confirmation',
-                'subject'          => 'Your Tour Booking is Confirmed {tour_name}',
-                'body'             => "<p>Dear {customer_first_name},</p><p><br></p><p>Congratulations! You have successfully booked the tour, {tour_name}. We're thrilled to have you join us for this exciting adventure. Your booking information is listed below::</p><p><br></p>{booking_details}<p><br></p><p>Please keep this information handy for your records. If you have any questions or need further assistance, feel free to reply to this email.</p><p><br></p><p>We look forward to providing you with an unforgettable experience.</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
+                'subject'          => 'Booking confirmation for {tour_name}',
+                'body'             => "<p>Dear {customer_first_name},</p><p><br></p><p>Thank you for choosing {site_name}! We're pleased to confirm your booking for the {tour_name}. Below are the details of the booking:</p><p><br></p>{booking_details}<p><br></p><p>We're here to ensure you have a seamless and memorable experience. If you have any questions or need further assistance,please reply to this email.</p><p><br></p><p>We look forward to providing you with an unforgettable experience.</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
                 'is_scheduled'     => false,
                 'trigger'          => 'booking',
                 'trigger_timing'   => 'after',
@@ -218,9 +215,35 @@ class InitialResourceCreatorService
             [
                 'type'             => 'customer',
                 'agency_id'        => $agency->id,
-                'name'             => 'Payment Pending',
-                'subject'          => 'Action Required: Complete Your Payment for {tour_name}',
-                'body'             => "<p>Thank you for booking the tour, {tour_name}.We're excited to have you join us!</p><p><br></p><p>Your booking information is listed below::</p><p><br></p>{booking_details}<p><br></p><p>However, we noticed that your payment is still pending. Please complete the payment as soon as possible to confirm your booking.</p><p><br></p><p>Click here to complete the payment.</p><p><br></p><p>If you have any questions or need assistance with the payment process, feel free to reply to this email. We're here to help!</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
+                'name'             => 'Abandon Cart',
+                'subject'          => "We Noticed You Didn't Complete Your Booking - How Can We Help?",
+                'body'             => "<p>Dear {customer_first_name},</p>
+                                        <p><br></p>
+                                        <p>We noticed that you were in the process of booking {tour_name}, but it looks like you didn't complete your reservation. If there's anything we can do to assist you, we're here to help!</p>
+                                        <p><br></p>
+                                        <p>Below are the details of the booking:</p>
+                                        <p><br></p>
+                                        {booking_details}
+                                        <p><br></p>
+                                        <p>If you faced any issues or have questions that prevented you from completing your booking, please let us know. We're committed to ensuring that your experience with us is smooth and enjoyable.</p>
+                                        <p><br></p>
+                                        <p><b>How We Can Assist You:</b></p>
+                                        <p><br></p>
+                                        <ul>
+                                        <li><b>Answer Any Questions:</b> If you have any questions about the tour, pricing, or itinerary, feel free to reach out.</li>
+                                        <li><b>Resolve Any Issues:</b> If you experienced any technical difficulties or concerns, we're ready to assist.</li>
+                                        <li><b>Special Requests:</b> Do you have any special requirements or requests? Let us know, and we'll do our best to accommodate them.</li>
+                                        </ul>
+                                        <p><br></p>
+                                        <p>You can complete your booking by clicking the link below:</p><br/>
+                                        <p>[Link to your site]</p>
+                                        <p><br></p>
+                                        <p>If you'd like to discuss your booking or need further assistance, please don't hesitate to contact us by replying to this email.</p>
+                                        <p><br></p>
+                                        <p>We value your intrest in our tours and look forward to helping you finalize your booking.</p>
+                                        <p><br></p>
+                                        <p>Warm regards,</p>
+                                        <p>{site_name} Team</p>",
                 'is_scheduled'     => false,
                 'trigger'          => 'booking',
                 'trigger_timing'   => 'after',
@@ -234,7 +257,7 @@ class InitialResourceCreatorService
                 'agency_id'        => $agency->id,
                 'name'             => 'Tour Reminder',
                 'subject'          => 'Upcoming Tour Reminder: {tour_name}',
-                'body'             => "<p>Dear {customer_first_name},</p><p><br></p><p>We hope you're as excited as we are for your upcoming tour, {tour_name}! This is a friendly reminder that your adventure is just around the corner.</p><p><br></p><p>Here are the details of your booking:</p></p><p><br></p>{booking_details}<p><br></p><p>Please ensure you arrive at the meeting point at least 15 minutes before the start time</p><p><br></p><p>If you have any questions or need assistance with the payment process, feel free to reply to this email. We're here to help!</p><p><br></p><p>Looking forward to seeing you soon and making this tour an unforgettable experience.</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
+                'body'             => "<p>Dear {customer_first_name},</p><p><br></p><p>We hope you're as excited as we are for your upcoming tour. This is a friendly reminder that your adventure is just around the corner.</p><p><br></p><p>Here are the details of your booking:</p></p><p><br></p>{booking_details}<p><br></p><p>Please ensure you arrive at the meeting point at least 15 minutes before the start time.</p><p><br></p><p>If you have any questions or need assistance, feel free to reply to this email. We're here to help!</p><p><br></p><p>Looking forward to seeing you soon and making this tour an unforgettable experience.</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
                 'is_scheduled'     => true,
                 'trigger'          => 'booking',
                 'trigger_timing'   => 'Before Tour Starting Date',
@@ -246,13 +269,32 @@ class InitialResourceCreatorService
             [
                 'type'             => 'customer',
                 'agency_id'        => $agency->id,
-                'name'             => 'Review Reminder',
-                'subject'          => 'How Was Your Tour? We’d Love Your Feedback!',
-                'body'             => "<p>Dear {customer_first_name},</p><p><br></p><p>We hope you had a fantastic time on your recent tour, {tour_name}! Your feedback is very important to us and helps us improve our services.</p><p><br></p><p>Would you mind taking a few moments to share your experience? Your insights will be incredibly valuable to future travellers.</p></p><p><br></p><p>[Leave a Review]</p><p><br></p><p>Thank you for choosing us. We hope to see you again on another adventure soon!</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
+                'name'             => 'Ask Review',
+                'subject'          => 'How was your tour? We would love your feedback!',
+                'body'             => "<p>Dear {customer_first_name},</p>
+                                        <p><br></p>
+                                        <p>We hope you enjoyed your recent {tour_name} with us! Your experience is important to us, and we would love to hear your thoughts.</p>
+                                        <p><br></p>
+                                        <p>If you could take a few moments to share your feedback, it would help us continue to improve and provide the best possible experiences for our travelers.</p>
+                                        <p><br></p>
+                                        <p>We're interested in knowing:</p>
+                                        <p><br></p>
+                                        <ul>
+                                        <li>What you enjoyed most about the tour</li>
+                                        <li>Any areas where we could improve</li>
+                                        <li>Your overall experience with our service</li>
+                                        </ul>
+                                        <p><br></p>
+                                        <p>Your review helps us and other travelers who are considering joining our tours. We truly appreciate your time and insights.</p>
+                                        <p><br></p>
+                                        <p>Thank you for choosing us, and we hope to see you on another adventure soon!</p>
+                                        <p><br></p>
+                                        <p>Warm regards,</p>
+                                        <p>{site_name} Team</p>",
                 'is_scheduled'     => true,
                 'trigger'          => 'booking',
                 'trigger_timing'   => 'After Tour End Date',
-                'trigger_duration' => 7,
+                'trigger_duration' => 3,
                 'trigger_unit'     => 'days',
                 'is_active'        => true,
                 'is_default'       => false,
@@ -262,7 +304,7 @@ class InitialResourceCreatorService
                 'agency_id'        => $agency->id,
                 'name'             => 'Post Tour Email',
                 'subject'          => 'Thank You for joining us on {tour_name}!',
-                'body'             => "<p>Dear {customer_first_name},</p><p><br></p><p>We hope you thoroughly enjoyed your recent tour, {tour_name}. It was a pleasure having you with us, and we hope the experience was memorable.</p><p><br></p><p>We'd love to hear about your adventure. Sharing your experience helps us improve and allows other travelers to know what to expect.</p></p><p><br></p><p>[Share your Experience]</p><p><br></p><p>If you have any photos or stories from your tour, feel free to share them with us on social media using the hashtag #{site_name}.</p><p><br></p><p>Thank you for choosing us, and we look forward to welcoming you on another journey soon!</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
+                'body'             => "<p>Dear {customer_first_name},</p><p><br></p><p>We hope you thoroughly enjoyed your recent tour, {tour_name}. It was a pleasure having you with us, and we hope the experience was memorable.</p><p><br></p><p>We'd love to hear about your adventure. Sharing your experience helps us improve and allows other travellers to know what to expect.</p></p><p><br></p><p>[Share your Experience]</p><p><br></p><p>If you have any photos or stories from your tour, feel free to share them with us on social media using the hashtag #{site_name}.</p><p><br></p><p>Thank you for choosing us, and we look forward to welcoming you on another journey soon!</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
                 'is_scheduled'     => true,
                 'trigger'          => 'booking',
                 'trigger_timing'   => 'After Tour End Date',
@@ -301,17 +343,7 @@ class InitialResourceCreatorService
         BlogPage::updateOrCreate([
             "agency_id" => $agency->id,
             "slug"      => "terms-and-conditions"
-        ], [
-            "title"        => "Terms & conditions",
-            "slug"         => "terms-and-conditions",
-            "status"       => true,
-            "published"    => true,
-            "description"  => "",
-            "agency_id"    => $agency->id,
-            "user_id"      => auth()->id(),
-            "author_id"    => auth()->id(),
-            "slug"      => "terms-and-conditions"
-        ], [
+        ],[
             "title"        => "Terms & conditions",
             "slug"         => "terms-and-conditions",
             "status"       => true,
@@ -532,46 +564,33 @@ class InitialResourceCreatorService
                 $layout_settings = $block->layout_settings ? json_decode($block->layout_settings) : null;
                 $style_settings  = $block->style_settings ? json_decode($block->style_settings) : null;
                 if ($block->identifier === 'header') {
-                    $block_layout    = BlockLayout::whereId($blockLayoutId)->first();
-                    $block           = $block_layout ? $block_layout->block : null;
-                    $layout_settings = $block->layout_settings ? json_decode($block->layout_settings) : null;
-                    $style_settings  = $block->style_settings ? json_decode($block->style_settings) : null;
-                    if ($block->identifier === 'header') {
-                        $layout_settings[2]->value = $agency->title;
-                    }
-                    if ($block->identifier === 'mid_footer') {
-                        $layout_settings[4]->features[2][1]->value = ($agency->address1 ? $agency->address1 : '')
-                            . ($agency->address2 ? ', ' . $agency->address2 : '')
-                            . ($agency->city ? ', ' . $agency->city : '')
-                            . ($agency->state ? ', ' . $agency->state : '')
-                            . ($agency->zipcode ? ', ' . $agency->zipcode : '')
-                            . ($agency->countryDetails ? ', ' . $agency->countryDetails->name : '');
-                        $layout_settings[4]->features[2][1]->value = ($agency->address1 ? $agency->address1 : '')
-                            . ($agency->address2 ? ', ' . $agency->address2 : '')
-                            . ($agency->city ? ', ' . $agency->city : '')
-                            . ($agency->state ? ', ' . $agency->state : '')
-                            . ($agency->zipcode ? ', ' . $agency->zipcode : '')
-                            . ($agency->countryDetails ? ', ' . $agency->countryDetails->name : '');
-                    }
-                    if ($block->identifier === 'footer') {
-                        $layout_settings[0]->value = "Copyright © " . $agency->created_at->format('Y') . "-{current_year}";
-                    }
-                    $userPageBlocksData[] = [
-                        'user_id'         => $user->id,
-                        'page_id'         => $page->id,
-                        'block_layout_id' => $blockLayoutId,
-                        'order'           => $index + 1,
-                        'agency_id'       => $agency->id,
-                        'settings'        => $block ? json_encode([
-                            ['layout_settings' => $layout_settings],
-                            ['style_settings' => $style_settings]
-                        ]) : null,
-                        'settings'        => $block ? json_encode([
-                            ['layout_settings' => $layout_settings],
-                            ['style_settings' => $style_settings]
-                        ]) : null,
-                    ];
+                    $layout_settings[2]->value = $agency->title;
                 }
+                if ($block->identifier === 'mid_footer') {
+                    $layout_settings[4]->features[2][1]->value = ($agency->address1 ? $agency->address1 : '')
+                        .($agency->address2 ? ', '.$agency->address2 : '')
+                        .($agency->city ? ', '.$agency->city : '')
+                        .($agency->state ? ', '.$agency->state : '')
+                        .($agency->zipcode ? ', '.$agency->zipcode : '')
+                        .($agency->countryDetails ? ', '.$agency->countryDetails->name : '');
+                }
+                if ($block->identifier === 'footer') {
+                    $layout_settings[0]->value = "Copyright © ".$agency->created_at->format('Y')."-{current_year}";
+                }
+                $userPageBlocksData[] = [
+                    'user_id'         => $user->id,
+                    'page_id'         => $page->id,
+                    'block_layout_id' => $blockLayoutId,
+                    'order'           => $index + 1,
+                    'agency_id'       => $agency->id,
+                    'settings'        => $block ? json_encode([
+                        ['layout_settings' => $layout_settings], ['style_settings' => $style_settings]
+                    ]) : null,
+                    'settings'        => $block ? json_encode([
+                        ['layout_settings' => $layout_settings], ['style_settings' => $style_settings]
+                    ]) : null,
+                ];
+            }
 
                 $page->userPageBlocks()->createMany($userPageBlocksData);
             }

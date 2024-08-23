@@ -200,7 +200,7 @@ const getDestinationsData = async () => {
                                 >
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
-                                        href="javascript:void()"
+                                        href="javascript:void(0);"
                                         >Nepal</a
                                     >
                                 </h3>
@@ -260,7 +260,7 @@ const getDestinationsData = async () => {
                                 >
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
-                                        href="javascript:void()"
+                                        href="javascript:void(0);"
                                         >{{ destination.name }}</a
                                     >
                                 </h3>
@@ -284,7 +284,7 @@ const getDestinationsData = async () => {
                                         props.layout_settings[4].value
                                     "
                                     class="inline-block text-tc_sm rounded-lg py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] dest-btn"
-                                    href="javascript:void();"
+                                    href="javascript:void(0);"
                                     >{{ props.layout_settings[4].value }}</a
                                 >
                             </div>
@@ -321,7 +321,7 @@ const getDestinationsData = async () => {
                     props.layout_settings[6] &&
                     props.layout_settings[6].value
                         ? props.layout_settings[6].value
-                        : '#'
+                        : 'javascript:void(0);'
                 "
                 >{{ props.layout_settings[5].value }}</a
             >
