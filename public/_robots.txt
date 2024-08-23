@@ -1,0 +1,27 @@
+User-agent: *
+Disallow: /vendor/
+Disallow: /storage/
+Disallow: /public/
+Disallow: /resources/
+Disallow: /config/
+Disallow: /database/
+Disallow: /tests/
+Disallow: /node_modules/
+Disallow: /composer.lock
+Disallow: /package.json
+Disallow: /artisan
+Disallow: /webpack.mix.js
+Disallow: /server.php
+Disallow: /routes/
+Disallow: /logs/
+Disallow: /bootstrap/
+
+Allow: /
+Allow: /public/index.php
+Allow: /public/build/
+Allow: /public/css/
+Allow: /public/js/
+Allow: /public/images/
+Allow: /public/fonts/
+
+Sitemap: https://app.tripcart.site/sitemap.xml
