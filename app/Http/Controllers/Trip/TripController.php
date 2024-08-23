@@ -29,8 +29,7 @@ class TripController extends Controller
 {
     public function __construct(
         private readonly TripRepository $tripRepository,
-    ) {
-    }
+    ) {}
 
     public function index(Request $request)
     {
@@ -324,8 +323,8 @@ class TripController extends Controller
         }
         if ($layout_settings && $layout_settings[3]) {
             if ($layout_settings[3]['value'] == 'tours_on_discount') {
-                $trips = $this->tripRepository->getTrips(auth()->user()->id, $count,'tours_on_discount');
-            }elseif($layout_settings[3]['value'] == 'latest_tours') {
+                $trips = $this->tripRepository->getTrips(auth()->user()->id, $count, 'tours_on_discount');
+            } elseif ($layout_settings[3]['value'] == 'latest_tours') {
                 $trips = $this->tripRepository->getTrips(auth()->user()->id, $count);
             } else {
                 if ($layout_settings[3]['trips_id']) {
