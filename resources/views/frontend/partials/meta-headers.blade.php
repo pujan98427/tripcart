@@ -20,7 +20,7 @@
         $robots = "follow, $robots";
     }
     // SEO meta tags
-    $type = issetVal($seoMataHeaders["type"] ?? "");
+    $type = issetVal($seoMataHeaders["type"] ?? "Trip");
     $section_title = $section_title ?? "";
     $title = issetVal($seoMataHeaders["title"] ?? $section_title);
     $nitroVerify = issetVal($seoMataHeaders["nitro_verify"] ?? "");
