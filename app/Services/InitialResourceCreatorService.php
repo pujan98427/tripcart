@@ -32,7 +32,6 @@ class InitialResourceCreatorService
         static::createDefaultPaymentGateway($agency);
         static::createInquiryForm($user, $agency);
         static::createContactForm($user, $agency);
-        static::createContactForm($user, $agency);
         static::createDefaultHomePage($user, $agency);
     }
 
@@ -94,8 +93,6 @@ class InitialResourceCreatorService
         $user->seo()->updateOrCreate([
             'agency_id' => $agency->id
         ], [
-            'agency_id' => $agency->id
-        ], [
             'trip'                   => 'tour',
             'destination'            => 'destinations',
             'activity'               => 'activities',
@@ -119,7 +116,6 @@ class InitialResourceCreatorService
             $user->custom_trip_infos()->updateOrCreate([
                 'agency_id' => $agency->id,
                 'slug'      => Str::slug($info->name)
-            ], [
             ], [
                 'name'      => $info->name,
                 'slug'      => Str::slug($info->name),
@@ -267,13 +263,32 @@ class InitialResourceCreatorService
             [
                 'type'             => 'customer',
                 'agency_id'        => $agency->id,
-                'name'             => 'Review Reminder',
-                'subject'          => 'How Was Your Tour? We’d Love Your Feedback!',
-                'body'             => "<p>Dear {customer_first_name},</p><p><br></p><p>We hope you had a fantastic time on your recent tour, {tour_name}! Your feedback is very important to us and helps us improve our services.</p><p><br></p><p>Would you mind taking a few moments to share your experience? Your insights will be incredibly valuable to future travellers.</p></p><p><br></p><p>[Leave a Review]</p><p><br></p><p>Thank you for choosing us. We hope to see you again on another adventure soon!</p><p><br></p><p>Warm regards,</p><p>{site_name} Team</p>",
+                'name'             => 'Ask Review',
+                'subject'          => 'How was your tour? We would love your feedback!',
+                'body'             => "<p>Dear {customer_first_name},</p>
+                                        <p><br></p>
+                                        <p>We hope you enjoyed your recent {tour_name} with us! Your experience is important to us, and we would love to hear your thoughts.</p>
+                                        <p><br></p>
+                                        <p>If you could take a few moments to share your feedback, it would help us continue to improve and provide the best possible experiences for our travelers.</p>
+                                        <p><br></p>
+                                        <p>We're interested in knowing:</p>
+                                        <p><br></p>
+                                        <ul>
+                                        <li>What you enjoyed most about the tour</li>
+                                        <li>Any areas where we could improve</li>
+                                        <li>Your overall experience with our service</li>
+                                        </ul>
+                                        <p><br></p>
+                                        <p>Your review helps us and other travelers who are considering joining our tours. We truly appreciate your time and insights.</p>
+                                        <p><br></p>
+                                        <p>Thank you for choosing us, and we hope to see you on another adventure soon!</p>
+                                        <p><br></p>
+                                        <p>Warm regards,</p>
+                                        <p>{site_name} Team</p>",
                 'is_scheduled'     => true,
                 'trigger'          => 'booking',
                 'trigger_timing'   => 'After Tour End Date',
-                'trigger_duration' => 7,
+                'trigger_duration' => 3,
                 'trigger_unit'     => 'days',
                 'is_active'        => true,
                 'is_default'       => false,
@@ -320,17 +335,7 @@ class InitialResourceCreatorService
         BlogPage::updateOrCreate([
             "agency_id" => $agency->id,
             "slug"      => "terms-and-conditions"
-        ], [
-            "title"        => "Terms & conditions",
-            "slug"         => "terms-and-conditions",
-            "status"       => true,
-            "published"    => true,
-            "description"  => "",
-            "agency_id"    => $agency->id,
-            "user_id"      => auth()->id(),
-            "author_id"    => auth()->id(),
-            "slug"      => "terms-and-conditions"
-        ], [
+        ],[
             "title"        => "Terms & conditions",
             "slug"         => "terms-and-conditions",
             "status"       => true,
@@ -551,20 +556,9 @@ class InitialResourceCreatorService
                 $layout_settings = $block->layout_settings ? json_decode($block->layout_settings) : null;
                 $style_settings  = $block->style_settings ? json_decode($block->style_settings) : null;
                 if ($block->identifier === 'header') {
-                $block_layout    = BlockLayout::whereId($blockLayoutId)->first();
-                $block           = $block_layout ? $block_layout->block : null;
-                $layout_settings = $block->layout_settings ? json_decode($block->layout_settings) : null;
-                $style_settings  = $block->style_settings ? json_decode($block->style_settings) : null;
-                if ($block->identifier === 'header') {
                     $layout_settings[2]->value = $agency->title;
                 }
                 if ($block->identifier === 'mid_footer') {
-                    $layout_settings[4]->features[2][1]->value = ($agency->address1 ? $agency->address1 : '')
-                        .($agency->address2 ? ', '.$agency->address2 : '')
-                        .($agency->city ? ', '.$agency->city : '')
-                        .($agency->state ? ', '.$agency->state : '')
-                        .($agency->zipcode ? ', '.$agency->zipcode : '')
-                        .($agency->countryDetails ? ', '.$agency->countryDetails->name : '');
                     $layout_settings[4]->features[2][1]->value = ($agency->address1 ? $agency->address1 : '')
                         .($agency->address2 ? ', '.$agency->address2 : '')
                         .($agency->city ? ', '.$agency->city : '')
