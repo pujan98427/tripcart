@@ -59,6 +59,7 @@ const fetchIntegrationData = async () => {
                         for="email_address"
                     >
                     SMTP Host
+                        <span class="text-alert-red">*</span>
                     </label>
                 </div>
                 <div class="flex-1">
@@ -82,6 +83,7 @@ const fetchIntegrationData = async () => {
                         for="email_address"
                     >
                     SMTP Port
+                        <span class="text-alert-red">*</span>
                     </label>
                 </div>
                 <div class="flex-1">
@@ -105,6 +107,7 @@ const fetchIntegrationData = async () => {
                         for="email_address"
                     >
                     SMTP Username
+                        <span class="text-alert-red">*</span>
                     </label>
                 </div>
                 <div class="flex-1">
@@ -128,6 +131,7 @@ const fetchIntegrationData = async () => {
                         for="email_address"
                     >
                     SMTP Password
+                        <span class="text-alert-red">*</span>
                     </label>
                 </div>
                 <div class="flex-1">
