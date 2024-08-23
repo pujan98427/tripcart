@@ -50,10 +50,12 @@ class InitialResourceCreatorService
             ],
         ];
         array_walk($globalDestinations, fn($destination) => $user->destinations()->updateOrCreate([
-            'agency_id' => $agency->id, 'slug' => $destination['slug']
+            'agency_id' => $agency->id,
+            'slug' => $destination['slug']
         ], $destination));
         array_walk($globalDestinations, fn($destination) => $user->destinations()->updateOrCreate([
-            'agency_id' => $agency->id, 'slug' => $destination['slug']
+            'agency_id' => $agency->id,
+            'slug' => $destination['slug']
         ], $destination));
         return;
     }
@@ -81,10 +83,12 @@ class InitialResourceCreatorService
             ],
         ];
         array_walk($globalActivities, fn($activity) => $user->activities()->updateOrCreate([
-            'agency_id' => $agency->id, 'slug' => $activity['slug']
+            'agency_id' => $agency->id,
+            'slug' => $activity['slug']
         ], $activity));
         array_walk($globalActivities, fn($activity) => $user->activities()->updateOrCreate([
-            'agency_id' => $agency->id, 'slug' => $activity['slug']
+            'agency_id' => $agency->id,
+            'slug' => $activity['slug']
         ], $activity));
         return;
     }
@@ -119,8 +123,7 @@ class InitialResourceCreatorService
             $user->custom_trip_infos()->updateOrCreate([
                 'agency_id' => $agency->id,
                 'slug'      => Str::slug($info->name)
-            ], [
-            ], [
+            ], [], [
                 'name'      => $info->name,
                 'slug'      => Str::slug($info->name),
                 'order'     => $info->order,
@@ -157,10 +160,12 @@ class InitialResourceCreatorService
             ],
         ];
         array_walk($globalDifficultyLevels, fn($difficulty) => $user->difficulty_levels()->updateOrCreate([
-            'agency_id' => $agency->id, 'slug' => $difficulty['slug']
+            'agency_id' => $agency->id,
+            'slug' => $difficulty['slug']
         ], $difficulty));
         array_walk($globalDifficultyLevels, fn($difficulty) => $user->difficulty_levels()->updateOrCreate([
-            'agency_id' => $agency->id, 'slug' => $difficulty['slug']
+            'agency_id' => $agency->id,
+            'slug' => $difficulty['slug']
         ], $difficulty));
         return;
     }
@@ -268,21 +273,23 @@ class InitialResourceCreatorService
             ],
         ];
         array_walk($globalEmailTemplates, fn($email_template) => $user->emailSequenceEmails()->updateOrCreate([
-            'agency_id' => $agency->id, 'type' => $email_template['type'], 'name' => $email_template['name']
+            'agency_id' => $agency->id,
+            'type' => $email_template['type'],
+            'name' => $email_template['name']
         ], $email_template));
         EmailIntegration::updateOrCreate([
             'agency_id' => $agency->id,
-                ],[
+        ], [
             'user_id' => $user->id,
             'integration_type' => 'custom',
             'sender_name' => $agency->title,
             'sender_email' => $user->email,
         ]);
         $current_year = Carbon::now()->format('Y');
-        $address = ($agency->address1?$agency->address1:'').($agency->address2?', '.$agency->address2:'').($agency->city?', '.$agency->city:'').($agency->state?', '.$agency->state:'').($agency->zipcode?', '.$agency->zipcode:'').($agency->countryDetails?', '.$agency->countryDetails->name:'');
+        $address = ($agency->address1 ? $agency->address1 : '') . ($agency->address2 ? ', ' . $agency->address2 : '') . ($agency->city ? ', ' . $agency->city : '') . ($agency->state ? ', ' . $agency->state : '') . ($agency->zipcode ? ', ' . $agency->zipcode : '') . ($agency->countryDetails ? ', ' . $agency->countryDetails->name : '');
         EmailSequenceGlobal::updateOrCreate([
             'agency_id' => $agency->id,
-        ],[
+        ], [
             'user_id' => $user->id,
             'footer_note' => "<p>© $current_year $agency->title.</p><p>$address</p>",
         ]);
@@ -318,7 +325,7 @@ class InitialResourceCreatorService
         BlogPage::updateOrCreate([
             "agency_id" => $agency->id,
             "slug" => "privacy-policy"
-        ],[
+        ], [
             "title" => "Privacy Policy",
             "slug" => "privacy-policy",
             "status" => true,
@@ -525,46 +532,49 @@ class InitialResourceCreatorService
                 $layout_settings = $block->layout_settings ? json_decode($block->layout_settings) : null;
                 $style_settings  = $block->style_settings ? json_decode($block->style_settings) : null;
                 if ($block->identifier === 'header') {
-                $block_layout    = BlockLayout::whereId($blockLayoutId)->first();
-                $block           = $block_layout ? $block_layout->block : null;
-                $layout_settings = $block->layout_settings ? json_decode($block->layout_settings) : null;
-                $style_settings  = $block->style_settings ? json_decode($block->style_settings) : null;
-                if ($block->identifier === 'header') {
-                    $layout_settings[2]->value = $agency->title;
+                    $block_layout    = BlockLayout::whereId($blockLayoutId)->first();
+                    $block           = $block_layout ? $block_layout->block : null;
+                    $layout_settings = $block->layout_settings ? json_decode($block->layout_settings) : null;
+                    $style_settings  = $block->style_settings ? json_decode($block->style_settings) : null;
+                    if ($block->identifier === 'header') {
+                        $layout_settings[2]->value = $agency->title;
+                    }
+                    if ($block->identifier === 'mid_footer') {
+                        $layout_settings[4]->features[2][1]->value = ($agency->address1 ? $agency->address1 : '')
+                            . ($agency->address2 ? ', ' . $agency->address2 : '')
+                            . ($agency->city ? ', ' . $agency->city : '')
+                            . ($agency->state ? ', ' . $agency->state : '')
+                            . ($agency->zipcode ? ', ' . $agency->zipcode : '')
+                            . ($agency->countryDetails ? ', ' . $agency->countryDetails->name : '');
+                        $layout_settings[4]->features[2][1]->value = ($agency->address1 ? $agency->address1 : '')
+                            . ($agency->address2 ? ', ' . $agency->address2 : '')
+                            . ($agency->city ? ', ' . $agency->city : '')
+                            . ($agency->state ? ', ' . $agency->state : '')
+                            . ($agency->zipcode ? ', ' . $agency->zipcode : '')
+                            . ($agency->countryDetails ? ', ' . $agency->countryDetails->name : '');
+                    }
+                    if ($block->identifier === 'footer') {
+                        $layout_settings[0]->value = "Copyright © " . $agency->created_at->format('Y') . "-{current_year}";
+                    }
+                    $userPageBlocksData[] = [
+                        'user_id'         => $user->id,
+                        'page_id'         => $page->id,
+                        'block_layout_id' => $blockLayoutId,
+                        'order'           => $index + 1,
+                        'agency_id'       => $agency->id,
+                        'settings'        => $block ? json_encode([
+                            ['layout_settings' => $layout_settings],
+                            ['style_settings' => $style_settings]
+                        ]) : null,
+                        'settings'        => $block ? json_encode([
+                            ['layout_settings' => $layout_settings],
+                            ['style_settings' => $style_settings]
+                        ]) : null,
+                    ];
                 }
-                if ($block->identifier === 'mid_footer') {
-                    $layout_settings[4]->features[2][1]->value = ($agency->address1 ? $agency->address1 : '')
-                        .($agency->address2 ? ', '.$agency->address2 : '')
-                        .($agency->city ? ', '.$agency->city : '')
-                        .($agency->state ? ', '.$agency->state : '')
-                        .($agency->zipcode ? ', '.$agency->zipcode : '')
-                        .($agency->countryDetails ? ', '.$agency->countryDetails->name : '');
-                    $layout_settings[4]->features[2][1]->value = ($agency->address1 ? $agency->address1 : '')
-                        .($agency->address2 ? ', '.$agency->address2 : '')
-                        .($agency->city ? ', '.$agency->city : '')
-                        .($agency->state ? ', '.$agency->state : '')
-                        .($agency->zipcode ? ', '.$agency->zipcode : '')
-                        .($agency->countryDetails ? ', '.$agency->countryDetails->name : '');
-                }
-                if ($block->identifier === 'footer') {
-                    $layout_settings[0]->value = "Copyright © ".$agency->created_at->format('Y')."-{current_year}";
-                }
-                $userPageBlocksData[] = [
-                    'user_id'         => $user->id,
-                    'page_id'         => $page->id,
-                    'block_layout_id' => $blockLayoutId,
-                    'order'           => $index + 1,
-                    'agency_id'       => $agency->id,
-                    'settings'        => $block ? json_encode([
-                        ['layout_settings' => $layout_settings], ['style_settings' => $style_settings]
-                    ]) : null,
-                    'settings'        => $block ? json_encode([
-                        ['layout_settings' => $layout_settings], ['style_settings' => $style_settings]
-                    ]) : null,
-                ];
-            }
 
-            $page->userPageBlocks()->createMany($userPageBlocksData);
+                $page->userPageBlocks()->createMany($userPageBlocksData);
+            }
         }
     }
 }
