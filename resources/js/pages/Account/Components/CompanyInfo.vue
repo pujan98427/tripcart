@@ -5,7 +5,11 @@ import Button from "@/components/Button.vue";
 import vSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { useAccountStore } from "@/store/account.store";
-import { Agency, UpdateAgencyValidation, UpdateProfileValidation } from "@/services/account/types.ts";
+import {
+    Agency,
+    UpdateAgencyValidation,
+    UpdateProfileValidation,
+} from "@/services/account/types.ts";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { createToaster } from "@/toast";
 import ValidationError from "@/components/ValidationError.vue";
@@ -15,37 +19,41 @@ const store = useAccountStore();
 const selectedCode = ref(null);
 const submitting = ref(false);
 const companyProfile = ref<Agency>(<Agency>{});
-const validationErrors = ref<UpdateAgencyValidation>(<UpdateAgencyValidation>{});
-async function getCountryCode(e = null, value = null){
+const validationErrors = ref<UpdateAgencyValidation>(
+    <UpdateAgencyValidation>{},
+);
+async function getCountryCode(e = null, value = null) {
     let input;
-    if (value){
+    if (value) {
         input = value;
-    }else if(e){
+    } else if (e) {
         input = e.target.value;
-    }else{
+    } else {
         return;
     }
-    if(input.charAt(0) === '+') {
+    if (input.charAt(0) === "+") {
         input = input.substring(1);
     }
 
-    selectedCode.value = store.countries.filter(i => input === i.phone_code);
+    selectedCode.value = store.countries.filter((i) => input === i.phone_code);
 
-    if(selectedCode.value.length){
-        companyProfile.value.phone_code = '+'+input;
+    if (selectedCode.value.length) {
+        companyProfile.value.phone_code = "+" + input;
     }
 }
 
-async function saveAgencyProfile(){
-    try{
+async function saveAgencyProfile() {
+    try {
         submitting.value = true;
-        const response = await store.dispatchUpdateAgencyProfile(companyProfile.value);
+        const response = await store.dispatchUpdateAgencyProfile(
+            companyProfile.value,
+        );
         validationErrors.value = <UpdateAgencyValidation>{};
         toast.success(response.data.message);
-    }catch (error){
+    } catch (error) {
         validationErrors.value = error.response.data.errors;
         toast.error(error.response.data.message);
-    }finally {
+    } finally {
         submitting.value = false;
     }
 }
@@ -53,13 +61,12 @@ async function saveAgencyProfile(){
 onMounted(async () => {
     await store.dispatchGetCountries();
     companyProfile.value = store.companyProfile;
-    await getCountryCode(null,companyProfile.value.phone_code)
+    await getCountryCode(null, companyProfile.value.phone_code);
 });
-
 </script>
 
 <template>
-    <div class="companyInfo ">
+    <div class="companyInfo">
         <h2 class="text-3xl text-base-90">Company Profile</h2>
 
         <p class="text-base-70 text-sm mt-2">
@@ -71,67 +78,160 @@ onMounted(async () => {
         <form class="space-y-6" @submit.prevent="saveAgencyProfile">
             <div class="flex flex-col md:items-center md:flex-row gap-4">
                 <div class="md:basis-[248px]">
-                    <label for="trip" class="text-sm font-semibold text-base-100">Business Name</label>
+                    <label
+                        for="trip"
+                        class="text-sm font-semibold text-base-100"
+                        >Business Name</label
+                    >
                 </div>
                 <div class="md:flex-1">
-                    <Input v-model="companyProfile.title" type="text" class="" placeholder="Enter company name"/>
-                    <ValidationError v-if="validationErrors.title" :errors="validationErrors.title" />
+                    <Input
+                        v-model="companyProfile.title"
+                        type="text"
+                        class=""
+                        placeholder="Enter company name"
+                    />
+                    <ValidationError
+                        v-if="validationErrors.title"
+                        :errors="validationErrors.title"
+                    />
                 </div>
             </div>
 
             <div class="flex md:items-center flex-col md:flex-row gap-4">
                 <div class="md:basis-[248px]">
-                    <label for="trip" class="text-sm font-semibold text-base-100">Phone Number</label>
+                    <label
+                        for="trip"
+                        class="text-sm font-semibold text-base-100"
+                        >Phone Number</label
+                    >
                 </div>
                 <div class="flex-1 5">
                     <div class="flex max-w-[419px] w-full">
                         <div class="relative">
                             <Input
                                 v-model="companyProfile.phone_code"
-                                type="text" name="hs-leading-icon" class="max-w-[130px] w-full pl-9 !rounded-r-[0] py-3 px-4  rounded-lg text-sm "
-                                placeholder="Code" @keyup="getCountryCode" @keydown="getCountryCode" @keypress="getCountryCode"/>
-                            <div class="absolute inset-y-0 start-0 flex items-center pointer-events-none z-20 ps-4">
-                                <span class="mb-1" v-if="selectedCode && selectedCode.length"> {{ selectedCode[0].flag_emoji }}</span>
+                                type="text"
+                                name="hs-leading-icon"
+                                class="max-w-[130px] w-full pl-9 !rounded-r-[0] py-3 px-4 rounded-lg text-sm"
+                                placeholder="Code"
+                                @keyup="getCountryCode"
+                                @keydown="getCountryCode"
+                                @keypress="getCountryCode"
+                            />
+                            <div
+                                class="absolute inset-y-0 start-0 flex items-center pointer-events-none z-20 ps-4"
+                            >
+                                <span
+                                    class="mb-1"
+                                    v-if="selectedCode && selectedCode.length"
+                                >
+                                    {{ selectedCode[0].flag_emoji }}</span
+                                >
                             </div>
                         </div>
-                        <Input v-model="companyProfile.phone_number" type="number" class="  !rounded-l-[0]" placeholder="Enter phone number" />
+                        <Input
+                            v-model="companyProfile.phone_number"
+                            type="number"
+                            class="!rounded-l-[0]"
+                            placeholder="Enter phone number"
+                        />
                     </div>
-                    <ValidationError v-if="validationErrors.phone_number" :errors="validationErrors.phone_number" />
+                    <ValidationError
+                        v-if="validationErrors.phone_number"
+                        :errors="validationErrors.phone_number"
+                    />
                 </div>
             </div>
             <!-- form field -->
             <div class="flex flex-col md:flex-row gap-4">
                 <div class="md:basis-[248px]">
-                    <label for="trip" class="text-sm font-semibold text-base-100">Address</label>
+                    <label
+                        for="trip"
+                        class="text-sm font-semibold text-base-100"
+                        >Address</label
+                    >
                 </div>
                 <div class="flex-1 space-y-4">
                     <div class="flex flex-col md:flex-row gap-6">
                         <div class="flex-1">
-                            <label for="trip" class="text-sm font-medium text-base-90">Address 1</label>
-                            <Input v-model="companyProfile.address1" type="text" class="mt-1.5" placeholder="Enter address" />
-                            <ValidationError v-if="validationErrors.address1" :errors="validationErrors.address1" />
+                            <label
+                                for="trip"
+                                class="text-sm font-medium text-base-90"
+                                >Address 1</label
+                            >
+                            <Input
+                                v-model="companyProfile.address1"
+                                type="text"
+                                class="mt-1.5"
+                                placeholder="Enter address"
+                            />
+                            <ValidationError
+                                v-if="validationErrors.address1"
+                                :errors="validationErrors.address1"
+                            />
                         </div>
                         <div class="flex-1">
-                            <label for="trip" class="text-sm font-medium text-base-90">Address 2</label>
-                            <Input v-model="companyProfile.address2" type="text" class="mt-1.5" placeholder="Enter address" />
-                            <ValidationError v-if="validationErrors.address2" :errors="validationErrors.address2" />
+                            <label
+                                for="trip"
+                                class="text-sm font-medium text-base-90"
+                                >Address 2</label
+                            >
+                            <Input
+                                v-model="companyProfile.address2"
+                                type="text"
+                                class="mt-1.5"
+                                placeholder="Enter address"
+                            />
+                            <ValidationError
+                                v-if="validationErrors.address2"
+                                :errors="validationErrors.address2"
+                            />
                         </div>
                     </div>
                     <div class="flex-col md:flex-row gap-6">
                         <div class="flex-1">
-                            <label for="trip" class="text-sm font-medium text-base-90">City</label>
-                            <Input v-model="companyProfile.city" type="text" class="mt-1.5" placeholder="Enter city name" />
-                            <ValidationError v-if="validationErrors.city" :errors="validationErrors.city" />
+                            <label
+                                for="trip"
+                                class="text-sm font-medium text-base-90"
+                                >City</label
+                            >
+                            <Input
+                                v-model="companyProfile.city"
+                                type="text"
+                                class="mt-1.5"
+                                placeholder="Enter city name"
+                            />
+                            <ValidationError
+                                v-if="validationErrors.city"
+                                :errors="validationErrors.city"
+                            />
                         </div>
                         <div class="flex-1">
-                            <label for="trip" class="text-sm font-medium text-base-90">State</label>
-                            <Input v-model="companyProfile.state" type="text" class="mt-1.5" placeholder="Enter state" />
-                            <ValidationError v-if="validationErrors.state" :errors="validationErrors.state" />
+                            <label
+                                for="trip"
+                                class="text-sm font-medium text-base-90"
+                                >State</label
+                            >
+                            <Input
+                                v-model="companyProfile.state"
+                                type="text"
+                                class="mt-1.5"
+                                placeholder="Enter state"
+                            />
+                            <ValidationError
+                                v-if="validationErrors.state"
+                                :errors="validationErrors.state"
+                            />
                         </div>
                     </div>
                     <div class="flex flex-col md:flex-row gap-6">
                         <div class="flex-1">
-                            <label for="trip" class="text-sm font-medium text-base-90">Country</label>
+                            <label
+                                for="trip"
+                                class="text-sm font-medium text-base-90"
+                                >Country</label
+                            >
                             <v-select
                                 class="w-full text-sm mt-1"
                                 :options="store.countries"
@@ -139,20 +239,42 @@ onMounted(async () => {
                                 label="name"
                                 placeholder="Select country"
                                 v-model="companyProfile.country_id"
-                                :reduce="country => country.id">
+                                :reduce="(country) => country.id"
+                            >
                                 <template v-slot:option="option">
-                                    <span class="mr-2">{{ option.flag_emoji }}</span><span>{{ option.name }}</span>
+                                    <span class="mr-2">{{
+                                        option.flag_emoji
+                                    }}</span
+                                    ><span>{{ option.name }}</span>
                                 </template>
                                 <template v-slot:selected-option="option">
-                                    <span class="mr-1 mb-1">{{ option.flag_emoji }}</span><span>{{ option.name }}</span>
+                                    <span class="mr-1 mb-1">{{
+                                        option.flag_emoji
+                                    }}</span
+                                    ><span>{{ option.name }}</span>
                                 </template>
                             </v-select>
-                            <ValidationError v-if="validationErrors.country_id" :errors="validationErrors.country_id" />
+                            <ValidationError
+                                v-if="validationErrors.country_id"
+                                :errors="validationErrors.country_id"
+                            />
                         </div>
                         <div class="flex-1 gap-6">
-                            <label for="trip" class="text-sm font-medium text-base-90">Zip Code</label>
-                            <Input v-model="companyProfile.zipcode" type="text" class="mt-1.5" placeholder="Enter zipcode" />
-                            <ValidationError v-if="validationErrors.zipcode" :errors="validationErrors.zipcode" />
+                            <label
+                                for="trip"
+                                class="text-sm font-medium text-base-90"
+                                >Zip Code</label
+                            >
+                            <Input
+                                v-model="companyProfile.zipcode"
+                                type="text"
+                                class="mt-1.5"
+                                placeholder="Enter zipcode"
+                            />
+                            <ValidationError
+                                v-if="validationErrors.zipcode"
+                                :errors="validationErrors.zipcode"
+                            />
                         </div>
                     </div>
                 </div>
@@ -160,12 +282,14 @@ onMounted(async () => {
             <!-- form field -->
             <div class="border-t border-base-30 pb-2"></div>
 
-            <Button type="submit" class="px-6 py-1.5 flex"><spinner-svg1 class="mr-1 mt-0.5" v-if="submitting"/> Update </Button>
+            <Button type="submit" class="px-6 py-1.5 flex"
+                ><spinner-svg1 class="mr-1 mt-0.5" v-if="submitting" /> Update
+            </Button>
         </form>
     </div>
 </template>
 
-<style >
+<style>
 #app:has(.companyInfo) {
     height: 100%;
 }

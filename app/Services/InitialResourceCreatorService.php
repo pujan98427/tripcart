@@ -49,10 +49,12 @@ class InitialResourceCreatorService
             ],
         ];
         array_walk($globalDestinations, fn($destination) => $user->destinations()->updateOrCreate([
-            'agency_id' => $agency->id, 'slug' => $destination['slug']
+            'agency_id' => $agency->id,
+            'slug' => $destination['slug']
         ], $destination));
         array_walk($globalDestinations, fn($destination) => $user->destinations()->updateOrCreate([
-            'agency_id' => $agency->id, 'slug' => $destination['slug']
+            'agency_id' => $agency->id,
+            'slug' => $destination['slug']
         ], $destination));
         return;
     }
@@ -80,10 +82,12 @@ class InitialResourceCreatorService
             ],
         ];
         array_walk($globalActivities, fn($activity) => $user->activities()->updateOrCreate([
-            'agency_id' => $agency->id, 'slug' => $activity['slug']
+            'agency_id' => $agency->id,
+            'slug' => $activity['slug']
         ], $activity));
         array_walk($globalActivities, fn($activity) => $user->activities()->updateOrCreate([
-            'agency_id' => $agency->id, 'slug' => $activity['slug']
+            'agency_id' => $agency->id,
+            'slug' => $activity['slug']
         ], $activity));
         return;
     }
@@ -153,10 +157,12 @@ class InitialResourceCreatorService
             ],
         ];
         array_walk($globalDifficultyLevels, fn($difficulty) => $user->difficulty_levels()->updateOrCreate([
-            'agency_id' => $agency->id, 'slug' => $difficulty['slug']
+            'agency_id' => $agency->id,
+            'slug' => $difficulty['slug']
         ], $difficulty));
         array_walk($globalDifficultyLevels, fn($difficulty) => $user->difficulty_levels()->updateOrCreate([
-            'agency_id' => $agency->id, 'slug' => $difficulty['slug']
+            'agency_id' => $agency->id,
+            'slug' => $difficulty['slug']
         ], $difficulty));
         return;
     }
@@ -309,21 +315,23 @@ class InitialResourceCreatorService
             ],
         ];
         array_walk($globalEmailTemplates, fn($email_template) => $user->emailSequenceEmails()->updateOrCreate([
-            'agency_id' => $agency->id, 'type' => $email_template['type'], 'name' => $email_template['name']
+            'agency_id' => $agency->id,
+            'type' => $email_template['type'],
+            'name' => $email_template['name']
         ], $email_template));
         EmailIntegration::updateOrCreate([
             'agency_id' => $agency->id,
-                ],[
+        ], [
             'user_id' => $user->id,
             'integration_type' => 'custom',
             'sender_name' => $agency->title,
             'sender_email' => $user->email,
         ]);
         $current_year = Carbon::now()->format('Y');
-        $address = ($agency->address1?$agency->address1:'').($agency->address2?', '.$agency->address2:'').($agency->city?', '.$agency->city:'').($agency->state?', '.$agency->state:'').($agency->zipcode?', '.$agency->zipcode:'').($agency->countryDetails?', '.$agency->countryDetails->name:'');
+        $address = ($agency->address1 ? $agency->address1 : '') . ($agency->address2 ? ', ' . $agency->address2 : '') . ($agency->city ? ', ' . $agency->city : '') . ($agency->state ? ', ' . $agency->state : '') . ($agency->zipcode ? ', ' . $agency->zipcode : '') . ($agency->countryDetails ? ', ' . $agency->countryDetails->name : '');
         EmailSequenceGlobal::updateOrCreate([
             'agency_id' => $agency->id,
-        ],[
+        ], [
             'user_id' => $user->id,
             'footer_note' => "<p>© $current_year $agency->title.</p><p>$address</p>",
         ]);
@@ -349,7 +357,7 @@ class InitialResourceCreatorService
         BlogPage::updateOrCreate([
             "agency_id" => $agency->id,
             "slug" => "privacy-policy"
-        ],[
+        ], [
             "title" => "Privacy Policy",
             "slug" => "privacy-policy",
             "status" => true,
@@ -584,7 +592,8 @@ class InitialResourceCreatorService
                 ];
             }
 
-            $page->userPageBlocks()->createMany($userPageBlocksData);
+                $page->userPageBlocks()->createMany($userPageBlocksData);
+            }
         }
     }
 }

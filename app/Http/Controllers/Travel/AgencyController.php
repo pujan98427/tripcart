@@ -124,6 +124,8 @@ class AgencyController extends Controller
         $agency->state = $request->state;
         $agency->zipcode = $request->zipCode;
         $agency->country_id = $request->country;
+        $agency->phone_code = $request->phone_code;
+        $agency->phone_number = $request->phone_number;
         $agency->is_configured = true;
         $agency->save();
 
