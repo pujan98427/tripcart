@@ -178,7 +178,7 @@ async function getCountryCode(e = null, value = null) {
                         <Input
                             v-model="formData.phone_number"
                             type="number"
-                            class="pl-[115px]"
+                            class="pl-[115px] phone-number"
                             placeholder="phone number"
                         />
                     </div>
@@ -264,5 +264,14 @@ async function getCountryCode(e = null, value = null) {
 .onboarding.vs--open .vs__dropdown-toggle {
     outline: 1px solid #0ab451;
     box-shadow: none !important;
+}
+.phone-number::-webkit-outer-spin-button,
+.phone-number::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.phone-number[type=number] {
+  -moz-appearance: textfield;
 }
 </style>
