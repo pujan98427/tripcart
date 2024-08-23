@@ -59,7 +59,7 @@ class GalleryController extends Controller
     public function deleteImage($id): JsonResponse
     {
         Gallery::where('user_id', auth()->id())->where('agency_id', userAgency('id'))->where('id', $id)->first()->delete();
-        return ApiResponse::noContent();
+        return ApiResponse::noContent(200);
     }
     public function deletegalleryableImage($id): JsonResponse
     {
