@@ -8,6 +8,7 @@ use App\Models\Agency;
 use App\Models\Booking;
 use App\Models\BookingTraveller;
 use App\Models\Bookkeeping;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 
 class BookingService extends SetterService
@@ -68,6 +69,32 @@ class BookingService extends SetterService
         static::travellers($booking);
 
         return $booking;
+    }
+
+    public static function bookingCount($trip,$date,$request): void
+    {
+
+        $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $trip->id, 'trip_date_id' => $date->id])->whereDate('starts_at', $request->on)->first();
+        if ($bookingStatus) {
+            // Increment the booking count if a record exists
+            DB::table('trip_booking_status')
+                ->where([
+                    'trip_id' => $trip->id,
+                    'trip_date_id' => $date->id,
+                ])
+                ->whereDate('starts_at', $request->on)
+                ->update([
+                    'booking_count' => (int)$bookingStatus->booking_count + count($request->person)
+                ]);
+        } else {
+            // Create a new booking status record if none exists
+            DB::table('trip_booking_status')->insert([
+                'trip_id' => $trip->id,
+                'trip_date_id' => $date->id,
+                'booking_count' => count($request->person),
+                'starts_at' => $request->on,
+            ]);
+        }
     }
 
     /**
@@ -132,5 +159,18 @@ class BookingService extends SetterService
             }
         }
         return $requiredFormattedCurrencyCode;
+    }
+
+    public static function getAvailableBookingCount($tripId, $tripDateId, $startAt) : int
+    {
+
+
+        return DB::table('trip_booking_status')
+        ->where([
+            'trip_id' => $tripId,
+            'trip_date_id' => $tripDateId,
+            'starts_at' => $startAt,
+        ])
+        ->value('booking_count') ?? 0;
     }
 }

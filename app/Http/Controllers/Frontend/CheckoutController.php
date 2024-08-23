@@ -20,6 +20,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
+use Illuminate\Support\Facades\DB;
 
 class CheckoutController extends Controller
 {
@@ -204,6 +205,7 @@ class CheckoutController extends Controller
         }
 
         $booking = BookingService::save($request->amount, $request->discount, $request->query('on'), Carbon::createFromFormat('d M, Y (D)', $tripDates["end"])->format('Y-m-d'), $trip->id, $request->payment_type);
+        BookingService::bookingCount($trip,$date,$request);       
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
     }
