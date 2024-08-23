@@ -131,7 +131,7 @@
     $logo = $logo?$logo: asset("images/tripCartLogoMain.svg");
 
     $tripEndDate = null;
-    if(isset($dates)){
+    if(isset($dates) && count($dates)) {
         $dateIndex = count($dates) - 1;
         $nestedIndex = count($dates[$dateIndex]) - 1;
         $endDateValue = $dates[$dateIndex][$nestedIndex]['end']['date'] ?? null;
