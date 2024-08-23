@@ -184,12 +184,12 @@ const getPostsData = async () => {
                                     class="inline-flex items-center gap-2 category-list"
                                 >
                                     <a
-                                        href=""
+                                        href="javascript:void(0);"
                                         class="rounded-[30px] px-4 inline-block bg-[rgba(var(--white-color),0.8)] text-[rgb(var(--text-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                         >Lifestyle</a
                                     >
                                     <a
-                                        href=""
+                                        href="javascript:void(0);"
                                         class="rounded-[30px] px-4 inline-block bg-[rgba(var(--white-color),0.8)] text-[rgb(var(--text-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                         >Hiking</a
                                     >
@@ -199,7 +199,7 @@ const getPostsData = async () => {
                         <div class="pt-6 px-6">
                             <h2 class="text-tc_4xl blog-title">
                                 <a
-                                    href=""
+                                    href="javascript:void(0);"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                     >Maximizing Your Wanderlust: How We Enhances
                                     Exploration</a
@@ -235,12 +235,12 @@ const getPostsData = async () => {
                             >
                                 <span class="inline-flex items-center gap-2">
                                     <a
-                                        href=""
+                                        href="javascript:void(0);"
                                         class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                         >Lifestyle</a
                                     >
                                     <a
-                                        href=""
+                                        href="javascript:void(0);"
                                         class="rounded-[30px] px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] text-sm font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                         >Hiking</a
                                     >
@@ -248,7 +248,7 @@ const getPostsData = async () => {
                             </div>
                             <h2 class="text-xl mt-3">
                                 <a
-                                    href=""
+                                    href="javascript:void(0);"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                     >Maximizing Your Wanderlust: How We Enhances
                                     Exploration</a
@@ -280,7 +280,7 @@ const getPostsData = async () => {
                                     class="flex items-center flex-wrap gap-2 category-list"
                                 >
                                     <a
-                                        href=""
+                                        href="javascript:void(0);"
                                         class="rounded-[30px] text-tc_xs px-4 inline-block bg-[rgba(var(--white-color),0.8)] text-[rgb(var(--text-color-100)) font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                         v-for="(
                                             category, category_index
@@ -294,7 +294,7 @@ const getPostsData = async () => {
                         <div class="pt-6 px-6">
                             <h2 class="text-tc_4xl blog-title">
                                 <a
-                                    href=""
+                                    href="javascript:void(0);"
                                     class="hover:text-[rgb(var(--primary-color-100))]"
                                     >{{ postsData[0].title }}</a
                                 >
@@ -339,7 +339,7 @@ const getPostsData = async () => {
                                         class="flex items-center flex-wrap gap-2 category-list"
                                     >
                                         <a
-                                            href=""
+                                            href="javascript:void(0);"
                                             class="rounded-[30px] text-tc_xs px-4 inline-block bg-[rgba(var(--primary-color-100),0.2)] text-[rgb(var(--primary-color-100))] font-medium py-1.5 hover:bg-[rgb(var(--primary-color-100))] hover:text-[rgb(var(--white-color))]"
                                             v-for="(
                                                 category, category_index
@@ -358,7 +358,7 @@ const getPostsData = async () => {
                                     "
                                 >
                                     <a
-                                        href=""
+                                        href="javascript:void(0);"
                                         class="hover:text-[rgb(var(--primary-color-100))] blog-title"
                                         >{{ post.title }}</a
                                     >
@@ -397,7 +397,7 @@ const getPostsData = async () => {
                     props.layout_settings[5] &&
                     props.layout_settings[5].value
                         ? props.layout_settings[5].value
-                        : 'javascript:void(0)'
+                        : 'javascript:void(0);'
                 "
             >
                 {{ props.layout_settings[4].value }}

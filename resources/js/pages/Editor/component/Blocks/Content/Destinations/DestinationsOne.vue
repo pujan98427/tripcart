@@ -200,7 +200,7 @@ const getDestinationsData = async () => {
                                 >
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
-                                        href="javascript:void()"
+                                        href="javascript:void(0);"
                                         >Nepal</a
                                     >
                                 </h3>

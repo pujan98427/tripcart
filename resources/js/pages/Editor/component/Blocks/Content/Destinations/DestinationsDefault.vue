@@ -197,7 +197,7 @@ const getDestinationsData = async () => {
                                 <h3 class="text-tc_xl text-white dest-title">
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
-                                        href="javascript:void()"
+                                        href="javascript:void(0);"
                                         >Nepal</a
                                     >
                                 </h3>
@@ -328,7 +328,7 @@ const getDestinationsData = async () => {
                     props.layout_settings[6] &&
                     props.layout_settings[6].value
                         ? props.layout_settings[6].value
-                        :'javascript:void(0)'
+                        :'javascript:void(0);'
                 "
                 >{{ props.layout_settings[5].value }}</a
             >

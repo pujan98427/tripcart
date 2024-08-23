@@ -117,7 +117,7 @@ watch(props, () => {
                                 props.layout_settings[5] &&
                                 props.layout_settings[5].value
                                     ? props.layout_settings[5].value
-                                    : 'javascript:void(0)'
+                                    : 'javascript:void(0);'
                             "
                             :target="
                                 props.layout_settings &&
