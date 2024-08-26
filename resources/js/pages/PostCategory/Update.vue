@@ -204,6 +204,7 @@ const fetchSeo = async (): void => {
 };
 
 const removeImageFromGallery = async (id): void => {
+    console.log(originalImageId.value, id, selectedImage.value);
     if (originalImageId.value && originalImageId.value == id) {
         try {
             const response = await deletePostCategoryImage({
@@ -215,8 +216,8 @@ const removeImageFromGallery = async (id): void => {
         } catch (e) {
             toast.error("Unable to delete image");
         }
-        removeSelectedImage();
     }
+    removeSelectedImage();
     validationErrors.value.images = [];
 };
 
@@ -255,7 +256,7 @@ function CategoryTitle(text) {
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
     destinationSeo.value = false;
-    seoSocialType = null;
+    seoSocialType.value = null;
 }
 
 const updateSlug = (slug) => {
@@ -517,9 +518,7 @@ const previewUrl = computed(() => {
                                             >
                                                 <Button
                                                     class="py-2.5 px-6"
-                                                    @click.prevent="
-                                                        $refs.categoryImage.openDialog()
-                                                    "
+                                                    @click.prevent="$refs.categoryImage.openDialog()"
                                                 >
                                                     Replace
                                                 </Button>

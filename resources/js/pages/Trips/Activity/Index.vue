@@ -266,7 +266,7 @@ function toggleSeoModal() {
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
     activitySeo.value = false;
-    seoSocialType = null;
+    seoSocialType.value = null;
 }
 
 function toggleSeoImageDialog(socialType) {
@@ -278,9 +278,9 @@ const removeSeoSelectedImage = (socialType) => {
 };
 
 function selectThisImage(image: Image, socialType = null) {
-    seoSocialType = socialType;
-    if (seoSocialType) {
-        seoSelectedImage.value[seoSocialType] = image;
+    seoSocialType.value = socialType;
+    if (seoSocialType.value) {
+        seoSelectedImage.value[seoSocialType.value] = image;
     } else {
         selectedImage.value = image;
         galleryFormData.value = <Image>{};
@@ -645,7 +645,7 @@ const saveNote = (note) => {
                                 @buttonClicked="paginationData"
                             ></Pagination>
                         </template>
-                    
+
                 </div>
                 <PageSeoSetting
                     v-if="activitySeo && accountStore.companyProfile.id"
