@@ -35,36 +35,36 @@ class GlobalSettingController extends Controller
             ], 404);
         }
         $data = $request->params;
-        if(array_key_exists('color_settings', $data)){
+        if(array_key_exists('color_setting', $data)){
             userAgency()?->globalSetting()->updateOrCreate([
                 'agency_id' => $agencyId,
                     ],[
                 'user_id' => auth()->id(),
-                'color_setting' => $data['color_settings'] ? json_encode($data['color_settings']) : null,
+                'color_setting' => $data['color_setting'] ? json_encode($data['color_setting']) : null,
             ]);
         }
-        if(array_key_exists('typography_settings', $data)){
+        if(array_key_exists('typography_setting', $data)){
             userAgency()?->globalSetting()->updateOrCreate([
                 'agency_id' => $agencyId,
                     ],[
                 'user_id' => auth()->id(),
-                'typography_setting' => $data['typography_settings'] ? json_encode($data['typography_settings']) : null,
+                'typography_setting' => $data['typography_setting'] ? json_encode($data['typography_setting']) : null,
             ]);
         }
-        if(array_key_exists('button_settings', $data)){
+        if(array_key_exists('button_setting', $data)){
             userAgency()?->globalSetting()->updateOrCreate([
                 'agency_id' => $agencyId,
                     ],[
                 'user_id' => auth()->id(),
-                'button_setting' => $data['button_settings'] ? json_encode($data['button_settings']) : null,
+                'button_setting' => $data['button_setting'] ? json_encode($data['button_setting']) : null,
             ]);
         }
-        if(array_key_exists('scroll_to_top_settings', $data)){
+        if(array_key_exists('scroll_to_top_setting', $data)){
             userAgency()?->globalSetting()->updateOrCreate([
                 'agency_id' => $agencyId,
                     ],[
                 'user_id' => auth()->id(),
-                'scroll_to_top_setting' => $data['scroll_to_top_settings'] ? json_encode($data['scroll_to_top_settings']) : null,
+                'scroll_to_top_setting' => $data['scroll_to_top_setting'] ? json_encode($data['scroll_to_top_setting']) : null,
             ]);
         }
         return response()->json([
