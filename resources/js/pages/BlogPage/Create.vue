@@ -338,11 +338,18 @@ const removeImageFromGallery = (id): void => {
  * Modal functions
  */
 const pageCover = ref(null);
+const pageSocial = ref(null);
 
 const toggleImageModalPost = (args = null): void => {
     seoSocialType = args;
     validationErrors.value.images = [];
     pageCover.value.openDialog(seoSocialType);
+};
+
+const toggleImageModalPostSocial = (args = null): void => {
+    seoSocialType = args;
+    validationErrors.value.images = [];
+    pageSocial.value.openDialog(seoSocialType);
 };
 
 
@@ -380,6 +387,12 @@ function PageTitle(text) {
         <div v-else class="bg-white min-h-full">
             <select-file
                 ref="pageCover"
+                title="Select Image"
+                @file-selected="selectThisImage"
+                class="!z-[9999999]"
+            />
+            <select-file
+                ref="pageSocial"
                 title="Select Image"
                 @file-selected="selectThisImage"
                 class="!z-[9999999]"
@@ -492,7 +505,7 @@ function PageTitle(text) {
                         page-type="page"
                         style="z-index: 9999"
                         @closeModal="closeSeoModal"
-                        @openSeoGallery="toggleImageModalPost"
+                        @openSeoGallery="toggleImageModalPostSocial"
                         @selectSeoImage="selectThisImage"
                         class="!z-[999999]"
                     />

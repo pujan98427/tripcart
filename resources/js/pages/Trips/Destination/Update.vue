@@ -231,7 +231,7 @@ function toggleSeoModal() {
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
     destinationSeo.value = false;
-    seoSocialType = null;
+    seoSocialType.value = null;
 }
 
 const updateSlug = (slug: string) => {
