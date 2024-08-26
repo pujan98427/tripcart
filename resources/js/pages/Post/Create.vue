@@ -362,11 +362,19 @@ const removeImageFromGallery = async (id): void => {
 };
 
 const blogFeature = ref(null);
+const blogSocial = ref(null);
 const toggleImageModalPost = (args = null): void => {
     seoSocialType = args;
     validationErrors.value.images = [];
     blogFeature.value.openDialog(seoSocialType);
 };
+
+const toggleImageModalPostSocial = (args = null): void => {
+    seoSocialType = args;
+    validationErrors.value.images = [];
+    blogSocial.value.openDialog(seoSocialType);
+};
+
 
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
@@ -396,11 +404,8 @@ function PostTitle(text) {
             <ArticleLoader />
         </div>
         <div v-else class="bg-white min-h-full">
-            <select-file
-                ref="blogFeature"
-                @file-selected="selectThisImage"
-                class="!z-[9999999]"
-            />
+            <select-file ref="blogFeature" @file-selected="selectThisImage" class="!z-[9999999]"/>
+            <select-file ref="blogSocial" @file-selected="selectThisImage" class="!z-[9999999]"/>
             <Header
                 :selectedImage="selectedImage"
                 :formData="formData"
@@ -566,7 +571,7 @@ function PostTitle(text) {
                         page-type="post"
                         style="z-index: 9999"
                         @closeModal="closeSeoModal"
-                        @openSeoGallery="toggleImageModalPost"
+                        @openSeoGallery="toggleImageModalPostSocial"
                         @selectSeoImage="selectThisImage"
                         class="!z-[999999]"
                     />
