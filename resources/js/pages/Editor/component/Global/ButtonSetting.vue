@@ -230,7 +230,7 @@ async function getSetting() {
 async function saveSetting() {
     try {
         const response = await storeGlobalSettings({
-            button_settings: buttonSettings.value,
+            button_setting: buttonSettings.value,
         });
         toast.success("Saved successfully");
     } catch (error) {

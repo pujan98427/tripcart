@@ -179,7 +179,7 @@ async function getSetting() {
 async function saveSetting() {
     try {
         const response = await storeGlobalSettings({
-            typography_settings: typographySettings.value,
+            typography_setting: typographySettings.value,
         });
         toast.success("Saved successfully");
     } catch (error) {
