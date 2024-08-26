@@ -65,7 +65,7 @@ return [
     */
     'notification_email' => env('NOTIFICATION_EMAIL', 'notification@tripcart.com'),
     'support_email' => env('SUPPORT_EMAIL', 'support@tripcart.com'),
-    'feedback_url' => env('FEEDBACK_URL', 'https://feedback.tripcart.com'),
+    'feedback_url' => env('FEEDBACK_URL', 'https://tripcart.com/feedback'),
     /**
      * Cloudflare Credentials
      */
