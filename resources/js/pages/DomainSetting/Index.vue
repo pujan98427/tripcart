@@ -15,7 +15,11 @@ import EditSvg from "@/svgs/EditSvg.vue";
 import WarningSvg from "@/svgs/WarningSvg.vue";
 import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
 import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
-import { updateDomainData, getDomainData, checkDomainConnection } from "@/services/domain";
+import {
+    updateDomainData,
+    getDomainData,
+    checkDomainConnection,
+} from "@/services/domain";
 
 const toast = createToaster();
 const is_saved = ref<Boolean>(false);
@@ -52,10 +56,12 @@ const updateDomain = async (): void => {
         const response = await updateDomainData(agencyData.value);
         is_saved.value = !is_saved.value;
         toast.success("Updated successfully");
-    }catch (error) {
+    } catch (error) {
         if (error.response?.data?.message) {
             toast.error(error.response.data.message);
         }
+    } finally {
+        authStore.fetchUser();
     }
 };
 const getDomain = async (): void => {
@@ -64,20 +70,23 @@ const getDomain = async (): void => {
         agencyData.value = response.data.data;
         agencyData.value.has_sub_domain = true;
         agencyData.value.check_custom_domain = true;
-    }catch (error) {
+    } catch (error) {
         toast.error("Error while accessing domain information");
     }
 };
 
 const testConnection = async (): void => {
     if (agencyData.value.custom_domain) {
-        try{
-            let url = agencyData.value.custom_domain.replace(/(^\w+:|^)\/\//, "");
+        try {
+            let url = agencyData.value.custom_domain.replace(
+                /(^\w+:|^)\/\//,
+                "",
+            );
             const response = await checkDomainConnection({ url: url });
-            if (response){
+            if (response) {
                 connectionStatus.value = true;
             }
-        }catch (error) {
+        } catch (error) {
             if (error.response.status == 418) {
                 connectionStatus.value = false;
             }
@@ -85,9 +94,9 @@ const testConnection = async (): void => {
     }
 };
 
-const siteDomain = ref<string>('');
+const siteDomain = ref<string>("");
 watchEffect(() => {
-    if (authStore.user.agency_domain ) {
+    if (authStore.user.agency_domain) {
         siteDomain.value = `${authStore.user.agency_domain}`;
     }
 });
@@ -322,12 +331,16 @@ function SaveCustomDomain() {
                                 </p>
                                 <div class="flex gap-6 mt-4 pl-9">
                                     <div class="basis-[120px]">
-                                        <span for="" class="font-semibold">Type</span>
+                                        <span for="" class="font-semibold"
+                                            >Type</span
+                                        >
                                         <p class="mt-3 text-base-80">NS 1</p>
                                         <p class="mt-3 text-base-80">NS 2</p>
                                     </div>
                                     <div class="">
-                                        <span for="" class="font-semibold">Value</span>
+                                        <span for="" class="font-semibold"
+                                            >Value</span
+                                        >
                                         <p class="mt-3 text-base-80">
                                             {{ agencyData.nameserver_1 }}
                                         </p>
@@ -342,8 +355,13 @@ function SaveCustomDomain() {
                             class="flex flex-col tablet-md:flex-row gap-4 mt-4"
                             v-if="agencyData.custom_domain"
                         >
-                            <div class="basis-[248px] inline-flex items-center gap-1.5">
-                                <label for="email_address" class="text-sm font-semibold text-base-100">
+                            <div
+                                class="basis-[248px] inline-flex items-center gap-1.5"
+                            >
+                                <label
+                                    for="email_address"
+                                    class="text-sm font-semibold text-base-100"
+                                >
                                     Domain Status
                                 </label>
                             </div>
@@ -353,9 +371,14 @@ function SaveCustomDomain() {
                                     class="flex items-center gap-10 border-r border-base-30 pr-4"
                                     v-if="connectionStatus !== null"
                                 >
-                                    <div class="inline-flex items-center gap-1.5" v-if="connectionStatus">
+                                    <div
+                                        class="inline-flex items-center gap-1.5"
+                                        v-if="connectionStatus"
+                                    >
                                         <!-- if not active class="text-base-50"-->
-                                        <span class="inline-block text-alert-green">
+                                        <span
+                                            class="inline-block text-alert-green"
+                                        >
                                             <svg
                                                 width="20"
                                                 height="20"
@@ -371,8 +394,13 @@ function SaveCustomDomain() {
                                         </span>
                                         Pinging
                                     </div>
-                                    <div class="inline-flex items-center gap-1.5" v-else>
-                                        <span class="inline-block text-alert-red">
+                                    <div
+                                        class="inline-flex items-center gap-1.5"
+                                        v-else
+                                    >
+                                        <span
+                                            class="inline-block text-alert-red"
+                                        >
                                             <svg
                                                 width="20"
                                                 height="20"
@@ -389,7 +417,10 @@ function SaveCustomDomain() {
                                         Outage
                                     </div>
                                 </div>
-                                <ButtonOutline class="px-4 py-[7px] text-sm" @click="testConnection">
+                                <ButtonOutline
+                                    class="px-4 py-[7px] text-sm"
+                                    @click="testConnection"
+                                >
                                     <span>
                                         <svg
                                             width="20"
