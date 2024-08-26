@@ -120,7 +120,7 @@ const testConnection = async () => {
             sender_email: emailSettings.value.sender_email,
             integration_data: selectedIntegrationData.value
     });
-        toast.success("Connection Successful");
+        toast.success("Test Email Sent Successfully");
     }catch (e) {
         testingConnection.value = false;
         if (e.response.status === 422) {
