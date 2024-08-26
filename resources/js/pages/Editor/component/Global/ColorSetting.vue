@@ -94,7 +94,7 @@ async function getSetting() {
 async function saveSetting() {
     try {
         const response = await storeGlobalSettings({
-            color_settings: colorSettings.value,
+            color_setting: colorSettings.value,
         });
         toast.success("Saved successfully");
     } catch (error) {

@@ -200,7 +200,8 @@ async function getSetting() {
         globalSettings.color_setting = response.data.color_setting;
         globalSettings.typography_setting = response.data.typography_setting;
         globalSettings.scroll_to_top_setting =
-            response.data.scroll_to_top_setting;
+        response.data.scroll_to_top_setting;
+        builderStore.agencyGlobalSettings = globalSettings;
     } catch (error) {}
 }
 
@@ -563,6 +564,7 @@ const getFormattedFontFamily = (font) => {
 
 watch(globalSettings, (newData) => {
     if (newData) {
+        builderStore.agencyGlobalSettings = globalSettings;
         styles.colorSettings.brand.color =
             globalSettings?.color_setting?.brand?.color.includes("#")
                 ? convertHexToRgb(globalSettings?.color_setting?.brand?.color)
