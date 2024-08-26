@@ -45,10 +45,10 @@ const headingPanel = computed<boolean>(() => {
 <template>
     <div
         class="bg-white shadow-2 rounded-lg w-full py-4 absolute  header-dropdown--card"
-        :class="props.pointedArrow ? 'top-[calc(100%_+_17px)]' : 'top-full'"
+        :class="props.pointedArrow ? 'top-[calc(100%_+_11px)]' : 'top-full'"
     >
         <span v-if="props.pointedArrow"
-            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute border-transparent border-b-white"
+            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute border-transparent border-b-white "
             :class="props.left ? 'right-8' : 'left-1/2 -translate-x-1/2'"
         ></span>
         <div
