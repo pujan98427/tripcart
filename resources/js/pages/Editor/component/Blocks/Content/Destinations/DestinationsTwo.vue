@@ -143,8 +143,6 @@ const getImageIndexes = () => {
             indexData.value.push(indexData.value[i - 1] + 1);
         }
     }
-    console.log(indexData.value);
-    
 }
 </script>
 <template>

@@ -13,6 +13,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
         userBlockLayouts: ref([]),
         openSettingTab: false,
         openGlobalSettingTab: false,
+        agencyGlobalSettings: ref([]),
         openSeoSettingTab: false,
         showGlobalSettingTab: true,
         showSeoSettingTab: true,
@@ -139,6 +140,20 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                 userBlockLayout.order = index + 1;
                 return userBlockLayout;
             });
+
+            if(this.openGlobalSettingTab){
+                const globalSettingsFormData = {
+                    "params" : this.agencyGlobalSettings
+                };
+                
+                Api()
+                .post("/global-settings", {...globalSettingsFormData})
+                .then((response) => {
+                })
+                .catch((error) => {
+                    toast.error(error.response.data.message);
+                });
+            }
 
             const formData = {
                 "user_block_layouts": this.userBlockLayouts
