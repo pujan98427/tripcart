@@ -95,7 +95,7 @@ async function getSetting() {
 async function saveSetting() {
     try {
         const response = await storeGlobalSettings({
-            scroll_to_top_settings: scrollToTopSettings.value,
+            scroll_to_top_setting: scrollToTopSettings.value,
         });
         toast.success("Saved successfully");
     } catch (error) {

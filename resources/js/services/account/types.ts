@@ -32,7 +32,7 @@ export type Profile = {
     timezone: Timezone | null;
     permissions?: object | null;
     is_default_password: boolean | null;
-}
+};
 
 export type PublicProfile = {
     id: number | null;
@@ -51,7 +51,7 @@ export type PublicProfile = {
     linkedin_link: string | null;
     youtube_link: string | null;
     created_at: string | null;
-}
+};
 
 export type Timezone = {
     id: number | null;
@@ -60,7 +60,7 @@ export type Timezone = {
     abbr: string | null;
     offset: string | null;
     isdst: string | null;
-}
+};
 
 export type Agency = {
     id?: number | null;
@@ -82,7 +82,8 @@ export type Agency = {
     phone_number?: string | null;
     country?: Country | null;
     website_info?: WebsiteInfo | null;
-}
+    site_password?: string | null;
+};
 
 export type WebsiteInfo = {
     stage: string | null;
@@ -91,7 +92,7 @@ export type WebsiteInfo = {
     bookingNumber: string | null;
     customDomain: string | null;
     otherCategory: string | null;
-}
+};
 
 export type Country = {
     id: number | null;
@@ -104,7 +105,7 @@ export type Country = {
     tld: string | null;
     native: string | null;
     flag_emoji: string | null;
-}
+};
 
 export type UpdateAgencyValidation = {
     title: [];
@@ -116,33 +117,33 @@ export type UpdateAgencyValidation = {
     city: [];
     state: [];
     zipcode: [];
-}
+};
 
 export type AgencyUserValidation = {
     first_name: [];
     last_name: [];
     email: [];
     designation: [];
-}
+};
 
 export type PasswordUpdate = {
     old_password: string;
     new_password: string;
     new_password_confirmation: string;
-}
+};
 
 export type UserAccess = {
-    manage_posts: boolean,
-    manage_pages: boolean,
-    manage_tours: boolean,
-    admin_access: boolean,
-}
+    manage_posts: boolean;
+    manage_pages: boolean;
+    manage_tours: boolean;
+    admin_access: boolean;
+};
 
 export type ListRequestPayload = {
-    page: Number,
-    filter: String,
-    perPage: Number
-}
+    page: Number;
+    filter: String;
+    perPage: Number;
+};
 
 export type UpdateProfileValidation = {
     username?: Array<string>;
@@ -157,4 +158,4 @@ export type UpdateProfileValidation = {
     linkedin_link?: Array<string>;
     youtube_link?: Array<string>;
     timezone?: Array<string>;
-}
+};

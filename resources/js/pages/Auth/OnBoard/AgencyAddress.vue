@@ -21,6 +21,8 @@ const formData = ref({
     city: "",
     zipCode: "",
     timezone_id: 38,
+    phone_code: "",
+    phone_number: "",
 });
 const saveAgencyAddress = async () => {
     submitting.value = true;
@@ -59,9 +61,11 @@ onMounted(async () => {
 
     /**
      * Set Current country of user
+     * Set phone code of user
      */
     const result = await store.dispatchGetCurrentCountry();
     formData.value.country = result.data.data.country.id;
+    getCountryCode(null, result.data.data.country.phone_code);
 
     /**
      * Set current timezone of user
@@ -75,6 +79,27 @@ onMounted(async () => {
         formData.value.timezone_id = matchedTimezone.id;
     }
 });
+
+const selectedCode = ref(null);
+async function getCountryCode(e = null, value = null) {
+    let input;
+    if (value) {
+        input = value;
+    } else if (e) {
+        input = e.target.value;
+    } else {
+        return;
+    }
+    if (input.charAt(0) === "+") {
+        input = input.substring(1);
+    }
+
+    selectedCode.value = store.countries.filter((i) => input === i.phone_code);
+
+    if (selectedCode.value.length) {
+        formData.value.phone_code = "+" + input;
+    }
+}
 </script>
 
 <template>
@@ -123,6 +148,42 @@ onMounted(async () => {
                 />
             </div>
             <div class="flex gap-8">
+                <div class="flex-1 max-w-[419px] w-full">
+                    <label class="text-base-100 text-sm font-medium"
+                        >Phone Number
+                    </label>
+                    <div class="relative mt-1.5">
+                        <div class="absolute">
+                            <Input
+                                v-model="formData.phone_code"
+                                type="text"
+                                name="hs-leading-icon"
+                                class="max-w-[90px] w-full pl-9 !rounded-r-[0] py-3 px-4 rounded-lg text-sm openInput focus:border-secondary-100"
+                                placeholder="Code"
+                                @keyup="getCountryCode"
+                                @keydown="getCountryCode"
+                                @keypress="getCountryCode"
+                            />
+                            <div
+                                class="absolute inset-y-0 start-0 flex items-center pointer-events-none z-20 ps-4"
+                            >
+                                <span
+                                    class="mb-1"
+                                    v-if="selectedCode && selectedCode.length"
+                                >
+                                    {{ selectedCode[0].flag_emoji }}</span
+                                >
+                            </div>
+                        </div>
+                        <Input
+                            v-model="formData.phone_number"
+                            type="number"
+                            class="pl-[115px] phone-number openInput focus:border-secondary-100"
+                            placeholder="phone number"
+                        />
+                    </div>
+                </div>
+           
                 <div class="flex-1">
                     <label class="text-base-100 text-sm font-medium"
                         >State/Province
@@ -133,6 +194,9 @@ onMounted(async () => {
                         class="mt-1.5 openInput focus:border-secondary-100"
                     />
                 </div>
+            </div>
+
+            <div class="flex gap-8">
                 <div class="flex-1">
                     <label class="text-base-100 text-sm font-medium"
                         >City
@@ -143,8 +207,19 @@ onMounted(async () => {
                         class="mt-1.5 openInput focus:border-secondary-100"
                     />
                 </div>
+                <div class="flex-1">
+                    <label class="text-base-100 text-sm font-medium"
+                        >Zip/Postal Code</label
+                    >
+                    <Input
+                        v-model="formData.zipCode"
+                        type="text"
+                        class="mt-1.5 openInput focus:border-secondary-100"
+                    />
+                </div>
             </div>
-            <div class="mt-4 w-[calc(50%_-_16px)]">
+
+            <!-- <div class="mt-4 w-[calc(50%_-_16px)]">
                 <label class="text-base-100 text-sm font-medium"
                     >Zip/Postal Code</label
                 >
@@ -153,7 +228,7 @@ onMounted(async () => {
                     type="text"
                     class="mt-1.5 openInput focus:border-secondary-100"
                 />
-            </div>
+            </div> -->
 
             <div class="flex items-center justify-between gap-10 text-right">
                 <Button
@@ -180,5 +255,14 @@ onMounted(async () => {
 .onboarding.vs--open .vs__dropdown-toggle {
     outline: 1px solid #0ab451;
     box-shadow: none !important;
+}
+.phone-number::-webkit-outer-spin-button,
+.phone-number::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+
+.phone-number[type=number] {
+  -moz-appearance: textfield;
 }
 </style>

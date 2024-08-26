@@ -84,7 +84,11 @@ watch(props, () => {
                     <div class="relative max-w-[874px] cta-alignment" style="">
                         <h2
                             class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] text-[rgb(var(--white-color))] cta-title"
-                            v-if="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value"
+                            v-if="
+                                props.layout_settings &&
+                                props.layout_settings[2] &&
+                                props.layout_settings[2].value
+                            "
                         >
                             {{ props.layout_settings[2].value }}
                         </h2>
@@ -103,13 +107,24 @@ watch(props, () => {
                             </p>
                         </div>
                         <a
-                            v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
+                            v-if="
+                                props.layout_settings &&
+                                props.layout_settings[4] &&
+                                props.layout_settings[4].value
+                            "
                             :href="
                                 props.layout_settings &&
                                 props.layout_settings[5] &&
                                 props.layout_settings[5].value
                                     ? props.layout_settings[5].value
-                                    : 'javascript:void(0)'
+                                    : 'javascript:void(0);'
+                            "
+                            :target="
+                                props.layout_settings &&
+                                props.layout_settings[5] &&
+                                props.layout_settings[5].value
+                                    ? '_blank'
+                                    : '_self'
                             "
                             class="inline-block text-tc_sm rounded-lg mt-8 font-medium transition-all bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] py-3.5 px-6 cta-btn"
                         >

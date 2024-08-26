@@ -59,7 +59,7 @@ const logoutUser = async () => {
     <div class="relative">
         <button
             href="javascript:void(0);"
-            class="block w-10 h-10 rounded-full  cursor-pointer overflow-hidden"
+            class="block w-10 h-10 rounded-full  cursor-pointer overflow-hidden border-2 border-white"
             :aria-expanded="expandDropdown"
             :aria-controls="cardId"
             @click.prevent="showDropdown"

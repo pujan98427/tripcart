@@ -183,7 +183,7 @@ class PageController extends Controller
         $view              = view("fields", compact('customFormFields', 'renderForFrontend'))->render();
         return ApiResponse::success([
             'customFormHtml' => $view,
-            'customFormId'   => $customFormFields->first()->id,
+            'customFormId'   => $customFormFields->first()->custom_form_id,
         ], 'Fetched successfully');
     }
 }

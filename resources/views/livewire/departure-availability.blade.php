@@ -48,6 +48,7 @@
                         :key="index"
                         class="hidden"
                     >
+                    <template x-if="date.available == null || date.available > 0">
                         <div
                             class=" booking-item "
                             x-data="{ startDate: date.start.start_at, diffInDays: 0 }"
@@ -232,6 +233,7 @@
                                 </div>
                             </div>
                         </div>
+                    </template>
                     </template>
                 </div>
             </div>

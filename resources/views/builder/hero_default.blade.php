@@ -206,7 +206,7 @@
 
                     @if ($layout_settings && $layout_settings[3] && $layout_settings[3]->value)
                         <x-button link="true"
-                            href="{{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value ? $layout_settings[4]->value :'javascript:void(0)' }}"
+                            href="{{ $layout_settings && $layout_settings[4] && $layout_settings[4]->value ? $layout_settings[4]->value :'javascript:void(0);' }}"
                             outline="true"
                             class="inline-block px-10 outline-btn py-3.5 mt-8 [&:not(:hover)]:!text-[rgb(var(--base-color-80))] font-semibold !border-none">
                             {{ $layout_settings[3]->value }}
@@ -281,10 +281,10 @@
                                         </div>
                                         <div class="flex gap-1 items-center justify-between mt-4 font-semibold">
                                             <span
-                                                class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
+                                                class="py-1 px-2 text-[12px] border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
                                                 x-html="minPrice"></span>
                                             <span
-                                                class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
+                                                class="py-1 border text-[12px] px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
                                                 x-html="maxPrice"></span>
                                         </div>
                                     </div>
@@ -320,11 +320,11 @@
                                         </div>
                                         <div class="flex gap-1 items-center justify-between mt-4 font-semibold">
                                             <span
-                                                class="py-1 px-2 border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
+                                                class="py-1 px-2 text-[12px] border border-[rgb(var(--base-color-20))] rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
                                                 x-html="startDuration">
                                             </span>
                                             <span
-                                                class="py-1 border px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
+                                                class="py-1 border text-[12px] px-2 rounded-lg shadow-[0px_12px_16px_-4px_#10182814]"
                                                 x-html="endDuration">
                                             </span>
                                         </div>

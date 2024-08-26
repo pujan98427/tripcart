@@ -508,13 +508,13 @@ function checkAndUpdateContact(formValue, formField) {
         leave-to-class="transform opacity-0 scale-95"
     >
         <div v-if="builderStore.openSettingTab" >
-            <div class="sticky top-0 bg-white z-[9999] " >
+            <div class="sticky top-0 bg-white z-[9999] group cursor-pointer"  @click="collapseSetting">
                 <h2
                     class="admin text-xl px-6 py-4 inline-flex group items-center"
                 >
                     <button
-                        class="admin -rotate-90 inline-block hover:text-primary-100 transition-all duration-300 ease-in-out"
-                        @click="collapseSetting"
+                        class="admin -rotate-90 inline-block group-hover:text-primary-100 hover:text-primary-100 transition-all duration-300 ease-in-out"
+                       
                     >
                         <ChevronDownSvg />
                     </button>

@@ -2,28 +2,27 @@
 import { reactive } from "vue";
 
 interface PropsInterface {
-    button_text:string;
-    button_link:string;
-    radius:boolean;
+    button_text: string;
+    button_link: string;
+    radius: boolean;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     button_text: "Departure Calendar",
     button_link: "#",
-    radius:false,
+    radius: false,
 });
 </script>
 <template>
     <a
-    v-if="props.button_text"
-        class="header_button text-tc_sm inline-block group bg-[rgb(var(--headerButtonBackgroundColor))] text-[rgb(var(--headerButtonTextColor))] font-medium transition-all   px-6  hover:bg-[rgb(var(--headerButtonBackgroundColor))]   hover:text-[rgb(var(--white-color))] hover:shadow-lg"
-        :href="props.button_link"
-        :class="props.radius?'rounded-lg py-[11px]':'py-3.5'"
+        v-if="props.button_text"
+        class="header_button text-tc_sm inline-block group bg-[rgb(var(--headerButtonBackgroundColor))] text-[rgb(var(--headerButtonTextColor))] font-medium transition-all px-6 hover:bg-[rgb(var(--headerButtonBackgroundColor))] hover:text-[rgb(var(--white-color))] hover:shadow-lg"
+        :href="props.button_link ? props.button_link : 'javascript:void(0);'"
+        :target="props.button_link ? '_blank' : '_self'"
+        :class="props.radius ? 'rounded-lg py-[11px]' : 'py-3.5'"
     >
-        {{ props.button_text??'Departure Calendar'}}
-        <span
-            class="inline-block transition-all ease-in-out ml-0 "
-        >
+        {{ props.button_text ?? "Departure Calendar" }}
+        <span class="inline-block transition-all ease-in-out ml-0">
             <svg
                 fill="none"
                 height="10"
@@ -43,10 +42,12 @@ const props = withDefaults(defineProps<PropsInterface>(), {
     </a>
 </template>
 
-<style >
-
+<style>
 .header_button {
-    background: linear-gradient(rgba(0, 0, 0, 0), rgb(var(--headerButtonBackgroundColor))),
+    background: linear-gradient(
+            rgba(0, 0, 0, 0),
+            rgb(var(--headerButtonBackgroundColor))
+        ),
         linear-gradient(
             rgb(var(--headerButtonBackgroundColor)),
             rgb(var(--headerButtonBackgroundColor))

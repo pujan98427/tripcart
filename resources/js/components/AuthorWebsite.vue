@@ -1,8 +1,13 @@
 <script setup lang="ts">
-import DropdownCard from './DropdownCard.vue';
-import { ref } from 'vue';
-import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
+import DropdownCard from "./DropdownCard.vue";
+import { ref } from "vue";
+import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
+import LockSvg from "@/svgs/LockSvg.vue";
+import Input from "./Input.vue";
+import CopySvg from "@/svgs/CopySvg.vue";
+import LinkSvg from "@/svgs/LinkSvg.vue";
+import ExternalLinkSvg from "@/svgs/ExternalLinkSvg.vue";
 
 const authStore = useAuthStore();
 const counter = ref<number>(1);
@@ -27,8 +32,11 @@ function outsideClicked() {
         }
     }
 }
-
-
+function copyToClipboard() {
+    const inputText = document.querySelector(".site-pwd");
+    inputText.select();
+    navigator.clipboard.writeText(inputText.value);
+}
 </script>
 
 <template>
@@ -40,44 +48,97 @@ function outsideClicked() {
             aria-controls="website-list"
             @click.prevent="showDropdown"
         >
-        <div class=" text-sm w-[250px] px-6 py-[11px] text-white inline-flex gap-1.5 font-medium no-border [background-image:linear-gradient(0deg,_rgba(0,_0,_0,_0.24)_0%,_rgba(0,_0,_0,_0.24)_100%)] rounded-full">
-              
-              <span class="">
-                  <svg width="20" height="20" viewBox="0 0 20 20" fill="none" xmlns="http://www.w3.org/2000/svg">
-                  <g clip-path="url(#clip0_5802_495)">
-                  <path d="M1.6665 10H18.3332M1.6665 10C1.6665 14.6024 5.39746 18.3334 9.99984 18.3334M1.6665 10C1.6665 5.39765 5.39746 1.66669 9.99984 1.66669M18.3332 10C18.3332 14.6024 14.6022 18.3334 9.99984 18.3334M18.3332 10C18.3332 5.39765 14.6022 1.66669 9.99984 1.66669M9.99984 1.66669C12.0842 3.94865 13.2688 6.91005 13.3332 10C13.2688 13.09 12.0842 16.0514 9.99984 18.3334M9.99984 1.66669C7.91544 3.94865 6.73088 6.91005 6.6665 10C6.73088 13.09 7.91544 16.0514 9.99984 18.3334" stroke="white" stroke-width="1.67" stroke-linecap="round" stroke-linejoin="round"/>
-                  </g>
-                  <defs>
-                  <clipPath id="clip0_5802_495">
-                  <rect width="20" height="20" fill="white"/>
-                  </clipPath>
-                  </defs>
-                  </svg>
-
-              </span>
-              <div class="flex-1 inline-flex justify-between items-center">
-                  Visit Website
-                  <span class="" :class="expandDropdown ? '':'rotate-180'">
-                      <ChevronDownSvg />
-                  </span>
-              </div>
-          </div>
+            <div
+                class="text-sm w-[250px] px-6 py-[11px] text-white inline-flex gap-1.5 font-medium no-border [background-image:linear-gradient(0deg,_rgba(0,_0,_0,_0.24)_0%,_rgba(0,_0,_0,_0.24)_100%)] rounded-full"
+            >
+                <span class="">
+                    <svg
+                        width="20"
+                        height="20"
+                        viewBox="0 0 20 20"
+                        fill="none"
+                        xmlns="http://www.w3.org/2000/svg"
+                    >
+                        <g clip-path="url(#clip0_5802_495)">
+                            <path
+                                d="M1.6665 10H18.3332M1.6665 10C1.6665 14.6024 5.39746 18.3334 9.99984 18.3334M1.6665 10C1.6665 5.39765 5.39746 1.66669 9.99984 1.66669M18.3332 10C18.3332 14.6024 14.6022 18.3334 9.99984 18.3334M18.3332 10C18.3332 5.39765 14.6022 1.66669 9.99984 1.66669M9.99984 1.66669C12.0842 3.94865 13.2688 6.91005 13.3332 10C13.2688 13.09 12.0842 16.0514 9.99984 18.3334M9.99984 1.66669C7.91544 3.94865 6.73088 6.91005 6.6665 10C6.73088 13.09 7.91544 16.0514 9.99984 18.3334"
+                                stroke="white"
+                                stroke-width="1.67"
+                                stroke-linecap="round"
+                                stroke-linejoin="round"
+                            />
+                        </g>
+                        <defs>
+                            <clipPath id="clip0_5802_495">
+                                <rect width="20" height="20" fill="white" />
+                            </clipPath>
+                        </defs>
+                    </svg>
+                </span>
+                <div class="flex-1 inline-flex justify-between items-center">
+                    Visit Website
+                    <span class="" :class="expandDropdown ? '' : 'rotate-180'">
+                        <ChevronDownSvg />
+                    </span>
+                </div>
+            </div>
         </button>
         <!-- drop down -->
-        <transition enter-active-class="transition ease-out duration-100"
-                    enter-from-class="transform opacity-0 scale-95"
-                    enter-to-class="transform opacity-100 scale-100"
-                    leave-active-class="transition ease-in duration-75"
-                    leave-from-class="transform opacity-100 scale-100"
-                    leave-to-class="transform opacity-0 scale-95">
-            <DropdownCard v-if="expandDropdown" id="website-list" class="min-w-[250px] !py-0 -right-5" :left="true" @outside="outsideClicked">
+        <transition
+            enter-active-class="transition ease-out duration-100"
+            enter-from-class="transform opacity-0 scale-95"
+            enter-to-class="transform opacity-100 scale-100"
+            leave-active-class="transition ease-in duration-75"
+            leave-from-class="transform opacity-100 scale-100"
+            leave-to-class="transform opacity-0 scale-95"
+        >
+            <DropdownCard
+                v-if="expandDropdown"
+                id="website-list"
+                class="min-w-[250px] !py-0 -right-5"
+                :left="true"
+                @outside="outsideClicked"
+            >
                 <div class="m-2">
-                    <a :href="authStore.user?.agency_domain" target="_blank" class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-50 hover:bg-primary-100 hover:text-white">
+                    <a
+                        :href="authStore.user?.agency_domain"
+                        target="_blank"
+                        class="px-3 cursor-pointer w-full text-left py-2.5 rounded-md flex items-center text-primary-100 gap-2 font-semibold text-sm bg-primary-10 text-base-50 hover:bg-primary-100 hover:text-white"
+                    >
+                        <span class=""> <ExternalLinkSvg /> </span>
                         {{ authStore.user?.agency?.title }}
                     </a>
+                    <div
+                        class="flex mt-2"
+                        v-if="authStore.user?.agency?.site_password"
+                    >
+                        <span class="relative">
+                            <span class="absolute top-2.5 left-2 text-base-50"
+                                ><LockSvg
+                            /></span>
+                            <Input
+                                ref="passwordInput"
+                                readonly
+                                class="pl-11 site-pwd openInput font-medium text-base-50 rounded-r-[0]"
+                                :value="authStore.user?.agency?.site_password"
+                            />
+                        </span>
+                        <span
+                            title="Copy site password"
+                            class="border border-base-30 p-2.5 cursor-pointer rounded-r-lg text-primary-100"
+                            @click="copyToClipboard"
+                        >
+                            <CopySvg />
+                        </span>
+                    </div>
+                    <!-- <a
+                        href="#"
+                        class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-50 hover:bg-primary-100 hover:text-white"
+                    >
+                        {{ authStore.user?.agency?.site_password }}
+                    </a> -->
                 </div>
-               
             </DropdownCard>
-        </Transition>
+        </transition>
     </div>
 </template>

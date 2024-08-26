@@ -77,97 +77,92 @@ watch(props, () => {
 // };
 
 const autoplayVideo = computed(() => {
-      let iframeCode = props.layout_settings[0].options.video.value;
-      let doc = new DOMParser().parseFromString(iframeCode, "text/html");
-      let iframe = doc.querySelector("iframe");
+    let iframeCode = props.layout_settings[0].options.video.value;
+    let doc = new DOMParser().parseFromString(iframeCode, "text/html");
+    let iframe = doc.querySelector("iframe");
 
-      if (iframe) {
+    if (iframe) {
         let src = iframe.src;
 
         // Check if the src contains 'youtube' or 'vimeo'
-        if (src.includes('youtube')) {
-          let videoId = src.split('/').pop().split('?')[0];
-          src = src.includes('?')
-            ? `${src}&mute=1&autoplay=1&loop=1&playlist=${videoId}`
-            : `${src}?mute=1&autoplay=1&loop=1&playlist=${videoId}`;
-        } else if (src.includes('vimeo')) {
-          src = src.includes('?')
-            ? `${src}&autoplay=true&loop=true&muted=true`
-            : `${src}?autoplay=true&loop=true&muted=true`;
+        if (src.includes("youtube")) {
+            let videoId = src.split("/").pop().split("?")[0];
+            src = src.includes("?")
+                ? `${src}&mute=1&autoplay=1&loop=1&playlist=${videoId}`
+                : `${src}?mute=1&autoplay=1&loop=1&playlist=${videoId}`;
+        } else if (src.includes("vimeo")) {
+            src = src.includes("?")
+                ? `${src}&autoplay=true&loop=true&muted=true`
+                : `${src}?autoplay=true&loop=true&muted=true`;
         }
 
         iframe.src = src;
 
         // Ensure the iframe has the allow-scripts permission
-        let sandbox = iframe.getAttribute('sandbox') || '';
-        if (!sandbox.includes('allow-scripts allow-same-origin allow-presentation')) {
-          sandbox += 'allow-scripts allow-same-origin allow-presentation';
+        let sandbox = iframe.getAttribute("sandbox") || "";
+        if (
+            !sandbox.includes(
+                "allow-scripts allow-same-origin allow-presentation",
+            )
+        ) {
+            sandbox += "allow-scripts allow-same-origin allow-presentation";
         }
-        iframe.setAttribute('sandbox', sandbox.trim());
+        iframe.setAttribute("sandbox", sandbox.trim());
 
         return iframe.outerHTML;
-      }
+    }
 
-      return iframeCode;
-    });
+    return iframeCode;
+});
 const overlayComputed = computed(() => {
-    if(styles.textAlignment == 'left'){
+    if (styles.textAlignment == "left") {
         return {
             backgroundImage: `linear-gradient(90deg, rgba(0,0,0,calc(${props.layout_settings[0].options["image"].opacity}/100)) 0%, rgba(0,0,0,0) 69.03%)`,
         };
-    }
-    else if(styles.textAlignment == 'center'){
+    } else if (styles.textAlignment == "center") {
         return {
             backgroundColor: `rgba(0,0,0,calc(${props.layout_settings[0].options["image"].opacity}/100))`,
         };
-    }
-    else if(styles.textAlignment == 'right'){
+    } else if (styles.textAlignment == "right") {
         return {
             backgroundImage: `linear-gradient(270deg, rgba(0,0,0,calc(${props.layout_settings[0].options["image"].opacity}/100)) 0%, rgba(0,0,0,0) 69.03%)`,
         };
-    }
-    else {
-        return{
+    } else {
+        return {
             backgroundImage: `linear-gradient(90deg, rgba(0,0,0,calc(${props.layout_settings[0].options["image"].opacity}/100)) 0%, rgba(0,0,0,0) 69.03%)`,
-
-        }
-    };
+        };
+    }
 });
-
 </script>
 
 <template>
     <component :is="'style'">
-        #userBlockLayout-{{ index }}{ 
-            --headingFontSize:{{ styles.headingFontSize }};
-             --descriptionFontSize:{{ styles.descriptionFontSize }};
-         } 
-         {{ props.style_settings[2]?props.style_settings[2].value:'' }}
+        #userBlockLayout-{{ index }}{ --headingFontSize:{{
+            styles.headingFontSize
+        }}; --descriptionFontSize:{{ styles.descriptionFontSize }}; }
+        {{ props.style_settings[2] ? props.style_settings[2].value : "" }}
     </component>
-    
+
     <div
         aria-labelledby="hero-section"
         class="mx-auto relative hero-section scroll-mt-12"
         :alignment="styles.textAlignment"
     >
-        
         <div class="relative overflow-hidden">
-            <div class="absolute inset-0 ">
+            <div class="absolute inset-0">
                 <template v-if="props.layout_settings[0].value == 'video'">
                     <div
                         v-if="props.layout_settings[0].options['video'].value"
                         v-html="autoplayVideo"
                         class="aspect-[16/9] max-xl:h-full object-cover object-center hero-video-wrapper"
                     ></div>
-                    
+
                     <img
-                    v-else
+                        v-else
                         src="/images/static/hero_bg.jpg"
                         alt="tripcart static hero banner image"
                         class="object-cover w-full h-full mx-auto hero-image-wrapper"
                     />
-                  
-                    
                 </template>
                 <template v-else-if="props.layout_settings[0].value == 'image'">
                     <img
@@ -179,10 +174,11 @@ const overlayComputed = computed(() => {
                                 .alt_text
                         "
                         v-if="props.layout_settings[0].options['image'].value"
-                        class="object-cover  w-full h-full mx-auto hero-image-wrapper"
+                        class="object-cover w-full h-full mx-auto hero-image-wrapper"
                     />
-                  
-                    <img  v-else
+
+                    <img
+                        v-else
                         src="/images/static/hero_bg.jpg"
                         alt="tripcart static hero banner image"
                         class="object-cover w-full h-full mx-auto hero-image-wrapper"
@@ -197,37 +193,64 @@ const overlayComputed = computed(() => {
             :class="'relative bg-[linear-gradient(90deg,rgba(0,0,0,0.8)_0%,rgba(0,0,0,0)_'+props.layout_settings[0].options['image'].opacity+')]'"
             -->
             <div
-                class="relative bg-overlay "
-                :style="(props.layout_settings[0].value=='image' || props.layout_settings[0].value=='video') ? overlayComputed : '' "
+                class="relative bg-overlay"
+                :style="
+                    props.layout_settings[0].value == 'image' ||
+                    props.layout_settings[0].value == 'video'
+                        ? overlayComputed
+                        : ''
+                "
             >
                 <div
-                    class="relative container-1320 mx-auto pb-[100px] pt-[60px] md:pt-[170px] "
-                    :class="(props.layout_settings[0].value == 'video') ? 'md:pb-[220px]' : 'md:pb-[276px]'"
+                    class="relative container-1320 mx-auto pb-[100px] pt-[60px] md:pt-[170px]"
+                    :class="
+                        props.layout_settings[0].value == 'video'
+                            ? 'md:pb-[220px]'
+                            : 'md:pb-[276px]'
+                    "
                 >
                     <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                     <div class="relative max-w-[634px] hero-alignment" style="">
                         <h2
                             class="text-white text-[clamp(32px,5vw,_var(--headingFontSize))] font-bold md:leading-[1.18] title"
-                            v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value"
+                            v-if="
+                                props.layout_settings &&
+                                props.layout_settings[1] &&
+                                props.layout_settings[1].value
+                            "
                         >
                             {{ props.layout_settings[1].value }}
                         </h2>
                         <p
                             class="text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white description"
-                            v-if="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value"
+                            v-if="
+                                props.layout_settings &&
+                                props.layout_settings[2] &&
+                                props.layout_settings[2].value
+                            "
                         >
-                    
                             {{ props.layout_settings[2].value }}
                         </p>
                         <a
-                            v-if="props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value"
+                            v-if="
+                                props.layout_settings &&
+                                props.layout_settings[3] &&
+                                props.layout_settings[3].value
+                            "
                             class="inline-block px-10 text-tc_sm py-3.5 mt-8 rounded-lg font-semibold bg-[rgb(var(--white-color))] text-[rgb(var(--base-color-80))] hover:text-[rgb(var(--white-color))] hover:bg-[rgb(var(--primary-color-100))] outline-btn"
+                            :target="
+                                props.layout_settings &&
+                                props.layout_settings[4] &&
+                                props.layout_settings[4].value
+                                    ? '_blank'
+                                    : '_self'
+                            "
                             :href="
                                 props.layout_settings &&
                                 props.layout_settings[4] &&
                                 props.layout_settings[4].value
                                     ? props.layout_settings[4].value
-                                    :'javascript:void(0)'
+                                    : 'javascript:void(0);'
                             "
                         >
                             {{ props.layout_settings[3].value }}
@@ -252,9 +275,13 @@ const overlayComputed = computed(() => {
                 >
                     <span class="text-base-50">
                         <NavigationPointerSvg />
-                      
                     </span>
-                    <select id="" class="w-full sass-ui text-tc_sm openInput pl-2 opacity-100" disabled name="">
+                    <select
+                        id=""
+                        class="w-full sass-ui text-tc_sm openInput pl-2 opacity-100"
+                        disabled
+                        name=""
+                    >
                         <option>Destinations</option>
                         <option>Nepal</option>
                         <option>Illam</option>
@@ -264,11 +291,15 @@ const overlayComputed = computed(() => {
                 <div
                     class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-0 md:mr-3 border-base-30 search-item"
                 >
-                <span class="text-base-50">
-                    <HikingSvg />
-                      
+                    <span class="text-base-50">
+                        <HikingSvg />
                     </span>
-                    <select id="" class="w-full text-tc_sm sass-ui openInput pl-2 opacity-100" disabled name="">
+                    <select
+                        id=""
+                        class="w-full text-tc_sm sass-ui openInput pl-2 opacity-100"
+                        disabled
+                        name=""
+                    >
                         <option>Activities</option>
                         <option>Hiking</option>
                         <option>Skiing</option>
@@ -278,10 +309,15 @@ const overlayComputed = computed(() => {
                 <div
                     class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-0 md:mr-3 border-base-30 search-item"
                 >
-                <span class="text-base-50">
-                    <BankNoteSvg />
+                    <span class="text-base-50">
+                        <BankNoteSvg />
                     </span>
-                    <select id="" class="w-full text-tc_sm sass-ui openInput pl-2 opacity-100" disabled name="">
+                    <select
+                        id=""
+                        class="w-full text-tc_sm sass-ui openInput pl-2 opacity-100"
+                        disabled
+                        name=""
+                    >
                         <option>Budget</option>
                         <option>Hiking</option>
                         <option>Skiing</option>
@@ -291,12 +327,13 @@ const overlayComputed = computed(() => {
                 <div
                     class="flex items-center flex-1 md:border-r border-b md:border-b-0 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-0 md:mr-3 border-base-30 search-item"
                 >
-                <span class="text-base-50">
-                      <ClockSvg />
+                    <span class="text-base-50">
+                        <ClockSvg />
                     </span>
                     <select
                         id=""
-                        class="w-full text-tc_sm sass-ui outline-none border-0 openInput pl-2 opacity-100" disabled
+                        class="w-full text-tc_sm sass-ui outline-none border-0 openInput pl-2 opacity-100"
+                        disabled
                         name=""
                     >
                         <option>Duration</option>
@@ -305,17 +342,17 @@ const overlayComputed = computed(() => {
                         <option>Ride</option>
                     </select>
                 </div>
-              
+
                 <div
                     class="flex items-center flex-1 pb-3 mb-3 md:pb-0 md:mb-0 md:pr-0 md:mr-3"
                 >
-                <span class="text-base-50">
-                    <CalendarCheckSvg />
-                      
+                    <span class="text-base-50">
+                        <CalendarCheckSvg />
                     </span>
                     <select
                         id=""
-                        class="w-full text-tc_sm sass-ui outline-none border-0 openInput pl-2 opacity-100" disabled
+                        class="w-full text-tc_sm sass-ui outline-none border-0 openInput pl-2 opacity-100"
+                        disabled
                         name=""
                     >
                         <option>Date</option>
@@ -329,7 +366,6 @@ const overlayComputed = computed(() => {
                         class="flex justify-center items-center transition duration-300 ease-in-out text-white p-[17px] w-full md:w-auto rounded-lg bg-gradient-custom"
                     >
                         <SearchSvg />
-                        
                     </button>
                 </div>
             </div>
@@ -337,29 +373,41 @@ const overlayComputed = computed(() => {
     </div>
 </template>
 <style>
-    .hero-section iframe{
-    width:100%; height:100%;
+.hero-section iframe {
+    width: 100%;
+    height: 100%;
     display: flex;
     border: 0;
     margin: 0;
-    
- } 
+}
 
-    .hero-alignment[alignment="left"] .hero-alignment{ text-align:left; }
-    .hero-section[alignment="center"] .hero-alignment {
-    margin:0 auto; text-align:center; } 
-    .hero-section[alignment="right"] .hero-alignment { margin-left:auto;
-    text-align:right; }
-    .bg-gradient-custom {
+.hero-alignment[alignment="left"] .hero-alignment {
+    text-align: left;
+}
+.hero-section[alignment="center"] .hero-alignment {
+    margin: 0 auto;
+    text-align: center;
+}
+.hero-section[alignment="right"] .hero-alignment {
+    margin-left: auto;
+    text-align: right;
+}
+.bg-gradient-custom {
     background: linear-gradient(rgba(0, 0, 0, 0), rgb(var(--primary-color-100))),
-        linear-gradient(rgb(var(--primary-color-100)),
-            rgb(var(--primary-color-100)));
+        linear-gradient(
+            rgb(var(--primary-color-100)),
+            rgb(var(--primary-color-100))
+        );
 }
 
 .bg-gradient-custom:hover {
-    background: linear-gradient(rgba(0, 0, 0, 0.2),
-            rgb(var(--primary-color-100))),
-        linear-gradient(rgb(var(--primary-color-100)),
-            rgb(var(--primary-color-100)));
+    background: linear-gradient(
+            rgba(0, 0, 0, 0.2),
+            rgb(var(--primary-color-100))
+        ),
+        linear-gradient(
+            rgb(var(--primary-color-100)),
+            rgb(var(--primary-color-100))
+        );
 }
 </style>

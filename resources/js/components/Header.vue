@@ -10,11 +10,11 @@ import AuthorWebsite from '@/components/AuthorWebsite.vue';
 
 <template>
     <header
-        class="bg-extraPrimary-100 px-8 py-4 flex sticky top-0 items-center justify-between   z-[9999]"
+        class="bg-extraPrimary-100 px-8 py-2 flex sticky top-0 items-center justify-between   z-[9999]"
     >
     <SiteBranding
             :location="{ name: 'dashboard' }"
-            class="max-w-[200px] "
+            class="max-w-[130px] "
             white
         />
         <div class="flex items-center gap-6">

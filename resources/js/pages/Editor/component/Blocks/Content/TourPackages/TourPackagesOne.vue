@@ -199,7 +199,7 @@ onMounted(() => {
 });
 
 const getTripsData = async () => {
-    try{
+    try {
         const response = await getTrip({
             layout_settings: props.layout_settings,
         });
@@ -208,7 +208,7 @@ const getTripsData = async () => {
         tripsData.value.forEach((trip) => {
             trip.showMoreDestination = false;
         });
-    }catch (error) {
+    } catch (error) {
         console.warn(error.message);
     }
 };
@@ -219,28 +219,38 @@ function showMoreDestinations(index) {
 </script>
 <template>
     <component :is="'style'">
-        #userBlockLayout-{{index}} { --sectionBackgroundColor:
+        #userBlockLayout-{{ index }} { --sectionBackgroundColor:
         {{ styles.sectionBackgroundColor }}; --batchBackgroundColor:{{
             styles.batchBackgroundColor
         }}; }
-        {{ props.style_settings[3]?props.style_settings[3].value:'' }}
+        {{ props.style_settings[3] ? props.style_settings[3].value : "" }}
     </component>
     <div class="m-[var(--section-spacing)] relative tour-package-section">
         <div class="container-1320 mx-auto">
-                    <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
-                        {{ props.layout_settings[0].value }}
-                    </h2>
-                    <p
-                        class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
-                        v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value"
-                    >
-                        {{ props.layout_settings[1].value }}
-                    </p>
-
-                </div>
+            <h2
+                class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
+                v-if="
+                    props.layout_settings &&
+                    props.layout_settings[0] &&
+                    props.layout_settings[0].value
+                "
+            >
+                {{ props.layout_settings[0].value }}
+            </h2>
+            <p
+                class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+                v-if="
+                    props.layout_settings &&
+                    props.layout_settings[1] &&
+                    props.layout_settings[1].value
+                "
+            >
+                {{ props.layout_settings[1].value }}
+            </p>
+        </div>
         <!-- grid sm:grid-cols-2 lg:grid-cols-3 -->
         <div
-            class="container-1320 mx-auto  flex flex-wrap justify-center gap-5 sm:gap-[22px] mt-8 sm:mt-14"
+            class="container-1320 mx-auto flex flex-wrap justify-center gap-5 sm:gap-[22px] mt-8 sm:mt-14"
         >
             <template v-if="showDummyData">
                 <div
@@ -253,14 +263,13 @@ function showMoreDestinations(index) {
                     class="sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full"
                 >
                     <figure>
-                        <img  
+                        <img
                             src="/images/blocks/blog/blog-2.jpg"
                             alt="tour fallback image"
-                            class="rounded-t-2xl aspect-[4/3] "
-                                   
+                            class="rounded-t-2xl aspect-[4/3]"
                         />
                         <div
-                            class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2    before:-top-0.5 before:right-[5px]  before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-[5px]  after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:border-[var(--batchBackgroundColor)] before:border-[var(--batchBackgroundColor)] after:[filter:brightness(0.8)] before:[filter:brightness(0.8)] tour-badge"
+                            class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-[5px] after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:border-[var(--batchBackgroundColor)] before:border-[var(--batchBackgroundColor)] after:[filter:brightness(0.8)] before:[filter:brightness(0.8)] tour-badge"
                         >
                             <span
                                 class="bg-[var(--batchBackgroundColor)] text-center absolute text-[12px] font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-[10px] py-[6px]"
@@ -271,14 +280,24 @@ function showMoreDestinations(index) {
                     <div
                         class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
                     >
-                        <div class="text-tc_sm inline-flex items-center dest-list">
-                            <a class="hover:text-[rgb(var(--primary-color-100))]" href=""
+                        <div
+                            class="text-tc_sm inline-flex items-center dest-list"
+                        >
+                            <a
+                                class="hover:text-[rgb(var(--primary-color-100))]"
+                                href="javascript:void(0);"
                                 >Solukhumbu</a
                             >,
-                            <a class="hover:text-[rgb(var(--primary-color-100))]" href="">Nepal</a>
+                            <a
+                                class="hover:text-[rgb(var(--primary-color-100))]"
+                                href="javascript:void(0);"
+                                >Nepal</a
+                            >
                         </div>
                         <h3 class="text-3xl mt-2 tour-title">
-                            <a class="hover:text-[rgb(var(--primary-color-100))]" href=""
+                            <a
+                                class="hover:text-[rgb(var(--primary-color-100))]"
+                                href="javascript:void(0);"
                                 >Everest Base Camp Trek Without Lukla Flight</a
                             >
                         </h3>
@@ -381,14 +400,21 @@ function showMoreDestinations(index) {
                             </ul>
                         </div>
                         <div class="border-t border-base-30 my-6"></div>
-                        <div class="flex items-center flex-wrap justify-between gap-4">
+                        <div
+                            class="flex items-center flex-wrap justify-between gap-4"
+                        >
                             <span class="inline-flex items-start gap-2">
-                                <del class="text-alert-red text-text-tc_sm crossed-price">$499</del>
-                                <strong class="text-tc_4xl selling-price">$339</strong>
+                                <del
+                                    class="text-alert-red text-text-tc_sm crossed-price"
+                                    >$499</del
+                                >
+                                <strong class="text-tc_4xl selling-price"
+                                    >$339</strong
+                                >
                             </span>
                             <a
                                 class="group text-tc_sm relative overflow-hidden rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] font-medium transition-all hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
-                                href=""
+                                href="javascript:void(0);"
                                 >View Details</a
                             >
                         </div>
@@ -396,21 +422,26 @@ function showMoreDestinations(index) {
                 </div>
             </template>
             <template v-else>
-                <div v-for="(trip, index) in tripsData" :key="index"  class="sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full">
+                <div
+                    v-for="(trip, index) in tripsData"
+                    :key="index"
+                    class="sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full"
+                >
                     <figure class="relative tour-thumbnail">
                         <img
                             :src="trip.default_image"
-                            class="rounded-t-2xl aspect-[4/3]  object-cover"
+                            class="rounded-t-2xl aspect-[4/3] object-cover"
                             alt=""
                             v-if="trip.default_image"
                         />
-                        <img  v-else
+                        <img
+                            v-else
                             src="/images/blocks/blog/blog-2.jpg"
                             alt="tour fallback image"
-                            class="rounded-t-2xl aspect-[4/3] "
+                            class="rounded-t-2xl aspect-[4/3]"
                         />
                         <div
-                            class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2    before:-top-0.5 before:right-[5px]  before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-[5px]  after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:border-[var(--batchBackgroundColor)] before:border-[var(--batchBackgroundColor)] after:[filter:brightness(0.8)] before:[filter:brightness(0.8)] tour-badge"
+                            class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-[5px] after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:border-[var(--batchBackgroundColor)] before:border-[var(--batchBackgroundColor)] after:[filter:brightness(0.8)] before:[filter:brightness(0.8)] tour-badge"
                             v-if="
                                 trip.default_price &&
                                 trip.default_price.crossed_price &&
@@ -421,13 +452,10 @@ function showMoreDestinations(index) {
                                 class="bg-[var(--batchBackgroundColor)] text-center absolute text-[12px] font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-[10px] py-[6px]"
                                 >{{
                                     Math.ceil(
-                                        ((trip.default_price
-                                            .crossed_price -
-                                            trip.default_price
-                                                .selling_price) *
+                                        ((trip.default_price.crossed_price -
+                                            trip.default_price.selling_price) *
                                             100) /
-                                            trip.default_price
-                                                .crossed_price,
+                                            trip.default_price.crossed_price,
                                     )
                                 }}% Off</span
                             >
@@ -437,14 +465,11 @@ function showMoreDestinations(index) {
                         class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
                     >
                         <div
-                        class=" inline-flex text-tc_sm items-center flex-wrap dest-list"
+                            class="inline-flex text-tc_sm items-center flex-wrap dest-list"
                         >
-                            <!-- <a class="hover:text-[rgb(var(--primary-color-100))]" href="" v-for="(destination,destinationindex) in trip.destinations" :key="destinationindex">{{destinationindex===0?'':','}} {{ destination }}</a>
-                                    <a href="">add rest of destinations here</a> -->
-
                             <a
                                 class="hover:text-[rgb(var(--primary-color-100))]"
-                                href=""
+                                href="javascript:void(0);"
                                 v-for="(
                                     destination, destinationindex
                                 ) in trip.destinations.slice(0, 3)"
@@ -452,20 +477,13 @@ function showMoreDestinations(index) {
                                 >{{ destinationindex === 0 ? "" : "," }}
                                 {{ destination }}</a
                             >
-                            <button
-                                v-if="trip.destinations.length > 3"
-                                class="text-[rgb(var(--primary-color-100))] ml-1 hover:text-[rgb(var(--primary-color-90))] font-normal"
-                                @click="showMoreDestinations(index)"
-                            >
-                                +{{ trip.destinations.slice(3).length }} more
-                            </button>
                             <transition
-                            enter-active-class="transition-opacity duration-500 "
-                                    enter-from-class="opacity-0"
-                                    enter-to-class="opacity-100"
-                                    leave-active-class="transition-opacity duration-100"
-                                    leave-from-class="opacity-100"
-                                    leave-to-class="opacity-0 "
+                                enter-active-class="transition-opacity duration-500 "
+                                enter-from-class="opacity-0"
+                                enter-to-class="opacity-100"
+                                leave-active-class="transition-opacity duration-100"
+                                leave-from-class="opacity-100"
+                                leave-to-class="opacity-0 "
                             >
                                 <span
                                     v-if="
@@ -474,7 +492,7 @@ function showMoreDestinations(index) {
                                     "
                                 >
                                     <a
-                                        href=""
+                                        href="javascript:void(0);"
                                         v-for="(
                                             destination, destinationindex
                                         ) in trip.destinations.slice(3)"
@@ -485,11 +503,24 @@ function showMoreDestinations(index) {
                                     >
                                 </span>
                             </transition>
+                            <button
+                                v-if="trip.destinations.length > 3"
+                                class="text-[rgb(var(--primary-color-100))] ml-1 hover:text-[rgb(var(--primary-color-90))] font-normal"
+                                @click="showMoreDestinations(index)"
+                            >
+                                <span v-if="!trip.showMoreDestination">
+                                    +{{ trip.destinations.slice(3).length }}
+                                    more
+                                </span>
+                                <span v-else> show less </span>
+                            </button>
                         </div>
                         <h3 class="text-tc_lg mt-2 tour-title">
-                            <a class="hover:text-[rgb(var(--primary-color-100))]" href="">{{
-                                trip.name
-                            }}</a>
+                            <a
+                                class="hover:text-[rgb(var(--primary-color-100))]"
+                                href="javascript:void(0);"
+                                >{{ trip.name }}</a
+                            >
                         </h3>
                         <div class="mt-6">
                             <ul
@@ -604,24 +635,30 @@ function showMoreDestinations(index) {
                             </ul>
                         </div>
                         <div class="border-t border-base-30 my-6"></div>
-                        <div class="flex items-center flex-wrap justify-between gap-4">
+                        <div
+                            class="flex items-center flex-wrap justify-between gap-4"
+                        >
                             <span
                                 class="inline-flex items-start flex-wrap gap-2 flex-1"
                             >
                                 <del
                                     class="text-tc_sm text-alert-red crossed-price"
                                     v-if="trip.default_price !== null"
-                                    >{{ currency }}{{ trip.default_price.crossed_price }}</del
+                                    >{{ currency
+                                    }}{{
+                                        trip.default_price.crossed_price
+                                    }}</del
                                 >
                                 <strong
                                     class="text-tc_4xl selling-price"
                                     v-if="trip.default_price !== null"
-                                    >{{ currency }}{{trip.default_price.selling_price}}
+                                    >{{ currency
+                                    }}{{ trip.default_price.selling_price }}
                                 </strong>
                             </span>
                             <a
                                 class="group relative text-tc_sm overflow-hidden md:whitespace-nowrap rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] font-medium transition-all hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
-                                href=""
+                                href="javascript:void(0);"
                                 >View Details</a
                             >
                         </div>
@@ -631,22 +668,33 @@ function showMoreDestinations(index) {
         </div>
         <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
             <a
-                v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
+                v-if="
+                    props.layout_settings &&
+                    props.layout_settings[4] &&
+                    props.layout_settings[4].value
+                "
                 class="inline-block text-tc_sm group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
                 :class="
                     props.style_settings &&
                     props.style_settings[0] &&
                     props.style_settings[0].value &&
                     props.style_settings[0].value == 'filled'
-                            ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
-                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
-                    "
+                        ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
+                        : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
+                "
+                :target="
+                    props.layout_settings &&
+                    props.layout_settings[5] &&
+                    props.layout_settings[5].value
+                        ? '_blank'
+                        : '_self'
+                "
                 :href="
                     props.layout_settings &&
                     props.layout_settings[5] &&
                     props.layout_settings[5].value
                         ? props.layout_settings[5].value
-                        :'javascript:void(0)'
+                        : 'javascript:void(0);'
                 "
             >
                 {{ props.layout_settings[4].value }}

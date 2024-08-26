@@ -35,26 +35,6 @@ class AgencyController extends Controller
 {
     public function store(AgencyStoreRequest $request): JsonResponse
     {
-        //        $category = TravelCategory::where('slug', $request->category)->first();
-        //
-        //        if (!$category) {
-        //            return ApiResponse::error([], 'Category not found');
-        //        }
-
-        //        $domain = Str::slug($request->title);
-        //        $domainConfigured = true;
-        //        $loopCount = 1;
-
-        //        while ($domainConfigured) {
-        //            $domainCount = Agency::where('domain', $domain)->count();
-        //            if ($domainCount === 0) {
-        //                $domainConfigured = false;
-        //            } else {
-        //                $domain .= '-' . $loopCount;
-        //                $loopCount++;
-        //            }
-        //        }
-
         $authUser = auth()->user();
         try {
             DB::beginTransaction();
@@ -67,11 +47,12 @@ class AgencyController extends Controller
             $agency->title = $request->name;
             $agency->domain = $request->subdomain;
             $agency->currency = '$';
+            $agency->site_password = Str::random(6);
             $agency->save();
 
             // add agencyId to user
             $authUser->agency_id = $agency->id;
-            $authUser->save();            
+            $authUser->save();
 
             // Adding default price categories
             if ($authUser->user_type === UserType::TRAVELADMIN->value) {
@@ -143,8 +124,11 @@ class AgencyController extends Controller
         $agency->state = $request->state;
         $agency->zipcode = $request->zipCode;
         $agency->country_id = $request->country;
+        $agency->phone_code = $request->phone_code;
+        $agency->phone_number = $request->phone_number;
         $agency->is_configured = true;
         $agency->save();
+
         /**
          * Save User's timezone
          */
@@ -153,6 +137,7 @@ class AgencyController extends Controller
             $user->timezone_id = $request->timezone_id;
             $user->save();
         }
+
         $authUser = auth()->user();
         if ($agency) {
             InitialResourceCreatorService::initialResourceCreate($authUser, $agency);
@@ -293,7 +278,7 @@ class AgencyController extends Controller
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
-    }    
+    }
 
     function checkConnection(Request $request)
     {

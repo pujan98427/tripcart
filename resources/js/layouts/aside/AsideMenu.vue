@@ -257,7 +257,7 @@ onBeforeMount(() => {
         class="d-menu min-w-[282px] w-[282px] bg-[#EEF4F9] fixed top-0 z-[9998]"
     >
         <div class="h-screen overflow-y-auto small-scroll">
-            <ul class="py-28 pb-10 d-menu-list text-sm mx-4 space-y-[2px]">
+            <ul class="py-24 pb-10 d-menu-list text-sm mx-4 space-y-[2px]">
                 <template v-for="(item, index) in menuItems" :key="index">
                     <!-- DIVIDER -->
                     <li v-if="item.type === 'DIVIDER'" class="menu-separator">
