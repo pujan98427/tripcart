@@ -26,6 +26,12 @@ class BookingService extends SetterService
         $verification->startProcess();
 
         [$generatedSubtotal, $generatedDiscount] = $verification->get();
+        \Log::info('BookingService:verifyDetails', [
+            'total' => $total,
+            'discount' => $discount,
+            'generatedSubtotal' => $generatedSubtotal,
+            'generatedDiscount' => $generatedDiscount,
+        ]);
         if ((int)$discount !== $generatedDiscount) {
             return false;
         }

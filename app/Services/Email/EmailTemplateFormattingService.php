@@ -56,8 +56,11 @@ class EmailTemplateFormattingService
             '{customer_first_name}' => $clientName['first_name'],
             '{customer_full_name}' => $clientName['full_name'],
             '{customer_last_name}' => $clientName['last_name'],
-            '{booking_details}' => Blade::render(
+            '{booking_details}' =>$sequenceEntryInstance->sequenceEmail->type=='admin'?Blade::render(
                 'mail.booking_details',
+                compact('booking','currency','extraServiceSum','trip','paymentProcessor','endsOn')
+            ):Blade::render(
+                'mail.booking_details_customer',
                 compact('booking','currency','extraServiceSum','trip','paymentProcessor','endsOn')
             ),
             '{tour_booked_date}' => $booking->created_at->format('j M, Y (D)'),
@@ -136,7 +139,7 @@ class EmailTemplateFormattingService
             $sender_information = [
                 'user_name' => 'Tripcart',
                 'to_email' => $user?->email,
-                'from_email' => 'notifications@tripcart.site',
+                'from_email' => 'support@tripcart.com',
                 'sender_address'=>'notifications@tripcart.site',
             ];
             $headerImage = 'https://app.tripcart.com/images/tripCartLogoPng.png';
@@ -164,8 +167,10 @@ class EmailTemplateFormattingService
         ];
         $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
         if ($userIntegration) {
-            $sender_information['from_email'] = $userIntegration->sender_email;
-            $sender_information['user_name'] = $userIntegration->sender_name;
+            if ($entry->sequenceEmail->type!=='admin') {
+                $sender_information['from_email'] = $userIntegration->sender_email;
+                $sender_information['user_name'] = $userIntegration->sender_name;
+            }
             if ($userIntegration && $userIntegration->integration_type == 'other') {
                 $smtpConfig = $user->smtp;
                 $sender_information['sender_address'] = $userIntegration->sender_email;
