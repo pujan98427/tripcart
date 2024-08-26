@@ -204,7 +204,6 @@ const fetchSeo = async (): void => {
 };
 
 const removeImageFromGallery = async (id): void => {
-    console.log(originalImageId.value, id, selectedImage.value);
     if (originalImageId.value && originalImageId.value == id) {
         try {
             const response = await deletePostCategoryImage({
