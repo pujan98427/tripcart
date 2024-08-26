@@ -285,7 +285,7 @@ function toggleSeoModal() {
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
     destinationSeo.value = false;
-    seoSocialType = null;
+    seoSocialType.value = null;
 }
 
 function toggleSeoImageDialog(socialType) {
@@ -298,8 +298,8 @@ const removeSeoSelectedImage = (socialType) => {
 
 function selectThisImage(image: Image, socialType = null) {
     seoSocialType.value = socialType;
-    if (seoSocialType) {
-        seoSelectedImage.value[socialType] = image;
+    if (seoSocialType.value) {
+        seoSelectedImage.value[seoSocialType.value] = image;
     } else {
         selectedImage.value = image;
         galleryFormData.value = <Image>{};
