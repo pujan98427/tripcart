@@ -130,6 +130,7 @@ class EmailTemplateFormattingService
             'body' => $finalModifiedBody,
         ];
         $headerText = null;
+        $redirectionLink = 'https://tripcart.com';
         $user_name = $user?->first_name . ' ' . $user?->last_name;
         if ($entry->sequenceEmail->type=='admin') {
             $sender_information = [
@@ -151,6 +152,7 @@ class EmailTemplateFormattingService
             if ($headerImage===null) {
                 $agency = Agency::where('user_id', $user->id)->first();
                 $headerText = $agency->title;
+                $redirectionLink = domainToFullURL($agency->custom_domain ?? $agency->sub_domain);
             }
             $footerNote = $emailSequenceGlobal?$emailSequenceGlobal['footer_note']:null;
         }
@@ -158,6 +160,7 @@ class EmailTemplateFormattingService
             'header_image' => $headerImage,
             'footer_note' => $footerNote,
             'header_text' => $headerText,
+            'redirection_link' => $redirectionLink,
         ];
         $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
         if ($userIntegration) {
