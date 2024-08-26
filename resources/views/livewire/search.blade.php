@@ -851,17 +851,13 @@
                                                 @if ($trip->galleries->count() > 1)
                                                 <!--Carousel controls - prev item-->
                                                 <button
-                                                    class="absolute outline-none bottom-0 btn-prev opacity-0 -translate-x-14 group-hover:opacity-100 group-hover:translate-x-0  left-0 top-0 z-[1] flex w-[15%] text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:outline-none focus:no-underline focus:outline-none motion-reduce:transition-none"
+                                                    class="absolute outline-none bottom-0 btn-prev opacity-0 -translate-x-14 group-hover:opacity-100 group-hover:translate-x-0  left-0 top-0 z-[1] flex w-[15%] text-[rgb(var(--base-color-100))] hover:text-[rgb(var(--primary-color-100))] !bg-transparent items-center justify-center border-0 bg-none p-0 text-center transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:outline-none focus:no-underline focus:outline-none motion-reduce:transition-none"
                                                     type="button"
                                                     data-te-target="#carouselExampleCaptions{{ $trip->id }}"
                                                     data-te-slide="prev">
-                                                    <span class="inline-block h-8 w-8">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                            viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                                            class="h-6 w-6">
-                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                d="M15.75 19.5L8.25 12l7.5-7.5" />
-                                                        </svg>
+                                                    <span class="flex items-center justify-center   h-[40px] w-[40px] backdrop-blur-md  bg-white/90  rounded-full -rotate-90">
+                                                       
+                                                        <x-svgs.ChevronDownSvg />
                                                     </span>
                                                     <span
                                                         class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">
@@ -870,17 +866,12 @@
                                                 </button>
                                                 <!--Carousel controls - next item-->
                                                 <button
-                                                    class="absolute outline-none bottom-0 btn-next opacity-0 translate-x-14 group-hover:opacity-100 group-hover:translate-x-0 right-0 text-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center !bg-transparent transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:opacity-90 hover:outline-none focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
+                                                    class="absolute outline-none bottom-0 btn-next opacity-0 translate-x-14 group-hover:opacity-100 group-hover:translate-x-0 right-0 text-[rgb(var(--base-color-100)] hover:text-[rgb(var(--primary-color-100))] top-0 z-[1] flex w-[15%] items-center justify-center border-0 bg-none p-0 text-center !bg-transparent transition-all duration-300 ease-[cubic-bezier(0.25,0.1,0.25,1.0)] hover:no-underline hover:opacity-90 hover:outline-none focus:no-underline focus:opacity-90 focus:outline-none motion-reduce:transition-none"
                                                     type="button"
                                                     data-te-target="#carouselExampleCaptions{{ $trip->id }}"
                                                     data-te-slide="next">
-                                                    <span class="inline-block h-8 w-8">
-                                                        <svg xmlns="http://www.w3.org/2000/svg" fill="none"
-                                                            viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor"
-                                                            class="h-6 w-6">
-                                                            <path stroke-linecap="round" stroke-linejoin="round"
-                                                                d="M8.25 4.5l7.5 7.5-7.5 7.5" />
-                                                        </svg>
+                                                    <span class="flex items-center justify-center   h-[40px] w-[40px] backdrop-blur-md  bg-white/90  rounded-full rotate-90">
+                                                        <x-svgs.ChevronDownSvg />
                                                     </span>
                                                     <span
                                                         class="!absolute !-m-px !h-px !w-px !overflow-hidden !whitespace-nowrap !border-0 !p-0 ![clip:rect(0,0,0,0)]">
