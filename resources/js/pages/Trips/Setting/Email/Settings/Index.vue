@@ -165,20 +165,8 @@ const testConnection = async () => {
                 <ValidationError />
             </div>
         </div>
-        <div class="border-t border-base-30 my-6"></div>
-        <transition
-            enter-active-class="transition ease-out duration-100"
-            enter-from-class="transform opacity-0 scale-95"
-            enter-to-class="transform opacity-100 scale-100"
-            leave-active-class="transition ease-in duration-75"
-            leave-from-class="transform opacity-100 scale-100"
-            leave-to-class="transform opacity-0 scale-95"
-            v-if="currentSetting"
-        >
-            <component :is="currentSetting" @getIntegrationData="getIntegrationData" :errors="integrationValidationErrors"/>
-        </transition>
 
-        <div class="border-t border-base-30 my-6" v-if="selectedIntegration.identifier !== 'custom'" ></div>
+        <div class="border-t border-base-30 my-6"></div>
         <div class="space-y-6">
             <h3 class="text-xl">Sender Details</h3>
             <div class="flex flex-col tablet-md:flex-row gap-4">
@@ -210,7 +198,7 @@ const testConnection = async () => {
                         class="text-sm font-semibold text-base-100"
                         for="email_address"
                     >
-                        From Email
+                        {{ selectedIntegration.identifier == 'custom'?'Reply To':'From Email'  }}
                         <span class="text-alert-red">*</span>
                     </label>
                 </div>
@@ -228,7 +216,19 @@ const testConnection = async () => {
                 </div>
             </div>
 
-            <div class="border-t border-base-30 my-8"></div>
+            <div class="border-t border-base-30 my-6"></div>
+            <transition
+                enter-active-class="transition ease-out duration-100"
+                enter-from-class="transform opacity-0 scale-95"
+                enter-to-class="transform opacity-100 scale-100"
+                leave-active-class="transition ease-in duration-75"
+                leave-from-class="transform opacity-100 scale-100"
+                leave-to-class="transform opacity-0 scale-95"
+                v-if="currentSetting"
+            >
+                <component :is="currentSetting" @getIntegrationData="getIntegrationData" :errors="integrationValidationErrors"/>
+            </transition>
+            <div class="border-t border-base-30 my-6" v-if="selectedIntegration.identifier !== 'custom'" ></div>
             <div class="flex gap-4">
                 <ButtonOutline class="admin py-2.5 px-6 text-sm" v-if="emailSettings && selectedIntegration.identifier=='other'" @click="testConnection">
                     <span class="inline-block mr-1"  v-if="testingConnection"><SpinnerSvg1 /></span> Test Connection
