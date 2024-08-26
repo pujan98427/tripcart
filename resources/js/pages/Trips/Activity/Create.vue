@@ -220,7 +220,6 @@ const removeSelectedImageActivity = (id): void => {
 
 function selectThisImage(image, socialType = null) {
     seoSocialType.value = socialType;
-    console.log(socialType);
     if (socialType) {
         seoSelectedImage.value[socialType] = image;
     } else {
