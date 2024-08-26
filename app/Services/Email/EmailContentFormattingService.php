@@ -125,10 +125,12 @@ class EmailContentFormattingService
         ];
 
         static::$email_header_footer_setting = [
-            'header_image' => null,
-            'header_text'  => $agency->title,
-            'footer_note'  => null,
+            'header_image'     => null,
+            'header_text'      => $agency->title,
+            'footer_note'      => null,
+            'redirection_link' => domainToFullURL($agency->custom_domain ?? $agency->sub_domain),
         ];
+
 
         $basic_info = [
             'subject' => self::formatEmailSubject($mailSettings, $mailData['name']),
@@ -152,9 +154,10 @@ class EmailContentFormattingService
         $footerNote  = $globalEmailSequence ? $globalEmailSequence['footer_note'] : $agency->title;
 
         static::$email_header_footer_setting = [
-            'header_image' => $headerImage,
-            'header_text'  => $agency->title,
-            'footer_note'  => $footerNote,
+            'header_image'     => $headerImage,
+            'header_text'      => $agency->title,
+            'footer_note'      => $footerNote,
+            'redirection_link' => domainToFullURL($agency->custom_domain ?? $agency->sub_domain),
         ];
 
         $user            = $agency->user;

@@ -109,7 +109,7 @@
             .mt-4 {
                 margin-top: 16px;
             }
-           
+
             .text-base{
                 font-size:16px;
             }
@@ -386,7 +386,7 @@
                         <header class="mt-10 mb-6 max-w-[526px] mx-auto max-h-[150px] overflow-hidden">
                             <h1 class="text-center">
                                 <a
-                                    href=""
+                                    href="{{ secureURL($email_header_footer_setting['redirection_link'] ?? '') }}"
                                     target="_blank"
                                     rel="noopener noreferrer nofollow"
                                     class="inline-block"
