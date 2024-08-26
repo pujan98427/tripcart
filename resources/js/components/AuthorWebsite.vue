@@ -7,6 +7,7 @@ import LockSvg from "@/svgs/LockSvg.vue";
 import Input from "./Input.vue";
 import CopySvg from "@/svgs/CopySvg.vue";
 import LinkSvg from "@/svgs/LinkSvg.vue";
+import ExternalLinkSvg from "@/svgs/ExternalLinkSvg.vue";
 
 const authStore = useAuthStore();
 const counter = ref<number>(1);
@@ -102,9 +103,9 @@ function copyToClipboard() {
                     <a
                         :href="authStore.user?.agency_domain"
                         target="_blank"
-                        class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center text-primary-100 gap-3 font-semibold text-sm bg-primary-20 text-base-50 hover:bg-primary-100 hover:text-white"
+                        class="px-3 cursor-pointer w-full text-left py-2.5 rounded-md flex items-center text-primary-100 gap-2 font-semibold text-sm bg-primary-10 text-base-50 hover:bg-primary-100 hover:text-white"
                     >
-                        <span class=""> <LinkSvg /> </span>
+                        <span class=""> <ExternalLinkSvg /> </span>
                         {{ authStore.user?.agency?.title }}
                     </a>
                     <div

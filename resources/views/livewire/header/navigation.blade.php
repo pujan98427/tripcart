@@ -122,7 +122,7 @@
                                 </span>
                             </a>
                             <ul
-                                class="sub-menu opacity-0  divide-y divide-solid divided-base-30 invisible absolute right-0 z-10 bg-[rgb(var(--white-color))] shadow-8 w-[344px]"
+                                class="sub-menu opacity-0 invisible   divide-y divide-solid divided-base-30 invisible absolute right-0 z-10 bg-[rgb(var(--white-color))] shadow-8 w-[344px]"
                                 role="list"
                                 >
                                 @foreach ($navigation["links"] as $secondLevel)
