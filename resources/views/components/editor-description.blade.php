@@ -12,7 +12,7 @@
                 $decodedContent = json_decode($content);
             }
         @endphp
-        @if ($decodedContent->blocks && count($decodedContent->blocks)> 0)
+        @if ($decodedContent && $decodedContent->blocks && count($decodedContent->blocks)> 0)
             @foreach($decodedContent->blocks as $block)
                 @if($block->type === 'paragraph')
                     <p>{!! $block->data->text !!}</p>

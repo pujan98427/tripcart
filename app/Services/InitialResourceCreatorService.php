@@ -428,50 +428,56 @@ class InitialResourceCreatorService
             ]
         );
         if ($contactForm) {
-            $contactForm->Fields()->createMany([
-                [
-                    'label'       => 'Name',
-                    'slug'        => 'name',
-                    'type'        => 'text',
-                    'placeholder' => 'Enter your name',
-                    'is_required' => true,
-                    'is_active'   => true,
-                ],
-                [
-                    'label'       => 'Email',
-                    'slug'        => 'email',
-                    'type'        => 'email',
-                    'placeholder' => 'Enter your email',
-                    'is_required' => true,
-                    'is_active'   => true,
-                ],
-                [
-                    'label'       => 'Subject',
-                    'slug'        => 'subject',
-                    'type'        => 'text',
-                    'placeholder' => 'Enter your subject',
-                    'is_required' => true,
-                    'is_active'   => true,
-                ],
-                [
-                    'label'       => 'Message',
-                    'slug'        => 'message',
-                    'type'        => 'textarea',
-                    'placeholder' => 'Enter your message',
-                    'is_required' => true,
-                    'is_active'   => true,
-                ],
-            ]);
-            $contactForm->formSettings()->create([
-                "admin_notification_to_address" => $user->email,
-                "admin_notification_subject"    => "Contact Form",
-                "reply_to"                      => $user->email,
-                "from_name"                     => $agency->title,
-                "from_address"                  => config('travel-sass.notification_email'),
-                "email_subject"                 => 'Contact Form',
-                "confirmation_message"          => 'Thank you for submitting your Message. We will contact you soon.',
-                "email_message"                 => '<p>Dear {first_name},</p><p>Thank you for reaching out to us. We have received your message and appreciate your interest. Our team is currently reviewing your request and will get back to you as soon as possible.</p>',
-            ]);
+//            if fields does not exist then create fields
+            if ($contactForm->Fields()->doesntExist()) {
+                $contactForm->Fields()->createMany([
+                    [
+                        'label'       => 'Name',
+                        'slug'        => 'name',
+                        'type'        => 'text',
+                        'placeholder' => 'Enter your name',
+                        'is_required' => true,
+                        'is_active'   => true,
+                    ],
+                    [
+                        'label'       => 'Email',
+                        'slug'        => 'email',
+                        'type'        => 'email',
+                        'placeholder' => 'Enter your email',
+                        'is_required' => true,
+                        'is_active'   => true,
+                    ],
+                    [
+                        'label'       => 'Subject',
+                        'slug'        => 'subject',
+                        'type'        => 'text',
+                        'placeholder' => 'Enter your subject',
+                        'is_required' => true,
+                        'is_active'   => true,
+                    ],
+                    [
+                        'label'       => 'Message',
+                        'slug'        => 'message',
+                        'type'        => 'textarea',
+                        'placeholder' => 'Enter your message',
+                        'is_required' => true,
+                        'is_active'   => true,
+                    ],
+                ]);
+            }
+//            if form settings does not exist then create form settings
+            if (!$contactForm->formSettings()->exists()) {
+                $contactForm->formSettings()->create([
+                    "admin_notification_to_address" => $user->email,
+                    "admin_notification_subject"    => "Contact Form",
+                    "reply_to"                      => $user->email,
+                    "from_name"                     => $agency->title,
+                    "from_address"                  => config('travel-sass.notification_email'),
+                    "email_subject"                 => 'Contact Form',
+                    "confirmation_message"          => 'Thank you for submitting your Message. We will contact you soon.',
+                    "email_message"                 => '<p>Dear {first_name},</p><p>Thank you for reaching out to us. We have received your message and appreciate your interest. Our team is currently reviewing your request and will get back to you as soon as possible.</p>',
+                ]);
+            }
 
             return $contactForm->id;
         }
