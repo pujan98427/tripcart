@@ -161,7 +161,7 @@
             </div>
         </div>
         <div class="mt-6 text-center">
-            <a href="http://" class="font-semibold block text-[rgb(var(--primary-color-100))]">View Details</a>
+            <a href="https://app.tripcart.com/bookings/{{ $booking->slug }}" class="font-semibold block text-[rgb(var(--primary-color-100))]" target="_blank">View Details</a>
         </div>
         <div class="hr my-6"></div>
     @endforeach
