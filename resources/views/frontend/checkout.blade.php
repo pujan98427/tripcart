@@ -336,13 +336,16 @@
         elements.forEach(element => {
             const elementID = element.getAttribute('id');
             const span = container.querySelector(`span[data-for="${elementID}"]`);
+            const errorWrapperElement = document.getElementById(`error-${elementID}-wrapper`);
             if (element.hasAttribute('required') && !element.value.trim()) {
                 if (span) {
-                    span.textContent = 'Required and empty elements';
+                    span.textContent = 'Required and empty elements';              
+                    errorWrapperElement.classList.remove('hidden');      
                 }
             } else {
                 if (span) {
-                    span.textContent = ''; // Clear the message if not empty
+                    span.textContent = '';
+                    errorWrapperElement.classList.add('hidden');
                 }
             }
         });
