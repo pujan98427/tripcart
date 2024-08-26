@@ -494,7 +494,7 @@ function showMoreDestinations(index) {
                             </div>
                             <div class="border-t border-base-30 my-6 separator"></div>
                             <div class="flex items-center flex-wrap justify-between gap-4">
-                                <span class="inline-flex items-start gap-2">
+                                <span class="inline-flex items-start gap-2" v-if="trip.default_price !== null">
                                     <del class="text-tc_sm text-alert-red crossed-price" v-if="trip.default_price !== null">{{ currency }}{{ trip.default_price.crossed_price }}</del>
                                     <strong class="text-tc_4xl selling-price" v-if="trip.default_price!== null">{{ currency }}{{ trip.default_price.selling_price }}</strong>
                                 </span>
