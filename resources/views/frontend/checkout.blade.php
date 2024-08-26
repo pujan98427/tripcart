@@ -339,7 +339,7 @@
             const errorWrapperElement = document.getElementById(`error-${elementID}-wrapper`);
             if (element.hasAttribute('required') && !element.value.trim()) {
                 if (span) {
-                    span.textContent = 'Required and empty elements';              
+                    span.textContent = `The ${formatLabelFromId(elementID)} field is required`;              
                     errorWrapperElement.classList.remove('hidden');      
                 }
             } else {
@@ -350,5 +350,18 @@
             }
         });
     });
+
+    function formatLabelFromId(id) {
+        // Split the ID into parts using '-' as a delimiter
+        const parts = id.split('-');        
+        // Filter out parts that are purely numeric
+        const filteredParts = parts.filter(part => isNaN(part));        
+        // Capitalize the first letter of each part and join them with a space
+        const formatted = filteredParts.map(part => 
+            part.charAt(0).toUpperCase() + part.slice(1).toLowerCase()
+        ).join(' ');
+
+        return formatted;
+    }
 </script>
 @endpush
