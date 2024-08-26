@@ -339,7 +339,7 @@
             const errorWrapperElement = document.getElementById(`error-${elementID}-wrapper`);
             if (element.hasAttribute('required') && !element.value.trim()) {
                 if (span) {
-                    span.textContent = `The ${formatLabelFromId(elementID)} field is required`;              
+                    span.textContent = `The ${formatLabelFromId(elementID)} field is required.`;              
                     errorWrapperElement.classList.remove('hidden');      
                 }
             } else {
