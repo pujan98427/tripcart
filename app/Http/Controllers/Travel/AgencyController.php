@@ -256,13 +256,21 @@ class AgencyController extends Controller
                  * Get zone id and nameservers from Cloudflare
                  * and save to agency
                  */
-                $zone = $cloudFlareResponse['zone'];
+                $zone = $cloudFlareResponse['zone'] ?? null;
                 if (isset($zone->id)) {
                     $agency->cloudflare_zone_id = $zone->id;
                     $agency->cloudflare_nameserver_1 = $zone->name_servers[0];
                     $agency->cloudflare_nameserver_2 = $zone->name_servers[1];
                     $agency->save();
                 }
+            } else {
+                /**
+                 * Reset fields if custom domain is not provided
+                 */
+                $agency->cloudflare_zone_id = null;
+                $agency->cloudflare_nameserver_1 = null;
+                $agency->cloudflare_nameserver_2 = null;
+                $agency->save();
             }
 
             /**

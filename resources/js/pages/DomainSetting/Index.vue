@@ -20,10 +20,14 @@ import {
     getDomainData,
     checkDomainConnection,
 } from "@/services/domain";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 const toast = createToaster();
 const is_saved = ref<Boolean>(false);
 const authStore = useAuthStore();
+const domainSubmitting = ref(false);
+const toggleSubDomainAction = ref(false);
+const toggleCustomDomainAction = ref(false);
 
 const domain = authStore.user.domain;
 interface agencyDataInterface {
@@ -52,6 +56,7 @@ onMounted(() => {
     getDomain();
 });
 const updateDomain = async (): void => {
+    domainSubmitting.value = true;
     try {
         const response = await updateDomainData(agencyData.value);
         is_saved.value = !is_saved.value;
@@ -62,6 +67,9 @@ const updateDomain = async (): void => {
         }
     } finally {
         authStore.fetchUser();
+        getDomain();
+        domainSubmitting.value = false;
+        toggleSubDomainAction.value = false;
     }
 };
 const getDomain = async (): void => {
@@ -105,10 +113,11 @@ function SaveSubDomain() {
     agencyData.value.check_custom_domain =
         !agencyData.value.check_custom_domain;
 }
-function SaveCustomDomain() {
+async function SaveCustomDomain() {
     agencyData.value.check_custom_domain =
         !agencyData.value.check_custom_domain;
-    updateDomain();
+    await updateDomain();
+    toggleCustomDomainAction.value = false;
 }
 </script>
 
@@ -140,12 +149,6 @@ function SaveCustomDomain() {
                                 >
                                     Your Subdomain</label
                                 >
-                                <span
-                                    class="inline-block text-base-50 hoverElement relative cursor-pointer"
-                                >
-                                    <HelpToolSvg />
-                                    <ToolTip>this is tooltip</ToolTip>
-                                </span>
                             </div>
 
                             <div class="flex-1 flex items-center gap-3">
@@ -181,12 +184,14 @@ function SaveCustomDomain() {
                                 >
                                     <span
                                         class="cursor-pointer text-base-50 hover:text-primary-100"
-                                        @click="
-                                            agencyData.has_sub_domain =
-                                                !agencyData.has_sub_domain
+                                        @click.prevent="
+                                            toggleSubDomainAction =
+                                                !toggleSubDomainAction
                                         "
-                                        v-if="agencyData.has_sub_domain"
+                                        v-if="!toggleSubDomainAction"
                                     >
+                                        <!-- @click=" agencyData.has_sub_domain =
+                                        !agencyData.has_sub_domain " -->
                                         <EditSvg />
                                     </span>
                                 </transition>
@@ -200,23 +205,26 @@ function SaveCustomDomain() {
                                 >
                                     <div
                                         class="flex items-center gap-2"
-                                        v-if="!agencyData.has_sub_domain"
+                                        v-if="toggleSubDomainAction"
                                     >
                                         <button
                                             class="text-alert-green"
-                                            @click="
+                                            @click.prevent="
                                                 (agencyData.has_sub_domain =
                                                     !agencyData.has_sub_domain),
                                                     updateDomain()
                                             "
                                         >
-                                            <CheckedCircleSvg />
+                                            <SpinnerSvg1
+                                                v-if="domainSubmitting"
+                                            />
+                                            <CheckedCircleSvg v-else />
                                         </button>
                                         <button
                                             class="text-alert-red"
                                             @click="
-                                                agencyData.has_sub_domain =
-                                                    !agencyData.has_sub_domain
+                                                toggleSubDomainAction =
+                                                    !toggleSubDomainAction
                                             "
                                         >
                                             <CancelCircleSvg />
@@ -237,12 +245,6 @@ function SaveCustomDomain() {
                                 >
                                     Custom Domain</label
                                 >
-                                <span
-                                    class="inline-block text-base-50 hoverElement relative cursor-pointer"
-                                >
-                                    <HelpToolSvg />
-                                    <ToolTip>this is tooltip</ToolTip>
-                                </span>
                             </div>
                             <div class="flex-1 flex items-center gap-3">
                                 <div class="flex-1">
@@ -272,10 +274,10 @@ function SaveCustomDomain() {
                                     <span
                                         class="cursor-pointer text-base-50 hover:text-primary-100"
                                         @click="
-                                            agencyData.check_custom_domain =
-                                                !agencyData.check_custom_domain
+                                            toggleCustomDomainAction =
+                                                !toggleCustomDomainAction
                                         "
-                                        v-if="agencyData.check_custom_domain"
+                                        v-if="!toggleCustomDomainAction"
                                     >
                                         <EditSvg />
                                     </span>
@@ -290,65 +292,28 @@ function SaveCustomDomain() {
                                 >
                                     <div
                                         class="flex items-center gap-2"
-                                        v-if="!agencyData.check_custom_domain"
+                                        v-if="toggleCustomDomainAction"
                                     >
                                         <button
                                             class="text-alert-green"
                                             @click="SaveCustomDomain"
                                         >
-                                            <CheckedCircleSvg />
+                                            <SpinnerSvg1
+                                                v-if="domainSubmitting"
+                                            />
+                                            <CheckedCircleSvg v-else />
                                         </button>
                                         <button
                                             class="text-alert-red"
                                             @click="
-                                                agencyData.check_custom_domain =
-                                                    !agencyData.check_custom_domain
+                                                toggleCustomDomainAction =
+                                                    !toggleCustomDomainAction
                                             "
                                         >
                                             <CancelCircleSvg />
                                         </button>
                                     </div>
                                 </transition>
-                            </div>
-                        </div>
-
-                        <div
-                            class="bg-[rgba(247,_144,_9,_0.06)] border border-[#F79009] py-3 px-4 rounded-lg"
-                        >
-                            <div class="space-y-1">
-                                <label
-                                    class="font-semibold text-base-100 pl-9 relative"
-                                >
-                                    <span
-                                        class="inline-block mr-4 align-text-bottom absolute left-0 -top-[3px]"
-                                    >
-                                        <WarningSvg />
-                                    </span>
-                                    Instructions
-                                </label>
-                                <p class="text-base-80 pl-9">
-                                    Change your nameservers to the following:
-                                </p>
-                                <div class="flex gap-6 mt-4 pl-9">
-                                    <div class="basis-[120px]">
-                                        <span for="" class="font-semibold"
-                                            >Type</span
-                                        >
-                                        <p class="mt-3 text-base-80">NS 1</p>
-                                        <p class="mt-3 text-base-80">NS 2</p>
-                                    </div>
-                                    <div class="">
-                                        <span for="" class="font-semibold"
-                                            >Value</span
-                                        >
-                                        <p class="mt-3 text-base-80">
-                                            {{ agencyData.nameserver_1 }}
-                                        </p>
-                                        <p class="mt-3 text-base-80">
-                                            {{ agencyData.nameserver_2 }}
-                                        </p>
-                                    </div>
-                                </div>
                             </div>
                         </div>
                         <div
@@ -440,6 +405,49 @@ function SaveCustomDomain() {
                                     </span>
                                     Refresh</ButtonOutline
                                 >
+                            </div>
+                        </div>
+                        <div
+                            v-if="
+                                agencyData.nameserver_1 ||
+                                agencyData.nameserver_2
+                            "
+                            class="bg-[rgba(247,_144,_9,_0.06)] border border-[#F79009] py-3 px-4 rounded-lg"
+                        >
+                            <div class="">
+                                <label
+                                    class="font-semibold text-base-100 pl-9 relative"
+                                >
+                                    <span
+                                        class="inline-block mr-4 align-text-bottom absolute left-0 -top-[3px]"
+                                    >
+                                        <WarningSvg />
+                                    </span>
+                                    Instructions
+                                </label>
+                                <p class="text-base-80 mt-4 pl-9">
+                                    Change your nameservers to the following:
+                                </p>
+                                <div class="flex gap-6 mt-4 pl-9">
+                                    <div class="basis-[120px]">
+                                        <span for="" class="font-semibold"
+                                            >Type</span
+                                        >
+                                        <p class="mt-3 text-base-80">NS 1</p>
+                                        <p class="mt-3 text-base-80">NS 2</p>
+                                    </div>
+                                    <div class="">
+                                        <span for="" class="font-semibold"
+                                            >Value</span
+                                        >
+                                        <p class="mt-3 text-base-80">
+                                            {{ agencyData.nameserver_1 }}
+                                        </p>
+                                        <p class="mt-3 text-base-80">
+                                            {{ agencyData.nameserver_2 }}
+                                        </p>
+                                    </div>
+                                </div>
                             </div>
                         </div>
                     </div>
