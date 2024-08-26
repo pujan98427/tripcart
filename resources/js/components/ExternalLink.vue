@@ -72,11 +72,7 @@ function copyToClipboard() {
                     <a
                         href="https://docs.tripcart.com"
                         target="_blank"
-<<<<<<< HEAD
-                        class="px-3 cursor-pointer w-full text-left py-2.5 rounded-md flex items-center text-base-60 gap-2 font-semibold text-sm    hover:text-primary-100"
-=======
                         class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-50 hover:bg-primary-100 hover:text-white"
->>>>>>> e8b25706 (style: added website info)
                     >
                         Documentation
                         
@@ -84,11 +80,7 @@ function copyToClipboard() {
                     <a
                         href="https://tripcart.com/roadmap/"
                         target="_blank"
-<<<<<<< HEAD
-                        class="px-3 cursor-pointer w-full text-left py-2.5 rounded-md flex items-center text-base-60 gap-2 font-semibold text-sm    hover:text-primary-100"
-=======
                         class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-50 hover:bg-primary-100 hover:text-white"
->>>>>>> e8b25706 (style: added website info)
                     >
                        Roadmap
                         
