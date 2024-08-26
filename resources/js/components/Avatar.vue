@@ -58,7 +58,7 @@ const logoutUser = async () => {
 <template>
     <div class="relative">
         <button
-            href="javascript:void(0);"
+         
             class="block w-10 h-10 rounded-full  cursor-pointer overflow-hidden border-2 border-white"
             :aria-expanded="expandDropdown"
             :aria-controls="cardId"
@@ -81,7 +81,7 @@ const logoutUser = async () => {
                     leave-active-class="transition ease-in duration-75"
                     leave-from-class="transform opacity-100 scale-100"
                     leave-to-class="transform opacity-0 scale-95">
-            <DropdownCard v-if="expandDropdown" :id="cardId" class="min-w-[250px] -right-5" :left="true" @outside="outsideClicked">
+            <DropdownCard v-if="expandDropdown" :id="cardId" class="min-w-[250px] top-[calc(100%_+_11px)] -right-5" :left="true" @outside="outsideClicked">
                 <div class="mx-2.5">
                     <router-link :to="{name:'change-password'}" class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-50 hover:bg-primary-100 hover:text-white">
                         <span class="inline-block mr-3.5">
