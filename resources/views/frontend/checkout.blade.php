@@ -13,7 +13,7 @@
     <div class="bg-base-20 min-h-full">
         @livewire("checkout-header")
 
-        <div class="container-1200 pb-16 mx-auto mt-8">
+        <div class="container-1200 pb-16 mx-auto mt-8" id="checkout-container">
             <h2 class="text-tc_4xl">Confirm & Pay</h2>
             <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
                 <div class="flex-1 space-y-8">
@@ -300,7 +300,7 @@
                                     </div>
                                 @endif
 
-                                <div class="mt-6">
+                                <div class="mt-6 booking-button">
                                     <x-button class="py-3 w-full px-4">
                                         Book Now
                                     </x-button>
@@ -325,3 +325,43 @@
         </div>
     </div>
 @endsection
+@push('scripts')
+<script>
+    document.querySelector(".booking-button button[type=submit]").addEventListener("click", function(event) {
+        // Get the container element
+        const container = document.getElementById("checkout-container");
+        // Get all input and select elements within the container
+        const elements = container.querySelectorAll('input, select');
+        // Iterate over each element to check if it is required and empty
+        elements.forEach(element => {
+            const elementID = element.getAttribute('id');
+            const span = container.querySelector(`span[data-for="${elementID}"]`);
+            const errorWrapperElement = document.getElementById(`error-${elementID}-wrapper`);
+            if (element.hasAttribute('required') && !element.value.trim()) {
+                if (span) {
+                    span.textContent = `The ${formatLabelFromId(elementID)} field is required.`;              
+                    errorWrapperElement.classList.remove('hidden');      
+                }
+            } else {
+                if (span) {
+                    span.textContent = '';
+                    errorWrapperElement.classList.add('hidden');
+                }
+            }
+        });
+    });
+
+    function formatLabelFromId(id) {
+        // Split the ID into parts using '-' as a delimiter
+        const parts = id.split('-');        
+        // Filter out parts that are purely numeric
+        const filteredParts = parts.filter(part => isNaN(part));        
+        // Capitalize the first letter of each part and join them with a space
+        const formatted = filteredParts.map(part => 
+            part.charAt(0).toUpperCase() + part.slice(1).toLowerCase()
+        ).join(' ');
+
+        return formatted;
+    }
+</script>
+@endpush
