@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import Button from "@/components/Button.vue";
+import TableLoader from "@/components/TableLoader.vue";
 import ButtonOutline from "@/components/ButtonOutline.vue";
 import Input from "@/components/Input.vue";
 import { ref, computed, onMounted, watch } from "vue";
@@ -9,13 +10,15 @@ import Other from "./Other.vue";
 import ValidationError from "@/components/ValidationError.vue";
 import { createToaster } from '@/toast';
 import { getEmailSetting, saveEmailSetting, testEmailConfig } from "@/services/trip";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 const toast = createToaster();
+const loading = ref(true);
 const selectedIntegrationData = ref<Array<any>>([]);
-const selectedIntegration = ref({ label: "Trip Cart Managed Email Service", identifier: "custom" });
+const selectedIntegration = ref({ label: "Tripcart", identifier: "custom" });
 const IntegrationData = ref([
-    { label: "Trip Cart Managed Email Service", identifier: "custom" },
-    { label: "Other", identifier: "other" },
+    { label: "Tripcart", identifier: "custom" },
+    { label: "Other SMTP", identifier: "other" },
 ]);
 const currentSetting = computed(() => {
     switch (selectedIntegration.value?.identifier) {
@@ -102,27 +105,45 @@ const fetchEamilSettings = async () => {
         selectedIntegration.value = IntegrationData.value.find((integration) => integration.identifier === response.data.data.user_detail.integration_type);
     }catch (e) {
         toast.error("Error while fetching email settings");
+    }finally {
+        loading.value = false;
     }
 }
 
+const testingConnection = ref(false);
 const testConnection = async () => {
     try{
-        const response = await testEmailConfig();
+        testingConnection.value = true;
+        const response = await testEmailConfig({
+            integration_type: selectedIntegration.value.identifier ?? 'custom',
+            sender_name: emailSettings.value.sender_name,
+            sender_email: emailSettings.value.sender_email,
+            integration_data: selectedIntegrationData.value
+    });
         toast.success("Connection Successful");
     }catch (e) {
-        toast.error("Test Connection Failed");
+        testingConnection.value = false;
+        if (e.response.status === 422) {
+            toast.error("Invalid Credentials");
+        } else {
+            toast.error("Test Connection Failed");
+        }
     }
+    testingConnection.value = false;
 };
 </script>
 <template>
-    <div class="mt-6">
+    <div class="" v-if="loading">
+        <TableLoader />
+    </div>
+    <div class="mt-6" v-else>
         <div class="flex flex-col tablet-md:flex-row gap-4">
             <div class="basis-[200px] inline-flex items-center gap-1.5">
                 <label
                     class="text-sm font-semibold text-base-100"
                     for="email_address"
                 >
-                    Choose Email Provider
+                    Email SMTP Provider
                 </label>
             </div>
             <div class="flex-1">
@@ -138,6 +159,9 @@ const testConnection = async () => {
                         <span></span>
                     </template>
                 </v-select>
+                <p class="text-xs mt-2">
+                    We recommend setting up your own SMTP to ensure customers receive emails directly from your address. Using <a class="text-primary-100" href="https://www.brevo.com/free-smtp-server/?tap_a=30591-fb13f0&tap_s=1054413-360ed8" target="_blank" rel="noopener noreferrer">Brevo</a>, you can send up to 300 emails per day for free.
+                </p>
                 <ValidationError />
             </div>
         </div>
@@ -164,6 +188,7 @@ const testConnection = async () => {
                         for="email_address"
                     >
                         From Name
+                        <span class="text-alert-red">*</span>
                     </label>
                 </div>
                 <div class="flex-1">
@@ -186,6 +211,7 @@ const testConnection = async () => {
                         for="email_address"
                     >
                         From Email
+                        <span class="text-alert-red">*</span>
                     </label>
                 </div>
                 <div class="flex-1">
@@ -204,7 +230,9 @@ const testConnection = async () => {
 
             <div class="border-t border-base-30 my-8"></div>
             <div class="flex gap-4">
-                <ButtonOutline class="admin py-2.5 px-6 text-sm" v-if="emailSettings && selectedIntegration.identifier=='other'" @click="testConnection"> Test Connection </ButtonOutline>
+                <ButtonOutline class="admin py-2.5 px-6 text-sm" v-if="emailSettings && selectedIntegration.identifier=='other'" @click="testConnection">
+                    <span class="inline-block mr-1"  v-if="testingConnection"><SpinnerSvg1 /></span> Test Connection
+                </ButtonOutline>
                 <Button classes="admin py-2.5 px-6 text-sm" type="submit" @click="saveIntegrationData"> Save Settings </Button>
 
             </div>

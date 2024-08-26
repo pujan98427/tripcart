@@ -50,7 +50,7 @@
                     @endif
                 </div>
                 @if ($layout_settings && $layout_settings[5] && $layout_settings[5]->value )
-                    <x-button link="true" href="{{$layout_settings && $layout_settings[6] && $layout_settings[6]->value ? $layout_settings[6]->value : '#'}}" outline="{{$style_settings && $style_settings[1] && $style_settings[1]->value && $style_settings[1]->value == 'ghost'}}"  class="inline-block mt-10 py-3.5 px-6 section-btn">
+                    <x-button link="true" href="{{$layout_settings && $layout_settings[6] && $layout_settings[6]->value ? $layout_settings[6]->value :'javascript:void(0);'}}" outline="{{$style_settings && $style_settings[1] && $style_settings[1]->value && $style_settings[1]->value == 'ghost'}}"  class="inline-block mt-10 py-3.5 px-6 section-btn">
                         {{ $layout_settings[5]->value }}
                     </x-button>
                 @endif

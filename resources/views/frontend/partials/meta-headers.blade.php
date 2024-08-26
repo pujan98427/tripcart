@@ -20,7 +20,7 @@
         $robots = "follow, $robots";
     }
     // SEO meta tags
-    $type = issetVal($seoMataHeaders["type"] ?? "");
+    $type = issetVal($seoMataHeaders["type"] ?? "Trip");
     $section_title = $section_title ?? "";
     $title = issetVal($seoMataHeaders["title"] ?? $section_title);
     $nitroVerify = issetVal($seoMataHeaders["nitro_verify"] ?? "");
@@ -129,6 +129,20 @@
     }
     $icon = $icon?$icon:asset("images/favicon.ico");
     $logo = $logo?$logo: asset("images/tripCartLogoMain.svg");
+
+    $tripEndDate = null;
+    if(isset($dates) && count($dates)) {
+        $dateIndex = count($dates) - 1;
+        $nestedIndex = count($dates[$dateIndex]) - 1;
+        $endDateValue = $dates[$dateIndex][$nestedIndex]['end']['date'] ?? null;
+        if ($endDateValue) {
+            try {
+                $date = new DateTime($endDateValue);
+                $tripEndDate = $date->format('Y-m-d');
+            } catch (Exception $e) {
+            }
+        }
+    }
 @endphp
 
 <!-- Title and Description Meta Tags -->
@@ -381,22 +395,24 @@
                             "@type": "Product",
                             "name": "{{ $title }}",
                             "description": "{{ $description }}",
+                            "image": "{{ $ogImage?secureURL($ogImage):'' }}",
                             "brand": {
                                 "@type": "Brand",
                                 "name": "{{ $siteName }}"
                             },
-                            "offers": {
+                            "offers": {    
                                 "@type": "Offer",
                                 "url": "{{ secureURL($canonical_url) }}",
                                 "priceCurrency": "{{ $currency }}",
                                 "price": "{{ $pricing['starting_price'] }}",
-                                "discountdPrice": "{{ $pricing['discount_price'] }}",
+                                "priceValidUntil": "{{ $tripEndDate }}",
+                                "itemCondition": "http://schema.org/NewCondition",
+                                "availability": "http://schema.org/InStock",
                                 "seller": {
                                     "@type": "Organization",
                                     "name": "{{ $siteTitle }}"
                                 }
                             },
-                            "image": "{{ $ogImage?secureURL($ogImage):'' }}",
                             "aggregateRating": {
                                 "@type": "AggregateRating",
                                 "ratingValue": "",

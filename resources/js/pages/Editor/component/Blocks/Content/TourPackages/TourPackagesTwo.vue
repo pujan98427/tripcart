@@ -228,28 +228,30 @@ function showMoreDestinations(index) {
         <div
             class="bg-[var(--sectionBackgroundColor)] mx-5 rounded-[32px] py-8 md:py-24 relative"
         >
-            <h2
-                class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
-                v-if="
-                    props.layout_settings &&
-                    props.layout_settings[0] &&
-                    props.layout_settings[0].value
-                "
-            >
-                {{ props.layout_settings[0].value }}
-            </h2>
-            <p
-                class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
-                v-if="
-                    props.layout_settings &&
-                    props.layout_settings[1] &&
-                    props.layout_settings[1].value
-                "
-            >
-                {{ props.layout_settings[1].value }}
-            </p>
+            <div class="container-1320 mx-auto">
+                <h2
+                    class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
+                    v-if="
+                        props.layout_settings &&
+                        props.layout_settings[0] &&
+                        props.layout_settings[0].value
+                    "
+                >
+                    {{ props.layout_settings[0].value }}
+                </h2>
+                <p
+                    class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+                    v-if="
+                        props.layout_settings &&
+                        props.layout_settings[1] &&
+                        props.layout_settings[1].value
+                    "
+                >
+                    {{ props.layout_settings[1].value }}
+                </p>
+            </div>
             <div
-                class="container-1320 mx-auto flex flex-wrap justify-center  gap-14 sm:gap-x-[22px] sm:gap-y-16 mt-14"
+                class="container-1320 mx-auto flex flex-wrap justify-center gap-14 sm:gap-x-[22px] sm:gap-y-16 mt-14"
             >
                 <template v-if="showDummyData">
                     <div
@@ -266,7 +268,7 @@ function showMoreDestinations(index) {
                             <img
                                 src="/images/blocks/blog/blog-3.jpg"
                                 alt="tour fallback-image"
-                                class="rounded-2xl aspect-[4/3]  tour-thumbnail shadow-[0px_24px_16px_-16px_rgba(0,_0,_0,_0.32)]"
+                                class="rounded-2xl aspect-[4/3] tour-thumbnail shadow-[0px_24px_16px_-16px_rgba(0,_0,_0,_0.32)]"
                             />
                             <!-- bg-[linear-gradient(30.59deg,_#E38415_20.8%,_#F59F18_84.66%)] -->
                             <div
@@ -283,19 +285,19 @@ function showMoreDestinations(index) {
                             <div class="inline-flex items-center dest-list">
                                 <a
                                     class="hover:text-[rgb(var(--primary-color-100))]"
-                                    href=""
+                                    href="javascript:void();"
                                     >Solukhumbu</a
                                 >,
                                 <a
                                     class="hover:text-[rgb(var(--primary-color-100))]"
-                                    href=""
+                                    href="javascript:void();"
                                     >Nepal</a
                                 >
                             </div>
                             <h3 class="text-xl mt-2">
                                 <a
                                     class="hover:text-[rgb(var(--primary-color-100))]"
-                                    href=""
+                                    href="javascript:void();"
                                     >Everest Base Camp Trek Without Lukla
                                     Flight</a
                                 >
@@ -424,7 +426,7 @@ function showMoreDestinations(index) {
                             <img
                                 v-if="trip.default_image"
                                 :src="trip.default_image"
-                                class="rounded-2xl aspect-[4/3]  object-cover tour-thumbnail shadow-[0px_24px_16px_-16px_rgba(0,_0,_0,_0.32)]"
+                                class="rounded-2xl aspect-[4/3] object-cover tour-thumbnail shadow-[0px_24px_16px_-16px_rgba(0,_0,_0,_0.32)]"
                                 alt=""
                                 srcset=""
                             />
@@ -432,7 +434,7 @@ function showMoreDestinations(index) {
                                 v-else
                                 src="/images/blocks/blog/blog-3.jpg"
                                 alt="tour fallback-image"
-                                class="rounded-2xl aspect-[4/3]  tour-thumbnail shadow-[0px_24px_16px_-16px_rgba(0,_0,_0,_0.32)]"
+                                class="rounded-2xl aspect-[4/3] tour-thumbnail shadow-[0px_24px_16px_-16px_rgba(0,_0,_0,_0.32)]"
                             />
                             <div class="absolute bottom-0 left-0 right-0 p-4">
                                 <span
@@ -441,16 +443,19 @@ function showMoreDestinations(index) {
                                     <strong
                                         class="text-tc_4xl selling-price"
                                         v-if="trip.default_price !== null"
-                                        > {{ currency }}{{
+                                    >
+                                        {{ currency
+                                        }}{{
                                             trip.default_price.selling_price
                                         }}</strong
                                     >
 
                                     <del
-                                        class="text-tc_sm  crossed-price"
+                                        class="text-tc_sm crossed-price"
                                         v-if="trip.default_price !== null"
                                     >
-                                        {{ currency }}{{trip.default_price.crossed_price}}
+                                        {{ currency
+                                        }}{{ trip.default_price.crossed_price }}
                                     </del>
                                 </span>
                             </div>
@@ -485,7 +490,7 @@ function showMoreDestinations(index) {
                             >
                                 <a
                                     class="hover:text-[rgb(var(--primary-color-100))]"
-                                    href=""
+                                    href="javascript:void();"
                                     v-for="(
                                         destination, destinationindex
                                     ) in trip.destinations.slice(0, 3)"
@@ -493,16 +498,7 @@ function showMoreDestinations(index) {
                                     >{{ destinationindex === 0 ? "" : "," }}
                                     {{ destination }}</a
                                 >
-                                <button
-                                    v-if="trip.destinations.length > 3"
-                                    class="text-[rgb(var(--primary-color-100))] ml-1 hover:text-[rgb(var(--primary-color-90))] font-normal"
-                                    @click="showMoreDestinations(index)"
-                                >
-                                    +{{
-                                        trip.destinations.slice(3).length
-                                    }}
-                                    more
-                                </button>
+                               
                                 <transition
                                     enter-active-class="transition-opacity duration-500 "
                                     enter-from-class="opacity-0"
@@ -518,7 +514,7 @@ function showMoreDestinations(index) {
                                         "
                                     >
                                         <a
-                                            href=""
+                                            href="javascript:void();"
                                             v-for="(
                                                 destination, destinationindex
                                             ) in trip.destinations.slice(3)"
@@ -531,11 +527,27 @@ function showMoreDestinations(index) {
                                         >
                                     </span>
                                 </transition>
+                                <button
+                                v-if="trip.destinations.length > 3"
+                                class="text-[rgb(var(--primary-color-100))] ml-1 hover:text-[rgb(var(--primary-color-90))] font-normal"
+                                @click="showMoreDestinations(index)"
+                            >
+                            <span v-if="  !trip.showMoreDestination">
+                                        +{{ trip.destinations.slice(3).length }}
+                                        more
+
+                                    </span>
+                                    <span v-else>
+                                        show
+                                        less
+
+                                    </span>
+                            </button>
                             </div>
                             <h3 class="text-tc_lg mt-2 tour-title">
                                 <a
                                     class="hover:text-[rgb(var(--primary-color-100))]"
-                                    href=""
+                                    href="javascript:void();"
                                     >{{ trip.name }}</a
                                 >
                             </h3>
@@ -684,12 +696,19 @@ function showMoreDestinations(index) {
                             ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
                             : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
                     "
+                    :target="
+                        props.layout_settings &&
+                        props.layout_settings[5] &&
+                        props.layout_settings[5].value
+                            ? '_blank'
+                            : '_self'
+                    "
                     :href="
                         props.layout_settings &&
                         props.layout_settings[5] &&
                         props.layout_settings[5].value
                             ? props.layout_settings[5].value
-                            : '#'
+                            : 'javascript:void(0);'
                     "
                 >
                     {{ props.layout_settings[4].value }}

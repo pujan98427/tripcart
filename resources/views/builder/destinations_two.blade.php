@@ -70,7 +70,7 @@
                         <img
                             src="{{ "/images/blocks/destination-2/destination-" . strval($index % 4) . ".jpg" }}"
                             alt="destination fallback image"
-                            class="rounded-lg"
+                            class="rounded-lg w-full h-full object-cover" 
                         />
                     @endif
                 </figure>

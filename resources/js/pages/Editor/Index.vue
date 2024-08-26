@@ -70,6 +70,7 @@ export default {
         MidFooterOneComponent,
         MidFooterTwoComponent,
     },
+    inheritAttrs: false,
     methods: {
         getBlockComponent(blockCode) {
             if (blockCode) {
@@ -81,7 +82,7 @@ export default {
 </script>
 
 <script lang="ts" setup>
-import { ref, onMounted, onUnmounted, reactive, watch } from "vue";
+import { ref, onMounted, onUnmounted, reactive, watch, useAttrs } from "vue";
 import Layout from "@/layouts/Layout.vue";
 import Header from "./component/Header/Header.vue";
 import EditorAside from "./component/asideNav/EditorAside.vue";
@@ -93,24 +94,37 @@ import Modal from "@/components/Modal.vue";
 import ScrollToTop from "./component/ScrollToTop/Index.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types.ts";
-import { useEventBus } from '@/eventBus';
+import { useEventBus } from "@/eventBus";
 import TemplateLibrary from "./component/template-library/TemplateLibrary.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import EditorSelection from "@/pages/Editor/component/Selection/EditorSelection.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import { useAccountStore } from "@/store/account.store.ts";
 import { useAuthStore } from "@/store/useAuthStore.ts";
+import Iframe from "@/components/Iframe/Iframe.vue";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const builderStore = useBuilderStore();
 const accountStore = useAccountStore();
 const authStore = useAuthStore();
-
+const responsiveSize = ref("w-full");
+const attrs = useAttrs();
 onMounted(() => {
     onEvent("removeSeoSelectedImage", (data) => {
         removeSeoSelectedImage(data?.socialType);
     });
+    onEvent("responsiveToggler", (data) => {
+        if (data == "desktop") {
+            responsiveSize.value = "w-full";
+        } else if (data == "tablet") {
+            responsiveSize.value = "w-[767px]";
+        } else if (data == "mobile") {
+            responsiveSize.value = "w-[420px]";
+        }
+    });
+
     getSetting();
 });
+
 onUnmounted(() => {
     offEvent("removeSeoSelectedImage");
 });
@@ -134,8 +148,7 @@ const isFieldSet = ref(false);
 
 function handleCustomizer() {
     toggleCustomizer.value = !toggleCustomizer.value;
-    emitEvent('sideBarToggler', toggleCustomizer.value );
-
+    emitEvent("sideBarToggler", toggleCustomizer.value);
 }
 
 function handleCustomizerForBlockLayout(blockLayout, index) {
@@ -186,7 +199,8 @@ async function getSetting() {
         const response = await fetchGlobalSettings();
         globalSettings.color_setting = response.data.color_setting;
         globalSettings.typography_setting = response.data.typography_setting;
-        globalSettings.scroll_to_top_setting = response.data.scroll_to_top_setting;
+        globalSettings.scroll_to_top_setting =
+            response.data.scroll_to_top_setting;
     } catch (error) {}
 }
 
@@ -523,12 +537,12 @@ const styles = reactive<Styles>({
 });
 
 const convertHexToRgb = (color) => {
-        color = color.replace('#', '');
-        let r = parseInt(color.substring(0, 2), 16);
-        let g = parseInt(color.substring(2, 4), 16);
-        let b = parseInt(color.substring(4, 6), 16);
-        let result = r + ',' + g + ',' + b ;
-        return result;
+    color = color.replace("#", "");
+    let r = parseInt(color.substring(0, 2), 16);
+    let g = parseInt(color.substring(2, 4), 16);
+    let b = parseInt(color.substring(4, 6), 16);
+    let result = r + "," + g + "," + b;
+    return result;
 };
 
 const updateColorSettings = (colorSetting) => {
@@ -542,79 +556,88 @@ const updateScrollToTopSettings = (scrollToTopSetting) => {
 };
 
 const getFormattedFontFamily = (font) => {
-    let fontSplit = font.split(',')[0];
-    fontSplit = fontSplit.replace(/ /g, '+');
+    let fontSplit = font.split(",")[0];
+    fontSplit = fontSplit.replace(/ /g, "+");
     return fontSplit;
 };
 
 watch(globalSettings, (newData) => {
     if (newData) {
         styles.colorSettings.brand.color =
-        globalSettings?.color_setting?.brand?.color.includes('#') ? convertHexToRgb(globalSettings?.color_setting?.brand?.color) :
-            "42, 133, 255";
+            globalSettings?.color_setting?.brand?.color.includes("#")
+                ? convertHexToRgb(globalSettings?.color_setting?.brand?.color)
+                : "42, 133, 255";
         styles.colorSettings.heading.color =
-        globalSettings?.color_setting?.heading?.color.includes('#') ? convertHexToRgb(globalSettings?.color_setting?.heading?.color) : "17, 19, 34";
+            globalSettings?.color_setting?.heading?.color.includes("#")
+                ? convertHexToRgb(globalSettings?.color_setting?.heading?.color)
+                : "17, 19, 34";
         styles.colorSettings.body_text.color =
-        globalSettings?.color_setting?.body_text?.color.includes('#') ? convertHexToRgb(globalSettings?.color_setting?.body_text?.color) : "64, 73, 104";
+            globalSettings?.color_setting?.body_text?.color.includes("#")
+                ? convertHexToRgb(
+                      globalSettings?.color_setting?.body_text?.color,
+                  )
+                : "64, 73, 104";
         styles.scrollToTopSetting.enable_scroll_to_top.value =
             globalSettings?.scroll_to_top_setting?.enable_scroll_to_top
                 ?.value ?? true;
         styles.scrollToTopSetting.bg_color.color =
-        globalSettings?.scroll_to_top_setting?.bg_color?.color.includes('#') ? convertHexToRgb(globalSettings?.scroll_to_top_setting?.bg_color?.color) : "42, 133, 255";
-        styles.scrollToTopSetting.enable_scroll_to_top.value = globalSettings?.scroll_to_top_setting?.enable_scroll_to_top?.value ?? true;
+            globalSettings?.scroll_to_top_setting?.bg_color?.color.includes("#")
+                ? convertHexToRgb(
+                      globalSettings?.scroll_to_top_setting?.bg_color?.color,
+                  )
+                : "42, 133, 255";
+        styles.scrollToTopSetting.enable_scroll_to_top.value =
+            globalSettings?.scroll_to_top_setting?.enable_scroll_to_top
+                ?.value ?? true;
         styles.scrollToTopSetting.size.value =
             globalSettings?.scroll_to_top_setting?.size?.value ?? 20;
         styles.scrollToTopSetting.size.unit =
             globalSettings?.scroll_to_top_setting?.size?.unit ?? "px";
         styles.scrollToTopSetting.right_offset.value =
-            globalSettings?.scroll_to_top_setting?.right_offset?.value ??
-            40;
+            globalSettings?.scroll_to_top_setting?.right_offset?.value ?? 40;
         styles.scrollToTopSetting.right_offset.unit =
-            globalSettings?.scroll_to_top_setting?.right_offset?.unit ??
-            "px";
+            globalSettings?.scroll_to_top_setting?.right_offset?.unit ?? "px";
         styles.scrollToTopSetting.bottom_offset.value =
-            globalSettings?.scroll_to_top_setting?.bottom_offset
-                ?.value ?? 40;
+            globalSettings?.scroll_to_top_setting?.bottom_offset?.value ?? 40;
         styles.scrollToTopSetting.bottom_offset.unit =
-            globalSettings?.scroll_to_top_setting?.bottom_offset?.unit ??
-            "px";
+            globalSettings?.scroll_to_top_setting?.bottom_offset?.unit ?? "px";
         styles.typographySetting.base_font.font_family.value =
-            globalSettings?.typography_setting?.base_font?.font_family
-                ?.value ?? "Inter, sans-serif";
+            globalSettings?.typography_setting?.base_font?.font_family?.value ??
+            "Inter, sans-serif";
         styles.typographySetting.base_font.font_size.value =
-            globalSettings?.typography_setting?.base_font?.font_size
-                ?.value ?? 18;
+            globalSettings?.typography_setting?.base_font?.font_size?.value ??
+            18;
         styles.typographySetting.base_font.font_size.unit =
-            globalSettings?.typography_setting?.base_font?.font_size
-                ?.unit ?? "px";
+            globalSettings?.typography_setting?.base_font?.font_size?.unit ??
+            "px";
         styles.typographySetting.heading_font.font_family.value =
             globalSettings?.typography_setting?.heading_font?.font_family
                 ?.value ?? "Inter, sans-serif";
         styles.typographySetting.heading_font.font.unit =
-            globalSettings?.typography_setting?.heading_font?.font
-                ?.unit ?? "px";
+            globalSettings?.typography_setting?.heading_font?.font?.unit ??
+            "px";
         styles.typographySetting.heading_font.heading_type.h1.font_size.value =
-            globalSettings?.typography_setting?.heading_font
-                ?.heading_type?.h1?.font_size?.value ?? 56;
+            globalSettings?.typography_setting?.heading_font?.heading_type?.h1
+                ?.font_size?.value ?? 56;
         styles.typographySetting.heading_font.heading_type.h2.font_size.value =
-            globalSettings?.typography_setting?.heading_font
-                ?.heading_type?.h2?.font_size?.value ?? 48;
+            globalSettings?.typography_setting?.heading_font?.heading_type?.h2
+                ?.font_size?.value ?? 48;
         styles.typographySetting.heading_font.heading_type.h3.font_size.value =
-            globalSettings?.typography_setting?.heading_font
-                ?.heading_type?.h3?.font_size?.value ?? 42;
+            globalSettings?.typography_setting?.heading_font?.heading_type?.h3
+                ?.font_size?.value ?? 42;
         styles.typographySetting.heading_font.heading_type.h4.font_size.value =
-            globalSettings?.typography_setting?.heading_font
-                ?.heading_type?.h4?.font_size?.value ?? 36;
+            globalSettings?.typography_setting?.heading_font?.heading_type?.h4
+                ?.font_size?.value ?? 36;
         styles.typographySetting.heading_font.heading_type.h5.font_size.value =
-            globalSettings?.typography_setting?.heading_font
-                ?.heading_type?.h5?.font_size?.value ?? 28;
+            globalSettings?.typography_setting?.heading_font?.heading_type?.h5
+                ?.font_size?.value ?? 28;
         styles.typographySetting.heading_font.heading_type.h6.font_size.value =
-            globalSettings?.typography_setting?.heading_font
-                ?.heading_type?.h6?.font_size?.value ?? 24;
+            globalSettings?.typography_setting?.heading_font?.heading_type?.h6
+                ?.font_size?.value ?? 24;
     }
     // Remove existing font links
-    const existingFontLinks = document.querySelectorAll('link[data-font-link]');
-        existingFontLinks.forEach(link => {
+    const existingFontLinks = document.querySelectorAll("link[data-font-link]");
+    existingFontLinks.forEach((link) => {
         document.head.removeChild(link);
     });
 
@@ -623,43 +646,52 @@ watch(globalSettings, (newData) => {
     bodyFontLink.type = "text/css";
     bodyFontLink.rel = "stylesheet";
     bodyFontLink.href = `https://fonts.googleapis.com/css2?family=${getFormattedFontFamily(styles.typographySetting.base_font.font_family.value)}&display=swap`;
-    bodyFontLink.setAttribute('data-font-link', 'body-font');
+    bodyFontLink.setAttribute("data-font-link", "body-font");
     document.head.appendChild(bodyFontLink);
 
     const headingFontLink = document.createElement("link");
     headingFontLink.type = "text/css";
     headingFontLink.rel = "stylesheet";
     headingFontLink.href = `https://fonts.googleapis.com/css2?family=${getFormattedFontFamily(styles.typographySetting.heading_font.font_family.value)}&display=swap`;
-    headingFontLink.setAttribute('data-font-link', 'heading-font');
+    headingFontLink.setAttribute("data-font-link", "heading-font");
     document.head.appendChild(headingFontLink);
 });
 
 function selectThisImage(image) {
     if (repeatorImage.value == true) {
-        if(isFieldSet.value == true){
-            builderStore.activeTab.layout_settings[blockIndex.value].fields[1].features[repeatorIndex.value][0].value = image;
-        }else{
+        if (isFieldSet.value == true) {
+            builderStore.activeTab.layout_settings[
+                blockIndex.value
+            ].fields[1].features[repeatorIndex.value][0].value = image;
+        } else {
             builderStore.activeTab.layout_settings[1].features[
                 repeatorIndex.value
             ][0].value = image;
         }
     } else {
-        builderStore.activeTab.layout_settings[imageIndex.value].options.image.value =
-            image;
+        builderStore.activeTab.layout_settings[
+            imageIndex.value
+        ].options.image.value = image;
     }
 }
 
-const openAsideImageGallery = (repeator_image,image_index,secondary_image,repeator_index,block_index,is_fieldset) => {
+const openAsideImageGallery = (
+    repeator_image,
+    image_index,
+    secondary_image,
+    repeator_index,
+    block_index,
+    is_fieldset,
+) => {
     clickedImage.value = null;
-    repeatorImage.value = repeator_image?repeator_image.value:false;
-    imageIndex.value = image_index?image_index.value:0;
-    secondaryImage.value = secondary_image?secondary_image.value:false;
-    repeatorIndex.value = repeator_index?repeator_index.value:0;
-    blockIndex.value = block_index?block_index:0;
-    isFieldSet.value = is_fieldset?is_fieldset:false;
+    repeatorImage.value = repeator_image ? repeator_image.value : false;
+    imageIndex.value = image_index ? image_index.value : 0;
+    secondaryImage.value = secondary_image ? secondary_image.value : false;
+    repeatorIndex.value = repeator_index ? repeator_index.value : 0;
+    blockIndex.value = block_index ? block_index : 0;
+    isFieldSet.value = is_fieldset ? is_fieldset : false;
     asideFeature.value.openDialog();
 };
-
 
 const homeSeo = ref(false);
 let seoSocialType = ref(null);
@@ -668,128 +700,54 @@ const seoImage = ref(null);
 const selectedImage = ref(null);
 const galleryFormData = ref({});
 let seoData = ref({
-  name: "",
-  description: "",
-  slug: ""
+    name: "",
+    description: "",
+    slug: "",
 });
 
 function toggleSeoModal() {
-  homeSeo.value = !homeSeo.value;
+    homeSeo.value = !homeSeo.value;
 }
 
 function closeSeoModal() {
-  document.body.classList.remove("overflow-hidden");
-  homeSeo.value = false;
-  seoSocialType.value = null;
+    document.body.classList.remove("overflow-hidden");
+    homeSeo.value = false;
+    seoSocialType.value = null;
 }
 
 function toggleSeoImageDialog(socialType) {
-  seoImage.value.openDialog(socialType);
+    seoImage.value.openDialog(socialType);
 }
 
 const removeSeoSelectedImage = (socialType) => {
-  seoSelectedImage.value[socialType] = null;
+    seoSelectedImage.value[socialType] = null;
 };
 
 function seoSelectThisImage(image: Image, socialType = null) {
-  seoSocialType = socialType;
-  if (seoSocialType) {
-    seoSelectedImage.value[seoSocialType] = image;
-  } else {
-    selectedImage.value = image;
-    galleryFormData.value = <Image>{};
-  }
+    seoSocialType = socialType;
+    if (seoSocialType) {
+        seoSelectedImage.value[seoSocialType] = image;
+    } else {
+        selectedImage.value = image;
+        galleryFormData.value = <Image>{};
+    }
 }
-const settingToggler=(blockLayout,index)=>{
+const settingToggler = (blockLayout, index) => {
     builderStore.openSettingTab = false;
     builderStore.changeSettingTab(blockLayout);
-}
+};
 const scrollableDiv = ref(null);
 const scrollAside = () => {
     if (scrollableDiv.value) {
-        scrollableDiv.value.scrollTo({ top: 0, behavior: 'smooth' });
+        scrollableDiv.value.scrollTo({ top: 0, behavior: "smooth" });
     }
 };
 </script>
 
 <template>
-    <component :is="'style'">
-        :root{ --primary-color-100:{{ styles.colorSettings.brand.color }};
-        --base-color-100:{{ styles.colorSettings.heading.color }};
-        --base-color-80:{{ styles.colorSettings.body_text.color }};
-        --button-font-size:
-        <!-- {{
-            styles.buttonSetting.font_size.value +
-            styles.buttonSetting.font_size.unit
-        }} -->
-         --button-font-color:--white-color;
-
-        --button-bg-color:{{
-            styles.colorSettings.brand.color
-        }}; --button-border-color:{{
-            styles.colorSettings.brand.color
-        }};
-
-         --button-hover-font-color:
-        {{  styles.colorSettings.brand.color  }};
-        --button-hover-bg-color:--white-color;
-        --button-border-radius:8px ;
-
-        --text-base:{{
-            styles.typographySetting.base_font.font_size.value +
-            styles.typographySetting.base_font.font_size.unit
-        }};
-         <!-- --tripCart-heading-fontFamily:{{
-            styles.typographySetting.heading_font.font_family.value
-        }}; -->
-         --heading-h1-size:{{
-            styles.typographySetting.heading_font.heading_type.h1.font_size
-                .value + styles.typographySetting.heading_font.font.unit
-        }}; --heading-h2-size:{{
-            styles.typographySetting.heading_font.heading_type.h2.font_size
-                .value + styles.typographySetting.heading_font.font.unit
-        }}; --heading-h3-size:{{
-            styles.typographySetting.heading_font.heading_type.h3.font_size
-                .value + styles.typographySetting.heading_font.font.unit
-        }}; --heading-h4-size:{{
-            styles.typographySetting.heading_font.heading_type.h4.font_size
-                .value + styles.typographySetting.heading_font.font.unit
-        }}; --heading-h5-size:{{
-            styles.typographySetting.heading_font.heading_type.h5.font_size
-                .value + styles.typographySetting.heading_font.font.unit
-        }}; --heading-h6-size:{{
-            styles.typographySetting.heading_font.heading_type.h6.font_size
-                .value + styles.typographySetting.heading_font.font.unit
-        }}; --scroll-to-top-bg: {{ styles.scrollToTopSetting.bg_color.color }};
-        --scroll-to-top-size:
-        {{
-            styles.scrollToTopSetting.size.value +
-            styles.scrollToTopSetting.size.unit
-        }}; --scroll-to-top-right-offset:
-        {{
-            styles.scrollToTopSetting.right_offset.value +
-            styles.scrollToTopSetting.right_offset.unit
-        }}; --scroll-to-top-bottom-offset:
-        {{
-            styles.scrollToTopSetting.bottom_offset.value +
-            styles.scrollToTopSetting.bottom_offset.unit
-        }}; }
-
-        .builder-frontend{
-            --tripCart-fontFamily: {{styles.typographySetting.base_font.font_family.value}};
-            --tripCart-heading-fontFamily: {{styles.typographySetting.heading_font.font_family.value}};
-            h1,h2,h3,h4,h5,h6{
-                font-family: var(--tripCart-heading-fontFamily);
-            }
-        }
-        .base-font-size{
-            font-size: var(--text-base);
-        }
-        <!-- add unit of sizes here not in watch() in all -->
-    </component>
-    <div class="bg-[#F7F7F7] min-h-full ">
+    <div class="bg-[#F7F7F7] h-full">
         <Header />
-        <main class="">
+        <main class="" v-bind="attrs">
             <aside
                 :class="toggleCustomizer ? 'w-[320px]' : ''"
                 class="fixed top-0 bg-white border-r border-base-30 bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
@@ -804,12 +762,15 @@ const scrollAside = () => {
                 >
                     <div
                         v-if="toggleCustomizer"
-                        class="pt-[77px] pb-6 h-screen overflow-y-auto small-scroll" ref="scrollableDiv"
+                        class="pt-[77px] pb-6 h-screen overflow-y-auto small-scroll"
+                        ref="scrollableDiv"
                     >
                         <EditorAside
                             @updateColorSettings="updateColorSettings"
                             @updateTypographySettings="updateTypographySettings"
-                            @updateScrollToTopSettings="updateScrollToTopSettings"
+                            @updateScrollToTopSettings="
+                                updateScrollToTopSettings
+                            "
                             @openImageGallery="openAsideImageGallery"
                             @toggleSeoModal="toggleSeoModal"
                             @scrollAside="scrollAside"
@@ -827,92 +788,193 @@ const scrollAside = () => {
                     </button>
                 </div>
             </aside>
-            <section
+
+            <div
                 :class="
                     toggleCustomizer
                         ? 'pl-[320px]'
                         : 'pl-0 transition-all ease-in-out'
                 "
-                class="builder-frontend base-font-size [font-family:var(--tripCart-fontFamily)] "
+                class="builder-content"
             >
-       
-                <div
-                    v-if="builderStore.userBlockLayouts"
-                    :style="{ '--colorpicker-test': builderStore.color }"
-                    class="max-w-[1386px] p-8 mx-auto"
+                <Iframe
+                    :styles="['body{white-space: pre-wrap;margin:0}']"
+                    :class="responsiveSize"
                 >
-                    <div
-                        class="max-w-[860px] mx-auto"
-                        v-if="builderStore.loader"
+                    <component :is="'style'">
+                        :root{ --primary-color-100:{{
+                            styles.colorSettings.brand.color
+                        }}; --base-color-100:{{
+                            styles.colorSettings.heading.color
+                        }}; --base-color-80:{{
+                            styles.colorSettings.body_text.color
+                        }}; --button-font-size:
+                        <!-- {{
+            styles.buttonSetting.font_size.value +
+            styles.buttonSetting.font_size.unit
+        }} -->
+                        --button-font-color:--white-color; --button-bg-color:{{
+                            styles.colorSettings.brand.color
+                        }}; --button-border-color:{{
+                            styles.colorSettings.brand.color
+                        }}; --button-hover-font-color:
+                        {{ styles.colorSettings.brand.color }};
+                        --button-hover-bg-color:--white-color;
+                        --button-border-radius:8px ; --text-base:{{
+                            styles.typographySetting.base_font.font_size.value +
+                            styles.typographySetting.base_font.font_size.unit
+                        }};
+                        <!-- --tripCart-heading-fontFamily:{{
+            styles.typographySetting.heading_font.font_family.value
+        }}; -->
+                        --heading-h1-size:{{
+                            styles.typographySetting.heading_font.heading_type
+                                .h1.font_size.value +
+                            styles.typographySetting.heading_font.font.unit
+                        }}; --heading-h2-size:{{
+                            styles.typographySetting.heading_font.heading_type
+                                .h2.font_size.value +
+                            styles.typographySetting.heading_font.font.unit
+                        }}; --heading-h3-size:{{
+                            styles.typographySetting.heading_font.heading_type
+                                .h3.font_size.value +
+                            styles.typographySetting.heading_font.font.unit
+                        }}; --heading-h4-size:{{
+                            styles.typographySetting.heading_font.heading_type
+                                .h4.font_size.value +
+                            styles.typographySetting.heading_font.font.unit
+                        }}; --heading-h5-size:{{
+                            styles.typographySetting.heading_font.heading_type
+                                .h5.font_size.value +
+                            styles.typographySetting.heading_font.font.unit
+                        }}; --heading-h6-size:{{
+                            styles.typographySetting.heading_font.heading_type
+                                .h6.font_size.value +
+                            styles.typographySetting.heading_font.font.unit
+                        }}; --scroll-to-top-bg:
+                        {{ styles.scrollToTopSetting.bg_color.color }};
+                        --scroll-to-top-size:
+                        {{
+                            styles.scrollToTopSetting.size.value +
+                            styles.scrollToTopSetting.size.unit
+                        }}; --scroll-to-top-right-offset:
+                        {{
+                            styles.scrollToTopSetting.right_offset.value +
+                            styles.scrollToTopSetting.right_offset.unit
+                        }}; --scroll-to-top-bottom-offset:
+                        {{
+                            styles.scrollToTopSetting.bottom_offset.value +
+                            styles.scrollToTopSetting.bottom_offset.unit
+                        }}; } .builder-frontend{ --tripCart-fontFamily:
+                        {{
+                            styles.typographySetting.base_font.font_family
+                                .value
+                        }}; --tripCart-heading-fontFamily:
+                        {{
+                            styles.typographySetting.heading_font.font_family
+                                .value
+                        }}; h1,h2,h3,h4,h5,h6{ font-family:
+                        var(--tripCart-heading-fontFamily); } } .base-font-size{
+                        font-size: var(--text-base); }
+
+                        <!-- add unit of sizes here not in watch() in all -->
+                    </component>
+                    <section
+                        class="builder-frontend base-font-size [font-family:var(--tripCart-fontFamily)]"
                     >
-                        <FacebookLoader />
-                    </div>
-                    <template
-                        v-else
-                        v-for="(
-                            userBlockLayout, index
-                        ) in builderStore.userBlockLayouts"
-                        :key="index"
-                    >
-                        <section
-                            class="relative outline-option-wrapper scroll-mt-28"
-                            :id="`userBlockLayout-${index}`"
-                            @click="settingToggler(builderStore.userBlockLayouts[index],index)"
+                        <div
+                            v-if="builderStore.userBlockLayouts"
+                            :style="{
+                                '--colorpicker-test': builderStore.color,
+                            }"
+                            class="max-w-[1386px] p-4 sm:p-8 mx-auto"
                         >
-                      
-                            <transition name="slide-up" appear>
-                                <editor-selection
-                                    v-if="
-                                        userBlockLayout.block_name !== 'Bottom Footer'
-                                    "
-                                    :block-layout-count="
-                                        userBlockLayout.block_layout_count
-                                    "
-                                    :index="index"
-                                    :key="index"
-                                    :user-block-id="userBlockLayout.id"
-                                    :user-block-type="
-                                        userBlockLayout.block_type
-                                    "
-                                    @handle-customizer-for-block-layout="
-                                        handleCustomizerForBlockLayout
+                            <div
+                                class="max-w-[860px] mx-auto"
+                                v-if="builderStore.loader"
+                            >
+                                <FacebookLoader />
+                            </div>
+                            <template
+                                v-else
+                                v-for="(
+                                    userBlockLayout, index
+                                ) in builderStore.userBlockLayouts"
+                                :key="index"
+                            >
+                                <section
+                                    class="relative outline-option-wrapper scroll-mt-28"
+                                    :id="`userBlockLayout-${index}`"
+                                    @click="
+                                        settingToggler(
+                                            builderStore.userBlockLayouts[
+                                                index
+                                            ],
+                                            index,
+                                        )
                                     "
                                 >
-                                    {{ userBlockLayout.name }}
-                                </editor-selection>
-                            </transition>
+                                    <transition name="slide-up" appear>
+                                        <div>
+                                            <editor-selection
+                                                v-if="
+                                                    userBlockLayout.block_name !==
+                                                    'Bottom Footer'
+                                                "
+                                                :block-layout-count="
+                                                    userBlockLayout.block_layout_count
+                                                "
+                                                :index="index"
+                                                :key="index"
+                                                :user-block-id="
+                                                    userBlockLayout.id
+                                                "
+                                                :user-block-type="
+                                                    userBlockLayout.block_type
+                                                "
+                                                @handle-customizer-for-block-layout="
+                                                    handleCustomizerForBlockLayout
+                                                "
+                                            >
+                                                {{ userBlockLayout.name }}
+                                            </editor-selection>
+                                        </div>
+                                    </transition>
 
-                            <transition name="slide-up" appear>
-                               
-                                    <component
-                                        :is="
-                                            getBlockComponent(
-                                                userBlockLayout.identifier,
-                                            )
-                                        "
-                                        :id="'userBlockLayout-' + index"
-                                        :index="index"
-                                        :layout_settings="
-                                            userBlockLayout.layout_settings
-                                        "
-                                        :name="userBlockLayout.name"
-                                        :style_settings="
-                                            userBlockLayout.style_settings
-                                        "
-                                        :user-block-id="userBlockLayout.id"
-                                    />
-                             
-                            </transition>
-                        </section>
-                    </template>
-                    <ScrollToTop
-                        v-if="
-                            styles.scrollToTopSetting.enable_scroll_to_top.value
-                        "
-                    />
-                </div>
-            </section>
-
+                                    <transition name="slide-up" appear>
+                                        <div>
+                                            <component
+                                                :is="
+                                                    getBlockComponent(
+                                                        userBlockLayout.identifier,
+                                                    )
+                                                "
+                                                :index="index"
+                                                :layout_settings="
+                                                    userBlockLayout.layout_settings
+                                                "
+                                                :name="userBlockLayout.name"
+                                                :style_settings="
+                                                    userBlockLayout.style_settings
+                                                "
+                                                :user-block-id="
+                                                    userBlockLayout.id
+                                                "
+                                            />
+                                        </div>
+                                    </transition>
+                                </section>
+                            </template>
+                            <ScrollToTop
+                                v-if="
+                                    styles.scrollToTopSetting
+                                        .enable_scroll_to_top.value
+                                "
+                            />
+                        </div>
+                    </section>
+                </Iframe>
+            </div>
             <TemplateLibrary />
         </main>
         <!-- @cancelDelete="showDeleteModal = false" -->
@@ -939,33 +1001,31 @@ const scrollAside = () => {
             leave-to-class="transform opacity-0 scale-95"
         >
         </transition>
-      <select-file ref="asideFeature" @file-selected="selectThisImage"/>
-      <PageSeoSetting
-        v-if="homeSeo"
-        :description="seoData.description"
-        :agency-id="accountStore.companyProfile.id"
-        :seo-selected-image="seoSelectedImage"
-        :slug="seoData.slug"
-        :title="seoData.name || 'Home'"
-        :url="`${authStore.user.agency_domain}/`"
-        page-type="home"
-        @close-modal="closeSeoModal"
-        @open-seo-gallery="toggleSeoImageDialog"
-        @select-seo-image="seoSelectThisImage"
-      />
-      <select-file
-        ref="seoImage"
-        title="Featured Image"
-        @file-selected="seoSelectThisImage"
-      />
+        <select-file ref="asideFeature" @file-selected="selectThisImage" />
+        <PageSeoSetting
+            v-if="homeSeo"
+            :description="seoData.description"
+            :agency-id="accountStore.companyProfile.id"
+            :seo-selected-image="seoSelectedImage"
+            :slug="seoData.slug"
+            :title="seoData.name || 'Home'"
+            :url="`${authStore.user.agency_domain}/`"
+            page-type="home"
+            @close-modal="closeSeoModal"
+            @open-seo-gallery="toggleSeoImageDialog"
+            @select-seo-image="seoSelectThisImage"
+        />
+        <select-file
+            ref="seoImage"
+            title="Featured Image"
+            @file-selected="seoSelectThisImage"
+        />
     </div>
-
 </template>
-<style lang='scss' scoped>
+<style lang="scss" scoped>
 @import "../../../scss/frontend.scss";
 </style>
 <style lang="scss">
-
 :root {
     --section-spacing: 40px 0 0 0;
 }
@@ -978,14 +1038,6 @@ const scrollAside = () => {
 [draggable="true"] {
     @apply shadow-9 bg-white hover:bg-white;
 }
-// .fade-enter-active,
-// .face-leave-active {
-//     transition: opacity 200ms ease-out;
-// }
-// .fade-enter-from,
-// .fade-leave-to {
-//     @apply opacity-0 scale-95;
-// }
 
 .outline-option-wrapper {
     &:hover,
@@ -995,5 +1047,14 @@ const scrollAside = () => {
             @apply block;
         }
     }
+}
+body:has(.builder-content) {
+    overflow: hidden;
+}
+.w-\[420px\] {
+    width: 420px;
+}
+.w-\[767px\] {
+    width: 767px;
 }
 </style>

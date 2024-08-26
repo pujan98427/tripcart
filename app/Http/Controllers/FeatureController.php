@@ -56,12 +56,12 @@ class FeatureController extends Controller
                 $toRedirectionUrl .= '/';
             }
             $userCustomDomain = $agency->has_custom_domain ? $agency->custom_domain : null;
-            $isFromUrlValid = false;
             if($userCustomDomain){
                 $fromUrl = parse_url($request->redirection['from'])['scheme'] . '://' . parse_url($request->redirection['from'])['host'];
                 $isFromUrlValid = ($fromUrl == $userCustomDomain);
             } else{
-                $isFromUrlValid = str_contains($request->redirection['from'], $agency->domain);
+                $hostParts = explode('.', parse_url($request->redirection['from'])['host']);
+                $isFromUrlValid = $hostParts[0] == $agency->domain;
             }
             if(!$isFromUrlValid){
                 return response()->json([

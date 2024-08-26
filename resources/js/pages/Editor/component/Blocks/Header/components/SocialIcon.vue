@@ -44,7 +44,8 @@ const getComponent = (icon: string) => {
         <a
             class="text-[rgb(var(--socialIconColor))] hover:text-[rgb(var(--primary-color-100))] text-sm"
             v-for="(icon,index) in props.social_icons" :key="index"
-            :href="props.urls[icon]?props.urls[icon].value:'#'"
+            :href="props.urls[icon]?props.urls[icon].value:'javascript:void(0);'"
+            :target="props.urls[icon] ? '_blank' : '_self'"
         >
            <component :is="getComponent(icon)"/>
         </a>

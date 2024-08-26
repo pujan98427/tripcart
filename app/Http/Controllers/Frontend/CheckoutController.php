@@ -20,6 +20,7 @@ use Carbon\Carbon;
 use Illuminate\Http\Request;
 use App\Traits\AgencyHomePage;
 use App\Traits\Checkout\CheckoutURI;
+use Illuminate\Support\Facades\DB;
 
 class CheckoutController extends Controller
 {
@@ -33,6 +34,17 @@ class CheckoutController extends Controller
 
     public function index(Request $request)
     {
+        if (session()->has('payment-success-trip')) {
+            $sessionTrip = session('payment-success-trip.trip');
+            $sessionReference = session('payment-success-trip.reference');
+            $requestTrip = request()->get('trip');
+            $requestReference = request()->get('reference');
+            if ($sessionTrip === $requestTrip && $sessionReference === $requestReference) {
+                session()->forget('payment-success-trip');
+                return redirect(route('trip.detail',$requestTrip));
+            }
+        }
+
         $agency = agency();
         $currency = $agency->currency;
 
@@ -193,6 +205,7 @@ class CheckoutController extends Controller
         }
 
         $booking = BookingService::save($request->amount, $request->discount, $request->query('on'), Carbon::createFromFormat('d M, Y (D)', $tripDates["end"])->format('Y-m-d'), $trip->id, $request->payment_type);
+        BookingService::bookingCount($trip,$date,$request);       
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
     }

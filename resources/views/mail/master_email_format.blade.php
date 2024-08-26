@@ -42,13 +42,13 @@
             }
 
             .py-8 {
-                padding-top: 2em;
-                padding-bottom: 2em;
+                padding-top: 32px;
+                padding-bottom: 32px;
             }
 
             .px-8 {
-                padding-left: 2em;
-                padding-right: 2em;
+                padding-left: 32px;
+                padding-right: 32px;
             }
 
             .mx-auto {
@@ -69,15 +69,15 @@
             }
 
             .rounded-lg {
-                border-radius: 0.5em;
+                border-radius: 8px;
             }
 
             .mt-4 {
-                margin-top: 1em;
+                margin-top: 16px;
             }
 
             .space-y-4 > :not([hidden]) ~ :not([hidden]) {
-                margin-top: 1em;
+                margin-top: 16px;
                 margin-bottom: 0;
             }
 
@@ -90,21 +90,31 @@
             }
 
             .text-tc_xxs {
-                font-size: 0.75em;
+                font-size: 12px;
                 line-height: 1.5;
             }
 
             .text-tc_xs {
-                font-size: 0.875em;
+                font-size: 14px;
                 line-height: 1.42;
+            }
+            .text-tc_lg {
+                font-size: 20px;
             }
 
             .mt-10 {
-                margin-top: 2.5em;
+                margin-top: 10px;
             }
 
             .mt-4 {
-                margin-top: 1em;
+                margin-top: 16px;
+            }
+           
+            .text-base{
+                font-size:16px;
+            }
+            .text-xl{
+                font-size: 20px;
             }
 
             .text-base-100 {
@@ -112,7 +122,7 @@
             }
 
             .p-8 {
-                padding: 2em;
+                padding: 32px;
             }
             .[rgb(var(--base-color-80))] {
                 --tw-text-opacity: 1;
@@ -134,26 +144,26 @@
                 text-decoration-line: none;
             }
             .px-4 {
-                padding-left: 1em;
-                padding-right: 1em;
+                padding-left: 16px;
+                padding-right: 16px;
             }
 
             .p-8 {
-                padding: 2em;
+                padding: 32px;
             }
 
             .px-6 {
-                padding-left: 1.5em;
-                padding-right: 1.5em;
+                padding-left: 24px;
+                padding-right: 24px;
             }
 
             .py-8 {
-                padding-top: 2em;
-                padding-bottom: 2em;
+                padding-top: 32px;
+                padding-bottom: 32px;
             }
 
             .p-4 {
-                padding: 1em;
+                padding: 16px;
             }
 
             img {
@@ -169,27 +179,27 @@
             }
 
             .mt-6 {
-                margin-top: 1.5em;
+                margin-top: 24px;
             }
 
             .mb-8 {
-                margin-bottom: 2em;
+                margin-bottom: 32px;
             }
 
             .mt-4 {
-                margin-top: 1em;
+                margin-top: 16px;
             }
 
             .mt-5 {
                 margin-top: 1.25em;
-            }
+`            }
             .my-6 {
-                margin-top: 1.5em;
-                margin-bottom: 1.5em;
+                margin-top: 24px;
+                margin-bottom: 24px;
             }
 
             .mb-6 {
-                margin-bottom: 1.5em;
+                margin-bottom: 24px;
             }
 
             .my-0 {
@@ -198,20 +208,20 @@
             }
 
             .my-8 {
-                margin-top: 2em;
-                margin-bottom: 2em;
+                margin-top: 32px;
+                margin-bottom: 32px;
             }
 
             .mt-1 {
-                margin-top: 0.25em;
+                margin-top: 4px;
             }
 
             .mt-2 {
-                margin-top: 0.5em;
+                margin-top: 8px;
             }
 
             .mt-3 {
-                margin-top: 0.75em;
+                margin-top: 12px;
             }
 
             .bg-[rgb(var(--white-color))] {
@@ -223,7 +233,7 @@
             }
 
             .rounded-2xl {
-                border-radius: 1em;
+                border-radius: 16px;
             }
 
             .text-center {
@@ -241,10 +251,6 @@
                 color: #dcdfea;
             }
 
-            .[rgb(var(--base-color-80))] {
-                color: #4a5578;
-            }
-
             .text-base-90 {
                 color: #30374f;
             }
@@ -255,36 +261,30 @@
             }
 
             .text-6xl {
-                font-size: clamp(1.75em, 0.7896em+ 2.0033vw, 2.5em);
+                font-size: clamp(2.222em, 3vw + 1em, 2.667em);
                 line-height: 1.4;
             }
 
             .text-tc_xl {
-                font-size: clamp(
-                    1.25em,
-                    calc(1.25em+ ((1vw - 7.68px) * 0.1736)),
-                    1.375em
-                );
-                line-height: 1.2;
+                font-size: clamp(1.12em, 1vw + 0.75em,  1.223em);
             }
 
             .text-tc_lg {
-                font-size: 1.25em;
-                line-height: 1.6;
+                font-size: clamp(1em, 2vw + 0.5em, 1.111em);
             }
             .mr-3 {
-                margin-right: 0.75em;
+                margin-right: 12px;
             }
 
             .space-y-4 > :not([hidden]) ~ :not([hidden]) {
-                margin-top: 1em;
+                margin-top: 16px;
             }
 
             .space-y-6 > :not([hidden]) ~ :not([hidden]) {
-                margin-top: 1.5em;
+                margin-top: 24px;
             }
             .space-x-6 > :not([hidden]) ~ :not([hidden]) {
-                margin-left: 1.5em;
+                margin-left: 24px;
             }
             .flex {
                 display: flex;
@@ -295,7 +295,7 @@
             }
 
             .rounded-lg {
-                border-radius: 0.5em;
+                border-radius: 8px;
             }
 
             .leading-\[1\.5\] {
@@ -307,8 +307,8 @@
             }
 
             .py-2\.5 {
-                padding-top: 0.625em;
-                padding-bottom: 0.625em;
+                padding-top: 10px;
+                padding-bottom: 10px;
             }
 
             .font-medium {
@@ -433,7 +433,7 @@
                                     <tr>
                                         <td class="content-cell">
                                             <div
-                                                class="p-8 text-tc_xs bg-white border-base-30 rounded-lg space-y-4"
+                                                class="p-8 text-base bg-white border-base-30 rounded-lg space-y-4"
                                             >
                                                 {{ Illuminate\Mail\Markdown::parse($basic_info["body"]) }}
                                             </div>

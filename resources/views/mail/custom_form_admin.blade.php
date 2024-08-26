@@ -1,4 +1,4 @@
-@extends('mail.partials.layout')
+@extends('mail.partials.layout', ['hasCustomFooter' => true])
 @section('body')
     <table class="inner-body" align="center" width="570" cellpadding="0" cellspacing="0" role="presentation">
         <!-- Body content -->
@@ -9,7 +9,7 @@
                         Hello {{ $agency->user->first_name }} {{ $agency->user->last_name }},
                     </p>
                     <div class="mt-8">
-                       You have received a form submission on {{ $agency->title }}
+                        You have received a form submission on {{ $agency->title }}
                     </div>
                     <div class="mt-4">
                         Here are the details of the submission:
@@ -17,7 +17,7 @@
                             @if(!in_array($key, ["_token", "custom_form_id", "g-recaptcha-response"]))
                                 <div class="mt-2">
                                     <strong>
-                                        {{ ucwords($key) }} :
+                                        {{ ucwords($customFormFields[$key]) }} :
                                     </strong>
                                     {{ is_array($value) ? implode(", ", $value) :  $value }}
                                 </div>
@@ -26,7 +26,7 @@
                     </div>
                     <div class="mt-8">
                         Best regards,
-                        <br />
+                        <br/>
                         <strong>
                             Tripcart Team
                         </strong>

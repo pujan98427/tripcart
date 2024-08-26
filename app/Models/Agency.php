@@ -113,6 +113,11 @@ class Agency extends Model
                     'name' => 'Blog',
                     'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->post),
                     'links' => []
+                ],
+                [
+                    'name' => 'Contact',
+                    'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/contact'),
+                    'links' => []
                 ]
             ];
         });
@@ -128,7 +133,7 @@ class Agency extends Model
             }, function ($query) use ($domain) {
                 return $query->whenDomainNotPresent($domain);
             });
-        }        
+        }
     }
 
     // Define the query scope for when domain is present
@@ -232,5 +237,15 @@ class Agency extends Model
     public function countryDetails():BelongsTo
     {
         return $this->belongsTo(Country::class, 'country_id');
+    }
+
+    public function smtp()
+    {
+        return $this->hasOne(Smtp::class, 'agency_id');
+    }
+
+    public function getSubDomainAttribute()
+    {
+        return $this->domain. '.' . env('HOSTING_DOMAIN_URL');
     }
 }

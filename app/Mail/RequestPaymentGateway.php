@@ -36,11 +36,12 @@ class RequestPaymentGateway extends Mailable
     public function content(): Content
     {
         return new Content(
-            view: 'mail.request_payment_gateway',
+            markdown: 'mail.request_payment_gateway',
             with: [
-                'appName' => $this->mailData['name'],
+                'appName'    => $this->mailData['name'],
                 'appWebsite' => $this->mailData['website'],
-                'messages' => $this->mailData['message'],
+                'messages'   => $this->mailData['message'],
+                'agency'     => $this->mailData['agency'],
             ]
         );
     }

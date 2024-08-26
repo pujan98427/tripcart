@@ -42,6 +42,7 @@ const fetchIntegrationData = async () => {
     try{
         const response = await getSmtpSetting();
         smtp.value = response.data.data.integration;
+        getIntegrationData();
     }catch (e) {
         toast.error("Error while fetching integration");
     }
@@ -58,6 +59,7 @@ const fetchIntegrationData = async () => {
                         for="email_address"
                     >
                     SMTP Host
+                        <span class="text-alert-red">*</span>
                     </label>
                 </div>
                 <div class="flex-1">
@@ -67,7 +69,7 @@ const fetchIntegrationData = async () => {
                             placeholder=""
                             type="text"
                             v-model="smtp.host"
-                            @change="getIntegrationData"
+                            @input="getIntegrationData"
                         />
                     </div>
 
@@ -81,6 +83,7 @@ const fetchIntegrationData = async () => {
                         for="email_address"
                     >
                     SMTP Port
+                        <span class="text-alert-red">*</span>
                     </label>
                 </div>
                 <div class="flex-1">
@@ -90,7 +93,7 @@ const fetchIntegrationData = async () => {
                             placeholder=""
                             type="number"
                             v-model="smtp.port"
-                            @change="getIntegrationData"
+                            @input="getIntegrationData"
                         />
                     </div>
 
@@ -104,6 +107,7 @@ const fetchIntegrationData = async () => {
                         for="email_address"
                     >
                     SMTP Username
+                        <span class="text-alert-red">*</span>
                     </label>
                 </div>
                 <div class="flex-1">
@@ -113,7 +117,7 @@ const fetchIntegrationData = async () => {
                             placeholder=""
                             type="text"
                             v-model="smtp.username"
-                            @change="getIntegrationData"
+                            @input="getIntegrationData"
                         />
                     </div>
 
@@ -127,6 +131,7 @@ const fetchIntegrationData = async () => {
                         for="email_address"
                     >
                     SMTP Password
+                        <span class="text-alert-red">*</span>
                     </label>
                 </div>
                 <div class="flex-1">
@@ -136,7 +141,7 @@ const fetchIntegrationData = async () => {
                             placeholder="***********"
                             :type="passwordTypePassword ? 'password' : 'text'"
                             v-model="smtp.password"
-                            @change="getIntegrationData"
+                            @input="getIntegrationData"
                         />
                         <span
                         v-if="!passwordTypePassword"

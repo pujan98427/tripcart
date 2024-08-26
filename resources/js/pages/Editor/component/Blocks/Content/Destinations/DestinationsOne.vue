@@ -1,191 +1,224 @@
 <script lang="ts" setup>
-import { ref,reactive, watch, onMounted } from 'vue';
+import { ref, reactive, watch, onMounted } from "vue";
 import { getDestination } from "@/services/editor";
 
 interface PropsInterface {
     name: string;
     index: string | number;
     userBlockId: number;
-    layout_settings:Object;
-    style_settings:Object;
+    layout_settings: Object;
+    style_settings: Object;
 }
-interface Style{
-    "buttonType": string;
+interface Style {
+    buttonType: string;
 }
 
 const props = withDefaults(defineProps<PropsInterface>(), {
     name: "Default Section",
     index: 0,
     userBlockId: null,
-    layout_settings:null,
-    style_settings:null
+    layout_settings: null,
+    style_settings: null,
 });
 
 const styles = reactive<Style>({
-    "buttonType": props.style_settings && props.style_settings[0] && props.style_settings[0].options?props.style_settings[0].value:'filled',
-})
+    buttonType:
+        props.style_settings &&
+        props.style_settings[0] &&
+        props.style_settings[0].options
+            ? props.style_settings[0].value
+            : "filled",
+});
 
 const destinationsData = ref([]);
 const showDummyData = ref(true);
-const defaultLayoutSettings =ref(
-    [
-        {
-            "type":"layout_selection",
-            "text" : "Layout",
-            "name":"layout_selector",
-            "options" : {
-                "image" : {"text" : "Image", "value" : null},
-                "video" : {"text" : "Video", "value" : null}
-            },
-            "value":null,
-            "classes":'border-b my-4',
+const defaultLayoutSettings = ref([
+    {
+        type: "layout_selection",
+        text: "Layout",
+        name: "layout_selector",
+        options: {
+            image: { text: "Image", value: null },
+            video: { text: "Video", value: null },
         },
-        {
-            "type":"text",
-            "name":"title",
-            "text" : "Title",
-            "value" : "Choose Your Destination",
-            "classes":'my-2',
+        value: null,
+        classes: "border-b my-4",
+    },
+    {
+        type: "text",
+        name: "title",
+        text: "Title",
+        value: "Choose Your Destination",
+        classes: "my-2",
+    },
+    {
+        type: "description",
+        name: "description",
+        text: "Description",
+        value: "You can change this section from Website Settings > Website Builder > Destinations.",
+        classes: "border-b my-4",
+    },
+    {
+        type: "select",
+        name: "destination_filter",
+        text: "Choose Destinations",
+        value: "custom",
+        options: ["custom"],
+        destinations_id: null,
+        classes: "border-b my-4",
+    },
+    {
+        type: "text",
+        name: "destionation_button_label",
+        text: "Destination Button Label",
+        value: "Explore All Tours",
+        classes: "my-2",
+    },
+    {
+        type: "text",
+        name: "button_label",
+        text: "Button Label",
+        value: "View All Destinations",
+        classes: "my-2",
+    },
+    {
+        type: "url",
+        name: "button_url",
+        text: "Button URL",
+        value: null,
+        classes: "border-b my-4",
+    },
+]);
+const defaultStyleSettings = ref([
+    {
+        type: "selection_option",
+        text: "Button Type",
+        name: "button_type",
+        value: "ghost",
+        options: {
+            filled: { text: "Filled", value: null },
+            ghost: { text: "Ghost", value: null },
         },
-        {
-            "type":"description",
-            "name":"description",
-            "text" : "Description",
-            "value" : "You can change this section from Website Settings > Website Builder > Destinations.",
-            "classes":'border-b my-4',
-        },
-        {
-            "type":"select",
-            "name":"destination_filter",
-            "text" : "Choose Destinations",
-            "value":"custom",
-            "options":[
-                "custom"
-            ],
-            "destinations_id":null,
-            "classes":'border-b my-4',
-        },
-        {
-            "type":"text",
-            "name":"destionation_button_label",
-            "text" : "Destination Button Label",
-            "value" : "Explore All Tours",
-            "classes":'my-2',
-        },
-        {
-            "type":"text",
-            "name":"button_label",
-            "text" : "Button Label",
-            "value" : "View All Destinations",
-            "classes":'my-2',
-        },
-        {
-            "type":"url",
-            "name":"button_url",
-            "text" : "Button URL",
-            "value" : null,
-            "classes":'border-b my-4',
-        },
-    ]);
-const defaultStyleSettings = ref(
-    [
-        {
-            "type":"selection_option",
-            "text" : "Button Type",
-            "name" : "button_type",
-            "value" : "ghost",
-            "options" : {
-                "filled" : {"text" : "Filled", "value" : null},
-                "ghost" : {"text" : "Ghost", "value" : null},
-            },
-            "classes":'border-b my-4',
-        },
-        {
-            "name": "custom_css",
-            "type": "custom_css",
-            "text": "Custom CSS",
-            "value": null,
-            "classes": "",
-        },
-    ]);
-watch( props, () => {
+        classes: "border-b my-4",
+    },
+    {
+        name: "custom_css",
+        type: "custom_css",
+        text: "Custom CSS",
+        value: null,
+        classes: "",
+    },
+]);
+watch(props, () => {
     showDummyData.value = false;
-    styles.buttonType= props.style_settings && props.style_settings[0] && props.style_settings[0].value?props.style_settings[0].value:'filled';
+    styles.buttonType =
+        props.style_settings &&
+        props.style_settings[0] &&
+        props.style_settings[0].value
+            ? props.style_settings[0].value
+            : "filled";
     getDestinationsData();
 });
 onMounted(() => {
-    if(JSON.stringify(props.layout_settings) !== JSON.stringify(defaultLayoutSettings.value)){
+    if (
+        JSON.stringify(props.layout_settings) !==
+        JSON.stringify(defaultLayoutSettings.value)
+    ) {
         showDummyData.value = false;
     }
-    if(JSON.stringify(props.style_settings) !== JSON.stringify(defaultStyleSettings.value)){
+    if (
+        JSON.stringify(props.style_settings) !==
+        JSON.stringify(defaultStyleSettings.value)
+    ) {
         showDummyData.value = false;
     }
     getDestinationsData();
 });
 const getDestinationsData = async () => {
-    try{
-        const response = await getDestination({layout_settings:props.layout_settings});
+    try {
+        const response = await getDestination({
+            layout_settings: props.layout_settings,
+        });
         destinationsData.value = response.data.data;
-    }catch (error) {
+    } catch (error) {
         console.warn(error.message);
     }
-}
+};
 </script>
 <template>
     <component :is="'style'">
-        {{ props.style_settings[1]?props.style_settings[1].value:'' }}
+        {{ props.style_settings[1] ? props.style_settings[1].value : "" }}
     </component>
-    <div  class="m-[var(--section-spacing)] relative destination-section">
-        <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto" v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].value">{{ props.layout_settings[1].value }}</h2>
+    <div class="m-[var(--section-spacing)] relative destination-section">
+        <h2
+            class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
+            v-if="
+                props.layout_settings &&
+                props.layout_settings[1] &&
+                props.layout_settings[1].value
+            "
+        >
+            {{ props.layout_settings[1].value }}
+        </h2>
         <p
             class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
-            v-if="props.layout_settings && props.layout_settings[2] && props.layout_settings[2].value"
+            v-if="
+                props.layout_settings &&
+                props.layout_settings[2] &&
+                props.layout_settings[2].value
+            "
         >
             {{ props.layout_settings[2].value }}
         </p>
         <div
-            class="container-1320 mx-auto flex flex-wrap justify-center gap-5 md:gap-[22px] mt-8 md:mt-14"
+            class="container-1320 mx-auto flex flex-wrap justify-center gap-y-8 gap-x-[22px] mt-8 md:mt-14"
         >
             <template v-if="showDummyData">
                 <div
-                    v-for="(item,index) in 3"
+                    v-for="(item, index) in 3"
                     class="relative group sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]"
                 >
-                <!-- group-hover:h-[calc(100%_-_50px)] h-full -->
-                    <figure class="rounded-lg flex items-center justify-center dest-thumbnail">
+                    <!-- group-hover:h-[calc(100%_-_50px)] h-full -->
+                    <figure
+                        class="rounded-lg flex items-center justify-center dest-thumbnail"
+                    >
                         <img
                             :src="`/images/blocks/destination/destination-1.jpg`"
                             alt="destination fallback image"
                             class="rounded-lg aspect-[5/6] h-full"
                         />
                     </figure>
-                    <div class="translate-y-0 group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out">
-                        <div
-                            class="pt-8  text-center "
-                        >
+                    <div
+                        class="translate-y-0 group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out"
+                    >
+                        <div class="pt-8 text-center">
                             <div
-                                class="group-hover:translate-y-0  duration-300 transition-all ease-in-out"
+                                class="group-hover:translate-y-0 duration-300 transition-all ease-in-out"
                             >
-                                <h3 class="text-tc_xl text-[rgb(var(--base-color-100))] dest-title">
+                                <h3
+                                    class="text-tc_xl text-[rgb(var(--base-color-100))] dest-title"
+                                >
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
-                                        href="javascript:void()"
-                                    >Nepal</a
+                                        href="javascript:void(0);"
+                                        >Nepal</a
                                     >
                                 </h3>
 
-                                <p class=" mt-2 dest-description">
-                                    15 tours
-                                </p>
+                                <p class="mt-2 dest-description">15 tours</p>
                             </div>
                             <div
-                                class="relative mt-4 translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
+                                class="absolute group:relative mt-4 w-full translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
                             >
                                 <a
-                                    v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
-                                    class="inline-block text-tc_sm rounded-lg py-[7px] px-6 group  font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] dest-btn"
+                                    v-if="
+                                        props.layout_settings &&
+                                        props.layout_settings[4] &&
+                                        props.layout_settings[4].value
+                                    "
+                                    class="inline-block text-tc_sm rounded-lg py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] dest-btn"
                                     href="javascript:void();"
-                                >{{ props.layout_settings[4].value }}</a
+                                    >{{ props.layout_settings[4].value }}</a
                                 >
                             </div>
                         </div>
@@ -194,16 +227,19 @@ const getDestinationsData = async () => {
             </template>
             <template v-else>
                 <div
-                    v-for="(destination,index) in destinationsData" :key="index"
+                    v-for="(destination, index) in destinationsData"
+                    :key="index"
                     class="relative group sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]"
                 >
-                <!-- group-hover:h-[calc(100%_-_50px)] h-full -->
-                    <figure class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out flex items-center justify-center min-h-[280px]thumbnail">
+                    <!-- group-hover:h-[calc(100%_-_50px)] h-full -->
+                    <figure
+                        class="group-hover:scale-y-[0.9] origin-top scale-100 duration-300 transition-all ease-in-out flex items-center justify-center min-h-[280px]thumbnail"
+                    >
                         <img
                             :src="destination.image"
                             alt=""
                             v-if="destination.image"
-                            class="rounded-lg aspect-[5/6] object-cover "
+                            class="rounded-lg aspect-[5/6] object-cover"
                         />
                         <img
                             v-else
@@ -212,33 +248,44 @@ const getDestinationsData = async () => {
                             class="rounded-lg aspect-[5/6] h-full"
                         />
                     </figure>
-                    <div class="translate-y-0 group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out">
-                        <div
-                            class="pt-8  text-center "
-                        >
+                    <div
+                        class="translate-y-0 group-hover:-translate-y-[50px] duration-300 transition-all ease-in-out"
+                    >
+                        <div class="pt-8 text-center">
                             <div
-                                class="group-hover:translate-y-0  duration-300 transition-all ease-in-out"
+                                class="group-hover:translate-y-0 duration-300 transition-all ease-in-out"
                             >
-                                <h3 class="text-tc_xl text-[rgb(var(--base-color-100))] dest-title">
+                                <h3
+                                    class="text-tc_xl text-[rgb(var(--base-color-100))] dest-title"
+                                >
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
-                                        href="javascript:void()"
-                                    >{{ destination.name }}</a
+                                        href="javascript:void(0);"
+                                        >{{ destination.name }}</a
                                     >
                                 </h3>
 
-                                <p class=" mt-2 dest-description">
-                                    {{ destination.trips_count }} {{ destination.trips_count>1?'tours':'tour' }}
+                                <p class="mt-2 dest-description">
+                                    {{ destination.trips_count }}
+                                    {{
+                                        destination.trips_count > 1
+                                            ? "tours"
+                                            : "tour"
+                                    }}
                                 </p>
                             </div>
                             <div
-                                class="relative mt-4 translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
+                                class="absolute group:relative mt-4 w-full translate-y-[97px] opacity-0 group-hover:opacity-100 group-hover:translate-y-0 group-hover:block duration-300 transition-all ease-in-out"
                             >
                                 <a
-                                    v-if="props.layout_settings && props.layout_settings[4] && props.layout_settings[4].value"
+                                    v-if="
+                                        props.layout_settings &&
+                                        props.layout_settings[4] &&
+                                        props.layout_settings[4].value
+                                    "
                                     class="inline-block text-tc_sm rounded-lg py-[7px] px-6 group font-medium transition-all border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))] dest-btn"
-                                    href="javascript:void();"
-                                >{{ props.layout_settings[4].value }}</a
+                                    href="javascript:void(0);"
+                                    >{{ props.layout_settings[4].value }}</a
                                 >
                             </div>
                         </div>
@@ -248,13 +295,36 @@ const getDestinationsData = async () => {
         </div>
         <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
             <a
-                v-if="props.layout_settings && props.layout_settings[5] && props.layout_settings[5].value"
+                v-if="
+                    props.layout_settings &&
+                    props.layout_settings[5] &&
+                    props.layout_settings[5].value
+                "
                 class="inline-block text-tc_sm group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
-                :class="props.style_settings && props.style_settings[0] && props.style_settings[0].value && props.style_settings[0].value=='filled'
-                            ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
-                            : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'"
-                :href="props.layout_settings && props.layout_settings[6] && props.layout_settings[6].value?props.layout_settings[6].value:'#'"
-            >{{ props.layout_settings[5].value }}</a>
+                :class="
+                    props.style_settings &&
+                    props.style_settings[0] &&
+                    props.style_settings[0].value &&
+                    props.style_settings[0].value == 'filled'
+                        ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
+                        : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
+                "
+                :target="
+                    props.layout_settings &&
+                    props.layout_settings[6] &&
+                    props.layout_settings[6].value
+                        ? '_blank'
+                        : '_self'
+                "
+                :href="
+                    props.layout_settings &&
+                    props.layout_settings[6] &&
+                    props.layout_settings[6].value
+                        ? props.layout_settings[6].value
+                        : 'javascript:void(0);'
+                "
+                >{{ props.layout_settings[5].value }}</a
+            >
         </div>
     </div>
     <!--    </section>-->

@@ -29,9 +29,20 @@ class BlogPageSeeder extends Seeder
                 "author_id" => $agency->user_id,
                 "published_on" => now()
             ]);
+            array_push($pages, [
+                "title" => "Privacy Policy",
+                "slug" => "privacy-policy",
+                "status" => true,
+                "published" => true,
+                "description" => "",
+                "agency_id" => $agency->id,
+                "user_id" => $agency->user_id,
+                "author_id" => $agency->user_id,
+                "published_on" => now()
+            ]);
         }
         if (count($pages) > 0) {
-            array_walk($pages, fn ($page) => BlogPage::create($page));
+            array_walk($pages, fn ($page) => BlogPage::updateOrCreate(["agency_id" => $agency->id, "slug" => $page['slug']],$page));
         }
     }
 }

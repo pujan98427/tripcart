@@ -42,7 +42,10 @@ watch( props, () => {
                             :key="index"
                         >
                             <a
-                                :href="navigation.link"
+                                :href="navigation.link? navigation.link : 'javascript:void(0);'"
+                                :target="
+                                   navigation.link ? '_blank' : '_self'
+                                "
                                 class="hover:text-[rgb(var(--primary-color-100))]"
                                 >{{ navigation.label }}
                             </a>

@@ -11,7 +11,7 @@ return new class extends Migration {
     public function up(): void
     {
         Schema::table('blog_pages', function (Blueprint $table) {
-            $table->dropForeign(["parent_id"]);
+            // $table->dropForeign(["parent_id"]);
             $table->foreignId("parent_id")->nullable()->change()->constrained("blog_pages")->nullOnDelete();
         });
     }

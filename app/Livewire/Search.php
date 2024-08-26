@@ -70,12 +70,14 @@ class Search extends Component
 
     public function mount(): void
     {
-        if(request()->has('date')){
+        if (request()->has('date')) {
             $this->filterDates = request()->get('date');
         }
         $agency = Agency::with([
-            'user', 'user.Seo', 'defaultOfManyMenu' => fn ($q) => $q->with([
-                'menus' => fn ($q) => $q->with('submenus.submenus')->whereNull('parent_id')
+            'user',
+            'user.Seo',
+            'defaultOfManyMenu' => fn($q) => $q->with([
+                'menus' => fn($q) => $q->with('submenus.submenus')->whereNull('parent_id')
             ])
         ])->filterByDomain()->first();
 
@@ -89,15 +91,16 @@ class Search extends Component
             ->selectRaw('MAX(selling_price) AS maxPrice, MIN(selling_price) AS minPrice')
             ->where('is_default', true)
             ->first();
-            $this->minPrice = $prices->minPrice;
-            $this->maxPrice = $prices->maxPrice;
+        $this->minPrice = 0;
+        $this->maxPrice = $prices->maxPrice;
+
         /*
          * Set values for filters
          */
         if (!blank(request('destination'))) {
             $this->destinationSlug = request('destination');
         }
-        if (!blank(request('minPrice')) AND !blank(request('maxPrice'))) {
+        if (!blank(request('minPrice')) and !blank(request('maxPrice'))) {
             $minPrice = (int) request('minPrice');
             $maxPrice = (int) request('maxPrice');
 
@@ -114,7 +117,7 @@ class Search extends Component
             }
         }
 
-        if (!blank(request('startDuration')) AND request('endDuration')){
+        if (!blank(request('startDuration')) and request('endDuration')) {
             $this->filterStartDuration = request('startDuration');
             $this->filterEndDuration = request('endDuration');
             $this->filterDurations = [$this->filterStartDuration, $this->filterEndDuration];
@@ -132,10 +135,10 @@ class Search extends Component
 
         if (!empty($this->destinationSlug)) {
             $destination = TripDestination::query()
-                ->with(["seoSetting","seoSocialSetting.galleries"])
+                ->with(["seoSetting", "seoSocialSetting.galleries"])
                 ->where(
                     [
-                        'slug' => $this->destinationChildSlug?$this->destinationChildSlug:$this->destinationSlug,
+                        'slug' => $this->destinationChildSlug ? $this->destinationChildSlug : $this->destinationSlug,
                         'agency_id' => $agency->id,
                     ]
                 )
@@ -151,13 +154,12 @@ class Search extends Component
             $this->title = $destination->name;
             $this->description = $destination->description;
             //seo data populate
-            if($destination->description !== "" && $destination->description !== '""' && $destination->description !== null && $destination->description !=='null')
-            {
+            if ($destination->description !== "" && $destination->description !== '""' && $destination->description !== null && $destination->description !== 'null') {
                 $this->decodedDescription = $destination && $destination->description ? $destination->description : null;
             }
 
             $seoMataHeader = $destination->seoSetting;
-            if($seoMataHeader){
+            if ($seoMataHeader) {
                 $seoMataHeader->socialSettings = $destination->seoSocialSetting;
                 $mapper = new SeoMapper();
                 $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
@@ -166,30 +168,29 @@ class Search extends Component
 
         if (!empty($this->activitySlug)) {
             $activity = TripActivity::query()
-                ->with(["seoSetting","seoSocialSetting.galleries"])
+                ->with(["seoSetting", "seoSocialSetting.galleries"])
                 ->where(
                     [
                         'slug' => $this->activitySlug,
                         'agency_id' => $agency->id,
                     ]
                 )
-                ->select('id', 'slug', 'name','description')
+                ->select('id', 'slug', 'name', 'description')
                 ->first();
 
-                if(is_null($activity)){
-                    abort(404);
-                }
+            if (is_null($activity)) {
+                abort(404);
+            }
 
             $this->filterActivities[] = $activity->id;
             $this->title = $activity->name;
             $this->description = $activity->description;
             //seo data populate
-            if($activity->description !== "" && $activity->description !== '""' && $activity->description !== null && $activity->description !=='null')
-            {
+            if ($activity->description !== "" && $activity->description !== '""' && $activity->description !== null && $activity->description !== 'null') {
                 $this->decodedDescription = $activity && $activity->description ? $activity->description : null;
             }
             $seoMataHeader = $activity->seoSetting;
-            if($seoMataHeader){
+            if ($seoMataHeader) {
                 $seoMataHeader->socialSettings = $activity->seoSocialSetting;
                 $mapper = new SeoMapper();
                 $this->seoMataHeaders = $mapper->toArray($seoMataHeader);
@@ -203,14 +204,14 @@ class Search extends Component
             ->with(
                 [
                     'childDestinations' => function ($query) {
-                        $query->withCount(['trips'=>function($builder){
-                            $builder->where('is_published',true);
+                        $query->withCount(['trips' => function ($builder) {
+                            $builder->where('is_published', true);
                         }]);
                     }
                 ]
             )
-            ->withCount(['trips'=>function($builder){
-                $builder->where('is_published',true);
+            ->withCount(['trips' => function ($builder) {
+                $builder->where('is_published', true);
             }])
             ->get()
             ->sortByDesc('created_by');
@@ -228,13 +229,13 @@ class Search extends Component
             $this->durations = collect([5]);
         }
 
-        $this->activities = TripActivity::where('agency_id', agency()->id)->withCount(['trips'=>function($builder){
-                $builder->where('is_published',true);
-            }])->get();
+        $this->activities = TripActivity::where('agency_id', agency()->id)->withCount(['trips' => function ($builder) {
+            $builder->where('is_published', true);
+        }])->get();
 
-        $this->difficultyLevels = DifficultyLevel::where('agency_id', agency()->id)->withCount(['trips'=>function($builder){
-                $builder->where('is_published',true);
-            }])->get();
+        $this->difficultyLevels = DifficultyLevel::where('agency_id', agency()->id)->withCount(['trips' => function ($builder) {
+            $builder->where('is_published', true);
+        }])->get();
     }
 
     private function setDefaultTitle(): void
@@ -245,7 +246,7 @@ class Search extends Component
     #[Layout('layouts.app')]
     public function render()
     {
-        return view('livewire.search', ['trips' => $this->applySearch(),"params" => request()->all(), 'monthLists' => $this->getMonthlyTripCounts()]);
+        return view('livewire.search', ['trips' => $this->applySearch(), "params" => request()->all(), 'monthLists' => $this->getMonthlyTripCounts()]);
     }
 
     private function applySearch()
@@ -261,7 +262,7 @@ class Search extends Component
                 foreach ($parentFilters as $parentFilterId) {
                     $filters[] = $parentFilterId;
                     $parentDestination = TripDestination::with('childDestinations')->where('agency_id', agency()->id)->whereId($parentFilterId)->first();
-                    if ($parentDestination){
+                    if ($parentDestination) {
                         $filters = array_merge($filters, $parentDestination->childDestinations->pluck('id')->toArray());
                     }
                     $filters = array_unique($filters);
@@ -279,18 +280,18 @@ class Search extends Component
             ->when(!empty($this->filterDifficultyLevels), function ($query) {
                 $query->whereIn('difficulty_level_id', $this->filterDifficultyLevels);
             })->when(!empty($this->filterDates), function ($query) {
-                $filterDates = $this->filterDates;        
+                $filterDates = $this->filterDates;
                 list($year, $month) = explode('-', $filterDates);
                 $query->whereHas('dates', function ($q) use ($year, $month) {
                     $q->where(function ($query) use ($year, $month) {
                         $query->where(function ($subQuery) use ($year, $month) {
                             $subQuery->whereYear('starting_at', '<=', $year)->whereYear('repeat_ends_at', '>=', $year)
-                                    ->where(function ($innerQuery) use ($month) {
-                                        $innerQuery->whereMonth('starting_at', '<=', $month)
+                                ->where(function ($innerQuery) use ($month) {
+                                    $innerQuery->whereMonth('starting_at', '<=', $month)
                                         ->orWhere(function ($deepInnerQuery) use ($month) {
                                             $deepInnerQuery->whereMonth('repeat_ends_at', '>=', $month);
                                         });
-                                    });
+                                });
                         });
                     });
                 });
@@ -306,7 +307,7 @@ class Search extends Component
             ->orderBy($this->sortField, $this->sortDirection)
             ->paginate(config('travel-sass.search_per_page'));
     }
-    
+
     private function getMonthlyTripCounts()
     {
         $monthlyDates = generateMonthlyArray();
@@ -322,13 +323,13 @@ class Search extends Component
                 ->whereHas('dates', function ($query) use ($year, $month) {
                     $query->where(function ($subQuery) use ($year, $month) {
                         $subQuery->whereYear('starting_at', '<=', $year)
-                                ->whereYear('repeat_ends_at', '>=', $year)
-                                ->where(function ($innerQuery) use ($month) {
-                                    $innerQuery->whereMonth('starting_at', '<=', $month)
-                                                ->orWhere(function ($deepInnerQuery) use ($month) {
-                                                    $deepInnerQuery->whereMonth('repeat_ends_at', '>=', $month);
-                                                });
-                                });
+                            ->whereYear('repeat_ends_at', '>=', $year)
+                            ->where(function ($innerQuery) use ($month) {
+                                $innerQuery->whereMonth('starting_at', '<=', $month)
+                                    ->orWhere(function ($deepInnerQuery) use ($month) {
+                                        $deepInnerQuery->whereMonth('repeat_ends_at', '>=', $month);
+                                    });
+                            });
                     });
                 })
                 ->count();
@@ -347,21 +348,21 @@ class Search extends Component
 
     public function hydrate()
     {
-        $this->destinations->loadCount(['trips'=>function($builder){
-            $builder->where('is_published',true);
+        $this->destinations->loadCount(['trips' => function ($builder) {
+            $builder->where('is_published', true);
         }]);
         foreach ($this->destinations as $destination) {
-            $destination->childDestinations->loadCount(['trips'=>function($builder){
-                $builder->where('is_published',true);
+            $destination->childDestinations->loadCount(['trips' => function ($builder) {
+                $builder->where('is_published', true);
             }]);
         }
 
-        $this->activities->loadCount(['trips'=>function($builder){
-            $builder->where('is_published',true);
+        $this->activities->loadCount(['trips' => function ($builder) {
+            $builder->where('is_published', true);
         }]);
 
-        $this->difficultyLevels->loadCount(['trips'=>function($builder){
-            $builder->where('is_published',true);
+        $this->difficultyLevels->loadCount(['trips' => function ($builder) {
+            $builder->where('is_published', true);
         }]);
     }
 

@@ -41,7 +41,7 @@ class CustomFormRequest extends FormRequest
             ->get();
 
         foreach ($customFormFields as $customFormField) {
-            if ($customFormField->is_required) {
+            if ($customFormField->is_required && $customFormField->is_active) {
                 $rules[$customFormField->slug] = 'required';
             }
         }

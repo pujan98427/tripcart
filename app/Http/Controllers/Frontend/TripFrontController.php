@@ -28,6 +28,9 @@ class TripFrontController extends Controller
     }
     public function tripDetail(Request $request, $slug)
     {
+        if (session()->has('payment-success-trip')) {
+            session()->forget('payment-success-trip');
+        }
         $trip_url = explode('/', $request->path())[0];
 
         $agency = Agency::with([
@@ -71,8 +74,11 @@ class TripFrontController extends Controller
                             $answer        = data_get((json_decode($faq->faqable->description, true) ?? [])["blocks"], "0.data.text");
                             $faq_schemas[] = [
                                 '@type'    => "Question",
-                                'question' => $faq->faqable->title,
-                                'answer'   => $answer,
+                                'name' => $faq->faqable->title,
+                                'acceptedAnswer'   => [
+                                    '@type'    => "Answer",
+                                    'text' => $answer
+                                ],
                             ];
                         }
                     }

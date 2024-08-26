@@ -19,7 +19,7 @@
     <input
         type="hidden"
         name="custom_form_id"
-        value="{{ $customFormFields->first() ? $customFormFields->first()->id : null }}"
+        value="{{ $customFormFields->first() ? $customFormFields->first()->custom_form_id : null }}"
     />
     <div class="flex gap-4">
         <div class="flex-1 py-4 space-y-6">
@@ -47,14 +47,7 @@
                     @endif
 
                     @if ($field->type === "textarea")
-                        <textarea
-                            class="w-full mt-2 border text-tc_xs placeholder:text-base-40 border-base-30 rounded-lg small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]"
-                            placeholder="{{ $field->placeholder }}"
-                            name="{{ $field->slug }}"
-                        >
-                        {{ old($field->slug) }}
-                        </textarea
-                        >
+                        <textarea class="w-full mt-2 border text-tc_xs placeholder:text-base-40 border-base-30 rounded-lg small-scroll shadow-1 py-2.5 px-4 resize-none min-h-[80px]"  placeholder="{{ $field->placeholder }}" name="{{ $field->slug }}">{{ old($field->slug) }}</textarea>
                     @endif
 
                     @if ($field->type == "radio")
@@ -151,7 +144,7 @@
                     @click="spinner=true"
                     class="{{$recaptchaVersion ? "g-recaptcha" : ""}} py-2.5 px-6 tour-btn inline-flex text-center group rounded-lg border-2 font-medium transition-all text-tc_sm text-[rgb(var(--white-color))] bg-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--white-color))] hover:text-[rgb(var(--primary-color-100))] hover:border-[rgb(var(--primary-color-100))]"
                 >
-                    Submit
+                    {{ in_array(Route::currentRouteName(), ['trip.detail']) ? 'Send the Question' : 'Submit' }}
                     <span x-show="spinner">
                         <x-svgs.SpinnerSvg />
                     </span>

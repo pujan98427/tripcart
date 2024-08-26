@@ -15,7 +15,7 @@ const props = defineProps<PropsInterface>();
     <div
         class=" max-w-[610px] w-full bg-white py-10 px-6  md:px-10 rounded-lg my-10 mx-4"
     >
-        <SiteBranding class="mb-4 max-w-[110px]" main />
+        <SiteBranding class="mb-4 max-w-[112px]" main />
         <h2 class="text-5xl font-medium" v-if="props.title">
             {{ props.title }}
         </h2>

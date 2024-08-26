@@ -1,10 +1,19 @@
 @extends('layouts.master', ['class' => 'trip-detail-page'])
 @section('meta')
-    @include('frontend.partials.meta-headers', ['section_title' => ucwords($tripTitle)])
+    @include('frontend.partials.meta-headers', ['section_title' => ucwords($tripTitle), 'dates'=>$dates['dates']])
 @endsection
 <style>
     .trip-detail-page .sticky-menu{
         display: none;
+    }
+    .booking-container .booking-item{
+        z-index: 2;
+        position: relative;
+
+    }
+    .booking-container .booking-item:hover ~ .booking-item ,
+    .booking-container .booking-item:hover + .booking-item {
+        z-index: 1;
     }
 </style>
 @section("content")

@@ -71,7 +71,7 @@
             </div>
         @endif
 
-        <div class="space-y-8">
+        <div class="space-y-6 sm:space-y-8">
             @foreach ($posts as $index=>$post)
                 @if ($index !== 0)
                     <div class="flex items-center">
@@ -82,7 +82,7 @@
                                 @if ($post->featured_image)
                                     <img
                                         src="{{ $post->featured_image }}"
-                                        class="rounded-t-2xl w-full h-full object-cover"
+                                        class="rounded-2xl w-full h-full object-cover"
                                         alt="{{ $post->title }}"
                                     />
                                 @else
