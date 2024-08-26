@@ -115,13 +115,6 @@ class EmailTemplateFormattingService
     private static function fireFormattedEmail($formattedEmailContent, $user, $client, $entry, $emailSequenceGlobal): void
     {
         $finalModifiedBody = preg_replace_callback('/(<a[^>]*href=["\'])(https?:\/\/[^\s<>\[\]"\']+)([^>]*>.*?<\/a>|\s*["\']>)|https?:\/\/[^\s<>\[\]"\']+/i', function ($matches) use ($entry) {
-            $url = $matches[2] ?? $matches[0];
-            // Check if the URL contains 'https://app.tripcart.com/bookings/'
-            if (strpos($url, 'https://app.tripcart.com/bookings/') !== false) {
-                // If URL contains the specified string, return it unchanged
-                return $matches[0];
-            }
-            // If the match starts with <a>, it's a wrapped URL
             if (str_starts_with($matches[0], '<a')) {
                 // If it's already wrapped in an <a> tag, extract href and inner HTML
                 $href = $matches[2];
