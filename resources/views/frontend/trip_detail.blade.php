@@ -1,6 +1,6 @@
 @extends('layouts.master', ['class' => 'trip-detail-page'])
 @section('meta')
-    @include('frontend.partials.meta-headers', ['section_title' => ucwords($tripTitle), 'dates'=>$dates['dates']])
+    @include('frontend.partials.meta-headers', ['section_title' => ucwords($tripTitle), 'dates'=> isset($dates['dates'])?$dates['dates']:[]])
 @endsection
 <style>
     .trip-detail-page .sticky-menu{
