@@ -95,7 +95,7 @@ function copyToClipboard() {
             <DropdownCard
                 v-if="expandDropdown"
                 id="website-list"
-                class="min-w-[250px] !py-0 -right-5"
+                class="min-w-[250px] top-[calc(100%_+_11px)] !py-0 -right-5"
                 :pointedArrow="true"
                 @outside="outsideClicked"
             >

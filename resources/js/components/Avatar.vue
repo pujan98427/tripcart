@@ -5,6 +5,7 @@ import { useRouter } from "vue-router";
 import { ref } from "vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import UserCircleSvg from "@/svgs/UserCircleSvg.vue";
 
 const router = useRouter();
 
@@ -61,8 +62,8 @@ const logoutUser = async () => {
 <template>
     <div class="relative">
         <button
-            href="javascript:void(0);"
-            class="block w-10 h-10 rounded-full cursor-pointer overflow-hidden border-2 border-white"
+         
+            class="block w-10 h-10 rounded-full  cursor-pointer overflow-hidden border-2 border-white"
             :aria-expanded="expandDropdown"
             :aria-controls="cardId"
             @click.prevent="showDropdown"
@@ -89,33 +90,16 @@ const logoutUser = async () => {
             <DropdownCard
                 v-if="expandDropdown"
                 :id="cardId"
-                class="min-w-[250px] -right-5"
+                class="min-w-[250px] top-[calc(100%_+_11px)] -right-5"
                 :left="true"
                 @outside="outsideClicked"
             >
                 <div class="mx-2.5">
-                    <router-link
-                        :to="{ name: 'personal-info' }"
-                        class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-50 hover:bg-primary-100 hover:text-white"
-                    >
+                    <router-link :to="{name:'change-password'}" class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-50 hover:bg-primary-100 hover:text-white">
                         <span class="inline-block mr-3.5">
-                            <svg
-                                width="18"
-                                height="20"
-                                viewBox="0 0 18 20"
-                                fill="none"
-                                xmlns="http://www.w3.org/2000/svg"
-                            >
-                                <path
-                                    d="M4 8V6C4 3.23858 6.23858 1 9 1C11.0503 1 12.8124 2.2341 13.584 4M9 12.5V14.5M5.8 19H12.2C13.8802 19 14.7202 19 15.362 18.673C15.9265 18.3854 16.3854 17.9265 16.673 17.362C17 16.7202 17 15.8802 17 14.2V12.8C17 11.1198 17 10.2798 16.673 9.63803C16.3854 9.07354 15.9265 8.6146 15.362 8.32698C14.7202 8 13.8802 8 12.2 8H5.8C4.11984 8 3.27976 8 2.63803 8.32698C2.07354 8.6146 1.6146 9.07354 1.32698 9.63803C1 10.2798 1 11.1198 1 12.8V14.2C1 15.8802 1 16.7202 1.32698 17.362C1.6146 17.9265 2.07354 18.3854 2.63803 18.673C3.27976 19 4.11984 19 5.8 19Z"
-                                    stroke="currentcolor"
-                                    stroke-width="2"
-                                    stroke-linecap="round"
-                                    stroke-linejoin="round"
-                                ></path>
-                            </svg>
+                            <UserCircleSvg />
                         </span>
-                        <span>Account Setting</span>
+                        <span>Account Settings</span>
                     </router-link>
                 </div>
                 <div class="mx-2.5">
