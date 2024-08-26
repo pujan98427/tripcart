@@ -13,7 +13,7 @@
     <div class="bg-base-20 min-h-full">
         @livewire("checkout-header")
 
-        <div class="container-1200 pb-16 mx-auto mt-8">
+        <div class="container-1200 pb-16 mx-auto mt-8" id="checkout-container">
             <h2 class="text-tc_4xl">Confirm & Pay</h2>
             <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
                 <div class="flex-1 space-y-8">
@@ -300,7 +300,7 @@
                                     </div>
                                 @endif
 
-                                <div class="mt-6">
+                                <div class="mt-6 booking-button">
                                     <x-button class="py-3 w-full px-4">
                                         Book Now
                                     </x-button>
@@ -325,3 +325,27 @@
         </div>
     </div>
 @endsection
+@push('scripts')
+<script>
+    document.querySelector(".booking-button button[type=submit]").addEventListener("click", function(event) {
+        // Get the container element
+        const container = document.getElementById("checkout-container");
+        // Get all input and select elements within the container
+        const elements = container.querySelectorAll('input, select');
+        // Iterate over each element to check if it is required and empty
+        elements.forEach(element => {
+            const elementID = element.getAttribute('id');
+            const span = container.querySelector(`span[data-for="${elementID}"]`);
+            if (element.hasAttribute('required') && !element.value.trim()) {
+                if (span) {
+                    span.textContent = 'Required and empty elements';
+                }
+            } else {
+                if (span) {
+                    span.textContent = ''; // Clear the message if not empty
+                }
+            }
+        });
+    });
+</script>
+@endpush
