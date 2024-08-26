@@ -33,21 +33,19 @@
                         <option {{ isset($oldData['person'][$loop->index]['honorific']) && $oldData['person'][$loop->index]['honorific'] == 'Mrs.' ? 'selected' : '' }}>Mrs.</option>
                         <option {{ isset($oldData['person'][$loop->index]['honorific']) && $oldData['person'][$loop->index]['honorific'] == 'Miss' ? 'selected' : '' }}>Miss</option>
                         </select>
-                        <x-validationError props="title-{{$traveller_index}}"/>
                         <input id="first-name-{{$traveller_index}}" placeholder="First Name" type="text"
                                name="person[{{ $loop->index }}][firstName]"
                                form="checkout-form"
                                required
                                value="{{ $oldData['person'][$loop->index]['firstName'] ?? '' }}"
                                class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4" />
-                               <x-validationError props="first-name-{{$traveller_index}}"/>
                                <input id="last-name-{{$traveller_index}}" placeholder="Last Name" type="text"
                                name="person[{{ $loop->index }}][lastName]"
                                form="checkout-form"
                                required
                                value="{{ $oldData['person'][$loop->index]['lastName'] ?? '' }}"
                                class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] w-full text-tc_sm pl-4" />
-                               <x-validationError  props="last-name-{{$traveller_index}}"/>
+                             
                     </div>
                     @if($errors)
                         @foreach($errors as $error)
@@ -60,6 +58,11 @@
                             @endif
                         @endforeach
                     @endif
+                    <x-validationError props="title-{{$traveller_index}}"/>
+
+                    <x-validationError props="first-name-{{$traveller_index}}"/>
+
+                    <x-validationError  props="last-name-{{$traveller_index}}"/>
                 </div>
                 @if ($loop->index == 0)
                     <div class="flex gap-4 md:gap-6 flex-col md:flex-row">
@@ -112,7 +115,7 @@
                                    required
                                    value="{{ $oldData['person'][$loop->index]['dob_day'] ?? '' }}"
                                    class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
-                                   <x-validationError  props="dob-day-{{$traveller_index}}"/>
+                                  
                             <input id="dob-month-{{$traveller_index}}" placeholder="MM" type="number"
                                    name="person[{{ $loop->index }}][dob_month]"
                                    form="checkout-form"
@@ -121,7 +124,6 @@
                                    required
                                    value="{{ $oldData['person'][$loop->index]['dob_month'] ?? '' }}"
                                    class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
-                                   <x-validationError  props="dob-month-{{$traveller_index}}"/>
                             <input id="dob-year-{{$traveller_index}}" placeholder="YYYY" type="number"
                                    name="person[{{ $loop->index }}][dob_year]"
                                    form="checkout-form"
@@ -130,7 +132,6 @@
                                    max="{{ $currentyear }}"
                                    value="{{ $oldData['person'][$loop->index]['dob_year'] ?? '' }}"
                                    class="rounded-xl  shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] w-full text-tc_sm text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] pl-4" />
-                                   <x-validationError  props="dob-year-{{$traveller_index}}"/>
                         </div>
                         @if ($errors)
                             @foreach($errors as $error)
@@ -143,6 +144,10 @@
                                 @endif
                             @endforeach
                         @endif
+                        <x-validationError  props="dob-day-{{$traveller_index}}"/>
+                        <x-validationError  props="dob-month-{{$traveller_index}}"/>
+                        <x-validationError  props="dob-year-{{$traveller_index}}"/>
+
                     </div>
 
                     <div class="space-y-3 flex-1">
