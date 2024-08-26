@@ -96,7 +96,7 @@ function copyToClipboard() {
                 v-if="expandDropdown"
                 id="website-list"
                 class="min-w-[250px] !py-0 -right-5"
-                :left="true"
+                :pointedArrow="true"
                 @outside="outsideClicked"
             >
                 <div class="m-2">
