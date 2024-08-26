@@ -116,13 +116,13 @@
                             >
                                 {{ $navigation["name"] }}
                                 <span
-                                    class="inline-block icon-arrow  rotate-180 text-base-100 group-hover:text-[rgb(var(--primary-color-100))] pr-1"
+                                    class="inline-block icon-arrow  rotate-180 text-base-100 all duration-300 ease-in-out group-hover:rotate-0 group-hover:text-[rgb(var(--primary-color-100))] pr-1"
                                 >
                                     <x-svgs.ChevronDownSvg />
                                 </span>
                             </a>
                             <ul
-                                class="sub-menu opacity-0 py-1 divide-y divide-solid divided-base-30 invisible absolute right-0 z-10 bg-[rgb(var(--white-color))] shadow-8 w-[344px]"
+                                class="sub-menu opacity-0  divide-y divide-solid divided-base-30 invisible absolute right-0 z-10 bg-[rgb(var(--white-color))] shadow-8 w-[344px]"
                                 role="list"
                                 >
                                 @foreach ($navigation["links"] as $secondLevel)
@@ -132,7 +132,7 @@
                                         @if (count($secondLevel["links"]) > 0)
                                             <a
                                                 href="{{ $secondLevel["link"] ? "$secondLevel[link]/" : ($secondLevel["custom_link"] ?: "#") }}"
-                                                class="px-6 py-4 text-tc_sm flex justify-between bg-[rgb(var(white-color))] hover:bg-[rgba(var(--primary-color-100),0.1)] items-center hover:text-[rgb(var(--primary-color-100))]"
+                                                class="px-6 py-3.5 text-tc_sm flex justify-between bg-[rgb(var(white-color))] hover:bg-[rgba(var(--primary-color-100),0.1)] items-center hover:text-[rgb(var(--primary-color-100))]"
                                                 aria-label="  {{ $secondLevel["name"] }}"
                                             >
                                                 {{ $secondLevel["name"] }}
@@ -150,7 +150,7 @@
                                                     <li class="relative group">
                                                         <a
                                                             href="{{ $thirdLevel["link"] ? "$thirdLevel[link]/" : ($thirdLevel["custom_link"] ?: "#") }}"
-                                                            class="px-6 py-4 text-tc_sm block bg-[rgb(var(white-color))] hover:bg-[rgba(var(--primary-color-100),0.1)] hover:text-[rgb(var(--primary-color-100))]"
+                                                            class="px-6 py-3.5 text-tc_sm block bg-[rgb(var(white-color))] hover:bg-[rgba(var(--primary-color-100),0.1)] hover:text-[rgb(var(--primary-color-100))]"
                                                             aria-label="{{ $thirdLevel["name"] }}"
                                                         >
                                                             {{ $thirdLevel["name"] }}
@@ -161,7 +161,7 @@
                                         @else
                                             <a
                                                 href="{{ $secondLevel["link"] ? "$secondLevel[link]/" : ($secondLevel["custom_link"] ?: "#") }}"
-                                                class="px-6 py-4 block text-tc_sm font-semibold hover:text-[rgb(var(--primary-color-100))] "
+                                                class="px-6 py-3.5 block text-tc_sm font-semibold hover:text-[rgb(var(--primary-color-100))] "
                                             >
                                                 {{ $secondLevel["name"] }}
                                             </a>
@@ -199,7 +199,7 @@
                             >
                                 {{ $navigation["name"] }}
                                 <span
-                                    class="inline-block icon-arrow pr-1 rotate-180 text-[rgb(var(--header-nav-text-color))] {{ $layout == "header_four" ? " group-hover:text-[rgb(var(--white-color))]" : "group-hover:text-[rgb(var(--primary-color-100))]" }}"
+                                    class="inline-block icon-arrow pr-1 rotate-180 group-hover:rotate-0 transition-all duration-300 ease-in-out text-[rgb(var(--header-nav-text-color))] {{ $layout == "header_four" ? " group-hover:text-[rgb(var(--white-color))]" : "group-hover:text-[rgb(var(--primary-color-100))]" }}"
                                 >
                                     <x-svgs.ChevronDownSvg />
                                 </span>
@@ -215,7 +215,7 @@
                                         @if (count($secondLevel["links"]) > 0)
                                             <a
                                                 href="{{ $secondLevel["link"] ? "$secondLevel[link]/" : ($secondLevel["custom_link"] ?: "#") }}"
-                                                class="px-6 py-4 flex  justify-between text-tc_sm items-center bg-[rgb(var(white-color))] hover:bg-[rgba(var(--primary-color-100),0.1)] hover:text-[rgb(var(--primary-color-100))]"
+                                                class="px-6 py-3.5 flex  justify-between text-tc_sm items-center bg-[rgb(var(white-color))] hover:bg-[rgba(var(--primary-color-100),0.1)] hover:text-[rgb(var(--primary-color-100))]"
                                                 aria-label="  {{ $secondLevel["name"] }}"
                                             >
                                                 {{ $secondLevel["name"] }}
@@ -233,7 +233,7 @@
                                                     <li class="relative group">
                                                         <a
                                                             href="{{ $thirdLevel["link"] ? "$thirdLevel[link]/" : ($thirdLevel["custom_link"] ?: "#") }}"
-                                                            class="px-6 py-4 block text-tc_sm bg-[rgb(var(white-color))] hover:bg-[rgba(var(--primary-color-100),0.1)] hover:text-[rgb(var(--primary-color-100))]"
+                                                            class="px-6 py-3.5 block text-tc_sm bg-[rgb(var(white-color))] hover:bg-[rgba(var(--primary-color-100),0.1)] hover:text-[rgb(var(--primary-color-100))]"
                                                             aria-label="{{ $thirdLevel["name"] }}"
                                                         >
                                                             {{ $thirdLevel["name"] }}
@@ -244,7 +244,7 @@
                                         @else
                                             <a
                                                 href="{{ $secondLevel["link"] ? "$secondLevel[link]/" : ($secondLevel["custom_link"] ?: "#") }}"
-                                                class="px-6 py-4 text-tc_sm font-semibold block bg-[rgb(var(white-color))] hover:bg-[rgba(var(--primary-color-100),0.1)] hover:text-[rgb(var(--primary-color-100))]"
+                                                class="px-6 py-3.5 text-tc_sm font-semibold block bg-[rgb(var(white-color))] hover:bg-[rgba(var(--primary-color-100),0.1)] hover:text-[rgb(var(--primary-color-100))]"
                                             >
                                                 {{ $secondLevel["name"] }}
                                             </a>
