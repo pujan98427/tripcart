@@ -4,12 +4,12 @@ namespace App\Http\Controllers\Auth;
 
 use App\Enums\UserType;
 use App\Models\User;
-use App\Services\InitialResourceCreatorService;
 use Illuminate\Support\Str;
 use Illuminate\Http\Request;
 use App\Models\OAuthProvider;
 use Illuminate\Support\Facades\Log;
 use App\Http\Controllers\Controller;
+use App\Jobs\ProcessBrevoJob;
 use Illuminate\Support\Facades\Auth;
 use Illuminate\Support\Facades\Hash;
 use Laravel\Socialite\Facades\Socialite;
@@ -33,23 +33,24 @@ class OAuthController extends Controller
 
     public function fromGoogle()
     {
-        $user = Socialite::driver('google')->stateless()->user();
-
         try {
+            $user = Socialite::driver('google')->stateless()->user();
             $newUserInstance = $this->findUpdateOrCreateUser($user, 'google');
+            if (!$newUserInstance){
+                throw new \Exception("User not found");
+            }
+            Auth::loginUsingId($newUserInstance->id);
+
+            return view('oauth.resolve', [
+                'email' => $newUserInstance->email,
+            ]);
         } catch (\Exception $e) {
             Log::warning("Socialite user create error: " . $e->getMessage());
             return view('oauth.reject');
         }
-
-        Auth::loginUsingId($newUserInstance->id);
-
-        return view('oauth.resolve', [
-            'email' => $newUserInstance->email,
-        ]);
     }
     /**
-     * It search for existing user.
+     * It searches for existing user.
      * If found then updates the credentials.
      * If not found then creates the user.
      *
@@ -104,12 +105,12 @@ class OAuthController extends Controller
             'name' => $user->getName(),
             'first_name' => $exceptLastName->implode(' '),
             'last_name' => $userNames->last(),
+            'slug' => Str::slugify(User::class, $exceptLastName->implode(' ') . ' ' . $userNames->last()),
             'avatar' => $user->getAvatar(),
-            'slug' => Str::slugify(User::class, $user->getName()),
             'email' => $user->getEmail(),
             'user_type' => UserType::TRAVELADMIN->value,
             'email_verified_at' => now(),
-            'password' => Hash::make(Str::random(14)),
+            'password' => Hash::make(config('travel-sass.default_password'))
         ]);
 
         $currentUser->authProviders()->create([
@@ -119,8 +120,8 @@ class OAuthController extends Controller
             'refresh_token' => $user->refreshToken
         ]);
 
-        InitialResourceCreatorService::initialResourceCreate($currentUser);
-
+        // $currentUser->createAsStripeCustomer();
+        ProcessBrevoJob::dispatch(config('travel-sass.trip_cart_user_list_id'), $currentUser->email, $currentUser->first_name, $currentUser->last_name);
         return $currentUser;
     }
 }

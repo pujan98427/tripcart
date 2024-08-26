@@ -27,16 +27,12 @@ class FaqDescriptionRule implements ValidationRule, DataAwareRule
         }
 
         if ('faq' === $currentFieldToLaunchValidation['type']) {
-            if ('' === trim($currentFieldToLaunchValidation['description'])) {
+            if ($currentFieldToLaunchValidation['description'] === '' || $currentFieldToLaunchValidation['description'] === null) {
+                $fail('The description field is required');
+            } else if (array_key_exists('blocks', $currentFieldToLaunchValidation['description']) && 1 > count($currentFieldToLaunchValidation['description']['blocks'])) {
                 $fail('The description field is required');
             }
-
-            if (5 > strlen(trim($currentFieldToLaunchValidation['description']))) {
-                $fail('The description field is too short');
-            }
         }
-
-        return;
     }
 
     public function setData(array $data): FaqDescriptionRule|static

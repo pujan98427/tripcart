@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import ArrowLeftSvg from '@/svgs/ArrowLeftSvg.vue';
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 </script>
 
 <template>

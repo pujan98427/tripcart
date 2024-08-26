@@ -1,0 +1,27 @@
+interface GroupDiscountInterface {
+    min: string | number;
+    max?: string | number;
+    amount?: string;
+}
+
+interface PricingInterface {
+    for: string;
+    crossedPrice: string | number;
+    sellingPrice: string | number;
+    sellingType: string | number;
+    isSellingPriceChanged: boolean;
+    discounts: Array<GroupDiscountInterface>;
+}
+
+interface DateInterface {
+    slug?: string;
+    startingDate: string;
+    totalPax: number;
+    enableRepeat: boolean;
+    repeatIn?: 'daily' | 'weekly' | 'monthly' | 'yearly';
+    repeatSpecific: string[];
+    repeatUntil: string;
+    pricing: Array<PricingInterface>;
+}
+
+export type { DateInterface };

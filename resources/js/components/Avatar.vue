@@ -1,15 +1,17 @@
 <script setup lang="ts">
-import axios, { AxiosResponse, AxiosError } from 'axios';
-import DropdownCard from './DropdownCard.vue';
-import { useRouter } from 'vue-router';
-import { ref } from 'vue';
-import { useAuthStore } from '@/store/useAuthStore.js';
+import axios, { AxiosResponse, AxiosError } from "axios";
+import DropdownCard from "./DropdownCard.vue";
+import { useRouter } from "vue-router";
+import { ref } from "vue";
+import { useAuthStore } from "@/store/useAuthStore";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 
 const router = useRouter();
 
 const authStore = useAuthStore();
 const counter = ref<number>(1);
 const expandDropdown = ref<boolean>(false);
+const submitting = ref<boolean>(false);
 
 function showDropdown() {
     if (expandDropdown.value) {
@@ -31,19 +33,27 @@ function outsideClicked() {
     }
 }
 
-const cardId = ref<string>('travel-header-card');
+const cardId = ref<string>("travel-header-card");
 
-const logoutUser = () => {
-    axios
-        .post('logout')
-        .then((response: AxiosResponse) => {
-            router.push({
-                name: 'login',
-            });
-            authStore.deAuthenticateUser();
+const logoutUser = async () => {
+    submitting.value = true;
+    await axios({
+        method: "post",
+        headers: {
+            Accept: "application/json",
+        },
+        url: "/logout",
+        baseURL: "/",
+    })
+        .then(async (response: AxiosResponse) => {
+            await authStore.clearAuthSession();
         })
         .catch((error: AxiosError) => {
-            console.log(error.response.data);
+            console.warn("Error logging out", error.message);
+        })
+        .finally(() => {
+            submitting.value = false;
+            window.location.href = "/login";
         });
 };
 </script>
@@ -52,22 +62,30 @@ const logoutUser = () => {
     <div class="relative">
         <button
             href="javascript:void(0);"
-            class="block w-11 h-11 rounded-full border-white border-2 cursor-pointer"
+            class="block w-10 h-10 rounded-full cursor-pointer overflow-hidden border-2 border-white"
             :aria-expanded="expandDropdown"
             :aria-controls="cardId"
-            @click="showDropdown"
+            @click.prevent="showDropdown"
         >
             <img
+                v-if="authStore.getAvatar"
                 :src="authStore.getAvatar"
                 alt="profile image"
                 loading="lazy"
                 referrerpolicy="no-referrer"
-                class="rounded-full"
+                class="rounded-full aspect-[1] aspect-h-[1] object-cover"
                 draggable="false"
             />
         </button>
         <!-- drop down -->
-        <Transition>
+        <transition
+            enter-active-class="transition ease-out duration-100"
+            enter-from-class="transform opacity-0 scale-95"
+            enter-to-class="transform opacity-100 scale-100"
+            leave-active-class="transition ease-in duration-75"
+            leave-from-class="transform opacity-100 scale-100"
+            leave-to-class="transform opacity-0 scale-95"
+        >
             <DropdownCard
                 v-if="expandDropdown"
                 :id="cardId"
@@ -77,8 +95,8 @@ const logoutUser = () => {
             >
                 <div class="mx-2.5">
                     <router-link
-                        to="change-password"
-                        class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-20 hover:bg-primary-100"
+                        :to="{ name: 'personal-info' }"
+                        class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-50 hover:bg-primary-100 hover:text-white"
                     >
                         <span class="inline-block mr-3.5">
                             <svg
@@ -95,16 +113,21 @@ const logoutUser = () => {
                                     stroke-linecap="round"
                                     stroke-linejoin="round"
                                 ></path>
-                            </svg> </span
-                        ><span>Change Password</span>
+                            </svg>
+                        </span>
+                        <span>Account Setting</span>
                     </router-link>
                 </div>
                 <div class="mx-2.5">
                     <button
                         class="px-3 cursor-pointer w-full text-left py-2 rounded-md inline-block font-semibold text-sm text-alert-red hover:bg-red-100/30"
-                        @click="logoutUser"
+                        @click.prevent="logoutUser"
                     >
-                        <span class="inline-block mr-3.5">
+                        <spinner-svg1
+                            class="inline-block mr-3.5 ml-1"
+                            v-if="submitting"
+                        />
+                        <span v-else class="inline-block mr-3.5">
                             <svg
                                 width="20"
                                 height="20"
@@ -120,11 +143,12 @@ const logoutUser = () => {
                                     stroke-linecap="round"
                                     stroke-linejoin="round"
                                 />
-                            </svg> </span
-                        ><span>Log out</span>
+                            </svg>
+                        </span>
+                        <span>Log out</span>
                     </button>
                 </div>
             </DropdownCard>
-        </Transition>
+        </transition>
     </div>
 </template>

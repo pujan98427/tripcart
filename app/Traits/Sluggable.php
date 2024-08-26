@@ -16,7 +16,7 @@ trait Sluggable
     {
         $column = $this->$slugColumn ?? 'slug';
 
-        $slugString = Arr::join(Arr::map($args, fn ($a) => Str::lower(Str::replace(' ', '-', $a))), '-');
+        $slugString = Arr::join(Arr::map($args, fn($a) => Str::lower(Str::replace(' ', '-', $a))), '-');
 
         $count = $this->where($column, $slugString)->count();
         if ($count) {

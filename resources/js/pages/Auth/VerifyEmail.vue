@@ -3,40 +3,28 @@ import AuthContainer from "@/components/auth/AuthContainer.vue";
 import Card from "@/components/auth/Card.vue";
 import Button from "@/components/Button.vue";
 import { onMounted, ref } from "vue";
-import { useRouter } from "vue-router";
-import { useAuthStore } from "@/store/useAuthStore.js";
-import axios, { AxiosError, AxiosResponse } from "axios";
+import { createToaster } from "@/toast";
+import useAuthHelper from "@/composables/useAuthHelper";
+import { sendVerificationEmail } from "@/services/auth";
 
-const router = useRouter();
-const authStore = useAuthStore();
+const { redirectIfAuthenticated } = useAuthHelper();
 const showResendButton = ref(true);
+const toast = createToaster();
 
 onMounted(async () => {
-    await authStore.getUser().then(() => {
-        if (authStore.isVerified) {
-            router.push({ name: "dashboard" });
-        }
-    });
+    await redirectIfAuthenticated();
 });
 
-const resendVerificationEmail = () => {
-    axios
-        .get("/sanctum/csrf-cookie")
-        .then((data: AxiosResponse) => {
-            axios
-                .post("/email/verification-notification", {
-                    email: authStore.user.data.email,
-                })
-                .then((data: AxiosResponse) => {
-                    //console.log("register was successful");
-                })
-                .catch((err: AxiosError) => {
-                    console.log(err.response);
-                });
-        })
-        .catch((error: AxiosError) => {
-            console.log(error.response);
-        });
+
+const resendVerificationEmail = async () => {
+    try{
+        const response = await sendVerificationEmail();
+        if(response.status === 202){
+            toast.success("An email for verification has been sent to you. Check your email.");
+        }
+    }catch (error){
+        toast.error("Error while sending verification email.");
+    }
 };
 
 function resendEmailVerification() {
@@ -49,7 +37,7 @@ function resendEmailVerification() {
 </script>
 <template>
     <AuthContainer>
-        <Card title="" subTitle="" class="text-center">
+        <Card title="" sub-title="" class="text-center">
             <div class="">
                 <h2 class="text-3xl text-center mb-6">
                     Please confirm your e-mail
@@ -62,20 +50,20 @@ function resendEmailVerification() {
                     </p>
                     <p class="mt-3">
                         <span
-                            >If you don’t receive an email within an hour,
+                        >If you don’t receive an email within an hour,
                             please reach out</span
                         >
                     </p>
-                    <p class="mt-8" v-if="showResendButton">
+                    <p v-if="showResendButton" class="mt-8">
                         <Button
-                            classes="py-3 px-10 font-semibold"
+                            classes="py-[11px] inline-flex items-center gap-2.5 justify-center  w-full px-4   !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
                             @click="resendEmailVerification"
-                            >Resend verification link
+                        >Resend verification link
                         </Button>
                     </p>
-                    <p class="mt-8" v-else>
-                        <Button classes="py-3 px-10 font-semibold" disabled
-                            >Resend verification link
+                    <p v-else class="mt-8">
+                        <Button classes="py-[11px] inline-flex items-center gap-2.5 justify-center  w-full px-4   !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100" disabled
+                        >Resend verification link
                         </Button>
                     </p>
                 </div>

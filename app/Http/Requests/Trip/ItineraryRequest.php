@@ -20,12 +20,12 @@ class ItineraryRequest extends FormRequest
         foreach ($itineraries as $key => $itinerary) {
             $rules["itineraries.{$key}.day"] = 'nullable|string|max:255';
             $rules["itineraries.{$key}.title"] = 'nullable|string|max:255';
-            $rules["itineraries.{$key}.description"] = 'nullable|string|min:5';
+            $rules["itineraries.{$key}.description"] = ['nullable'];
             $rules["itineraries.{$key}.accommodation"] = 'nullable|string';
             $rules["itineraries.{$key}.meals"] = 'nullable|array';
+            $rules["itineraries.{$key}.selectedImages"] = 'nullable|array';
         }
 
         return $rules;
-
     }
 }

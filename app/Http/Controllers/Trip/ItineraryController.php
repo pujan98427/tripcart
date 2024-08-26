@@ -6,10 +6,12 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\ItineraryRequest;
 use App\Http\Requests\Trip\ItineraryTitleRequest;
 use App\Http\Resources\Trip\TripItineraryResource;
+use App\Models\Galleryable;
 use App\Models\Trip;
 use App\Models\TripItinerary;
 use App\Models\TripMeal;
 use App\Response\ApiResponse;
+use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
@@ -24,20 +26,26 @@ class ItineraryController extends Controller
                 ->whereTripId(request('trip_id'))
                 ->latest()
                 ->get()
-        ], 'Itinerary fetched successfully');
+        ], 'Fetched successfully');
     }
 
     public function store(string $tripSlug, ItineraryRequest $request): JsonResponse
     {
         try {
-            $trip = Trip::whereSlug($tripSlug)->first();
-
+            $trip = Trip::whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
+            $trip->itineraries()->delete();
             if (!$trip) {
-                ApiResponse::error([], 'Trip not found');
+                ApiResponse::error([], 'Tour not found');
             }
 
             if ($trip->itineraries()->count() > 0) {
-                $trip->itineraries()->delete();
+                $trip->itineraries()->get()->each(function ($tripItinerary) {
+                    Galleryable::where([
+                        ['galleryable_type', TripItinerary::class],
+                        ['galleryable_id', $tripItinerary->id],
+                    ])->delete();
+                    $tripItinerary->delete();
+                });
             }
 
             $validatedData = $request->validated()['itineraries'];
@@ -45,14 +53,27 @@ class ItineraryController extends Controller
             foreach ($validatedData as $data) {
                 $data['trip_id'] = $trip->id;
                 $data['slug'] = Str::slugify(TripItinerary::class, $data['title']);
+                if (gettype($data['description']) == 'array') {
+                    $data['description'] = json_encode($data['description']);
+                }
                 $tripItinerary = TripItinerary::create($data);
                 $tripItinerary->meals()->attach($data['meals']);
+
+                $selectedImageIds = array_map(function ($image) {
+                    return $image['id'];
+                }, $data['selectedImages'] ?? []);
+
+                if (!empty($selectedImageIds)) {
+                    foreach ($selectedImageIds as $imageId) {
+                        GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $imageId, 'galleryable_id' => $tripItinerary->id, 'galleryable_type' => TripItinerary::class]);
+                    }
+                }
             }
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
 
-        return ApiResponse::created('Itinerary created successfully');
+        return ApiResponse::created('Created successfully');
     }
 
     public function update(ItineraryRequest $request, TripItinerary $itinerary): JsonResponse
@@ -65,7 +86,7 @@ class ItineraryController extends Controller
 
         $itinerary->update($validated);
 
-        return ApiResponse::created('Itinerary updated successfully', Response::HTTP_OK);
+        return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 
     public function destroy(TripItinerary $itinerary): JsonResponse
@@ -84,24 +105,23 @@ class ItineraryController extends Controller
 
     public function updateItineraryTitle(string $tripSlug, ItineraryTitleRequest $request): JsonResponse
     {
-        $trip = Trip::whereSlug($tripSlug)->first();
+        $trip = Trip::whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
 
         if (!$trip) {
-            ApiResponse::error([], 'Trip not found');
+            ApiResponse::error([], 'Tour not found');
         }
 
-        $trip->update(['itinerary_title' => $request->itinerary_title]);
+        $trip->update(['itinerary_title' => $request->itinerary_title,'is_published'=>booleanValToNum($request->is_published)]);
 
-        return ApiResponse::created('Itinerary title updated successfully', Response::HTTP_OK);
+        return ApiResponse::created('Updated successfully', Response::HTTP_OK);
     }
 
     public function getTripItineraries(string $tripSlug): JsonResponse
     {
-        $trip = Trip::whereSlug($tripSlug)->first();
+        $trip = Trip::whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
 
         return ApiResponse::success([
             'trip_itineraries' => TripItineraryResource::collection($trip->itineraries()->get())
         ]);
     }
 }
-

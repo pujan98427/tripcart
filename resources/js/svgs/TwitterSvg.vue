@@ -1,0 +1,7 @@
+<template>
+   <svg width="18" height="16" viewBox="0 0 18 16" fill="none" xmlns="http://www.w3.org/2000/svg">
+<path d="M14.1385 0H16.7453L11.0502 6.77744L17.75 16H12.5033L8.3946 10.4066L3.69326 16H1.08491L7.17632 8.75077L0.75 0H6.12825L9.8422 5.11262L14.1385 0ZM13.2236 14.3754H14.668L5.34417 1.53928H3.79413L13.2236 14.3754Z" fill="currentcolor"/>
+</svg>
+
+
+</template>

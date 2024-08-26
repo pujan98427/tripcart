@@ -1,23 +1,30 @@
 <script setup lang="ts">
-import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
-import Input from '@/components/Input.vue';
-import Button from '@/components/Button.vue';
-import { storeToRefs } from 'pinia';
-import { useTripStore } from '@/store/useTripStore';
-import ValidationError from '@/components/ValidationError.vue';
-import { createToaster } from '@/toast';
-import { onMounted, ref } from 'vue';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { useRouter } from 'vue-router';
-import Editor from '@/components/Editor.vue';
+import Input from "@/components/Input.vue";
+import Button from "@/components/Button.vue";
+import { storeToRefs } from "pinia";
+import { useTripStore } from "@/store/useTripStore";
+import { apiResourceStatus } from "@/store/apiResourceStatus";
+import ValidationError from "@/components/ValidationError.vue";
+import { createToaster } from "@/toast";
+import { onMounted,onUnmounted, ref } from "vue";
+import { useRouter } from "vue-router";
+import Editor from "@/components/Editor.vue";
+import { useEventBus } from '@/eventBus';
+import {
+    checkTripExists,
+    createTripIncludesExcludes,
+    getTripIncludesExcludes,
+} from "@/services/trip";
+import List from "@editorjs/list";
 
 const toast = createToaster();
 const router = useRouter();
-
+const { emitEvent, onEvent, offEvent } = useEventBus();
 const tripStore = useTripStore();
-const { includesExcludes } = storeToRefs(tripStore);
-const tripSlug = tripStore.getGeneralTripSlug;
-
+const apiResource = apiResourceStatus();
+const { generalTrip,tripCheckerStack, includesExcludes } = storeToRefs(tripStore);
+const tripSlug = tripStore.getOldSlug;
+const showdescription = ref(false);
 interface validationErrorInterface {
     includes_title: Array<string>;
     includes_list: Array<string>;
@@ -33,62 +40,97 @@ const validationError = ref<validationErrorInterface>({
 });
 
 const emits = defineEmits<{
-    (event: 'saved', menu: string);
+    (event: "saved", menu: string);
 }>();
 
-const createIncludeExcludes = (): void => {
-    axios
-        .post(
-            `/api/v1/trip/${tripSlug}/includes-excludes`,
-            includesExcludes.value,
-        )
-        .then((response: AxiosResponse) => {
-            emits('saved', 'PriceSetting');
-            toast.success('Includes-Excludes saved successfully');
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationError.value = error.response.data.errors;
+const createIncludeExcludes = async (payload:any): void => {
+    if(apiResource.hitStatus('tour-includes-update')){
+        return;
+    }
+    apiResource.keepHit('tour-includes-update',{timeout:0,state:true})
+    try {
+        let showToast = true;
+        let is_published = tripCheckerStack.value.is_published;
+        let is_updated = false;
+        if(typeof payload=='object'){
+            const objectKeys = Object.keys(payload);
+            showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+            is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
+            is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+        }
+        const response = await createTripIncludesExcludes(tripSlug, {
+            includes_title: includesExcludes.value.includes_title,
+            includes_list: includesExcludes.value.includes_list,
+            excludes_title: includesExcludes.value.excludes_title,
+            excludes_list: includesExcludes.value.excludes_list,
+            is_published:is_published
         });
+        apiResource.keepHit('tour-includes-update',{timeout:1000,state:false})
+        if(!is_updated){
+            checkIfTripExists(generalTrip.value.slug);
+        }
+        if (showToast) {
+            // toast.success("Saved successfully");
+            emitEvent('tripSavedEventHandler');
+        }
+    } catch (error) {
+        apiResource.keepHit('tour-includes-update',{timeout:0,state:false})
+        validationError.value = error.response.data.errors;
+    }
 };
-
-const getIncludesExcludes = (): void => {
-    axios
-        .get(`/api/v1/trip/${tripSlug}/get-trip-include-exclude`)
-        .then((response: AxiosResponse) => {
-            const res = response.data.data.includes_excludes;
-            if (res !== null) {
-                includesExcludes.value = response.data.data.includes_excludes;
-            }
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            console.log(error);
-        });
+const checkIfTripExists = async (slug = "") => {
+    try{
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
+};
+const getIncludesExcludes = async (): void => {
+    try {
+        const response = await getTripIncludesExcludes(tripSlug);
+        showdescription.value = true;
+        const res = response.data.data.includes_excludes;
+        if (res !== null) {
+            includesExcludes.value = res;
+        }
+    } catch (error) {}
 };
 
 onMounted(() => {
     getIncludesExcludes();
+    onEvent('tripChangeEventHandler', (data) => {
+        if(data.component== 'TripIncludesSetting'){
+            createIncludeExcludes({...data,is_toster:true});
+        }
+      });
+});
+onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
+    if (!tripCheckerStack.value.is_back) {
+        createIncludeExcludes({is_toster:false});
+    }
 });
 </script>
 <template>
     <div class="">
-        <div class="bg-white rounded-tl-2xl mt-2 p-8">
-            <form @submit.prevent="createIncludeExcludes">
-                <div class=" ">
-                    <h2 class="text-xl text-base-90 mb-4">
-                        Includes & Excludes
-                    </h2>
-                    <div class="border-b border-base-20 mb-4"></div>
-                </div>
+        <div class="  ">
+            <form @submit.prevent="createIncludeExcludes" class="include-exclude">
                 <div class="space-y-6">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[165px] inline-flex items-center gap-1.5"
+                            class="basis-[248px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="email_address"
-                                class="text-sm font-semibold text-base-500"
+                                class="text-sm font-semibold text-base-100"
                             >
                                 Includes Title</label
                             >
@@ -96,7 +138,7 @@ onMounted(() => {
                         <div class="flex-1">
                             <Input
                                 type="text"
-                                placeholder="Write you text..."
+                                placeholder="The Cost Includes"
                                 class="w-full"
                                 v-model="includesExcludes.includes_title"
                             />
@@ -110,23 +152,29 @@ onMounted(() => {
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
                     >
                         <div
-                            class="basis-[165px] inline-flex items-center gap-1.5"
+                            class="basis-[248px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="email_address"
-                                class="text-sm font-semibold text-base-500"
+                                class="text-sm font-semibold text-base-100"
                             >
                                 List of Includes</label
                             >
                         </div>
                         <div class="flex-1">
-                            <div
-                                class="border border-base-30 rounded-lg p-6 min-h-[230px]"
-                            >
+                            <div class="min-h-[230px]" v-if="showdescription">
                                 <Editor
-                                    class=""
-                                    v-model="includesExcludes.includes_list"
+                                    :note="includesExcludes.includes_list"
+                                    @saveNote="
+                                        (data) =>
+                                            (includesExcludes.includes_list =
+                                                data)
+                                    "
+                                    :autofocus="true"
+                                    default-block="unorderedList"
+                                    :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
                                 />
+                                
                             </div>
                             <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.includes_list"/> -->
                             <ValidationError
@@ -138,11 +186,11 @@ onMounted(() => {
 
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[165px] inline-flex items-center gap-1.5"
+                            class="basis-[248px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="email_address"
-                                class="text-sm font-semibold text-base-500"
+                                class="text-sm font-semibold text-base-100"
                             >
                                 Excludes Title</label
                             >
@@ -150,7 +198,7 @@ onMounted(() => {
                         <div class="flex-1">
                             <Input
                                 type="text"
-                                placeholder="Write you text..."
+                                placeholder="The Cost Excludes"
                                 class="w-full"
                                 v-model="includesExcludes.excludes_title"
                             />
@@ -164,22 +212,26 @@ onMounted(() => {
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
                     >
                         <div
-                            class="basis-[165px] inline-flex items-center gap-1.5"
+                            class="basis-[248px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="email_address"
-                                class="text-sm font-semibold text-base-500"
+                                class="text-sm font-semibold text-base-100"
                             >
                                 List of Excludes</label
                             >
                         </div>
                         <div class="flex-1">
-                            <div
-                                class="border border-base-30 rounded-lg p-6 min-h-[230px]"
-                            >
+                            <div class="min-h-[230px]" v-if="showdescription">
                                 <Editor
-                                    class=""
-                                    v-model="includesExcludes.excludes_list"
+                                    :note="includesExcludes.excludes_list"
+                                    @saveNote="
+                                        (data) =>
+                                            (includesExcludes.excludes_list =
+                                                data)
+                                    "
+                                    default-block="unorderedList"
+                                    :tools="{unorderedList: {class: List,inlineToolbar: true}, paragraph: false}"
                                 />
                             </div>
                             <!-- <Input type="text" placeholder="Write you text..." class="w-full min-h-[250px]" v-model="includesExcludes.excludes_list"/> -->
@@ -190,10 +242,18 @@ onMounted(() => {
                     </div>
                 </div>
                 <div class="border-b border-base-20 my-6"></div>
-                <Button classes="py-[7px] px-6 mt-8" type="submit">
+                <!-- <Button classes=" mt-8" type="submit">
                     Save & Continue
-                </Button>
+                </Button> -->
             </form>
         </div>
     </div>
 </template>
+
+<style>
+.ct--bottom,
+.include-exclude .ce-toolbar__settings-btn,
+.include-exclude .ce-toolbar__plus{
+    display: none;
+}
+</style>

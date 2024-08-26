@@ -1,32 +1,35 @@
-import { useAuthStore } from "@/store/useAuthStore.js";
 import { useRouter } from "vue-router";
 
 export default function useAuthHelper() {
     const router = useRouter();
 
-    const authStore = useAuthStore();
+    const redirectIfAuthenticated = async () => {
+        const isAuthenticated = JSON.parse(localStorage.getItem("isAuthenticated"));
+        const isVerified = JSON.parse(localStorage.getItem("isVerified"));
+        const isAgencyConfigured = JSON.parse(localStorage.getItem("isAgencyConfigured"));
 
-    const redirectIfAuthenticated = () => {
-        if (!authStore.isVerified) {
-            router.push({
-                name: "verify-email",
-            });
+        /*
+         * redirect to Dashboard if
+         * user is authenticated, email is verified, agency is configured
+         */
+        if (isAuthenticated && isVerified && isAgencyConfigured) {
+            await router.push({ name: "dashboard", });
         }
 
-        if (!authStore.isAgencyConfigured) {
-            router.push({
-                name: "agency-details",
-            });
+        /*
+         * redirect to Verify Email page if
+         * user is authenticated, email is not verified
+         */
+        if (isAuthenticated && !isVerified) {
+            await router.push({ name: "verify-email", });
         }
 
-        if (
-            authStore.isVerified &&
-            authStore.isAgencyConfigured &&
-            authStore.isAuthenticated
-        ) {
-            router.push({
-                name: "dashboard",
-            });
+        /*
+        * redirect to Agency Details page if
+        * user is authenticated, email is verified and agency is not configured
+        */
+        if (isAuthenticated && isVerified && !isAgencyConfigured) {
+            await router.push({ path: "/agency/agency-info", });
         }
     };
 

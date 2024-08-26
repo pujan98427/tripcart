@@ -1,0 +1,55 @@
+<?php
+
+declare(strict_types = 1);
+
+namespace App\Services\Payment;
+
+use App\Exceptions\ClassNotFoundException;
+use App\Models\Booking;
+use App\Models\Payment as PaymentModel;
+use App\Payments\Payment;
+use Illuminate\Support\Str;
+
+class PaymentService
+{
+    private Payment $payment;
+
+    public function setPayment(string $paymentGatewayType): void
+    {
+        $paymentClass = "App\Payments\\" . Str::ucfirst(Str::camel($paymentGatewayType));
+
+        if (!class_exists($paymentClass)) {
+            throw new ClassNotFoundException(sprintf('Class not found for payment type %s', $paymentGatewayType));
+        }
+
+        $this->payment = app($paymentClass);
+    }
+
+    public function processPayment(
+        Booking $booking,
+        string $paymentGatewayType
+    ): string | int {
+        $this->setPayment($paymentGatewayType);
+        $this->payment->setBooking($booking);
+        if(request()->has('reference')){
+            session(['payment-success-trip'=>request()->only(['reference','trip'])]);
+        }
+        return $this->payment->processPayment();
+    }
+
+    public function success(array $request, PaymentModel $payment): PaymentModel|null
+    {
+        $this->setPayment($payment->paymentGateway->type->value);
+
+        $this->payment->setBooking($payment->booking);
+
+        return $this->payment->success($request, $payment);
+    }
+
+    public function cancelPayment(PaymentModel $payment): bool
+    {
+        $this->setPayment($payment->paymentGateway->type->value);
+
+        return $this->payment->cancelPayment($payment, $payment->booking->user_id);
+    }
+}

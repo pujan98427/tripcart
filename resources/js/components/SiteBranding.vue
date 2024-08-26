@@ -3,7 +3,7 @@ import { computed } from 'vue';
 
 type NameType = string | { name: string };
 interface PropsInterface {
-    white?: boolean;
+    main?: boolean;
     location?: NameType;
 }
 
@@ -12,30 +12,30 @@ const props = withDefaults(defineProps<PropsInterface>(), {
 });
 
 const logoURL = computed<string>(() => {
-    get: return props.white
-        ? '/images/coachpodiumLogoWhite.svg'
-        : '/images/TravelSassLogo.svg';
+    get: return props.main
+        ? '/images/tripCartLogoMain.svg'
+        : '/images/tripCartLogo.svg';
 });
-
+// TravelSassLogo
 const logoWidth = computed<number>(() => {
-    return props.white ? 165 : 248;
+    return props.main ? 246 : 175;
 });
 
 const logoHeight = computed<number>(() => {
-    return props.white ? 32 : 48;
+    return props.main ? 56 : 40;
 });
 </script>
 
 <template>
-    <div class="coach-branding" v-once>
-        <h1 class="coach-branding__logo text-5xl">
+    <div class="" v-once>
+        <h1 class="inline-flex text-5xl">
             <router-link :to="props.location" class="inline-block"
                 ><img
                     :width="logoWidth"
                     :height="logoHeight"
                     class="mx-auto w-full"
                     :src="logoURL"
-                    alt="Coach Podium Logo"
+                    alt="site logo"
             /></router-link>
         </h1>
     </div>

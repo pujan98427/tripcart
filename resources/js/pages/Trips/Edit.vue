@@ -1,0 +1,240 @@
+<script setup lang="ts">
+import Layout from "@/layouts/Layout.vue";
+import TripAside from "@/pages/Trips/nav/TripAside.vue";
+import { useAuthStore } from "@/store/useAuthStore";
+import { useTripStore } from "@/store/useTripStore";
+import { storeToRefs } from "pinia";
+import { computed, onBeforeMount, onMounted, onUnmounted,  ref } from "vue";
+import { onBeforeRouteLeave, useRouter, useRoute } from "vue-router";
+import TripDateSetting from "./TripDateSetting.vue";
+import TripFaqSetting from "./TripFaqSetting.vue";
+import TripGeneralSetting from "./TripGeneralSetting.vue";
+import TripIncludesSetting from "./TripIncludesSetting.vue";
+import TripInfoSetting from "./TripInfoSetting.vue";
+import TripItinerarySetting from "./TripItinerarySetting.vue";
+import TripMapSetting from "./TripMapSetting.vue";
+import TripOthersSetting from "./TripOthersSetting.vue";
+import TripPriceSetting from "./TripPriceSetting.vue";
+import ExtraServices from "./TripExtraServiceSetting.vue";
+import { getSeoData } from "@/services/seo";
+import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import { useEventBus } from '@/eventBus';
+const { emitEvent, onEvent, offEvent } = useEventBus();
+
+const authStore = useAuthStore();
+const tripStore = useTripStore();
+const { generalTrip, tripCheckerStack } = storeToRefs(tripStore);
+
+const currentSection = ref<string>("GeneralSetting");
+const ProfileControl = ref<boolean>(true);
+const showTripUrl = ref(false);
+const useTrip = useTripStore();
+const router = useRouter();
+const route = useRoute();
+
+const customizeField = computed(() => {
+    switch (currentSection.value) {
+        case "GeneralSetting":
+            return TripGeneralSetting;
+        case "ItinerarySetting":
+            return TripItinerarySetting;
+        case "IncludesSetting":
+            return TripIncludesSetting;
+        case "PriceSetting":
+            return TripPriceSetting;
+        case "DateSetting":
+            return TripDateSetting;
+        case "ExtraService":
+            return ExtraServices;
+        case "TripInfoSetting":
+            return TripInfoSetting;
+        case "TripMapSetting":
+            return TripMapSetting;
+        case "TripFaqSetting":
+            return TripFaqSetting;
+        case "TripOthersSetting":
+            return TripOthersSetting;
+        default:
+            return TripGeneralSetting;
+    }
+});
+
+const selectedMenu = (menu: string) => {
+    currentSection.value = menu;
+};
+// let seoSocialType = ref(null);
+let seoSelectedImage = ref({
+    facebook: null,
+    twitter: null,
+});
+const seoData = ref<Array<any>>([]);
+const fetchSeo = async (): void => {
+    try {
+        const response = await getSeoData();
+        seoData.value = response.data.data;
+    } catch (error) {
+        console.log(error);
+    }
+};
+
+function toggleProfileControl() {
+    ProfileControl.value = !ProfileControl.value;
+}
+
+function showNextComponent(menu: string) {
+    if (menu !== "CycleComplete") {
+        currentSection.value = menu;
+    }
+    showTripUrl.value = true;
+    setTimeout(() => {
+        showTripUrl.value = false;
+    }, 10000);
+}
+
+onBeforeRouteLeave((to, from, next) => {
+    offEvent('tripSavedEventHandler');
+    offEvent("removeSeoSelectedImage");
+    
+    if (to.name === "402") {
+        useTrip.$reset();
+        next();
+    } else {
+        useTrip.$reset();
+        next();
+    }
+    return;
+});
+const goBack = (): void => {
+    router.push({ name: "tour-listing" });
+};
+onBeforeMount(() => {
+    tripCheckerStack.value.is_back = false;
+    tripCheckerStack.value.slug = route.params.slug;
+    generalTrip.value.slug = route.params.slug;
+});
+
+onMounted(() => {
+    fetchSeo();
+    onEvent('tripSavedEventHandler', (data) => {
+        showTripUrl.value = true;
+        setTimeout(() => {
+            showTripUrl.value = false;
+        }, 10000);
+    });
+    onEvent("removeSeoSelectedImage", (data) => {
+        removeSeoSelectedImage(data?.socialType);
+    });
+});
+
+const seoImage = ref(null);
+const toggleImageModalGeneral = (socialType = null): void => {
+    // seoSocialType = socialType;
+    seoImage.value.openDialog(socialType);
+};
+const updateSelectedImages = (image, socialType = null): void => {
+    // seoSocialType = socialType;
+    seoSelectedImage.value[socialType] = image;
+};
+
+const removeSeoSelectedImage = (socialType) => {
+    seoSelectedImage.value[socialType] = null;
+};
+</script>
+<template>
+    <Layout>
+        <the-section-header
+            :page-id="generalTrip.id ? generalTrip.id : null"
+            :seoSelectedImage="seoSelectedImage"
+            :showPostCategory="false"
+            :trip-url="`${authStore.user.agency_domain}/${seoData.trip ?? ''}/${
+                generalTrip.slug
+            }/`"
+            @toggleImageModalGeneral="toggleImageModalGeneral"
+            @updateSelectedImages="updateSelectedImages"
+            :currentComponent="customizeField"
+        >
+        </the-section-header>
+        <select-file ref="seoImage" title="Seo Image" @file-selected="updateSelectedImages"/>
+        <main class="">
+            <div
+                class="aside-overlay w-[265px] h-screen fixed top-0 z-[1] left-0 bottom-0"
+            ></div>
+            <aside
+                class="w-[265px] fixed top-0 bg-[#EEF4F9] bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
+            >
+                <div class="pt-[104px]">
+                    <TripAside
+                        :active="currentSection"
+                        @click="selectedMenu"
+                        @toggle-control="toggleProfileControl"
+                    />
+                </div>
+            </aside>
+            <section class="pl-[282px]">
+                <div class="max-w-[1139px] p-8 bg-white mx-auto">
+                    <div v-if="customizeField">
+                        <transition name="slide-anim">
+                            <component
+                                :is="customizeField"
+                                @saved="showNextComponent"
+                            ></component>
+                        </transition>
+                    </div>
+                </div>
+                <div
+                    class="fixed bottom-6 right-8 text-white text-sm bg-[#000000d9] z-[9999] rounded-lg py-3 px-6"
+                    v-if="showTripUrl"
+                >
+                    <p class="inline-flex items-center">
+                        Tour Updated.
+                        <a v-if="tripCheckerStack.is_published"
+                            :href="useTrip.generalTrip.tripLink"
+                            class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
+                            target="_blank"
+                            >View Tour</a
+                        >
+                    </p>
+                </div>
+            </section>
+        </main>
+    </Layout>
+</template>
+<style scoped>
+@keyframes slide-up-enter {
+    0% {
+        transform: translateX(10px);
+        opacity: 0;
+    }
+    100% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+@keyframes slide-up-leave {
+    0% {
+        transform: translateX(0);
+        opacity: 1;
+    }
+    100% {
+        transform: translateX(-10px);
+        opacity: 0;
+    }
+}
+
+.slide-anim-enter-active,
+.slide-anim-leave-active {
+    animation-duration: 0.2s;
+    animation-fill-mode: both;
+}
+
+.slide-anim-enter-active {
+    animation-name: slide-up-enter;
+}
+
+.slide-anim-leave-active {
+    animation-name: slide-up-leave;
+    position: absolute;
+}
+</style>

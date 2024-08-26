@@ -3,6 +3,7 @@
 /public/build
 /public/hot
 /public/storage
+/public/sitemap/*
 /storage/*.key
 /vendor
 .env
@@ -20,3 +21,6 @@ yarn-error.log
 /public/vendor
 .backlog.txt
 /resources/js/.idea
+/vite.config.js
+/storage/logs/custom.log
+/storage/thumbnails

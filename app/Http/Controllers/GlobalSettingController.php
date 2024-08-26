@@ -1,0 +1,74 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Http\Requests\GlobalSettingRequest;
+use App\Http\Resources\GlobalSettingResource;
+use App\Models\GlobalSetting;
+use App\Response\ApiResponse;
+use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+
+class GlobalSettingController extends Controller
+{
+    public function index() : JsonResponse
+    {
+        try{
+            $globalSetting = null;
+            $globalSettingData = GlobalSetting::where("agency_id", userAgency('id'))->first();
+            if ($globalSettingData){
+                $globalSetting = new GlobalSettingResource($globalSettingData);
+            }
+            return response()->json($globalSetting);
+        }catch (\Exception $e) {
+            return ApiResponse::error([], $e->getMessage(), 500);
+        }
+    }
+
+    public function store(GlobalSettingRequest $request)
+    {
+        $agencyId = auth()->user()->agency()->first()->id;
+
+        if(!$agencyId){
+            return response()->json([
+                'message' => "Agency not found"
+            ], 404);
+        }
+        $data = $request->params;
+        if(array_key_exists('color_setting', $data)){
+            userAgency()?->globalSetting()->updateOrCreate([
+                'agency_id' => $agencyId,
+                    ],[
+                'user_id' => auth()->id(),
+                'color_setting' => $data['color_setting'] ? json_encode($data['color_setting']) : null,
+            ]);
+        }
+        if(array_key_exists('typography_setting', $data)){
+            userAgency()?->globalSetting()->updateOrCreate([
+                'agency_id' => $agencyId,
+                    ],[
+                'user_id' => auth()->id(),
+                'typography_setting' => $data['typography_setting'] ? json_encode($data['typography_setting']) : null,
+            ]);
+        }
+        if(array_key_exists('button_setting', $data)){
+            userAgency()?->globalSetting()->updateOrCreate([
+                'agency_id' => $agencyId,
+                    ],[
+                'user_id' => auth()->id(),
+                'button_setting' => $data['button_setting'] ? json_encode($data['button_setting']) : null,
+            ]);
+        }
+        if(array_key_exists('scroll_to_top_setting', $data)){
+            userAgency()?->globalSetting()->updateOrCreate([
+                'agency_id' => $agencyId,
+                    ],[
+                'user_id' => auth()->id(),
+                'scroll_to_top_setting' => $data['scroll_to_top_setting'] ? json_encode($data['scroll_to_top_setting']) : null,
+            ]);
+        }
+        return response()->json([
+            'message' => "Saved successfully"
+        ], 200);
+    }
+}

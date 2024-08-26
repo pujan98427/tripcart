@@ -1,5 +1,14 @@
 {
   "en": {
-    "title": "Price & Discount"
+    "title": "Price & Discount",
+    "selling_price": "Selling Price",
+    "crossed_price": "Crossed Price",
+    "min_pax": "Min Pax.",
+    "max_pax": "Max Pax.",
+    "group_discount": "Group Discount",
+    "group_discount_info": "Check this if you want to enable Group Discount. You can add prices for the different groups.",
+    "no_of_person": "Number of Person",
+    "price_person": "Price/person",
+    "save": "Save & Continue"
   }
 }

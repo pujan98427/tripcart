@@ -2,12 +2,13 @@
 interface PropsInterface {
     label?: string;
     cssClass?: string;
-    modelValue: Object | boolean | string | number;
+    checked?: boolean;
+    modelValue?: Object | boolean | string | number;
 }
 
 const props = defineProps<PropsInterface>();
 
-defineEmits(['update:modelValue']);
+defineEmits(["update:modelValue"]);
 const unique: string = Math.random().toString(36).slice(2);
 </script>
 
@@ -15,15 +16,16 @@ const unique: string = Math.random().toString(36).slice(2);
     <div class="inline-flex items-center">
         <span class="inline-flex items-center">
             <input
-                class="hidden simple-checkbox1"
+                class="hidden simple-checkbox"
                 type="checkbox"
-                :checked="props.modelValue"
                 @change="$emit('update:modelValue', $event.target.checked)"
+                :value="unique"
                 :id="unique"
+                :checked="props.checked"
             />
             <label
                 :for="unique"
-                class="rounded-md border bg-white border-base-20 w-5 h-5 cursor-pointer"
+                class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
             ></label>
         </span>
         <label

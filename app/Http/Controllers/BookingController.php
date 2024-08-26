@@ -1,0 +1,147 @@
+<?php
+
+namespace App\Http\Controllers;
+
+use App\Enums\PaymentStatusType;
+use App\Http\Requests\Booking\BookingUpdateRequest;
+use App\Http\Resources\BookingResource;
+use App\Http\Resources\BookingShowResource;
+use App\Models\Booking;
+use App\Models\TripPriceCategory;
+use App\Response\ApiResponse;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\File;
+
+class BookingController extends Controller
+{
+    public function index(Request $request)
+    {
+        return BookingResource::collection(Booking::filteredBookingList());
+    }
+
+    public function show(string $slug)
+    {
+        $booking = Booking::with([
+            'trip', 'travellers', 'leadTraveller', 'completedPayment' => fn($q) => $q->with('paymentGateway')
+        ])
+            ->where('agency_id', userAgency('id'))
+            ->where('slug', $slug)
+            ->first();
+
+        if (!$booking) {
+            return ApiResponse::error(message: 'Booking not found', statusCode: 404);
+        }
+
+//        nationalities
+        $path          = public_path('js/nationalities.json');
+        $nationalities = File::get($path);
+        $nationalities = json_decode($nationalities, true);
+
+        $price_details    = [];
+        $extra_services   = [];
+        $price_categories = TripPriceCategory::select("id", "slug", "label", "agency_id", "status")->where('agency_id',
+            userAgency('id'))->where("status", 1)->get();
+        $trip_prices      = $booking->trip->prices;
+
+        foreach ($booking->bookkeepings as $bookkeeping) {
+            if ($bookkeeping->accountable_type == "App\Models\TripPriceCategory") {
+                $price_details[$bookkeeping->accountable->slug] = [
+                    "label"    => $bookkeeping->accountable->label,
+                    "slug"     => $bookkeeping->accountable->slug,
+                    "quantity" => $bookkeeping->quantity,
+                    "price"    => $bookkeeping->base_price - $bookkeeping->discount_amount,
+                    "cost"     => ($bookkeeping->base_price - $bookkeeping->discount_amount) * $bookkeeping->quantity,
+                ];
+            }
+            if ($bookkeeping->accountable_type == "App\Models\ExtraServiceItem") {
+                $extra_services[] = [
+                    "title"      => $bookkeeping->accountable->title ?? "Deleted Add On",
+                    "cost"       => $bookkeeping->base_price * $bookkeeping->quantity,
+                    "quantity"   => $bookkeeping->quantity,
+                    "base_price" => $bookkeeping->base_price,
+                ];
+            }
+        }
+
+        return ApiResponse::success(data: [
+            "booking"          => new BookingShowResource($booking),
+            "nationalities"    => $nationalities,
+            "extra_services"   => $extra_services,
+            "price_details"    => $price_details,
+            "price_categories" => $price_categories,
+            "trip_prices"      => $trip_prices,
+        ]);
+    }
+
+    public function update(BookingUpdateRequest $request, $slug)
+    {
+        $booking = Booking::where("slug", $slug)->first();
+        if (is_null($booking)) {
+            abort(404);
+        }
+        $bookkeepings          = $booking->bookkeepings;
+        $trip_price_categories = TripPriceCategory::whereIn("slug", array_keys($request["price_details"]))
+            ->where('agency_id', userAgency('id'))
+            ->get();
+
+        try {
+            DB::beginTransaction();
+            foreach ($request["price_details"] as $price_category_slug => $price_detail) {
+                $trip_price_category = $trip_price_categories->where("slug", $price_category_slug)->first();
+                $bookkeeping         = $bookkeepings->where("accountable_id", $trip_price_category->id)->first();
+                if ($bookkeeping) {
+                    $bookkeeping->quantity        = $price_detail["quantity"];
+                    $bookkeeping->discount_amount = $bookkeeping->base_price - floatval($price_detail["price"]);
+                    $bookkeeping->save();
+                }
+            }
+            $bookkeepings = $booking->bookkeepings->map(function ($bookkeeping) {
+                $bookkeeping->subtotal = $bookkeeping->quantity * $bookkeeping->base_price;
+                $bookkeeping->discount = $bookkeeping->quantity * ($bookkeeping->discount_amount ?? 0);
+
+                return $bookkeeping;
+            });
+
+            $booking->subtotal = $bookkeepings->sum("subtotal");
+            $booking->discount = $bookkeepings->sum("discount");
+            $booking->amount   = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
+            if (array_key_exists("mark_complete", $request["booking"])) {
+                $booking->paid_amount = $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
+                $booking->incompletedPayment()->update(['status' => PaymentStatusType::COMPLETED]);
+            } elseif ($booking->completedPayment) {
+                $bookkeepings->sum("subtotal") - $bookkeepings->sum("discount");
+            }
+            $booking->starts_at  = Carbon::parse($request["booking"]["date"]["start"]);
+            $booking->ends_at    = Carbon::parse($request["booking"]["date"]["end"]);
+            $booking->created_at = Carbon::parse($request["booking"]["date"]["booked"]);
+            $booking->note       = $request["booking"]["note"] ?? "";
+            $booking->save();
+
+            $booking->travellers()->delete();
+
+            $booking->travellers()->createMany(collect($request["booking"]["travelers"]["list"])->map(function (
+                $traveller
+            ) {
+                $dob = $traveller["dob"];
+
+                return [
+                    "honorific"   => $traveller["honorific"],
+                    "full_name"   => $traveller["first_name"]." ".$traveller["last_name"],
+                    "email"       => $traveller["email"],
+                    "phone"       => $traveller["phone"],
+                    "dob"         => Carbon::createFromFormat("Y-m-d",
+                        $dob["year"]."-".$dob["month"]."-".$dob["day"])->toDateTimeString(),
+                    "nationality" => $traveller["country"],
+                ];
+            })->toArray());
+            DB::commit();
+        } catch (\Exception $e) {
+            DB::rollBack();
+            return ApiResponse::error([], $e->getMessage(), 500);
+        }
+
+        return ApiResponse::success([], "Updated Successfully");
+    }
+}

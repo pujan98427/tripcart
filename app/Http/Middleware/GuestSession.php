@@ -1,0 +1,56 @@
+<?php
+
+namespace App\Http\Middleware;
+
+use Closure;
+use Illuminate\Http\Request;
+use Symfony\Component\HttpFoundation\Response;
+
+class GuestSession
+{
+    /**
+     * Handle an incoming request.
+     *
+     * @param  \Closure(\Illuminate\Http\Request): (\Symfony\Component\HttpFoundation\Response)  $next
+     */
+    public function handle(Request $request, Closure $next): Response
+    {
+        /**
+         * Extract the host from the URL
+         */
+        $host = $request->getHost();
+        $baseDomains = ['tripcart.site', 'codewingproducts.com', 'tripcart.test'];
+
+        /**
+         * Allow access for localhost or authenticated users
+         */
+        if (in_array($host, ['localhost', '127.0.0.1']) || auth()->check() || !env('SITE_PROTECT')) {
+            return $next($request);
+        }
+
+        /**
+         * Check if the host is a subdomain of the base domains
+         */
+        foreach ($baseDomains as $baseDomain) {
+            if ($host !== $baseDomain && str_ends_with($host, '.' . $baseDomain)) {
+
+                /**
+                 * Redirect to password page if the guest is not authenticated using a session ID
+                 */
+                if (!$request->session()->has('guest_session_id')) {
+                    return redirect()->route('password.page')->with('subdomain', $host);
+                }
+
+                /**
+                 * No need to check further if a match is found
+                 */
+                break;
+            }
+        }
+
+        /**
+         * Proceed with the request if all checks are passed
+         */
+        return $next($request);
+    }
+}

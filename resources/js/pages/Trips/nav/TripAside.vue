@@ -2,10 +2,12 @@
 import { ref, computed } from 'vue';
 import SettingSvg from '@/svgs/SettingSvg.vue';
 import TripSvg from '@/svgs/TripSvg.vue';
-import ItinerarySvg from '@/svgs/ItinerarySvg.vue';
+import MapSvg from '@/svgs/MapSvg.vue';
+import MarkerPinSvg from '@/svgs/MarkerPinSvg.vue';
 import AddInsideCircleSvg from '@/svgs/AddInsideCircleSvg.vue';
 import DollarSvg from '@/svgs/DollarSvg.vue';
 import DateSvg from '@/svgs/DateSvg.vue';
+import ShieldPlusSvg from '@/svgs/ShieldPlusSvg.vue';
 import TripAsideItems from './TripAsideItems.vue';
 import FileCheckSvg from '@/svgs/FileCheckSvg.vue';
 import GridSvg from '@/svgs/GridSvg.vue';
@@ -37,7 +39,7 @@ const asideMenus = [
     },
     {
         name: 'Itinerary',
-        icon: ItinerarySvg,
+        icon: MarkerPinSvg,
         event: 'ItinerarySetting',
         TripId: 'trips_itinerary',
     },
@@ -59,13 +61,18 @@ const asideMenus = [
         event: 'DateSetting',
     },
     {
-        name: 'Trip Info',
+        name: 'Add-ons',
+        icon: ShieldPlusSvg,
+        event: 'ExtraService',
+    },
+    {
+        name: 'Tour Info',
         icon: TripSvg,
         event: 'TripInfoSetting',
     },
     {
         name: 'Map',
-        icon: ItinerarySvg,
+        icon: MapSvg,
         event: 'TripMapSetting',
     },
     {
@@ -87,13 +94,13 @@ const activeTab = computed(() => {
 </script>
 
 <template>
-    <ul class="pt-[104px]">
-        <template v-for="(menu, index) in asideMenus" :key="index">
-            <TripAsideItems
-                :label="menu.name" :class="activeTab == index ? 'bg-white text-primary-100' : ''"
-                @click="showProfileMenu(menu.event, index)">
-                    <component :is="menu.icon"></component>
-            </TripAsideItems>
-        </template>
-    </ul>
+        <ul >
+            <template v-for="(menu, index) in asideMenus" :key="index">
+                <TripAsideItems
+                    :label="menu.name" :class="activeTab == index ? ' text-primary-100 bg-primary-20' : ''"
+                    @click="showProfileMenu(menu.event, index)">
+                        <component :is="menu.icon"></component>
+                </TripAsideItems>
+            </template>
+        </ul>
 </template>

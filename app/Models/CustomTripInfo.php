@@ -17,6 +17,7 @@ class CustomTripInfo extends Model
         'order',
         'icon',
         'user_id',
+        'agency_id',
         'status'
     ];
 

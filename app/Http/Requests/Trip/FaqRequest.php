@@ -10,12 +10,13 @@ class FaqRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;
+        return auth()->check();
     }
 
     public function rules(): array
     {
         return [
+            'title' => ['nullable', 'string', 'min:2', 'max:255'],
             'faqs.*.title' => ['required', 'string', 'max:255'],
             'faqs.*.type' => ['required', 'string', Rule::in(['faq', 'subtitle'])],
             'faqs.*.description' => [new FaqDescriptionRule()]

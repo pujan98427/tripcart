@@ -1,0 +1,90 @@
+<?php
+
+namespace App\Http\Resources\User;
+
+use App\Http\Resources\TimezoneResource;
+use App\Models\Agency;
+use App\Services\EncipherService;
+use App\Traits\AgencyHomePage;
+use App\Traits\Avatarable;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Hash;
+
+class AuthUserResource extends JsonResource
+{
+    use Avatarable, AgencyHomePage;
+
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        $agency = userAgency();
+
+        $permissionsJson = auth()->check() ? auth()->user()->jsPermissions() : 0;
+        $permissionsArray = json_decode($permissionsJson);
+        $permissionsArray->permissions[] = auth()->user()->getUserType();
+
+        $isDefaultPassword = Hash::check(config('travel-sass.default_password'), $this->password);
+
+        if ($agency) {
+            if ($agency->trial_ends_at) {
+                $trial_remaining_days = Carbon::parse($agency->trial_ends_at)->isPast() ? 0 : (Carbon::now()->diffInDays(Carbon::parse($agency->trial_ends_at)) + 1);
+            } else {
+                $trial_remaining_days = config('travel-sass.trip_cart_user_expired_days');
+                $agency->update([
+                    'trial_ends_at' => now()->addDays($trial_remaining_days)
+                ]);
+            }
+        } else {
+            if ($this->trial_ends_at) {
+                $trial_remaining_days = Carbon::parse($this->trial_ends_at)->isPast() ? 0 : (Carbon::now()->diffInDays(Carbon::parse($this->trial_ends_at)) + 1);
+            } else {
+                $trial_remaining_days = config('travel-sass.trip_cart_user_expired_days');
+                $this->update([
+                    'trial_ends_at' => now()->addDays($trial_remaining_days)
+                ]);
+            }
+        }
+
+        return [
+            'id' => $this->id,
+            'username' => $this->slug,
+            'name' => $this->first_name . ' ' . $this->last_name,
+            'first_name' => $this->first_name,
+            'last_name' => $this->last_name,
+            'email' => $this->email,
+            'email_verified' => (bool) $this->email_verified_at,
+            'avatar' => $this->avatarable($this->avatar),
+            'agency_configured' => ($agency) ? $agency->is_configured : false,
+            'signature' => EncipherService::encipher(config('travel-sass.signature'), $this->user_type),
+            'domain' => $agency ? $agency->domain : '',
+            'has_custom_domain' => $agency ? $agency->has_custom_domain : 0,
+            'custom_domain' => $agency ? $agency->custom_domain : '',
+            'currency' => $agency ? $agency->currency : '',
+            'agency_domain' => $this->useAgencyHomePage($agency),
+            'bio' => $this->bio,
+            'facebook_link' => $this->facebook_link,
+            'instagram_link' => $this->instagram_link,
+            'twitter_link' => $this->twitter_link,
+            'linkedin_link' => $this->linkedin_link,
+            'youtube_link' => $this->youtube_link,
+            'timezone_id' => $this->timezone_id,
+            'designation' => $this->designation,
+            'created_at' => $this->created_at,
+            'updated_at' => $this->updated_at,
+            'user_type' => $this->user_type,
+            'is_subscribed' => $this->is_subscribed,
+            'is_active' => $this->is_active,
+            'agency' => new AgencyResource($agency),
+            'timezone' => new TimezoneResource($this->timezone),
+            'permissions' => $permissionsArray,
+            'is_default_password' => $isDefaultPassword,
+            'trial_remaining_days' => $trial_remaining_days,
+        ];
+    }
+}

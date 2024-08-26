@@ -4,38 +4,71 @@ namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\DateStoreRequest;
+use App\Http\Resources\Trip\DateResource;
 use App\Models\Trip;
 use App\Models\TripDate;
+use App\Models\TripDatePrice;
+use App\Models\TripGroupDiscount;
+use App\Models\TripPriceCategory;
 use App\Response\ApiResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Str;
 
 class DateController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(string $slug)
     {
-        //
+        $trip = Trip::with(['dates.prices.groupDiscounts'])->where('slug', $slug)->where('agency_id', userAgency('id'))->where('initial_factory', 0)->first('id');
+
+        if (!$trip) {
+            return ApiResponse::error(message: 'Tour not found');
+        }
+
+        return DateResource::collection($trip->dates);
     }
 
     public function store(string $slug, DateStoreRequest $request)
     {
-        $trip = Trip::where('slug', $slug)->where('user_id', auth()->id())->first();
+        $trip = Trip::where('slug', $slug)->where('agency_id', userAgency('id'))->first();
 
         if (!$trip) {
             ApiResponse::error([], 'Trip not found');
         }
+        $trip->fill(['is_published'=>booleanValToNum($request->is_published)])->save();
+        $trip->dates()->each(function ($date) {
+            $date->prices()->each(function ($price) {
+                $price->groupDiscounts()->delete();
+            });
 
-        $trip->dates()->delete();
+            $date->delete();
+        });
 
-        foreach ($request->dates as $date) {
-            TripDate::create([
+        $trip->buffer_time = json_encode([
+            'time' => $request->bufferTime,
+            'duration' => $request->bufferDuration
+        ]);
+
+        $trip->save();
+
+        $categoryArray = TripPriceCategory::where('agency_id', userAgency('id'))->get(['id', 'slug'])->mapWithKeys(function ($category) {
+            return [$category->slug => $category->id];
+        })
+            ->all();
+
+        foreach ($request->dates as $keyDate => $date) {
+            $tripDate = TripDate::updateOrCreate([
                 'trip_id' => $trip->id,
+                'slug' => array_key_exists('slug', $date) ? $date['slug'] : ''
+            ], [
+                'trip_id' => $trip->id,
+                'slug' => array_key_exists('slug', $date) ? $date['slug'] : Str::random(),
                 'starting_at' => $date['startingDate'],
                 'total_pax' => $date['totalPax'],
-                'selling_price' => $date['sellingPrice'],
-                'selling_type' => $date['sellingType'],
+                'cutoff_time' => $request->bufferTime,
+                'cutoff_type' => $request->bufferDuration,
                 'repeat_enabled' => $date['enableRepeat'],
                 'repeats' => json_encode([
                     'in' => $date['repeatIn'],
@@ -43,24 +76,70 @@ class DateController extends Controller
                 ]),
                 'repeat_ends_at' => $date['repeatUntil']
             ]);
+
+            foreach ($date['pricing'] as $keyPrice => $price) {
+                if (!array_key_exists($price['for'], $categoryArray)) {
+                    continue;
+                }
+
+                if($price['crossedPrice'] <= $price['sellingPrice']){
+                    return response()->json(['errors' => ["dates.{$keyDate}.pricing.{$keyPrice}.sellingPrice" => ["Crossed price cannot be less than or equal to selling price"]]], 422);
+                }
+
+                $tripDatePrice = TripDatePrice::create([
+                    'trip_date_id' => $tripDate->id,
+                    'trip_price_category_id' => $categoryArray[$price['for']],
+                    'selling_price' => $price['sellingPrice'],
+                    'selling_type' => $price['sellingType'],
+                    'crossed_price' => $price['crossedPrice'],
+                    'has_group_discount' => $price['isSellingPriceChanged']
+                ]);
+
+                if (!$price['isSellingPriceChanged']) {
+                    continue;
+                }
+
+                foreach ($price['discounts'] as $discount) {
+                    TripGroupDiscount::create([
+                        'discountable_type' => TripDatePrice::class,
+                        'discountable_id' => $tripDatePrice->id,
+                        'min_person' => $discount['min'],
+                        'max_person' => $discount['max'],
+                        'price' => $discount['amount']
+                    ]);
+                }
+            }
         }
-
-        return ApiResponse::created('Trip date created successfully');
-    }
-
-    /**
-     * Update the specified resource in storage.
-     */
-    public function update(DateStoreRequest $request, string $slug)
-    {
-
+        return ApiResponse::created('Created successfully');
     }
 
     /**
      * Remove the specified resource from storage.
      */
-    public function destroy(string $id)
+    public function destroy(string $slug, string $date)
     {
-        //
+        $trip = Trip::where('slug', $slug)
+            ->where('agency_id', userAgency('id'))
+            ->first('id');
+
+        if (!$trip) {
+            return ApiResponse::error(message: 'Tour not found');
+        }
+
+        $date = TripDate::where('slug', $date)
+            ->where('trip_id', $trip->id)
+            ->first('id');
+
+        if (!$date) {
+            return ApiResponse::error(message: 'Tour date not found');
+        }
+
+        $date->prices()->each(function ($price) {
+            $price->groupDiscounts()->delete();
+        });
+
+        $date->delete();
+
+        return ApiResponse::noContent();
     }
 }

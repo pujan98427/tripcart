@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Trip;
 
+use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -25,10 +26,17 @@ class TripItineraryResource extends JsonResource
             'index' => self::$index,
             'key' => self::$incrementedKey,
             'day' => $this->day,
-            'description' => $this->description,
-            'accomodation' => $this->accommodation,
+            'description' => json_decode($this->description),
+            'accommodation' => $this->accommodation,
             'title' => $this->title,
             'meals' => $this->meals->pluck('id'),
+            'selectedImages' => $this->galleries()->get()->map((function ($image) {
+                return [
+                    'id' => $image->id,
+                    'path' => GalleryService::getFullImagePath($image->image),
+                    'thumbnail' => $image->thumbnail ? asset($image->thumbnail) : GalleryService::getFullImagePath($image->image),
+                ];
+            })),
         ];
     }
 }

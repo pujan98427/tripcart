@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Trip;
 
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\IncludeExcludeRequest;
+use App\Http\Resources\Trip\IncludeExcludeSingleResource;
 use App\Models\Trip;
 use App\Models\TripIncludeExclude;
 use App\Response\ApiResponse;
@@ -20,41 +21,46 @@ class IncludeExcludeController extends Controller
                 ->whereTripId(request('trip_id'))
                 ->latest()
                 ->get()
-        ], 'Include-Exclude fetched successfully');
+        ], 'Fetched successfully');
     }
 
+    /**
+     * @throws \JsonException
+     */
     public function store(string $tripSlug, IncludeExcludeRequest $request): JsonResponse
     {
-        $tripId = Trip::whereSlug($tripSlug)->first()->id;
+        $trip = Trip::whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
 
-        if (!$tripId) {
+        if (!$trip) {
             ApiResponse::error([], 'Trip not found');
         }
 
-        $validatedData = $request->validated();
-        $validatedData['trip_id'] = $tripId;
-        TripIncludeExclude::updateOrCreate(['trip_id' => $tripId], $validatedData);
-
-        return ApiResponse::created('Include-Exclude created successfully');
-    }
-
-    public function update(IncludeExcludeRequest $request, TripIncludeExclude $includeExclude): JsonResponse
-    {
-        $includeExclude->update($request->validated());
-
-        return ApiResponse::created('Include-Exclude updated successfully', Response::HTTP_OK);
+        TripIncludeExclude::updateOrCreate(['trip_id' => $trip->id], [
+            'trip_id' => $trip->id,
+            'includes_title' => $request->includes_title,
+            'includes_list' => json_encode($request->includes_list, JSON_THROW_ON_ERROR),
+            'excludes_title' => $request->excludes_title,
+            'excludes_list' => json_encode($request->excludes_list, JSON_THROW_ON_ERROR)
+        ]);
+        $trip->update(['is_published'=>booleanValToNum($request->is_published)]);
+        return ApiResponse::created('Created successfully');
     }
 
     public function getTripIncludeExclude(string $tripSlug): JsonResponse
     {
-        $trip = Trip::whereSlug($tripSlug)->first();
 
-        if (!$trip) {
+        if (!$trip = Trip::whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first()) {
             return ApiResponse::error([], 'Trip not found');
         }
 
+        if(!$includes_excludes = $trip->include_excludes()->first()){
+            return ApiResponse::success([
+                'includes_excludes' => null
+            ]);
+        }
+
         return ApiResponse::success([
-            'includes_excludes' => $trip->include_excludes()->first()
+            'includes_excludes' => new IncludeExcludeSingleResource($includes_excludes)
         ]);
     }
 

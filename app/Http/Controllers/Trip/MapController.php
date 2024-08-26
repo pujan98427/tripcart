@@ -6,51 +6,54 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\MapRequest;
 use App\Http\Resources\Trip\TripMapSingleResource;
 use App\Models\Trip;
+use App\Models\TripMap;
 use App\Response\ApiResponse;
-use App\Traits\MediaLibraryHelper;
+use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
 
 class MapController extends Controller
 {
-    use MediaLibraryHelper;
-
     public function update(string $tripSlug, MapRequest $request): JsonResponse
     {
-        $trip = Trip::whereSlug($tripSlug)->first();
+        $trip = Trip::whereSlug($tripSlug)->where('agency_id', userAgency('id'))->first();
         if (!$trip) {
             ApiResponse::error([], 'Trip not found');
         }
 
         $map = $trip->map()->updateOrCreate(['trip_id' => $trip->id], $request->validated());
 
-        if ($request->has('image') && $request->image !== "undefined" && $this->isBase64($request->image)) {
-            $oldMedia = $map->getMedia($this->getMediaCollectionName())->first();
-            if ($oldMedia) {
-                $oldMedia->delete();
+        if ($request->filled('gallery_id')) {
+
+            if ($request->has('previous_image_id')) {
+                GalleryService::removeGalleryAssociations($request->previous_image_id, $map->id, TripMap::class);
             }
 
-            $map->addMediaFromBase64($request->image)
-                ->usingFileName('map-image-'.$map->id.'-'.random_int(1, 99999).'.png')
-                ->toMediaCollection($this->getMediaCollectionName());
+            GalleryService::updateOrCreateGalleryAssociations([
+                'gallery_id' => $request->gallery_id,
+                'galleryable_id' => $map->id,
+                'galleryable_type' => TripMap::class
+            ]);
         }
-
-        return ApiResponse::created('Map created successfully');
+        $trip->update(['is_published'=>booleanValToNum($request->is_published)]);
+        return ApiResponse::created('Created successfully');
     }
 
     public function getTripMap(string $tripSlug): JsonResponse
     {
-        $trip = Trip::with(['map', 'map.media'])->whereSlug($tripSlug)->first();
+        $trip = Trip::with(['map'])->where('agency_id', userAgency('id'))->whereSlug($tripSlug)->first();
 
         return ApiResponse::success([
             'map' => new TripMapSingleResource($trip->map)
-        ], 'Map fetched successfully');
+        ], 'Fetched successfully');
     }
 
-    public function isBase64($data): bool
+    public function deleteMapImage(Request $request): void
     {
-        if (str_starts_with($data, 'data:')) {
-            return true;
+        if ($galleryableId = TripMap::query()->whereId($request->map_id)->first()->id) {
+            GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, TripMap::class);
         }
-        return false;
+
+        ApiResponse::noContent();
     }
 }

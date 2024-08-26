@@ -35,7 +35,7 @@ const selectedList = computed<string>(() => {
     >
         <div class="relative">
             <ListboxButton
-                class="relative w-full cursor-default rounded-md bg-white py-2.5 font-normal px-4 pr-10 text-left shadow-1 h-11 text-base-100 border border-dark focus:outline-1 focus:outline focus:outline-primary-40 focus-visible:shadow-[0_0_0_4px_rgba(26,147,147,0.1)] focus:shadow-[0_0_0_4px_rgba(26,147,147,0.1)] sm:text-sm sm:leading-6"
+                class="relative w-full cursor-default rounded-lg bg-white py-2.5 font-normal px-4 pr-10 text-left shadow-1 h-11 text-base-100 border border-dark focus:outline-1 focus:outline focus:outline-primary-40 focus-visible:shadow-[0_0_0_4px_rgba(26,147,147,0.1)] focus:shadow-[0_0_0_4px_rgba(26,147,147,0.1)] sm:text-sm sm:leading-6"
             >
                 <span class="block truncate">{{ selectedList }}</span>
                 <span
@@ -54,7 +54,7 @@ const selectedList = computed<string>(() => {
                 leave-to-class="opacity-0"
             >
                 <ListboxOptions
-                    class="absolute z-10 mt-1 max-h-60 small-scroll w-full overflow-auto rounded-md bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm"
+                    class="absolute z-10 mt-1 max-h-60 small-scroll w-full overflow-auto rounded-lg bg-white py-1 text-base shadow-lg ring-1 ring-black ring-opacity-5 focus:outline-none sm:text-sm"
                 >
                     <ListboxOption
                         as="template"

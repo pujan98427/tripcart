@@ -1,13 +1,16 @@
-function importPage(pageName) {
-    return () => import(`../pages/${pageName}.vue`).then((m) => m.default || m);
-}
-
 function importFromTripsDir(dir, pageName) {
     return () =>
         import(`../pages/Trips/${dir}/${pageName}.vue`).then(
             (m) => m.default || m,
         );
 }
+function importFromTripsSettingDir(dir, pageName) {
+    return () =>
+        import(`../pages/Trips/Setting/${dir}/${pageName}.vue`).then(
+            (m) => m.default || m,
+        );
+}
+
 function importFromTrips(pageName) {
     return () =>
         import(`../pages/Trips/${pageName}.vue`).then((m) => m.default || m);
@@ -15,123 +18,200 @@ function importFromTrips(pageName) {
 
 export default [
     {
-        path: '/trip-info',
-        name: 'tripinfo',
-        component: importFromTripsDir('TripInfo', 'Index'),
+        path: "/tours/info/settings",
+        name: "tripinfo",
+        component: importFromTripsDir("TripInfo", "Index"),
         meta: {
-            title: 'Trip Info',
+            title: "Tour Info",
         },
     },
     {
-        path: '/trip-activities',
-        name: 'activity',
-        component: importFromTripsDir('Activity', 'Index'),
+        path: "/activity-listing",
+        name: "activity-listing",
+        component: importFromTripsDir("Activity", "Index"),
         meta: {
-            title: 'Activity',
+            title: "Activity",
         },
     },
     {
-        path: '/trip-activity-create',
-        name: 'create-activity',
-        component: importFromTripsDir('Activity', 'Create'),
+        path: "/tours/activities/create",
+        name: "create-activity",
+        component: importFromTripsDir("Activity", "Create"),
         meta: {
-            title: 'Create-Activity',
+            title: "Create-Activity",
         },
     },
     {
-        path: '/trip-activity-create/:slug',
-        name: 'update-activity',
-        component: importFromTripsDir('Activity', 'Create'),
+        path: "/tours/activities/edit/:slug",
+        name: "update-activity",
+        component: importFromTripsDir("Activity", "Create"),
         meta: {
-            title: 'Update-Activity',
+            title: "Update-Activity",
         },
     },
     {
-        path: '/trip-destinations',
-        name: 'destination',
-        component: importFromTripsDir('Destination', 'Index'),
+        path: "/tours/destinations/create",
+        name: "create-destination",
+        component: importFromTripsDir("Destination", "Create"),
         meta: {
-            title: 'Destination',
+            title: "Create-Destination",
         },
     },
     {
-        path: '/trip-destination-create',
-        name: 'create-destination',
-        component: importFromTripsDir('Destination', 'Create'),
+        path: "/tours/destinations/edit/:slug",
+        name: "update-destination",
+        component: importFromTripsDir("Destination", "Update"),
         meta: {
-            title: 'Create-Destination',
+            title: "Update-Destination",
         },
     },
     {
-        path: '/trip-destination-update/:slug',
-        name: 'update-destination',
-        component: importFromTripsDir('Destination', 'Update'),
+        path: "/tours/difficulties/settings",
+        name: "difficulty-level",
+        component: importFromTripsDir("Setting", "DifficultyLevel"),
         meta: {
-            title: 'Update-Destination',
+            title: "Difficulty Level",
         },
     },
     {
-        path: '/trips',
-        name: 'trips-list',
-        component: importFromTrips('TripsList'),
+        path: "/tour-listing",
+        name: "tour-listing",
+        component: importFromTrips("TripsList"),
         meta: {
-            title: 'All Trips',
+            title: "All Tours",
         },
     },
     {
-        path: '/trips/create',
-        name: 'trips-create',
-        component: importFromTrips('Create'),
+        path: "/tours/create",
+        name: "trips-create",
+        component: importFromTrips("Create"),
         meta: {
-            title: 'Create Trips',
+            title: "Create Tours",
         },
     },
     {
-        path: '/trips/edit/:slug',
-        name: 'trips-edit',
-        component: importFromTrips('TripGeneralSetting'),
+        path: "/tours/edit/:slug",
+        name: "trips-edit",
+        component: importFromTrips("Edit"),
         meta: {
-            title: 'Edit Trips',
+            title: "Edit Tours",
         },
     },
     {
-        path: '/trip/trip-itinerary',
-        name: 'trip-itinerary',
-        component: importFromTrips('TripItinerarySetting'),
+        path: "/tours/trip-itinerary",
+        name: "trip-itinerary",
+        component: importFromTrips("TripItinerarySetting"),
         meta: {
-            title: 'Trip Itinerary',
+            title: "Trip Itinerary",
         },
     },
     {
-        path: '/trip/trip-include-exclude',
-        name: 'trip-include-exclude',
-        component: importFromTrips('TripIncludesSetting'),
+        path: "/tours/trip-include-exclude",
+        name: "trip-include-exclude",
+        component: importFromTrips("TripIncludesSetting"),
         meta: {
-            title: 'Trip Include-Exclude',
+            title: "Trip Include-Exclude",
         },
     },
     {
-        path: '/trip/trip-map',
-        name: 'trip-map',
-        component: importFromTrips('TripMapSetting'),
+        path: "/tours/trip-map",
+        name: "trip-map",
+        component: importFromTrips("TripMapSetting"),
         meta: {
-            title: 'Trip Map',
+            title: "Trip Map",
         },
     },
     {
-        path: '/settings/permalink',
-        name: 'permalink',
-        component: importFromTripsDir('Setting', 'Permalink'),
+        path: "/site/seo/settings",
+        name: "seo",
+        component: importFromTripsDir("Setting", "Seo"),
         meta: {
-            title: 'Permalink',
+            title: "SEO",
         },
     },
     {
-        path: '/trip/trip-name',
-        name: 'trip-name',
-        component: importFromTrips('TripDetail'),
+        path: "/notifications/settings",
+        name: "notifications",
+        component: importFromTripsSettingDir("Email", "Index"),
         meta: {
-            title: 'Trip Detail',
+            title: "Notifications",
+        },
+    },
+    {
+        path: "/tours/settings/miscellaneous",
+        name: "miscellaneous",
+        component: importFromTripsDir("Setting", "Miscellaneous"),
+        meta: {
+            title: "Miscellaneous",
+        },
+    },
+    {
+        path: "/tours/trip-name",
+        name: "trip-name",
+        component: importFromTrips("TripDetail"),
+        meta: {
+            title: "Trip Detail",
+        },
+    },
+    {
+        path: "/destination-listing",
+        name: "destination-listing",
+        component: importFromTripsDir("Destination", "Index"),
+        meta: {
+            title: "Destination",
+        },
+    },
+    {
+        path: "/tours/settings/currency",
+        name: "currency-setting",
+        component: importFromTrips("CurrencySetting"),
+        meta: {
+            title: "Currency",
+        },
+    },
+
+    {
+        path: "/tours/settings/price-categories",
+        name: "trip-pricing-category",
+        component: importFromTripsDir("Setting", "PriceCategory"),
+        meta: {
+            title: "Pricing Category",
+            auth: true,
+        },
+    },
+    {
+        path: "/tours/extra-services/settings",
+        name: "trip-extra-services",
+        component: importFromTripsSettingDir("ExtraServices", "Index"),
+        meta: {
+            title: "Add-ons",
+            auth: true,
+        },
+    },
+    {
+        path: "/tours/extra-services/create",
+        name: "trip-extra-services-create",
+        component: importFromTripsSettingDir("ExtraServices", "Create"),
+        meta: {
+            title: "Create- Add-ons",
+            auth: true,
+        },
+    },
+    {
+        path: "/tours/extra-services/edit/:slug",
+        name: "trip-extra-services-edit",
+        component: importFromTripsSettingDir("ExtraServices", "Update"),
+        meta: {
+            title: "Update - Add-ons",
+            auth: true,
+        },
+    },
+    {
+        path: "/media-listing",
+        name: "media",
+        component: () => import("../pages/Gallery/Index.vue"),
+        meta: {
+            title: "Media",
         },
     },
 ];

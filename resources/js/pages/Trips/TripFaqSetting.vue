@@ -1,26 +1,36 @@
 <script setup lang="ts">
-import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
-import Input from '@/components/Input.vue';
-import Button from '@/components/Button.vue';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import AddSvg from '@/svgs/AddSvg.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import Accordion from '@/components/Accordion.vue';
-import DragSvg from '@/svgs/DragSvg.vue';
-import ValidationError from '@/components/ValidationError.vue';
-import { storeToRefs } from 'pinia';
-import draggable from 'vuedraggable';
-import { useTripStore } from '@/store/useTripStore.js';
-import { createToaster } from '@/toast';
-import axios from 'axios';
-import { ref } from 'vue';
-import messages from '@/lang/tripFaq.json';
-import useLocalization from '@/composables/useLocalization';
-import Editor from '@/components/Editor.vue';
+import Input from "@/components/Input.vue";
+import Button from "@/components/Button.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import Accordion from "@/components/Accordion.vue";
+import DragSvg from "@/svgs/DragSvg.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import { storeToRefs } from "pinia";
+import draggable from "vuedraggable";
+import { useTripStore } from "@/store/useTripStore.js";
+import { createToaster } from "@/toast";
+import { ref, onMounted,onUnmounted } from "vue";
+import messages from "@/lang/tripFaq.json";
+import useLocalization from "@/composables/useLocalization";
+import Editor from "@/components/Editor.vue";
+import Header from "@editorjs/header";
+import List from "@editorjs/list";
+import { useRoute, useRouter } from "vue-router";
+import { getTripFaqs, checkTripExists } from "@/services/trip";
+import { useEventBus } from '@/eventBus';
+import { apiResourceStatus } from "@/store/apiResourceStatus";
+import { getSelectedTools } from "@/editorjs/editorTools.ts";
 
 const toast = createToaster();
 const useTrip = useTripStore();
-const { t } = useLocalization('en', messages);
+const { t } = useLocalization("en", messages);
+const location = useRoute();
+const router = useRouter();
+const { emitEvent, onEvent, offEvent } = useEventBus();
+const { generalTrip,tripCheckerStack } = storeToRefs(useTrip);
+const apiResource = apiResourceStatus();
 
 interface FAQ {
     id?: number;
@@ -35,7 +45,8 @@ interface FaqSubtitle {
     type: string;
 }
 
-const { faqs }: Array<FAQ | FaqSubtitle> = storeToRefs(useTrip);
+const { faqs, faqTitle }: { faqs: Array<FAQ | FaqSubtitle>; faqTitle: string } =
+    storeToRefs(useTrip);
 
 interface FAQError {
     title?: Array<string>;
@@ -46,59 +57,106 @@ const faqError = ref<Array<FAQError>>([]);
 
 function addNewFaq(): void {
     faqs.value.push({
-        title: 'Answers to Commonly Asked Questions',
-        description: '',
-        type: 'faq',
+        title: "",
+        description: "",
+        type: "faq",
     });
 }
 
 function addSubtitle(): void {
     faqs.value.push({
-        title: 'Add subtitle',
-        type: 'subtitle',
-        description: '',
+        title: "",
+        type: "subtitle",
+        description: "",
     });
 }
 
 const emits = defineEmits<{
-    (event: 'saved', menu: string);
+    (event: "saved", menu: string);
 }>();
-
-function save(): void {
-    if (!useTrip.isTripSaved) {
-        toast.warning('Please save the trip first');
+const checkIfTripExists = async (slug = "") => {
+    try{
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
+};
+function save(payload:any): void {
+    if(apiResource.hitStatus('tour-faq-update')){        
         return;
     }
+    apiResource.keepHit('tour-faq-update',{timeout:0,state:true})
+
+    let canEmit = true;
+    let showToast = true;
+    let is_published = tripCheckerStack.value.is_published;
+    let is_updated = false;
+    if(typeof payload=='object'){
+        const objectKeys = Object.keys(payload);
+        showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+        canEmit = objectKeys.includes('is_emitable')?payload.is_emitable:true;
+        is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
+        is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+    }
+
+    // filtering the empty fields data of faqs and just saving the faqs and subtitles whose required field values are not empty
+    faqs.value = faqs.value.filter((faq) => {
+        if (faq.type === "faq") {
+            return (
+                faq.description &&
+                faq.description.blocks.length > 0 &&
+                faq.title.length > 0
+            );
+        } else {
+            return faq.title.length > 0;
+        }
+    });
 
     useTrip
         .saveFaq()
         .then((response) => {
-            toast.success(response.data.message);
+            apiResource.keepHit('tour-faq-update',{timeout:1000,state:false})
+            if (showToast) {
+                if(!is_updated){
+                    checkIfTripExists(generalTrip.value.slug);
+                }  
+                if (canEmit) {                                      
+                    // toast.success(response.data.message);
+                    emitEvent('tripSavedEventHandler');
+                } else {
+                    toast.success("Faqs arranged successfully");
+                }
+            }
             faqError.value = [];
-            emits('saved', 'TripOthersSetting');
         })
         .catch((error) => {
+            apiResource.keepHit('tour-faq-update',{timeout:0,state:false})
             if (error.response.status === 422) {
-                toast.error('Please, validate your data before saving');
+                toast.error("Please, validate your data before saving");
                 faqError.value = error.response.data.errors;
             } else {
-                toast.error('Unable to save FAQ.');
+                toast.error("Unable to save FAQ.");
             }
         });
 }
 
 function arrange(): void {
-    axios.post('', {
-        faqs: faqs.value.map((f) => f.id),
-    });
-}
+    save({is_toster:false,is_emitable:false});}
 
 const dragConfig = {
     animation: 200,
-    group: 'description',
+    group: "description",
     disabled: false,
-    ghostClass: 'ghost',
-    handle: '.faq-drag',
+    ghostClass: "ghost",
+    handle: ".faq-drag",
 };
 
 /**
@@ -115,44 +173,75 @@ function errorMessage(index: number, field: string): Array<string | null> {
  * Update subtitle
  */
 
-function updateSpecificSubtitle(index: number, text: string) {
-    faqs.value[index].title = text;
+function saveDescription(index: number | string, data: object): void {
+    faqs.value[index].description = data;
 }
 
-function saveDescription(index: number | string, data: string): void {
-    console.log(data.value);
-    // faqs.value[index].description = JSON.stringify(data);
+async function fetchSavedFaqs(): void {
+    try {
+        const response = await getTripFaqs(useTrip.getOldSlug);
+        let savedFaqs = response.data.faqs;
+        faqTitle.value = response.data.title;
+        if (savedFaqs.length) {
+            faqs.value = savedFaqs;
+        }
+    } catch (error) {
+        toast.error("Unable to load the faqs");
+    }
 }
+
+onMounted(() => {
+    if (location.name === "trips-edit") {
+        if (faqs.value[0] && faqs.value[0].title.trim() === "") {
+            fetchSavedFaqs();
+        }
+    }
+
+    onEvent('tripChangeEventHandler', (data) => {
+        if(data.component== 'TripFaqSetting'){
+            save({...data,is_toster:true,is_emitable:true});
+        }
+      });
+});
+onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
+    if (!tripCheckerStack.value.is_back) {
+        save({is_toster:false,is_emitable:false});
+    }
+});
+
+function deleteFaq(index: number | string): void {
+    faqs.value = faqs.value.filter((faq, __index) => __index !== index);
+}
+
+const selectedEditorTools = getSelectedTools(["header", "nestedList"]);
 </script>
 <template>
-    <div class="">
-        <div class="bg-white rounded-tl-2xl rounded-bl-2xl mt-2 p-8">
-            <div class=" ">
-                <h2 class="text-xl text-base-90 mb-4">{{ t('title') }}</h2>
-                <div class="border-b border-base-20 mb-6"></div>
-            </div>
-            <div class="space-y-6">
-                <!-- field -->
-                <div class="flex flex-col tablet-md:flex-row gap-4">
-                    <div class="basis-[165px] inline-flex items-center gap-1.5">
-                        <label
-                            for="email_address"
-                            class="text-sm font-semibold text-base-500"
-                        >
-                            {{ t('section_title') }}</label
-                        >
-                    </div>
-                    <div class="flex-1">
-                        <Input type="text" value="FAQs" class="w-full" />
-                    </div>
+    <div>
+        <div class="space-y-6">
+            <!-- field -->
+            <div class="flex flex-col tablet-md:flex-row gap-4">
+                <div class="basis-[248px] inline-flex items-center gap-1.5">
+                    <label
+                        for="email_address"
+                        class="text-sm font-semibold text-base-100"
+                    >
+                        {{ t("section_title") }}</label
+                    >
                 </div>
-                <!-- field -->
-                <template v-if="faqs.length">
+                <div class="flex-1">
+                    <Input type="text" v-model="faqTitle" class="w-full" />
+                </div>
+            </div>
+            <!-- field -->
+            <template v-if="faqs.length">
+                <transition-group name="slide-up" appear>
                     <draggable
                         item-key="faq-list"
                         v-bind="dragConfig"
                         class="space-y-4"
                         v-model="faqs"
+                        @end="arrange"
                     >
                         <template #item="{ element, index }">
                             <div class="flex items-start gap-4">
@@ -166,7 +255,9 @@ function saveDescription(index: number | string, data: string): void {
                                                     class="text-base-50 faq-drag"
                                                 >
                                                     <DragSvg /> </span
-                                                >{{ element.title }}
+                                                ><span class="faqEmpty">
+                                                    {{ element.title }}
+                                                </span>
                                             </h3>
                                         </template>
                                         <div class="mt-6 space-y-4">
@@ -176,14 +267,14 @@ function saveDescription(index: number | string, data: string): void {
                                                     class="flex flex-col tablet-md:flex-row gap-4"
                                                 >
                                                     <div
-                                                        class="basis-[165px] inline-flex items-center gap-1.5"
+                                                        class="basis-[248px] inline-flex items-center gap-1.5"
                                                     >
                                                         <label
                                                             for="email_address"
-                                                            class="text-sm font-semibold text-base-500"
+                                                            class="text-sm font-semibold text-base-100"
                                                         >
                                                             {{
-                                                                t('question')
+                                                                t("question")
                                                             }}</label
                                                         >
                                                     </div>
@@ -194,6 +285,7 @@ function saveDescription(index: number | string, data: string): void {
                                                             v-model="
                                                                 element.title
                                                             "
+                                                            placeholder="Provide a question"
                                                         />
                                                         <ValidationError
                                                             :errors="
@@ -212,13 +304,13 @@ function saveDescription(index: number | string, data: string): void {
                                                     class="flex flex-col items-start tablet-md:flex-row gap-4"
                                                 >
                                                     <div
-                                                        class="basis-[165px] inline-flex items-center gap-1.5"
+                                                        class="basis-[248px] inline-flex items-center gap-1.5"
                                                     >
                                                         <label
                                                             for="email_address"
-                                                            class="text-sm font-semibold text-base-500"
+                                                            class="text-sm font-semibold text-base-100"
                                                         >
-                                                            {{ t('answer') }}
+                                                            {{ t("answer") }}
                                                         </label>
                                                     </div>
                                                     <div class="flex-1">
@@ -226,13 +318,15 @@ function saveDescription(index: number | string, data: string): void {
                                                             :note="
                                                                 element.description
                                                             "
-                                                            @save-note="
+                                                            placeholder="Provide an answer"
+                                                            @saveNote="
                                                                 (data) =>
                                                                     saveDescription(
                                                                         index,
                                                                         data,
                                                                     )
                                                             "
+                                                            :tools="selectedEditorTools"
                                                         />
                                                         <ValidationError
                                                             :errors="
@@ -247,58 +341,77 @@ function saveDescription(index: number | string, data: string): void {
                                             </div>
                                         </div>
                                     </Accordion>
-                                    <div v-else class="flex items-center gap-3">
-                                        <span
-                                            class="text-base-50 cursor-pointer faq-drag"
-                                        >
-                                            <DragSvg />
-                                        </span>
-                                        <h3
-                                            class="min-h-[28px] min-w-[150px]"
-                                            contenteditable="true"
-                                            @input.lazy="
-                                                updateSpecificSubtitle(
-                                                    index,
-                                                    $event.target.textContent,
-                                                )
-                                            "
-                                        >
-                                            {{ element.title }}
-                                        </h3>
-                                    </div>
+                                    <transition name="slide-up" appear v-else>
+                                        <div class="flex items-center gap-3">
+                                            <span
+                                                class="text-base-50 cursor-pointer faq-drag"
+                                            >
+                                                <DragSvg />
+                                            </span>
+                                            <Input
+                                                class="min-h-[28px] min-w-[150px]"
+                                                placeholder="Enter Subtitle"
+                                                v-model="element.title"
+                                            />
+                                        </div>
+                                    </transition>
                                 </div>
                                 <button
                                     class="text-alert-red hover:text-alert-red/80 mt-6"
+                                    @click="deleteFaq(index)"
                                 >
                                     <DeleteSvg />
                                 </button>
                             </div>
                         </template>
                     </draggable>
-                </template>
-            </div>
-            <ButtonOutline
-                classes="py-[11px] gap-2 inline-flex  px-6 mt-4 text-sm"
-                @click="addNewFaq"
-            >
-                <span class="inline-flex">
-                    <AddSvg />
-                </span>
-                {{ t('add_faq') }}
-            </ButtonOutline>
-            <ButtonOutline
-                classes="py-[11px] gap-2 inline-flex  px-6 mt-4 ml-4 text-sm"
-                @click="addSubtitle"
-            >
-                <span class="inline-flex">
-                    <AddSvg />
-                </span>
-                {{ t('add_subtitle') }}
-            </ButtonOutline>
-            <div class="border-b border-base-20 mt-6"></div>
-            <Button classes="py-[7px] px-6 mt-8" @button-clicked="save">
-                Save & Continue
-            </Button>
+                </transition-group>
+            </template>
         </div>
+        <ButtonOutline
+            classes="py-[11px] gap-2 inline-flex  px-6 mt-4 text-sm"
+            @click="addNewFaq"
+        >
+            <span class="inline-flex">
+                <AddSvg />
+            </span>
+            {{ t("add_faq") }}
+        </ButtonOutline>
+        <ButtonOutline
+            classes="py-[11px] gap-2 inline-flex  px-6 mt-4 ml-4 text-sm"
+            @click="addSubtitle"
+        >
+            <span class="inline-flex">
+                <AddSvg />
+            </span>
+            {{ t("add_faqs_section") }}
+        </ButtonOutline>
+        <div class="border-b border-base-20 mt-6"></div>
+        <!-- <Button classes=" mt-8" @button-clicked="save">
+            Save & Continue
+        </Button> -->
     </div>
 </template>
+<style>
+.faqEmpty:empty:before {
+    content: "Ask your question here...";
+    color: #dcdfea;
+}
+</style>
+<style scoped>
+.slide-up-enter {
+    transform: translateX(10px);
+    opacity: 0;
+}
+.slide-up-enter-active,
+.slide-up-leave-active {
+    transition: all 0.2s ease;
+}
+.slide-up-leave-to {
+    transform: translateX(-10px);
+    opacity: 0;
+}
+.slide-up-move {
+    transition: transform 0.5s ease-out;
+}
+</style>

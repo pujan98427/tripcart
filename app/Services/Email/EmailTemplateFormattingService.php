@@ -1,0 +1,261 @@
+<?php
+
+namespace App\Services\Email;
+
+use App\Http\Resources\Email\EmailSequenceGlobalResource;
+use App\Mail\MasterEmailFormat;
+use App\Models\Agency;
+use App\Models\Bookkeeping;
+use App\Models\EmailIntegration;
+use App\Models\EmailSequenceEmail;
+use App\Models\EmailSequenceGlobal;
+use App\Models\ExtraServiceItem;
+use App\Models\PaymentGateway;
+use App\Models\SequenceEntry;
+use App\Models\Trip;
+use App\Models\TripPriceCategory;
+use App\Models\User;
+use Carbon\Carbon;
+use Illuminate\Support\Facades\Blade;
+use Illuminate\Support\Facades\Config;
+use Illuminate\Support\Facades\Mail;
+
+class EmailTemplateFormattingService
+{
+    public static function sendFormattedEmail(SequenceEntry $entry): void
+    {
+        $customer = json_decode($entry?->customer_details);
+        if ($resource = $entry->resourceable_type::find($entry->resourceable_id)) {
+            $user = User::select(['id', 'first_name', 'last_name', 'email', 'agency_id'])->where('id', $entry->user_id)->first();
+
+            if ($emailSequenceGlobal = EmailSequenceGlobal::where('agency_id', $user->agency_id)->first()) {
+                $globalEmailSequence = new EmailSequenceGlobalResource($emailSequenceGlobal);
+            }else{
+                $globalEmailSequence = null;
+            }
+            //get the formatted email after keyword replacement
+            $formattedEmailContent = static::replaceEmailKeyWords($user, $entry);
+
+            static::fireFormattedEmail($formattedEmailContent, $user, $customer, $entry, $globalEmailSequence?->resolve());
+        }
+    }
+
+    private static function replaceEmailKeyWords($user, $sequenceEntryInstance): array
+    {
+        $clientName = static::resolveClientName($sequenceEntryInstance);
+        $booking_details = static::resolveBookingDetails($sequenceEntryInstance);
+        $booking = $sequenceEntryInstance->resourceable_type::find($sequenceEntryInstance->resourceable_id);
+        $endsOn = $booking_details?$booking_details['ends_on']:null;
+        $currency = $booking_details?$booking_details['currency']:null;
+        $extraServiceSum = $booking_details?$booking_details['extra_service_sum_amount']:null;
+        $paymentProcessor = $booking_details?$booking_details['payment_processor']:null;
+        $trip = $booking_details?$booking_details['trip']:null;
+        $agency = Agency::where('user_id', $user->id)->first();
+        $fillUpTable = [
+            '{tour_name}' => $booking->trip->name,
+            '{customer_first_name}' => $clientName['first_name'],
+            '{customer_full_name}' => $clientName['full_name'],
+            '{customer_last_name}' => $clientName['last_name'],
+            '{booking_details}' =>$sequenceEntryInstance->sequenceEmail->type=='admin'?Blade::render(
+                'mail.booking_details',
+                compact('booking','currency','extraServiceSum','trip','paymentProcessor','endsOn')
+            ):Blade::render(
+                'mail.booking_details_customer',
+                compact('booking','currency','extraServiceSum','trip','paymentProcessor','endsOn')
+            ),
+            '{tour_booked_date}' => $booking->created_at->format('j M, Y (D)'),
+            '{tour_start_date}' => $booking->starts_at->format('j M, Y (D)'),
+            '{tour_end_date}' => $endsOn?Carbon::parse($endsOn)->format('j M, Y (D)'):null,
+            '{site_name}' => $agency?$agency->title:'Tripcart',
+        ];
+
+        $keyWordsArray = [
+            '{tour_name}',
+            '{customer_first_name}',
+            '{customer_full_name}',
+            '{customer_last_name}',
+            '{booking_details}',
+            '{tour_booked_date}',
+            '{tour_start_date}',
+            '{tour_end_date}',
+            '{site_name}',
+        ];
+
+        $keyWordsPlacementArray = [
+            $fillUpTable['{tour_name}'] ?? 'Tour Name',
+            $fillUpTable['{customer_first_name}'] ?? 'Customer',
+            $fillUpTable['{customer_full_name}'] ?? 'Customer Name',
+            $fillUpTable['{customer_last_name}'] ?? 'Name',
+            $fillUpTable['{booking_details}'] ?? 'Booking Details',
+            $fillUpTable['{tour_booked_date}'],
+            $fillUpTable['{tour_start_date}'],
+            $fillUpTable['{tour_end_date}'],
+            $fillUpTable['{site_name}']??'Tripcart',
+        ];
+
+        $email = EmailSequenceEmail::where('id', $sequenceEntryInstance->sequence_email_id)->first();
+
+        $formattedSubject = str_replace(
+            $keyWordsArray,
+            $keyWordsPlacementArray,
+            $email->subject
+        );
+
+        $formattedBody = str_replace(
+            $keyWordsArray,
+            $keyWordsPlacementArray,
+            $email->body
+        );
+
+        $emailBody = str_ireplace('<p><br></p>', '', $formattedBody);
+
+        return ['formattedSubject' => $formattedSubject, 'formattedBody' => $emailBody];
+    }
+
+    private static function fireFormattedEmail($formattedEmailContent, $user, $client, $entry, $emailSequenceGlobal): void
+    {
+        $finalModifiedBody = preg_replace_callback('/(<a[^>]*href=["\'])(https?:\/\/[^\s<>\[\]"\']+)([^>]*>.*?<\/a>|\s*["\']>)|https?:\/\/[^\s<>\[\]"\']+/i', function ($matches) use ($entry) {
+            if (str_starts_with($matches[0], '<a')) {
+                // If it's already wrapped in an <a> tag, extract href and inner HTML
+                $href = $matches[2];
+                $innerHTML = strip_tags($matches[0]);
+            } else {
+                // If it's plain link, use the entire URL as both href and inner HTML
+                $href = $matches[0];
+                $innerHTML = htmlspecialchars($matches[0]);
+            }
+
+            return $innerHTML;
+        }, $formattedEmailContent['formattedBody']);
+
+        $basic_info = [
+            'subject' => $formattedEmailContent['formattedSubject'],
+            'body' => $finalModifiedBody,
+        ];
+        $headerText = null;
+        $redirectionLink = 'https://tripcart.com';
+        $user_name = $user?->first_name . ' ' . $user?->last_name;
+        if ($entry->sequenceEmail->type=='admin') {
+            $sender_information = [
+                'user_name' => 'Tripcart',
+                'to_email' => $user?->email,
+                'from_email' => 'support@tripcart.com',
+                'sender_address'=>'notifications@tripcart.site',
+            ];
+            $headerImage = 'https://app.tripcart.com/images/tripCartLogoPng.png';
+            $footerNote = "This is an automated email from Tripcart. Please do not reply to this email.";
+        }else{
+            $sender_information = [
+                'user_name' => $user_name,
+                'to_email' => $client?->email,
+                'from_email' => $user?->email,
+                'sender_address'=>'notifications@tripcart.site',
+            ];
+            $headerImage = $emailSequenceGlobal?$emailSequenceGlobal['image']:null;
+            if ($headerImage===null) {
+                $agency = Agency::where('user_id', $user->id)->first();
+                $headerText = $agency->title;
+                $redirectionLink = domainToFullURL($agency->custom_domain ?? $agency->sub_domain);
+            }
+            $footerNote = $emailSequenceGlobal?$emailSequenceGlobal['footer_note']:null;
+        }
+        $email_header_footer_setting = [
+            'header_image' => $headerImage,
+            'footer_note' => $footerNote,
+            'header_text' => $headerText,
+            'redirection_link' => $redirectionLink,
+        ];
+        $userIntegration = EmailIntegration::select(['integration_type','sender_name', 'sender_email'])->where('user_id', $user->id)->first();
+        if ($userIntegration) {
+            if ($entry->sequenceEmail->type!=='admin') {
+                $sender_information['from_email'] = $userIntegration->sender_email;
+                $sender_information['user_name'] = $userIntegration->sender_name;
+            }
+            if ($userIntegration && $userIntegration->integration_type == 'other') {
+                $smtpConfig = $user->smtp;
+                $sender_information['sender_address'] = $userIntegration->sender_email;
+                Config::set('mail.mailers.smtp', [
+                    'transport' => 'smtp',
+                    'host' => $smtpConfig->host,
+                    'port' => $smtpConfig->port,
+                    'encryption'=>'tls',
+                    'username' => $smtpConfig->username,
+                    'password' => $smtpConfig->password,
+                ]);
+            }else{
+                $mail_config = config('travel-sass.secondary_smtp_config');
+                Config::set('mail.mailers.smtp', [
+                    'transport' => $mail_config['transport'],
+                    'host' => $mail_config['host'],
+                    'port' => $mail_config['port'],
+                    'encryption'=>$mail_config['encryption'],
+                    'username' => $mail_config['username'],
+                    'password' => $mail_config['password'],
+                ]);
+            }
+        }
+
+        Mail::to($sender_information['to_email'])
+            ->send(new MasterEmailFormat($email_header_footer_setting, $sender_information, $basic_info));
+    }
+
+    private static function split_name($name): array
+    {
+        $name = trim($name);
+        $last_name = (!str_contains($name, ' ')) ? '' : preg_replace('#.*\s([\w-]*)$#', '$1', $name);
+        $first_name = trim(preg_replace('#' . preg_quote($last_name, '#') . '#', '', $name));
+        return ['first_name' => $first_name, 'last_name' => $last_name];
+    }
+
+    public static function resolveClientName($sequenceEntryInstance): array
+    {
+        $clientFullName = '';
+        $split_name = ['first_name' => '', 'last_name' => ''];
+
+        $decodedClientDetails = json_decode($sequenceEntryInstance->customer_details);
+
+        if (!$decodedClientDetails) {
+            $clientFullName = '';
+        }
+
+        if (property_exists($decodedClientDetails, 'name')) {
+            $clientFullName = $decodedClientDetails->name;
+        }
+
+        if ($clientFullName !== '') {
+            $split_name = static::split_name($clientFullName);
+        }
+
+        return ['full_name' => $clientFullName, 'first_name' => $split_name['first_name'], 'last_name' => $split_name['last_name']];
+    }
+
+    public static function resolveBookingDetails($sequenceEntryInstance): array
+    {
+        $booking_details = [];
+        $decodedBookingDetails = json_decode($sequenceEntryInstance->booking_info);
+
+        if (!$decodedBookingDetails) {
+            $booking_details = [];
+        }
+        if (property_exists($decodedBookingDetails, 'payment_processor')) {
+            $booking_details['payment_processor'] = $decodedBookingDetails->payment_processor;
+        }
+        if (property_exists($decodedBookingDetails, 'ends_on')) {
+            $booking_details['ends_on'] = $decodedBookingDetails->ends_on;
+        }
+        if (property_exists($decodedBookingDetails, 'trip')) {
+            $booking_details['trip'] = $decodedBookingDetails->trip;
+        }
+        if (property_exists($decodedBookingDetails, 'traveller_sum_amount')) {
+            $booking_details['traveller_sum_amount'] = $decodedBookingDetails->traveller_sum_amount;
+        }
+        if (property_exists($decodedBookingDetails, 'extra_service_sum_amount')) {
+            $booking_details['extra_service_sum_amount'] = $decodedBookingDetails->extra_service_sum_amount;
+        }
+        if (property_exists($decodedBookingDetails, 'currency')) {
+            $booking_details['currency'] = $decodedBookingDetails->currency;
+        }
+
+        return $booking_details;
+    }
+}

@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Trip;
 
+use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -11,17 +12,27 @@ class DestinationResource extends JsonResource
      * Transform the resource into an array.
      *
      * @return array<string, mixed>
+     * @throws \JsonException
      */
     public function toArray(Request $request): array
     {
+        $firstGallery = $this->galleries->first();
+        $this->childDestinations->loadCount('trips');
+
         return [
-            'id' => $this->id,
-            'parent_id' => $this->parentDestination ? $this->parentDestination->name : null,
-            'name' => $this->name,
-            'slug' => $this->slug,
-            'media' => $this->media,
-            'is_active' => $this->is_active ? true : false,
-            'description' => json_decode($this->description),
+            'id'          => $this->id,
+            'parent_id'   => $this->parentDestination ? $this->parentDestination->id : null,
+            'parent_slug' => $this->parentDestination ? $this->parentDestination->slug : null,
+            'name'        => $this->name,
+            'slug'        => $this->slug,
+            'image'       => $firstGallery ? GalleryService::getFullImagePath($firstGallery->image) : null,
+            'thumbnail'   => $firstGallery ? asset($firstGallery->thumbnail) : null,
+            'image_id'    => $firstGallery ? $firstGallery->id : null,
+            'is_active'   => (bool)$this->is_active,
+            'trips_count' => ($this->parentTripsCount + $this->childDestinations->sum('trips_count')),
+            'description' => json_decode($this->description, true),
+            'created_at'  => $this->created_at,
+            'children'    => DestinationResource::collection($this->childDestinations),
         ];
     }
 }

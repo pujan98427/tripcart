@@ -1,0 +1,71 @@
+@if ($style_settings && $style_settings[1] && $style_settings[1]->value)
+    <style>
+        {{ $style_settings[1]->value }}
+    </style>
+@endif
+
+<div class="m-[var(--section-spacing)] relative activity-section">
+    <div class="container-1320 mx-auto">
+        @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
+            <h2 class="text-center text-tc_5xl section-title max-w-[870px] mx-auto">
+                {{ $layout_settings[1]->value }}
+            </h2>
+        @endif
+        @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
+            <p
+                class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+            >
+                {{ $layout_settings[2]->value }}
+            </p>
+        @endif
+    </div>
+    <div
+        class="container-1320 mx-auto flex items-center justify-center flex-wrap gap-5 md:gap-[22px] mt-8 md:mt-14"
+    >
+        @foreach ($activities as $index=>$activity)
+            <div
+                class="text-center basis-[196px] shrink-0">
+                <figure class="pt-[139%] relative act-thumbnail">
+                    <a href="{{ '/' . $seoActivitySlug . '/' . $activity->slug }}" aria-label="link">
+                        @if ($activity->defaultImage)
+                            <img
+                                src="{{ Storage::url(DIRECTORY_SEPARATOR . storageOrigin('gallery', $activity->user_id) . DIRECTORY_SEPARATOR . $activity->defaultImage->image->image) }}"
+                                alt=""
+                                class=" absolute top-0 left-0 rounded-[150px] object-cover mx-auto w-full h-full"
+                                srcset=""
+                            />
+
+                        </a>
+                    @else
+                    
+                    <img
+                    src="{{'/images/blocks/activities/activities-4.jpg'}}"
+                    alt="activity fallback image"
+                    class="absolute top-0 left-0 rounded-[150px]"
+                />
+                    @endif
+                </figure>
+                <div class="pt-6">
+                    <h3 class="text-tc_xl act-title">
+                        <a
+                            class="hover:text-[rgb(var(--primary-color-100))]" aria-label="link"
+                            href="{{ '/' . $seoActivitySlug . '/' . $activity->slug }}"
+                        >{{ $activity->name }}
+                        </a>
+                    </h3>
+                    <p class="   mt-1 act-description">
+                        {{ $activity->trips_count }} {{ $activity->trips_count>1?'tours':'tour' }}
+                    </p>
+                </div>
+            </div>
+        @endforeach
+    </div>
+    <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
+        @if ($layout_settings && $layout_settings[4] && $layout_settings[4]->value)
+            <x-button link="true" href="{{ $layout_settings && $layout_settings[5] && $layout_settings[5]->value?$layout_settings[5]->value:'#' }}" outline="{{$style_settings && $style_settings[0] && $style_settings[0]->value && $style_settings[0]->value == 'ghost'}}"  class="inline-block relative w-full overflow-hidden py-3.5 px-6 section-btn">
+                {{ $layout_settings[4]->value }}
+            </x-button>
+        @endif
+
+    </div>
+</div>

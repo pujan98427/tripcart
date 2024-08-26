@@ -1,0 +1,704 @@
+<script lang="ts" setup>
+import { onMounted, reactive, ref, watch } from "vue";
+import axios from "axios";
+import { getTrip } from "@/services/editor";
+
+interface PropsInterface {
+    name: string;
+    index: string | number;
+    userBlockId: number;
+    layout_settings: Object;
+    style_settings: Object;
+}
+interface Style {
+    sectionBackgroundColor: string;
+    batchBackgroundColor: string;
+    buttonType: string;
+}
+
+const props = withDefaults(defineProps<PropsInterface>(), {
+    name: "Default Section",
+    index: 0,
+    userBlockId: null,
+    layout_settings: null,
+    style_settings: null,
+});
+
+const tripsData = ref([]);
+const showDummyData = ref(true);
+const currency = ref(null);
+const defaultLayoutSettings = ref([
+    {
+        type: "text",
+        name: "title",
+        text: "Title",
+        value: "Our Best Selling Tours",
+        classes: "my-2",
+    },
+    {
+        type: "description",
+        name: "description",
+        text: "Description",
+        value: "You can change this section from Website Settings > Website Builder > Tour Packages.",
+        classes: "border-b my-4",
+    },
+    {
+        type: "slider",
+        name: "no_of_trips",
+        text: "No of Tours",
+        value: 6,
+        default: 6,
+        classes: "my-4",
+    },
+    {
+        type: "select",
+        name: "trips_filter",
+        text: "Tours Filter",
+        value: "latest_tours",
+        options: ["latest_tours", "tours_on_discount", "choose_tours"],
+        trips_id: null,
+        classes: "border-b my-4",
+    },
+    {
+        type: "text",
+        name: "button_label",
+        text: "Button Label",
+        value: "View All Packages",
+        classes: "my-2",
+    },
+    {
+        type: "url",
+        name: "button_url",
+        text: "Button URL",
+        value: null,
+        classes: "border-b my-4",
+    },
+]);
+const defaultStyleSettings = ref([
+    {
+        type: "selection_option",
+        text: "Button Type",
+        name: "button_type",
+        value: "ghost",
+        options: {
+            filled: {
+                text: "Filled",
+                value: null,
+            },
+            ghost: {
+                text: "Ghost",
+                value: null,
+            },
+        },
+        classes: "border-b my-4",
+    },
+    {
+        type: "color_picker",
+        text: "Background Color",
+        name: "background_color",
+        value: "#F2F7FC",
+        default: "#F2F7FC",
+        classes: "py-3",
+    },
+    {
+        type: "color_picker",
+        text: "Discount Batch",
+        name: "discount_batch",
+        value: "#FF754C",
+        default: "#FF754C",
+        classes: "border-b my-4",
+    },
+    {
+        name: "custom_css",
+        type: "custom_css",
+        text: "Custom CSS",
+        value: null,
+        classes: "",
+    },
+]);
+
+const styles = reactive<Style>({
+    sectionBackgroundColor:
+        props.style_settings &&
+        props.style_settings[1] &&
+        props.style_settings[1].value
+            ? props.style_settings[1].value
+            : "#f2f7fc",
+    batchBackgroundColor:
+        props.style_settings &&
+        props.style_settings[2] &&
+        props.style_settings[2].value
+            ? props.style_settings[2].value
+            : "#FF754C",
+    buttonType:
+        props.style_settings &&
+        props.style_settings[0] &&
+        props.style_settings[0].value
+            ? props.style_settings[0].value
+            : "filled",
+});
+
+watch(props, () => {
+    styles.sectionBackgroundColor =
+        props.style_settings &&
+        props.style_settings[1] &&
+        props.style_settings[1].value
+            ? props.style_settings[1].value
+            : "#f2f7fc";
+    styles.batchBackgroundColor =
+        props.style_settings &&
+        props.style_settings[2] &&
+        props.style_settings[2].value
+            ? props.style_settings[2].value
+            : "#FF754C";
+    styles.buttonType =
+        props.style_settings &&
+        props.style_settings[0] &&
+        props.style_settings[0].value
+            ? props.style_settings[0].value
+            : "filled";
+});
+
+watch(props, () => {
+    showDummyData.value = false;
+    styles.sectionBackgroundColor =
+        props.style_settings &&
+        props.style_settings[1] &&
+        props.style_settings[1].value
+            ? props.style_settings[1].value
+            : "#f2f7fc";
+    styles.batchBackgroundColor =
+        props.style_settings &&
+        props.style_settings[2] &&
+        props.style_settings[2].value
+            ? props.style_settings[2].value
+            : "#FF754C";
+    styles.buttonType =
+        props.style_settings &&
+        props.style_settings[0] &&
+        props.style_settings[0].value
+            ? props.style_settings[0].value
+            : "filled";
+    getTripsData();
+});
+
+onMounted(() => {
+    if (
+        JSON.stringify(props.layout_settings) !==
+        JSON.stringify(defaultLayoutSettings.value)
+    ) {
+        showDummyData.value = false;
+    }
+    if (
+        JSON.stringify(props.style_settings) !==
+        JSON.stringify(defaultStyleSettings.value)
+    ) {
+        showDummyData.value = false;
+    }
+    getTripsData();
+});
+
+const getTripsData = async () => {
+    try {
+        const response = await getTrip({
+            layout_settings: props.layout_settings,
+        });
+        tripsData.value = response.data.trips;
+        currency.value = response.data.currency;
+        tripsData.value.forEach((trip) => {
+            trip.showMoreDestination = false;
+        });
+    } catch (error) {
+        console.warn(error.message);
+    }
+};
+function showMoreDestinations(index) {
+    tripsData.value[index].showMoreDestination =
+        !tripsData.value[index].showMoreDestination;
+}
+</script>
+<template>
+    <component :is="'style'">
+        #userBlockLayout-{{ index }} { --sectionBackgroundColor:
+        {{ styles.sectionBackgroundColor }}; --batchBackgroundColor:{{
+            styles.batchBackgroundColor
+        }}; }
+        {{ props.style_settings[3] ? props.style_settings[3].value : "" }}
+    </component>
+    <div class="m-[var(--section-spacing)] relative tour-package-section">
+        <div class="container-1320 mx-auto">
+            <h2
+                class="text-center text-tc_5xl section-title max-w-[870px] mx-auto"
+                v-if="
+                    props.layout_settings &&
+                    props.layout_settings[0] &&
+                    props.layout_settings[0].value
+                "
+            >
+                {{ props.layout_settings[0].value }}
+            </h2>
+            <p
+                class="mt-2 md:mt-4 text-center lg:text-tc_lg font-medium section-description max-w-[870px] mx-auto"
+                v-if="
+                    props.layout_settings &&
+                    props.layout_settings[1] &&
+                    props.layout_settings[1].value
+                "
+            >
+                {{ props.layout_settings[1].value }}
+            </p>
+        </div>
+        <!-- grid sm:grid-cols-2 lg:grid-cols-3 -->
+        <div
+            class="container-1320 mx-auto flex flex-wrap justify-center gap-5 sm:gap-[22px] mt-8 sm:mt-14"
+        >
+            <template v-if="showDummyData">
+                <div
+                    v-for="items in props.layout_settings &&
+                    props.layout_settings[2] &&
+                    props.layout_settings[2].value
+                        ? props.layout_settings[2].value
+                        : 6"
+                    :key="item"
+                    class="sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full"
+                >
+                    <figure>
+                        <img
+                            src="/images/blocks/blog/blog-2.jpg"
+                            alt="tour fallback image"
+                            class="rounded-t-2xl aspect-[4/3]"
+                        />
+                        <div
+                            class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-[5px] after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:border-[var(--batchBackgroundColor)] before:border-[var(--batchBackgroundColor)] after:[filter:brightness(0.8)] before:[filter:brightness(0.8)] tour-badge"
+                        >
+                            <span
+                                class="bg-[var(--batchBackgroundColor)] text-center absolute text-[12px] font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-[10px] py-[6px]"
+                                >20% Off</span
+                            >
+                        </div>
+                    </figure>
+                    <div
+                        class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
+                    >
+                        <div
+                            class="text-tc_sm inline-flex items-center dest-list"
+                        >
+                            <a
+                                class="hover:text-[rgb(var(--primary-color-100))]"
+                                href="javascript:void(0);"
+                                >Solukhumbu</a
+                            >,
+                            <a
+                                class="hover:text-[rgb(var(--primary-color-100))]"
+                                href="javascript:void(0);"
+                                >Nepal</a
+                            >
+                        </div>
+                        <h3 class="text-3xl mt-2 tour-title">
+                            <a
+                                class="hover:text-[rgb(var(--primary-color-100))]"
+                                href="javascript:void(0);"
+                                >Everest Base Camp Trek Without Lukla Flight</a
+                            >
+                        </h3>
+                        <div class="mt-6">
+                            <ul
+                                class="flex items-center gap-4 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
+                            >
+                                <li
+                                    class="inline-flex text-tc_sm items-center flex-nowrap"
+                                >
+                                    <span
+                                        class="inline-flex items-center gap-2 duration"
+                                    >
+                                        <span class="icon"
+                                            ><svg
+                                                fill="none"
+                                                height="20"
+                                                viewBox="0 0 20 20"
+                                                width="20"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <g
+                                                    clip-path="url(#clip0_2255_765)"
+                                                >
+                                                    <path
+                                                        d="M10.0013 5.00008V10.0001L13.3346 11.6667M18.3346 10.0001C18.3346 14.6025 14.6037 18.3334 10.0013 18.3334C5.39893 18.3334 1.66797 14.6025 1.66797 10.0001C1.66797 5.39771 5.39893 1.66675 10.0013 1.66675C14.6037 1.66675 18.3346 5.39771 18.3346 10.0001Z"
+                                                        stroke="currentcolor"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        stroke-width="1.67"
+                                                    />
+                                                </g>
+                                                <defs>
+                                                    <clipPath
+                                                        id="clip0_2255_765"
+                                                    >
+                                                        <rect
+                                                            fill="white"
+                                                            height="20"
+                                                            width="20"
+                                                        />
+                                                    </clipPath>
+                                                </defs>
+                                            </svg>
+                                        </span>
+                                        5 Days
+                                    </span>
+                                </li>
+                                <li
+                                    class="inline-flex text-tc_sm items-center flex-nowrap"
+                                >
+                                    <span
+                                        class="inline-flex items-center gap-2 total-pax"
+                                    >
+                                        <span class="icon">
+                                            <svg
+                                                fill="none"
+                                                height="20"
+                                                viewBox="0 0 20 20"
+                                                width="20"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <path
+                                                    d="M13.3346 2.8898C14.5694 3.50343 15.418 4.77762 15.418 6.25C15.418 7.72238 14.5694 8.99657 13.3346 9.6102M15.0013 13.972C16.2608 14.5419 17.3951 15.4708 18.3346 16.6667M1.66797 16.6667C3.29004 14.6021 5.49228 13.3333 7.91797 13.3333C10.3437 13.3333 12.5459 14.6021 14.168 16.6667M11.668 6.25C11.668 8.32107 9.98904 10 7.91797 10C5.8469 10 4.16797 8.32107 4.16797 6.25C4.16797 4.17893 5.8469 2.5 7.91797 2.5C9.98904 2.5 11.668 4.17893 11.668 6.25Z"
+                                                    stroke="currentcolor"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    stroke-width="1.67"
+                                                />
+                                            </svg>
+                                        </span>
+                                        5 People</span
+                                    >
+                                </li>
+                                <li
+                                    class="inline-flex text-tc_sm items-center flex-nowrap"
+                                >
+                                    <span
+                                        class="inline-flex items-center gap-2 difficulty-level"
+                                    >
+                                        <span class="icon">
+                                            <svg
+                                                fill="none"
+                                                height="20"
+                                                viewBox="0 0 20 20"
+                                                width="20"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <path
+                                                    d="M18.3346 10.0001C18.3346 14.6025 14.6037 18.3334 10.0013 18.3334C5.39893 18.3334 1.66797 14.6025 1.66797 10.0001M18.3346 10.0001C18.3346 5.39771 14.6037 1.66675 10.0013 1.66675M18.3346 10.0001H16.2513M1.66797 10.0001C1.66797 5.39771 5.39893 1.66675 10.0013 1.66675M1.66797 10.0001H3.7513M10.0013 1.66675V3.75008M15.9 4.16675L11.2512 8.75008M15.9 15.8988L15.7301 15.7289C15.1536 15.1523 14.8653 14.8641 14.5289 14.658C14.2307 14.4752 13.9055 14.3405 13.5654 14.2589C13.1818 14.1668 12.7741 14.1668 11.9588 14.1668L8.04377 14.1668C7.22847 14.1668 6.82082 14.1668 6.43719 14.2589C6.09707 14.3405 5.77193 14.4752 5.47369 14.658C5.1373 14.8641 4.84905 15.1524 4.27255 15.7289L4.10266 15.8988M4.10266 4.16675L5.5497 5.61379M11.668 10.0001C11.668 10.9206 10.9218 11.6667 10.0013 11.6667C9.08083 11.6667 8.33464 10.9206 8.33464 10.0001C8.33464 9.07961 9.08083 8.33341 10.0013 8.33341C10.9218 8.33341 11.668 9.07961 11.668 10.0001Z"
+                                                    stroke="currentcolor"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    stroke-width="1.67"
+                                                />
+                                            </svg> </span
+                                        >Medium
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="border-t border-base-30 my-6"></div>
+                        <div
+                            class="flex items-center flex-wrap justify-between gap-4"
+                        >
+                            <span class="inline-flex items-start gap-2">
+                                <del
+                                    class="text-alert-red text-text-tc_sm crossed-price"
+                                    >$499</del
+                                >
+                                <strong class="text-tc_4xl selling-price"
+                                    >$339</strong
+                                >
+                            </span>
+                            <a
+                                class="group text-tc_sm relative overflow-hidden rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] font-medium transition-all hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
+                                href="javascript:void(0);"
+                                >View Details</a
+                            >
+                        </div>
+                    </div>
+                </div>
+            </template>
+            <template v-else>
+                <div
+                    v-for="(trip, index) in tripsData"
+                    :key="index"
+                    class="sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full"
+                >
+                    <figure class="relative tour-thumbnail">
+                        <img
+                            :src="trip.default_image"
+                            class="rounded-t-2xl aspect-[4/3] object-cover"
+                            alt=""
+                            v-if="trip.default_image"
+                        />
+                        <img
+                            v-else
+                            src="/images/blocks/blog/blog-2.jpg"
+                            alt="tour fallback image"
+                            class="rounded-t-2xl aspect-[4/3]"
+                        />
+                        <div
+                            class="absolute z-[1] h-[90px] w-[90px] overflow-hidden -left-1.5 -top-2 before:-top-0.5 before:right-[5px] before:border-l-transparent before:absolute before:-z-[0] before:content-[''] before:border-[5px] after:bottom-[5px] after:border-l-transparent after:left-[-3px] after:absolute after:-z-[1] after:content-[''] after:border-[5px] after:border-[var(--batchBackgroundColor)] before:border-[var(--batchBackgroundColor)] after:[filter:brightness(0.8)] before:[filter:brightness(0.8)] tour-badge"
+                            v-if="
+                                trip.default_price &&
+                                trip.default_price.crossed_price &&
+                                trip.default_price.selling_price
+                            "
+                        >
+                            <span
+                                class="bg-[var(--batchBackgroundColor)] text-center absolute text-[12px] font-bold -right-[106px] w-[327px] -rotate-45 top-4 text-[rgb(var(--white-color))] px-[10px] py-[6px]"
+                                >{{
+                                    Math.ceil(
+                                        ((trip.default_price.crossed_price -
+                                            trip.default_price.selling_price) *
+                                            100) /
+                                            trip.default_price.crossed_price,
+                                    )
+                                }}% Off</span
+                            >
+                        </div>
+                    </figure>
+                    <div
+                        class="px-6 pt-4 pb-8 border border-base-30 rounded-b-2xl"
+                    >
+                        <div
+                            class="inline-flex text-tc_sm items-center flex-wrap dest-list"
+                        >
+                            <a
+                                class="hover:text-[rgb(var(--primary-color-100))]"
+                                href="javascript:void(0);"
+                                v-for="(
+                                    destination, destinationindex
+                                ) in trip.destinations.slice(0, 3)"
+                                :key="destinationindex"
+                                >{{ destinationindex === 0 ? "" : "," }}
+                                {{ destination }}</a
+                            >
+                            <transition
+                                enter-active-class="transition-opacity duration-500 "
+                                enter-from-class="opacity-0"
+                                enter-to-class="opacity-100"
+                                leave-active-class="transition-opacity duration-100"
+                                leave-from-class="opacity-100"
+                                leave-to-class="opacity-0 "
+                            >
+                                <span
+                                    v-if="
+                                        trip.destinations.length > 3 &&
+                                        trip.showMoreDestination
+                                    "
+                                >
+                                    <a
+                                        href="javascript:void(0);"
+                                        v-for="(
+                                            destination, destinationindex
+                                        ) in trip.destinations.slice(3)"
+                                        >{{
+                                            destinationindex === 0 ? "" : ","
+                                        }}
+                                        {{ destination }}</a
+                                    >
+                                </span>
+                            </transition>
+                            <button
+                                v-if="trip.destinations.length > 3"
+                                class="text-[rgb(var(--primary-color-100))] ml-1 hover:text-[rgb(var(--primary-color-90))] font-normal"
+                                @click="showMoreDestinations(index)"
+                            >
+                                <span v-if="!trip.showMoreDestination">
+                                    +{{ trip.destinations.slice(3).length }}
+                                    more
+                                </span>
+                                <span v-else> show less </span>
+                            </button>
+                        </div>
+                        <h3 class="text-tc_lg mt-2 tour-title">
+                            <a
+                                class="hover:text-[rgb(var(--primary-color-100))]"
+                                href="javascript:void(0);"
+                                >{{ trip.name }}</a
+                            >
+                        </h3>
+                        <div class="mt-6">
+                            <ul
+                                class="flex items-center gap-3 flex-wrap [&>*:not(:first-child)]:before-[''] [&>*:not(:first-child)]:before:w-1.5 [&>*:not(:first-child)]:before:h-1.5 [&>*:not(:first-child)]:before:bg-[#DADADA] [&>*:not(:first-child)]:before:rounded-full [&>*:not(:first-child)]:before:mr-4"
+                            >
+                                <li
+                                    class="inline-flex text-tc_sm items-center flex-nowrap"
+                                    v-if="trip.duration_value_day"
+                                >
+                                    <span
+                                        class="inline-flex items-center gap-2 duration"
+                                    >
+                                        <span class="icon"
+                                            ><svg
+                                                fill="none"
+                                                height="20"
+                                                viewBox="0 0 20 20"
+                                                width="20"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <g
+                                                    clip-path="url(#clip0_2255_765)"
+                                                >
+                                                    <path
+                                                        d="M10.0013 5.00008V10.0001L13.3346 11.6667M18.3346 10.0001C18.3346 14.6025 14.6037 18.3334 10.0013 18.3334C5.39893 18.3334 1.66797 14.6025 1.66797 10.0001C1.66797 5.39771 5.39893 1.66675 10.0013 1.66675C14.6037 1.66675 18.3346 5.39771 18.3346 10.0001Z"
+                                                        stroke="currentcolor"
+                                                        stroke-linecap="round"
+                                                        stroke-linejoin="round"
+                                                        stroke-width="1.67"
+                                                    />
+                                                </g>
+                                                <defs>
+                                                    <clipPath
+                                                        id="clip0_2255_765"
+                                                    >
+                                                        <rect
+                                                            fill="white"
+                                                            height="20"
+                                                            width="20"
+                                                        />
+                                                    </clipPath>
+                                                </defs>
+                                            </svg>
+                                        </span>
+                                        {{ trip.duration_value_day }}
+                                        {{ trip.duration_type
+                                        }}{{
+                                            trip.duration_value_day > 1
+                                                ? "s"
+                                                : ""
+                                        }}
+                                    </span>
+                                </li>
+                                <li
+                                    class="inline-flex text-tc_sm items-center flex-nowrap"
+                                    v-if="trip.default_price"
+                                >
+                                    <span
+                                        class="inline-flex items-center gap-2 total-pax"
+                                    >
+                                        <span class="icon">
+                                            <svg
+                                                fill="none"
+                                                height="20"
+                                                viewBox="0 0 20 20"
+                                                width="20"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <path
+                                                    d="M13.3346 2.8898C14.5694 3.50343 15.418 4.77762 15.418 6.25C15.418 7.72238 14.5694 8.99657 13.3346 9.6102M15.0013 13.972C16.2608 14.5419 17.3951 15.4708 18.3346 16.6667M1.66797 16.6667C3.29004 14.6021 5.49228 13.3333 7.91797 13.3333C10.3437 13.3333 12.5459 14.6021 14.168 16.6667M11.668 6.25C11.668 8.32107 9.98904 10 7.91797 10C5.8469 10 4.16797 8.32107 4.16797 6.25C4.16797 4.17893 5.8469 2.5 7.91797 2.5C9.98904 2.5 11.668 4.17893 11.668 6.25Z"
+                                                    stroke="currentcolor"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    stroke-width="1.67"
+                                                />
+                                            </svg>
+                                        </span>
+                                        {{ trip.default_price.max_pax }}
+                                        {{
+                                            trip.default_price.max_pax > 0
+                                                ? "People"
+                                                : "Person"
+                                        }}</span
+                                    >
+                                </li>
+                                <li
+                                    class="inline-flex text-tc_sm items-center flex-nowrap"
+                                    v-if="trip.difficulty_level"
+                                >
+                                    <span
+                                        class="inline-flex items-center gap-2 difficulty-level"
+                                    >
+                                        <span class="icon">
+                                            <svg
+                                                fill="none"
+                                                height="20"
+                                                viewBox="0 0 20 20"
+                                                width="20"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <path
+                                                    d="M18.3346 10.0001C18.3346 14.6025 14.6037 18.3334 10.0013 18.3334C5.39893 18.3334 1.66797 14.6025 1.66797 10.0001M18.3346 10.0001C18.3346 5.39771 14.6037 1.66675 10.0013 1.66675M18.3346 10.0001H16.2513M1.66797 10.0001C1.66797 5.39771 5.39893 1.66675 10.0013 1.66675M1.66797 10.0001H3.7513M10.0013 1.66675V3.75008M15.9 4.16675L11.2512 8.75008M15.9 15.8988L15.7301 15.7289C15.1536 15.1523 14.8653 14.8641 14.5289 14.658C14.2307 14.4752 13.9055 14.3405 13.5654 14.2589C13.1818 14.1668 12.7741 14.1668 11.9588 14.1668L8.04377 14.1668C7.22847 14.1668 6.82082 14.1668 6.43719 14.2589C6.09707 14.3405 5.77193 14.4752 5.47369 14.658C5.1373 14.8641 4.84905 15.1524 4.27255 15.7289L4.10266 15.8988M4.10266 4.16675L5.5497 5.61379M11.668 10.0001C11.668 10.9206 10.9218 11.6667 10.0013 11.6667C9.08083 11.6667 8.33464 10.9206 8.33464 10.0001C8.33464 9.07961 9.08083 8.33341 10.0013 8.33341C10.9218 8.33341 11.668 9.07961 11.668 10.0001Z"
+                                                    stroke="currentcolor"
+                                                    stroke-linecap="round"
+                                                    stroke-linejoin="round"
+                                                    stroke-width="1.67"
+                                                />
+                                            </svg> </span
+                                        >{{ trip.difficulty_level.title }}
+                                    </span>
+                                </li>
+                            </ul>
+                        </div>
+                        <div class="border-t border-base-30 my-6"></div>
+                        <div
+                            class="flex items-center flex-wrap justify-between gap-4"
+                        >
+                            <span
+                                class="inline-flex items-start flex-wrap gap-2 flex-1"
+                            >
+                                <del
+                                    class="text-tc_sm text-alert-red crossed-price"
+                                    v-if="trip.default_price !== null"
+                                    >{{ currency
+                                    }}{{
+                                        trip.default_price.crossed_price
+                                    }}</del
+                                >
+                                <strong
+                                    class="text-tc_4xl selling-price"
+                                    v-if="trip.default_price !== null"
+                                    >{{ currency
+                                    }}{{ trip.default_price.selling_price }}
+                                </strong>
+                            </span>
+                            <a
+                                class="group relative text-tc_sm overflow-hidden md:whitespace-nowrap rounded-lg border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] font-medium transition-all hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))] px-6 py-3.5 tour-btn"
+                                href="javascript:void(0);"
+                                >View Details</a
+                            >
+                        </div>
+                    </div>
+                </div>
+            </template>
+        </div>
+        <div class="mt-8 md:mt-14 text-center max-w-[326px] w-full mx-auto">
+            <a
+                v-if="
+                    props.layout_settings &&
+                    props.layout_settings[4] &&
+                    props.layout_settings[4].value
+                "
+                class="inline-block text-tc_sm group relative w-full overflow-hidden rounded-lg font-medium transition-all py-3.5 px-6 section-btn"
+                :class="
+                    props.style_settings &&
+                    props.style_settings[0] &&
+                    props.style_settings[0].value &&
+                    props.style_settings[0].value == 'filled'
+                        ? 'border-2 hover:text-[rgb(var(--primary-color-100))] bg-[rgb(var(--primary-color-100))] hover:bg-transparent text-white border-[rgb(var(--primary-color-100))]'
+                        : 'border-2 text-[rgb(var(--primary-color-100))] border-[rgb(var(--primary-color-100))] hover:bg-[rgb(var(--primary-color-100))] hover:text-white hover:border-[rgb(var(--primary-color-100))]'
+                "
+                :target="
+                    props.layout_settings &&
+                    props.layout_settings[5] &&
+                    props.layout_settings[5].value
+                        ? '_blank'
+                        : '_self'
+                "
+                :href="
+                    props.layout_settings &&
+                    props.layout_settings[5] &&
+                    props.layout_settings[5].value
+                        ? props.layout_settings[5].value
+                        : 'javascript:void(0);'
+                "
+            >
+                {{ props.layout_settings[4].value }}
+            </a>
+        </div>
+    </div>
+</template>

@@ -1,0 +1,458 @@
+<script setup lang="ts">
+import Button from "@/components/Button.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import Header from "@/components/Header.vue";
+import Input from "@/components/Input.vue";
+import { useAuthStore } from "@/store/useAuthStore";
+import ToolTip from "@/components/ToolTip.vue";
+import Layout from "@/layouts/Layout.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+import { onMounted, ref, watchEffect } from "vue";
+import { createToaster } from "@/toast";
+import ExternalLinkSvg from "@/svgs/ExternalLinkSvg.vue";
+import EditSvg from "@/svgs/EditSvg.vue";
+import WarningSvg from "@/svgs/WarningSvg.vue";
+import CheckedCircleSvg from "@/svgs/CheckedCircleSvg.vue";
+import CancelCircleSvg from "@/svgs/CancelCircleSvg.vue";
+import {
+    updateDomainData,
+    getDomainData,
+    checkDomainConnection,
+} from "@/services/domain";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+
+const toast = createToaster();
+const is_saved = ref<Boolean>(false);
+const authStore = useAuthStore();
+const domainSubmitting = ref(false);
+const toggleSubDomainAction = ref(false);
+const toggleCustomDomainAction = ref(false);
+
+const domain = authStore.user.domain;
+interface agencyDataInterface {
+    subdomain: string;
+    has_custom_domain: boolean;
+    has_sub_domain: boolean;
+    check_custom_domain: boolean;
+    custom_domain: string;
+    nameserver_1: string;
+    nameserver_2: string;
+}
+
+const agencyData = ref<agencyDataInterface>({
+    subdomain: null,
+    has_sub_domain: false,
+    check_custom_domain: null,
+    has_custom_domain: false,
+    custom_domain: null,
+    nameserver_1: null,
+    nameserver_2: null,
+});
+
+const connectionStatus = ref(null);
+
+onMounted(() => {
+    getDomain();
+});
+const updateDomain = async (): void => {
+    domainSubmitting.value = true;
+    try {
+        const response = await updateDomainData(agencyData.value);
+        is_saved.value = !is_saved.value;
+        toast.success("Updated successfully");
+    } catch (error) {
+        if (error.response?.data?.message) {
+            toast.error(error.response.data.message);
+        }
+    } finally {
+        authStore.fetchUser();
+        getDomain();
+        domainSubmitting.value = false;
+        toggleSubDomainAction.value = false;
+    }
+};
+const getDomain = async (): void => {
+    try {
+        const response = await getDomainData();
+        agencyData.value = response.data.data;
+        agencyData.value.has_sub_domain = true;
+        agencyData.value.check_custom_domain = true;
+    } catch (error) {
+        toast.error("Error while accessing domain information");
+    }
+};
+
+const testConnection = async (): void => {
+    if (agencyData.value.custom_domain) {
+        try {
+            let url = agencyData.value.custom_domain.replace(
+                /(^\w+:|^)\/\//,
+                "",
+            );
+            const response = await checkDomainConnection({ url: url });
+            if (response) {
+                connectionStatus.value = true;
+            }
+        } catch (error) {
+            if (error.response.status == 418) {
+                connectionStatus.value = false;
+            }
+        }
+    }
+};
+
+const siteDomain = ref<string>("");
+watchEffect(() => {
+    if (authStore.user.agency_domain) {
+        siteDomain.value = `${authStore.user.agency_domain}`;
+    }
+});
+
+function SaveSubDomain() {
+    agencyData.value.check_custom_domain =
+        !agencyData.value.check_custom_domain;
+}
+async function SaveCustomDomain() {
+    agencyData.value.check_custom_domain =
+        !agencyData.value.check_custom_domain;
+    await updateDomain();
+    toggleCustomDomainAction.value = false;
+}
+</script>
+
+<template>
+    <Layout>
+        <Header />
+        <main class="flex h-full relative">
+            <AsideMenu />
+            <section class="pl-[282px] flex-1 h-full relative overflow-hidden">
+                <div class="max-w-[1139px] p-8 bg-white mx-auto">
+                    <h2 class="text-3xl text-base-90 leading-[1.5]">
+                        Custom Domain
+                    </h2>
+                    <p class="text-base-70 text-sm mt-1">
+                        Your site receives a free Tripcart subdomain by default.
+                        You can enhance branding by adding your own domain.
+                    </p>
+                    <div class="border-t border-base-20 my-6"></div>
+                    <div class="space-y-6">
+                        <div
+                            class="flex flex-col tablet-md:flex-row gap-4 mt-4"
+                        >
+                            <div
+                                class="basis-[248px] inline-flex items-center gap-1.5"
+                            >
+                                <label
+                                    for="email_address"
+                                    class="text-sm font-semibold text-base-100"
+                                >
+                                    Your Subdomain</label
+                                >
+                            </div>
+
+                            <div class="flex-1 flex items-center gap-3">
+                                <div
+                                    class="relative flex-1 transition-all duration-200 ease-in-out"
+                                >
+                                    <Input
+                                        type="text"
+                                        placeholder="subdomain"
+                                        class="w-full"
+                                        v-model="agencyData.subdomain"
+                                        :disabled="agencyData.has_sub_domain"
+                                    />
+
+                                    <a
+                                        :href="siteDomain"
+                                        target="_blank"
+                                        class="py-[11px] absolute top-2/4 -translate-y-2/4 right-0 text-primary-100 hover:bg-primary-100 hover:text-white border border-primary-40 bg-white inline-flex gap-2 items-center font-normal text-sm px-6 rounded-r-lg"
+                                    >
+                                        Preview
+                                        <span>
+                                            <ExternalLinkSvg />
+                                        </span>
+                                    </a>
+                                </div>
+                                <transition
+                                    enter-active-class="transition ease-out duration-100"
+                                    enter-from-class="transform opacity-0 scale-95"
+                                    enter-to-class="transform opacity-100 scale-100"
+                                    leave-active-class="transition ease-in duration-75"
+                                    leave-from-class="transform opacity-100 scale-100"
+                                    leave-to-class="transform opacity-0 scale-95"
+                                >
+                                    <span
+                                        class="cursor-pointer text-base-50 hover:text-primary-100"
+                                        @click.prevent="
+                                            toggleSubDomainAction =
+                                                !toggleSubDomainAction
+                                        "
+                                        v-if="!toggleSubDomainAction"
+                                    >
+                                        <!-- @click=" agencyData.has_sub_domain =
+                                        !agencyData.has_sub_domain " -->
+                                        <EditSvg />
+                                    </span>
+                                </transition>
+                                <transition
+                                    enter-active-class="transition ease-out duration-100"
+                                    enter-from-class="transform opacity-0 scale-95"
+                                    enter-to-class="transform opacity-100 scale-100"
+                                    leave-active-class="transition ease-in duration-75"
+                                    leave-from-class="transform opacity-100 scale-100"
+                                    leave-to-class="transform opacity-0 scale-95"
+                                >
+                                    <div
+                                        class="flex items-center gap-2"
+                                        v-if="toggleSubDomainAction"
+                                    >
+                                        <button
+                                            class="text-alert-green"
+                                            @click.prevent="
+                                                (agencyData.has_sub_domain =
+                                                    !agencyData.has_sub_domain),
+                                                    updateDomain()
+                                            "
+                                        >
+                                            <SpinnerSvg1
+                                                v-if="domainSubmitting"
+                                            />
+                                            <CheckedCircleSvg v-else />
+                                        </button>
+                                        <button
+                                            class="text-alert-red"
+                                            @click="
+                                                toggleSubDomainAction =
+                                                    !toggleSubDomainAction
+                                            "
+                                        >
+                                            <CancelCircleSvg />
+                                        </button>
+                                    </div>
+                                </transition>
+                            </div>
+                        </div>
+                        <div
+                            class="flex flex-col tablet-md:flex-row gap-4 mt-4"
+                        >
+                            <div
+                                class="basis-[248px] inline-flex items-center gap-1.5"
+                            >
+                                <label
+                                    for="email_address"
+                                    class="text-sm font-semibold text-base-100"
+                                >
+                                    Custom Domain</label
+                                >
+                            </div>
+                            <div class="flex-1 flex items-center gap-3">
+                                <div class="flex-1">
+                                    <Input
+                                        type="text"
+                                        placeholder="Custom domain..."
+                                        class="w-full"
+                                        v-model="agencyData.custom_domain"
+                                        :disabled="
+                                            agencyData.check_custom_domain
+                                        "
+                                    />
+                                </div>
+
+                                <!-- <transition name="slide" >
+
+                                    <Button   @click="updateDomain" class="px-6 py-1.5"> {{ agencyData.has_custom_domain ? 'Edit' : 'Save' }} </Button>
+                                </transition> -->
+                                <transition
+                                    enter-active-class="transition ease-out duration-100"
+                                    enter-from-class="transform opacity-0 scale-95"
+                                    enter-to-class="transform opacity-100 scale-100"
+                                    leave-active-class="transition ease-in duration-75"
+                                    leave-from-class="transform opacity-100 scale-100"
+                                    leave-to-class="transform opacity-0 scale-95"
+                                >
+                                    <span
+                                        class="cursor-pointer text-base-50 hover:text-primary-100"
+                                        @click="
+                                            toggleCustomDomainAction =
+                                                !toggleCustomDomainAction
+                                        "
+                                        v-if="!toggleCustomDomainAction"
+                                    >
+                                        <EditSvg />
+                                    </span>
+                                </transition>
+                                <transition
+                                    enter-active-class="transition ease-out duration-100"
+                                    enter-from-class="transform opacity-0 scale-95"
+                                    enter-to-class="transform opacity-100 scale-100"
+                                    leave-active-class="transition ease-in duration-75"
+                                    leave-from-class="transform opacity-100 scale-100"
+                                    leave-to-class="transform opacity-0 scale-95"
+                                >
+                                    <div
+                                        class="flex items-center gap-2"
+                                        v-if="toggleCustomDomainAction"
+                                    >
+                                        <button
+                                            class="text-alert-green"
+                                            @click="SaveCustomDomain"
+                                        >
+                                            <SpinnerSvg1
+                                                v-if="domainSubmitting"
+                                            />
+                                            <CheckedCircleSvg v-else />
+                                        </button>
+                                        <button
+                                            class="text-alert-red"
+                                            @click="
+                                                toggleCustomDomainAction =
+                                                    !toggleCustomDomainAction
+                                            "
+                                        >
+                                            <CancelCircleSvg />
+                                        </button>
+                                    </div>
+                                </transition>
+                            </div>
+                        </div>
+                        <div
+                            class="flex flex-col tablet-md:flex-row gap-4 mt-4"
+                            v-if="agencyData.custom_domain"
+                        >
+                            <div
+                                class="basis-[248px] inline-flex items-center gap-1.5"
+                            >
+                                <label
+                                    for="email_address"
+                                    class="text-sm font-semibold text-base-100"
+                                >
+                                    Domain Status
+                                </label>
+                            </div>
+                            <div class="flex items-center gap-4 flex-1">
+                                <!-- if not active class="text-base-50"-->
+                                <div
+                                    class="flex items-center gap-10 border-r border-base-30 pr-4"
+                                    v-if="connectionStatus !== null"
+                                >
+                                    <div
+                                        class="inline-flex items-center gap-1.5"
+                                        v-if="connectionStatus"
+                                    >
+                                        <!-- if not active class="text-base-50"-->
+                                        <span
+                                            class="inline-block text-alert-green"
+                                        >
+                                            <svg
+                                                width="20"
+                                                height="20"
+                                                viewBox="0 0 20 20"
+                                                fill="none"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <path
+                                                    d="M8.6 14.6L15.65 7.55L14.25 6.15L8.6 11.8L5.75 8.95L4.35 10.35L8.6 14.6ZM10 20C8.61667 20 7.31667 19.7375 6.1 19.2125C4.88333 18.6875 3.825 17.975 2.925 17.075C2.025 16.175 1.3125 15.1167 0.7875 13.9C0.2625 12.6833 0 11.3833 0 10C0 8.61667 0.2625 7.31667 0.7875 6.1C1.3125 4.88333 2.025 3.825 2.925 2.925C3.825 2.025 4.88333 1.3125 6.1 0.7875C7.31667 0.2625 8.61667 0 10 0C11.3833 0 12.6833 0.2625 13.9 0.7875C15.1167 1.3125 16.175 2.025 17.075 2.925C17.975 3.825 18.6875 4.88333 19.2125 6.1C19.7375 7.31667 20 8.61667 20 10C20 11.3833 19.7375 12.6833 19.2125 13.9C18.6875 15.1167 17.975 16.175 17.075 17.075C16.175 17.975 15.1167 18.6875 13.9 19.2125C12.6833 19.7375 11.3833 20 10 20Z"
+                                                    fill="currentcolor"
+                                                />
+                                            </svg>
+                                        </span>
+                                        Pinging
+                                    </div>
+                                    <div
+                                        class="inline-flex items-center gap-1.5"
+                                        v-else
+                                    >
+                                        <span
+                                            class="inline-block text-alert-red"
+                                        >
+                                            <svg
+                                                width="20"
+                                                height="20"
+                                                viewBox="0 0 20 20"
+                                                fill="none"
+                                                xmlns="http://www.w3.org/2000/svg"
+                                            >
+                                                <path
+                                                    d="M10 20C7.34784 20 4.8043 18.9464 2.92893 17.0711C1.05357 15.1957 0 12.6522 0 10C0 7.34784 1.05357 4.8043 2.92893 2.92893C4.8043 1.05357 7.34784 0 10 0C12.6522 0 15.1957 1.05357 17.0711 2.92893C18.9464 4.8043 20 7.34784 20 10C20 12.6522 18.9464 15.1957 17.0711 17.0711C15.1957 18.9464 12.6522 20 10 20ZM15 9H5V11H15V9Z"
+                                                    fill="currentcolor"
+                                                />
+                                            </svg>
+                                        </span>
+                                        Outage
+                                    </div>
+                                </div>
+                                <ButtonOutline
+                                    class="px-4 py-[7px] text-sm"
+                                    @click="testConnection"
+                                >
+                                    <span>
+                                        <svg
+                                            width="20"
+                                            height="20"
+                                            viewBox="0 0 20 20"
+                                            fill="none"
+                                            xmlns="http://www.w3.org/2000/svg"
+                                        >
+                                            <path
+                                                d="M1.6665 8.33333C1.6665 8.33333 3.33732 6.05685 4.6947 4.69854C6.05208 3.34022 7.92784 2.5 9.99984 2.5C14.142 2.5 17.4998 5.85786 17.4998 10C17.4998 14.1421 14.142 17.5 9.99984 17.5C6.58059 17.5 3.69576 15.2119 2.79298 12.0833M1.6665 8.33333V3.33333M1.6665 8.33333H6.6665"
+                                                stroke="currentcolor"
+                                                stroke-width="1.67"
+                                                stroke-linecap="round"
+                                                stroke-linejoin="round"
+                                            />
+                                        </svg>
+                                    </span>
+                                    Refresh</ButtonOutline
+                                >
+                            </div>
+                        </div>
+                        <div
+                            v-if="
+                                agencyData.nameserver_1 ||
+                                agencyData.nameserver_2
+                            "
+                            class="bg-[rgba(247,_144,_9,_0.06)] border border-[#F79009] py-3 px-4 rounded-lg"
+                        >
+                            <div class="">
+                                <label
+                                    class="font-semibold text-base-100 pl-9 relative"
+                                >
+                                    <span
+                                        class="inline-block mr-4 align-text-bottom absolute left-0 -top-[3px]"
+                                    >
+                                        <WarningSvg />
+                                    </span>
+                                    Instructions
+                                </label>
+                                <p class="text-base-80 mt-4 pl-9">
+                                    Change your nameservers to the following:
+                                </p>
+                                <div class="flex gap-6 mt-4 pl-9">
+                                    <div class="basis-[120px]">
+                                        <span for="" class="font-semibold"
+                                            >Type</span
+                                        >
+                                        <p class="mt-3 text-base-80">NS 1</p>
+                                        <p class="mt-3 text-base-80">NS 2</p>
+                                    </div>
+                                    <div class="">
+                                        <span for="" class="font-semibold"
+                                            >Value</span
+                                        >
+                                        <p class="mt-3 text-base-80">
+                                            {{ agencyData.nameserver_1 }}
+                                        </p>
+                                        <p class="mt-3 text-base-80">
+                                            {{ agencyData.nameserver_2 }}
+                                        </p>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </Layout>
+</template>

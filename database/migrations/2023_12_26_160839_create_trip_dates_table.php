@@ -18,8 +18,6 @@ return new class extends Migration {
             $table->integer('total_pax')->nullable();
             $table->string('cutoff_time')->nullable();
             $table->string('cutoff_type')->nullable();
-            $table->string('selling_price')->nullable();
-            $table->string('selling_type')->default(SellingType::PER_PERSON->value);
             $table->boolean('repeat_enabled')->default(0);
             $table->json('repeats');
             $table->json('extras')->nullable();

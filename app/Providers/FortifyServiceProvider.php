@@ -61,5 +61,13 @@ class FortifyServiceProvider extends ServiceProvider
             return Limit::perMinute(5)->by($request->session()->get('login.id'));
         });
 
+//        Fortify::requestPasswordResetLinkView(function () {
+//            return view('auth.reset-password');
+//        });
+//
+//        Fortify::resetPasswordView(function (Request $request) {
+//            return view('auth.reset-password', ['request' => $request]);
+//        });
+
     }
 }

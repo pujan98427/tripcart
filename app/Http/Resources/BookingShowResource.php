@@ -1,0 +1,112 @@
+<?php
+
+namespace App\Http\Resources;
+
+use App\Models\BookingTraveller;
+use App\Models\Payment;
+use Carbon\Carbon;
+use Illuminate\Http\Request;
+use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Str;
+
+class BookingShowResource extends JsonResource
+{
+    /**
+     * Transform the resource into an array.
+     *
+     * @return array<string, mixed>
+     */
+    public function toArray(Request $request): array
+    {
+        return [
+            'trip'       => [
+                'name'            => $this->trip->name,
+                'slug'            => $this->trip->slug,
+                'duration'        => $this->trip->duration_value_day . ' ' . Str::plural($this->trip->duration_type, $this->trip->duration_value_day),
+                'group_discount'  => $this->trip->group_discount,
+                'group_discounts' => $this->trip->groupDiscounts->map(function ($discount) {
+                    return [
+                        'min'                    => $discount->min_person,
+                        'max'                    => $discount->max_person,
+                        'price'                  => $discount->price,
+                        'trip_price_category_id' => $discount->discountable->trip_price_category_id ?? null,
+                    ];
+                })->groupBy('trip_price_category_id'),
+            ],
+            'date'       => [
+                'booked' => $this->created_at->format('d M, Y'),
+                'start'  => $this->starts_at->format('d M, Y'),
+                'end'    => $this->provisionEndDate($this->starts_at, $this->trip->duration_value_day, $this->trip->duration_type),
+            ],
+            'travelers'  => [
+                'leader' => $this->provisionTripLeader($this->leadTraveller),
+                'total'  => $this->travellers->count(),
+                'list'   => $this->travellers->map(function (BookingTraveller $traveller) {
+                    return [
+                        'leader'     => $this->leadTraveller->id == $traveller->id,
+                        'honorific'  => $traveller->honorific,
+                        'name'       => $traveller->full_name,
+                        'first_name' => explode(' ', $traveller->full_name)[0],
+                        'last_name'  => explode(' ', $traveller->full_name)[1],
+                        'email'      => $traveller->email ?? '',
+                        'phone'      => $traveller->phone ?? '',
+                        'dob'        => [
+                            'day'   => $traveller->dob->format('d'),
+                            'month' => $traveller->dob->format('m'),
+                            'year'  => $traveller->dob->format('Y'),
+                        ],
+                        'child'      => $traveller->dob->age < 18,
+                        'adult'      => $traveller->dob->age >= 18,
+                        'country'    => $traveller->nationality ?? '',
+                    ];
+                }),
+            ],
+            "booking_id" => $this->booking_id ?? $this->slug,
+            'note'       => $this->note,
+            'status'       => $this->completedPayment?ucfirst($this->completedPayment->status->value):($this->incompletedPayment?ucfirst($this->incompletedPayment->status->value):null),
+            'payment'    => $this->provisionPayment($this->completedPayment),
+            'incompletepayment'    => $this->provisionPayment($this->incompletedPayment),
+        ];
+    }
+
+    private function provisionEndDate(Carbon $date, int $time, string $type): string
+    {
+        if (strtolower($type) === 'day') {
+            return $date->addDays($time)->format('d M, Y');
+        }
+
+        return $date->addHours($time)->format('d M, Y');
+    }
+
+    private function provisionTripLeader(?BookingTraveller $leader): array
+    {
+        if (!$leader) {
+            return [];
+        }
+
+        return [
+            'name'        => $leader->honorific . ' ' . $leader->full_name,
+            'email'       => $leader->email ?? '',
+            'phone'       => $leader->phone ?? '',
+            'nationality' => $leader->nationality ?? '',
+            'updated'     => $leader->updated_at->format('d M, Y'),
+        ];
+    }
+
+    private function provisionPayment(?Payment $payment): array
+    {
+        if (!$payment) {
+            return [];
+        }
+
+        return [
+            'id'         => $payment->id,
+            'status'     => $payment->status ? ucfirst($payment->status->value) : 'Unpaid',
+            'vendor'     => $payment->paymentGateway ? $payment->paymentGateway->name : 'Unknown',
+            'total'      => (int)$this->amount,
+            'paid'       => (int)$this->paid_amount,
+            'due_amount' => (int)$this->amount - (int)$this->paid_amount,
+            'updated'    => $payment->updated_at->format('d M, Y'),
+        ];
+    }
+}

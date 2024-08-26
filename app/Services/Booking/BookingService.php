@@ -1,0 +1,182 @@
+<?php
+
+
+namespace App\Services\Booking;
+
+use App\Enums\PaymentGatewayType;
+use App\Models\Agency;
+use App\Models\Booking;
+use App\Models\BookingTraveller;
+use App\Models\Bookkeeping;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
+
+class BookingService extends SetterService
+{
+    /**
+     * Verify the tour total price from the client matches the server-side resource amounts.
+     *
+     * @param string $total
+     * @param string|null $discount
+     * @return boolean
+     */
+    public static function verifyDetails(string $total, ?string $discount): bool
+    {
+        $verification = new TotalVerificationService(static::$bookingAccounting, static::$tripDatePrice, static::$tripPrice);
+        $verification->startProcess();
+
+        [$generatedSubtotal, $generatedDiscount] = $verification->get();
+        \Log::info('BookingService:verifyDetails', [
+            'total' => $total,
+            'discount' => $discount,
+            'generatedSubtotal' => $generatedSubtotal,
+            'generatedDiscount' => $generatedDiscount,
+        ]);
+        if ((int)$discount !== $generatedDiscount) {
+            return false;
+        }
+
+        $formSubtotal = (int)$total;
+        if ($formSubtotal !== $generatedSubtotal) {
+            return false;
+        }
+
+        return true;
+    }
+
+    /**
+     * Stores the booking data to the database.
+     *
+     * @param int|float $total
+     * @param int|float|null $discount
+     * @param string $startDate
+     * @param string|int $tripId
+     * @return Booking
+     */
+    public static function save($total, $discount, $startDate, $endDate, $tripId, $paymentType): Booking
+    {
+        $booking = Booking::create([
+            'user_id'            => static::$userId,
+            'agency_id'          => static::$agencyId,
+            'booking_id'         => Booking::query()->where("agency_id", static::$agencyId)->max('booking_id') + 1,
+            'trip_id'            => $tripId,
+            'session_id'         => session()->getId(),
+            'slug'               => Str::random(),
+            'subtotal'           => (int)$total + (int)$discount,
+            'discount'           => (int)$discount,
+            'amount'             => (int)$total,
+            'paid_amount'        => 0,
+            'starts_at'          => $startDate,
+            'ends_at'            => $endDate,
+            'is_payment_settled' => 0
+        ]);
+
+        static::bookkeeping($booking);
+        static::travellers($booking);
+
+        return $booking;
+    }
+
+    public static function bookingCount($trip,$date,$request): void
+    {
+
+        $bookingStatus = DB::table('trip_booking_status')->where(['trip_id' => $trip->id, 'trip_date_id' => $date->id])->whereDate('starts_at', $request->on)->first();
+        if ($bookingStatus) {
+            // Increment the booking count if a record exists
+            DB::table('trip_booking_status')
+                ->where([
+                    'trip_id' => $trip->id,
+                    'trip_date_id' => $date->id,
+                ])
+                ->whereDate('starts_at', $request->on)
+                ->update([
+                    'booking_count' => (int)$bookingStatus->booking_count + count($request->person)
+                ]);
+        } else {
+            // Create a new booking status record if none exists
+            DB::table('trip_booking_status')->insert([
+                'trip_id' => $trip->id,
+                'trip_date_id' => $date->id,
+                'booking_count' => count($request->person),
+                'starts_at' => $request->on,
+            ]);
+        }
+    }
+
+    /**
+     * Store the bookkeeping information, which includes tour price categories and extra services.
+     *
+     * @param Booking $booking
+     * @return void
+     */
+    private static function bookkeeping(Booking $booking): void
+    {
+        foreach (static::$bookingAccounting as $accounting) {
+            Bookkeeping::create([
+                'booking_id'       => $booking->id,
+                'accountable_id'   => $accounting['accountable_id'],
+                'accountable_type' => $accounting['accountable_type'],
+                'base_price'       => $accounting['base_price'],
+                'quantity'         => $accounting['quantity'],
+                'discount_amount'  => $accounting['accountable_type'] === 'App\Models\TripPriceCategory' ? $accounting['discount_amount'] : null, // different traveller categories may have discount but not the extra services
+            ]);
+        }
+    }
+
+    /**
+     * Store the traveler details.
+     *
+     * @param Booking $booking
+     * @return void
+     */
+    private static function travellers(Booking $booking): void
+    {
+        foreach (static::$travellers as $traveller) {
+            BookingTraveller::create([
+                'booking_id'  => $booking->id,
+                'honorific'   => $traveller['honorific'],
+                'full_name'   => $traveller['name'],
+                'email'       => array_key_exists('email', $traveller) ? $traveller['email'] : null,
+                'phone'       => array_key_exists('phone', $traveller) ? $traveller['phone'] : null,
+                'dob'         => $traveller['dob_year'] . '-' . $traveller['dob_month'] . '-' . $traveller['dob_day'],
+                'nationality' => $traveller['nationality']
+            ]);
+        }
+    }
+
+    public static function getCurrencyCode(Booking $booking, bool $isCodeInUpperCase)
+    {
+        $agency = Agency::where('user_id', $booking->user_id)->first();
+
+        $currencySymbol = $agency->currency ?? '$';
+
+        $path = public_path('js/currencies.json');
+        $currencies = \File::get($path);
+        $currencyJson = json_decode($currencies, true);
+
+        $requiredFormattedCurrencyCode = '';
+        foreach ($currencyJson as $currency) {
+            if ($currency['symbol'] == $currencySymbol) {
+                $requiredFormattedCurrencyCode = $currency['code'];
+                if ($isCodeInUpperCase) {
+                    $requiredFormattedCurrencyCode = strtoupper($currency['code']);
+                }
+                break;
+            }
+        }
+        return $requiredFormattedCurrencyCode;
+    }
+
+    public static function getAvailableBookingCount($tripId, $tripDateId, $startAt) : int
+    {
+
+
+        return DB::table('trip_booking_status')
+        ->where([
+            'trip_id' => $tripId,
+            'trip_date_id' => $tripDateId,
+            'starts_at' => $startAt,
+        ])
+        ->value('booking_count') ?? 0;
+    }
+}

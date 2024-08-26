@@ -25,6 +25,13 @@ return new class extends Migration
             $table->string('user_type')->default(UserType::USER->value);
             $table->timestamp('last_login_at')->default(now());
             $table->boolean('is_active')->default(1);
+            $table->string('designation')->nullable();
+            $table->text('bio')->nullable();
+            $table->text('facebook_link')->nullable();
+            $table->text('linkedin_link')->nullable();
+            $table->text('twitter_link')->nullable();
+            $table->text('youtube_link')->nullable();
+            $table->text('instagram_link')->nullable();
             $table->rememberToken();
             $table->timestamps();
         });

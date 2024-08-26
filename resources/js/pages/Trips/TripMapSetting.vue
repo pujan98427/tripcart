@@ -1,22 +1,26 @@
 <script setup lang="ts">
-import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
-import UploadSvg from '@/svgs/UploadSvg.vue';
-import Input from '@/components/Input.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import Button from '@/components/Button.vue';
-import { storeToRefs } from 'pinia';
-import { useTripStore } from '@/store/useTripStore';
-import ValidationError from '@/components/ValidationError.vue';
-import { createToaster } from '@/toast';
-import SwitchToggle from '@/components/SwitchToggle.vue';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { onMounted, ref } from 'vue';
+import Button from "@/components/Button.vue";
+import Input from "@/components/Input.vue";
+import RadioToggle from "@/components/RadioToggle.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import { useTripStore } from "@/store/useTripStore";
+import UploadSvg from "@/svgs/UploadSvg.vue";
+import { createToaster } from "@/toast";
+import { storeToRefs } from "pinia";
+import { onMounted,onUnmounted, ref, reactive } from "vue";
+import {useRouter} from "vue-router";
+import { checkTripExists, deleteTripMap, getTripMap, updateTripMap } from "@/services/trip";
+import { useEventBus } from '@/eventBus';
+import { apiResourceStatus } from "@/store/apiResourceStatus";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
+const apiResource = apiResourceStatus();
 
 const toast = createToaster();
-
+const router = useRouter();
 const tripStore = useTripStore();
-const { map } = storeToRefs(tripStore);
+const { generalTrip, tripCheckerStack, map } = storeToRefs(tripStore);
 const tripSlug = tripStore.getGeneralTripSlug;
+const { emitEvent, onEvent, offEvent } = useEventBus();
 
 interface validationErrorInterface {
     title: Array<string>;
@@ -31,93 +35,142 @@ const validationError = ref<validationErrorInterface>({
 });
 
 const emits = defineEmits<{
-    (event: 'saved', menu: string);
+    (event: "saved", menu: string);
 }>();
 
 onMounted(() => {
     fetchTripMap();
+    onEvent('tripChangeEventHandler', (data) => {
+        if(data.component== 'TripMapSetting'){
+            createMapSetting({...data,is_toster:true});
+        }
+      });
 });
 
-const createMapSetting = (): void => {
-    if (['', null, undefined].includes(tripSlug))
-        return toast.error('Please save trip first before saving map');
-
-    const form = new FormData();
-    form.append('_method', 'PUT');
-    form.append('title', map.value.title);
-    form.append('iframe', map.value.iframe);
-    form.append('is_image', map.value.is_image);
-    form.append('image', map.value.image);
-
-    axios({
-        method: 'POST',
-        url: `/api/v1/trip/${tripSlug}/update-trip-map`,
-        data: form,
-        headers: { 'Content-Type': 'multipart/form-data' },
-    })
-        .then((response: AxiosResponse) => {
-            toast.success('Map saved successfully');
-            emits('saved', 'TripFaqSetting');
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationError.value = error.response.data.errors;
-        });
+onUnmounted(() => {
+    offEvent('tripChangeEventHandler');
+    if (!tripCheckerStack.value.is_back) {
+        createMapSetting({is_toster:false});
+    }
+});
+const checkIfTripExists = async (slug = "") => {
+    try{
+        const response = await checkTripExists(slug);
+        if (response.status === 200) {
+            await router.push({
+                name: "trips-edit",
+                params: {
+                    slug: generalTrip.value.slug,
+                },
+            });
+        }
+    }catch (error) {
+        console.log(error);
+    }
 };
+const createMapSetting = async (payload:any): void => {
+    try{
+        if(apiResource.hitStatus('tour-map-update')){
+            return;
+        }
+        apiResource.keepHit('tour-map-update',{timeout:0,state:true})
+        const form = new FormData();
+        form.append("_method", "PUT");
+        form.append("title", map.value.title);
+        form.append("iframe", map.value.iframe ?? "");
+        form.append("map_type", map.value.map_type);
+        form.append("gallery_id", map.value.selectedImage?.id ?? "");
 
-const fetchTripMap = (): void => {
-    axios
-        .get(`/api/v1/trip/${tripSlug}/get-trip-map`)
-        .then((response: AxiosResponse) => {
-            const res = response.data.data.map;
-            if (res !== null) {
-                map.value = response.data.data.map;
-            }
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            console.log(error);
-        });
-};
-
-const toggleCheckbox = (): void => {
-    map.value.is_image = !map.value.is_image;
-};
-
-const handleImageUpload = (event: Event) => {
-    const input = event.target as HTMLInputElement;
-    const file = input.files[0];
-
-    if (file) {
-        const reader = new FileReader();
-        reader.onloadend = () => {
-            map.value.image = reader.result as string;
-        };
-        reader.readAsDataURL(file);
+        if (
+            map.value.originalImageId &&
+            map.value.originalImageId != map.value.selectedImage?.id
+        ) {
+            form.append("previous_image_id", map.value.originalImageId ?? "");
+        }
+        let showToast = true;
+        let is_updated = false;
+        if(typeof payload=='object'){
+            const objectKeys = Object.keys(payload);
+            showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
+            form.append("is_published", objectKeys.includes('is_published')?payload.is_published:tripCheckerStack.value.is_published);
+            is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+        }
+        const response = await updateTripMap(tripSlug, form, {headers: { "Content-Type": "multipart/form-data" }});
+        apiResource.keepHit('tour-map-update',{timeout:1000,state:false})
+        if(!is_updated){
+            checkIfTripExists(generalTrip.value.slug);
+        }
+        if(showToast){
+            // toast.success("Saved successfully");
+            emitEvent('tripSavedEventHandler');
+        }
+    }catch (error) {
+        apiResource.keepHit('tour-map-update',{timeout:0,state:false})
+        validationError.value = error.response.data.errors;
     }
 };
 
-const removeImage = () => {
-    map.value.image = '';
+const fetchTripMap = async (): void => {
+    try{
+        const response = await getTripMap(tripSlug);
+        const res = response.data.data.map;
+        if (res !== null) {
+            map.value = response.data.data.map;
+
+            if (response.data.data.map.image_id) {
+                const imageId = response.data.data.map.image_id;
+
+                map.value.selectedImage = {
+                    id: imageId,
+                    path: response.data.data.map.image,
+                };
+                map.value.originalImageId = imageId;
+            }
+        }
+    }catch (error) {
+        console.log(error);
+    }
+};
+
+const removeSelectedImage = () => {
+    map.value.selectedImage = null;
+};
+
+const removeImageFromGallery = async (id) => {
+    if (map.value.originalImageId && map.value.originalImageId == id) {
+        try{
+            const response = await deleteTripMap(tripSlug, {
+                image_id: id,
+                map_id: map.value.id,
+            });
+            removeSelectedImage();
+            toast.success("Image deleted successfully");
+        }catch (error) {
+            toast.error("Unable to delete image");
+        }
+    }
+    removeSelectedImage();
     validationError.value.image = [];
 };
+
+
+function selectThisImage(image) {
+    map.value.selectedImage = image;
+}
 </script>
 <template>
     <div class="">
         <form @submit.prevent="createMapSetting">
-            <div class="bg-white rounded-tl-2xl rounded-bl-2xl mt-2 p-8">
-                <div class=" ">
-                    <h2 class="text-xl text-base-90 mb-4">Map</h2>
-                    <div class="border-b border-base-20 mb-4"></div>
-                </div>
+            <div class="">
+
                 <div class="space-y-6">
                     <div class="flex flex-col tablet-md:flex-row gap-4">
                         <div
-                            class="basis-[165px] inline-flex items-center gap-1.5"
+                            class="basis-[248px] inline-flex items-center gap-1.5"
                         >
                             <label
                                 for="email_address"
-                                class="text-sm font-semibold text-base-500"
+                                class="text-sm font-semibold text-base-100"
                             >
                                 Section Title</label
                             >
@@ -126,125 +179,164 @@ const removeImage = () => {
                             <Input
                                 type="text"
                                 class="w-full"
+                                placeholder="Map"
                                 v-model="map.title"
                             />
-                            <p class="text-base-50 text-xs mt-1">
-                                Enter the section title for the the Map section.
-                                The section title will be displayed in the Map
-                                Tab.
-                            </p>
                             <ValidationError :errors="validationError.title" />
                         </div>
                     </div>
 
                     <div
-                        class="basis-[165px] inline-flex items-center gap-1.5 my-5"
-                    >
-                        <label
-                            for="email_address"
-                            class="text-sm font-semibold text-base-500"
-                        >
-                            Is Image
-                        </label>
-                        <SwitchToggle v-model="map.is_image" />
-                    </div>
-
-                    <div
                         class="flex flex-col items-start tablet-md:flex-row gap-4"
-                        v-if="map.is_image"
+                      
                     >
                         <div
-                            class="basis-[165px] inline-flex items-center gap-1.5"
+                            class="basis-[248px] inline-flex items-center gap-1.5"
                         >
-                            <label
-                                for="email_address"
-                                class="text-sm font-semibold text-base-500"
-                            >
-                                Map Image</label
-                            >
+                            <RadioToggle
+                                name="map_type"
+                                v-model="map.map_type"
+                                value="iframe"
+                                class="gap-3 font-semibold"
+                                label="Map iframe"
+                            ></RadioToggle>
                         </div>
-
-                        <div class="flex-1">
-                            <input
-                                class="hidden"
-                                type="file"
-                                name="gallery-upload"
-                                ref="imageElement"
-                                id="gallery-upload"
-                                accept="image/*"
-                                @change="handleImageUpload"
-                            />
-                            <label for="gallery-upload">
-                                <div
-                                    class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
-                                >
-                                    <span
-                                        class="inline-block text-center text-primary-100"
-                                    >
-                                        <UploadSvg />
-                                    </span>
-                                    <p class="text-sm mt-3">
-                                        <span
-                                            class="font-semibold text-primary-100"
-                                            >Click to upload</span
-                                        >
-                                        or drag and drop
-                                    </p>
-                                    <p class="text-xs mt-1">
-                                        PNG, JPG, Max upload size 2MB.
-                                    </p>
-                                </div>
-                            </label>
-                        </div>
-                        <div class="">
-                            <div
-                                v-if="map.image"
-                                class="w-[82px] h-[82px] mx-auto relative w-full"
-                            >
-                                <img
-                                    class="rounded-full w-full h-full object-cover"
-                                    :src="map.image"
-                                />
-                                <button
-                                    type="button"
-                                    @click="removeImage"
-                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
-                                >
-                                    <DeleteSvg />
-                                </button>
-                            </div>
-                            <ValidationError :errors="validationError.image" />
-                        </div>
-                    </div>
-
-                    <div
-                        class="flex flex-col items-start tablet-md:flex-row gap-4"
-                        v-else
-                    >
-                        <div
-                            class="basis-[165px] inline-flex items-center gap-1.5"
-                        >
-                            <label
-                                for="email_address"
-                                class="text-sm font-semibold text-base-500"
-                            >
-                                Map Iframe</label
-                            >
-                        </div>
-                        <div class="flex-1">
+                        <div class="flex-1"   :class="map.map_type == 'image' ? 'opacity-30  pointer-events-none' : ''">
                             <textarea
-                                class="min-h-[100px] small-scroll text-sm rounded-lg py-3 border text-base-100 border-dark w-full px-3.5 inline-block"
                                 v-model="map.iframe"
+                                :class="
+                                    map.map_type == 'image'
+                                        ? ' pointer-events-none'
+                                        : ''
+                                "
+                                class="w-full min-h-[100px] border border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"
+                                placeholder="Map iframe goes here..."
                             />
                         </div>
                     </div>
                     <ValidationError :errors="validationError.iframe" />
+                    <!-- v-else -->
+                    <div
+                        class="flex flex-col items-start tablet-md:flex-row gap-4"
+                       
+                    >
+                        <div
+                            class="basis-[248px] inline-flex items-center gap-1.5"
+                        >
+                            <RadioToggle
+                                class="gap-3"
+                                name="map_type"
+                                v-model="map.map_type"
+                                value="image"
+                                label="Map Image"
+                            >
+                            </RadioToggle>
+                        </div>
+
+                        <div class="flex-1"  :class="map.map_type == 'iframe' ? 'opacity-30 pointer-events-none' : ''">
+                           <div class="flex-1">
+                                <!-- field  -->
+                                <div class="">
+                                    <div class="mt-1" :class="map.map_type == 'iframe' ? ' pointer-events-none' : '' ">
+                                        <div class="rounded-lg p-4 cursor-pointer text-center border border-base-30 w-full"
+                                             @click="$refs.mapImage.openDialog()"
+                                             v-if="!map.selectedImage">
+                                            <span class="inline-block text-center text-primary-100">
+                                                <UploadSvg />
+                                            </span>
+                                            <p class="text-sm">
+                                                <span class="font-semibold text-primary-100">Open Image Gallery</span>
+                                            </p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="mt-4">
+                                <div v-if="map.selectedImage" class="w-full group mx-auto relative">
+                                    <div class="">
+                                        <div class="mt-2">
+                                            <div v-if="map.selectedImage" class="group mx-auto relative h-[198px] rounded-md overflow-hidden">
+                                                <img :src="map.selectedImage.path" class="rounded-lg w-full h-full object-cover" />
+                                            </div>
+                                            <div class="mt-4 flex items-center justify-center gap-4" v-if="map.selectedImage">
+                                                <Button class="py-[7px] px-6" @click.prevent="$refs.mapImage.openDialog()">
+                                                    Replace
+                                                </Button>
+
+                                                <button class="group relative overflow-hidden inline-flex shadow-1 items-center gap-2 rounded border text-alert-red border-base-30 font-medium transition-all hover:bg-alert-red hover:text-white hover:border-alert-red py-[7px] px-6"
+                                                    type="button"
+                                                    @click="removeImageFromGallery(map.selectedImage.id)">
+                                                    Delete
+                                                </button>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
                 </div>
-                <div class="border-b border-base-20 mt-6"></div>
-                <Button classes="py-[7px] px-6 px-6 mt-8" type="submit">
-                    Save & Continue
-                </Button>
             </div>
         </form>
+        <select-file ref="mapImage" title="Map Image" @file-selected="selectThisImage"/>
     </div>
 </template>
+<style scoped>
+.pulse-primary {
+    -webkit-animation: pulse-shadow-primary 1.5s infinite;
+}
+
+@keyframes pulse-shadow-primary {
+    0% {
+        -moz-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+    }
+
+    70% {
+        -moz-transform: scale(1);
+        -ms-transform: scale(1);
+        -webkit-transform: scale(1);
+        transform: scale(1);
+        box-shadow: 0 0 0 20px #f3fafa;
+    }
+
+    100% {
+        -moz-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+        box-shadow: 0 0 0 0 #e9f5f5;
+    }
+}
+
+.pulse-alert {
+    -webkit-animation: pulse-shadow-alert 1.5s infinite;
+}
+
+@keyframes pulse-shadow-alert {
+    0% {
+        -moz-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+    }
+
+    70% {
+        -moz-transform: scale(1);
+        -ms-transform: scale(1);
+        -webkit-transform: scale(1);
+        transform: scale(1);
+        box-shadow: 0 0 0 20px #fef2f2;
+    }
+
+    100% {
+        -moz-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+        box-shadow: 0 0 0 0 #fee2e2;
+    }
+}
+</style>

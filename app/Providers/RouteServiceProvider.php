@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Models\Payment;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Foundation\Support\Providers\RouteServiceProvider as ServiceProvider;
 use Illuminate\Http\Request;
@@ -27,6 +28,23 @@ class RouteServiceProvider extends ServiceProvider
         RateLimiter::for('api', function (Request $request) {
             return Limit::perMinute(60)->by($request->user()?->id ?: $request->ip());
         });
+        //Rate limit for exporting data to pdf
+        RateLimiter::for('export', function (Request $request) {
+            return Limit::perMinute(6)->by($request->user()?->id ?: $request->ip());
+        });
+        //Rate limit for sending testing email in notification sequence
+        RateLimiter::for('emailsPerMinute', function ($request) {
+            return Limit::perMinute(1)->by($request->user()?->id ?: $request->ip());
+        });
+
+        RateLimiter::for('emailsPerHour', function ($request) {
+            return Limit::perHour(20)->by($request->user()?->id ?: $request->ip());
+        });
+
+        // Change encrypted paymentId to Model for controller model binding
+        Route::bind('paymentId', function ($value) {
+            return Payment::where('id', decrypt($value))->firstOrFail();
+        });
 
         $this->routes(function () {
             Route::middleware('web')
@@ -36,6 +54,8 @@ class RouteServiceProvider extends ServiceProvider
             Route::middleware('web')
                 ->prefix('api/v1')
                 ->group(base_path('routes/api_v1.php'));
+
+            Route::middleware('web')->group(base_path('routes/general.php'));
 
             Route::middleware('web')
                 ->group(base_path('routes/web.php'));

@@ -6,6 +6,7 @@ use App\Enums\DurationType;
 use App\Rules\CheckBase64ImageMimeInGallery;
 use App\Rules\CheckBase64ImageSize;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 use Illuminate\Validation\Rules\Enum;
 
 class TripRequest extends FormRequest
@@ -19,16 +20,28 @@ class TripRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'string', 'max:255', 'unique:trips,id'],
+            'slug' => ['required', 'string', 'max:255', Rule::unique("trips")
+                ->where("agency_id", userAgency("id"))
+                ->where("initial_factory", 0)
+                ->ignore($this->trip,'slug')],
             'duration_type' => ['nullable', new Enum(DurationType::class)],
             'duration_value_day' => ['nullable', 'integer'],
             'starting_date_time' => ['nullable'],
             'age_range' => ['nullable'],
-            'description' => ['nullable', 'string', 'min:5'],
+            'description' => ['nullable', 'string'],
             'is_active' => ['boolean'],
+            'is_published' => ['required'],
             'video_url' => ['nullable', 'string', 'url'],
             'activities' => ['nullable'],
-            'images' => ['nullable', new CheckBase64ImageSize(2 * 1024 * 1024), new CheckBase64ImageMimeInGallery()],
+            'destinations' => ['nullable'],
+            'images' => ['nullable'],
+        ];
+    }
+
+    public function attributes(): array
+    {
+        return [
+            'slug' => 'link',
         ];
     }
 }

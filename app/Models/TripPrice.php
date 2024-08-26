@@ -4,7 +4,9 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
-use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
+use Illuminate\Database\Eloquent\Relations\MorphMany;
+use Illuminate\Database\Eloquent\Relations\MorphOne;
 
 class TripPrice extends Model
 {
@@ -14,17 +16,28 @@ class TripPrice extends Model
 
     protected $fillable = [
         'trip_id',
-        'label',
+        'trip_price_category_id',
         'selling_price',
         'selling_type',
         'crossed_price',
+        'is_default',
         'min_pax',
         'max_pax',
         'has_group_discount',
     ];
 
-    public function groupDiscounts(): HasMany
+    public function groupDiscounts(): MorphMany
     {
-        return $this->hasMany(TripPriceGroup::class);
+        return $this->morphMany(TripGroupDiscount::class, 'discountable');
+    }
+
+    public function TripPriceCategory(): BelongsTo
+    {
+        return $this->belongsTo(TripPriceCategory::class);
+    }
+
+    public function Trip(): BelongsTo
+    {
+        return $this->belongsTo(Trip::class);
     }
 }

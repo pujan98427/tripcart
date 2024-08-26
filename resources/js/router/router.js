@@ -1,57 +1,46 @@
-import { createRouter, createWebHistory } from 'vue-router';
+import { createRouter, createWebHistory } from "vue-router";
 
-import routes from './routes';
-import { useAuthStore } from '@/store/useAuthStore';
+import { fetchUserData } from "@/services/account";
+import routes from "./routes";
 
 const router = createRouter({
     history: createWebHistory(),
     routes,
+    scrollBehavior(to, from, savedPosition) {
+        if (savedPosition) {
+            return savedPosition;
+        } else {
+            return { top: 0 };
+        }
+    }
 });
 
 router.beforeEach(async (to, from, next) => {
-    const authStore = useAuthStore();
-
-    if (!authStore.isFetched) {
-        await authStore.fetchUser();
-    }
-
     document.title = `Travel Engine - ${to.meta.title}`;
 
-    if (to.matched.some((route) => route.meta.auth === true)) {
-        if (authStore.isAuthenticated) {
-            if (authStore.isVerified) {
-                next();
-            } else {
-                next({ name: 'verify-email' });
-            }
-        } else {
-            next({
-                name: 'login',
-            });
-        }
-    } else {
-        next();
-    }
+    /**
+     * Check if user is subscribed / trial remaining days
+     * If not subscribed, redirect to plans page
+     * If subscribed, redirect to dashboard
+     */
+    checkSubscription(to) ? next() : next({ name: "plans" });
 });
 
-// eslint-disable-next-line no-undef
-axios.interceptors.response.use(
-    function (response) {
-        return response;
-    },
-    function (error) {
-        if (
-            [401, 419].includes(error.response.status) &&
-            !error.response.request.responseURL.endsWith('api/user')
-        ) {
-            const authStore = useAuthStore();
-            authStore.deAuthenticateUser();
-            router.push({
-                name: 'login',
-            });
+async function checkSubscription(to) {
+    const trialRemainingDays = JSON.parse(localStorage.getItem("trialRemainingDays"));
+    const isSubscribed = JSON.parse(localStorage.getItem("isSubscribed"));
+    if (!trialRemainingDays && !isSubscribed && !["login", "plans", "register", "verify-email", "forget-password", "password-notification"].includes(to.name.trim())) {
+        if (trialRemainingDays == null && isSubscribed == null) {
+            const response = await fetchUserData();
+            if (response.data.data) {
+                localStorage.setItem("trialRemainingDays", response.data.data.trial_remaining_days);
+                localStorage.setItem("isSubscribed", response.data.data.is_subscribed);
+                return true;
+            }
         }
-        return Promise.reject(error);
-    },
-);
+        return false;
+    }
+    return true;
+}
 
 export default router;

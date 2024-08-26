@@ -5,33 +5,35 @@ namespace App\Http\Controllers\Trip;
 use App\Enums\DurationType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\TripRequest;
+use App\Http\Resources\Trip\TripPageBuilderResource;
 use App\Http\Resources\Trip\TripResource;
 use App\Http\Resources\Trip\TripSingleResource;
+use App\Models\DifficultyLevel;
+use App\Models\ExtraService;
+use App\Models\Galleryable;
 use App\Models\Trip;
 use App\Models\TripActivity;
+use App\Models\TripDestination;
+use App\Models\TripDestinationTrip;
+use App\Repositories\TripRepository;
 use App\Response\ApiResponse;
-use App\Traits\MediaLibraryHelper;
+use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
+use Illuminate\Http\Request;
+use Illuminate\Support\Arr;
+use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
 use Symfony\Component\HttpFoundation\Response;
 
 class TripController extends Controller
 {
-    use MediaLibraryHelper;
+    public function __construct(
+        private readonly TripRepository $tripRepository,
+    ) {}
 
-    public function index(): JsonResponse
+    public function index(Request $request)
     {
-        $trips = Trip::query()
-            ->select(['name', 'slug', 'duration_type', 'duration_value_day', 'starting_date_time', 'age_range'])
-            ->whereUserId(auth()->id())
-            ->whereIsActive(true)
-            ->whereInitialFactory(false)
-            ->latest()
-            ->get();
-
-        return ApiResponse::success([
-            'trips' => TripResource::collection($trips)
-        ], 'Trips fetched successfully');
+        return TripResource::collection(Trip::filteredTripList());
     }
 
     public function default(): JsonResponse
@@ -39,10 +41,11 @@ class TripController extends Controller
         $trip = Trip::create([
             'name' => 'Add trip title',
             'slug' => Str::random(12),
-            'duration_type' => DurationType::DAY->value,
+            'duration_type' => DurationType::Day->value,
             'initial_factory' => 1,
             'is_active' => 0,
-            'user_id' => auth()->id()
+            'user_id' => auth()->id(),
+            'agency_id' => userAgency('id'),
         ]);
 
         return response()->json([
@@ -53,25 +56,61 @@ class TripController extends Controller
         ], 200);
     }
 
-    public function store(TripRequest $request): JsonResponse
+    public function checkIfTripExists(string $slug)
     {
-        $validatedData = $request->validated();
+        $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
 
-        try {
-            auth()->user()?->trips()->create($validatedData);
-
-            return ApiResponse::created('Trip created successfully');
-
-        } catch (\Exception $e) {
-            return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        if (!$trip) {
+            return ApiResponse::error([], "Trip Not Found");
+        } else {
+            return ApiResponse::success([], "Trip Found");
         }
     }
 
-    public function update(TripRequest $request, Trip $trip): JsonResponse
+    public function update(TripRequest $request, string $slug): JsonResponse
     {
+        $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
+
         $validatedData = $request->validated();
 
         try {
+            //            if ($request->filled('slug')) {
+            //                $userTripSlugs = Trip::where('user_id', auth()->id())->where('initial_factory', 0)->whereNot('slug', $trip->slug)->pluck('slug')->toArray();
+            //                if (in_array($request->slug, $userTripSlugs, true)) {
+            //                    return response()->json(['errors' => ['slug' => ['Same slug cannot be used in multiple trips']]], 422);
+            //                } else{
+            //                    $validatedData['slug'] = $request->slug;
+            //                }
+            //            }
+            $validatedData['slug'] = $request->slug;
+            $validatedData['is_published'] = booleanValToNum($request->is_published);
+            if ($request->filled('destinations')) {
+                $destinations = explode(',', $request->destinations);
+
+                $destinationIds = [];
+
+                foreach ($destinations as $destination) {
+                    $destiny = TripDestination::where('name', $destination)->where('agency_id', userAgency('id'))->first();
+
+                    if (isset($destiny->id)) {
+                        $destinationIds[] = $destiny->id;
+                    } else {
+                        $newDestination = TripDestinationTrip::firstOrCreate(
+                            ['trip_destination_id' => $destiny->id],
+                            ['trip_id' => $trip->id],
+                        );
+                        $destinationIds[] = $newDestination->id;
+                    }
+                    $trip->destinations()->sync($destinationIds);
+                }
+            } else {
+                $savedTripDestinationIds = $trip->destinations()->get()->pluck(['id'])->toArray();
+
+                foreach ($savedTripDestinationIds as $tripDestinationTripId) {
+                    TripDestinationTrip::where('trip_destination_id', $tripDestinationTripId)->where('trip_id', $trip->id)->delete();
+                }
+            }
+
             if ($request->has('activities')) {
                 $activities = json_decode($request->activities, true, 512, JSON_THROW_ON_ERROR);
 
@@ -82,7 +121,7 @@ class TripController extends Controller
                         $activityIds[] = $activity['id'];
                     } else {
                         $newActivity = TripActivity::firstOrCreate(
-                            ['name' => $activity['label'], 'user_id' => auth()->id()],
+                            ['name' => $activity['label'], 'agency_id' => userAgency('id')],
                             ['slug' => Str::slugify(TripActivity::class, $activity['label'])]
                         );
                         $activityIds[] = $newActivity->id;
@@ -91,51 +130,71 @@ class TripController extends Controller
                 $trip->activities()->sync($activityIds);
             }
 
-            if ($request->has('images')) {
-                $images = json_decode($request->input('images'), true, 512, JSON_THROW_ON_ERROR);
-                foreach ($images as $imageObject) {
-                    if (isset($imageObject['url'])) {
-                        $base64Image = str_replace(['data:image/png;base64,', 'data:image/jpeg;base64,', 'data:image/jpg;base64,', 'data:image/webp;base64,'], '', $imageObject['url']);
-                        $trip->addMediaFromBase64($base64Image)
-                            ->usingFileName('trip-image-' . $trip->id . '-'. random_int(1,99999) . '.png')
-                            ->toMediaCollection($this->getMediaCollectionName());
-                    }
+            if ($request->filled('gallery_ids')) {
+                Galleryable::where([['galleryable_id', $trip->id], ['galleryable_type', Trip::class],])->delete();
+
+                foreach (json_decode($request->gallery_ids, true) as $galleryId) {
+                    GalleryService::updateOrCreateGalleryAssociations(['gallery_id' => $galleryId, 'galleryable_id' => $trip->id, 'galleryable_type' => Trip::class]);
                 }
             }
 
-            $trip->update($validatedData);
-            return ApiResponse::created('Trip updated successfully', Response::HTTP_OK);
+            $validatedData['difficulty_level_id'] = null;
 
+            if ($request->has('difficulty_level')) {
+                if ($difficulty = DifficultyLevel::whereSlug($request->difficulty_level)->where('agency_id', userAgency('id'))->first()) {
+                    $validatedData['difficulty_level_id'] = $difficulty->id;
+                }
+            }
+            $validatedData['initial_factory'] = false;
+            $validatedData['age_range'] = json_decode($request->age_range, JSON_THROW_ON_ERROR, 512, JSON_THROW_ON_ERROR);
+            $trip->update($validatedData);
+            return ApiResponse::created('Updated successfully', Response::HTTP_OK);
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }
     }
 
-    public function show(Trip $trip): JsonResponse
+    public function show(string $slug): JsonResponse
     {
-        $trip->load(['activities', 'destinations']);
+        $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
+
+        $difficultyLevel = DifficultyLevel::where('agency_id', userAgency('id'))->where('id', $trip->difficulty_level_id)->first();
+        $trip->load(['activities', 'destinations', 'galleries']);
         return ApiResponse::success([
-            'trip' => new TripSingleResource($trip)
+            'trip' => new TripSingleResource($trip, $difficultyLevel)
         ]);
     }
 
-    public function destroy(Trip $trip): JsonResponse
+    public function destroy(string $slug): JsonResponse
     {
-        $trip->delete();
+        $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
+
+        $trip->forceDelete();
 
         return ApiResponse::noContent();
     }
 
-    public function restore(Trip $trip): JsonResponse
+    public function restore(string $slug): JsonResponse
     {
+        $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
+
         $trip->restore();
 
-        return ApiResponse::created('Trip restored successfully', Response::HTTP_OK);
+        return ApiResponse::created('Restored successfully', Response::HTTP_OK);
     }
 
-    public function forceDelete(Trip $trip): JsonResponse
+    public function forceDelete(string $tripSlug): JsonResponse
     {
-        $trip->forceDelete();
+
+        if (!$trip = Trip::with('bookings')->where('agency_id', userAgency('id'))->whereSlug($tripSlug)->first()) {
+            return ApiResponse::error([], 'Tour not found');
+        }
+        if ($trip->bookings->isEmpty()) {
+            $trip->forceDelete();
+            return ApiResponse::success([], 'Trip deleted successfully');
+        } else {
+            return ApiResponse::error([], 'Trip has bookings and cannot be deleted');
+        }
 
         return ApiResponse::noContent();
     }
@@ -145,7 +204,8 @@ class TripController extends Controller
         return ApiResponse::success([
             'durations' => collect(DurationType::cases())->map(function ($duration) {
                 return [
-                    'title' => $duration->name,
+                    //                   added suffix 's' in the duration dropdown of TripGeneralSettings
+                    'title' => $duration->name . '(s)',
                     'slug' => $duration->value,
                 ];
             })
@@ -155,7 +215,139 @@ class TripController extends Controller
     public function getActivities(): JsonResponse
     {
         return ApiResponse::success([
-            'activities' => auth()->user()?->activities()->select(['id', 'name as label'])->get()
+            'activities' => userAgency()?->activities()->select(['id', 'name as label'])->where('is_active', 1)->get()
         ]);
+    }
+
+    public function deleteSelectedTrips(Request $request): JsonResponse
+    {
+        Trip::where('agency_id', userAgency('id'))->whereIn('slug', $request->trip_slugs)->forceDelete();
+
+        return ApiResponse::noContent();
+    }
+
+    public function saveTripExtraService(string $trip, string $service)
+    {
+        $_trip = Trip::where('agency_id', userAgency('id'))->where('slug', $trip)->first();
+        $_trip->update(['is_published' => booleanValToNum(request()->is_published)]);
+        $tripExtraServices = DB::table('trip_extra_services')->where('trip_id', $_trip->id)->delete();
+
+        $services = explode(',', $service);
+
+        foreach ($services as $serviceSlug) {
+            $serviceId = ExtraService::where('agency_id', userAgency('id'))->where('slug', $serviceSlug)->first();
+            DB::table('trip_extra_services')->insert([
+                'trip_id' => $_trip->id,
+                'extra_service_id' => $serviceId->id,
+            ]);
+        }
+        return ApiResponse::created('Created successfully', Response::HTTP_OK);
+    }
+
+    public function clearTripExtraService(string $trip)
+    {
+        $_trip = Trip::where('agency_id', userAgency('id'))->where('slug', $trip)->first();
+        $_trip->update(['is_published' => booleanValToNum(request()->is_published)]);
+        DB::table('trip_extra_services')->where('trip_id', $_trip->id)->delete();
+        return ApiResponse::created('Add-on updated successfully', Response::HTTP_OK);
+    }
+
+    public function getTripExtraService(string $slug)
+    {
+        $trip = Trip::where('agency_id', userAgency('id'))->where('slug', $slug)->first();
+        $extraServiceId = DB::table('trip_extra_services')->where('trip_id', $trip->id)->pluck('extra_service_id');
+        return ApiResponse::success([
+            'extraServices' => ExtraService::query()
+                ->select(['title', 'slug'])
+                ->where('agency_id', userAgency('id'))
+                ->where('status', 1)
+                ->whereIn('id', $extraServiceId)
+                ->get()
+        ], 'Fetched successfully');
+    }
+
+    public function storeOtherInfo(Request $request, string $slug)
+    {
+        $request->validate(['other_info' => 'nullable']);
+        $trip = Trip::where('agency_id', userAgency('id'))->whereSlug($slug)->first();
+        if ($trip) {
+            $trip->fill(['other_info' => $request->other_info, 'is_published' => booleanValToNum($request->is_published)])->save();
+            return ApiResponse::created('Other info stored successfully', Response::HTTP_OK);
+        } else {
+            return ApiResponse::error([], 'Tour not found');
+        }
+    }
+
+    public function publish(string $slug)
+    {
+        $trip = Trip::where('slug', $slug)->where('agency_id', userAgency('id'))->first();
+
+        if (!$trip) {
+            return ApiResponse::error(message: 'Tour not found');
+        }
+
+        $trip->is_active = 1;
+        $trip->save();
+
+        return ApiResponse::noContent();
+    }
+
+    public function draft(string $slug)
+    {
+        $trip = Trip::where('slug', $slug)->where('agency_id', userAgency('id'))->first();
+
+        if (!$trip) {
+            return ApiResponse::error(message: 'Tour not found');
+        }
+
+        $trip->is_active = 0;
+        $trip->save();
+
+        return ApiResponse::noContent();
+    }
+
+    public function allTrips()
+    {
+        return ApiResponse::success([
+            'trips' => userAgency()?->trips()->select(['id', 'name as label'])->where('initial_factory', 0)->where('is_active', 1)->get()
+        ]);
+    }
+
+    public function getTripsForPageBuilder(Request $request)
+    {
+        $count = 3;
+        $layout_settings = $request->layout_settings ? ($request->layout_settings) : null;
+
+        if ($layout_settings && $layout_settings[2]) {
+            $count = $layout_settings[2]['value'];
+        }
+        if ($layout_settings && $layout_settings[3]) {
+            if ($layout_settings[3]['value'] == 'tours_on_discount') {
+                $trips = $this->tripRepository->getTrips(auth()->user()->id, $count, 'tours_on_discount');
+            } elseif ($layout_settings[3]['value'] == 'latest_tours') {
+                $trips = $this->tripRepository->getTrips(auth()->user()->id, $count);
+            } else {
+                if ($layout_settings[3]['trips_id']) {
+                    $trip_ids = Arr::pluck($layout_settings[3]['trips_id'], 'id');
+                    $trips = $this->tripRepository->getTrips(auth()->user()->id, $count, 'custom', $trip_ids);
+                } else {
+                    $trips = $this->tripRepository->getTrips(auth()->user()->id, $count, 'custom', []);
+                }
+            }
+        } else {
+            $trips = $this->tripRepository->getTrips(auth()->user()->id, $count);
+        }
+        $currency = auth()->user()->agency->currency;
+        return ['trips' => TripPageBuilderResource::collection($trips), 'currency' => $currency];
+    }
+
+    public function generateSlug(Request $request)
+    {
+        $slug = Str::slug($request->title, '-');
+        $slugCount = Trip::query()
+            ->whereAgencyId(userAgency('id'))
+            ->where('slug', '=', $slug)
+            ->count();
+        return response()->json(['slug' => $slugCount ? "{$slug}-{$slugCount}" : $slug]);
     }
 }

@@ -1,0 +1,483 @@
+<?php
+
+use App\Http\Resources\AgencySubscriptionResource;
+use App\Http\Resources\layoutSettingMapper;
+use App\Models\Agency;
+use App\Models\AgencySubscription;
+use App\Models\GatewayMethod;
+use App\Models\User;
+use App\Models\UserPageBlock;
+use Illuminate\Support\Facades\Cache;
+use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
+use Laravel\Cashier\Cashier;
+use Stripe\Stripe;
+
+/**
+ * Generate the throttle key.
+ *
+ * @return string
+ */
+if (!function_exists('throttleKey')) {
+    function throttleKey($key='')
+    {
+        return Str::lower(request()->ip()) . "|$key";
+    }
+}
+
+if (!function_exists('encode')) {
+    function encode($data = '')
+    {
+        $key = config('travel-sass.encryption.key'); // Replace with your actual secret key
+        $iv = config('travel-sass.encryption.iv'); // Replace with a fixed IV (16 bytes for AES-256-CBC)
+        $data = strval($data);
+        $encrypted = openssl_encrypt($data, 'aes-256-cbc', $key, 0, $iv);
+        $encoded_data = base64_encode($encrypted);
+        $encoded_data = rtrim($encoded_data, '=');
+        $encoded_data = str_replace('/', '_', $encoded_data);
+        $encoded_data = str_replace('+', '-', $encoded_data);
+        return $encoded_data;  // Return the encoded data
+    }
+}
+
+if (!function_exists('decode')) {
+    function decode($data = '')
+    {
+        $data = str_replace('_', '/', $data);
+        $data = str_replace('-', '+', $data);
+        $padding = strlen($data) % 4;
+        if ($padding) {
+            $data .= str_repeat('=', 4 - $padding);
+        }
+        $decoded_data = base64_decode($data);
+        if ($decoded_data === false) {
+            return '';  // Return empty string if decoding fails
+        }
+        $key = config('travel-sass.encryption.key'); // Replace with your actual secret key
+        $iv = config('travel-sass.encryption.iv'); // Replace with a fixed IV (16 bytes for AES-256-CBC)
+        $decrypted = openssl_decrypt($decoded_data, 'aes-256-cbc', $key, 0, $iv);
+        return $decrypted;  // Return the decrypted data
+    }
+}
+
+if (!function_exists('generateMonthlyArray')) {
+    function generateMonthlyArray() {
+        // Initialize the starting date and end date
+        $startDate = new DateTime('first day of this month'); // 'first day of this month' gives the current month
+        $endDate = new DateTime('first day of this month');
+        $endDate->modify('+11 months'); // Add 11 months to cover till July next year
+
+        // Initialize an empty array to store the result
+        $monthlyArray = [];
+
+        // Loop through each month from start to end date
+        while ($startDate <= $endDate) {
+            $key = $startDate->format('F, Y'); // Format for the key 'Month, Year'
+            $value = $startDate->format('Y-m'); // Format for the value 'YYYY-MM'
+
+            // Add the formatted date to the array
+            $monthlyArray[$key] = $value;
+
+            // Move to the next month
+            $startDate->modify('+1 month');
+        }
+        return $monthlyArray;
+    }
+}
+
+if (!function_exists('storageOrigin')) {
+    function storageOrigin($origin = 'gallery', $userID = '')
+    {
+        $userID = $userID ?: auth()->id();
+        if (Cache::has("storage_location_$userID")) {
+            return Cache::get("storage_location_$userID");
+        }
+        if ($userID) {
+            $agencyID = User::find($userID)->agency_id;
+            $storage_location = encode("agency-$agencyID-$origin");
+            Cache::put("storage_location_$userID", $storage_location);
+            return $storage_location;
+        }
+        if ($agencyID = agency('id')) {
+            return encode("agency-$agencyID-$origin");
+        }
+    }
+}
+
+if (!function_exists('domainToFullURL')) {
+    function domainToFullURL($domain = '')
+    {
+        if ($domain) {
+            if (filter_var($domain, FILTER_VALIDATE_URL)) {
+                return $domain;
+            } else {
+                return 'https://' . ltrim($domain, '/');
+            }
+        }
+        return '';
+    }
+}
+
+
+if (!function_exists('secureURL')) {
+    function secureURL($url = '')
+    {
+        if ($url) {
+            if (filter_var($url, FILTER_VALIDATE_URL)) {
+                // Check if the URL starts with http and replace it with https
+                return preg_replace('/^http:/i', 'https:', $url);
+            } else {
+                // Use Laravel's secure_url helper for paths
+                return secure_url($url);
+            }
+        }
+        return '';
+    }
+}
+
+if (!function_exists('layoutSettings')) {
+    function layoutSettings()
+    {
+        // if (Cache::has("meta_layout_settings_" . slug(agency('title')))) {
+        //     return Cache::get("meta_layout_settings_" . slug(agency('title')));
+        // }
+        $results = DB::table('user_page_blocks')
+            ->where('agency_id', agency('id'))
+            ->select(DB::raw("JSON_EXTRACT(settings, '$[*].layout_settings') AS layout_settings"))
+            ->where(function ($query) {
+                $query->whereRaw("JSON_SEARCH(settings, 'one', 'site_logo') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_favicon') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'site_title') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'contact_information') IS NOT NULL")
+                    ->orWhereRaw("JSON_SEARCH(settings, 'one', 'header_social_network') IS NOT NULL");
+            })
+            ->first();
+
+        // Checking if results exist and contain layout settings
+        if (!$results || empty($results->layout_settings)) {
+            return [];
+        }
+
+        // Parsing and filtering relevant layout settings
+        $layoutSettings = collect(json_decode($results->layout_settings)[0])
+            ->whereIn('name', ['site_logo', 'site_favicon', 'site_title', 'contact_information', 'header_social_network']);
+
+        // Mapping layout settings using a mapper class
+        $layoutSettingMapper = new LayoutSettingMapper($layoutSettings);
+        $settings =  $layoutSettingMapper->toArray();
+        Cache::put("meta_layout_settings_" . slug(agency('title')), $settings);
+        return $settings;
+    }
+}
+
+
+if (!function_exists('userAgencyUsages')) {
+    function userAgencyUsages()
+    {
+        $storageOrigin = storageOrigin();
+        $rootDirectory = "public/$storageOrigin";
+        if (Storage::exists($rootDirectory)) {
+            $sizeInBytes = directorySize($rootDirectory);
+            $sizeInKb    = $sizeInBytes / 1024; // Size in KB
+            $sizeInMb    = $sizeInBytes / 1024 / 1024; // Size in MB
+            $sizeInGb    = $sizeInBytes / 1024 / 1024 / 1024; // Size in GB
+            return [
+                'Bytes' => round($sizeInBytes, 2),
+                'Kb'    => round($sizeInKb, 2),
+                'Mb'    => round($sizeInMb, 2),
+                'Gb'    => round($sizeInGb, 2)
+            ];
+        }
+    }
+}
+if (!function_exists('directorySize')) {
+    function directorySize($directory)
+    {
+        $totalSize = 0;
+        // Get all files in the directory
+        $files = Storage::files($directory);
+        // Calculate size of each file
+        foreach ($files as $file) {
+            $totalSize += Storage::size($file);
+        }
+        // Get all subdirectories in the directory
+        $directories = Storage::directories($directory);
+        // Recursively calculate size of each subdirectory
+        foreach ($directories as $dir) {
+            $totalSize += directorySize($dir);
+        }
+        return $totalSize;
+    }
+}
+
+if (!function_exists('issetVal')) {
+    function issetVal($check, $field = '')
+    {
+        if (isset($check)) {
+            if ($field) {
+                return isset($check[$field]) ? $check[$field] : '';
+            }
+            return $check ? $check : '';
+        }
+        return '';
+    }
+}
+if (!function_exists('slug')) {
+    function slug($title = '')
+    {
+        return $title ? Str::slug($title) : '';
+    }
+}
+if (!function_exists('defaultHeaderLink')) {
+    function defaultHeaderLink($link = '')
+    {
+        $skipExploreLinks = ['/'];
+        if (!in_array($link, $skipExploreLinks)) {
+            return str_replace('//', '/', "/explore/$link");
+        }
+        return $link;
+    }
+}
+if (!function_exists('hostOrigin')) {
+    function hostOrigin()
+    {
+        return request()->getSchemeAndHttpHost();
+    }
+}
+
+if (!function_exists('domain')) {
+    function domain()
+    {
+        $host      = hostOrigin();
+        $protocols = array("http://", "https://");
+        return $host = str_replace($protocols, "", $host);
+    }
+}
+
+if (!function_exists('clientDomainKey')) {
+    function clientDomainKey()
+    {
+        $protocols = str_replace(["http://", "https://"], "", hostOrigin());
+        return str_replace([":", "."], "-", $protocols);
+    }
+}
+
+if (!function_exists('authUserDomainKey')) {
+    function authUserDomainKey()
+    {
+        if (auth()->check() && !isDevEnv() && $user = auth()->user()) {
+            if (Cache::has("domain_key_" . $user->id)) {
+                return Cache::get("domain_key_" . $user->id);
+            }
+            $agency = Agency::select('has_custom_domain', 'domain', 'custom_domain')->find($user->agency_id);
+            if (!$agency) {
+                return "domain_key_$user->id";
+            }
+            $domain = "";
+            if ((int)$agency->has_custom_domain == 0) {
+                $domain = trim($agency->domain . "." . env('HOSTING_DOMAIN_URL'));
+            } else {
+                $protocols = array("http://", "https://");
+                $domain = trim(str_replace($protocols, "", $agency->custom_domain));
+            }
+            $key = str_replace([":", "."], "-", $domain);
+            Cache::put("domain_key_" . $user->id, $key);
+            return $key;
+        }
+        return clientDomainKey();
+    }
+}
+
+if (!function_exists('userDomain')) {
+    function userDomain()
+    {
+        if (auth()->check()) {
+            $agency = userAgency();
+            if ($agency->has_custom_domain == true && $agency->custom_domain) {
+                return $agency->custom_domain;
+            }
+            return "https://" . $agency->domain . '.' . env('HOSTING_DOMAIN_URL');
+        }
+        return hostOrigin();
+    }
+}
+
+if (!function_exists('domainName')) {
+    function domainName()
+    {
+        $domaineExploded = explode('.', domain());
+        return isDomain() ? $domaineExploded[0] : domain();
+    }
+}
+if (!function_exists('isDomain')) {
+    function isDomain()
+    {
+        $HOSTING_DOMAIN_URL = env('HOSTING_DOMAIN_URL');
+        return str_contains(domain(), explode('.', $HOSTING_DOMAIN_URL)[0]) || str_contains(domain(), 'codewingproducts');
+    }
+}
+
+if (!function_exists('agency')) {
+    function agency($field = '')
+    {
+        if (!app()->runningInConsole()) {
+            $cache_key = clientDomainKey();
+            $agency = [];
+            if (Cache::has("agency_" . $cache_key)) {
+                $agency = Cache::get("agency_" . $cache_key);
+            } else {
+                if (isDevEnv()) {
+                    $agency = Agency::with('countryDetails')->first();
+                } else {
+                    $agency = Agency::with('countryDetails')->filterByDomain()->first();
+                }
+                Cache::put("agency_" . $cache_key, $agency);
+            }
+            if (!$agency) {
+                return null;
+            }
+            if ($field) {
+                return $agency->$field;
+            }
+            return $agency;
+        }
+    }
+}
+
+if (!function_exists('agencyPaymentMethods')) {
+    function agencyPaymentMethods()
+    {
+        if ($methodSlugs = optional(agency()->defaultGatewayMethodConset)->gateway_methods) {
+            return GatewayMethod::whereIn('slug', $methodSlugs)->where('is_active', true)->orderBy('sort_order')->get(['name', 'slug', 'icon']);
+        }
+        return [];
+    }
+}
+
+if (!function_exists('userAgency')) {
+    function userAgency($field = '')
+    {
+        if (auth()->check()) {
+            if ($field == 'id') {
+                return auth()->user()->agency_id;
+            }
+            $cache_key = authUserDomainKey();
+            $agency = [];
+            // if(Cache::has("agency_".$cache_key)){
+            //     $agency = Cache::get("agency_".$cache_key);
+            // }else{
+            $agency = Agency::find(auth()->user()->agency_id);
+            //     if($agency && optional($agency)->is_configured){
+            //         Cache::put("agency_".$cache_key, $agency);
+            //     }
+            // }
+            if (!$agency) {
+                return null;
+            }
+            if ($field) {
+                return $agency->$field;
+            }
+            return $agency;
+        }
+    }
+}
+
+if (!function_exists('userIdToAgency')) {
+    function userIdToAgency($userId, $field = '')
+    {
+        if ($user = User::find($userId)) {
+            if ($field == 'id') {
+                return $user->agency_id;
+            }
+            $agency = Agency::find($user->agency_id);
+            if ($field) {
+                return $agency->$field;
+            }
+            return $agency;
+        }
+    }
+}
+
+if (!function_exists('agencyDomain')) {
+    function agencyDomain($agency = [])
+    {
+        if (!$agency) {
+            $agency = Agency::filterByDomain()->first();
+        }
+        if ($agency) {
+            return $agency->domain ?? str_replace(array("http://", "https://"), "", $agency->custom_domain);
+        }
+        return domainName();
+    }
+}
+if (!function_exists('agencyDomainURL')) {
+    function agencyDomainURL($agency = [])
+    {
+        $url = hostOrigin();
+        if ($agency = agency()) {
+            if ($agency->has_custom_domain == true && $agency->custom_domain) {
+                $url = $agency->custom_domain;
+            } else {
+                $url = "https://" . $agency->domain . '.' . env('HOSTING_DOMAIN_URL');
+            }
+        }
+        return $url;
+    }
+}
+if (!function_exists('isDevEnv')) {
+    function isDevEnv()
+    {
+        return str_contains(hostOrigin(), '127.');
+    }
+}
+if (!function_exists('booleanValToNum')) {
+    function booleanValToNum($payload)
+    {
+        if (is_bool($payload)) {
+            return $payload ? 1 : 0;
+        } elseif (is_string($payload)) {
+            return in_array(strtolower($payload), ['true', '1']) ? 1 : 0;
+        }
+        return $payload;
+    }
+}
+if (!function_exists('currentSubscription')) {
+    function currentSubscription()
+    {
+        $subscription = AgencySubscription::with(['plan'])->where(['agency_id' => userAgency('id')])->latest()->first();
+        return $subscription ? AgencySubscriptionResource::make($subscription) : [];
+    }
+}
+
+
+if (!function_exists('nextBill')) {
+    function nextBill($currentDate, $stripe_string, $priceKey, $nextTime = false)
+    {
+        Stripe::setApiKey(env('STRIPE_SECRET'));
+        $stripe = new \Stripe\StripeClient(env('STRIPE_SECRET'));
+        if (str_ends_with($stripe_string, 'monthly')) {
+            $ends_at          = $currentDate->copy()->endOfMonth();
+            $totalBillingDays = $ends_at->day;
+            $billingDays      = $totalBillingDays - $currentDate->day;
+        } else if (str_ends_with($stripe_string, 'annual')) {
+            $ends_at          = $currentDate->copy()->endOfYear();
+            $totalBillingDays = $ends_at->dayOfYear;
+            $billingDays      = $totalBillingDays - $currentDate->dayOfYear;
+        }
+        if ($nextTime) {
+            $billingDays = ++$billingDays;
+        }
+        $plan      = $stripe->plans->retrieve($priceKey);
+        $billPrice = $plan->amount;
+
+        $dailyRate      = $billPrice / $totalBillingDays;
+        $proratedAmount = round($dailyRate * $billingDays);
+        return [
+            'next_bill_date'            => $currentDate->format('j F, Y'),
+            'next_bill_prorated_amount' => $proratedAmount,
+            'next_bill_amount'          => Cashier::formatAmount($proratedAmount),
+            'ends_at'                   => $ends_at
+        ];
+    }
+}

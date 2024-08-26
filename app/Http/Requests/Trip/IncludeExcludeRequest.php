@@ -8,17 +8,16 @@ class IncludeExcludeRequest extends FormRequest
 {
     public function authorize(): bool
     {
-        return true;
+        return auth()->check();
     }
 
     public function rules(): array
     {
         return [
-            'includes_title' => ['required', 'string', 'min:5', 'max:255'],
-            'includes_list' => ['required', 'string', 'min:5'],
-            'excludes_title' => ['required', 'string', 'min:5', 'max:255'],
-            'excludes_list' => ['required', 'string', 'min:5'],
+            'includes_title' => ['nullable', 'string', 'min:5', 'max:255'],
+            'includes_list' => ['nullable'],
+            'excludes_title' => ['nullable', 'string', 'min:5', 'max:255'],
+            'excludes_list' => ['nullable'],
         ];
     }
-
 }

@@ -14,12 +14,17 @@ import { email, minLength } from '@vuelidate/validators';
 import { requiredWithCustomMessage } from '@/helpers/validatorHelper';
 import axios, { AxiosError, AxiosResponse } from 'axios';
 import EyeOffSvg from '@/svgs/EyeOffSvg.vue';
+import { createToaster } from "@/toast";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import useAuthHelper from "@/composables/useAuthHelper";
 
 const router = useRouter();
+const { redirectIfAuthenticated } = useAuthHelper();
 
 let passwordTypePassword = ref(true);
 let confirmTypePassword = ref(true);
 const loading = ref(false);
+const toast = createToaster();
 
 const passwordType = computed(() => {
     return passwordTypePassword.value ? 'password' : 'text';
@@ -86,44 +91,57 @@ const registerSubmit = async (): Promise<void> => {
         axios
             .get('/sanctum/csrf-cookie')
             .then((response: AxiosResponse) => {
-                axios
-                    .post('/register', credentials)
+                axios({
+                    method:'post',
+                    headers: {
+                        'Content-Type': 'application/json',
+                        'Accept': 'application/json',
+                    },
+                    url:'register',
+                    baseURL: '/',
+                    data: credentials,
+                })
                     .then((res: AxiosResponse) => {
+                        toast.success('Account created successfully. Please verify your email.');
                         router.push({ name: 'verify-email' });
                     })
                     .catch((err: AxiosError) => {
                         if (err.response?.status === 422) {
                             errorMessage.value = err.response.data.errors;
                         }
+                    })
+                    .finally(() => {
+                        loading.value = false;
                     });
             })
             .catch((error: AxiosError) => {
-                console.log(error);
-            })
-            .finally(() => {
-                loading.value = false;
             });
     }
 };
+
+onMounted(async () => {
+    await redirectIfAuthenticated();
+});
 </script>
 
 <template>
     <AuthContainer>
-        <Card
+        <Card :is_register="true"
             title="Create Your Free Account  "
-            subTitle="Get started with your free account "
+            subTitle=" "
         >
             <!-- register form -->
-            <form class="mt-10" @submit.prevent="registerSubmit">
+            <form class="mt-4" @submit.prevent="registerSubmit">
                 <div class="">
                     <div class="mb-4 md:w-2/4 md:pr-2 md:inline-block">
                         <label
                             class="font-medium text-base-100 text-sm mb-2 inline-block"
                             for=""
-                            >First Name</label
+                        >First Name</label
                         >
                         <Input
                             type="text"
+                              class="openInput focus:border-secondary-100"
                             placeholder="John"
                             v-model="credentials.first_name"
                             autofocus
@@ -138,10 +156,11 @@ const registerSubmit = async (): Promise<void> => {
                         <label
                             class="font-medium text-base-100 text-sm mb-2 inline-block"
                             for=""
-                            >Last Name</label
+                        >Last Name</label
                         >
                         <Input
                             type="text"
+                              class="openInput focus:border-secondary-100"
                             placeholder="Doe"
                             v-model="credentials.last_name"
                         />
@@ -154,10 +173,11 @@ const registerSubmit = async (): Promise<void> => {
                     <label
                         class="font-medium text-base-100 text-sm mb-2 inline-block"
                         for=""
-                        >Email</label
+                    >Email</label
                     >
                     <Input
                         type="email"
+                          class="openInput focus:border-secondary-100"
                         placeholder="johndoe@gmail.com"
                         v-model="credentials.email"
                     />
@@ -170,10 +190,11 @@ const registerSubmit = async (): Promise<void> => {
                     <label
                         class="font-medium text-base-100 text-sm mb-2 inline-block"
                         for=""
-                        >Password</label
+                    >Password</label
                     >
                     <div class="relative">
                         <Input
+                          class="openInput focus:border-secondary-100"
                             placeholder="*********"
                             :type="passwordType"
                             v-model="credentials.password"
@@ -208,13 +229,14 @@ const registerSubmit = async (): Promise<void> => {
                     <label
                         class="font-medium text-base-100 text-sm mb-2 inline-block"
                         for=""
-                        >Confirm Password</label
+                    >Confirm Password</label
                     >
                     <div class="relative">
                         <Input
                             :type="confirmType"
                             placeholder="*********"
                             v-model="credentials.password_confirmation"
+                              class="openInput focus:border-secondary-100"
                         />
                         <span
                             class="pw-icon absolute text-base-50 right-4 bottom-4 cursor-pointer"
@@ -241,15 +263,12 @@ const registerSubmit = async (): Promise<void> => {
                 <div class="">
                     <Button
                         buttonType="submit"
-                        classes="px-4 py-[15px]"
+                        classes="py-[11px] inline-flex items-center gap-2.5 justify-center  w-full px-4   !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
                         grow
                         :disabled="loading"
                     >
                         <span class="inline-block align-middle mr-2 h-5 w-5">
-                            <SpinnerSvg
-                                class="animate-spin"
-                                v-if="loading !== false"
-                            />
+                            <spinner-svg1 v-if="loading" class="mr-1 mt-0.5"/>
                         </span>
                         Create an account
                     </Button>
@@ -257,23 +276,23 @@ const registerSubmit = async (): Promise<void> => {
             </form>
 
             <div class="mt-6">
-                <p class="text-base-50 font-medium text-sm">
+                <p class="text-base-60 font-medium text-sm">
                     <span
-                        >By creating an account, you agree to our
+                    >By creating an account, you agree to our
                         <a
-                            class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100"
-                            href=""
+                            class="underline-offset-4 text-secondary-100 hover:underline-offset-[6px] underline "
+                            href="https://tripcart.com/terms-and-conditions/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            >Terms and Conditions</a
+                        >Terms and Conditions</a
                         >
                         and
                         <a
-                            class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-primary-100"
-                            href=""
+                            class="underline-offset-4 text-secondary-100 hover:underline-offset-[6px] underline "
+                            href="https://tripcart.com/privacy-policy/"
                             target="_blank"
                             rel="noopener noreferrer"
-                            >Privacy Policy</a
+                        >Privacy Policy</a
                         >.
                     </span>
                 </p>

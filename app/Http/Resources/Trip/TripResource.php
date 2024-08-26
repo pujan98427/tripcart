@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Trip;
 
+use App\Services\GalleryService;
 use Carbon\Carbon;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
@@ -15,11 +16,23 @@ class TripResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
+        $defaultImage = $this->defaultImage;
+        $path = $defaultImage ? GalleryService::getFullImagePath($defaultImage->image->image) : null;
+        $thumbnail = null;
+        if ($defaultImage and isset($defaultImage->image->thumbnail)) {
+            $thumbnail = asset($defaultImage->image->thumbnail);
+        }
         return [
+            'id' => $this->id,
             'name' => ucfirst($this->name),
             'slug' => $this->slug,
+            'image' => $path,
+            'thumbnail' => ($thumbnail) ? $thumbnail : $path,
+            'description' => json_decode($this->description, true),
             'duration_type' => $this->duration_type,
             'duration_value_day' => $this->duration_value_day,
+            'status' => $this->is_published ? 'Published' : 'Draft',
+            'created_at' => $this->created_at->format("d M, Y")
         ];
     }
 }

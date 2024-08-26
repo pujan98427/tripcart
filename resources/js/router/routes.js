@@ -1,71 +1,357 @@
-import tripRoutes from './tripRoutes.js';
 import {
     importPage,
     importPageFromDir,
-} from '@/composables/useRouteImporter.js';
+} from "@/composables/useRouteImporter.js";
 
-// function importPage(pageName) {
-//     return () => import(`../pages/${pageName}.vue`).then((m) => m.default || m);
-// }
+import accountRoutes from "./accountRoutes.js";
+import onBoardRoutes from "@/router/onBoardRoutes.js";
+import tripRoutes from "./tripRoutes.js";
 
 let routes = [
     {
-        path: '/',
-        name: 'login',
-        component: importPageFromDir('Auth', 'Login'),
+        path: "/login",
+        name: "login",
+        component: importPageFromDir("Auth", "Login"),
         meta: {
-            title: 'Login',
+            title: "Login",
             auth: false,
         },
     },
     {
-        path: '/register',
-        name: 'register',
-        component: importPageFromDir('Auth', 'Register'),
+        path: "/register",
+        name: "register",
+        component: importPageFromDir("Auth", "Register"),
         meta: {
-            title: 'Register',
+            title: "Register",
             auth: false,
         },
     },
     {
-        path: '/verify-email',
-        name: 'verify-email',
-        component: importPageFromDir('Auth', 'VerifyEmail'),
+        path: "/forget-password",
+        name: "forget-password",
+        component: importPageFromDir("Auth", "ForgetPassword"),
         meta: {
-            title: 'Verify Email',
-            auth: true,
+            title: "Forget Password",
+            auth: false,
         },
     },
     {
-        path: '/agency-info',
-        name: 'agency-details',
-        component: importPageFromDir('Auth', 'LoginAgency'),
+        path: "/password-notification",
+        name: "password-notification",
+        component: importPageFromDir("Auth", "PasswordNotification"),
         meta: {
-            title: 'Agency Information',
-            auth: true,
+            title: "Password Reset Successful",
+            auth: false,
         },
     },
     {
-        path: '/change-password',
-        name: 'change-password',
-        component: importPageFromDir('Auth', 'ChangePassword'),
+        path: "/verify-email",
+        name: "verify-email",
+        component: importPageFromDir("Auth", "VerifyEmail"),
         meta: {
-            title: 'Change Password',
+            title: "Verify Email",
             auth: true,
         },
     },
+    // {
+    //     path: "/agency-info",
+    //     name: "agency-details",
+    //     component: importPageFromDir("Auth", "LoginAgency"),
+    //     meta: {
+    //         title: "Agency Information",
+    //         auth: true,
+    //     },
+    // },
     {
-        path: '/dashboard',
-        name: 'dashboard',
-        component: importPage('Dashboard'),
+        path: "/account/custom-domain",
+        name: "custom-domain",
+        component: () => import("../pages/DomainSetting/Index.vue"),
         meta: {
-            title: 'Dashboard',
+            title: "Custom Domain",
+        },
+    },
+    {
+        path: "/dashboard",
+        name: "dashboard",
+        component: importPage("Dashboard"),
+        meta: {
+            title: "Dashboard",
             auth: true,
         },
     },
 
+
+    {
+        path: "/domain-setting",
+        name: "domain-setting",
+        component: importPageFromDir("DomainSetting", "Index"),
+        meta: {
+            title: "Domain Setting",
+            auth: true,
+        },
+    },
+    {
+        path: "/app/tools",
+        name: "features",
+        component: importPageFromDir("Features", "Index"),
+        meta: {
+            title: "Features",
+            auth: true,
+        },
+    },
+    {
+        path: "/app/tools/redirection",
+        name: "redirection",
+        component: importPageFromDir("Features", "ReDirection"),
+        meta: {
+            title: "Redirection",
+            auth: true,
+        },
+    },
+    {
+        path: "/app/tools/custom-scripts",
+        name: "custom-scripts",
+        component: importPageFromDir("Features", "CustomScript"),
+        meta: {
+            title: "Custom Script",
+            auth: true,
+        },
+    },
+    {
+        path: "/app/tools/custom-css",
+        name: "custom-css",
+        component: importPageFromDir("Features", "CustomCss"),
+        meta: {
+            title: "Custom Css",
+            auth: true,
+        },
+    },
+    {
+        path: "/app/tools/recaptcha",
+        name: "recaptcha",
+        component: importPageFromDir("Features", "ReCaptcha"),
+        meta: {
+            title: "reCaptcha",
+            auth: true,
+        },
+    },
+
+    {
+        path: "/checkout",
+        name: "checkout",
+        component: importPage("Checkout"),
+        meta: {
+            title: "Checkout",
+            auth: true,
+        },
+    },
+    {
+        path: "/site/builder",
+        name: "editor",
+        component: importPageFromDir("Editor", "Index"),
+        meta: {
+            title: "Editor",
+            auth: true,
+        },
+    },
+    {
+        path: "/app/payment-gateways",
+        name: "payment-gateways",
+        component: importPageFromDir("PaymentGateway", "Index"),
+        meta: {
+            title: "Integration",
+            auth: true,
+        },
+    },
+    {
+        path: "/site/navigations",
+        name: "navigation",
+        component: importPageFromDir("Navigation", "Index"),
+        meta: {
+            title: "Navigation",
+            auth: true,
+        },
+    },
+    {
+        path: "/site/navigations/create",
+        name: "navigation-create",
+        component: importPageFromDir("Navigation", "Create"),
+        meta: {
+            title: "Navigation",
+            auth: true,
+        },
+    },
+    {
+        path: "/site/navigations/edit/:slug",
+        name: "navigation-update",
+        component: importPageFromDir("Navigation", "Edit"),
+        meta: {
+            title: "Navigation",
+            auth: true,
+        },
+    },
+    {
+        path: "/app/payment-gateways/configure/:paymentGatewayType",
+        name: "payment-gateways-configure",
+        component: importPageFromDir("PaymentGateway", "Configure"),
+        meta: {
+            title: "Payment Gateway Configure",
+            auth: true,
+        },
+    },
+    {
+        path: "/bookings/all",
+        name: "booking-report",
+        component: importPageFromDir("Booking", "Index"),
+        meta: {
+            title: "Booking Report",
+        },
+    },
+    {
+        path: "/bookings/:slug",
+        name: "single-booking-report",
+        component: importPageFromDir("Booking", "Show"),
+        meta: {
+            title: "Booking Report",
+        },
+    },
+    {
+        path: "/payment-unsuccessful",
+        name: "payment-unsuccessful",
+        component: importPage("PaymentUnsuccessful"),
+        meta: {
+            title: "Checkout Unsuccessful",
+            auth: true,
+        },
+    },
+    {
+        path: "/payment-successful",
+        name: "payment-successful",
+        component: importPage("PaymentSuccessful"),
+        meta: {
+            title: "Checkout Successful",
+            auth: true,
+        },
+    },
+    {
+        path: "/pages/all",
+        name: "blog-page",
+        component: importPageFromDir("BlogPage", "Index"),
+        meta: {
+            title: "Blog Pages",
+        },
+    },
+    {
+        path: "/pages/create",
+        name: "blog-page-create",
+        component: importPageFromDir("BlogPage", "Create"),
+        meta: {
+            title: "Blog Pages",
+        },
+    },
+    {
+        path: "/pages/edit/:slug",
+        name: "update-blog-page",
+        component: importPageFromDir("BlogPage", "Create"),
+        meta: {
+            title: "Update Blog Page",
+        },
+    },
+    {
+        path: "/posts/all",
+        name: "post",
+        component: importPageFromDir("Post", "Index"),
+        meta: {
+            title: "Post",
+        },
+    },
+    {
+        path: "/posts/create",
+        name: "post-create",
+        component: importPageFromDir("Post", "Create"),
+        meta: {
+            title: "Post",
+        },
+    },
+    {
+        path: "/posts/edit/:slug",
+        name: "update-post",
+        component: importPageFromDir("Post", "Create"),
+        meta: {
+            title: "Update Post",
+        },
+    },
+    {
+        path: "/posts/categories",
+        name: "post-category",
+        component: importPageFromDir("PostCategory", "Index"),
+        meta: {
+            title: "Post Category",
+        },
+    },
+    {
+        path: "/posts/categories/create",
+        name: "post-category-create",
+        component: importPageFromDir("PostCategory", "Create"),
+        meta: {
+            title: "Post Category",
+        },
+    },
+    {
+        path: "/posts/categories/edit/:slug",
+        name: "update-post-category",
+        component: importPageFromDir("PostCategory", "Update"),
+        meta: {
+            title: "Update PostCategory",
+        },
+    },
+    {
+        path: "/app/form/builder",
+        name: "form",
+        component: importPageFromDir("Form", "Index"),
+        meta: {
+            title: "Form",
+        },
+    },
+    {
+        path: "/app/form/builder/create",
+        name: "form-create",
+        component: importPageFromDir("Form", "Create"),
+        meta: {
+            title: "Form Create",
+        },
+    }, {
+        path: "/app/form/builder/:slug/edit",
+        name: "form-edit",
+        component: importPageFromDir("Form", "Create"),
+        meta: {
+            title: "Form Create",
+        },
+    },
+    {
+        path: "/:pathMatch(.*)*",
+        redirect: "/not-found",
+    },
+    {
+        name: "not-found",
+        path: "/not-found",
+        component: () => import("@/pages/Errors/404.vue"),
+        meta: {
+            title: "404 - Not Found",
+            auth: false,
+        },
+    },
+    {
+        name: "forbidden",
+        path: "/forbidden",
+        component: () => import("@/pages/Errors/403.vue"),
+        meta: {
+            title: "403 - Forbidden",
+            auth: false,
+        },
+    },
 ];
 
-routes = [...routes, ...tripRoutes];
+routes = [...routes, ...tripRoutes, ...accountRoutes, ...onBoardRoutes];
 
 export default routes;

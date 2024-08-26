@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\BelongsTo;
 
 class TripFaq extends Model
 {
@@ -19,5 +20,15 @@ class TripFaq extends Model
     public function getRouteKeyName(): string
     {
         return 'slug';
+    }
+
+    public function faq()
+    {
+        return $this->belongsTo(Faq::class, 'faqable_id');
+    }
+
+    public function faqable()
+    {
+        return $this->morphTo();
     }
 }

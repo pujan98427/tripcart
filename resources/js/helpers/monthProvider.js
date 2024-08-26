@@ -21,5 +21,5 @@ export default function (date) {
         'Dec',
     ][Number(month)];
 
-    return `${monthInWords} ${day}, ${year}`;
+    return `${monthInWords} ${Number(day)}, ${year}`;
 }

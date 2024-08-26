@@ -1,5 +1,5 @@
 <script setup>
-import ChevronDownSvg from '@/svgs/ChevronDownSvg.vue';
+import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 
 
 /**
@@ -24,7 +24,7 @@ const props = defineProps({
                 Home
             </a>
         </span>
-    
+
             <span class="rotate-90 text-base-40 mx-1.5 inline-block">
                  <ChevronDownSvg />
             </span>
@@ -45,7 +45,7 @@ const props = defineProps({
                 Nepal
                 </a>
             </span>
-      
+
         <!-- separator -->
         <span class="inline-block rotate-90  text-base-40 mx-1.5 inline-block align-middle">
             <ChevronDownSvg />

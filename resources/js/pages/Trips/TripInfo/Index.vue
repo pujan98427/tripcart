@@ -1,27 +1,36 @@
 <script setup lang="ts">
-import Button from '@/components/Button.vue';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import Header from '@/components/Header.vue';
-import IconList from '@/components/IconList.vue';
-import Input from '@/components/Input.vue';
-import SwitchToggle from '@/components/SwitchToggle.vue';
-import ValidationError from '@/components/ValidationError.vue';
-import Layout from '@/layouts/Layout.vue';
-import AsideMenu from '@/layouts/aside/AsideMenu.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import { createToaster } from '@/toast';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { onMounted, ref } from 'vue';
-import AddSvg from '@/svgs/AddSvg.vue'
+import Button from "@/components/Button.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import Header from "@/components/Header.vue";
+import IconList from "@/components/IconList.vue";
+import TableLoader from "@/components/TableLoader.vue";
+import SwitchToggle from "@/components/SwitchToggle.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import Layout from "@/layouts/Layout.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import { createToaster } from "@/toast";
+import { onMounted, ref, onBeforeUnmount } from "vue";
+import AddSvg from "@/svgs/AddSvg.vue";
+import ToolTip from "@/components/ToolTip.vue";
+import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
+
+import {
+    deleteTripInformation,
+    getTripInfo,
+    saveTripInfo,
+} from "@/services/trip";
 
 const toast = createToaster();
 const tripinfos = ref<TripInfoInterface>({});
+const loading = ref(true);
 const globalInfos = ref([
-    'minimum-age',
-    'maximum-age',
-    'group-size',
-    'activities',
-    'difficulty',
+    "duration",
+    "age-range",
+    "destination",
+    "group-size",
+    "activities",
+    "difficulty",
 ]);
 interface TripInfoInterface {
     name?: string;
@@ -34,53 +43,57 @@ onMounted(() => {
     fetchTripInfos();
 });
 
-const fetchTripInfos = (): void => {
-    axios
-        .get('/api/v1/trip/trip-infos')
-        .then((response: AxiosResponse) => {
-            tripinfos.value = response.data.data;
-        })
-        .catch((error: AxiosError) => {
-            toast.error(error.response.data.message);
-        });
+const fetchTripInfos = async (): void => {
+    try {
+        loading.value = true;
+        const response = await getTripInfo();
+        tripinfos.value = response.data.data;
+    } catch (error) {
+        toast.error(error.response.data.message);
+    } finally {
+        loading.value = false;
+    }
 };
 
-const deleteTripInfo = (slug: string, index?: number): void => {
+const deleteTripInfo = async (slug: string, index?: number): void => {
     if (slug) {
-        axios
-            .delete(`/api/v1/trip/trip-infos/${slug}`)
-            .then((response: AxiosResponse) => {
-                toast.success('Trip Info deleted successfully');
-                fetchTripInfos();
-            })
-            .catch((error: AxiosError) => {
-                toast.error(error.response.data.message);
-                console.log(error);
-            });
+        try {
+            const response = await deleteTripInformation(slug);
+            toast.success("Deleted successfully");
+            fetchTripInfos();
+        } catch (error) {
+            toast.error(error.response.data.message);
+        }
     } else {
         tripinfos.value.splice(index, 1);
     }
 };
-const saveInfo = (): void => {
-    infoError.value = [];
-    axios
-        .post(`/api/v1/trip/trip-infos`, { infos: tripinfos.value })
-        .then((response: AxiosResponse) => {
-            toast.success('Trip Info saved successfully');
-            fetchTripInfos();
-        })
-        .catch((error: AxiosError) => {
-            toast.error('Please, validate your data before saving');
-            infoError.value = error.response.data.errors;
-        });
+const saveInfo = async (): void => {
+    try {
+        infoError.value = [];
+        const response = await saveTripInfo({ infos: tripinfos.value });
+        toast.success("Saved successfully");
+        fetchTripInfos();
+    } catch (error) {
+        toast.error("Please, validate your data before saving");
+        infoError.value = error.response.data.errors;
+    }
 };
 const addTripInfo = (): void => {
     tripinfos.value.push({
-        name: '',
-        slug: '',
-        icon: '',
+        name: "",
+        slug: "",
+        icon: "",
         status: 1,
     });
+    setTimeout(() => {
+        const tripInfoTitle = document.querySelectorAll(".tripInfoTitle");
+        if (tripInfoTitle.length > 0) {
+            const lastElement = tripInfoTitle[tripInfoTitle.length - 1];
+            lastElement.classList.add("lastElementStyle");
+            lastElement.focus();
+        }
+    }, 100);
 };
 interface InfoError {
     name?: Array<string>;
@@ -100,65 +113,67 @@ function errorMessage(index: number, field: string): Array<string | null> {
 
 <template>
     <Layout>
-        <main class="flex h-full relative">
-            <AsideMenu />
-            <div class="flex-1 h-full">
-                <Header class="border-l border-[#f4f4f4] justify-end" />
-                <section class="pl-8 relative p-8 overflow-hidden">
-                    <div class="max-w-[1200px] ml-auto mr-auto">
-                        <div class="bg-white  rounded-lg p-8">
-                            <div class="flex items-center justify-between">
-                                <h1>Trip Info</h1>
-                            <Button classes="py-[7px] px-6" @click="saveInfo">
-                                Save
-                            </Button>
-                            
-                            </div>
-                            
-                            <div
-                                class="text-left  mt-8 border border-gray-200 rounded-lg    small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
-                                v-if="tripinfos.length"
-                            >
-                                <table
-                                    class="w-full rounded-lg border-collapse table-fixed"
-                                >
-                                    <thead class="w-full">
-                                        <tr class="rounded-t-2xl bg-gray-25">
-                                            <th
-                                                class="px-6 py-3 rounded-t-2xl border-b text-left border-gray-200 text-base-70 font-normal text-xs"
-                                            >
-                                                Title
-                                            </th>
-                                            <th
-                                                class="px-6 py-3 rounded-t-2xl border-b text-left border-gray-200 text-base-70 font-normal text-xs"
-                                            >
-                                                Icon
-                                            </th>
+        <Header />
+        <AsideMenu />
+        <main class="pl-[282px] bg-white overflow-hidden">
+            <section class="max-w-[1139px] p-8 bg-white mx-auto">
+                <h2 class="text-3xl">Tour Info</h2>
+                <div
+                    class="border-t border-base-30 mt-6 mx-[calc(50%_-_50vw)] w-screen"
+                ></div>
+                <transition name="slide-up" appear>
+                    <div class="-mt-6" v-if="loading">
+                        <TableLoader />
+                    </div>
+                </transition>
+                <transition name="slide-up" appear>
+                    <div class="mt-8" v-if="tripinfos.length > 0 && !loading">
+                        <div
+                            class="text-left mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                        >
+                            <table class="w-full rounded-lg">
+                                <thead class="w-full rounded-lg">
+                                    <tr class="rounded-t-2xl bg-base-10">
+                                        <th
+                                            class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
+                                        >
+                                            Title
+                                        </th>
+                                        <th
+                                            class="px-6 py-3 border-b text-left border-base-20 text-base-70 font-medium text-[14px]"
+                                        >
+                                            Icon
+                                        </th>
 
-                                            <th
-                                                class="px-6 py-3 border-b rounded-t-2xl border-gray-200 text-base-70 font-normal text-xs text-center"
-                                            >
-                                                Action
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="w-full">
-                                        <template
-                                            v-for="(info, index) in tripinfos"
-                                            :key="index"
+                                        <th
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-[14px] text-right"
+                                        >
+                                            Action
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="w-full">
+                                    <template
+                                        v-for="(info, index) in tripinfos"
+                                        :key="index"
+                                    >
+                                        <transition-group
+                                            name="slide-up"
+                                            appear
                                         >
                                             <tr
-                                                class="odd:bg-base-150 rounded-2xl border-b border-light last:border-b-0"
+                                                class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
                                             >
                                                 <td
-                                                    class="px-6 py-4 relative font-medium text-sm text-base-500 text-left align-middle"
+                                                    class="px-6 py-4 md:w-[350px] relative font-medium text-sm text-base-100 text-left align-middle"
                                                 >
-                                                    <Input
-                                                        type="text"
-                                                        class="rounded-tl-[0] flex-1 rounded-bl-[0]"
+                                                    <!-- <input type="text" class="tripInfoTitle openInput  text-sm font-medium flex-1"
+                                                placeholder="Enter info text" v-model="info.name" /> -->
+                                                    <textarea
+                                                        class="tripInfoTitle openInput w-full resize-none font-medium pt-5"
                                                         placeholder="Enter info text"
                                                         v-model="info.name"
-                                                    />
+                                                    ></textarea>
                                                     <ValidationError
                                                         :errors="
                                                             errorMessage(
@@ -171,12 +186,12 @@ function errorMessage(index: number, field: string): Array<string | null> {
 
                                                 <td class="px-6 py-4 text-sm">
                                                     <IconList
-                                                    
                                                         v-model="info.icon"
                                                         v-if="
                                                             info.slug !==
                                                             'difficulty'
                                                         "
+                                                        class="rounded-lg w-full twelve-cols"
                                                     />
                                                     <ValidationError
                                                         :errors="
@@ -186,10 +201,28 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                             )
                                                         "
                                                     />
+
+                                                    <span
+                                                        v-if="
+                                                            info.slug ==
+                                                            'difficulty'
+                                                        "
+                                                        class="inline-block text-base-50 group relative cursor-pointer"
+                                                    >
+                                                        <HelpToolSvg />
+                                                        <ToolTip
+                                                            >Different
+                                                            difficulty levels
+                                                            have different
+                                                            icons. The icon is
+                                                            set from the
+                                                            difficulty level.
+                                                        </ToolTip>
+                                                    </span>
                                                 </td>
 
                                                 <td
-                                                    class="px-6 py-4 text-center whitespace-nowrap"
+                                                    class="px-6 py-4 text-right whitespace-nowrap"
                                                 >
                                                     <span
                                                         class="space-x-6"
@@ -206,11 +239,11 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                         />
                                                     </span>
                                                     <span
-                                                        class="space-x-6"
+                                                        class="space-x-6 min-w-[48px] mx-auto text-center inline-block"
                                                         v-else
                                                     >
                                                         <span
-                                                            class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
+                                                            class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                             @click="
                                                                 deleteTripInfo(
                                                                     info.slug,
@@ -220,10 +253,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                         >
                                                             <DeleteSvg />
                                                             <span
-                                                                class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-50 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
+                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                             >
                                                                 <span
-                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-50"
+                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
                                                                 ></span>
                                                                 Delete
                                                             </span>
@@ -231,24 +264,45 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                     </span>
                                                 </td>
                                             </tr>
-                                        </template>
-                                        <ButtonOutline
-                                            classes="py-[11px] gap-2 inline-flex  px-6 m-6  text-sm"
-                                            @click="addTripInfo"
-                                        >
-                                            <span class="inline-flex">
-                                                <AddSvg />
-                                            </span>
-                                            Add Trip Info
-                                        </ButtonOutline>
-                                    </tbody>
-                                </table>
-                            </div>
+                                        </transition-group>
+                                    </template>
+                                </tbody>
+                            </table>
                         </div>
+                        <ButtonOutline
+                            classes="py-[11px] gap-2 inline-flex  px-6 mt-6  text-sm"
+                            @click="addTripInfo"
+                        >
+                            <span class="inline-flex">
+                                <AddSvg />
+                            </span>
+                            Add Tour Info
+                        </ButtonOutline>
+
+                        <div class="border-t border-base-20 mt-6 mb-8"></div>
+                        <Button classes="py-[7px] px-6" @click="saveInfo">
+                            Save
+                        </Button>
                     </div>
-                </section>
-            </div>
+                </transition>
+            </section>
         </main>
     </Layout>
-
 </template>
+<style scoped>
+.slide-up-enter {
+    transform: translateX(10px);
+    opacity: 0;
+}
+.slide-up-enter-active,
+.slide-up-leave-active {
+    transition: all 0.2s ease;
+}
+.slide-up-leave-to {
+    transform: translateX(-10px);
+    opacity: 0;
+}
+.slide-up-move {
+    transition: transform 0.5s ease-out;
+}
+</style>

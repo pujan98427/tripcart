@@ -1,36 +1,67 @@
-<script setup lang="ts">
-import Button from '@/components/Button.vue';
-import Editor from '@/components/Editor.vue';
-import Header from '@/components/Header.vue';
-import Input from '@/components/Input.vue';
-import SwitchToggle from '@/components/SwitchToggle.vue';
-import ValidationError from '@/components/ValidationError.vue';
-import Layout from '@/layouts/Layout.vue';
-import AsideMenu from '@/layouts/aside/AsideMenu.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import HelpToolSvg from '@/svgs/HelpToolSvg.vue';
-import { createToaster } from '@/toast';
-import axios, { AxiosError, AxiosResponse } from 'axios';
-import { debounce } from 'lodash';
-import { onMounted, ref, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
-import vSelect from 'vue-select';
-import 'vue-select/dist/vue-select.css';
+<script lang="ts" setup>
+import Button from "@/components/Button.vue";
+import Header from "@/components/Header.vue";
+import Input from "@/components/Input.vue";
+import ValidationError from "@/components/ValidationError.vue";
+import Layout from "@/layouts/Layout.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import { useAuthStore } from "@/store/useAuthStore";
+import UploadSvg from "@/svgs/UploadSvg.vue";
+import { createToaster } from "@/toast";
+import { debounce } from "lodash";
+import { onMounted, onUnmounted, ref, watch } from "vue";
+import { useRoute } from "vue-router";
+import vSelect from "vue-select";
+import "vue-select/dist/vue-select.css";
+import PreviewSvg from "@/svgs/PreviewSvg.vue";
+import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
+import RankSvg from "@/svgs/RankSvg.vue";
+import { getDestinationBySlug, getParentDestination, patchDestination, removeDestinationImage, } from "@/services/trip";
+import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import { getSeoData } from "@/services/seo";
+import { Image } from "@/services/gallery/types.ts";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import { useAccountStore } from "@/store/account.store.ts";
+import Editor from "@/components/Editor.vue";
+import Marker from "@editorjs/marker";
+import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import { useEventBus } from "@/eventBus";
+const { emitEvent, onEvent, offEvent } = useEventBus();
 
+const authStore = useAuthStore();
 const toast = createToaster();
 const route = useRoute();
-const router = useRouter();
+const accountStore = useAccountStore();
+
+const parentSlug = ref('');
 const routeSlug = ref(null);
 const parentDestinations = ref<Array<any>>([]);
-const permalinkData = ref<Array<any>>([]);
+const seoData = ref<Array<any>>([]);
 const loaded = ref(false);
+const isDestinationDraft = ref(false);
+const isParentDestination = ref(false);
+let seoSelectedImage = ref({ facebook: null, twitter: null});
+let seoSocialType = ref(null);
+const selectedImage = ref(null);
+const destinationSeo = ref(false);
+const formData = ref<FormDataInterface>({
+    id: null,
+    name: "",
+    slug: "",
+    is_active: true,
+    parent_id: null,
+    description: null,
+});
+const originalImageId = ref(null);
+const seoImage=ref(null);
+let submitting = ref(false);
 interface FormDataInterface {
+    id: number;
     name: string;
     slug: string;
     is_active: boolean;
     parent_id?: string | number | null;
-    description: object;
-    image: string;
+    description: string;
 }
 
 interface ValidationErrorsInterface {
@@ -38,410 +69,399 @@ interface ValidationErrorsInterface {
     is_active: Array<string>;
     slug: Array<string>;
     description: Array<string>;
-    image: Array<string>;
+    images: Array<string>;
+    parent_id: Array<string>;
 }
-
-const formData = ref<FormDataInterface>({
-    name: '',
-    slug: '',
-    is_active: true,
-    parent_id: null,
-    description: null,
-    image: null,
-});
 
 const validationErrors = ref<ValidationErrorsInterface>({
     name: [],
     is_active: [],
     slug: [],
     description: [],
-    image: [],
+    images: [],
+    parent_id: [],
 });
 
 onMounted(() => {
+    onEvent("removeSeoSelectedImage", (data) => {
+        removeSeoSelectedImage(data?.socialType);
+    });
     routeSlug.value = route.params.slug;
     fetchParentDestinations();
     fetchSingleDestination();
-    fetchPermalink();
+    fetchSeo();
 });
-
+onUnmounted(() => {
+    offEvent("removeSeoSelectedImage");
+});
 const generateSlug = (name): string => {
-    return name
-        .trim()
-        .toLowerCase()
-        .replace(/\s+/g, '-')
-        .replace(/[^a-z0-9-]/g, '');
+    return name.trim().toLowerCase().replace(/\s+/g, '-').replace(/[^a-z0-9-]/g, '').replace(/-{2,}/g, '-');
 };
 
 watch(
-    () => formData.value.name,
+    () => formData.value.slug,
     debounce((newName) => {
         formData.value.slug = generateSlug(newName);
     }, 600),
 );
 
-const fetchParentDestinations = (): void => {
-    axios
-        .get('/api/v1/trip/get-parent-destinations')
-        .then((response: AxiosResponse) => {
-            parentDestinations.value = response.data.data.destinations.map(
-                (_destination) => _destination.name,
-            );
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error(error.response.data.message);
-        });
+const fetchParentDestinations = async () => {
+    try {
+        const response = await getParentDestination();
+        let destinations = response.data.data.destinations.filter((item) => item.slug !== routeSlug.value);
+        parentDestinations.value = destinations;
+    } catch (error) {
+        toast.error(error.response.data.message);
+    }
 };
 
-const fetchSingleDestination = (): void => {
+const fetchSingleDestination = async () => {
     loaded.value = false;
-    axios
-        .get(`/api/v1/trip/destinations/${routeSlug.value}`)
-        .then((response: AxiosResponse) => {
-            loaded.value = true;
-            formData.value = response.data.data.destination;
-            if (formData.value.media && formData.value.media.length > 0) {
-                formData.value.image = formData.value.media[0].original_url;
-            }
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            toast.error('Unable to fetch data');
-        });
-};
-const updateDestination = (): void => {
-    const form = new FormData();
-    form.append('_method', 'PUT');
-    form.append('name', formData.value.name);
-    form.append('slug', formData.value.slug);
-    form.append('description', JSON.stringify(formData.value.description));
-    form.append('is_active', formData.value.is_active ? '1' : '0');
-    form.append('parent_id', formData.value.parent_id);
-    if (formData.value.image) {
-        form.append('image', formData.value.image);
+    try {
+        const response = await getDestinationBySlug(routeSlug.value);
+        formData.value = response.data.data.destination;
+        parentSlug.value = response.data.data.destination?.parent_slug;
+        isParentDestination.value = response.data.data.destination.parent_id == null ? true : false;
+        if (response.data.data.destination.image_id) {
+            const imageId = response.data.data.destination.image_id;
+            selectedImage.value = {
+                id: imageId,
+                path: response.data.data.destination.image,
+            };
+            originalImageId.value = imageId;
+        }
+    } catch (error) {
+        toast.error("Unable to fetch data");
+    } finally {
+        loaded.value = true;
     }
-
-    axios({
-        method: 'POST',
-        url: `/api/v1/trip/destinations/${routeSlug.value}`,
-        data: form,
-        headers: { 'Content-Type': 'multipart/form-data' },
-    })
-        .then((response: AxiosResponse) => {
-            toast.success('Destination updated successfully');
-            // router.push({ name: 'destination' });
-        })
-        .catch((error: AxiosError) => {
-            // @ts-expect-error
-            validationErrors.value = error.response.data.errors;
-        });
 };
 
-const fetchPermalink = (): void => {
-    axios
-        .get('/api/v1/get-permalinks')
-        .then((response) => {
-            permalinkData.value = response.data.data;
-        })
-        .catch((error) => {
-            console.log(error.data);
-        });
-};
+const updateDestination = async () => {
+    try {
+        submitting.value = true;
+        const form = new FormData();
+        form.append("_method", "PUT");
+        form.append("name", formData.value.name);
+        form.append("slug", formData.value.slug);
+        form.append("description", JSON.stringify(formData.value.description));
+        form.append("is_active", isDestinationDraft.value ? "0" : "1");
+        form.append("parent_id", formData.value.parent_id?.toString() ?? "");
+        form.append("gallery_id", selectedImage.value?.id ?? "");
 
-/**
- * Destination image handling
- */
-const handleImageUpload = (event: Event) => {
-    const input = event.target as HTMLInputElement;
-    const file = input.files[0];
+        if (
+            originalImageId.value &&
+            originalImageId.value != selectedImage.value?.id
+        ) {
+            form.append("previous_image_id", originalImageId.value ?? "");
+        }
 
-    if (file) {
-        const reader = new FileReader();
-        reader.onloadend = () => {
-            formData.value.image = reader.result as string;
+        const response = await patchDestination(routeSlug.value, form);
+        validationErrors.value = {
+          name: [],
+          is_active: [],
+          description: [],
+          slug: [],
+          images: [],
+          parent_id: [],
         };
-        reader.readAsDataURL(file);
+        toast.success("Updated successfully");
+    } catch (error) {
+        validationErrors.value = error.response?.data?.errors;
+    }finally {
+        submitting.value = false;
     }
 };
 
-const removeImage = (): void => {
-    if (isBase64(formData.value.image)) {
-        formData.value.image = '';
-    } else {
-        axios
-            .delete(`/api/v1/trip/delete-destination-image/${routeSlug.value}`)
-            .then((response: AxiosResponse) => {
-                formData.value.image = '';
-                toast.success('Image deleted successfully');
-            })
-            .catch((error: AxiosError) => {
-                // @ts-expect-error
-                toast.error('Unable to delete image');
+const fetchSeo = async () => {
+    try {
+        const response = await getSeoData();
+        seoData.value = response.data.data;
+    }catch (e) {
+        console.log(e.message)
+    }
+};
+
+const removeImageFromGallery = async (id: number) => {
+    if (originalImageId.value && originalImageId.value == id) {
+        try {
+            const response = await removeDestinationImage({
+                image_id: id,
+                slug: routeSlug.value,
             });
+            originalImageId.value = "";
+            toast.success("Deleted successfully");
+        } catch (error) {
+            toast.error("Unable to delete image");
+        }
     }
-
-    validationErrors.value.image = [];
+    removeSelectedImage();
+    validationErrors.value.images = [];
 };
 
-const isBase64 = (str): boolean => {
-    const dataUriScheme = /^data:\w+\/[\w+\-]+;base64,/;
-    const base64Pattern =
-        /^(?:[A-Za-z0-9+/]{4})*(?:[A-Za-z0-9+/]{2}==|[A-Za-z0-9+/]{3}=)?$/;
-    return dataUriScheme.test(str) && base64Pattern.test(str.split(',')[1]);
+function selectThisImage(image: Image, socialType = null) {
+    seoSocialType.value = socialType;
+    if (seoSocialType.value) {
+        seoSelectedImage.value[seoSocialType.value] = image;
+    } else {
+        selectedImage.value = image;
+    }
+}
+
+/*
+ * callback function from PageSeoSetting component. Returns Tab Key *socialType* (facebook, twitter)
+ * to open the image gallery dialog
+ */
+function toggleSeoImageDialog(socialType: string) {
+    seoImage.value.openDialog(socialType)
+}
+
+const removeSelectedImage = () => {
+    selectedImage.value = null;
 };
+
+const removeSeoSelectedImage = (socialType: string) => {
+    seoSelectedImage.value[socialType] = null;
+};
+
+function toggleSeoModal() {
+    destinationSeo.value = !destinationSeo.value;
+}
+
+function closeSeoModal() {
+    document.body.classList.remove("overflow-hidden");
+    destinationSeo.value = false;
+    seoSocialType = null;
+}
+
+const updateSlug = (slug: string) => {
+    formData.value.slug = generateSlug(slug);
+};
+
 const saveNote = (note) => {
-    formData.value.description = note;
+  formData.value.description = note;
 };
 </script>
 
 <template>
     <Layout>
         <Header />
-        <main class="flex h-full relative">
+        <main class="">
             <AsideMenu />
-
-            <section class="pl-8 flex-1 h-full relative p-8 overflow-hidden">
-                <div class="max-w-[1200px] ml-auto mr-auto">
-                    <div class="text-left shadow-3 bg-white p-8 rounded-2xl">
-                        <form @submit.prevent="updateDestination" v-if="loaded">
-                            <div>
-                                <input
-                                    type="text"
-                                    class="text-4xl text-base-100 font-medium p-1 w-full"
-                                    placeholder="Destination Name"
-                                    contenteditable=""
+            <section class="pl-[282px]">
+                <div class="max-w-[1139px] p-8 bg-white mx-auto">
+                    <div class="">
+                        <form class="" v-if="loaded" @submit.prevent="updateDestination">
+                            <div class="flex justify-between gap-4">
+                                <div class="flex items-center">
+                                  <router-link
+                                    :to="{ name: 'destination-listing' }"
+                                    class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
+                                  >
+                                    <ArrowLeftSvg />
+                                  </router-link>
+                                  <input
                                     v-model="formData.name"
-                                />
-                                <ValidationError
-                                    :errors="validationErrors.name"
-                                />
-                            </div>
-                            <div class="border-b border-base-20 pt-4"></div>
-
-                            <div class="flex gap-8 mt-6">
-                                <div class="space-y-6 flex-1">
-                                    <div
-                                        class="flex flex-col tablet-md:flex-row gap-4 w-full"
+                                    autofocus
+                                    class="text-3xl openInput text-base-100 font-medium p-1 w-full"
+                                    placeholder="Destination Name"
+                                    type="text"
+                                  />
+                                </div>
+                                <div class="flex items-center gap-4">
+                                    <a :href="`${authStore.user.agency_domain}/${seoData.destination}${parentSlug?`/${parentSlug}`:''}/${formData.slug}/`"
+                                        class="inline-block text-base-100 hover:text-primary-100 ml-1.5 cursor-pointer"
+                                        target="_blank"
                                     >
-                                        <div
-                                            class="basis-[165px] inline-flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                for="email_address"
-                                                class="text-sm font-semibold text-base-500"
-                                                >URL</label
-                                            >
-                                            <span
-                                                class="inline-block text-base-50"
-                                            >
-                                                <HelpToolSvg />
-                                            </span>
+                                        <PreviewSvg />
+                                    </a>
+                                    <button @click.prevent="toggleSeoModal" class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm whitespace-nowrap font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]">
+                                        <span><RankSvg /></span>
+                                        SEO
+                                    </button>
+                                </div>
+                            </div>
+                            <ValidationError v-if="validationErrors" :errors="validationErrors.name" />
+                            <div class="border-b border-base-20 my-6"></div>
+                            <div class="flex gap-10">
+                                <div class="space-y-6 flex-1">
+                                    <div class="flex flex-col tablet-md:flex-row gap-4 w-full">
+                                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                            <label class="text-sm font-semibold text-base-100" for="email_address">Slug</label>
                                         </div>
                                         <div class="flex-1">
-                                            <div class="flex items-center">
-                                                <Input
-                                                    type="url"
-                                                    class="text-base-40 flex-1 rounded-tr-[0] rounded-br-[0]"
-                                                    :value="`https://travelsaas.com/${
-                                                        permalinkData.destination ??
-                                                        ''
-                                                    }`"
-                                                    readonly
-                                                />
+                                            <Input :value="formData.slug" @change="updateSlug($event.target.value)" class=" flex-1 " type="text" />
 
-                                                <Input
-                                                    type="text"
-                                                    class="rounded-tl-[0] flex-1 rounded-bl-[0]"
-                                                    v-model="formData.slug"
-                                                />
-                                            </div>
                                             <div>
-                                                <ValidationError
-                                                    :errors="
-                                                        validationErrors.slug
-                                                    "
-                                                />
+                                                <ValidationError v-if="validationErrors" :errors="validationErrors.slug" />
                                             </div>
                                         </div>
                                     </div>
-                                    <div
-                                        class="flex flex-col tablet-md:flex-row gap-4"
-                                        v-if="formData.parent_id"
-                                    >
-                                        <div
-                                            class="basis-[165px] inline-flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                for="email_address"
-                                                class="text-sm font-semibold text-base-500"
-                                            >
+
+                                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                            <label class="text-sm font-semibold text-base-100" for="email_address">
                                                 Select Parent
                                             </label>
-                                            <span
-                                                class="inline-block text-base-50"
-                                            >
-                                                <HelpToolSvg />
-                                            </span>
                                         </div>
-                                        <div
-                                            class="flex items-center gap-1.5 flex-1"
-                                        >
+                                        <div class="flex-1">
                                             <v-select
-                                                class="w-full"
+                                                :disabled="formData.children.length"
                                                 v-model="formData.parent_id"
                                                 :options="parentDestinations"
+                                                class="w-full text-sm"
                                                 clearable
-                                                selectOnTab
-                                                placeholder="Select Parent Destination"
-                                            >
+                                                :placeholder="formData.children.length ? 'Parent Destination' : 'Select Parent Destination'"
+                                                :reduce="parent_destination => parent_destination.id">
+                                                selectOnTab>
+                                                <template v-slot:no-options>
+                                                    <span></span>
+                                                </template>
                                             </v-select>
+                                          <ValidationError :errors="validationErrors.parent_id" />
                                         </div>
                                     </div>
 
-                                    <div
-                                        class="flex flex-col tablet-md:flex-row gap-4"
-                                    >
-                                        <div
-                                            class="basis-[165px] inline-flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                for="email_address"
-                                                class="text-sm font-semibold text-base-500"
-                                            >
-                                                Status
-                                            </label>
-                                            <span
-                                                class="inline-block text-base-50"
-                                            >
-                                                <HelpToolSvg />
-                                            </span>
-                                        </div>
 
-                                        <SwitchToggle
-                                            v-model="formData.is_active"
-                                        />
-
-                                        <ValidationError
-                                            :errors="validationErrors.is_active"
-                                        />
-                                    </div>
                                     <div class="">
-                                        <div
-                                            class="basis-[165px] inline-flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                for="email_address"
-                                                class="text-sm font-semibold text-base-500"
-                                            >
+                                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                                            <label class="text-sm font-semibold text-base-100" for="email_address">
                                                 Description
                                             </label>
-                                            <span
-                                                class="inline-block text-base-50"
-                                            >
-                                                <HelpToolSvg />
-                                            </span>
                                         </div>
-                                        <div
-                                            class="border-t border-base-20 mt-4 pt-6"
-                                        >
-                                            <!--                                            <Editor class="" />-->
-                                            <Editor
-                                                :note="formData.description"
-                                                @save-note="saveNote"
-                                            />
-                                            <!--                                             // TODO: to be updated-->
-                                        </div>
+                                      <div class="border-t border-base-20 mt-4 pt-6 min-h-[220]">
+                                        <Editor
+                                          :note="formData.description"
+                                          @save-note="saveNote"
+                                        />
+                                      </div>
+                                    </div>
+
+                                    <div class="border-b border-base-20"></div>
+
+                                    <div class="pt-2">
+                                        <Button class="flex" type="submit" @click="isDestinationDraft = false">
+                                            <spinner-svg1 class="mr-1 mt-0.5" v-if="submitting"/>Update
+                                        </Button>
                                     </div>
                                 </div>
-                                <div class="max-w-[352px]">
-                                    <!-- field  -->
+                                <div class="max-w-[352px] w-full">
                                     <div class="">
-                                        <div
-                                            class="basis-[165px] inline-flex items-center gap-1.5"
-                                        >
-                                            <label
-                                                for="email_address"
-                                                class="text-sm font-semibold text-base-500"
-                                            >
-                                                Featured Image</label
-                                            >
-                                            <span
-                                                class="inline-block text-base-50"
-                                            >
-                                                <HelpToolSvg />
-                                            </span>
+                                        <div class="inline-flex items-center gap-1.5">
+                                            <label for="email_address" class="text-sm font-semibold text-base-100">Featured Image</label>
                                         </div>
-                                        <div class="mt-4">
-                                            <input
-                                                class="hidden"
-                                                type="file"
-                                                name="gallery-upload"
-                                                ref="imageElement"
-                                                id="gallery-upload"
-                                                accept="image/*"
-                                                @change="handleImageUpload"
-                                            />
-                                            <label for="gallery-upload">
-                                                <div
-                                                    class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
-                                                >
-                                                    <span
-                                                        class="inline-block text-center text-primary-100"
-                                                    >
-                                                        <UploadSvg />
-                                                    </span>
-                                                    <p class="text-sm mt-3">
-                                                        <span
-                                                            class="font-semibold text-primary-100"
-                                                            >Click to
-                                                            upload</span
-                                                        >
-                                                        or drag and drop
-                                                    </p>
-                                                    <p class="text-xs mt-1">
-                                                        PNG, JPG, Max upload
-                                                        size 2MB.
-                                                    </p>
-                                                </div>
-                                            </label>
-                                        </div>
-                                        <div
-                                            class="grid tablet-md:grid-cols-4 mt-4 gap-2"
-                                        >
-                                            <div
-                                                v-if="formData.image"
-                                                class="w-[82px] h-[82px] mx-auto relative w-full"
-                                            >
-                                                <img
-                                                    class="rounded-full w-full h-full object-cover"
-                                                    :src="formData.image"
-                                                />
-                                                <button
-                                                    type="button"
-                                                    @click="removeImage"
-                                                    class="bg-white absolute top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
-                                                >
-                                                    <DeleteSvg />
-                                                </button>
+                                        <div class="mt-1" v-if="!selectedImage">
+                                            <div class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
+                                                 @click="$refs.featuredImage.openDialog()">
+                                                <span class="inline-block text-center text-primary-100">
+                                                    <UploadSvg />
+                                                </span>
+                                                <p class="text-sm">
+                                                    <span class="font-semibold text-primary-100">Open Image Gallery</span>
+                                                </p>
                                             </div>
-                                            <ValidationError
-                                                :errors="validationErrors.image"
-                                            />
+                                        </div>
+
+                                        <div class="mt-2">
+                                            <div v-if="selectedImage" class="group mx-auto relative h-[198px] rounded-md overflow-hidden">
+                                                <img :src="selectedImage.path" class="rounded-lg w-full h-full object-cover" />
+                                            </div>
+                                            <div class="mt-4 flex items-center justify-center gap-4" v-if="selectedImage">
+                                                <Button @click="$refs.featuredImage.openDialog()">
+                                                    Replace
+                                                </Button>
+
+                                                <Button :danger="true" @click="removeImageFromGallery(selectedImage.id)">
+                                                    Delete
+                                                </Button>
+                                            </div>
                                         </div>
                                     </div>
                                 </div>
                             </div>
-
-                            <div class="border-b border-base-20 my-8"></div>
-
-                            <Button type="submit" classes="py-[7px] px-6 ">
-                                Update Destination
-                            </Button>
                         </form>
                     </div>
+
+
+                    <PageSeoSetting
+                        v-if="destinationSeo"
+                        :description="formData.description"
+                        :page-id="formData.id"
+                        :agency-id="accountStore.companyProfile.id"
+                        :seoSelectedImage="seoSelectedImage"
+                        :slug="formData.slug"
+                        :title="formData.name"
+                        :url="`${authStore.user.agency_domain}/${seoData.destination ?? ''}/${parentSlug ? `${parentSlug}/` : ''}${formData.slug}/`"
+                        page-type="destination"
+                        style="z-index: 9999"
+                        @closeModal="closeSeoModal"
+                        @openSeoGallery="toggleSeoImageDialog"
+                        @selectSeoImage="selectThisImage"
+                    />
                 </div>
             </section>
         </main>
+
+        <select-file ref="featuredImage" title="Featured Image" @file-selected="selectThisImage"/>
+        <select-file ref="seoImage" title="Featured Image" @file-selected="selectThisImage"/>
     </Layout>
 </template>
+<style scoped>
+.pulse-primary {
+    -webkit-animation: pulse-shadow-primary 1.5s infinite;
+}
+
+@keyframes pulse-shadow-primary {
+    0% {
+        -moz-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+    }
+
+    70% {
+        -moz-transform: scale(1);
+        -ms-transform: scale(1);
+        -webkit-transform: scale(1);
+        transform: scale(1);
+        box-shadow: 0 0 0 20px #f3fafa;
+    }
+
+    100% {
+        -moz-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+        box-shadow: 0 0 0 0 #e9f5f5;
+    }
+}
+
+.pulse-alert {
+    -webkit-animation: pulse-shadow-alert 1.5s infinite;
+}
+
+@keyframes pulse-shadow-alert {
+    0% {
+        -moz-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+    }
+
+    70% {
+        -moz-transform: scale(1);
+        -ms-transform: scale(1);
+        -webkit-transform: scale(1);
+        transform: scale(1);
+        box-shadow: 0 0 0 20px #fef2f2;
+    }
+
+    100% {
+        -moz-transform: scale(0.9);
+        -ms-transform: scale(0.9);
+        -webkit-transform: scale(0.9);
+        transform: scale(0.9);
+        box-shadow: 0 0 0 0 #fee2e2;
+    }
+}
+</style>

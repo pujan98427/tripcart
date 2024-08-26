@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Database\Eloquent\Relations\HasMany;
 
 class TripDate extends Model
 {
@@ -13,12 +14,11 @@ class TripDate extends Model
 
     protected $fillable = [
         'trip_id',
+        'slug',
         'starting_at',
         'total_pax',
         'cutoff_time',
-        'cutoff-type',
-        'selling_price',
-        'selling_type',
+        'cutoff_type',
         'repeat_enabled',
         'repeats',
         'extras',
@@ -29,4 +29,9 @@ class TripDate extends Model
         'starting_at' => 'datetime',
         'repeat_ends_at' => 'datetime'
     ];
+
+    public function prices(): HasMany
+    {
+        return $this->hasMany(TripDatePrice::class);
+    }
 }

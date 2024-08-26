@@ -1,0 +1,66 @@
+<script setup lang="ts">
+import EditorjsRender from '@/editorjs/EditorjsRender.vue';
+import EditorJS from '@editorjs/editorjs';
+import List from '@editorjs/list';
+import { ref } from 'vue';
+
+interface PropsInterface {
+    note?: object;
+    placeholder: string;
+}
+
+const props = withDefaults(defineProps<PropsInterface>(), {
+    placeholder: 'Type text or paste a link',
+});
+
+const notes = ref(props.note);
+const editorId = props?.note?.time
+    ? props.note.time
+    : Math.floor(Math.random() * 10000);
+
+const editor = new EditorJS({
+    holder: 'editorjs' + editorId,
+    placeholder: props.placeholder,
+    config: {
+        minHeight: 100,
+    },
+    tools: {
+        unorderedList: {
+            class: List,
+            inlineToolbar: true,
+        },
+        paragraph: false,
+    },
+    defaultBlock: 'unorderedList',
+    onChange: () => {
+        autoSave();
+    },
+    data: notes.value,
+});
+
+const emit = defineEmits<{
+    (event: 'saveNote', value: object): object;
+}>();
+
+function autoSave(): void {
+    editor.save().then((savedData) => {
+        notes.value = savedData;
+        emit('saveNote', notes.value);
+    });
+}
+</script>
+
+<template>
+    <div v-if="editorId" class="editorx_body">
+        <div :id="'editorjs' + editorId" class />
+    </div>
+    <editorjs-render v-if="notes" :blocks="notes.blocks" />
+</template>
+<style scoped>
+.editorjs {
+    width: 60%;
+    margin-left: 20%;
+    border: 2px solid #f1f3f5;
+    box-sizing: border-box;
+}
+</style>

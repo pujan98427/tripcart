@@ -2,6 +2,7 @@
 
 namespace App\Http\Resources\Trip;
 
+use App\Services\GalleryService;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
 
@@ -15,22 +16,62 @@ class TripSingleResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
+            'id' => $this->id,
             'name' => $this->name,
             'slug' => $this->slug,
             'duration_value_day' => $this->duration_value_day,
             'duration_type' => $this->duration_type,
-            'age_range' => $this->age_range ?? [0, 0],
-            'destinations' => [],
+            'age_range' => $this->age_range ?? [10, 70],
+            'difficulty_level' => [
+                'id' => $this->difficulty_level_id,
+                'slug' => $this->difficultyLevel?->slug,
+                'label' => $this->difficultyLevel?->title
+            ],
+            'destinations' => $this->destinations ? $this->destinations->pluck('name')->toArray() : [],
             'activities' => $this->activities->map(function ($activity) {
                 return [
                     'id' => $activity->id,
                     'label' => $activity->name,
                 ];
             }),
-            'video_url' => $this->video_url,
-            'description' => $this->description,
-            'itinerary_title' => $this->itinerary_title,
+            'video_url' => $this->video_url ?? null,
+            'description' => $this->description ? json_decode(
+                $this->description,
+                false,
+                512,
+                JSON_THROW_ON_ERROR
+            ) : null,
+            'itinerary_title' => $this->itinerary_title ?? 'Itinerary',
             'is_active' => $this->is_active,
+            'is_published' => $this->is_published,
+            'other_info' => $this->other_info ? json_decode($this->other_info, false, 512, JSON_THROW_ON_ERROR) : null,
+            'selectedImages' => $this->galleries ? $this->galleries()->get()->map(
+                (function ($image) {
+                    return [
+                        'id' => $image->id,
+                        'path' => GalleryService::getFullImagePath($image->image),
+                        'thumbnail' => $image->thumbnail ? asset($image->thumbnail) : GalleryService::getFullImagePath($image->image),
+                    ];
+                })
+            ) : null,
+            'bufferTime' => $this->bufferTimeGenerator()
+        ];
+    }
+
+    private function bufferTimeGenerator(): array
+    {
+        $bufferTimeDecoded = json_decode($this->buffer_time);
+
+        if (!$bufferTimeDecoded) {
+            return [
+                'time' => null,
+                'duration' => 'day'
+            ];
+        }
+
+        return [
+            'time' => property_exists($bufferTimeDecoded, 'time',) ? $bufferTimeDecoded->time : null,
+            'duration' => property_exists($bufferTimeDecoded, 'duration') ? $bufferTimeDecoded->duration : 'day',
         ];
     }
 }
