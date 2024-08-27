@@ -83,7 +83,7 @@ watch(props, () => {
                     <!-- alignment default class text-left for left align, center align:text-center mx-auto, ml-auto text-right -->
                     <div class="relative max-w-[874px] cta-alignment" style="">
                         <h2
-                            class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] text-[rgb(var(--white-color))] cta-title"
+                            class="text-[clamp(28px,5vw,_var(--titleFontSize))]/[1.3] !text-[rgb(var(--white-color))] cta-title"
                             v-if="
                                 props.layout_settings &&
                                 props.layout_settings[2] &&
