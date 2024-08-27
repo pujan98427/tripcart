@@ -60,7 +60,7 @@ const updateDomain = async (): void => {
     try {
         const response = await updateDomainData(agencyData.value);
         is_saved.value = !is_saved.value;
-        toast.success("Updated successfully");
+        toast.success(response.data.message);
     } catch (error) {
         if (error.response?.data?.message) {
             toast.error(error.response.data.message);
@@ -160,7 +160,7 @@ async function SaveCustomDomain() {
                                         placeholder="subdomain"
                                         class="w-full"
                                         v-model="agencyData.subdomain"
-                                        :disabled="agencyData.has_sub_domain"
+                                        :disabled="!toggleSubDomainAction"
                                     />
 
                                     <a
@@ -250,19 +250,12 @@ async function SaveCustomDomain() {
                                 <div class="flex-1">
                                     <Input
                                         type="text"
-                                        placeholder="Custom domain..."
+                                        placeholder="https://example.com"
                                         class="w-full"
                                         v-model="agencyData.custom_domain"
-                                        :disabled="
-                                            agencyData.check_custom_domain
-                                        "
+                                        :disabled="!toggleCustomDomainAction"
                                     />
                                 </div>
-
-                                <!-- <transition name="slide" >
-
-                                    <Button   @click="updateDomain" class="px-6 py-1.5"> {{ agencyData.has_custom_domain ? 'Edit' : 'Save' }} </Button>
-                                </transition> -->
                                 <transition
                                     enter-active-class="transition ease-out duration-100"
                                     enter-from-class="transform opacity-0 scale-95"
