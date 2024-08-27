@@ -47,7 +47,7 @@ class PostController extends Controller
             if ($request->filled('gallery_id')) {
                 GalleryService::storeGalleryAssociations($request->gallery_id, $post->id, Post::class);
             }
-            Cache::forget("posts_list_" . $agency->id);
+            Cache::forget("posts_list_" . authUserDomainKey());
 
             DB::commit();
             return ApiResponse::success([
@@ -115,7 +115,7 @@ class PostController extends Controller
         if ($galleryableId = Post::whereSlug($request->slug)->where('agency_id', $agency->id)->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, Post::class);
         }
-        Cache::forget("posts_list_" . $agency->id);
+        Cache::forget("posts_list_" . authUserDomainKey());
 
         ApiResponse::noContent();
     }
@@ -124,7 +124,7 @@ class PostController extends Controller
     {
         $agency = userAgency();
         Post::where('agency_id', $agency->id)->whereIn('slug', $request->post_slugs)->delete();
-        Cache::forget("posts_list_" . $agency->id);
+        Cache::forget("posts_list_" . authUserDomainKey());
         foreach ($request->post_slugs as $post_slug) {
             Cache::forget($post_slug);
         }

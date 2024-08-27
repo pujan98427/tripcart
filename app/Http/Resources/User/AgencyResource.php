@@ -4,6 +4,7 @@ namespace App\Http\Resources\User;
 
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Hash;
 
 class AgencyResource extends JsonResource
 {
@@ -36,7 +37,8 @@ class AgencyResource extends JsonResource
             "cloudflare_nameserver_1" => $this->cloudflare_nameserver_1,
             "cloudflare_nameserver_2" => $this->cloudflare_nameserver_2,
             "website_info" => $this->website_info ? json_decode($this->website_info, true) : null,
-            "site_password" => $this->site_password
+            "site_password" => $this->site_password,
+            "session_id" => Hash::make($this->site_password),
         ];
     }
 }

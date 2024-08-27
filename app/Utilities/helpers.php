@@ -266,7 +266,7 @@ if (!function_exists('clientDomainKey')) {
 if (!function_exists('authUserDomainKey')) {
     function authUserDomainKey()
     {
-        if (auth()->check() && !isDevEnv() && $user = auth()->user()) {
+        if (auth()->check() && $user = auth()->user()) {
             if (Cache::has("domain_key_" . $user->id)) {
                 return Cache::get("domain_key_" . $user->id);
             }

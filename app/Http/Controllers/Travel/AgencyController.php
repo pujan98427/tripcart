@@ -282,7 +282,7 @@ class AgencyController extends Controller
              * Throttle the request only if successful
              */
             RateLimiter::hit(throttleKey('domain-update'), 60);
-            return ApiResponse::created('Updated successfully');
+            return ApiResponse::created('Domain updated successfully');
         } catch (\Exception $e) {
             return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
         }

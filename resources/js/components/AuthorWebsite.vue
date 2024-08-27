@@ -1,6 +1,6 @@
 <script setup lang="ts">
 import DropdownCard from "./DropdownCard.vue";
-import { ref } from "vue";
+import { getCurrentInstance, ref } from "vue";
 import ChevronDownSvg from "@/svgs/ChevronDownSvg.vue";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import LockSvg from "@/svgs/LockSvg.vue";
@@ -101,7 +101,11 @@ function copyToClipboard() {
             >
                 <div class="m-2">
                     <a
-                        :href="authStore.user?.agency_domain"
+                        :href="
+                            authStore.user?.agency_domain +
+                            '?sessionId=' +
+                            authStore.user?.agency?.session_id
+                        "
                         target="_blank"
                         class="px-3 cursor-pointer w-full text-left py-2.5 rounded-md flex items-center text-primary-100 gap-2 font-semibold text-sm bg-primary-10 text-base-50 hover:bg-primary-100 hover:text-white"
                     >

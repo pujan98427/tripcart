@@ -42,7 +42,7 @@ class PostCategoryController extends Controller
         if ($request->filled('gallery_id')) {
             GalleryService::storeGalleryAssociations($request->gallery_id, $postCategory->id, PostCategory::class);
         }
-        Cache::forget("post_category_list_" . $agency->id);
+        Cache::forget("post_category_list_" . authUserDomainKey());
         return ApiResponse::success([
             'label' => $postCategory->name,
             'id' => $postCategory->id,
