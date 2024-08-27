@@ -225,7 +225,7 @@ class AuthController extends Controller
         } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();
             Log::error($exception->getMessage());
-            return ApiResponse::error([], $exception->getMessage(), 500);
+            return ApiResponse::error([], "Error while deleting your account.", 500);
         }
     }
 
