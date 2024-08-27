@@ -32,6 +32,7 @@ export type Profile = {
     timezone: Timezone | null;
     permissions?: object | null;
     is_default_password: boolean | null;
+    session_id: string | null;
 };
 
 export type PublicProfile = {

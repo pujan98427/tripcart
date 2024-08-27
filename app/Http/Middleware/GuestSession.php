@@ -4,6 +4,7 @@ namespace App\Http\Middleware;
 
 use Closure;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Hash;
 use Symfony\Component\HttpFoundation\Response;
 
 class GuestSession
@@ -15,6 +16,17 @@ class GuestSession
      */
     public function handle(Request $request, Closure $next): Response
     {
+        /**
+         * sessionId is the hash of the site_password
+         * Set session id if request has a session ID and it matches the site password
+         */
+        if ($request->has('sessionId')) {
+            if (Hash::check(agency()->site_password, $request->get('sessionId'))) {
+                session(['guest_session_id' => \Illuminate\Support\Str::uuid()->toString()]);
+                return redirect('/');
+            }
+        }
+
         /**
          * Extract the host from the URL
          */
