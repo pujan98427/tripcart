@@ -35,11 +35,11 @@ export async function deleteAgencyProfile(formData) {
 export async function getAgencyUsers(payload: ListRequestPayload) {
     return await Api().get(
         "/auth/list-users?page=" +
-            payload.page +
-            "&filter=" +
-            payload.filter +
-            "&perPage=" +
-            payload.perPage,
+        payload.page +
+        "&filter=" +
+        payload.filter +
+        "&perPage=" +
+        payload.perPage,
     );
 }
 export async function addAgencyUsers(formData) {
@@ -80,6 +80,6 @@ export async function storeAgencyAddress(formData) {
     return await Api().post("/travel/agency-address", formData);
 }
 
-export async function getCurrentCountry() {
-    return await Api().get("/auth/current-country");
+export async function getCurrentCountry(ip) {
+    return await Api().get("/auth/current-country?ip=" + ip);
 }

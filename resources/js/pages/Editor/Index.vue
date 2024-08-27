@@ -876,7 +876,7 @@ const scrollAside = () => {
                             styles.typographySetting.heading_font.font_family
                                 .value
                         }}; h1,h2,h3,h4,h5,h6{ font-family:
-                        var(--tripCart-heading-fontFamily); } } .base-font-size{
+                        var(--tripCart-heading-fontFamily); color: rgb({{ styles.colorSettings.heading.color }}); } } .base-font-size{
                         font-size: var(--text-base); }
 
                         <!-- add unit of sizes here not in watch() in all -->

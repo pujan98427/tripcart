@@ -8,6 +8,7 @@ import "vue-select/dist/vue-select.css";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
+import axios from "axios";
 
 const store = useAccountStore();
 const authStore = useAuthStore();
@@ -49,6 +50,13 @@ const userTimezoneFormatted = () => {
     const utcOffset = `UTC${sign}${String(offsetHours).padStart(2, "0")}:${String(offsetMinutes).padStart(2, "0")}`;
     return utcOffset;
 };
+const setUserCountry = async (data) => {
+    const result = await store.dispatchGetCurrentCountry(data.ip);
+    if (result.data.data.country) {
+        formData.value.country = result.data.data.country.id;
+        getCountryCode(null, result.data.data.country.phone_code);
+    }
+};
 
 onMounted(async () => {
     await store.dispatchGetCountries();
@@ -63,9 +71,17 @@ onMounted(async () => {
      * Set Current country of user
      * Set phone code of user
      */
-    const result = await store.dispatchGetCurrentCountry();
-    formData.value.country = result.data.data.country.id;
-    getCountryCode(null, result.data.data.country.phone_code);
+    // fetch("https://api.ipify.org?format=json")
+    //     .then((response) => response.json())
+    //     .then(async (data) => {
+    //         if (data) {
+    const data = { ip: null };
+    setUserCountry(data);
+    //     }
+    // })
+    // .catch((error) => {
+    //     console.error("Error fetching IP address:", error);
+    // });
 
     /**
      * Set current timezone of user
@@ -183,7 +199,7 @@ async function getCountryCode(e = null, value = null) {
                         />
                     </div>
                 </div>
-           
+
                 <div class="flex-1">
                     <label class="text-base-100 text-sm font-medium"
                         >State/Province
@@ -258,11 +274,11 @@ async function getCountryCode(e = null, value = null) {
 }
 .phone-number::-webkit-outer-spin-button,
 .phone-number::-webkit-inner-spin-button {
-  -webkit-appearance: none;
-  margin: 0;
+    -webkit-appearance: none;
+    margin: 0;
 }
 
-.phone-number[type=number] {
-  -moz-appearance: textfield;
+.phone-number[type="number"] {
+    -moz-appearance: textfield;
 }
 </style>

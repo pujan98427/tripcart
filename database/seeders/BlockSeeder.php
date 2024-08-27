@@ -386,7 +386,7 @@ class BlockSeeder extends Seeder
                         "text" => "Banner Type",
                         "name"=>"banner_type",
                         "options" => [
-                            "image" => ["text" => "Image", "value" => null,"opacity"=>'0.8',"allow_opacity"=>true,"show_tooltip"=>true, "tooltip"=>"Recommended image size: 1920px x 986px"],
+                            "image" => ["text" => "Image", "value" => null,"opacity"=>'64',"allow_opacity"=>true,"show_tooltip"=>true, "tooltip"=>"Recommended image size: 1920px x 986px"],
                             "video" => ["text" => "Video", "value" => null]
                         ],
                         "value"=>'image',       //url or image based on condition above
@@ -881,7 +881,7 @@ class BlockSeeder extends Seeder
                             "text" => "Banner Image",
                             "name"=>"banner_image",
                             "options" => [
-                                "image" => ["text" => "Image", "value" => null, "opacity"=>'0.8',"allow_opacity"=>true,"show_tooltip"=>true, "tooltip"=>"Recommended image size:  1400px x 562px"],
+                                "image" => ["text" => "Image", "value" => null, "opacity"=>'64',"allow_opacity"=>true,"show_tooltip"=>true, "tooltip"=>"Recommended image size:  1400px x 562px"],
                             ],
                             "value"=>'image',
                             "classes"=>'border-b my-4',

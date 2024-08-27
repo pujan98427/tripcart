@@ -208,7 +208,7 @@ const changeeGlobalSettingTab = (tab) => {
         </template> -->
         <template v-else-if="currentSetting === 'ScrollToTopSetting'">
             <li
-                class="flex justify-between items-center cursor-pointer py-3 px-6 bg-base-10 border-b border-base-30 cursor-pointer"
+                class="flex justify-between items-center cursor-pointer py-3.5 px-6 bg-base-10 border-b border-base-30 cursor-pointer"
                 @click="showSingleSetting"
             >
                 <span class="inline-block rotate-180">
