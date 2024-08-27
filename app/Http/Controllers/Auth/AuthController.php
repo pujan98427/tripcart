@@ -34,8 +34,10 @@ use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Support\Facades\Password;
 use App\Http\Controllers\Controller;
+use App\Models\BlogPage;
 use App\Models\Country;
 use App\Models\GatewayMethodConset;
+use App\Models\Post;
 use App\Models\SequenceEntry;
 use App\Notifications\PasswordResetRequestNotification;
 use Illuminate\Support\Facades\Http;
@@ -185,6 +187,12 @@ class AuthController extends Controller
                  */
                 GatewayMethodConset::where('agency_id', $agency->id)->delete();
 
+                /**
+                 * Delete posts
+                 */
+                Post::where('agency_id', $agency->id)->delete();
+                BlogPage::where('agency_id', $agency->id)->delete();
+
                 /*
                  * Delete user
                  * Delete oAuth provider
@@ -217,7 +225,7 @@ class AuthController extends Controller
         } catch (ModelNotFoundException | \Exception $exception) {
             DB::rollBack();
             Log::error($exception->getMessage());
-            return ApiResponse::error([], "Error while deleting your account.", 500);
+            return ApiResponse::error([], $exception->getMessage(), 500);
         }
     }
 
@@ -619,13 +627,34 @@ class AuthController extends Controller
         }
     }
 
-    public function getCurrentCountry()
+    public function getCurrentCountry(Request $request)
     {
+        /**
+         * Get ip from request parameter
+         */
+        $ip = $request->ip ?? null;
         $country = null;
-        $response = Http::get('https://api.country.is')->json();
-        if ($response) {
-            $country = Country::where('iso2', $response['country'])->first();
+
+        /**
+         * Get ip from client request if not available
+         */
+        if ($ip == 'null' or !$ip) {
+            $ip = $request->getClientIp();
         }
+
+        /**
+         * Get country from ip
+         * If ip is localhost then set country to Nepal
+         */
+        if ($ip == '127.0.0.1') {
+            $country = Country::where('iso2', 'np')->first();
+        } else {
+            $response = Http::get('https://api.country.is/' . $ip)->json();
+            if ($response and isset($response['country'])) {
+                $country = Country::where('iso2', $response['country'])->first();
+            }
+        }
+
         return ApiResponse::success(compact('country'), 'Country fetched successfully', 200);
     }
 

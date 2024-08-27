@@ -62,8 +62,7 @@ const logoutUser = async () => {
 <template>
     <div class="relative">
         <button
-         
-            class="block w-10 h-10 rounded-full  cursor-pointer overflow-hidden border-2 border-white"
+            class="block w-10 h-10 rounded-full cursor-pointer overflow-hidden border-2 border-white"
             :aria-expanded="expandDropdown"
             :aria-controls="cardId"
             @click.prevent="showDropdown"
@@ -95,7 +94,10 @@ const logoutUser = async () => {
                 @outside="outsideClicked"
             >
                 <div class="mx-2.5">
-                    <router-link :to="{name:'change-password'}" class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-50 hover:bg-primary-100 hover:text-white">
+                    <router-link
+                        :to="{ name: 'personal-info' }"
+                        class="px-3 cursor-pointer w-full text-left py-2 rounded-md flex items-center font-semibold text-sm text-base-50 hover:bg-primary-100 hover:text-white"
+                    >
                         <span class="inline-block mr-3.5">
                             <UserCircleSvg />
                         </span>

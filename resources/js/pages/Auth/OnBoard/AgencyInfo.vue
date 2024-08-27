@@ -15,6 +15,7 @@ import { useAccountStore } from "@/store/account.store.ts";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { useEventBus } from "@/eventBus";
 import { storeUserAgency } from "@/services/account";
+import axios from "axios";
 const { emitEvent } = useEventBus();
 interface AgencyInterface {
     agency_id: number | null;
@@ -121,9 +122,7 @@ onMounted(async () => {
     // redirect if agency is configured
     if (store.companyProfile.id) {
         emitEvent("enableLink");
-        // await router.push({ name: "website-info" });
     }
-    await store.dispatchGetCurrentCountry();
 });
 </script>
 
