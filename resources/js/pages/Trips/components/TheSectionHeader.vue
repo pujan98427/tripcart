@@ -164,7 +164,7 @@ function toggleContentEditable() {
     >
         <div class="flex items-center text-base-100">
             <a
-                class="hover:text-primary-100"
+                class="hover:text-primary-100 cursor-pointer"
                 @click="back"
             >
                 <ArrowLeftSvg />
