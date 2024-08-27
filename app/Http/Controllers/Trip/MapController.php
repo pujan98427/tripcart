@@ -44,7 +44,7 @@ class MapController extends Controller
         $trip = Trip::with(['map'])->where('agency_id', userAgency('id'))->whereSlug($tripSlug)->first();
 
         return ApiResponse::success([
-            'map' => new TripMapSingleResource($trip->map)
+            'map' => $trip->map ? new TripMapSingleResource($trip->map) : null
         ], 'Fetched successfully');
     }
 
