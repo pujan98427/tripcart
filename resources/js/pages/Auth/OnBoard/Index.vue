@@ -111,7 +111,7 @@ onUnmounted(() => {
                             Business Address
                         </span>
                         <span class="text-base-90">
-                            Start collaborating with your team
+                            Add your business details
                         </span>
                     </span>
                 </component>
