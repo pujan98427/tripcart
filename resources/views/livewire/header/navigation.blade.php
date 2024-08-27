@@ -5,6 +5,7 @@
     .desktop-menu > li.has-children:hover > .sub-menu {
         top: 100%;
     }
+
     .desktop-menu ul li.has-children:hover .sub-menu,
     .desktop-menu ul ul li.has-children:hover .sub-menu {
         top: 0;
@@ -94,11 +95,11 @@
     @if ($sticky_menu)
         <div class="hidden lg:block">
             <ul
-                class="lg:flex desktop-menu header_default font-medium lg:gap-x-8 "
+                class="lg:flex desktop-menu sticky-menu header_default font-medium lg:gap-x-8 "
             >
                 @foreach ($navigations as $navigation)
                     <li
-                        class="relative group  {{ count($navigation["links"]) ? "has-children" : "" }}"
+                        class="relative group py-1 {{ count($navigation["links"]) ? "has-children" : "" }}"
                     >
                         @if (count($navigation["links"]) < 1)
                             <a
