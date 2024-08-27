@@ -22,7 +22,7 @@
     <meta property="twitter:url" content="https://app.tripcart.com/" />
     <meta property="twitter:title" content="Tripcart: Travel & Tour Booking Platform" />
     <meta property="twitter:description" content="Tripcart is the best travel booking platform used by many travel agencies and tour operators. Amazing features and SEO-friendly." />
-    <meta property="twitter:image" content="{{ asset('images/imageLoading.webp') }}" />
+    <meta property="twitter:image" content="{{ asset('images/tripcart_meta.png') }}" />
     <!-- Favicon and Apple Touch Icon -->
     <link rel="shortcut icon" href="{{ asset('images/favicon.ico') }}" type="image/x-icon"/>
     <link rel="icon" href="{{ asset('images/favicon.ico') }}" type="image/x-icon"/>
