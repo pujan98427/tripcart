@@ -44,7 +44,7 @@ class PostController extends Controller
             ->where('agency_id', $agency->id)
             ->wherePublished(true)
             ->latest()
-            ->paginate(config('travel-sass.search_per_page'));;
+            ->paginate(config('travel-sass.search_per_page'));
         $posts = collect($paginated_posts->items())->map(function ($post) use ($agency) {
             $description = json_decode($post->description, true);
             $post->blocks = is_array($description) ? $description["blocks"] : [];

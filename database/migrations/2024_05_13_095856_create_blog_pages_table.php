@@ -16,7 +16,7 @@ return new class extends Migration
             $table->string("title");
             $table->string("slug")->nullable();
             $table->longText("description")->nullable();
-            $table->foreignId("parent_id")->nullable()->constrained("blog_pages")->cascadeOnDelete();
+            $table->foreignId("parent_id")->nullable()->constrained("blog_pages")->nullOnDelete();
             $table->foreignId("user_id")->constrained("users")->cascadeOnDelete();
             $table->boolean("status")->default(true);
             $table->boolean("published")->default(false);

@@ -30,7 +30,7 @@ class ActivityController extends Controller
             ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
             ['url' => '#', 'label' => 'Activities'],
         ];
-        $activity_cache_name = "activities_list_" . slug(agency('title'));
+        $activity_cache_name = "activities_list_" . clientDomainKey();
         if (Cache::get($activity_cache_name)) {
             $activities = Cache::get($activity_cache_name);
             return view(

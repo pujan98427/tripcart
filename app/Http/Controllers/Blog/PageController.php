@@ -109,7 +109,7 @@ class PageController extends Controller
         if ($galleryableId = BlogPage::whereSlug($request->slug)->where('agency_id', $agency->id)->first()->id) {
             GalleryService::removeGalleryAssociations($request->image_id, $galleryableId, BlogPage::class);
         }
-        Cache::forget("pages_list_" . $agency->id);
+        Cache::forget("pages_list_" . authUserDomainKey());
 
         ApiResponse::noContent();
     }
@@ -118,7 +118,7 @@ class PageController extends Controller
     {
         $agency = userAgency();
         BlogPage::whereIn('slug', $request->blog_page_slugs)->where('agency_id', $agency->id)->delete();
-        Cache::forget("blog_pages_list_" . $agency->id);
+        Cache::forget("pages_list_" . authUserDomainKey());
         foreach ($request->blog_page_slugs as $page_slug) {
             Cache::forget($page_slug);
         }
