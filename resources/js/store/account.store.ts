@@ -124,8 +124,8 @@ export const useAccountStore = defineStore("account", {
         async dispatchSaveAgency(formData) {
             return await storeUserAgency(formData);
         },
-        async dispatchGetCurrentCountry() {
-            return await getCurrentCountry();
+        async dispatchGetCurrentCountry(ip = null) {
+            return await getCurrentCountry(ip);
         },
     },
 });

@@ -619,13 +619,34 @@ class AuthController extends Controller
         }
     }
 
-    public function getCurrentCountry()
+    public function getCurrentCountry(Request $request)
     {
+        /**
+         * Get ip from request parameter
+         */
+        $ip = $request->ip ?? null;
         $country = null;
-        $response = Http::get('https://api.country.is')->json();
-        if ($response) {
-            $country = Country::where('iso2', $response['country'])->first();
+
+        /**
+         * Get ip from client request if not available
+         */
+        if ($ip == 'null' or !$ip) {
+            $ip = $request->getClientIp();
         }
+
+        /**
+         * Get country from ip
+         * If ip is localhost then set country to Nepal
+         */
+        if ($ip == '127.0.0.1') {
+            $country = Country::where('iso2', 'np')->first();
+        } else {
+            $response = Http::get('https://api.country.is/' . $ip)->json();
+            if ($response and isset($response['country'])) {
+                $country = Country::where('iso2', $response['country'])->first();
+            }
+        }
+
         return ApiResponse::success(compact('country'), 'Country fetched successfully', 200);
     }
 
