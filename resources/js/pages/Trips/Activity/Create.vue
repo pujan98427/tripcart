@@ -220,7 +220,6 @@ const removeSelectedImageActivity = (id): void => {
 
 function selectThisImage(image, socialType = null) {
     seoSocialType.value = socialType;
-
     if (socialType) {
         seoSelectedImage.value[socialType] = image;
     } else {
@@ -433,12 +432,13 @@ const saveNote = (note) => {
                     page-type="activity"
                     style="z-index: 9999"
                     @closeModal="closeSeoModal"
-                    @openSeoGallery="(socialType) => $refs.featuredImage.openDialog(socialType)"
+                    @openSeoGallery="(socialType) => $refs.socialImage.openDialog(socialType)"
                     @selectSeoImage="selectThisImage"
                 />
             </section>
         </main>
 
+        <select-file ref="socialImage" title="Social Image" @file-selected="selectThisImage"/>
         <select-file ref="featuredImage" title="Featured Image" @file-selected="selectThisImage"/>
     </Layout>
 </template>

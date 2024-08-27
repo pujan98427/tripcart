@@ -638,8 +638,10 @@ function showMoreDestinations(index) {
                         <div
                             class="flex items-center flex-wrap justify-between gap-4"
                         >
+                        
                             <span
                                 class="inline-flex items-start flex-wrap gap-2 flex-1"
+                                v-if="trip.default_price !== null"
                             >
                                 <del
                                     class="text-tc_sm text-alert-red crossed-price"

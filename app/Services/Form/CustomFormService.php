@@ -192,6 +192,10 @@ class CustomFormService
 
     public function decodeDescription($description, $agencyId = null, $renderForFrontend = false)
     {
+        if (empty($description)) {
+            return $description;
+        }
+
         $description = json_decode($description);
         if (!is_object($description) || empty((array)$description)) {
             return $description;
