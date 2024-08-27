@@ -25,10 +25,10 @@ class PaymentPlanSeeder extends Seeder
                     'title' => 'Basic',
                     'description' => 'Perfect plan for Starters',
                     'currency' => 'USD',
-                    'monthly_stripe_string' => 'standard_monthly',
+                    'monthly_stripe_string' => 'basic_monthly',
                     'monthly_charge' => '49',
                     'monthly_price_key' => 'price_1MvwIoA2ufBBpFcil77NakSv',
-                    'annual_stripe_string' => 'standard_annual',
+                    'annual_stripe_string' => 'basic_annual',
                     'annual_charge' => '39',
                     'annual_price_key' => 'price_1MvwIoA2ufBBpFciZcrXd3OK',
                     'plan_order' => 1,
@@ -46,12 +46,13 @@ class PaymentPlanSeeder extends Seeder
                         ],
                         [
                             "title" => "1000 emails per month",
-                            "is_available" => true
-                        ],
-                        [
-                            "title" => " 10 GB Storage",
                             "is_available" => true,
                             "order" => 3
+                        ],
+                        [
+                            "title" => "10 GB Storage",
+                            "is_available" => true,
+                            "order" => 4
                         ]
                     ]
                 ],
@@ -114,7 +115,7 @@ class PaymentPlanSeeder extends Seeder
                             "order" => 2
                         ],
                         [
-                            "title" => " 5000 emails per month",
+                            "title" => "5000 emails per month",
                             "is_available" => true
                         ],
                         [
