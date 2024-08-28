@@ -31,7 +31,7 @@ class GuestSession
          * Extract the host from the URL
          */
         $host = $request->getHost();
-        $baseDomains = ['tripcart.site', 'codewingproducts.com', 'tripcart.test'];
+        $baseDomains = ['tripcart.site', 'codewingproducts.com', 'tripcart.test','excurlo.site'];
 
         /**
          * Allow access for localhost or authenticated users
