@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Rules\UniqueServiceItemTitle;
 use Illuminate\Foundation\Http\FormRequest;
 
 class ExtraServiceItemRequest extends FormRequest
@@ -22,11 +23,12 @@ class ExtraServiceItemRequest extends FormRequest
     public function rules(): array
     {
         $serviceItems = $this->input('serviceItems');
-
+        $titles = array_column($serviceItems, 'title');
+        
         $rules = [];
         $rules['title'] = ['required', 'string', 'min:1'];
         foreach($serviceItems as $key => $items){
-                $rules["serviceItems.$key.title"] = ['required', 'string', 'min:1'];
+                $rules["serviceItems.$key.title"] = ['required', 'string', 'min:1', new UniqueServiceItemTitle($titles)];
                 $rules["serviceItems.$key.description"] = ['nullable', 'string'];
                 $rules["serviceItems.$key.price"] = ['nullable', 'numeric', 'max:100000000'];
         }
