@@ -36,7 +36,7 @@ class PaymentPlanSeeder extends Seeder
                     [
                         [
                             "title" => "50 Tours",
-                            "is_available" => false,
+                            "is_available" => true,
                             "order" => 1
                         ],
                         [
