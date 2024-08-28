@@ -55,7 +55,7 @@ watch( props, () => {
                             <img
                             :src="`/images/blocks/clientandpartner/${index}.svg`"
                             alt="associated  fallback image"
-                           class=" rounded-lg w-[200px] h-[200px]"
+                           class=" rounded-lg "
                         />
                         </figure>
                     </div>
@@ -67,7 +67,7 @@ watch( props, () => {
                             <img
                             :src="`/images/blocks/clientandpartner/${index}.svg`"
                             alt="associated  fallback image"
-                           class=" rounded-lg w-[200px] h-[200px]"
+                           class=" rounded-lg "
                         />
                         </figure>
                     </div>
