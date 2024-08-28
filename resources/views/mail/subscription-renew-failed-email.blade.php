@@ -13,8 +13,8 @@
                         We regret to inform you that there was an issue processing the payment for your Tripcart subscription {{$operation}}.
                     </div>
                     <div class="mt-8">
-                        Subscription plan: {{ $planName ?? '' }}
-                        Total Due: {{ $billAmount ?? '' }}
+                        Subscription plan: {{ $planName ?? '' }}<br/>
+                        Total Due: ${{ $billAmount ?? '' }}<br/>
                         Status: Payment Overdue
                     </div>
                     <div class="mt-4">
