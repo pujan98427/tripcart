@@ -795,11 +795,13 @@ const scrollAside = () => {
                 :class="
                     toggleCustomizer
                         ? 'pl-[320px]'
-                        : 'pl-0 transition-all ease-in-out'
+                        : 'pl-0 '
                 "
-                class="builder-content"
+                class="builder-content "
             >
-                <Iframe
+            
+                <Iframe 
+               
                     :styles="['body{white-space: pre-wrap;margin:0}']"
                     :class="responsiveSize"
                 >
@@ -882,7 +884,13 @@ const scrollAside = () => {
 
                         <!-- add unit of sizes here not in watch() in all -->
                     </component>
-                    <section
+                    <div
+                class="max-w-[860px] mx-auto"
+                v-if="builderStore.loader"
+            >
+                <FacebookLoader />
+            </div> 
+                    <section v-else
                         class="builder-frontend base-font-size [font-family:var(--tripCart-fontFamily)]"
                     >
                         <div
@@ -892,14 +900,8 @@ const scrollAside = () => {
                             }"
                             class="max-w-[1386px] p-4 sm:p-8 mx-auto"
                         >
-                            <div
-                                class="max-w-[860px] mx-auto"
-                                v-if="builderStore.loader"
-                            >
-                                <FacebookLoader />
-                            </div>
+                            
                             <template
-                                v-else
                                 v-for="(
                                     userBlockLayout, index
                                 ) in builderStore.userBlockLayouts"

@@ -15,7 +15,7 @@ const settingClick = (block) => {
 
 <template>
     <ul class="space-y-2 px-4 py-6">
-        <ListLoader  v-if="builderStore.loader" :single="true" />
+        <ListLoader  v-if="builderStore.loader" :single="true"  class="max-w-[319px]"/>
         <template v-else v-for="(blockLayout, index) in builderStore.userBlockLayouts" :key="blockLayout.id"  >
             <li
                 v-if="blockLayout.block_type === 'header'"

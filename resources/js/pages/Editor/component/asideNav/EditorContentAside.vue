@@ -38,7 +38,7 @@ const deleteHandler = (index, id) => {
         tag="ul"
         class="space-y-2 px-4 py-6"
     >
-        <ListLoader v-if="builderStore.loader" />
+        <ListLoader v-if="builderStore.loader"  class="max-w-[319px]"/>
 
         <draggable
             v-else
