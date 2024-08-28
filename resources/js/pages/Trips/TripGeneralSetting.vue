@@ -395,6 +395,7 @@ function generateSlug(name: string): string {
 
 const debouncedSlugGenerator = useDebounceFn(
    async() => {
+       slugAvailableMessage.value = null;
         if (tripStore.isInitialTrip && generalTrip.value.name.length > 0) {
             const resp = await generateTripSlug(generalTrip.value.name);
             generalTrip.value.slug = resp.data.slug;
@@ -408,30 +409,26 @@ const debouncedSlugGenerator = useDebounceFn(
     { maxWait: 1000 },
 );
 
-const debounceCheckSlugAvailability = useDebounceFn(
-    async (slug) => {
-      if (slug){
+const checkSlugAvailability = async (slug) => {
+    if (slug){
         checkingSlugAvailability.value = true;
         generalTrip.value.slug = slug;
         try{
-          let response = await checkTripExists(generalTrip.value.slug);
-          if(response.data.status == "success"){
-            slugAvailable.value = false;
-            slugAvailableMessage.value = "Url is not available";
-          }
+            let response = await checkTripExists(generalTrip.value.slug);
+            if(response.data.status == "success"){
+                slugAvailable.value = false;
+                slugAvailableMessage.value = "Url is not available";
+            }
         }catch (error) {
-          slugAvailable.value = true;
-          slugAvailableMessage.value = "Url is available";
+            slugAvailable.value = true;
+            slugAvailableMessage.value = "Url is available";
         }
         checkingSlugAvailability.value = false;
-      }else{
+    }else{
         slugAvailable.value = false;
         slugAvailableMessage.value = null;
-      }
-    },
-    500,
-    { maxWait: 1000 },
-);
+    }
+}
 
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
 watch(() => destinationFormData.value.name, debouncedSlugGenerator);
@@ -671,7 +668,7 @@ const selectedEditorTools = getAllTools();
                             class="rounded-tl-[0] flex-1 rounded-bl-[0]"
                             placeholder="tour-name"
                             type="text"
-                            @keyup="debounceCheckSlugAvailability($event.target.value)"
+                            @keyup="checkSlugAvailability($event.target.value)"
                         />
                     </div>
                     <ValidationError :errors="validationErrors.slug" />
@@ -679,7 +676,7 @@ const selectedEditorTools = getAllTools();
                         ><spinner-svg1 class="mr-1 mt-0.5" />Checking...</small
                     >
                     <small
-                        v-if="!checkingSlugAvailability && slugAvailable"
+                        v-if="!checkingSlugAvailability && slugAvailable && slugAvailableMessage"
                         class="flex text-green-700 mt-1"
                         ><span><checked-svg class="mr-1 mt-0.5 h-5" /></span
                         >{{ slugAvailableMessage }}</small
@@ -860,7 +857,7 @@ const selectedEditorTools = getAllTools();
                                             "
                                             class="flex items-center p-4 hover:bg-gray-50 rounded-t-lg cursor-pointer"
                                             :for="destination.slug"
-                                            
+
                                         >
                                             <span
                                                 class="inline-flex items-center"
