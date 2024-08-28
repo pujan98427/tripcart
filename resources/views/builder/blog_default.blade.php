@@ -42,7 +42,7 @@
                             @if ($post->featured_image)
                                 <img
                                     src="{{ $post->featured_image }}"
-                                    class="rounded-t-2xl w-full h-full"
+                                    class="rounded-t-2xl object-cover w-full h-full"
                                     alt="{{ $post->title }}"
                                 />
                             @else
