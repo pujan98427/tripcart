@@ -200,7 +200,7 @@ const getPostsData = async () => {
                                 >Hiking</a
                             >
                         </div>
-                        <h2 class="text-tc_xs mt-4 blog-title">
+                        <h2 class="text-tc_lg mt-4 blog-title">
                             <a
                                 href="javascript:void(0)"
                                 class="hover:text-[rgb(var(--primary-color-100))]"
