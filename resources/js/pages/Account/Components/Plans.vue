@@ -104,13 +104,13 @@ const CheckoutTo = (url) =>{
                         <span :class="isYearlyPlan ? 'text-primary-100' : ''">Yearly</span>
                     </div>
 
-                    <div
+                    <!-- <div
                         class="flex items-center gap-2 absolute left-[calc(100%_+_16px)] -top-1 w-[160px]" :class="isYearlyPlan ? 'block' : ' hidden'">
                         <img src="/images/arrow.png" alt="" />
                         <p class="text-sm font-medium text-primary-100">
                             Save up to 25%
                         </p>
-                    </div>
+                    </div> -->
                 </div>
             </div>
 
@@ -130,7 +130,7 @@ const CheckoutTo = (url) =>{
                         <div class="inline-flex items-stretch mt-6">
                             <span class="inline-block mr-2" :class="plans.length-1===index ? '' : 'text-base-50'">$</span>
                             <strong class="text-[64px] leading-[64px]">{{ isYearlyPlan?plan.annual_charge:plan.monthly_charge }}</strong>
-                            <span class="text-sm ml-2 self-end" :class="plans.length-1===index ? '' : 'text-base-80'">/ {{ isYearlyPlan?'year':'month' }}</span>
+                            <span class="text-sm ml-2 self-end" :class="plans.length-1===index ? '' : 'text-base-80'">/ {{ isYearlyPlan?'month, billed annually':'month' }}</span>
                         </div>
                         <div class="border-b border-base-30 my-6"></div>
                         <div class="">
