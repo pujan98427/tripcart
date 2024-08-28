@@ -26,7 +26,6 @@ Route::group(['middleware' => ['domain-validator', 'redirection', 'guest.auth']]
 
     Route::get('/checkout', [CheckoutController::class, 'index'])->name('checkout');
     Route::post('/checkout', [CheckoutController::class, 'store']);
-    Route::get('/contact', [PageController::class, 'contact'])->name('page.contact');
     Route::post("/page-form", [PageController::class, 'pageForm'])->name('page.form');
     Route::prefix('payments')->group(function () {
         Route::get('success/{paymentId}', [PaymentController::class, 'success'])->name('payments.success');
