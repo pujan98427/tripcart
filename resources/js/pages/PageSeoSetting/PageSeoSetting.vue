@@ -505,6 +505,14 @@ const previewTitle = computed(() =>
     // replace {site_name} with the actual site name i.e accountStore.companyProfile.title
     generalSeoDetails.value.preview.title.replace("{site_name}", accountStore.companyProfile.title),
 );
+
+const getPreviewSocialTitle = (socialType) => {
+    if (socialFormData.value[socialType].title) {
+        return socialFormData.value[socialType].title.replace("{site_name}", accountStore.companyProfile.title);
+    } else {
+        return socialFormData.value[socialType].title;
+    }
+};
 const titlePercentage = computed(() =>
     calculatePercentage(generalTitleCount.value, 60),
 );
@@ -943,8 +951,9 @@ const generalDescriptionPercentage = computed(() =>
                                                 </a>
                                                 <h4 class="mt-2">
                                                     {{
-                                                        socialFormData.facebook
-                                                            .title
+                                                        getPreviewSocialTitle(
+                                                            'facebook',
+                                                        )
                                                     }}
                                                 </h4>
                                                 <p class="text-sm text-base-90 mt-1">
@@ -1153,8 +1162,9 @@ const generalDescriptionPercentage = computed(() =>
                                                 </a>
                                                 <h4 class="mt-2">
                                                     {{
-                                                        socialFormData.twitter
-                                                            .title
+                                                        getPreviewSocialTitle(
+                                                            'twitter',
+                                                        )
                                                     }}
                                                 </h4>
                                                 <p class="text-sm mt-1 text-base-90">

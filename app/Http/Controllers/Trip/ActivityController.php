@@ -67,14 +67,18 @@ class ActivityController extends Controller
 
     public function show(string $slug): JsonResponse
     {
+        $activity = TripActivity::query()
+            ->with('galleries')
+            ->whereSlug($slug)
+            ->where('agency_id', userAgency('id'))
+            ->first();
+
+        if (!$activity) {
+            return ApiResponse::error([], 'Activity not found', Response::HTTP_NOT_FOUND);
+        }
+
         return ApiResponse::success([
-            'activity' => new ActivityResource(
-                TripActivity::query()
-                    ->with('galleries')
-                    ->whereSlug($slug)
-                    ->where('agency_id', userAgency('id'))
-                    ->first()
-            )
+            'activity' => new ActivityResource($activity),
         ]);
     }
 

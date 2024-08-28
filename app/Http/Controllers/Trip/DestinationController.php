@@ -58,6 +58,10 @@ class DestinationController extends Controller
             ->where('agency_id', userAgency('id'))
             ->first();
 
+        if (!$destination) {
+            return ApiResponse::error([], 'Destination not found', Response::HTTP_NOT_FOUND);
+        }
+
         return ApiResponse::success([
             'destination' => new DestinationResource($destination)
         ]);
