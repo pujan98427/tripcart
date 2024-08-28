@@ -514,7 +514,7 @@ function checkAndUpdateContact(formValue, formField) {
                 >
                     <button
                         class="admin -rotate-90 inline-block group-hover:text-primary-100 hover:text-primary-100 transition-all duration-300 ease-in-out"
-                       
+
                     >
                         <ChevronDownSvg />
                     </button>
@@ -2172,8 +2172,5 @@ function checkAndUpdateContact(formValue, formField) {
 .sliderInput::-webkit-inner-spin-button {
     -webkit-appearance: none;
     margin: 0;
-}
-.pujan {
-    box-shadow: 0 4px 2px -2px gray;
 }
 </style>

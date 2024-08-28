@@ -214,7 +214,7 @@ const seoData = ref({
     detail_title: "Activities",
     detail_description: "",
     slug: "",
-    name: "Activities",
+    name: "Activities - {site_name}",
     activity: "",
     description: "",
 });
@@ -697,12 +697,14 @@ const saveNote = (note) => {
                     <!--                        class="mt-1.5 w-full border min-h-[92px] border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"-->
                     <!--                        placeholder="Enter Description"-->
                     <!--                    ></textarea>-->
-                    <Editor
-                        class="w-full border-t border-base-20 mt-4 pt-6 min-h-[220"
-                        placeholder="Enter Description"
-                        :note="seoData.detail_description"
-                        @save-note="saveNote"
-                    />
+                    <div class="border border-base-30 rounded-lg px-4 py-2 mt-1.5">
+                        <Editor
+                            class="w-full  mt-4 pt-6 min-h-[220"
+                            placeholder="Enter Description"
+                            :note="seoData.detail_description"
+                            @save-note="saveNote"
+                        />
+                    </div>
                     <ValidationError :errors="validationErrors.description" />
                 </div>
                 <Button
