@@ -36,14 +36,14 @@ watch( props, () => {
     </component>
     <div class="m-[var(--section-spacing)] relative partner-section">
         <div class=" container-1320 mx-auto">
-            <h2 class=" text-center text-tc_sm  relative before:content-[''] before:absolute before:top-[50%] before:-translate-y-[50%] before:left-0 before:w-full before:h-[1px] before:bg-white-color before:z-[0] section-title" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
-                <span class="bg-[#F7F7F7] relative text-[clamp(16px,5vw,_var(--titleFontSize))]  inline-block px-6">
+            <h2 class=" text-center text-tc_sm  relative before:content-[''] before:absolute before:top-[50%] before:-translate-y-[50%] before:left-0 before:w-full before:h-[1px] before:bg-base-30 before:z-[0] section-title" v-if="props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value">
+                <span class="bg-[rgb(var(--white-color))] relative text-[clamp(16px,5vw,_var(--titleFontSize))]  inline-block px-6">
                     {{ props.layout_settings[0].value }}
                 </span>
             </h2>
-            <div class="flex items-center justify-center flex-wrap gap-5 md:gap-[22px] mt-8 "
+            <div class="flex items-center justify-center flex-wrap gap-5 md:gap-x-[70px] md:gap-y-[32px] mt-8 "
                 v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].features.length">
-                    <div class="basis-[245px]" v-for="(brand, index) in props.layout_settings[1].features" :key="index"
+                    <div class="max-w-[245px]" v-for="(brand, index) in props.layout_settings[1].features" :key="index"
                         >
                         <figure class="thumbnail" v-if="brand[0].value">
                             <a :href="brand[2].value?brand[2].value:'javascript:void(0);'" :target="brand[2].value?'_blank':'_self'">
@@ -53,19 +53,19 @@ watch( props, () => {
                         </figure>
                         <figure class="fallback-img" v-else>
                             <img
-                            :src="`/images/blocks/activities/activities-${index}.jpg`"
+                            :src="`/images/blocks/clientandpartner/${index}.svg`"
                             alt="associated  fallback image"
                            class=" rounded-lg w-[200px] h-[200px]"
                         />
                         </figure>
                     </div>
             </div>
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 md:gap-[22px] mt-8 " v-else>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 md:gap-x-[70px] md:gap-y-[32px] mt-8 " v-else>
                     <div v-for="(i,index) in 6" class=" "  :key="i"
                         >
                         <figure class="fallback-img" >
                             <img
-                            :src="`/images/blocks/activities/activities-${index}.jpg`"
+                            :src="`/images/blocks/clientandpartner/${index}.svg`"
                             alt="associated  fallback image"
                            class=" rounded-lg w-[200px] h-[200px]"
                         />

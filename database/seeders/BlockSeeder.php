@@ -1192,6 +1192,75 @@ class BlockSeeder extends Seeder
                                         "classes"=>'my-2',
                                     ],
                                 ],
+                                [
+                                    [
+                                        "type"=>"image_picker",
+                                        "name"=>"brand_logo",
+                                        "text" => "Logo",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"brand_name",
+                                        "text" => "Brand Name",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"brand_link",
+                                        "text" => "Brand Link",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                ],
+                                [
+                                    [
+                                        "type"=>"image_picker",
+                                        "name"=>"brand_logo",
+                                        "text" => "Logo",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"brand_name",
+                                        "text" => "Brand Name",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"brand_link",
+                                        "text" => "Brand Link",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                ],
+                                [
+                                    [
+                                        "type"=>"image_picker",
+                                        "name"=>"brand_logo",
+                                        "text" => "Logo",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"brand_name",
+                                        "text" => "Brand Name",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"brand_link",
+                                        "text" => "Brand Link",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                ],
                             ]
                         ],
                     ]

@@ -162,7 +162,7 @@ function orderCategories(): void {
                     </subdued>
                     <div class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen "></div>
 
-                    <div class="mt-8" v-if="isLoading">
+                    <div class="-mt-10" v-if="isLoading">
                         <TableLoader />
                     </div>
 
