@@ -412,7 +412,7 @@ const debouncedSlugGenerator = useDebounceFn(
 const checkSlugAvailability = async (slug) => {
     if (slug){
         checkingSlugAvailability.value = true;
-        generalTrip.value.slug = slug;
+        generalTrip.value.slug = generateSlug(slug);
         try{
             let response = await checkTripExists(generalTrip.value.slug);
             if(response.data.status == "success"){
