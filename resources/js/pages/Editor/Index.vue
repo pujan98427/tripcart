@@ -1013,7 +1013,7 @@ const scrollAside = () => {
             :agency-id="accountStore.companyProfile.id"
             :seo-selected-image="seoSelectedImage"
             :slug="seoData.slug"
-            :title="seoData.name || 'Home'"
+            :title="seoData.name || 'Home - {site_name}'"
             :url="`${authStore.user.agency_domain}/`"
             page-type="home"
             @close-modal="closeSeoModal"
