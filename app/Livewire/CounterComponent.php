@@ -23,7 +23,8 @@ class CounterComponent extends Component
 
     public function mount(int $categoryId, string $title, bool $isInitialCategory, Collection $tripPrices, $oldCount=0): void
     {
-        $this->isAllowed = true;
+        $this->isAddAllowed = true;
+        $this->isSubAllowed = true;
         $this->categoryId = $categoryId;
         $this->title = $title;
         if($isInitialCategory){
