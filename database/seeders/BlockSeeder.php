@@ -1174,7 +1174,7 @@ class BlockSeeder extends Seeder
                                         "type"=>"image_picker",
                                         "name"=>"brand_logo",
                                         "text" => "Logo",
-                                        "value" => null,
+                                        "value" => ['path'=>asset('images/blocks/clientandpartner/0.svg')],
                                         "classes"=>'my-2',
                                     ],
                                     [
@@ -1197,7 +1197,7 @@ class BlockSeeder extends Seeder
                                         "type"=>"image_picker",
                                         "name"=>"brand_logo",
                                         "text" => "Logo",
-                                        "value" => null,
+                                        "value" => ['path'=>asset('images/blocks/clientandpartner/1.svg')],
                                         "classes"=>'my-2',
                                     ],
                                     [
@@ -1220,7 +1220,7 @@ class BlockSeeder extends Seeder
                                         "type"=>"image_picker",
                                         "name"=>"brand_logo",
                                         "text" => "Logo",
-                                        "value" => null,
+                                        "value" => ['path'=>asset('images/blocks/clientandpartner/2.svg')],
                                         "classes"=>'my-2',
                                     ],
                                     [
@@ -1243,7 +1243,30 @@ class BlockSeeder extends Seeder
                                         "type"=>"image_picker",
                                         "name"=>"brand_logo",
                                         "text" => "Logo",
+                                        "value" => ['path'=>asset('images/blocks/clientandpartner/3.svg')],
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"brand_name",
+                                        "text" => "Brand Name",
                                         "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                    [
+                                        "type"=>"text",
+                                        "name"=>"brand_link",
+                                        "text" => "Brand Link",
+                                        "value" => null,
+                                        "classes"=>'my-2',
+                                    ],
+                                ],
+                                [
+                                    [
+                                        "type"=>"image_picker",
+                                        "name"=>"brand_logo",
+                                        "text" => "Logo",
+                                        "value" => ['path'=>asset('images/blocks/clientandpartner/4.svg')],
                                         "classes"=>'my-2',
                                     ],
                                     [
