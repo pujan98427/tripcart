@@ -86,30 +86,8 @@ input.select-all-checkbox {
         }
     }
 
-    // &:not(.selectedAll){
-    //     &:checked {
-    //         @apply accent-[rgb(var(--primary-color-100))];
 
-    //         &+label {
-    //             @apply border-primary-100 bg-primary-10;
-
-    //             &:after {
-    //                 @apply content-[''] relative top-[-3.5px] left-[5px] bg-primary-100 w-[8.17px] h-[2px] inline-block text-sm text-primary-100;
-    //             }
-    //         }
-    //     }
-
-    // }
 }
-
-
-
-
-
-
-
-
-
 //check box :toggle check box
 input.toggle-checkbox {
     &+.switch {

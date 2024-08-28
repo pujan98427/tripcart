@@ -52,7 +52,7 @@
     <tr>
         <td align="center">
             <table class="content" style="padding: 8px" width="100%" cellpadding="0" cellspacing="0" role="presentation">
-                <header class="mt-10 mb-6 max-w-[526px] mx-auto max-h-[150px] overflow-hidden">
+                <header class="mt-10 mb-6 max-w-[150px] mx-auto overflow-hidden">
                     <h1 class="text-center">
                         <a href="{{ config('app.url', "") }}" target="_blank" rel="noopener noreferrer nofollow" class="inline-block">
                             <img class="" src="{{ asset('images/tripCartLogoPng.png') }}" alt="Tripcart logo" />

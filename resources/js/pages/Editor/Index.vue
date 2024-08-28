@@ -200,7 +200,7 @@ async function getSetting() {
         globalSettings.color_setting = response.data.color_setting;
         globalSettings.typography_setting = response.data.typography_setting;
         globalSettings.scroll_to_top_setting =
-        response.data.scroll_to_top_setting;
+            response.data.scroll_to_top_setting;
         builderStore.agencyGlobalSettings = globalSettings;
     } catch (error) {}
 }
@@ -875,9 +875,10 @@ const scrollAside = () => {
                         {{
                             styles.typographySetting.heading_font.font_family
                                 .value
-                        }}; h1,h2,h3,h4,h5,h6{ font-family:
-                        var(--tripCart-heading-fontFamily); color: rgb({{ styles.colorSettings.heading.color }}); } } .base-font-size{
-                        font-size: var(--text-base); }
+                        }}; } h1,h2,h3,h4,h5,h6{
+                        font-family:(--tripCart-heading-fontFamily); color:
+                        rgb({{ styles.colorSettings.heading.color }}); }
+                        .base-font-size{ font-size: var(--text-base); }
 
                         <!-- add unit of sizes here not in watch() in all -->
                     </component>

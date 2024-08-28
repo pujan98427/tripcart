@@ -194,7 +194,7 @@ const getDestinationsData = async () => {
                             <div
                                 class="group-hover:translate-y-0 translate-y-[64px] duration-300 transition-all ease-in-out"
                             >
-                                <h3 class="text-tc_xl text-white dest-title">
+                                <h3 class="text-tc_xl !text-white dest-title">
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))]"
                                         href="javascript:void(0);"
@@ -262,7 +262,7 @@ const getDestinationsData = async () => {
                                         : ''
                                 "
                             >
-                                <h3 class="text-tc_xl text-white">
+                                <h3 class="text-tc_xl !text-white">
                                     <a
                                         class="hover:text-[rgb(var(--primary-color-100))] dest-title"
                                         href="javascript:void(0)"

@@ -319,7 +319,7 @@ class TripController extends Controller
         $layout_settings = $request->layout_settings ? ($request->layout_settings) : null;
 
         if ($layout_settings && $layout_settings[2]) {
-            $count = $layout_settings[2]['value'];
+            $count = $layout_settings[2]['value']??6;
         }
         if ($layout_settings && $layout_settings[3]) {
             if ($layout_settings[3]['value'] == 'tours_on_discount') {
