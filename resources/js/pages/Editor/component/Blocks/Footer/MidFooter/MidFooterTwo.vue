@@ -115,6 +115,16 @@ watch(props, () => {
     </component>
     <div
         class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer relative"
+        v-if="(props.layout_settings && props.layout_settings[0] && props.layout_settings[0].value==true && props.layout_settings[1] && props.layout_settings[1].options && props.layout_settings[1].options.image) || 
+            (props.layout_settings && props.layout_settings[3] && props.layout_settings[3].value) || 
+            props.layout_settings && props.layout_settings[4] && props.layout_settings[4].features && props.layout_settings[4].features.length >0 ||
+            props.layout_settings && props.layout_settings[5] && props.layout_settings[5].menu_id ||
+            props.layout_settings && props.layout_settings[6] && props.layout_settings[6].menu_id ||
+            props.layout_settings && props.layout_settings[7] && props.layout_settings[7].menu_id ||
+            props.layout_settings && props.layout_settings[8] && props.layout_settings[8].menu_id ||
+            (props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[0] && props.layout_settings[11].fields[0].value) || (props.layout_settings && props.layout_settings[11] && props.layout_settings[11].fields && props.layout_settings[11].fields[1] && props.layout_settings[11].fields[1].features.length)
+            ||(props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[0] && props.layout_settings[10].fields[0].value) || (props.layout_settings && props.layout_settings[10] && props.layout_settings[10].fields && props.layout_settings[10].fields[1] && $props.layout_settings[10].fields[1].features.length)
+            || (props.layout_settings && props.layout_settings[9] && props.layout_settings[9].fields && props.layout_settings[9].fields[1] && props.layout_settings[9].fields[1].value && props.layout_settings[9].fields[0].value==true) || (builderStore.userBlockLayouts[0].layout_settings && builderStore.userBlockLayouts[0].layout_settings[10] && builderStore.userBlockLayouts[0].layout_settings[10].value.length)"
     >
         <div
             class="py-10 border-y border-white/[0.08]"
@@ -414,7 +424,8 @@ watch(props, () => {
                     props.layout_settings[9] &&
                     props.layout_settings[9].fields &&
                     props.layout_settings[9].fields[1] &&
-                    props.layout_settings[9].fields[1].value) ||
+                    props.layout_settings[9].fields[1].value &&
+                    props.layout_settings[9].fields[0].value==true) ||
                 (builderStore.userBlockLayouts[0].layout_settings &&
                     builderStore.userBlockLayouts[0].layout_settings[10] &&
                     builderStore.userBlockLayouts[0].layout_settings[10].value
