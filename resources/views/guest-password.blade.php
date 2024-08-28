@@ -7,7 +7,7 @@
     <meta name="csrf-token" content="{{ csrf_token() }}">
     <title>{{ config('app.name') }}</title>
     @vite('resources/scss/app.scss')
-    @vite('resources/scss/frontend.scss')
+    @vite('resources/scss/backend.scss')
 </head>
 
 <body class="antialiased">
