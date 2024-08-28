@@ -289,50 +289,50 @@ class PageController extends Controller
         }
     }
 
-    public function contact()
-    {
-        $agency          = agency();
-        $seo             = data_get($agency, "seo");
-        $agencyDomainURL = agencyDomainURL();
-
-        $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
-
-        $breadcrumbs = [
-            ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
-            ['url' => '#', 'label' => "Contact"],
-        ];
-
-        $customFormId = CustomForm::query()
-            ->where('agency_id', $agency->id)
-            ->where('slug', 'contact')
-            ->first()?->id;
-
-        if (!$customFormId) {
-            abort(404);
-        }
-
-        $customFormFields = app(CustomFormService::class)->customFormFields("id", $customFormId, $agency->id);
-        $siteKey          = null;
-        $recaptchaVersion = null;
-        $feature          = Feature::where('agency_id', $agency->id)->first();
-        if ($feature && $feature->reCaptcha_version) {
-            $siteKey          = $feature->is_reCaptcha_enabled ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
-            $recaptchaVersion = $feature->is_reCaptcha_enabled ? json_decode($feature->reCaptcha_version)->value : null;
-        }
-        $renderForFrontend = true;
-        $html              = view("fields", compact('customFormFields', 'renderForFrontend', 'siteKey', 'recaptchaVersion'))->render();
-
-        return view(
-            'frontend.pages.contact',
-            [
-                'content'            => $html,
-                'customFormId'       => $customFormId,
-                'breadcrumbs'         => $breadcrumbs,
-                'breadcrumb_settings' => $breadcrumb_settings,
-                'navigations'         => $agency->navigationMenuProvider(),
-            ]
-        );
-    }
+//    public function contact()
+//    {
+//        $agency          = agency();
+//        $seo             = data_get($agency, "seo");
+//        $agencyDomainURL = agencyDomainURL();
+//
+//        $breadcrumb_settings = ['enabled' => $seo->is_breadcrumb_enabled, 'separator' => $seo->breadcrumb_separator];
+//
+//        $breadcrumbs = [
+//            ['url' => $agencyDomainURL, 'label' => $seo->homepage_label ?: 'Home'],
+//            ['url' => '#', 'label' => "Contact"],
+//        ];
+//
+//        $customFormId = CustomForm::query()
+//            ->where('agency_id', $agency->id)
+//            ->where('slug', 'contact')
+//            ->first()?->id;
+//
+//        if (!$customFormId) {
+//            abort(404);
+//        }
+//
+//        $customFormFields = app(CustomFormService::class)->customFormFields("id", $customFormId, $agency->id);
+//        $siteKey          = null;
+//        $recaptchaVersion = null;
+//        $feature          = Feature::where('agency_id', $agency->id)->first();
+//        if ($feature && $feature->reCaptcha_version) {
+//            $siteKey          = $feature->is_reCaptcha_enabled ? Crypt::decryptString($feature->reCaptcha_site_key) : null;
+//            $recaptchaVersion = $feature->is_reCaptcha_enabled ? json_decode($feature->reCaptcha_version)->value : null;
+//        }
+//        $renderForFrontend = true;
+//        $html              = view("fields", compact('customFormFields', 'renderForFrontend', 'siteKey', 'recaptchaVersion'))->render();
+//
+//        return view(
+//            'frontend.pages.contact',
+//            [
+//                'content'            => $html,
+//                'customFormId'       => $customFormId,
+//                'breadcrumbs'         => $breadcrumbs,
+//                'breadcrumb_settings' => $breadcrumb_settings,
+//                'navigations'         => $agency->navigationMenuProvider(),
+//            ]
+//        );
+//    }
 
 
     public function pageForm(CustomFormRequest $request)
