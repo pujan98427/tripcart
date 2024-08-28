@@ -20,7 +20,7 @@
             </h2>
         @endif
         @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->features)
-            <div class="flex items-center justify-center flex-wrap gap-5 md:gap-x-[70px] md:gap-y-[32px] mt-8 ">
+            <div class="flex items-center justify-center flex-wrap gap-8 md:gap-x-[70px] md:gap-y-[32px] mt-8 ">
                 @foreach ($layout_settings[1]->features as $index=>$brand)
                     <div class="max-w-[245px]">
                         @if ($brand[0] && $brand[0]->value)
@@ -36,7 +36,7 @@
                                 <img
                                 src="{{'/images/blocks/clientandpartner/'.strval($index).'.svg'}}"
                                 alt="associated  fallback image"
-                                class=" rounded-lg w-[200px] h-[200px]"
+                                class=" rounded-lg "
                             />
                             </figure>
                         @endif
@@ -44,10 +44,10 @@
                 @endforeach
             </div>
         @else
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 md:gap-x-[70px] md:gap-y-[32px] mt-8 ">
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 md:gap-x-[70px] md:gap-y-[32px] mt-8 ">
                 @for ($i = 0; $i < 6; $i++)
                     <div>
-                        <figure class="w-full h-full min-h-[187px] fallback-img">
+                        <figure class="w-full h-full  fallback-img">
                             <div class="rounded-lg w-full bg-[rgba(var(--primary-color-100),0.2)] h-full md:aspect-square"></div>
                         </figure>
                     </div>
