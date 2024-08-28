@@ -472,6 +472,14 @@ function errorMessage(
                                             v-optimistic
                                             v-numericOnly
                                         />
+                                        <ValidationError
+                                            :errors="
+                                                errorMessage(
+                                                    index,
+                                                    'minPax',
+                                                )
+                                            "
+                                        />
                                     </div>
                                     <div
                                         class="inline-flex items-center gap-1.5 flex-1"
