@@ -72,11 +72,11 @@ class AgencyController extends Controller
     public function storeWebsiteInfo(Request $request)
     {
         $request->validate([
-            "stage" => "nullable|string",
+            "stage" => "required|string",
             "customDomain" => ["url", "nullable", "string", Rule::unique('agencies', 'custom_domain')->ignore(userAgency()->id)],
-            "tourType" => "nullable|string",
+            "tourType" => "required|string",
             "categories" => "required|array",
-            "bookingNumber" => "nullable|string",
+            "bookingNumber" => "required|string",
             "otherCategory" => "nullable|string",
         ], [
             'customDomain.url' => 'Website link should be a valid domain (https://example.com).',
@@ -109,10 +109,12 @@ class AgencyController extends Controller
     public function storeAgencyAddress(Request $request)
     {
         $request->validate([
-            "address" => "nullable|string",
-            "city" => "nullable|string",
-            "state" => "nullable|string",
-            "zip" => "nullable|string",
+            "streetAddress" => "required|string",
+            "city" => "required|string",
+            "state" => "required|string",
+            "zipCode" => "required|string",
+            "phone_code" => "required|string",
+            "phone_number" => "required|string",
             "country" => "required",
             "timezone_id" => "nullable|integer"
         ]);

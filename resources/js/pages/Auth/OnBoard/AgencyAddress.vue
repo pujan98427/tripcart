@@ -8,12 +8,23 @@ import "vue-select/dist/vue-select.css";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import { useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
-import axios from "axios";
+import ValidationError from "@/components/ValidationError.vue";
 
 const store = useAccountStore();
 const authStore = useAuthStore();
 const submitting = ref(false);
 const router = useRouter();
+
+interface ErrorInterface {
+    country?: Array<string>;
+    streetAddress?: Array<string>;
+    phone_code?: Array<string>;
+    phone_number?: Array<string>;
+    state?: Array<string>;
+    city?: Array<string>;
+    zipCode?: Array<string>;
+}
+const validationError = ref<ErrorInterface>({});
 
 const formData = ref({
     country: null,
@@ -34,7 +45,7 @@ const saveAgencyAddress = async () => {
             await router.push({ name: "dashboard" });
         }
     } catch (error) {
-        console.log(error);
+        validationError.value = error.response.data.errors;
     } finally {
         submitting.value = false;
     }
@@ -80,7 +91,7 @@ onMounted(async () => {
             }
         })
         .catch((error) => {
-            console.error("Error fetching IP address:", error);
+            console.warn("Error fetching IP address");
         });
 
     /**
@@ -151,6 +162,7 @@ async function getCountryCode(e = null, value = null) {
                         ><span>{{ option.name }}</span>
                     </template>
                 </v-select>
+                <ValidationError :errors="validationError.country ?? []" />
             </div>
             <div class="">
                 <label class="text-base-100 text-sm font-medium"
@@ -161,6 +173,9 @@ async function getCountryCode(e = null, value = null) {
                     placeholder=""
                     type="text"
                     class="mt-1.5 openInput focus:border-secondary-100"
+                />
+                <ValidationError
+                    :errors="validationError.streetAddress ?? []"
                 />
             </div>
             <div class="flex gap-8">
@@ -197,6 +212,12 @@ async function getCountryCode(e = null, value = null) {
                             class="pl-[115px] phone-number openInput focus:border-secondary-100"
                             placeholder="phone number"
                         />
+                        <ValidationError
+                            :errors="validationError.phone_code ?? []"
+                        />
+                        <ValidationError
+                            :errors="validationError.phone_number ?? []"
+                        />
                     </div>
                 </div>
 
@@ -209,6 +230,7 @@ async function getCountryCode(e = null, value = null) {
                         type="text"
                         class="mt-1.5 openInput focus:border-secondary-100"
                     />
+                    <ValidationError :errors="validationError.state ?? []" />
                 </div>
             </div>
 
@@ -222,6 +244,7 @@ async function getCountryCode(e = null, value = null) {
                         type="text"
                         class="mt-1.5 openInput focus:border-secondary-100"
                     />
+                    <ValidationError :errors="validationError.city ?? []" />
                 </div>
                 <div class="flex-1">
                     <label class="text-base-100 text-sm font-medium"
@@ -232,6 +255,7 @@ async function getCountryCode(e = null, value = null) {
                         type="text"
                         class="mt-1.5 openInput focus:border-secondary-100"
                     />
+                    <ValidationError :errors="validationError.zipCode ?? []" />
                 </div>
             </div>
 
