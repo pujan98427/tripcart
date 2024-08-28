@@ -498,8 +498,9 @@ function showMoreDestinations(index) {
                                     >{{ destinationindex === 0 ? "" : "," }}
                                     {{ destination }}</a
                                 >
-                               
-                                <transition
+
+                                <transition-group
+                                    appear
                                     enter-active-class="transition-opacity duration-500 "
                                     enter-from-class="opacity-0"
                                     enter-to-class="opacity-100"
@@ -507,42 +508,32 @@ function showMoreDestinations(index) {
                                     leave-from-class="opacity-100"
                                     leave-to-class="opacity-0 "
                                 >
-                                    <span
+                                    <a
                                         v-if="
                                             trip.destinations.length > 3 &&
                                             trip.showMoreDestination
                                         "
+                                        href="javascript:void(0);"
+                                        v-for="(
+                                            destination, destinationindex
+                                        ) in trip.destinations.slice(3)"
+                                        >{{
+                                            destinationindex === 0 ? "" : ","
+                                        }}
+                                        {{ destination }}</a
                                     >
-                                        <a
-                                            href="javascript:void();"
-                                            v-for="(
-                                                destination, destinationindex
-                                            ) in trip.destinations.slice(3)"
-                                            >{{
-                                                destinationindex === 0
-                                                    ? ""
-                                                    : ","
-                                            }}
-                                            {{ destination }}</a
-                                        >
-                                    </span>
-                                </transition>
+                                </transition-group>
                                 <button
-                                v-if="trip.destinations.length > 3"
-                                class="text-[rgb(var(--primary-color-100))] ml-1 hover:text-[rgb(var(--primary-color-90))] font-normal"
-                                @click="showMoreDestinations(index)"
-                            >
-                            <span v-if="  !trip.showMoreDestination">
+                                    v-if="trip.destinations.length > 3"
+                                    class="text-[rgb(var(--primary-color-100))] ml-1 hover:text-[rgb(var(--primary-color-90))] font-normal"
+                                    @click="showMoreDestinations(index)"
+                                >
+                                    <span v-if="!trip.showMoreDestination">
                                         +{{ trip.destinations.slice(3).length }}
                                         more
-
                                     </span>
-                                    <span v-else>
-                                        show
-                                        less
-
-                                    </span>
-                            </button>
+                                    <span v-else> show less </span>
+                                </button>
                             </div>
                             <h3 class="text-tc_lg mt-2 tour-title">
                                 <a

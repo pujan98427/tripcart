@@ -1062,4 +1062,11 @@ body:has(.builder-content) {
 .w-\[767px\] {
     width: 767px;
 }
+.pointed-clip {
+    clip-path: polygon(0 0,
+            100% 0,
+            100% calc(100% - 8px),
+            50% 100%,
+            0 calc(100% - 8px));
+}
 </style>
