@@ -41,9 +41,9 @@ watch( props, () => {
                     {{ props.layout_settings[0].value }}
                 </span>
             </h2>
-            <div class="flex items-center justify-center flex-wrap gap-5 md:gap-[22px] mt-8 "
+            <div class="flex items-center justify-center flex-wrap gap-5 md:gap-x-[70px] md:gap-y-[32px] mt-8 "
                 v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].features.length">
-                    <div class="basis-[245px]" v-for="(brand, index) in props.layout_settings[1].features" :key="index"
+                    <div class="max-w-[245px]" v-for="(brand, index) in props.layout_settings[1].features" :key="index"
                         >
                         <figure class="thumbnail" v-if="brand[0].value">
                             <a :href="brand[2].value?brand[2].value:'javascript:void(0);'" :target="brand[2].value?'_blank':'_self'">
@@ -53,19 +53,19 @@ watch( props, () => {
                         </figure>
                         <figure class="fallback-img" v-else>
                             <img
-                            :src="`/images/blocks/activities/activities-${index}.jpg`"
+                            :src="`/images/blocks/clientandpartner/${index}.svg`"
                             alt="associated  fallback image"
                            class=" rounded-lg w-[200px] h-[200px]"
                         />
                         </figure>
                     </div>
             </div>
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 md:gap-[22px] mt-8 " v-else>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-5 md:gap-x-[70px] md:gap-y-[32px] mt-8 " v-else>
                     <div v-for="(i,index) in 6" class=" "  :key="i"
                         >
                         <figure class="fallback-img" >
                             <img
-                            :src="`/images/blocks/activities/activities-${index}.jpg`"
+                            :src="`/images/blocks/clientandpartner/${index}.svg`"
                             alt="associated  fallback image"
                            class=" rounded-lg w-[200px] h-[200px]"
                         />
