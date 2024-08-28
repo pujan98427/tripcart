@@ -71,17 +71,17 @@ onMounted(async () => {
      * Set Current country of user
      * Set phone code of user
      */
-    // fetch("https://api.ipify.org?format=json")
-    //     .then((response) => response.json())
-    //     .then(async (data) => {
-    //         if (data) {
-    const data = { ip: null };
-    setUserCountry(data);
-    //     }
-    // })
-    // .catch((error) => {
-    //     console.error("Error fetching IP address:", error);
-    // });
+    fetch("https://api.ipify.org?format=json")
+        .then((response) => response.json())
+        .then(async (data) => {
+            if (data) {
+                // const data = { ip: null };
+                setUserCountry(data);
+            }
+        })
+        .catch((error) => {
+            console.error("Error fetching IP address:", error);
+        });
 
     /**
      * Set current timezone of user
