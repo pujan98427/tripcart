@@ -135,7 +135,7 @@ const searchForm = useDebounceFn((event) => { fetchFormData(); },500,{ maxWait: 
                         </Button>
                     </div>
                 </div>
-                <div v-if="loading" class="mt-8">
+                <div v-if="loading" class="-mt-10">
                     <TableLoader />
                 </div>
                 <div v-if="formLists?.length" class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden">

@@ -229,7 +229,7 @@ const isAllChecked = computed(() => {
                         </div>
 
                         <transition name="slide-up" appear>
-                            <div class="" v-if="loading">
+                            <div class="-mt-6" v-if="loading">
                                 <TableLoader />
                             </div>
                             <div
