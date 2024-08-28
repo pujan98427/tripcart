@@ -17,7 +17,7 @@
                 <div class="mb-4 ">
                     <h1 class="inline-flex text-tc_4xl">
                         <a href="props.location" class="inline-block">
-                            <img  class="max-w-[112px] mx-auto w-full" src="/images/tripCartLogoMain.svg"
+                            <img  class="max-w-[112px] mx-auto w-full" width="112px" height="35px" src="/images/tripCartLogoMain.svg"
                                 alt="Logo" />
                         </a>
                     </h1>
@@ -51,7 +51,7 @@
                                     Are you the site owner?
                                 
                                     <a class="text-secondary-100"
-                                    href="/login"
+                                    href="{{env("APP_URL")}}/login/"
                                             class=""
                                         > Log in here! </a>
                                     
