@@ -41,7 +41,7 @@ watch( props, () => {
                     {{ props.layout_settings[0].value }}
                 </span>
             </h2>
-            <div class="flex items-center justify-center flex-wrap gap-8 md:gap-x-[70px] md:gap-y-[32px] mt-8 "
+            <div class="flex items-center justify-center flex-wrap gap-8 md:gap-x-[100px] md:gap-y-[32px] mt-8 "
                 v-if="props.layout_settings && props.layout_settings[1] && props.layout_settings[1].features.length">
                     <div class="max-w-[245px]" v-for="(brand, index) in props.layout_settings[1].features" :key="index"
                         >
@@ -60,7 +60,7 @@ watch( props, () => {
                         </figure>
                     </div>
             </div>
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 md:gap-x-[70px] md:gap-y-[32px] mt-8 " v-else>
+            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 md:gap-x-[100px] md:gap-y-[32px] mt-8 " v-else>
                     <div v-for="(i,index) in 6" class=" "  :key="i"
                         >
                         <figure class="fallback-img" >
