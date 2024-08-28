@@ -13,7 +13,8 @@ class CounterComponent extends Component
 
     public ?int $max_pax = null;
 
-    public $isAllowed = true;
+    public $isAddAllowed = true;
+    public $isSubAllowed = true;
     public ?int $categoryId = null;
 
     public bool $isInitialCategory = false;
@@ -22,7 +23,8 @@ class CounterComponent extends Component
 
     public function mount(int $categoryId, string $title, bool $isInitialCategory, Collection $tripPrices, $oldCount=0): void
     {
-        $this->isAllowed = true;
+        $this->isAddAllowed = true;
+        $this->isSubAllowed = true;
         $this->categoryId = $categoryId;
         $this->title = $title;
         if($isInitialCategory){
@@ -49,14 +51,18 @@ class CounterComponent extends Component
     }
 
     #[On('update-is-allowed')]
-    public function updateIsAllowed($val = true)
+    public function updateIsAllowed($val = true, $type = 'add'): void
     {
-        $this->isAllowed = $val;
+        if($type === 'add'){
+            $this->isAddAllowed = $val;
+        }else{
+            $this->isSubAllowed = $val;
+        }
     }
 
     public function addNum(): void
     {
-        if($this->isAllowed){
+        if($this->isAddAllowed){
             $this->travellerCount++;
             $this->dispatch('update-traveller-count-component', $this->title);
             $this->dispatch('update-traveller-count', type: 'add', id: $this->categoryId);
@@ -66,7 +72,7 @@ class CounterComponent extends Component
     public function subNum(): void
     {
         if($this->travellerCount > 0){
-            if ($this->isAllowed) {
+            if ($this->isSubAllowed) {
                 $this->travellerCount--;
                 $this->dispatch('update-traveller-count-component', $this->title, 'sub');
                 $this->dispatch('update-traveller-count', type: 'sub', id: $this->categoryId);
