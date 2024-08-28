@@ -28,7 +28,13 @@ class PriceStoreRequest extends FormRequest
             'pricing.*.sellingPrice' => ['required', 'numeric', 'min:0'],
             'pricing.*.sellingType' => ['required', 'string', Rule::in(SellingType::toArray())],
             'pricing.*.crossedPrice' => ['nullable', 'numeric', 'min:0'],
-            'pricing.*.minPax' => ['required', 'integer', 'min:1'],
+            'pricing.*.minPax' => ['required', 'integer', 'min:1', function($attribute, $value, $fail){
+                $index = explode('.', $attribute)[1];
+                $currentIndexMaxPax = $this->input("pricing." . $index .".maxPax");
+                if($currentIndexMaxPax && $value > $currentIndexMaxPax){
+                    $fail('Min pax must be less than max pax');
+                }
+            }],
             'pricing.*.maxPax' => ['nullable'],
             'pricing.*.groupDiscountEnabled' => ['required', 'boolean'],
             'pricing.*.discounts.*.min' => ['required', 'integer', 'min:1'],
