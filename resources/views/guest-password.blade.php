@@ -51,7 +51,7 @@
                                     Are you the site owner?
                                 
                                     <a class="text-secondary-100"
-                                    href="https://app.tripcart.com/login/"
+                                    href="{{env("APP_URL")}}/login/"
                                             class=""
                                         > Log in here! </a>
                                     
