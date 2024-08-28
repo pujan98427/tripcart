@@ -133,10 +133,17 @@ class TripSummary extends Component
             $total += $count;
         }
 
-        if($total >= $this->maxPax && $this->maxPax){
-            $this->dispatch('update-is-allowed', false);
-        }else{
-            $this->dispatch('update-is-allowed', true);
+        if($this->maxPax){
+            if($total == $this->maxPax){
+                $this->dispatch('update-is-allowed', false, 'add');
+                $this->dispatch('update-is-allowed', true, 'sub');
+            }else if($total < $this->maxPax){
+                $this->dispatch('update-is-allowed', true, 'add');
+                $this->dispatch('update-is-allowed', true, 'sub');
+            }
+        } else{
+            $this->dispatch('update-is-allowed', true, 'add');
+            $this->dispatch('update-is-allowed', true, 'sub');
         }
 
         return $total;
