@@ -8,20 +8,22 @@ import { useRouter } from "vue-router";
 import RankSvg from "@/svgs/RankSvg.vue";
 import DropdownCard from "@/components/DropdownCard.vue";
 import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
-import {deleteTripData } from "@/services/trip";
+import { deleteTripData } from "@/services/trip";
 import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import SettingSvg from "@/svgs/SettingSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import EditSvg from "@/svgs/EditSvg.vue";
-import { useEventBus } from '@/eventBus';
+import { useEventBus } from "@/eventBus";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
-import { useAccountStore } from "@/store/account.store.ts";
+import { useAccountStore } from "@/store/account.store";
+import PreviewLink from "@/components/PreviewLink.vue";
+
 const expandDropdown = ref<boolean>(false);
 const toast = createToaster();
 const useTrip = useTripStore();
 const accountStore = useAccountStore();
-const { generalTrip,tripCheckerStack } = storeToRefs(useTrip);
+const { generalTrip, tripCheckerStack } = storeToRefs(useTrip);
 const router = useRouter();
 const tripSeo = ref(false);
 const toggleTitleContenteditable = ref(false);
@@ -52,7 +54,6 @@ const props = defineProps({
 const show_delete_modal = ref(false);
 const deleteSlug = ref("");
 
-
 const toggleDeleteModal = (slug: string): void => {
     show_delete_modal.value = !show_delete_modal.value;
     deleteSlug.value = slug;
@@ -63,19 +64,19 @@ const confirmDelete = (): void => {
     deleteTrip(deleteSlug.value);
 };
 const deleteTrip = async (tripSlug) => {
-    try{
+    try {
         const response = await deleteTripData(tripSlug);
         toast.success("Deleted Successfully !");
         await router.push({ name: "tour-listing" });
-    }catch (error) {
+    } catch (error) {
         toast.error(error.response.data.message);
     }
 };
 const back = async () => {
-    try{
+    try {
         tripCheckerStack.value.is_back = true;
         router.push({ name: "tour-listing" });
-    }catch (error) {
+    } catch (error) {
         toast.error(error.response.data.message);
     }
 };
@@ -83,11 +84,14 @@ const cancelDelete = (): void => {
     show_delete_modal.value = false;
 };
 
-
 async function savedAsPublished() {
     try {
-          tripCheckerStack.value.is_published = true;
-        emitEvent('tripChangeEventHandler', { component:props.currentComponent?.__name??'', is_published:true,is_updated:props.tripUrl?true:false });
+        tripCheckerStack.value.is_published = true;
+        emitEvent("tripChangeEventHandler", {
+            component: props.currentComponent?.__name ?? "",
+            is_published: true,
+            is_updated: props.tripUrl ? true : false,
+        });
     } catch (error) {
         toast.error(error.response);
     }
@@ -96,7 +100,11 @@ async function savedAsPublished() {
 async function savedAsDraft() {
     try {
         tripCheckerStack.value.is_published = false;
-        emitEvent('tripChangeEventHandler', {component:props.currentComponent?.__name??'', is_published:false,is_updated:props.tripUrl?true:false });
+        emitEvent("tripChangeEventHandler", {
+            component: props.currentComponent?.__name ?? "",
+            is_published: false,
+            is_updated: props.tripUrl ? true : false,
+        });
     } catch (error) {
         toast.error(error.response);
     }
@@ -111,10 +119,7 @@ function closeSeoModal() {
     tripSeo.value = false;
 }
 
-const emits = defineEmits([
-    "toggleImageModalGeneral",
-    "updateSelectedImages",
-]);
+const emits = defineEmits(["toggleImageModalGeneral", "updateSelectedImages"]);
 
 const toggleImageModalGeneral = (socialType: string) => {
     emits("toggleImageModalGeneral", socialType);
@@ -125,7 +130,7 @@ function selectSeoImage(image, socialType = null) {
 }
 
 function showDropdown() {
-    expandDropdown.value =  !expandDropdown.value;
+    expandDropdown.value = !expandDropdown.value;
 }
 const emitAfterClickOutside = (event) => {
     if (
@@ -163,10 +168,7 @@ function toggleContentEditable() {
         class="flex items-center justify-between bg-white px-8 py-4 sticky top-0 z-[99999] border-b border-base-30"
     >
         <div class="flex items-center text-base-100">
-            <a
-                class="hover:text-primary-100 cursor-pointer"
-                @click="back"
-            >
+            <a class="hover:text-primary-100 cursor-pointer" @click="back">
                 <ArrowLeftSvg />
             </a>
             <div
@@ -194,15 +196,7 @@ function toggleContentEditable() {
         </div>
 
         <div class="flex items-center justify-end gap-4">
-            <!-- :href="postUrl"
-                v-if="!createMode" -->
-            <a
-                :href="tripUrl ?? '#'"
-                target="_blank"
-                class="text-base-100 hover:text-primary-100"
-            >
-                <PreviewSvg />
-            </a>
+            <PreviewLink :url="tripUrl" />
             <button
                 v-if="props.pageId"
                 @click.prevent="toggleSeoModal"
@@ -213,9 +207,12 @@ function toggleContentEditable() {
                 </span>
                 SEO
             </button>
-            <Button :primaryOutline="true"
+            <Button
+                :primaryOutline="true"
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                :disabled="useTrip.isTripSaved && (!tripCheckerStack.is_published)"
+                :disabled="
+                    useTrip.isTripSaved && !tripCheckerStack.is_published
+                "
                 @button-clicked="savedAsDraft"
             >
                 Draft
@@ -250,16 +247,15 @@ function toggleContentEditable() {
                         class="min-w-[295px] postSetting showSetting right-0 z-10 px-4 transition-[max-height] duration-10000 ease-in-out inline-flex"
                         :class="expandDropdown ? '' : 'hideSetting'"
                     >
-                            <div class="inline-flex">
-                                <button
-                                    class="text-sm inline-flex gap-3 group font-semibold text-base-100 hover:text-alert-red"
-                                    @click="toggleDeleteModal(generalTrip.slug)"
-                                >
-                                    <DeleteSvg class="text-alert-red" />
-                                    Delete
-                                </button>
-                            </div>
-
+                        <div class="inline-flex">
+                            <button
+                                class="text-sm inline-flex gap-3 group font-semibold text-base-100 hover:text-alert-red"
+                                @click="toggleDeleteModal(generalTrip.slug)"
+                            >
+                                <DeleteSvg class="text-alert-red" />
+                                Delete
+                            </button>
+                        </div>
                     </DropdownCard>
                 </transition>
             </span>

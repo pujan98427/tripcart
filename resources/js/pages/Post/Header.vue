@@ -20,7 +20,8 @@ import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 import { deleteSinglePost } from "@/services/post";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
-import { Image } from "@/services/gallery/types.ts";
+import { Image } from "@/services/gallery/types";
+import PreviewLink from "@/components/PreviewLink.vue";
 
 const expandDropdown = ref<boolean>(false);
 const toast = createToaster();
@@ -47,7 +48,6 @@ const toggleDeleteModal = (slug: string): void => {
     deleteSlug.value = slug;
 };
 
-
 const cancelDelete = (): void => {
     showDeleteModal.value = false;
 };
@@ -61,7 +61,7 @@ const deletePost = async (slug: string): void => {
         const response = await deleteSinglePost(slug);
         toast.success("Deleted successfully");
         await router.push({ name: "post" });
-    }catch (error) {
+    } catch (error) {
         toast.error(error.response.data.message);
     }
 };
@@ -75,7 +75,6 @@ const toggleCategoryModal = () => {
     return emits("toggleCategoryModalPost");
 };
 
-
 const toggleSeoModal = () => {
     return emits("toggleSeoModal");
 };
@@ -88,16 +87,15 @@ const submit = (published) => {
     return emits("submit", published);
 };
 
-
 const props = defineProps<{
-    selectedImage?: Image,
-    formData?: object,
-    validationErrors?: object,
-    btnText?: string
-    createMode?: boolean
-    postUrl?: string
-    authors?:[],
-    postCategories?:[]
+    selectedImage?: Image;
+    formData?: object;
+    validationErrors?: object;
+    btnText?: string;
+    createMode?: boolean;
+    postUrl?: string;
+    authors?: [];
+    postCategories?: [];
 }>();
 
 const emitAfterClickOutside = (event) => {
@@ -108,9 +106,11 @@ const emitAfterClickOutside = (event) => {
         ".image-delete-button",
         ".category-create-modal",
         ".image-selector-modal",
-        ".delete-modal"
+        ".delete-modal",
     ];
-    const isOutside = classNames.every(className => !event.target.closest(className));
+    const isOutside = classNames.every(
+        (className) => !event.target.closest(className),
+    );
     if (isOutside) {
         expandDropdown.value = false;
     }
@@ -123,10 +123,6 @@ onMounted(() => {
 onUnmounted(() => {
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
-
-
-
-
 </script>
 
 <template>
@@ -144,14 +140,8 @@ onUnmounted(() => {
         </router-link>
 
         <div class="flex items-center justify-end gap-4">
-            <a
-                :href="postUrl"
-                v-if="!createMode"
-                target="_blank"
-                class="text-base-100 hover:text-primary-100"
-            >
-                <PreviewSvg />
-            </a>
+            <PreviewLink v-if="!createMode" :url="postUrl" />
+
             <button
                 v-if="!createMode"
                 @click.prevent="toggleSeoModal"
@@ -162,7 +152,8 @@ onUnmounted(() => {
                 </span>
                 SEO
             </button>
-            <Button :primaryOutline="true"
+            <Button
+                :primaryOutline="true"
                 classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
                 @click="submit(false)"
                 :disabled="!formData.published && !createMode"
@@ -247,19 +238,17 @@ onUnmounted(() => {
                                             Replace
                                         </Button>
 
-
-                                       <Button
-                                         :danger="true"
-                                         class="py-[7px] px-6 text-sm image-delete-button"
-                                         @click.prevent="
+                                        <Button
+                                            :danger="true"
+                                            class="py-[7px] px-6 text-sm image-delete-button"
+                                            @click.prevent="
                                                 removeImageFromGallery(
                                                     props.selectedImage.id,
                                                 )
                                             "
-                                       >
+                                        >
                                             Delete
                                         </Button>
-
                                     </div>
                                 </div>
                             </fieldset>
@@ -275,34 +264,35 @@ onUnmounted(() => {
                                 <v-select
                                     :options="postCategories"
                                     clearable
-                                    class=" w-full mt-2 text-sm"
+                                    class="w-full mt-2 text-sm"
                                     placeholder="Select Category"
                                     selectOnTab
                                     multiple
                                     v-model="formData.post_category_id"
-                                    :reduce="(post_category) => post_category.id"
+                                    :reduce="
+                                        (post_category) => post_category.id
+                                    "
                                 >
                                     <template v-slot:no-options>
                                         <span></span>
                                     </template>
                                     <template #list-footer>
-                                    <div
-                                        class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full"
-                                    >
-                                        <button
-                                            class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
-                                            type="button"
-                                            @click="toggleCategoryModal"
+                                        <div
+                                            class="text-right pt-2.5 pb-4 px-2 border-t border-base-20 bg-white sticky bottom-0 left-0 w-full"
                                         >
-                                            Add Category
-                                        </button>
-                                    </div>
-                                </template>
+                                            <button
+                                                class="text-primary-100 font-normal text-sm hover:text-primary-100 underline-offset-4 hover:underline-offset-[6px] underline"
+                                                type="button"
+                                                @click="toggleCategoryModal"
+                                            >
+                                                Add Category
+                                            </button>
+                                        </div>
+                                    </template>
                                 </v-select>
                                 <ValidationError
                                     :errors="validationErrors.post_category_id"
                                 />
-
                             </fieldset>
                             <div class="border-b border-base-20 my-4"></div>
                             <fieldset>
@@ -317,7 +307,7 @@ onUnmounted(() => {
                                     :options="authors"
                                     v-model="formData.author_id"
                                     clearable
-                                    class=" w-full mt-2 text-sm"
+                                    class="w-full mt-2 text-sm"
                                     placeholder="Select Author"
                                     selectOnTab
                                     :reduce="(author) => author.id"
@@ -351,9 +341,7 @@ onUnmounted(() => {
 </template>
 
 <style scoped>
-
 .showSetting {
-
     max-height: 1500px !important;
     transition: max-height 200ms ease-in-out;
     animation-iteration-count: infinite;
@@ -367,5 +355,4 @@ onUnmounted(() => {
     animation-iteration-count: infinite;
     animation-direction: alternate;
 }
-
 </style>

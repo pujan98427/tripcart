@@ -21,6 +21,7 @@ import { usePageStore } from "@/store/page.store.ts";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types.ts";
 import { deleteSinglePost } from "@/services/post";
+import PreviewLink from "@/components/PreviewLink.vue";
 
 const toast = createToaster();
 const router = useRouter();
@@ -36,7 +37,7 @@ const emits = defineEmits([
     "removeImageFromGallery",
     "submit",
     "toggleSeoModal",
-    "imageSelected"
+    "imageSelected",
 ]);
 
 // Delete
@@ -51,26 +52,25 @@ const toggleDeleteModal = (slug: string): void => {
 const cancelDelete = (): void => {
     showDeleteModal.value = false;
 };
-const confirmDelete = async() => {
+const confirmDelete = async () => {
     showDeleteModal.value = false;
     try {
-        const response = await store.dispatchDeletePage(deleteSlug.value);;
+        const response = await store.dispatchDeletePage(deleteSlug.value);
         toast.success("Deleted successfully");
         await router.push({ name: "blog-page" });
-    }catch (error) {
+    } catch (error) {
         toast.error(error.response.data.message);
     }
 };
 
 const deletePage = async (slug: string): void => {
-    try{
-        const response = await deleteBlogPage(slug)
+    try {
+        const response = await deleteBlogPage(slug);
         router.push({ name: "blog-page" });
         toast.success("Deleted successfully");
-    }catch(error){
+    } catch (error) {
         toast.error(error.response.data.message);
     }
-
 };
 // end delete
 
@@ -97,12 +97,11 @@ const props = defineProps<{
     btnText?: string;
     createMode?: boolean;
     pageUrl?: string;
-    pages?:[];
+    pages?: [];
     loading: false;
 }>();
 
 const emitAfterClickOutside = (event) => {
-
     const classNames = [
         ".postSetting",
         ".postSettingIcon",
@@ -110,7 +109,9 @@ const emitAfterClickOutside = (event) => {
         ".image-delete-button",
         ".image-selector-modal",
     ];
-    const isOutside = classNames.every(className => !event.target.closest(className));
+    const isOutside = classNames.every(
+        (className) => !event.target.closest(className),
+    );
     if (isOutside) {
         expandDropdown.value = false;
     }
@@ -124,9 +125,8 @@ onUnmounted(() => {
     window.removeEventListener("click", emitAfterClickOutside, false);
 });
 function fileSelected(file: Image) {
-    emits('imageSelected', file)
+    emits("imageSelected", file);
 }
-
 </script>
 
 <template>
@@ -144,7 +144,8 @@ function fileSelected(file: Image) {
         </router-link>
 
         <div class="flex items-center justify-end gap-4">
-            <a
+            <PreviewLink v-if="!createMode" :url="pageUrl.trim()" />
+            <!-- <a
                 :href="pageUrl.trim()"
                 class="text-base-100 hover:text-primary-100"
                 v-if="!createMode"
@@ -165,7 +166,7 @@ function fileSelected(file: Image) {
                         stroke-linejoin="round"
                     />
                 </svg>
-            </a>
+            </a> -->
             <button
                 v-if="!createMode"
                 @click.prevent="toggleSeoModal"
@@ -176,10 +177,13 @@ function fileSelected(file: Image) {
                 </span>
                 SEO
             </button>
-            <Button :primaryOutline="true"
-                    classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
-                    :disabled="!formData.published && !createMode"
-                    @click="submit(false)">Draft</Button>
+            <Button
+                :primaryOutline="true"
+                classes="py-[11px] gap-2 inline-flex  px-6  text-sm"
+                :disabled="!formData.published && !createMode"
+                @click="submit(false)"
+                >Draft</Button
+            >
             <Button
                 :loading="loading"
                 classes="py-[11px]  inline-flex   px-6  text-sm"
@@ -213,29 +217,49 @@ function fileSelected(file: Image) {
                     >
                         <div class="post-sidebar">
                             <fieldset>
-                                <label class="text-sm inline-flex gap-3 font-semibold text-base-100" for="">
+                                <label
+                                    class="text-sm inline-flex gap-3 font-semibold text-base-100"
+                                    for=""
+                                >
                                     <KidStarSvg class="text-base-50" />
                                     Featured image
                                 </label>
                                 <div class="mt-1" v-if="!props.selectedImage">
                                     <div
                                         class="rounded-lg p-4 cursor-pointer text-center border border-dark w-full"
-                                        @click="toggleImageModal">
-                                        <span class="inline-block text-center text-primary-100">
+                                        @click="toggleImageModal"
+                                    >
+                                        <span
+                                            class="inline-block text-center text-primary-100"
+                                        >
                                             <UploadSvg />
                                         </span>
                                         <p class="text-sm">
-                                            <span class="font-semibold text-primary-100">Open Image Gallery</span>
+                                            <span
+                                                class="font-semibold text-primary-100"
+                                                >Open Image Gallery</span
+                                            >
                                         </p>
                                     </div>
                                 </div>
 
                                 <div class="mt-2" v-if="props.selectedImage">
-                                    <div v-if="props.selectedImage" class="group mx-auto relative h-[198px] rounded-md overflow-hidden">
-                                        <img :src="props.selectedImage.path" class="rounded-md w-full h-full object-cover" />
+                                    <div
+                                        v-if="props.selectedImage"
+                                        class="group mx-auto relative h-[198px] rounded-md overflow-hidden"
+                                    >
+                                        <img
+                                            :src="props.selectedImage.path"
+                                            class="rounded-md w-full h-full object-cover"
+                                        />
                                     </div>
-                                    <div class="mt-4 flex items-center justify-center gap-4">
-                                        <Button class="py-[7px] px-6 text-sm" @click="toggleImageModal">
+                                    <div
+                                        class="mt-4 flex items-center justify-center gap-4"
+                                    >
+                                        <Button
+                                            class="py-[7px] px-6 text-sm"
+                                            @click="toggleImageModal"
+                                        >
                                             Replace
                                         </Button>
 
