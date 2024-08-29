@@ -127,7 +127,7 @@ async function handleDateFilter(date, type) {
             <AsideMenu />
             <section class="pl-[282px] flex-1 h-full relative overflow-hidden">
                 <div class="max-w-[1139px] p-8 mx-auto">
-                    <div
+                    <!-- <div
                         class="bg-[#FFF5EB] border border-[#E3B98E] px-6 py-4 rounded-2xl mb-6"
                         v-if="
                             authStore.user?.trial_remaining_days &&
@@ -163,7 +163,7 @@ async function handleDateFilter(date, type) {
                             </p>
 
                         </div>
-                    </div>
+                    </div> -->
                     <div class="grid gap-5 grid-cols-3">
                         <div
                             class="border border-base-30 rounded-xl p-4 gap-2 flex items-end justify-between"
