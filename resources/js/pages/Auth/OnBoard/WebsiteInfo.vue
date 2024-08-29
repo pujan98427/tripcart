@@ -26,7 +26,7 @@ async function fetchCategories() {
         const response = await getCategories();
         categories.value = response.data.data;
     } catch (error) {
-        console.log(error);
+        // console.log(error);
     }
 }
 
@@ -127,7 +127,6 @@ const saveWebsiteInfo = async () => {
         }
     } catch (error) {
         validationError.value = error.response.data.errors;
-        console.log(error);
     } finally {
         submitting.value = false;
     }
@@ -280,13 +279,13 @@ const validationError = ref<ErrorInterface>({});
                     Back
                 </Button>
                 <div class="flex items-center gap-4">
-                    <Button
+                    <!-- <Button
                         button-type="button"
                         classes="py-[11px] px-6 !border-secondary-100 !bg-secondary-100 hover:!border-secondary-100 hover:!bg-white hover:!text-secondary-100"
                         @click.prevent="router.push({ name: 'agency-address' })"
                     >
                         Skip
-                    </Button>
+                    </Button> -->
                     <Button
                         button-type="submit"
                         classes="py-[11px] px-6 flex !border-secondary-100 !text-secondary-100  hover:border-secondary-100 hover:!text-white hover:!bg-secondary-100"
