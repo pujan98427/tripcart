@@ -27,13 +27,14 @@ import {
     updatePostCategoryData,
 } from "@/services/post";
 import { getSeoData } from "@/services/seo";
-import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter.ts";
+import { ToolTip } from "@/pages/Editor/helpers/editorAsideSvgImporter";
 import HelpToolSvg from "@/svgs/HelpToolSvg.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
-import { Image } from "@/services/gallery/types.ts";
-import { useAccountStore } from "@/store/account.store.ts";
+import { Image } from "@/services/gallery/types";
+import { useAccountStore } from "@/store/account.store";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
+import PreviewLink from "@/components/PreviewLink.vue";
 
 const ErrorModal = ref(false);
 const authStore = useAuthStore();
@@ -314,13 +315,8 @@ const previewUrl = computed(() => {
                                         </h2>
                                     </div>
                                     <div class="flex items-center gap-4">
-                                        <a
-                                            :href="previewUrl"
-                                            class="inline-block text-base-100 hover:text-primary-100 ml-1.5 cursor-pointer"
-                                            target="_blank"
-                                        >
-                                            <PreviewSvg />
-                                        </a>
+                                        <PreviewLink :url="previewUrl" />
+
                                         <button
                                             class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
                                             @click.prevent="toggleSeoModal"
@@ -517,7 +513,9 @@ const previewUrl = computed(() => {
                                             >
                                                 <Button
                                                     class="py-2.5 px-6"
-                                                    @click.prevent="$refs.categoryImage.openDialog()"
+                                                    @click.prevent="
+                                                        $refs.categoryImage.openDialog()
+                                                    "
                                                 >
                                                     Replace
                                                 </Button>

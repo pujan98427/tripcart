@@ -9,6 +9,7 @@ import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import DesktopSvg from "@/svgs/DesktopSvg.vue";
 import TabletSvg from "@/svgs/TabletSvg.vue";
 import MobileSvg from "@/svgs/MobileSvg.vue";
+import PreviewLink from "@/components/PreviewLink.vue";
 
 export default {
     components: { HomeSvg, BlogSvg },
@@ -34,7 +35,7 @@ import { useRouter } from "vue-router";
 const { emitEvent } = useEventBus();
 const router = useRouter();
 const expandDropdown = ref<boolean>(false);
-const responsiveMode = ref('desktop');
+const responsiveMode = ref("desktop");
 const counter = ref<number>(1);
 const builderStore = useBuilderStore();
 const { selectedPageId } = storeToRefs(builderStore);
@@ -135,43 +136,37 @@ function responsiveToggler(mode: string) {
             </v-select>
         </div>
         <div class="flex items-center gap-6">
-        <div class="flex items-center gap-2 p-1 rounded-lg bg-primary-10">
-            <span class=" rounded-md p-2 cursor-pointer hover:bg-white hover:shadow-1 "
-                @click="responsiveToggler('desktop')"
-                :class="responsiveMode === 'desktop' ? 'bg-white shadow-1' : ''"
-            >
-                <DesktopSvg />
-            </span>
-            <span class=" rounded-md p-2 cursor-pointer hover:bg-white hover:shadow-1"
-            @click="responsiveToggler('tablet')"
-              :class="responsiveMode === 'tablet' ? 'bg-white shadow-1' : ''"
-            >
-                <TabletSvg />
-            </span>
-            <span class=" rounded-md p-2 cursor-pointer hover:bg-white hover:shadow-1"
-            @click="responsiveToggler('mobile')"
-              :class="responsiveMode === 'mobile' ? 'bg-white shadow-1' : ''"
-            >
-               <MobileSvg />
-            </span>
-        </div>
-            <a
-                target="_blank"
-                :href="getPreviewUrl()"
-                class="cursor-pointer relative group"
-            >
-                <span class="inline-block mr-3.5 group-hover:text-primary-100">
-                    <PreviewSvg />
+            <div class="flex items-center gap-2 p-1 rounded-lg bg-primary-10">
+                <span
+                    class="rounded-md p-2 cursor-pointer hover:bg-white hover:shadow-1"
+                    @click="responsiveToggler('desktop')"
+                    :class="
+                        responsiveMode === 'desktop' ? 'bg-white shadow-1' : ''
+                    "
+                >
+                    <DesktopSvg />
                 </span>
                 <span
-                    class="invisible z-[9999] absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                    class="rounded-md p-2 cursor-pointer hover:bg-white hover:shadow-1"
+                    @click="responsiveToggler('tablet')"
+                    :class="
+                        responsiveMode === 'tablet' ? 'bg-white shadow-1' : ''
+                    "
                 >
-                    <span
-                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                    ></span>
-                    Preview
+                    <TabletSvg />
                 </span>
-            </a>
+                <span
+                    class="rounded-md p-2 cursor-pointer hover:bg-white hover:shadow-1"
+                    @click="responsiveToggler('mobile')"
+                    :class="
+                        responsiveMode === 'mobile' ? 'bg-white shadow-1' : ''
+                    "
+                >
+                    <MobileSvg />
+                </span>
+            </div>
+            <PreviewLink :url="getPreviewUrl()" />
+
             <Button
                 class="admin py-[11px] px-6 group rounded-lg text-white border font-medium transition-all"
                 @click="builderStore.saveUserBlockLayouts"

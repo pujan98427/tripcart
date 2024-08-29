@@ -23,7 +23,16 @@ class GuestSession
         if ($request->has('sessionId')) {
             if (Hash::check(agency()->site_password, $request->get('sessionId'))) {
                 session(['guest_session_id' => \Illuminate\Support\Str::uuid()->toString()]);
-                return redirect('/');
+
+                /**
+                 * Remove Session ID from the URL
+                 */
+                $redirectUrl = $request->url();
+                $queryParams = $request->query();
+                unset($queryParams['sessionId']);
+                $query = http_build_query($queryParams);
+
+                return redirect()->to($redirectUrl . ($query ? '?' . $query : ''));
             }
         }
 
@@ -31,7 +40,7 @@ class GuestSession
          * Extract the host from the URL
          */
         $host = $request->getHost();
-        $baseDomains = ['tripcart.site', 'codewingproducts.com', 'tripcart.test', 'tripcart.io','excurlo.site'];
+        $baseDomains = ['tripcart.site', 'codewingproducts.com', 'tripcart.test', 'tripcart.io', 'excurlo.site'];
 
         /**
          * Allow access for localhost or authenticated users

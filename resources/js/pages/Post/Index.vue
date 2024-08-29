@@ -21,6 +21,7 @@ import { computed } from "@vue/reactivity";
 import { useRouter } from "vue-router";
 import EmptyCase from "@/components/EmptyCase.vue";
 import Api from "@/services/Api.ts";
+import PreviewLink from "@/components/PreviewLink.vue";
 import {
     copyPost,
     deleteMultiplePost,
@@ -226,7 +227,7 @@ const fetchSeo = async (): void => {
                 <div
                     class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
                 ></div>
-            
+
                 <div class="-mt-6" v-if="loading">
                     <TableLoader />
                 </div>
@@ -348,21 +349,9 @@ const fetchSeo = async (): void => {
                                             class="px-6 py-4 text-center whitespace-nowrap"
                                         >
                                             <span class="space-x-4">
-                                                <a
-                                                    :href="`${authStore.user.agency_domain}/${post.slug}/`"
-                                                    target="_blank"
-                                                    class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                                >
-                                                    <PreviewSvg />
-                                                    <span
-                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                    >
-                                                        <span
-                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                        ></span>
-                                                        Preview
-                                                    </span>
-                                                </a>
+                                                <PreviewLink
+                                                    :url="`${authStore.user.agency_domain}/${post.slug}/`"
+                                                />
                                                 <router-link
                                                     :to="{
                                                         name: 'update-post',
@@ -384,7 +373,9 @@ const fetchSeo = async (): void => {
                                                 </router-link>
                                                 <span
                                                     class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                                    @click="clonePost(post.slug)"
+                                                    @click="
+                                                        clonePost(post.slug)
+                                                    "
                                                 >
                                                     <CopySvg />
                                                     <span
@@ -400,7 +391,9 @@ const fetchSeo = async (): void => {
                                                 <span
                                                     class="inline-block relative group text-alert-red hover:text-alert-red/90 cursor-pointer"
                                                     @click="
-                                                        toggleDeleteModal(post.slug)
+                                                        toggleDeleteModal(
+                                                            post.slug,
+                                                        )
                                                     "
                                                 >
                                                     <DeleteSvg />
