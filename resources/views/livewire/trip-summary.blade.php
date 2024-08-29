@@ -1,6 +1,6 @@
 <div class="{{ $type == 'desktop' ? 'flex-[0_0_380px]  sticky top-8 hidden lg:block' : '' }}">
     <div class="bg-[rgb(var(--white-color))] shadow-6 p-6 border border-[rgb(var(--base-color-30))] rounded-2xl">
-        <div class="flex gap-4">
+        <div class="flex items-center gap-4">
             <figure class="w-[100px] h-[100px]">
                 @if ($trip->defaultImage)
                     <img class="rounded-2xl w-full h-full object-cover"
