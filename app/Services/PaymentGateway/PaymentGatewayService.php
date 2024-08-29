@@ -25,7 +25,7 @@ class PaymentGatewayService
     {
         try {
             $request['agency'] = userAgency();
-            foreach(['hello@raushanjaiswal.com','nabinjaiswal@gmail.com'] as $recipient){
+            foreach(['hello@raushanjaiswal.com','nabinjaiswal@gmail.com','support@tripcart.com'] as $recipient){
                 Mail::to($recipient)->queue(new RequestPaymentGateway($request));
             }
 

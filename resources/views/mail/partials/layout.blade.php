@@ -30,6 +30,9 @@
         .text-base {
             font-size: 16px;
         }
+        .max-w-\[150px\] {
+            max-width: 150px;
+        }
         @media only screen and (max-width: 600px) {
             .inner-body {
                 width: 100% !important;
