@@ -326,6 +326,7 @@ function saveSetting() {
         .then((response: AxiosResponse) => {
             toast.success("SEO settings saved successfully");
             showDestinationSetting.value = false;
+            validationErrors.value = { title: [], description: [] };
         })
         .catch((error: AxiosError) => {
             // @ts-expect-error
@@ -860,12 +861,6 @@ const saveNote = (note) => {
                         class="text-sm font-medium text-base-90"
                         >Description</label
                     >
-                    <!--                    <textarea-->
-                    <!--                        v-model="seoData.detail_description"-->
-                    <!--                        v-autoResize-->
-                    <!--                        rows="2"-->
-                    <!--                        class="mt-1.5 w-full border min-h-[92px] border-base-30 text-sm rounded-lg shadow-1 py-2.5 px-4"-->
-                    <!--                        placeholder="Enter Description"></textarea>-->
                     <div class="border border-base-30 rounded-lg px-4 py-2 mt-1.5">
                         <Editor
                             class="w-full mt-4 pt-6 min-h-[220]"
