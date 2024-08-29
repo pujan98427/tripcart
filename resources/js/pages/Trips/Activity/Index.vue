@@ -16,7 +16,7 @@ import { createToaster } from "@/toast";
 import { computed } from "@vue/reactivity";
 import { useDebounceFn } from "@vueuse/core";
 import axios, { AxiosError, AxiosResponse } from "axios";
-import { onMounted,onUnmounted, ref, watch } from "vue";
+import { onMounted, onUnmounted, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { getSeoData } from "@/services/seo";
 import { Image } from "@/services/gallery/types.ts";
@@ -35,6 +35,8 @@ import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import EditorjsRender from "@/editorjs/EditorjsRender.vue";
 import Editor from "@/components/Editor.vue";
 import { useEventBus } from "@/eventBus";
+import PreviewLink from "@/components/PreviewLink.vue";
+
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const toast = createToaster();
@@ -371,198 +373,134 @@ const saveNote = (note) => {
                             </Button>
                         </div>
                     </div>
-                        <div class="" v-if="loading">
-                            <TableLoader />
-                        </div>
-                        <template v-else>
-                            <EmptyCase
-                                v-if="activities.data.length < 1 && !loading"
-                                :title="emptyMessage.title"
-                            >
-                            </EmptyCase>
-                            <div
-                                class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
-                                v-else
-                            >
-                                <table class="w-full rounded-lg">
-                                    <thead class="w-full">
-                                        <tr class="rounded-t-2xl bg-base-10">
-                                            <th
-                                                class="px-6 py-3 flex items-center gap-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
-                                            >
-                                                <span
-                                                    class="inline-flex items-center"
-                                                >
-                                                    <input
-                                                        class="hidden select-all-checkbox"
-                                                        type="checkbox"
-                                                        id="checkAllActivities"
-                                                        :checked="isAllChecked"
-                                                        @click="checkAllActivities"
-                                                        v-model="isAllSelected"
-                                                    />
-                                                    <label
-                                                        for="checkAllActivities"
-                                                        class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
-                                                    ></label>
-                                                </span>
-                                                <span
-                                                    class="align-middle inline-flex items-center gap-1"
-                                                    >Activities
-                                                </span>
-                                            </th>
-                                            <th
-                                                class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
-                                            >
-                                                Description
-                                            </th>
-
-                                            <th
-                                                class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
-                                            >
-                                                Tours
-                                            </th>
-                                            <th
-                                                class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
-                                            >
-                                                Actions
-                                            </th>
-                                        </tr>
-                                    </thead>
-                                    <tbody class="w-full">
-                                        <template
-                                            v-for="(
-                                                activity, index
-                                            ) in activities.data"
-                                            :key="index"
+                    <div class="" v-if="loading">
+                        <TableLoader />
+                    </div>
+                    <template v-else>
+                        <EmptyCase
+                            v-if="activities.data.length < 1 && !loading"
+                            :title="emptyMessage.title"
+                        >
+                        </EmptyCase>
+                        <div
+                            class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                            v-else
+                        >
+                            <table class="w-full rounded-lg">
+                                <thead class="w-full">
+                                    <tr class="rounded-t-2xl bg-base-10">
+                                        <th
+                                            class="px-6 py-3 flex items-center gap-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
                                         >
-                                            <tr
-                                                class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
+                                            <span
+                                                class="inline-flex items-center"
                                             >
-                                                <td
-                                                    class="px-6 py-4 w-[200px] md:w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
+                                                <input
+                                                    class="hidden select-all-checkbox"
+                                                    type="checkbox"
+                                                    id="checkAllActivities"
+                                                    :checked="isAllChecked"
+                                                    @click="checkAllActivities"
+                                                    v-model="isAllSelected"
+                                                />
+                                                <label
+                                                    for="checkAllActivities"
+                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                ></label>
+                                            </span>
+                                            <span
+                                                class="align-middle inline-flex items-center gap-1"
+                                                >Activities
+                                            </span>
+                                        </th>
+                                        <th
+                                            class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                        >
+                                            Description
+                                        </th>
+
+                                        <th
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
+                                        >
+                                            Tours
+                                        </th>
+                                        <th
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm text-center"
+                                        >
+                                            Actions
+                                        </th>
+                                    </tr>
+                                </thead>
+                                <tbody class="w-full">
+                                    <template
+                                        v-for="(
+                                            activity, index
+                                        ) in activities.data"
+                                        :key="index"
+                                    >
+                                        <tr
+                                            class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
+                                        >
+                                            <td
+                                                class="px-6 py-4 w-[200px] md:w-[400px] relative font-medium text-sm text-base-100 text-left align-middle"
+                                            >
+                                                <span
+                                                    class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
                                                 >
                                                     <span
-                                                        class="mr-3 inline-block absolute top-2/4 -translate-y-2/4"
+                                                        class="inline-flex items-center"
                                                     >
-                                                        <span
-                                                            class="inline-flex items-center"
-                                                        >
-                                                            <input
-                                                                class="hidden simple-checkbox"
-                                                                type="checkbox"
-                                                                :id="activity.slug"
-                                                                :value="
-                                                                    activity.slug
-                                                                "
-                                                                v-model="
-                                                                    checkedActivities
-                                                                "
-                                                            />
-                                                            <label
-                                                                :for="activity.slug"
-                                                                class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
-                                                            ></label>
-                                                        </span>
+                                                        <input
+                                                            class="hidden simple-checkbox"
+                                                            type="checkbox"
+                                                            :id="activity.slug"
+                                                            :value="
+                                                                activity.slug
+                                                            "
+                                                            v-model="
+                                                                checkedActivities
+                                                            "
+                                                        />
+                                                        <label
+                                                            :for="activity.slug"
+                                                            class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                        ></label>
                                                     </span>
-                                                    <div
-                                                        class="flex items-center pl-8"
+                                                </span>
+                                                <div
+                                                    class="flex items-center pl-8"
+                                                >
+                                                    <span
+                                                        class="align-middle basis-10 inline-block mr-3"
+                                                        v-if="
+                                                            activity.thumbnail
+                                                        "
                                                     >
-                                                        <span
-                                                            class="align-middle basis-10 inline-block mr-3"
+                                                        <img
                                                             v-if="
                                                                 activity.thumbnail
                                                             "
-                                                        >
-                                                            <img
-                                                                v-if="
-                                                                    activity.thumbnail
-                                                                "
-                                                                :src="
-                                                                    activity.thumbnail
-                                                                "
-                                                                alt="Activity image"
-                                                                class="w-10 h-10 object-cover rounded-lg"
-                                                            />
-                                                        </span>
-                                                        <span
-                                                            class="align-middle basis-10 inline-block mr-3"
-                                                            v-else
-                                                        >
-                                                            <PlaceholderSvg
-                                                                class="w-10 h-10 rounded-lg"
-                                                            />
-                                                        </span>
-
-                                                        <span
-                                                            class="align-middle inline-block overflow-hidden flex-1"
-                                                        >
-                                                            <router-link
-                                                                class="line-clamp-2 hover:text-primary-100"
-                                                                :to="{
-                                                                    name: 'update-activity',
-                                                                    params: {
-                                                                        slug: activity.slug,
-                                                                    },
-                                                                }"
-                                                            >
-                                                                {{ activity.name }}
-                                                            </router-link>
-                                                        </span>
-                                                    </div>
-                                                </td>
-
-                                                <td
-                                                    class="px-6 py-4 text-sm text-base-70 w-[200px] md:w-[400px]"
-                                                >
-                                                    <span class="line-clamp-2">
-                                                        <editorjs-render
-                                                            v-if="
-                                                                activity.description &&
-                                                                activity.description
-                                                                    .blocks &&
-                                                                activity.description
-                                                                    .blocks.length >
-                                                                    0
+                                                            :src="
+                                                                activity.thumbnail
                                                             "
-                                                            :blocks="[
-                                                                activity.description
-                                                                    .blocks[0],
-                                                            ]"
+                                                            alt="Activity image"
+                                                            class="w-10 h-10 object-cover rounded-lg"
                                                         />
                                                     </span>
-                                                </td>
+                                                    <span
+                                                        class="align-middle basis-10 inline-block mr-3"
+                                                        v-else
+                                                    >
+                                                        <PlaceholderSvg
+                                                            class="w-10 h-10 rounded-lg"
+                                                        />
+                                                    </span>
 
-                                                <td
-                                                    class="px-6 py-4 text-sm text-center w-[100px]"
-                                                >
-                                                    {{
-                                                        activity.trips_count > 0
-                                                            ? activity.trips_count
-                                                            : "-"
-                                                    }}
-                                                </td>
-                                                <td
-                                                    class="px-6 py-4 whitespace-nowrap text-center"
-                                                >
-                                                    <span class="space-x-4">
-                                                        <a
-                                                            :href="`${authStore.user.agency_domain}/${seoData.activity ?? ''}/${activity.slug}/`"
-                                                            target="_blank"
-                                                            class="inline-block text-base-50 relative group hover:text-primary-100 cursor-pointer"
-                                                        >
-                                                            <PreviewSvg />
-                                                            <span
-                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                            >
-                                                                <span
-                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                                ></span>
-                                                                Preview
-                                                            </span>
-                                                        </a>
+                                                    <span
+                                                        class="align-middle inline-block overflow-hidden flex-1"
+                                                    >
                                                         <router-link
-                                                            class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                                                            class="line-clamp-2 hover:text-primary-100"
                                                             :to="{
                                                                 name: 'update-activity',
                                                                 params: {
@@ -570,83 +508,134 @@ const saveNote = (note) => {
                                                                 },
                                                             }"
                                                         >
-                                                            <EditSvg />
-                                                            <span
-                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                            >
-                                                                <span
-                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                                ></span>
-                                                                Edit
-                                                            </span>
+                                                            {{ activity.name }}
                                                         </router-link>
+                                                    </span>
+                                                </div>
+                                            </td>
 
+                                            <td
+                                                class="px-6 py-4 text-sm text-base-70 w-[200px] md:w-[400px]"
+                                            >
+                                                <span class="line-clamp-2">
+                                                    <editorjs-render
+                                                        v-if="
+                                                            activity.description &&
+                                                            activity.description
+                                                                .blocks &&
+                                                            activity.description
+                                                                .blocks.length >
+                                                                0
+                                                        "
+                                                        :blocks="[
+                                                            activity.description
+                                                                .blocks[0],
+                                                        ]"
+                                                    />
+                                                </span>
+                                            </td>
+
+                                            <td
+                                                class="px-6 py-4 text-sm text-center w-[100px]"
+                                            >
+                                                {{
+                                                    activity.trips_count > 0
+                                                        ? activity.trips_count
+                                                        : "-"
+                                                }}
+                                            </td>
+                                            <td
+                                                class="px-6 py-4 whitespace-nowrap text-center"
+                                            >
+                                                <span class="space-x-4">
+                                                    <PreviewLink
+                                                        :url="`${authStore.user.agency_domain}/${seoData.activity ?? ''}/${activity.slug}/`"
+                                                    />
+                                                    <router-link
+                                                        class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+                                                        :to="{
+                                                            name: 'update-activity',
+                                                            params: {
+                                                                slug: activity.slug,
+                                                            },
+                                                        }"
+                                                    >
+                                                        <EditSvg />
                                                         <span
-                                                            class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
-                                                            @click="
-                                                                toggleDeleteModal(
-                                                                    activity.slug,
-                                                                )
-                                                            "
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
                                                         >
-                                                            <DeleteSvg />
                                                             <span
-                                                                class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
-                                                            >
-                                                                <span
-                                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
-                                                                ></span>
-                                                                Delete
-                                                            </span>
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            ></span>
+                                                            Edit
+                                                        </span>
+                                                    </router-link>
+
+                                                    <span
+                                                        class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
+                                                        @click="
+                                                            toggleDeleteModal(
+                                                                activity.slug,
+                                                            )
+                                                        "
+                                                    >
+                                                        <DeleteSvg />
+                                                        <span
+                                                            class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                        >
+                                                            <span
+                                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                            ></span>
+                                                            Delete
                                                         </span>
                                                     </span>
-                                                </td>
-                                            </tr>
-                                        </template>
-                                    </tbody>
-                                    <transition
-                                        enter-active-class="transition ease-out duration-100"
-                                        enter-from-class="transform opacity-0 scale-95"
-                                        enter-to-class="transform opacity-100 scale-100"
-                                        leave-active-class="transition ease-in duration-75"
-                                        leave-from-class="transform opacity-100 scale-100"
-                                        leave-to-class="transform opacity-0 scale-95"
-                                    >
-                                        <DeleteModal
-                                            v-if="show_delete_modal"
-                                            @confirmDelete="confirmDelete"
-                                            @cancelDelete="cancelDelete"
-                                        />
-                                    </transition>
-                                    <transition
-                                        enter-active-class="transition-all ease duration-200"
-                                        enter-from-class="opacity-0"
-                                        enter-to-class="translate-y-0"
-                                        leave-active-class="transition-all ease duration-200"
-                                        leave-from-class="translate-y-0"
-                                        leave-to-class="opacity-0 translate-y-10"
-                                    >
-                                        <MultiDelete
-                                            v-if="checkedActivities.length > 0"
-                                            :imageIds="checkedActivities"
-                                            @deleteClicked="toggleDeleteModal"
-                                            @deleteCancelled="cancelDeleteSelected"
-                                        ></MultiDelete>
-                                    </transition>
-                                </table>
-                            </div>
-                            <Pagination
-                                v-if="
-                                    activities.meta &&
-                                    activities.meta.total > filters.perPage
-                                "
-                                :meta="activities.meta"
-                                :class="'pb-0'"
-                                :links="activities.links"
-                                @buttonClicked="paginationData"
-                            ></Pagination>
-                        </template>
-
+                                                </span>
+                                            </td>
+                                        </tr>
+                                    </template>
+                                </tbody>
+                                <transition
+                                    enter-active-class="transition ease-out duration-100"
+                                    enter-from-class="transform opacity-0 scale-95"
+                                    enter-to-class="transform opacity-100 scale-100"
+                                    leave-active-class="transition ease-in duration-75"
+                                    leave-from-class="transform opacity-100 scale-100"
+                                    leave-to-class="transform opacity-0 scale-95"
+                                >
+                                    <DeleteModal
+                                        v-if="show_delete_modal"
+                                        @confirmDelete="confirmDelete"
+                                        @cancelDelete="cancelDelete"
+                                    />
+                                </transition>
+                                <transition
+                                    enter-active-class="transition-all ease duration-200"
+                                    enter-from-class="opacity-0"
+                                    enter-to-class="translate-y-0"
+                                    leave-active-class="transition-all ease duration-200"
+                                    leave-from-class="translate-y-0"
+                                    leave-to-class="opacity-0 translate-y-10"
+                                >
+                                    <MultiDelete
+                                        v-if="checkedActivities.length > 0"
+                                        :imageIds="checkedActivities"
+                                        @deleteClicked="toggleDeleteModal"
+                                        @deleteCancelled="cancelDeleteSelected"
+                                    ></MultiDelete>
+                                </transition>
+                            </table>
+                        </div>
+                        <Pagination
+                            v-if="
+                                activities.meta &&
+                                activities.meta.total > filters.perPage
+                            "
+                            :meta="activities.meta"
+                            :class="'pb-0'"
+                            :links="activities.links"
+                            @buttonClicked="paginationData"
+                        ></Pagination>
+                    </template>
                 </div>
                 <PageSeoSetting
                     v-if="activitySeo && accountStore.companyProfile.id"
@@ -691,9 +680,11 @@ const saveNote = (note) => {
                         class="text-sm font-medium text-base-90"
                         >Activity</label
                     >
-                    <div class="border border-base-30 rounded-lg px-4 py-2 mt-1.5">
+                    <div
+                        class="border border-base-30 rounded-lg px-4 py-2 mt-1.5"
+                    >
                         <Editor
-                            class="w-full  mt-4 pt-6 min-h-[220"
+                            class="w-full mt-4 pt-6 min-h-[220"
                             placeholder="Enter Description"
                             :note="seoData.detail_description"
                             @save-note="saveNote"

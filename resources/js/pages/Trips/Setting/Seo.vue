@@ -18,6 +18,7 @@ import RadioHiddenToggle from "@/components/RadioHiddenToggle.vue";
 import { useAuthStore } from "@/store/useAuthStore";
 import { debounce } from "lodash";
 import { getSeoData, updateSeoData } from "@/services/seo";
+import PreviewLink from "@/components/PreviewLink.vue";
 
 const authStore = useAuthStore();
 const toast = createToaster();
@@ -223,14 +224,9 @@ const finalUrl = computed<string>(() => {
                                             class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
                                         />
                                     </div>
-
-                                    <a
-                                        class="text-base-50 hover:text-primary-100"
-                                        :href="`${finalUrl}/${seoData.trip ?? ''}/`"
-                                        target="_blank"
-                                    >
-                                        <PreviewSvg />
-                                    </a>
+                                    <PreviewLink
+                                        :url="`${finalUrl}/${seoData.trip ?? ''}/`"
+                                    />
 
                                     <ValidationError
                                         :errors="validationErrors.trip"
@@ -271,16 +267,11 @@ const finalUrl = computed<string>(() => {
                                             class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
                                         />
                                     </div>
-
-                                    <a
-                                        class="text-base-50 hover:text-primary-100"
-                                        :href="`${finalUrl}/${
+                                    <PreviewLink
+                                        :url="`${finalUrl}/${
                                             seoData.destination ?? ''
                                         }/`"
-                                        target="_blank"
-                                    >
-                                        <PreviewSvg />
-                                    </a>
+                                    />
 
                                     <ValidationError
                                         :errors="validationErrors.trip"
@@ -321,17 +312,11 @@ const finalUrl = computed<string>(() => {
                                             class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
                                         />
                                     </div>
-
-                                    <a
-                                        class="text-base-50 hover:text-primary-100"
-                                        :href="`${finalUrl}/${
+                                    <PreviewLink
+                                        :url="`${finalUrl}/${
                                             seoData.activity ?? ''
                                         }/`"
-                                        target="_blank"
-                                    >
-                                        <PreviewSvg />
-                                    </a>
-
+                                    />
                                     <ValidationError
                                         :errors="validationErrors.destination"
                                     />
@@ -372,14 +357,9 @@ const finalUrl = computed<string>(() => {
                                             class="w-1/4 rounded-tl-[0] flex-1 rounded-bl-[0]"
                                         />
                                     </div>
-
-                                    <a
-                                        class="text-base-50 hover:text-primary-100"
-                                        :href="`${finalUrl}/${seoData.post ?? ''}/`"
-                                        target="_blank"
-                                    >
-                                        <PreviewSvg />
-                                    </a>
+                                    <PreviewLink
+                                        :url="`${finalUrl}/${seoData.post ?? ''}/`"
+                                    />
 
                                     <ValidationError
                                         :errors="validationErrors.post"
@@ -434,15 +414,17 @@ const finalUrl = computed<string>(() => {
                             <p
                                 class="text-base-70 text-sm mt-2 leading-[2] max-w-[889px]"
                             >
-                                Enable clear navigation paths for users by setting
-                                up and customizing breadcrumb trails, enhancing user
-                                experience and site accessibility across your travel
-                                agency website.
+                                Enable clear navigation paths for users by
+                                setting up and customizing breadcrumb trails,
+                                enhancing user experience and site accessibility
+                                across your travel agency website.
                             </p>
 
                             <div class="space-y-6 mt-6">
                                 <!--    field -->
-                                <div class="flex flex-col tablet-md:flex-row gap-4">
+                                <div
+                                    class="flex flex-col tablet-md:flex-row gap-4"
+                                >
                                     <div
                                         class="basis-[248px] inline-flex items-center gap-1.5"
                                     >
@@ -455,7 +437,9 @@ const finalUrl = computed<string>(() => {
                                     </div>
                                     <div class="flex-1">
                                         <SwitchToggle
-                                            v-model="seoData.is_breadcrumb_enabled"
+                                            v-model="
+                                                seoData.is_breadcrumb_enabled
+                                            "
                                         />
                                     </div>
                                 </div>
@@ -474,16 +458,22 @@ const finalUrl = computed<string>(() => {
                                             Separator</label
                                         >
                                     </div>
-                                    <div class="flex content-between gap-4 mt-4">
+                                    <div
+                                        class="flex content-between gap-4 mt-4"
+                                    >
                                         <RadioHiddenToggle
-                                            v-model="seoData.breadcrumb_separator"
+                                            v-model="
+                                                seoData.breadcrumb_separator
+                                            "
                                             value="chevron_right"
                                             name="breadcrumb_separator"
                                         >
                                             <ChevronRightSvg />
                                         </RadioHiddenToggle>
                                         <RadioHiddenToggle
-                                            v-model="seoData.breadcrumb_separator"
+                                            v-model="
+                                                seoData.breadcrumb_separator
+                                            "
                                             value="slash_divider"
                                             name="breadcrumb_separator2"
                                         >
