@@ -16,7 +16,7 @@ const router = createRouter({
 });
 
 router.beforeEach(async (to, from, next) => {
-    document.title = `Travel Engine - ${to.meta.title}`;
+    document.title = `Tripcart - ${to.meta.title}`;
 
     /**
      * Check if user is subscribed / trial remaining days

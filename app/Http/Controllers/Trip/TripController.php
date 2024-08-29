@@ -344,10 +344,23 @@ class TripController extends Controller
     public function generateSlug(Request $request)
     {
         $slug = Str::slug($request->title, '-');
-        $slugCount = Trip::query()
+        $slugs = Trip::query()
             ->whereAgencyId(userAgency('id'))
-            ->where('slug', '=', $slug)
-            ->count();
-        return response()->json(['slug' => $slugCount ? "{$slug}-{$slugCount}" : $slug]);
+            ->where('slug', 'like', $slug . '-%')
+            ->pluck('slug');
+
+        // Filter slugs that match the pattern $slug-<numeric_value>
+        $numericSlugs = $slugs->filter(function ($s) use ($slug) {
+            return preg_match('/^' . preg_quote($slug, '/') . '-\d+$/', $s);
+        });
+
+        // Extract the numeric part from the filtered slugs and find the maximum value
+        $maxNumericValue = $numericSlugs->map(function ($s) use ($slug) {
+            return (int) str_replace($slug . '-', '', $s);
+        })->max();
+
+        // Generate the new slug based on the maximum numeric value found
+        $maxSlug = $maxNumericValue ? $slug . '-' . ($maxNumericValue + 1) : $slug;
+        return response()->json(['slug' => $maxSlug]);
     }
 }

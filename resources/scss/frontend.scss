@@ -352,6 +352,10 @@ input.simple-checkbox {
     }
 }
 
+.cdx-block[contenteditable="false"]:empty{
+    @apply  hidden;
+}
+
 
 
 

@@ -112,7 +112,7 @@ async function storeRedirection() {
                         ></div>
                         <h2 class="text-3xl text-base-90">reCaptcha Integration</h2>
                         <p class="text-base-70 text-sm mt-2 leading-[2]">
-                            Tripcart integrates with reCAPTCHA, a free service that protects your website from spam and abuse. Please note, these settings are required only if you decide to use the reCAPTCHA field. <a href="https://youtu.be/eQdF8JMCYWo?t=12" class="text-primary-100" target="_blank"> Read more our detailed documentation.</a><br>
+                            Tripcart integrates with reCAPTCHA, a free service that protects your website from spam and abuse. Please note, these settings are required only if you decide to use the reCAPTCHA field. <a href="https://docs.tripcart.com/article/tools/#0-toc-title" class="text-primary-100" target="_blank" rel="noopener noreferrer nofollow"> Read more our detailed documentation.</a><br>
                             <span class="mt-1 inline-block">Please generate API key and API secret using reCAPTCHA.</span>   
                         </p>
                         <div class="border-t border-base-30 my-6"></div>

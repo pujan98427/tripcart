@@ -22,7 +22,7 @@
     // SEO meta tags
     $type = issetVal($seoMataHeaders["type"] ?? "Trip");
     $section_title = $section_title ?? "";
-    $title = issetVal($seoMataHeaders["title"] ?? $section_title);
+    $title = str_replace("{site_name}",$agency->title,issetVal($seoMataHeaders["title"] ?? $section_title));
     $nitroVerify = issetVal($seoMataHeaders["nitro_verify"] ?? "");
     $description = issetVal($seoMataHeaders["description"] ?? "");
     $keywords = issetVal($seoMataHeaders["keywords"] ?? $title);
@@ -79,9 +79,9 @@
             }
         }
     }
-    $ogTitle = $ogTitle ? $ogTitle : $title;
+    $ogTitle = str_replace("{site_name}",$agency->title,$ogTitle ? $ogTitle : $title);
     $ogDescription = $ogDescription ? $ogDescription : $description;
-    $twitterTitle = $twitterTitle ? $twitterTitle : $title;
+    $twitterTitle = str_replace("{site_name}",$agency->title,$twitterTitle ? $twitterTitle : $title);
     $twitterDescription = $twitterDescription ? $twitterDescription : $description;
     $layoutSettings = layoutSettings();
     $icon = asset("images/favicon.ico");
@@ -146,10 +146,7 @@
 @endphp
 
 <!-- Title and Description Meta Tags -->
-@section("title")
-    {{ $title }}
-    {{-- | {{ config("app.name") }} --}}
-@endsection
+@section("title") {{ $title }} @endsection
 
 <meta property="title" content="{{ $title }}" />
 <meta name="description" content="{{ $description }}" />

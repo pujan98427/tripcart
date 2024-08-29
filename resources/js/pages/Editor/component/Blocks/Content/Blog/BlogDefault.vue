@@ -252,11 +252,11 @@ const getPostsData = async () => {
                     v-for="(post, index) in postsData"
                     :key="index"
                 >
-                    <figure class="blog-thumbnail rounded-t-l overflow-hidden">
+                    <figure class="blog-thumbnail aspect-[4/3] rounded-t-l overflow-hidden">
                         <img
                             v-if="post.featured_image"
                             :src="post.featured_image"
-                            class="rounded-t-2xl"
+                            class="rounded-t-2xl object-cover aspect-[4/3]"
                             alt=""
                             srcset=""
                         />

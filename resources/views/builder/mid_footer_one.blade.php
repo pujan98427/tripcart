@@ -13,9 +13,9 @@
     </style>
 @endif
 @if (($showLogo && $siteLogo) || ($layout_settings && $layout_settings[3] && $layout_settings[3]->value) || 
-    ($layout_settings && $layout_settings[4] && $layout_settings[4]->features && count($layout_settings[4]->features) >0) || $navigations_2 || $navigations_3 || $navigations_4 || $navigations_5 || 
-    ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0] && $layout_settings[11]->fields[0]->value) || ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1] && $layout_settings[11]->fields[1]->features && count($layout_settings[11]->fields[1]->features) >0) || 
-    ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0] && $layout_settings[10]->fields[0]->value) || ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features && count($layout_settings[10]->fields[1]->features) >0) || 
+    ($layout_settings && $layout_settings[4] && $layout_settings[4]->features) || $navigations_2 || $navigations_3 || $navigations_4 || $navigations_5 || 
+    ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[0] && $layout_settings[11]->fields[0]->value) || ($layout_settings && $layout_settings[11] && $layout_settings[11]->fields && $layout_settings[11]->fields[1] && $layout_settings[11]->fields[1]->features) || 
+    ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[0] && $layout_settings[10]->fields[0]->value) || ($layout_settings && $layout_settings[10] && $layout_settings[10]->fields && $layout_settings[10]->fields[1] && $layout_settings[10]->fields[1]->features) || 
     ($layout_settings && $layout_settings[9] && $layout_settings[9]->fields && $layout_settings[9]->fields[1] && $layout_settings[9]->fields[1]->value && $layout_settings[9]->fields[0]->value==true) || (count($social_icons)>0))
     <div  id="userBlockLayout-{{ $componentIndex }}" class="bg-[rgb(var(--footerBgColor))] text-[rgb(var(--footerTextColor))] mid-footer ">
         @if ($layout_settings || $style_settings)

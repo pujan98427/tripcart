@@ -12,7 +12,7 @@ import { createToaster } from "@/toast";
 import { integer } from "@vuelidate/validators";
 import ValidationError from "@/components/ValidationError.vue";
 import { useEventBus } from '@/eventBus';
-
+import { useAccountStore} from "@/store/account.store.ts";
 import {
     deleteSocialSeo,
     getSeoSetting,
@@ -24,6 +24,7 @@ import SettingSvg from "@/svgs/SettingSvg.vue";
 import ShareSvg from "@/svgs/ShareSvg.vue";
 import RocketSvg from "@/svgs/RocketSvg.vue";
 
+const accountStore = useAccountStore();
 const { emitEvent } = useEventBus();
 let pageDescription = "";
 const toast = createToaster();
@@ -188,6 +189,7 @@ const generalSeoDetails= ref({
 
 onMounted(() => {
     fetchSeoSetting();
+    accountStore.dispatchGetAgencyProfile();
 });
 watch(() => formData.value.title, (newTitle, oldTitle) => {
     if(newTitle && oldTitle){
@@ -278,7 +280,7 @@ const fetchSeoSetting = async (): void => {
                 });
             }
             formData.value.description = takeDescription(pageDescription);
-            
+
             formData.value.title = props.title;
         } else {
             formData.value = response.data.data;
@@ -340,7 +342,7 @@ const fetchSocialSeoSetting = async (): void => {
             }
             if(generalSeoDetails.value.description){
                 socialFormData.value[socialType].description = generalSeoDetails.value.description;
-            }            
+            }
         }
     } catch (error) {
         toast.error(error.response.data.message);
@@ -499,6 +501,18 @@ const changeIndex = (): void => {
 };
 const calculatePercentage = (value, total) =>
     ((value / total) * 100).toFixed(0);
+const previewTitle = computed(() =>
+    // replace {site_name} with the actual site name i.e accountStore.companyProfile.title
+    generalSeoDetails.value.preview.title.replace("{site_name}", accountStore.companyProfile.title),
+);
+
+const getPreviewSocialTitle = (socialType) => {
+    if (socialFormData.value[socialType].title) {
+        return socialFormData.value[socialType].title.replace("{site_name}", accountStore.companyProfile.title);
+    } else {
+        return socialFormData.value[socialType].title;
+    }
+};
 const titlePercentage = computed(() =>
     calculatePercentage(generalTitleCount.value, 60),
 );
@@ -560,7 +574,7 @@ const generalDescriptionPercentage = computed(() =>
                                     {{ props.url }}
                                 </a>
                                 <h3 class="text-base mt-2">
-                                    {{ generalSeoDetails.preview.title }}
+                                    {{ previewTitle }}
                                 </h3>
 
                                 <p
@@ -580,7 +594,7 @@ const generalDescriptionPercentage = computed(() =>
                                             >Title</label
                                         >
                                         <div class="flex items-center">
-                                            <span class="text-base-70 text-sm font-medium"> 
+                                            <span class="text-base-70 text-sm font-medium">
                                                 {{ generalTitleCount }} / 60
                                                 ({{ generalSeoDetails.width.titleWidth }}px / {{ generalSeoDetails.width.maxTitleWidth }}px)
                                             </span>
@@ -937,8 +951,9 @@ const generalDescriptionPercentage = computed(() =>
                                                 </a>
                                                 <h4 class="mt-2">
                                                     {{
-                                                        socialFormData.facebook
-                                                            .title
+                                                        getPreviewSocialTitle(
+                                                            'facebook',
+                                                        )
                                                     }}
                                                 </h4>
                                                 <p class="text-sm text-base-90 mt-1">
@@ -1147,8 +1162,9 @@ const generalDescriptionPercentage = computed(() =>
                                                 </a>
                                                 <h4 class="mt-2">
                                                     {{
-                                                        socialFormData.twitter
-                                                            .title
+                                                        getPreviewSocialTitle(
+                                                            'twitter',
+                                                        )
                                                     }}
                                                 </h4>
                                                 <p class="text-sm mt-1 text-base-90">

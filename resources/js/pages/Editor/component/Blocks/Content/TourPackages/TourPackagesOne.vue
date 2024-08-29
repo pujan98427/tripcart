@@ -477,7 +477,9 @@ function showMoreDestinations(index) {
                                 >{{ destinationindex === 0 ? "" : "," }}
                                 {{ destination }}</a
                             >
-                            <transition
+
+                            <transition-group
+                                appear
                                 enter-active-class="transition-opacity duration-500 "
                                 enter-from-class="opacity-0"
                                 enter-to-class="opacity-100"
@@ -485,24 +487,19 @@ function showMoreDestinations(index) {
                                 leave-from-class="opacity-100"
                                 leave-to-class="opacity-0 "
                             >
-                                <span
+                                <a
                                     v-if="
                                         trip.destinations.length > 3 &&
                                         trip.showMoreDestination
                                     "
+                                    href="javascript:void(0);"
+                                    v-for="(
+                                        destination, destinationindex
+                                    ) in trip.destinations.slice(3)"
+                                    >{{ destinationindex === 0 ? "" : "," }}
+                                    {{ destination }}</a
                                 >
-                                    <a
-                                        href="javascript:void(0);"
-                                        v-for="(
-                                            destination, destinationindex
-                                        ) in trip.destinations.slice(3)"
-                                        >{{
-                                            destinationindex === 0 ? "" : ","
-                                        }}
-                                        {{ destination }}</a
-                                    >
-                                </span>
-                            </transition>
+                            </transition-group>
                             <button
                                 v-if="trip.destinations.length > 3"
                                 class="text-[rgb(var(--primary-color-100))] ml-1 hover:text-[rgb(var(--primary-color-90))] font-normal"
@@ -638,7 +635,6 @@ function showMoreDestinations(index) {
                         <div
                             class="flex items-center flex-wrap justify-between gap-4"
                         >
-                        
                             <span
                                 class="inline-flex items-start flex-wrap gap-2 flex-1"
                                 v-if="trip.default_price !== null"

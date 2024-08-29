@@ -125,6 +125,7 @@ const createExtraService = async () => {
         toast.success("Created Successfully");
     }catch (error) {
         extraServiceValidationErrors.value = error?.response?.data?.errors;
+        extraServiceItemValidationErrors.value = error?.response?.data?.errors;
         // toast.error("Error while creating extra service");        
     }
 };

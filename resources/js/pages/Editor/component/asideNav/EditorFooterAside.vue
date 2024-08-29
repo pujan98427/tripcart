@@ -16,7 +16,7 @@ const settingClick = (block) => {
             <span class="font-semibold"> Footer </span>
         </div>
         <ul class=" px-4 py-6">
-            <ListLoader  v-if="builderStore.loader" :single="true" />
+            <ListLoader  v-if="builderStore.loader" :single="true" class="max-w-[319px]" />
             <template  v-for="(blockLayout,index) in builderStore.userBlockLayouts" v-else :key="blockLayout.id">
                 <li
                     v-if="blockLayout.block_type === 'footer'"

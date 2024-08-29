@@ -447,7 +447,7 @@ function showMoreDestinations(index) {
                                         {{ destination }}</a
                                     >
 
-                                    <transition
+                                    <transition-group appear
                                         enter-active-class="transition-opacity duration-500 "
                                         enter-from-class="opacity-0"
                                         enter-to-class="opacity-100"
@@ -455,13 +455,11 @@ function showMoreDestinations(index) {
                                         leave-from-class="opacity-100"
                                         leave-to-class="opacity-0 "
                                     >
-                                        <span
-                                            v-if="
+                                      
+                                            <a      v-if="
                                                 trip.destinations.length > 3 &&
                                                 trip.showMoreDestination
                                             "
-                                        >
-                                            <a
                                                 href="javascript:void(0);"
                                                 v-for="(
                                                     destination,
@@ -474,8 +472,8 @@ function showMoreDestinations(index) {
                                                 }}
                                                 {{ destination }}</a
                                             >
-                                        </span>
-                                    </transition>
+                           
+                                    </transition-group>
                                     <button
                                         v-if="trip.destinations.length > 3"
                                         class="text-[rgb(var(--primary-color-100))] ml-1 hover:text-[rgb(var(--primary-color-90))] font-normal"

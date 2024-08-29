@@ -71,6 +71,9 @@ class PostController extends Controller
             ->whereSlug($slug)
             ->where('agency_id', userAgency('id'))
             ->first();
+        if (!$post) {
+            return ApiResponse::error([], 'Post not found', Response::HTTP_NOT_FOUND);
+        }
         $post->description = $customFormService->decodeDescription(data_get($post, 'description'));
         return ApiResponse::success([
             'post' => new PostResource($post)
