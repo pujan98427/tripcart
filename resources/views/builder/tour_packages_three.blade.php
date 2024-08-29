@@ -39,7 +39,7 @@
         >
             @foreach ($trips as $trip)
                 <div
-                    class="bg-white border border-base-30 rounded-3xl transition-all ease-in-out sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]"
+                    class=" rounded-3xl transition-all ease-in-out sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)]"
                 >
                     <figure class="relative rounded-3xl z-[2] tour-thumbnail">
                         <div class="relative overflow-hidden">
