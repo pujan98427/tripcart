@@ -36,6 +36,7 @@ import {
     pascalCase,
 } from "../Editor/helpers/builderBlockImporter";
 import { FacebookLoader } from "vue-content-loader";
+import { set } from "vue/types/umd";
 export default {
     components: {
         HeaderDefaultComponent,
@@ -82,7 +83,7 @@ export default {
 </script>
 
 <script lang="ts" setup>
-import { ref, onMounted, onUnmounted, reactive, watch, useAttrs } from "vue";
+import { ref, onMounted, onUnmounted, reactive, watch,watchEffect, useAttrs,nextTick } from "vue";
 import Layout from "@/layouts/Layout.vue";
 import Header from "./component/Header/Header.vue";
 import EditorAside from "./component/asideNav/EditorAside.vue";
@@ -102,11 +103,12 @@ import PageSeoSetting from "@/pages/PageSeoSetting/PageSeoSetting.vue";
 import { useAccountStore } from "@/store/account.store.ts";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import Iframe from "@/components/Iframe/Iframe.vue";
+import { useRoute } from 'vue-router';
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const builderStore = useBuilderStore();
 const accountStore = useAccountStore();
 const authStore = useAuthStore();
-const responsiveSize = ref("w-full");
+const responsiveSize = ref("desktop");
 const attrs = useAttrs();
 onMounted(() => {
     onEvent("removeSeoSelectedImage", (data) => {
@@ -114,11 +116,11 @@ onMounted(() => {
     });
     onEvent("responsiveToggler", (data) => {
         if (data == "desktop") {
-            responsiveSize.value = "w-full";
+            responsiveSize.value = "desktop";
         } else if (data == "tablet") {
-            responsiveSize.value = "w-[767px]";
+            responsiveSize.value = "tablet";
         } else if (data == "mobile") {
-            responsiveSize.value = "w-[420px]";
+            responsiveSize.value = "mobile";
         }
     });
 
@@ -744,27 +746,83 @@ const scrollAside = () => {
         scrollableDiv.value.scrollTo({ top: 0, behavior: "smooth" });
     }
 };
+
+const route = useRoute();
+const scrollToElement = (id) => {
+    const iframe = document.querySelector('.tripcart-iframe__body');
+    if (!iframe) return;
+
+    const processIframeContent = () => {
+        const iframeDocument = iframe.contentDocument || iframe.contentWindow.document;
+        if (!iframeDocument) {
+            console.warn('Unable to access iframe content.');
+            return;
+        }
+
+        const element = iframeDocument.getElementById(id);
+        if (element) {
+            element.scrollIntoView({ behavior: 'smooth' });
+            console.log(`Scrolled to element with ID: ${id}`);
+        } else {
+            console.warn(`Element with ID ${id} not found inside iframe`);
+        }
+    };
+
+    // Wait until the iframe is fully loaded before trying to access its content
+    if (iframe.contentDocument?.readyState === 'complete') {
+        processIframeContent();
+    } else {
+        iframe.onload = processIframeContent;
+    }
+};
+
+// Watch for changes in the route's hash
+watch(
+  () => route.hash,
+  (newHash) => {
+    if (newHash) {
+      const id = newHash.substring(1);
+      setTimeout(() => scrollToElement(id), 200);
+    }
+  }
+);
+
+// Trigger scroll on initial load if there is a hash in the URL
+onMounted(() => {
+  if (route.hash) {
+    const id = route.hash.substring(1);
+    setTimeout(() => scrollToElement(id), 200);
+  }
+});
+
 </script>
 
 <template>
-    <div class="bg-[#F7F7F7] h-full">
-        <Header />
-        <main class="" v-bind="attrs">
+        <main class="fixed top-[79px]  bottom-0  right-0 left-0 h-calc(100%_-_79px) transition-all duration-300 ease-in-out overflow-visible z-[9999]" v-bind="attrs" :class="
+                    toggleCustomizer
+                        ? 'ml-[320px]'
+                        : 'ml-0'
+                ">
+            <Header />
             <aside
-                :class="toggleCustomizer ? 'w-[320px]' : ''"
-                class="fixed top-0 bg-white border-r border-base-30 bottom-0 left-0 z-[9998] transition-all duration-300 ease-in-out"
+            :class="
+                    toggleCustomizer
+                        ? ''
+                        : '-ml-[320px]'
+                "
+                class="fixed min-w-[320px] max-w-[320px] left-0 top-[79px] bottom-0 w-full h-full bg-white border-r border-base-30  z-[9998] "
             >
-                <transition
-                    enter-active-class="transition ease-out duration-100"
+            <transition
+                    enter-active-class="transition ease-out duration-300"
                     enter-from-class="transform opacity-0 scale-95"
-                    enter-to-class="transform opacity-100 scale-100"
+                    enter-to-class="transform opacity-100 scale-300"
                     leave-active-class="transition ease-in duration-75"
-                    leave-from-class="transform opacity-100 scale-100"
+                    leave-from-class="transform opacity-100 scale-300"
                     leave-to-class="transform opacity-0 scale-95"
                 >
                     <div
                         v-if="toggleCustomizer"
-                        class="pt-[77px] pb-6 h-screen overflow-y-auto small-scroll"
+                        class=" pb-6 h-screen overflow-y-auto small-scroll"
                         ref="scrollableDiv"
                     >
                         <EditorAside
@@ -778,7 +836,8 @@ const scrollAside = () => {
                             @scrollAside="scrollAside"
                         />
                     </div>
-                </transition>
+            </transition>
+
                 <div
                     class="absolute right-0 translate-x-full -translate-y-2/4 top-2/4"
                 >
@@ -792,18 +851,15 @@ const scrollAside = () => {
             </aside>
 
             <div
-                :class="
-                    toggleCustomizer
-                        ? 'pl-[320px]'
-                        : 'pl-0 '
-                "
-                class="builder-content "
+                class="builder-content tripcart-iframe absolute transition right-auto w-full duration-300 ease-in top-0 bottom-0  "
+                   :class="responsiveSize"
             >
             
                 <Iframe 
-               
+                 
                     :styles="['body{white-space: pre-wrap;margin:0}']"
-                    :class="responsiveSize"
+                 
+                    
                 >
                     <component :is="'style'">
                         :root{ --primary-color-100:{{
@@ -898,7 +954,7 @@ const scrollAside = () => {
                             :style="{
                                 '--colorpicker-test': builderStore.color,
                             }"
-                            class="max-w-[1386px] p-4 sm:p-8 mx-auto"
+                            class="max-w-[1386px]   mx-auto"
                         >
                             
                             <template
@@ -1025,7 +1081,7 @@ const scrollAside = () => {
             title="Featured Image"
             @file-selected="seoSelectThisImage"
         />
-    </div>
+
 </template>
 <style lang="scss" scoped>
 @import "../../../scss/frontend.scss";
@@ -1056,11 +1112,20 @@ const scrollAside = () => {
 body:has(.builder-content) {
     overflow: hidden;
 }
-.w-\[420px\] {
-    width: 420px;
+.desktop{
+    max-width: 100%;
+    left: 0;
+    transform: translateX(0%);
 }
-.w-\[767px\] {
-    width: 767px;
+.mobile {
+    max-width: 420px;
+    left: 50%;
+    transform: translateX(-50%);
+}
+.tablet {
+    max-width: 767px;
+    left:50%;
+    transform: translateX(-50%);
 }
 .pointed-clip {
     clip-path: polygon(0 0,

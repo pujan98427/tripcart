@@ -99,7 +99,7 @@ function responsiveToggler(mode: string) {
 
 <template>
     <header
-        class="bg-white px-6 py-4 border-b border-base-30 flex sticky top-0 items-center justify-between z-[99999]"
+        class="bg-white px-6 py-4 border-b border-base-30 flex fixed top-0 left-0 right-0 items-center justify-between z-[99999]"
     >
         <div class="flex items-center gap-4">
             <button
