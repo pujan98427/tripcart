@@ -762,10 +762,7 @@ const scrollToElement = (id) => {
         const element = iframeDocument.getElementById(id);
         if (element) {
             element.scrollIntoView({ behavior: 'smooth' });
-            console.log(`Scrolled to element with ID: ${id}`);
-        } else {
-            console.warn(`Element with ID ${id} not found inside iframe`);
-        }
+        } 
     };
 
     // Wait until the iframe is fully loaded before trying to access its content
