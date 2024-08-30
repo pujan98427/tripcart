@@ -8,8 +8,7 @@ const iframeRef = ref<HTMLIFrameElement>();
 const hasLoad = ref(false);
 const iframeBody = ref();
 const { height: bodyHeight } = useElementSize(iframeBody);
-
-const onLoad = () => {
+onMounted(() => {
     nextTick(() => {
         cloneParentHead();
         props.styles?.forEach((el) => {
@@ -26,8 +25,8 @@ const onLoad = () => {
             iframeBody.value = iframeRef.value?.contentWindow?.document.body;
         });
     });
-    
-};
+});
+
 
 
 const cloneParentHead = () => {

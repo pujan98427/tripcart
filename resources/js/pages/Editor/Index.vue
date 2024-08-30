@@ -807,7 +807,7 @@ onMounted(() => {
                         ? ''
                         : '-ml-[320px]'
                 "
-                class="fixed min-w-[320px] max-w-[320px] left-0 top-[79px] bottom-0 w-full h-full bg-white border-r border-base-30  z-[9998] "
+                class="fixed min-w-[320px] max-w-[320px] left-0 top-[79px] bottom-0 w-full h-calc(100%_-_79px) bg-white border-r border-base-30  z-[9998] "
             >
             <transition
                     enter-active-class="transition ease-out duration-300"
@@ -819,7 +819,7 @@ onMounted(() => {
                 >
                     <div
                         v-if="toggleCustomizer"
-                        class=" pb-6 h-screen overflow-y-auto small-scroll"
+                        class=" pb-6 h-full overflow-y-auto small-scroll"
                         ref="scrollableDiv"
                     >
                         <EditorAside
