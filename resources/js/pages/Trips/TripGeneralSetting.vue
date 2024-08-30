@@ -517,6 +517,9 @@ const createDestination = async (): void => {
         toast.success("Created successfully");
     } catch (error) {
         destinationValidationErrors.value = error.response.data.errors;
+        if (destinationValidationErrors.value.slug[0]){
+            toast.error(destinationValidationErrors.value.slug[0]);
+        }
     }
 };
 
