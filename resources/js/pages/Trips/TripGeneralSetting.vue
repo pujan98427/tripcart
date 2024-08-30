@@ -312,7 +312,7 @@ const updateTrip = async (payload: any): void => {
             : null,
     );
     form.append("activities", JSON.stringify(generalTrip.value.activities));
-    form.append("destinations", generalTrip.value.destinations);
+    form.append("destinations", JSON.stringify(generalTrip.value.destinations));
     form.append("is_active", generalTrip.value.is_active ? "1" : "0");
     let is_updated = false;
     if (typeof payload == "object") {
