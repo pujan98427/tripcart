@@ -84,8 +84,8 @@ class TripController extends Controller
             //            }
             $validatedData['slug'] = $request->slug;
             $validatedData['is_published'] = booleanValToNum($request->is_published);
-            if ($request->filled('destinations')) {
-                $destinations = explode(',', $request->destinations);
+            if ($request->has('destinations')) {
+                $destinations = json_decode($request->destinations, true, 512, JSON_THROW_ON_ERROR);
 
                 $destinationIds = [];
 
