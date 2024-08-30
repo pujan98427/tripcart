@@ -5,6 +5,7 @@ import { useAuthStore } from "@/store/useAuthStore";
 
 defineProps({
     url: String,
+    darkColor: Boolean,
 });
 
 const authStore = useAuthStore();
@@ -14,7 +15,8 @@ const authStore = useAuthStore();
     <a
         :href="url + '?sessionId=' + authStore.user?.agency?.session_id"
         target="_blank"
-        class="inline-block relative group text-base-50 hover:text-primary-100 cursor-pointer"
+        class="inline-block relative group  hover:text-primary-100 cursor-pointer"
+        :class="darkColor ? 'text-base-100' : ' text-base-50'"
     >
         <PreviewSvg />
         <span

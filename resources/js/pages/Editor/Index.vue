@@ -848,15 +848,11 @@ onMounted(() => {
             </aside>
 
             <div
-                class="builder-content tripcart-iframe absolute transition right-auto w-full duration-300 ease-in top-0 bottom-0  "
-                   :class="responsiveSize"
+                class="builder-content tripcart-iframe absolute  right-auto left-0  w-full  top-0 bottom-0  "
             >
-            
                 <Iframe 
-                 
+                  :class="responsiveSize"
                     :styles="['body{white-space: pre-wrap;margin:0}']"
-                 
-                    
                 >
                     <component :is="'style'">
                         :root{ --primary-color-100:{{
@@ -1111,18 +1107,16 @@ body:has(.builder-content) {
 }
 .desktop{
     max-width: 100%;
-    left: 0;
-    transform: translateX(0%);
+ 
 }
 .mobile {
     max-width: 420px;
-    left: 50%;
-    transform: translateX(-50%);
+    
+
 }
 .tablet {
     max-width: 767px;
-    left:50%;
-    transform: translateX(-50%);
+
 }
 .pointed-clip {
     clip-path: polygon(0 0,

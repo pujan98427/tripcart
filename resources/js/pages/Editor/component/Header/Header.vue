@@ -165,7 +165,7 @@ function responsiveToggler(mode: string) {
                     <MobileSvg />
                 </span>
             </div>
-            <PreviewLink :url="getPreviewUrl()" />
+            <PreviewLink :url="getPreviewUrl()"  :darkColor="true"/>
 
             <Button
                 class="admin py-[11px] px-6 group rounded-lg text-white border font-medium transition-all"

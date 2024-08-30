@@ -80,7 +80,7 @@ const insertImportFile = (target: HTMLIFrameElement, file: string) => {
 <template>
             <iframe
                 ref="iframeRef"
-                class="tripcart-iframe__body"
+                class="tripcart-iframe__body mx-auto transition duration-300 ease-in-out"
                
                 :onload="onLoad"
                 sandbox="allow-same-origin allow-scripts allow-popups allow-forms allow-modals allow-top-navigation allow-presentation"
