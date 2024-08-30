@@ -104,6 +104,8 @@ import { useAccountStore } from "@/store/account.store.ts";
 import { useAuthStore } from "@/store/useAuthStore.ts";
 import Iframe from "@/components/Iframe/Iframe.vue";
 import { useRoute } from 'vue-router';
+
+const route = useRoute();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const builderStore = useBuilderStore();
 const accountStore = useAccountStore();
@@ -747,7 +749,7 @@ const scrollAside = () => {
     }
 };
 
-const route = useRoute();
+//iframe scroll to element
 const scrollToElement = (id) => {
     const iframe = document.querySelector('.tripcart-iframe__body');
     if (!iframe) return;
