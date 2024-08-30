@@ -298,11 +298,10 @@ class PageController extends Controller
             ->pluck( "label", "slug");
         try {
             if ($customFormSetting) {
-                Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting, $request->all(), $agency, $customFormFields));
                 EmailContentFormattingService::sendMail($customFormSetting, $request->all(), $agency, $customFormFields);
+                Mail::to($customFormSetting->admin_notification_to_address)->queue(new CustomFormAdmin($customFormSetting, $request->all(), $agency, $customFormFields));
             }
         } catch (\Exception $exception) {
-
             Log::channel('mail')->error($exception);
         }
         return back()->with('message', $customFormSetting->confirmation_message ?? "Submitted Successfully!");

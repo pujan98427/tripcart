@@ -140,7 +140,7 @@ class EmailContentFormattingService
         self::setConfig($agency);
 
         Mail::to($sender_information['to_email'])
-            ->queue(new MasterEmailFormat(static::$email_header_footer_setting, $sender_information, $basic_info));
+            ->send(new MasterEmailFormat(static::$email_header_footer_setting, $sender_information, $basic_info));
     }
 
     private static function setConfig($agency)
