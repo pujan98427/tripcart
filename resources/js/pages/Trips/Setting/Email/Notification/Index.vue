@@ -239,10 +239,10 @@ const deleteEmail = async () => {
                             class="min-w-[250px] right-0 z-10"
                             @outside="outsideClicked"
                         >
-                            <div class="-mt-3 -mb-4">
+                            <div class="-my-[16px] rounded-lg ">
                                 <div class="">
                                     <button
-                                        class="px-3 py-2.5 cursor-pointer w-full text-left   flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
+                                        class="px-3 py-2.5 cursor-pointer w-full text-left rounded-lg  flex items-center font-semibold text-sm hover:bg-[#F1F1F1]"
                                         @click="sendTestEmail"
                                     >
                                         <span class="inline-block mr-3.5 text-base-50">

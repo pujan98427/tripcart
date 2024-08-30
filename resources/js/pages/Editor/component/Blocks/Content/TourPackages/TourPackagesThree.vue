@@ -259,7 +259,7 @@ function showMoreDestinations(index) {
                         props.layout_settings[2].value
                             ? props.layout_settings[2].value
                             : 6"
-                        class="bg-white border sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full border-base-30 rounded-3xl transition-all ease-in-out"
+                        class="bg-white  sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full  rounded-3xl transition-all ease-in-out"
                     >
                         <figure class="relative rounded-3xl z-[2]">
                             <div class="relative overflow-hidden">
@@ -427,7 +427,7 @@ function showMoreDestinations(index) {
                     <div
                         v-for="(trip, index) in tripsData"
                         :key="index"
-                        class="bg-white border sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full border-base-30 rounded-3xl transition-all ease-in-out"
+                        class="bg-white  sm:max-w-[calc(50%_-_15px)] lg:max-w-[calc(33.33%_-_15px)] w-full  rounded-3xl transition-all ease-in-out"
                     >
                         <figure
                             class="relative rounded-3xl z-[2] tour-thumbnail"
