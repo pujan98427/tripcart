@@ -194,13 +194,13 @@
                     @if ($layout_settings && $layout_settings[1] && $layout_settings[1]->value)
                         <h2
                             class="text-white title text-[clamp(32px,5vw,_var(--headingFontSize))] font-bold md:leading-[1.3]">
-                            {{ $layout_settings[1]->value }}
+                            {!! $layout_settings[1]->value !!}
                         </h2>
                     @endif
 
                     @if ($layout_settings && $layout_settings[2] && $layout_settings[2]->value)
                         <p class="description text-[clamp(16px,5vw,_var(--descriptionFontSize))] mt-6 text-white">
-                            {{ $layout_settings[2]->value }}
+                            {!! $layout_settings[2]->value !!}
                         </p>
                     @endif
 
