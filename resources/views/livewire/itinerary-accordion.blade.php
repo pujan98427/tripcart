@@ -40,7 +40,7 @@
                                 @foreach ($images as $index => $image)
                                     <a
                                             class="relative group max-h-[150px] max-[640px]:min-w-[207px]"
-                                            onclick="openGallery('{{ json_encode($images->pluck('image')->toArray()) }}', '{{ json_encode($image) }}')"
+                                            onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '{{ json_encode($image) }}')"
                                     >
                                         <img
                                                 class="w-full h-full object-cover cursor-pointer rounded-2xl"
