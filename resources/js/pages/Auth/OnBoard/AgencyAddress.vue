@@ -178,8 +178,8 @@ async function getCountryCode(e = null, value = null) {
                     :errors="validationError.streetAddress ?? []"
                 />
             </div>
-            <div class="flex gap-8">
-                <div class="flex-1 max-w-[419px] w-full">
+            <div class="flex flex-col sm:flex-row gap-6 sm:gap-8">
+                <div class="flex-1 sm:max-w-[419px] w-full">
                     <label class="text-base-100 text-sm font-medium"
                         >Phone Number
                     </label>
@@ -234,7 +234,7 @@ async function getCountryCode(e = null, value = null) {
                 </div>
             </div>
 
-            <div class="flex gap-8">
+            <div class="flex flex-col sm:flex-row gap-6 sm:gap-8">
                 <div class="flex-1">
                     <label class="text-base-100 text-sm font-medium"
                         >City
