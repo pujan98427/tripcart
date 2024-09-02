@@ -182,7 +182,7 @@
                                                 </span>
                                             </span>
                                             <span
-                                                class="  text-[rgb(var(--base-color-100))] cursor-pointer"
+                                                class="   cursor-pointer"
 
                                             >
                                             {{$key}}
