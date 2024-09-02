@@ -304,6 +304,10 @@ img {
         max-width: 590px;
     }
 
+    .max-w-\[150px\] {
+        max-width: 150px;
+    }
+
     .mx-auto {
         margin-left: auto;
         margin-right: auto;
