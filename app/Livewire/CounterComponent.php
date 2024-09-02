@@ -13,6 +13,14 @@ class CounterComponent extends Component
 
     public ?int $max_pax = null;
 
+    public $isMaxLimitReached = false;
+
+    public $btnClickCount = 0;
+
+    public $checkAddBtn = false;
+
+    public $checkSubBtn = false;
+    
     public $isAddAllowed = true;
     public $isSubAllowed = true;
     public ?int $categoryId = null;
@@ -23,6 +31,10 @@ class CounterComponent extends Component
 
     public function mount(int $categoryId, string $title, bool $isInitialCategory, Collection $tripPrices, $oldCount=0): void
     {
+        $this->checkAddBtn = false;
+        $this->checkSubBtn = false;
+        $this->btnClickCount = 0;
+        $this->isMaxLimitReached = false;
         $this->isAddAllowed = true;
         $this->isSubAllowed = true;
         $this->categoryId = $categoryId;
@@ -45,10 +57,6 @@ class CounterComponent extends Component
         }
     }
 
-    public function render()
-    {
-        return view('livewire.counter-component');
-    }
 
     #[On('update-is-allowed')]
     public function updateIsAllowed($val = true, $type = 'add'): void
@@ -60,8 +68,33 @@ class CounterComponent extends Component
         }
     }
 
+    #[On('update-limit-status')]
+    public function updateLimitStatus($value)
+    {
+        $this->isMaxLimitReached = $value;
+    }
+
+    #[On('update-is-disabled')]
+    public function updateIsDisabled($type = 'add', $value): void
+    {
+        if($type === 'add'){
+            $this->checkAddBtn = $value;
+            if(!$value){
+                $this->btnClickCount = 0;
+            }
+        }else{
+            $this->checkSubBtn = $value;
+            if(!$value){
+                $this->btnClickCount = 0;
+            }
+        }
+    }
+
     public function addNum(): void
     {
+        if(!$this->checkAddBtn){
+            return;
+        }
         if($this->isAddAllowed){
             $this->travellerCount++;
             $this->dispatch('update-traveller-count-component', $this->title);
@@ -71,6 +104,9 @@ class CounterComponent extends Component
 
     public function subNum(): void
     {
+        if(!$this->checkSubBtn){
+            return;
+        }
         if($this->travellerCount > 0){
             if ($this->isSubAllowed) {
                 $this->travellerCount--;
@@ -78,5 +114,28 @@ class CounterComponent extends Component
                 $this->dispatch('update-traveller-count', type: 'sub', id: $this->categoryId);
             } 
         }
+    }
+
+    public function checkBtnDisability($type)
+    {
+        $this->btnClickCount++;
+        if($type == 'sub' && $this->isMaxLimitReached){
+            $this->btnClickCount = 1;
+        }
+        if($this->btnClickCount > 1){
+            return;
+        }
+        if($type == 'add'){
+            $this->checkAddBtn = true;
+            $this->addNum();
+        } else{
+            $this->checkSubBtn = true;
+            $this->subNum();
+        }
+    }
+
+    public function render()
+    {
+        return view('livewire.counter-component');
     }
 }
