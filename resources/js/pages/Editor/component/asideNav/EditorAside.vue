@@ -94,12 +94,12 @@ const handleToggle = (blockType) => {
 const expandDropdown = ref();
 
 const selectedOption = ref("layout");
-const tripsData = ref({});
-const postsData = ref({});
+const tripsData = ref([]);
+const postsData = ref([]);
 const clickedImage = ref(null);
-const destinationsData = ref({});
-const activitiesData = ref({});
-const navigationData = ref({});
+const destinationsData = ref([]);
+const activitiesData = ref([]);
+const navigationData = ref([]);
 
 function handleTabChange(event) {
     selectedOption.value = event.target.value;
