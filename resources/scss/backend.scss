@@ -1,5 +1,6 @@
 
-    
+@import "./font/font";
+
 body {
     @apply  bg-white font-normal text-base-100;
     font-family: var(--tripCart-fontFamily, "Inter", "sans-serif");
