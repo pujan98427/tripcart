@@ -29,6 +29,7 @@ class CloudFlare
             "addDns" => "https://api.cloudflare.com/client/v4/zones/{zoneId}/dns_records",
             "listZone" => "https://api.cloudflare.com/client/v4/zones",
             "purgeCache" => "https://api.cloudflare.com/client/v4/zones/{zoneId}/purge_cache",
+            "removeZone" => "https://api.cloudflare.com/client/v4/zones/{zone_id}",
         ];
 
         $this->setHeader();
@@ -49,9 +50,9 @@ class CloudFlare
         $domain = $this->cleanDomain($domain);
         $zoneId = null;
         $domainZoneResponse = $this->getZoneByDomainName($domain);
-        if ($domainZoneResponse){
+        if ($domainZoneResponse) {
             $zoneId = $domainZoneResponse->id;
-        }else{
+        } else {
             $zoneResponse = $this->addZone($domain);
             if ($zoneResponse->success) {
                 $zoneId = $zoneResponse->result->id;
@@ -71,7 +72,7 @@ class CloudFlare
     public function getZoneByDomainName($domain)
     {
         $listZoneUrl = $this->URL['listZone'] . "?name=$domain";
-        try{
+        try {
             $zoneResponse = Http::withHeaders($this->headers)->get($listZoneUrl);
             $response = json_decode($zoneResponse->body());
 
@@ -95,7 +96,7 @@ class CloudFlare
             "type" => $type,
             "jump_start" => true,
         ];
-        try{
+        try {
             $zoneResponse = Http::withHeaders($this->headers)->post($addZoneUrl, $zonePayload);
             return json_decode($zoneResponse->body());
         } catch (\Exception $e) {
@@ -103,7 +104,18 @@ class CloudFlare
         }
     }
 
-    public function addDnsToZone($zoneId, $content, $name="@", $type = 'A', $ttl = 3600, $comment = null)
+    public function removeZone($zoneId)
+    {
+        $removeZoneUrl = str_replace("{zoneId}", $zoneId, $this->URL['removeZone']);
+        try {
+            $zoneResponse = Http::withHeaders($this->headers)->delete($removeZoneUrl);
+            return json_decode($zoneResponse->body());
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+        }
+    }
+
+    public function addDnsToZone($zoneId, $content, $name = "@", $type = 'A', $ttl = 3600, $comment = null)
     {
         $addDnsUrl = str_replace("{zoneId}", $zoneId, $this->URL['addDns']);
 
@@ -149,7 +161,6 @@ class CloudFlare
     public function cleanDomain($domain)
     {
         $domain = parse_url($domain, PHP_URL_HOST);
-        return str_replace('www.','',$domain);
+        return str_replace('www.', '', $domain);
     }
-
 }
