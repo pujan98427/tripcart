@@ -119,7 +119,7 @@ function saveNewMenu(): void {
         if (updateItemIndex.value.length === 3) {
             menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].links[updateItemIndex.value[2]].name = newMenu.value.name;
             menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].links[updateItemIndex.value[2]].link = newMenu.value.link;
-            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].links[updateItemIndex.value[2]].link = newMenu.value.link;
+            menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].links[updateItemIndex.value[2]].custom_link = newMenu.value.link;
             menuItems.value[updateItemIndex.value[0]].links[updateItemIndex.value[1]].links[updateItemIndex.value[2]].gid = newMenu.value.gid;
         }
     }
@@ -137,6 +137,7 @@ async function updateMenu(verbose: boolean = true): void {
             items: menuItems.value
         };
         const response = await updateMenuItem(menuSlug, formData);
+        menuError.value = {};
         toast.success("Menu updated successfully");
     }catch (error){
         if (error.response.status === 422) {
