@@ -29,7 +29,9 @@ class CloudFlare
             "addDns" => "https://api.cloudflare.com/client/v4/zones/{zoneId}/dns_records",
             "listZone" => "https://api.cloudflare.com/client/v4/zones",
             "purgeCache" => "https://api.cloudflare.com/client/v4/zones/{zoneId}/purge_cache",
-            "removeZone" => "https://api.cloudflare.com/client/v4/zones/{zone_id}",
+            "removeZone" => "https://api.cloudflare.com/client/v4/zones/{zoneId}",
+            "listDnsRecord" => "https://api.cloudflare.com/client/v4/zones/{zoneId}/dns_records",
+            "removeDnsRecord" => "https://api.cloudflare.com/client/v4/zones/{zoneId}/dns_records/{dnsRecordId}",
         ];
 
         $this->setHeader();
@@ -47,6 +49,7 @@ class CloudFlare
 
     public function addDnsRecord($domain, $content)
     {
+        // dd($domain, $content);
         $domain = $this->cleanDomain($domain);
         $zoneId = null;
         $domainZoneResponse = $this->getZoneByDomainName($domain);
@@ -62,6 +65,7 @@ class CloudFlare
         if (!$zoneId) return false;
 
         $dns =  $this->addDnsToZone($zoneId, $content);
+
         $zone = $domainZoneResponse ? $domainZoneResponse : $zoneResponse->result;
         return [
             'zone' => $zone,
@@ -104,8 +108,54 @@ class CloudFlare
         }
     }
 
+    public function listDnsRecords($zoneId)
+    {
+        $listDnsUrl = str_replace("{zoneId}", $zoneId, $this->URL['listDnsRecord']);
+        try {
+            $zoneResponse = Http::withHeaders($this->headers)->get($listDnsUrl);
+            return json_decode($zoneResponse->body());
+        } catch (\Exception $e) {
+            Log::error($e->getMessage());
+        }
+    }
+
+    public function removeDnsRecord($zoneId)
+    {
+        /**
+         * List all dns records
+         */
+        $dnsRecords = $this->listDnsRecords($zoneId);
+
+        if (!$dnsRecords->success) return false;
+
+        /**
+         * Remove all dns records
+         */
+        if (!blank($dnsRecords->result)) {
+            foreach ($dnsRecords->result as $dnsRecord) {
+                $removeDnsRecordUrl = str_replace("{zoneId}", $zoneId, $this->URL['removeDnsRecord']);
+                $removeDnsRecordUrl = str_replace("{dnsRecordId}", $dnsRecord->id, $removeDnsRecordUrl);
+                try {
+                    $dnsResponse = Http::withHeaders($this->headers)->delete($removeDnsRecordUrl);
+                    $response = json_decode($dnsResponse->body());
+                    if (!$response->success) {
+                        return $response->errors;
+                    }
+                } catch (\Exception $e) {
+                    Log::error($e->getMessage());
+                }
+            }
+        }
+        return true;
+    }
+
     public function removeZone($zoneId)
     {
+        /**
+         * Remove all dns records before removing zone
+         */
+        $this->removeDnsRecord($zoneId);
+
         $removeZoneUrl = str_replace("{zoneId}", $zoneId, $this->URL['removeZone']);
         try {
             $zoneResponse = Http::withHeaders($this->headers)->delete($removeZoneUrl);
