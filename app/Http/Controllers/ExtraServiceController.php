@@ -90,6 +90,21 @@ class ExtraServiceController extends Controller
         return $extraService;
     }
 
+    public function arrangeServices()
+    {
+        try{
+            if(request()->has('services')){
+                $services = request()->services;
+                foreach($services as $index => $service){
+                    ExtraServiceItem::where('slug', $service)->update(['order' => $index]);
+                }
+                return ApiResponse::success([], 'Services arranged successfully');
+            }
+        }catch(\Exception $e){
+            return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
+    }
+
     public function update(ExtraServiceItemRequest $request, string $slug)
     {
         $agency = userAgency();
