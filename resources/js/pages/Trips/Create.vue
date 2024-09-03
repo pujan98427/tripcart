@@ -9,6 +9,7 @@ import TripGeneralSetting from "./TripGeneralSetting.vue";
 import { deleteTrip } from "@/services/trip";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import { useEventBus } from '@/eventBus';
+import PreviewLink from "@/components/PreviewLink.vue";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const tripStore = useTripStore();
@@ -128,7 +129,7 @@ onMounted(() => {
                     />
                 </div>
             </aside>
-           
+
             <section class="pl-[282px]">
                 <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <div
@@ -146,12 +147,15 @@ onMounted(() => {
                 >
                     <p class="inline-flex items-center">
                         Tour Created.
-                        <a v-if="tripCheckerStack.is_published"
-                            :href="useTrip.generalTrip.tripLink"
+                        <PreviewLink
+                            v-if="tripCheckerStack.is_published"
+                            :url="useTrip.generalTrip.tripLink"
                             class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
-                            target="_blank"
-                            >View Tour</a
                         >
+                            <template #linkContent>
+                                View Tour
+                            </template>
+                        </PreviewLink>
                     </p>
                 </div>
             </section>

@@ -21,6 +21,7 @@ import { useAccountStore } from "@/store/account.store.ts";
 import { AxiosError, AxiosResponse } from "axios";
 import { useEventBus } from "@/eventBus";
 import { Image } from "@/services/gallery/types.ts";
+import PreviewLink from "@/components/PreviewLink.vue";
 const { onEvent, offEvent } = useEventBus();
 
 const editTitle = ref(false);
@@ -430,13 +431,11 @@ function PageTitle(text) {
                             <ValidationError :errors="validationErrors.title" />
                             <span class="inline-flex items-center gap-4">
                                 <span>
-                                    <a
-                                        target="_blank"
-                                        class="text-base-50"
-                                        :href="pageUrl"
-                                    >
-                                        {{ pageUrl }}
-                                    </a>
+                                    <PreviewLink :url="pageUrl">
+                                        <template #linkContent>
+                                            {{ pageUrl }}
+                                        </template>
+                                    </PreviewLink>
                                     <span
                                         v-if="editTitle"
                                         class="inline-flex gap-4 ml-2"
@@ -515,13 +514,15 @@ function PageTitle(text) {
                     >
                         <p class="inline-flex items-center">
                             {{ tempPreviewMessage }}
-                            <a
+                            <PreviewLink
                                 v-if="formData.published"
-                                :href="pageUrl"
+                                :url="pageUrl"
                                 class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
-                                target="_blank"
-                                >View Page</a
                             >
+                                <template #linkContent>
+                                    View Page
+                                </template>
+                            </PreviewLink>
                         </p>
                     </div>
                 </section>

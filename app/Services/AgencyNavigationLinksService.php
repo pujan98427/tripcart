@@ -214,6 +214,6 @@ class AgencyNavigationLinksService
     {
         $parsedUrl = parse_url($url);
 
-        return $parsedUrl['path'];
+        return $parsedUrl['path'] ?? "";
     }
 }
