@@ -82,11 +82,6 @@
             <li class="flex items-start gap-3 text-tc_xs font-medium">
             <span class="text-[#58C27D]">
                 <x-svgs.CheckCicleBrokenSvg />
-            </span>No Booking or Credit Card Fee
-            </li>
-            <li class="flex items-start gap-3 text-tc_xs font-medium">
-            <span class="text-[#58C27D]">
-                <x-svgs.CheckCicleBrokenSvg />
             </span>Professional Local Guide
             </li>
             <li class="flex items-start gap-3 text-tc_xs font-medium">
