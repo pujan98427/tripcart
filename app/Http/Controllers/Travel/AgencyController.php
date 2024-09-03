@@ -250,9 +250,11 @@ class AgencyController extends Controller
             /*
              * Add DNS record to Cloudflare
              */
-            if (!blank($request->custom_domain) && config('travel-sass.server_ip')) {
+            if (!blank($request->custom_domain)) {
+                $serverIp = config('travel-sass.server_ip') ?? request()->ip();
+
                 $cloudFlare = new CloudFlare();
-                $cloudFlareResponse = $cloudFlare->addDnsRecord($request->custom_domain, config('travel-sass.server_ip'), 'A');
+                $cloudFlareResponse = $cloudFlare->addDnsRecord($request->custom_domain, $serverIp, 'A');
 
                 /*
                  * Get zone id and nameservers from Cloudflare
@@ -268,7 +270,13 @@ class AgencyController extends Controller
             } else {
                 /**
                  * Reset fields if custom domain is not provided
+                 * Remove domain/zone from cloudflare
                  */
+                if (!blank($agency->cloudflare_zone_id)) {
+                    $cloudFlare = new CloudFlare();
+                    $cloudFlareResponse = $cloudFlare->removeZone($agency->cloudflare_zone_id);
+                }
+
                 $agency->cloudflare_zone_id = null;
                 $agency->cloudflare_nameserver_1 = null;
                 $agency->cloudflare_nameserver_2 = null;
