@@ -229,6 +229,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('clear-trip-extra-service/{trip}', [TripController::class, 'clearTripExtraService']);
     Route::get('get-durations', [TripController::class, 'getDurations']);
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
+    Route::post('arrange/extra-services', [ExtraServiceController::class, 'arrangeServices']);
     Route::apiResource('extra-services', ExtraServiceController::class);
 
     /**

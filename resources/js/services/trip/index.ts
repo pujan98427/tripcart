@@ -278,6 +278,9 @@ export async function saveExtraService(formData) {
 export async function updateExtraService(slug, formData) {
     return await Api().put(`/extra-services/${slug}`, formData);
 }
+export async function arrangeExtraService(payload) {
+    return await Api().post(`/arrange/extra-services`, {services:payload});
+}
 export async function updateExtraServiceStatus(slug) {
     return await Api().post(`/extra-services/${slug}/update-status`);
 }
