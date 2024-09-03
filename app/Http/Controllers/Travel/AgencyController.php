@@ -252,7 +252,7 @@ class AgencyController extends Controller
              */
             if (!blank($request->custom_domain) && config('travel-sass.server_ip')) {
                 $cloudFlare = new CloudFlare();
-                $serverIp = request()->ip() ?? config('travel-sass.server_ip');
+                $serverIp = config('travel-sass.server_ip') ?? request()->ip();
                 $cloudFlareResponse = $cloudFlare->addDnsRecord($request->custom_domain, $serverIp, 'A');
 
                 /*
