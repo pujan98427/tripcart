@@ -38,7 +38,7 @@ module.exports = function (grunt) {
             });
     });
 
-    grunt.registerTask('google-fonts', function () {
+    grunt.registerTask('fonts', function () {
         grunt.task.run('download-google-fonts');
     });
 };
