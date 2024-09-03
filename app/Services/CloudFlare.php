@@ -49,7 +49,6 @@ class CloudFlare
 
     public function addDnsRecord($domain, $content)
     {
-        // dd($domain, $content);
         $domain = $this->cleanDomain($domain);
         $zoneId = null;
         $domainZoneResponse = $this->getZoneByDomainName($domain);
