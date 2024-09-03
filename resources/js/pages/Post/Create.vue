@@ -18,7 +18,6 @@ import ArticleLoader from "@/components/ArticleLoader.vue";
 import Api from "@/services/Api.ts";
 import { useEventBus } from "@/eventBus";
 const { onEvent, offEvent } = useEventBus();
-import { AxiosError, AxiosResponse } from "axios";
 import {
     deletePostImage,
     getParent,
@@ -31,6 +30,7 @@ import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types.ts";
 import { useAccountStore } from "@/store/account.store.ts";
 import PageEditor from "@/components/PageEditor.vue";
+import PreviewLink from "@/components/PreviewLink.vue";
 
 const router = useRouter();
 const editTitle = ref(false);
@@ -46,10 +46,6 @@ const authStore = useAuthStore();
 const postSeo = ref(false);
 const showTempPreviewLink = ref(false);
 const tempPreviewMessage = ref("");
-const customFormModal = ref(false);
-const customForms = ref([]);
-const selectedCustomForm = ref(null);
-const addCustomForm = ref(null);
 let seoSocialType = ref(null);
 const originalImageId = ref(null);
 let seoSelectedImage = ref({
@@ -329,7 +325,6 @@ const saveNote = (note) => {
     formData.value.description = note;
 };
 
-
 const submitForm = (publishedVal) => {
     formData.value.published = publishedVal;
     validationErrors.value = [];
@@ -375,7 +370,6 @@ const toggleImageModalPostSocial = (args = null): void => {
     blogSocial.value.openDialog(seoSocialType);
 };
 
-
 function closeSeoModal() {
     document.body.classList.remove("overflow-hidden");
     postSeo.value = false;
@@ -404,8 +398,16 @@ function PostTitle(text) {
             <ArticleLoader />
         </div>
         <div v-else class="bg-white min-h-full">
-            <select-file ref="blogFeature" @file-selected="selectThisImage" class="!z-[9999999]"/>
-            <select-file ref="blogSocial" @file-selected="selectThisImage" class="!z-[9999999]"/>
+            <select-file
+                ref="blogFeature"
+                @file-selected="selectThisImage"
+                class="!z-[9999999]"
+            />
+            <select-file
+                ref="blogSocial"
+                @file-selected="selectThisImage"
+                class="!z-[9999999]"
+            />
             <Header
                 :selectedImage="selectedImage"
                 :formData="formData"
@@ -437,19 +439,19 @@ function PostTitle(text) {
                             <ValidationError :errors="validationErrors.title" />
                             <span class="inline-flex items-center gap-4 mt-4">
                                 <span>
-                                    <a
-                                        class="text-base-50"
-                                        target="_blank"
-                                        :href="postUrl"
-                                    >
-                                        {{ postUrl }}
-                                    </a>
+                                    <PreviewLink :url="postUrl">
+                                        <template #linkContent>
+                                            {{ postUrl }}
+                                        </template>
+                                    </PreviewLink>
                                     <span
                                         v-if="editTitle"
                                         class="inline-flex gap-4 ml-2"
                                     >
                                         <input
-                                            @keyup.enter="editTitle = !editTitle"
+                                            @keyup.enter="
+                                                editTitle = !editTitle
+                                            "
                                             class="border border-base-30 shadow-1 py-2 rounded px-4 min-w-[212px] inline-block"
                                             v-model="formData.slug"
                                             type="text"
@@ -486,8 +488,8 @@ function PostTitle(text) {
                             </span>
                             <ValidationError :errors="validationErrors.slug" />
                             <p class="text-base-50 mt-6 font-medium">
-                                <strong>{{ authStore.user.name }}</strong> published
-                                this on
+                                <strong>{{ authStore.user.name }}</strong>
+                                published this on
                                 <strong>{{ formData.published_on }}.</strong>
                             </p>
                             <div class="py-14 text-lg">
@@ -581,13 +583,11 @@ function PostTitle(text) {
                     >
                         <p class="inline-flex items-center">
                             {{ tempPreviewMessage }}
-                            <a
-                                v-if="formData.published"
-                                :href="postUrl"
-                                class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
-                                target="_blank"
-                                >View post</a
-                            >
+                            <PreviewLink v-if="formData.published" :url="postUrl" class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg">
+                                <template #linkContent>
+                                    View post
+                                </template>
+                            </PreviewLink>
                         </p>
                     </div>
                 </section>

@@ -134,17 +134,16 @@
                                                 />
                                             </svg>
                                         </span>
-                                    <span>
-                                            Includes standard meals (
-                                            @foreach ($meals as $meal)
-                                            {{ $meal }}
-                                            @if (! $loop->last)
-                                                ,
+                                    <span class="flex flex-wrap">
+                                        Includes standard meals (
+                                        @foreach ($meals as $meal)
+                                            <span class="whitespace-normal">{{ $meal }}</span>
+                                            @if (!$loop->last)
+                                                <span class="inline-block">,&nbsp;</span>
                                             @endif
                                         @endforeach
-
-                                        )
-                                        </span>
+                                    )
+                                    </span>
                                 </div>
                             @endif
                         </div>
