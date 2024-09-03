@@ -185,7 +185,7 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                 userBlockLayoutsSlot = this.userBlockLayoutIndex + 1;
             }
 
-            const userBlockLayout = {
+            let userBlockLayout = {
                 block_layout_id: blockLayout.id,
                 block_layout_count: blockLayoutBlock.layouts.length,
                 block_id: blockLayoutBlock.id,
@@ -200,6 +200,8 @@ export const useBuilderStore = defineStore("useBuilderStore", {
                 layout_settings:blockLayoutBlock.layout_settings,
                 style_settings:blockLayoutBlock.style_settings
             };
+
+            userBlockLayout = JSON.parse(JSON.stringify(userBlockLayout));
 
             this.userBlockLayouts.splice(userBlockLayoutsSlot, 0, userBlockLayout);
             this.userBlockLayoutIndex = null;
