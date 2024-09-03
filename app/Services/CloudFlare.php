@@ -6,6 +6,9 @@ use App\Response\ApiResponse;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * CloudFlare Service SDK
+ */
 class CloudFlare
 {
     private $zoneId;
