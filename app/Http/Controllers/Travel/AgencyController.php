@@ -247,7 +247,7 @@ class AgencyController extends Controller
                     );
             }
 
-            /*
+            /**
              * Add DNS record to Cloudflare
              */
             if (!blank($request->custom_domain)) {
