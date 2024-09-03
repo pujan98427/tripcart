@@ -6,6 +6,9 @@ use App\Response\ApiResponse;
 use Illuminate\Support\Facades\Http;
 use Illuminate\Support\Facades\Log;
 
+/**
+ * CloudFlare Service SDK
+ */
 class CloudFlare
 {
     private $zoneId;
@@ -47,6 +50,12 @@ class CloudFlare
         ];
     }
 
+    /**
+     * Add Zone and DNS record to CloudFlare for a domain
+     * @param [type] $domain
+     * @param [type] $content
+     * @return void
+     */
     public function addDnsRecord($domain, $content)
     {
         $domain = $this->cleanDomain($domain);
@@ -148,6 +157,12 @@ class CloudFlare
         return true;
     }
 
+    /**
+     * Remove DNS record from CloudFlare, based on zoneId.
+     * Remove Zone from CloudFlare.
+     * @param [type] $zoneId
+     * @return void
+     */
     public function removeZone($zoneId)
     {
         /**
@@ -164,6 +179,16 @@ class CloudFlare
         }
     }
 
+    /**
+     * Add DNS record to a zone
+     * @param [type] $zoneId
+     * @param [type] $content
+     * @param string $name
+     * @param string $type
+     * @param integer $ttl
+     * @param [type] $comment
+     * @return CloudFlare Response
+     */
     public function addDnsToZone($zoneId, $content, $name = "@", $type = 'A', $ttl = 3600, $comment = null)
     {
         $addDnsUrl = str_replace("{zoneId}", $zoneId, $this->URL['addDns']);
@@ -190,6 +215,12 @@ class CloudFlare
         }
     }
 
+    /**
+     * Purge cloudflare cache for a domain
+     *  Api Reference: https://api.cloudflare.com/client/v4/zones/{zoneId}/purge_cache
+     * @param [type] $domain
+     * @return void
+     */
     public function purgeCache($domain)
     {
         $domain = $this->cleanDomain($domain);
@@ -207,6 +238,12 @@ class CloudFlare
         }
     }
 
+    /**
+     * Clean domain name
+     * Remove www. from domain
+     * @param [type] $domain
+     * @return string
+     */
     public function cleanDomain($domain)
     {
         $domain = parse_url($domain, PHP_URL_HOST);
