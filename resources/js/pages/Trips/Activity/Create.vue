@@ -23,6 +23,7 @@ import { Image } from "@/services/gallery/types.ts";
 import Editor from "@/components/Editor.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import { useEventBus } from "@/eventBus";
+import PreviewLink from "@/components/PreviewLink.vue";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const authStore = useAuthStore();
@@ -279,17 +280,15 @@ const saveNote = (note) => {
                                     type="text"
                                 />
                                 <div class="flex items-center gap-4" v-if="!createMode">
-                                    <a
-                                        :href="`${
+                                    <PreviewLink
+                                        :url="`${
                                             authStore.user.agency_domain
                                         }/${seoData.activity ?? ''}/${
                                             formData.slug
                                         }/`"
                                         class="inline-block text-base-100 hover:text-primary-100 ml-1.5 cursor-pointer"
-                                        target="_blank"
                                     >
-                                        <PreviewSvg />
-                                    </a>
+                                    </PreviewLink>
                                     <button
                                         class="bg-[#ED807F] hover:bg-[#FF6F6D] rounded text-sm font-medium inline-flex items-center gap-2 hover:bg-[] text-white px-6 py-[11px]"
                                         @click.prevent="toggleSeoModal"

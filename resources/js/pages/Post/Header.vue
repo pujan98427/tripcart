@@ -13,13 +13,11 @@ import DropdownCard from "@/components/DropdownCard.vue";
 import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
-import PreviewSvg from "@/svgs/PreviewSvg.vue";
 import ArrowLeftSvg from "@/svgs/ArrowLeftSvg.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
 import { useRouter } from "vue-router";
 import { createToaster } from "@/toast";
 import { deleteSinglePost } from "@/services/post";
-import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { Image } from "@/services/gallery/types";
 import PreviewLink from "@/components/PreviewLink.vue";
 

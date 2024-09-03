@@ -20,6 +20,7 @@ import { getSeoData } from "@/services/seo";
 import TheSectionHeader from "@/pages/Trips/components/TheSectionHeader.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
 import { useEventBus } from '@/eventBus';
+import PreviewLink from "@/components/PreviewLink.vue";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 
 const authStore = useAuthStore();
@@ -95,7 +96,7 @@ function showNextComponent(menu: string) {
 onBeforeRouteLeave((to, from, next) => {
     offEvent('tripSavedEventHandler');
     offEvent("removeSeoSelectedImage");
-    
+
     if (to.name === "402") {
         useTrip.$reset();
         next();
@@ -188,12 +189,15 @@ const removeSeoSelectedImage = (socialType) => {
                 >
                     <p class="inline-flex items-center">
                         Tour Updated.
-                        <a v-if="tripCheckerStack.is_published"
-                            :href="useTrip.generalTrip.tripLink"
+                        <PreviewLink
+                            v-if="tripCheckerStack.is_published"
+                            :url="useTrip.generalTrip.tripLink"
                             class="ml-6 underline-offset-4 font-normal hover:underline-offset-[6px] underline text-white hover:text-white/90 rounded-lg"
-                            target="_blank"
-                            >View Tour</a
                         >
+                            <template #linkContent>
+                                View Tour
+                            </template>
+                        </PreviewLink>
                     </p>
                 </div>
             </section>
