@@ -10,7 +10,7 @@
                    onclick="openGallery('{{ json_encode($galleries->pluck('image')->toArray()) }}', '{{ json_encode($gallery) }}')"
                 >
                     <img
-                        class="w-full thumbnail h-full max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image"
+                        class="w-full thumbnail max-[767px]:max-h-[414px] object-cover cursor-pointer tour-image {{$index >= 1 ? 'h-[280px]':'h-full'}}"
                         srcset="
                             {{ $gallery["image"] }} 480w,
                             {{ $gallery["image"] }} 800w
