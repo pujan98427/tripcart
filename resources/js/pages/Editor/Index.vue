@@ -648,19 +648,21 @@ watch(globalSettings, (newData) => {
     });
 
     // Add new font links
+    const iframe = document.querySelector('.tripcart-iframe__body');
+    const iframeDocument = iframe.contentDocument || iframe.contentWindow.document;
     const bodyFontLink = document.createElement("link");
     bodyFontLink.type = "text/css";
     bodyFontLink.rel = "stylesheet";
     bodyFontLink.href = `https://fonts.googleapis.com/css2?family=${getFormattedFontFamily(styles.typographySetting.base_font.font_family.value)}&display=swap`;
     bodyFontLink.setAttribute("data-font-link", "body-font");
-    document.head.appendChild(bodyFontLink);
+    iframeDocument.head.appendChild(bodyFontLink);
 
     const headingFontLink = document.createElement("link");
     headingFontLink.type = "text/css";
     headingFontLink.rel = "stylesheet";
     headingFontLink.href = `https://fonts.googleapis.com/css2?family=${getFormattedFontFamily(styles.typographySetting.heading_font.font_family.value)}&display=swap`;
     headingFontLink.setAttribute("data-font-link", "heading-font");
-    document.head.appendChild(headingFontLink);
+    iframeDocument.head.appendChild(headingFontLink);
 });
 
 function selectThisImage(image) {
@@ -929,7 +931,7 @@ onMounted(() => {
                             styles.typographySetting.heading_font.font_family
                                 .value
                         }}; } h1,h2,h3,h4,h5,h6{
-                        font-family:(--tripCart-heading-fontFamily); color:
+                        font-family:var(--tripCart-heading-fontFamily); color:
                         rgb({{ styles.colorSettings.heading.color }}); }
                         .base-font-size{ font-size: var(--text-base); }
 
