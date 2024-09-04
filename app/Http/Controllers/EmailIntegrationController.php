@@ -103,9 +103,9 @@ class EmailIntegrationController extends Controller
         }
 
         try {
-            Mail::raw('This is a test email.', function ($message) {
+            Mail::send('mail.test-email', [], function ($message) {
                 $message->to(auth()->user()->email)
-                    ->subject('Test Email')
+                    ->subject('Email Configuration Test Successful - Tripcart')
                     ->from(config('mail.from.address'), config('mail.from.name'));
             });
 
