@@ -260,6 +260,10 @@ export async function getTripExtraService(slug) {
     return await Api().get(`/trip-extra-service/${slug}`);
 }
 
+export async function arrangeTripExtraService(payload) {
+    return await Api().put(`/arrange/trip-extra-service`,{...payload});
+}
+
 export async function getExtraServiceBySlug(slug) {
     return await Api().get(`/single-extra-service/${slug}`);
 }

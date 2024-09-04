@@ -1,26 +1,29 @@
 <script setup lang="ts">
-import Button from '@/components/Button.vue';
-import Modal from '@/components/Modal.vue';
-import ButtonOutline from '@/components/ButtonOutline.vue';
-import AddSvg from '@/svgs/AddSvg.vue';
-import { useTripStore } from '@/store/useTripStore.js';
-import ArrowDownSvg from '@/svgs/ArrowDownSvg.vue';
-import DeleteSvg from '@/svgs/DeleteSvg.vue';
-import EditSvg from '@/svgs/EditSvg.vue';
+import Button from "@/components/Button.vue";
+import Modal from "@/components/Modal.vue";
+import ButtonOutline from "@/components/ButtonOutline.vue";
+import AddSvg from "@/svgs/AddSvg.vue";
+import { useTripStore } from "@/store/useTripStore.js";
+import ArrowDownSvg from "@/svgs/ArrowDownSvg.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import EditSvg from "@/svgs/EditSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
-import { createToaster } from '@/toast';
-import axios, { AxiosError, AxiosResponse } from 'axios';
+import { createToaster } from "@/toast";
+import axios, { AxiosError, AxiosResponse } from "axios";
 import { useAuthStore } from "@/store/useAuthStore";
 import { debounce } from "lodash";
-import { onMounted,onUnmounted, ref, watch } from 'vue';
-import { useRoute, useRouter } from 'vue-router';
+import { onMounted, onUnmounted, ref, watch } from "vue";
+import { useRoute, useRouter } from "vue-router";
 import vSelect from "vue-select";
-import 'vue-select/dist/vue-select.css';
-import { storeToRefs } from 'pinia';
-import ValidationError from '@/components/ValidationError.vue';
-import { useEventBus } from '@/eventBus';
+import "vue-select/dist/vue-select.css";
+import { storeToRefs } from "pinia";
+import ValidationError from "@/components/ValidationError.vue";
+import { useEventBus } from "@/eventBus";
 import { apiResourceStatus } from "@/store/apiResourceStatus";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import draggable from "vuedraggable";
+import DragSvg from "@/svgs/DragSvg.vue";
+
 const apiResource = apiResourceStatus();
 const serviceIndex = ref("");
 
@@ -28,10 +31,13 @@ import {
     deleteExtraServiceItemImage,
     checkTripExists,
     getCurrency,
-    getExtraServiceByParent, getExtraServiceBySlug,
+    getExtraServiceByParent,
+    getExtraServiceBySlug,
     getExtraServiceWithItem,
     getTripExtraService,
-    saveExtraService, updateExtraService
+    saveExtraService,
+    updateExtraService,
+    arrangeTripExtraService
 } from "@/services/trip";
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const router = useRouter();
@@ -43,8 +49,13 @@ const showEditModal = ref(false);
 const showData = ref(false);
 const singleExtraService = ref([]);
 const useTrip = useTripStore();
-const { generalTrip, tripCheckerStack, extraService, extraServiceWithItems, selectExtraServices } =
-    storeToRefs(useTrip);
+const {
+    generalTrip,
+    tripCheckerStack,
+    extraService,
+    extraServiceWithItems,
+    selectExtraServices,
+} = storeToRefs(useTrip);
 const toast = createToaster();
 const showCreateExtraServiceModal = ref(false);
 const formData = ref<extraServiceItemInterface>([]);
@@ -69,7 +80,7 @@ interface ExtraServiceInterface {
 }
 
 const formExtraServiceTitle = ref<ExtraServiceInterface>({
-    title: '',
+    title: "",
 });
 
 interface extraServiceValidationErrorsInterface {
@@ -78,7 +89,7 @@ interface extraServiceValidationErrorsInterface {
 
 const extraServiceValidationErrors = ref<extraServiceValidationErrorsInterface>(
     {
-        title: '',
+        title: "",
     },
 );
 
@@ -104,7 +115,7 @@ onMounted(() => {
     fetchExtraService();
     getCurrencies();
     routeSlug.value = route.params.slug;
-    if (typeof routeSlug.value != 'undefined') {
+    if (typeof routeSlug.value != "undefined") {
         fetchTripExtraService();
     }
     if (selectExtraServices.value.length > 0) {
@@ -112,29 +123,29 @@ onMounted(() => {
             selectExtraServices.value.map((data) => data.slug),
         );
     }
-    onEvent('tripChangeEventHandler', (data) => {       
-        if(data.component == 'TripExtraServiceSetting'){
-            createTripExtraService({...data,is_toster:true});
+    onEvent("tripChangeEventHandler", (data) => {
+        if (data.component == "TripExtraServiceSetting") {
+            createTripExtraService({ ...data, is_toster: true });
         }
-      });
+    });
 });
 
 onUnmounted(() => {
-    offEvent('tripChangeEventHandler');
+    offEvent("tripChangeEventHandler");
     if (!tripCheckerStack.value.is_back) {
-        createTripExtraService({is_toster:false});
+        createTripExtraService({ is_toster: false });
     }
 });
 
 const emits = defineEmits<{
-    (event: 'saved', menu: string): void;
+    (event: "saved", menu: string): void;
 }>();
 
 /*
 For getting the list of all currencies
  */
- const checkIfTripExists = async (slug = "") => {
-    try{
+const checkIfTripExists = async (slug = "") => {
+    try {
         const response = await checkTripExists(slug);
         if (response.status === 200) {
             await router.push({
@@ -144,38 +155,39 @@ For getting the list of all currencies
                 },
             });
         }
-    }catch (error) {
+    } catch (error) {
         console.log(error);
     }
 };
 const getCurrencies = async () => {
-    try{
+    try {
         const response = await getCurrency();
         let currencies = response.data;
 
-        if(useAuth.user.currency != null){
+        if (useAuth.user.currency != null) {
             currencies.map((data) => {
-                if(data.symbol === useAuth.user.currency){
-                    currency.value = data.code.toUpperCase() + ' ' + data.symbol;
+                if (data.symbol === useAuth.user.currency) {
+                    currency.value =
+                        data.code.toUpperCase() + " " + data.symbol;
                 }
             });
         }
-    }catch (error) {
+    } catch (error) {
         console.log(error);
     }
-}
+};
 
 /*
  *    For edit trip page, to fetch trip with it's extra services
  */
 
 const fetchTripExtraService = async () => {
-    try{
+    try {
         const response = await getTripExtraService(routeSlug.value);
         selectExtraServices.value = response.data.data.extraServices.map(
             (data) => ({ label: data.title, slug: data.slug }),
         );
-    }catch (error) {
+    } catch (error) {
         console.log(error);
     }
 };
@@ -185,18 +197,19 @@ const fetchTripExtraService = async () => {
  */
 
 const fetchExtraService = async () => {
-    try{
+    try {
         const response = await getExtraServiceByParent();
-        extraService.value = response.data.data.extraServices.map(
-            (data) => ({ label: data.title, slug: data.slug }),
-        );
-    }catch (error) {
+        extraService.value = response.data.data.extraServices.map((data) => ({
+            label: data.title,
+            slug: data.slug,
+        }));
+    } catch (error) {
         console.log(error);
     }
 };
 
 const fetchExtraServiceWithItems = async (value) => {
-    try{
+    try {
         const response = await getExtraServiceWithItem(value);
         extraServiceWithItems.value = response.data.data;
         if (extraServiceWithItems.value.extraServices.length > 0) {
@@ -204,13 +217,13 @@ const fetchExtraServiceWithItems = async (value) => {
         } else {
             showData.value = false;
         }
-    }catch (error) {
+    } catch (error) {
         showData.value = false;
     }
 };
 
 function closeModal() {
-    document.body.classList.remove('overflow-hidden');
+    document.body.classList.remove("overflow-hidden");
     formData.value = [];
     formExtraServiceTitle.value = [];
     extraServiceItemValidationErrors.value = [];
@@ -240,15 +253,15 @@ function createExtraServiceModal() {
 }
 
 const createExtraService = async () => {
-    if (formExtraServiceTitle.value.title == '') {
-        extraServiceValidationErrors.value.title = ['The title is required'];
+    if (formExtraServiceTitle.value.title == "") {
+        extraServiceValidationErrors.value.title = ["The title is required"];
         return;
     }
 
     extraServiceValidationErrors.value = [];
     extraServiceItemValidationErrors.value = [];
 
-    try{
+    try {
         const response = await saveExtraService({
             title: formExtraServiceTitle.value.title,
             serviceItems: formData.value,
@@ -277,53 +290,52 @@ const createExtraService = async () => {
         showCreateExtraServiceModal.value = false;
         formData.value = [];
         formExtraServiceTitle.value = [];
-        toast.success('Created Successfully');
-    }catch (error) {
+        toast.success("Created Successfully");
+    } catch (error) {
         extraServiceValidationErrors.value = [];
         extraServiceItemValidationErrors.value = error.response.data.errors;
-        toast.error('Error while creating extra service');
+        toast.error("Error while creating extra service");
     }
 };
 
 const addExtraService = (): void => {
     formData.value.push({
-        gallery_id:"",
-        image:"",
-        title: '',
-        price: '',
-        description: '',
+        gallery_id: "",
+        image: "",
+        title: "",
+        price: "",
+        description: "",
     });
 };
 function selectThisImage(image, socialType = null) {
-    formData.value[serviceIndex.value].gallery_id=image?.id;
-    formData.value[serviceIndex.value].image=image?.path;
+    formData.value[serviceIndex.value].gallery_id = image?.id;
+    formData.value[serviceIndex.value].image = image?.path;
 }
-const deleteImage= async (index,image_id=''): void => {
-    try{
-        if(image_id){
+const deleteImage = async (index, image_id = ""): void => {
+    try {
+        if (image_id) {
             deleteExtraServiceItemImage(image_id);
         }
-        formData.value[index].gallery_id=null;
-        formData.value[index].image=null;
+        formData.value[index].gallery_id = null;
+        formData.value[index].image = null;
         toast.success("Deleted Successfully");
-    }catch (error) {
+    } catch (error) {
         toast.error("Error while deleting extra service item");
     }
-}
+};
 const deleteServiceItem = (index) => {
     formData.value.splice(index, 1);
 };
-
 
 /*
  * Edit Modal Functions
  */
 
 const fetchSingleExtraService = async (slug) => {
-    try{
+    try {
         const response = await getExtraServiceBySlug(slug);
         singleExtraService.value = response.data;
-    }catch (error) {
+    } catch (error) {
         console.log(error);
     }
 };
@@ -339,9 +351,9 @@ const deleteEditServiceItem = (index) => {
 
 const addEditExtraService = (): void => {
     singleExtraService.value.extra_service_items.push({
-        title: '',
-        price: '',
-        description: '',
+        title: "",
+        price: "",
+        description: "",
     });
 };
 
@@ -349,92 +361,113 @@ const addEditExtraService = (): void => {
  * Update Extra Service
  */
 const updateExtraServiceData = async () => {
-    editExtraServiceValidationErrors.value =[];
+    editExtraServiceValidationErrors.value = [];
 
-    if(singleExtraService.value.title.length < 1){
+    if (singleExtraService.value.title.length < 1) {
         extraServiceValidationErrors.value.title = ["Title is required"];
         return;
     }
 
-    try{
+    try {
         const formData = {
             title: singleExtraService.value.title,
             serviceItems: singleExtraService.value.extra_service_items,
         };
-        const response = await updateExtraService(singleExtraService.value.slug, formData);
+        const response = await updateExtraService(
+            singleExtraService.value.slug,
+            formData,
+        );
         showEditModal.value = false;
-        editExtraServiceValidationErrors.value =[];
+        editExtraServiceValidationErrors.value = [];
         fetchExtraServiceWithItems(
             selectExtraServices.value.map((data) => data.slug),
         );
-        toast.success('Updated Successfully');
-    }catch (error) {
+        toast.success("Updated Successfully");
+    } catch (error) {
         editExtraServiceValidationErrors.value = error.response.data.errors;
-        toast.error('Error while creating extra service');
+        toast.error("Error while creating extra service");
     }
 };
 
-
-const createTripExtraService = (payload:any) => {  
+const createTripExtraService = (payload: any) => {
     let showToast = true;
     let is_published = tripCheckerStack.value.is_published;
     let is_updated = false;
-    if(typeof payload=='object'){
+    if (typeof payload == "object") {
         const objectKeys = Object.keys(payload);
-        showToast = objectKeys.includes('is_toster')?payload.is_toster:true;
-        is_published = objectKeys.includes('is_published')?payload.is_published:is_published;
-        is_updated = objectKeys.includes('is_updated')?payload.is_updated:is_updated;
+        showToast = objectKeys.includes("is_toster") ? payload.is_toster : true;
+        is_published = objectKeys.includes("is_published")
+            ? payload.is_published
+            : is_published;
+        is_updated = objectKeys.includes("is_updated")
+            ? payload.is_updated
+            : is_updated;
     }
     if (selectExtraServices.value.length) {
-        if(apiResource.hitStatus('tour-addons-update')){        
+        if (apiResource.hitStatus("tour-addons-update")) {
             return;
         }
-        apiResource.keepHit('tour-addons-update',{timeout:0,state:true})
+        apiResource.keepHit("tour-addons-update", { timeout: 0, state: true });
         axios
-            .post(`/trip-extra-service/${useTrip.getOldSlug}/${selectExtraServices.value.map((data) => data.slug)}`,{
-                is_published:is_published
-            })
-            .then((response: AxiosResponse) => {
-                apiResource.keepHit('tour-addons-update',{timeout:1000,state:false})
-                if(!is_updated){
-                    checkIfTripExists(generalTrip.value.slug);
-                }
-                if(showToast){                    
-                    // toast.success('Created Successfully');
-                    emitEvent('tripSavedEventHandler');
-                }                
-            })
-            .catch((error: AxiosError) => {
-                // toast.error('Failed to save extra info');
-                apiResource.keepHit('tour-addons-update',{timeout:0,state:false})
-            });
-    }else{
-        if(apiResource.hitStatus('tour-addons-clear-service')){        
-            return;
-        }
-        apiResource.keepHit('tour-addons-clear-service',{timeout:0,state:true})
-        axios
-            .post(`/clear-trip-extra-service/${useTrip.getOldSlug}`,
+            .post(
+                `/trip-extra-service/${useTrip.getOldSlug}/${selectExtraServices.value.map((data) => data.slug)}`,
                 {
-                    is_published:is_published
-                }
+                    is_published: is_published,
+                },
             )
             .then((response: AxiosResponse) => {
-                apiResource.keepHit('tour-addons-clear-service',{timeout:1000,state:false})
-                if(!is_updated){
+                apiResource.keepHit("tour-addons-update", {
+                    timeout: 1000,
+                    state: false,
+                });
+                if (!is_updated) {
                     checkIfTripExists(generalTrip.value.slug);
                 }
-                if(showToast){                    
+                if (showToast) {
                     // toast.success('Created Successfully');
-                    emitEvent('tripSavedEventHandler');
-                }                 
+                    emitEvent("tripSavedEventHandler");
+                }
             })
             .catch((error: AxiosError) => {
                 // toast.error('Failed to save extra info');
-                apiResource.keepHit('tour-addons-clear-service',{timeout:0,state:false})
+                apiResource.keepHit("tour-addons-update", {
+                    timeout: 0,
+                    state: false,
+                });
+            });
+    } else {
+        if (apiResource.hitStatus("tour-addons-clear-service")) {
+            return;
+        }
+        apiResource.keepHit("tour-addons-clear-service", {
+            timeout: 0,
+            state: true,
+        });
+        axios
+            .post(`/clear-trip-extra-service/${useTrip.getOldSlug}`, {
+                is_published: is_published,
+            })
+            .then((response: AxiosResponse) => {
+                apiResource.keepHit("tour-addons-clear-service", {
+                    timeout: 1000,
+                    state: false,
+                });
+                if (!is_updated) {
+                    checkIfTripExists(generalTrip.value.slug);
+                }
+                if (showToast) {
+                    // toast.success('Created Successfully');
+                    emitEvent("tripSavedEventHandler");
+                }
+            })
+            .catch((error: AxiosError) => {
+                // toast.error('Failed to save extra info');
+                apiResource.keepHit("tour-addons-clear-service", {
+                    timeout: 0,
+                    state: false,
+                });
             });
     }
-
 };
 
 /*
@@ -457,11 +490,21 @@ function errorMessage(index: number, field: string): Array<string | null> {
     }
     return [];
 }
+
+const arrangeItemServices = async (event: any): void => {
+    try {
+        await arrangeTripExtraService({
+            trip: generalTrip.value.slug,
+            services:extraServiceWithItems.value.extraServices.map((item) => item.slug)
+        });
+        toast.success("Services arranged successfully.");
+    } catch (error) {
+        toast.error("Error while arranging addon services.");
+    }
+};
 </script>
 <template>
     <div>
-      
-
         <form @submit.prevent="createTripExtraService">
             <v-select
                 class="w-full max-w-[448px] font-medium text-[12px]"
@@ -517,219 +560,74 @@ function errorMessage(index: number, field: string): Array<string | null> {
                             </th>
                         </tr>
                     </thead>
-                    <tbody class="w-full">
-                        <tr
-                            class="border-b border-base-20 last:border-b-0"
-                            v-for="(
-                                service, index
-                            ) in extraServiceWithItems.extraServices"
-                            :key="index"
-                        >
-                            <td
-                                class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle xl:w-[50%]"
+                    <draggable
+                        tag="tbody"
+                        v-model="extraServiceWithItems.extraServices"
+                        class="w-full"
+                        group="userBlockLayouts"
+                        item-key="id"
+                        @update="arrangeItemServices"
+                        @end="drag = false"
+                        @start="drag = true"
+                        handle=".handle"
+                    >
+                        <template #item="{ element: service, index }">
+                            <transition-group
+                                tag="tr"
+                                class="odd:bg-base-150 relative rounded-2xl border-b border-base-20 last:border-b-0"
+                                name="slide-up"
+                                appear
                             >
-                                <p>
-                                    {{ service.title }}
-                                </p>
-                                <p class="mt-3 space-y-3 ml-3">
+                                <td
+                                    class="px-6 py-4 font-medium text-sm text-base-100 text-left align-middle xl:w-[50%] whitespace-nowrap"
+                                >
                                     <span
-                                        class="block text-base-70"
-                                        v-for="(
-                                            item, index
-                                        ) in service.extra_service_items"
+                                        class="text-base-50 handle hover:text-primary-100 absolute left-0 top-2/4 -translate-x-2/4 -translate-y-2/4 bg-white cursor-pointer"
                                     >
-                                        ↳ {{ item.title }} ―
-                                        <span class="font-normal">
-                                           {{useAuth.user.currency}}{{ item.price }}</span
-                                        ></span
-                                    >
-                                </p>
-                            </td>
-
-                            <td class="px-6 py-4 whitespace-nowrap text-right">
-                                <span class="space-x-6">
-                                    <span
-                                        class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
-                                        @click="editModal(service.slug)"
-                                    >
-                                        <EditSvg />
+                                        <DragSvg />
+                                    </span>
+                                    <p>
+                                        {{ service.title }}
+                                    </p>
+                                    <p class="mt-3 space-y-3 ml-3">
                                         <span
-                                            class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-50 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
+                                            class="block text-base-70"
+                                            v-for="(
+                                                item, index
+                                            ) in service.extra_service_items"
+                                            :key="index"
                                         >
-                                            <span
-                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-50"
-                                            ></span>
-                                            Edit
-                                        </span>
-                                    </span>
-
-                                    <span
-                                        class="inline-block relative hoverElement text-base-50 hover:text-alert-red cursor-pointer"
-                                        @click="deleteExtraService(index)"
-                                    >
-                                        <DeleteSvg />
-                                        <span
-                                            class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-50 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
+                                            ↳ {{ item.title }} ―
+                                            <span class="font-normal">
+                                                {{ useAuth.user.currency
+                                                }}{{ item.price }}</span
+                                            ></span
                                         >
-                                            <span
-                                                class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-50"
-                                            ></span>
-                                            Delete
-                                        </span>
-                                    </span>
-                                </span>
-                            </td>
-                        </tr>
-                    </tbody>
-                </table>
-            </div>
-            <div class="border-t border-base-20 my-6"></div>
-            <!-- <Button classes="py-[7px] px-6" type="submit">Save & Continue</Button> -->
-        </form>
+                                    </p>
+                                </td>
 
-        <!--        Create Extra Service Modal   -->
-        <transition enter-active-class="transition ease-out duration-100"
-            enter-from-class="transform opacity-0 scale-95"
-            enter-to-class="transform opacity-100 scale-100"
-            leave-active-class="transition ease-in duration-75"
-            leave-from-class="transform opacity-100 scale-100"
-            leave-to-class="transform opacity-0 scale-95">
-        <Modal
-            v-if="showCreateExtraServiceModal"
-            title="Add New Add-ons"
-            max-width="max-w-[1139px]"
-            @close-modal="closeModal"
-        >
-            <form @submit.prevent="createExtraService">
-                <p class="text-base-70 mt-1 text-sm">
-                    Add one or more of this add-on. Traveller will be
-                    able to select one of the option.
-                </p>
-                <div class="border-t border-base-20 my-6"></div>
-                <input
-                    type="text"
-                    class="text-4xl openInput text-base-100 font-medium p-1 w-full"
-                    placeholder="Untitled"
-                    autofocus
-                    v-model="formExtraServiceTitle.title"
-                />
-                <ValidationError :errors="extraServiceValidationErrors.title" />
-
-                <div class="border-t border-base-20 mb-6 mt-3"></div>
-                <div
-                    class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
-                >
-                    <table class="w-full rounded-lg">
-                        <thead class="w-full">
-                            <tr class="rounded-t-2xl bg-base-10">
-                                <th
-                                        class="px-6 py-3 border-b w-[202px] text-left border-base-20 text-base-70 font-medium text-sm"
-                                    >
-                                        Uploads
-                                    </th>
-                                <th
-                                    class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
+                                <td
+                                    class="px-6 py-4 whitespace-nowrap text-right"
                                 >
-                                    <span
-                                        class="align-middle inline-flex items-center gap-1"
-                                        >Title
-                                    </span>
-                                </th>
-                                <th
-                                    class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
-                                >
-                                    Price <span v-if="currency.length > 0">({{currency}})</span>
-                                </th>
-
-                                <th
-                                    class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
-                                >
-                                    Description
-                                </th>
-
-                                <th
-                                    class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
-                                >
-                                    Actions
-                                </th>
-                            </tr>
-                        </thead>
-                        <tbody class="w-full">
-                            <template
-                                v-for="(service, index) in formData"
-                                :key="index"
-                            >
-                                <tr
-                                    class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
-                                >
-                                <td class="px-6 py-4 text-sm">
-                                        <div class="w-16 h-16 overflow-hidden group rounded-lg relative" v-if="service?.image">
-                                                <img  class="w-full h-full " :src="service.image" alt="" srcset="">
-                                                <span @click="deleteImage(index, service.image_id)" class="absolute opacity-0 group-hover:opacity-100  transition-all duration-300 ease-in-out top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 bg-white rounded-full p-1 text-alert-red hover:text-alert-red/90 cursor-pointer"><DeleteSvg  /></span>
-                                            </div>
-                                            <div v-else
-                                                    class="rounded-lg  cursor-pointer text-center  w-full"
-                                                    @click="$refs.featuredImage.openDialog(); serviceIndex = index"
-                                                >
-                                                    <span
-                                                        class="inline-block text-center text-primary-100"
-                                                    >
-                                                        
-                                                        <UploadSvg />
-                                                    </span>
-                                                    <p class="text-sm">
-                                                        <span class="font-semibold text-primary-100"> Click to upload </span>
-                                                    </p>
-                                                </div>
-                                    </td>
-                                    <td
-                                        class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-[14px] text-base-100 text-left align-middle"
-                                    >
-                                        <textarea
-                                            class="XtraTitle openInput resize-none font-medium pt-5 w-full"
-                                            placeholder="Title here"
-                                            v-model="service.title"
-                                        ></textarea>
-                                        <ValidationError
-                                            :errors="
-                                                errorMessage(index, 'title')
-                                            "
-                                        />
-                                    </td>
-
-                                    <td class="px-6 py-4 text-[14px]">
-                                        <input
-                                            type="text"
-                                            class="openInput font-medium"
-                                            placeholder="250"
-                                            v-model="service.price"
-                                            v-numericOnly
-                                        />
-                                        <ValidationError
-                                            :errors="
-                                                errorMessage(index, 'price')
-                                            "
-                                        />
-                                    </td>
-
-                                    <td class="px-6 py-4 text-[14px]">
-                                        <textarea
-                                            v-model="service.description"
-                                            class="w-full border p-2"
-                                        ></textarea>
-                                        <ValidationError
-                                            :errors="
-                                                errorMessage(
-                                                    index,
-                                                    'description',
-                                                )
-                                            "
-                                        />
-                                    </td>
-                                    <td class="px-6 py-4">
+                                    <span class="space-x-6">
                                         <span
-                                            class="inline-block relative hoverElement text-alert-red hover:text-alert-red/90 cursor-pointer"
-                                            @click="deleteServiceItem(index)"
+                                            class="inline-block relative hoverElement text-base-50 hover:text-primary-100 cursor-pointer"
+                                            @click="editModal(service.slug)"
+                                        >
+                                            <EditSvg />
+                                            <span
+                                                class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-50 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
+                                            >
+                                                <span
+                                                    class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-50"
+                                                ></span>
+                                                Edit
+                                            </span>
+                                        </span>
+
+                                        <span
+                                            class="inline-block relative hoverElement text-base-50 hover:text-alert-red cursor-pointer"
+                                            @click="deleteExtraService(index)"
                                         >
                                             <DeleteSvg />
                                             <span
@@ -741,207 +639,441 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 Delete
                                             </span>
                                         </span>
-                                    </td>
+                                    </span>
+                                </td>
+                            </transition-group>
+                        </template>
+                    </draggable>
+                </table>
+            </div>
+            <div class="border-t border-base-20 my-6"></div>
+            <!-- <Button classes="py-[7px] px-6" type="submit">Save & Continue</Button> -->
+        </form>
+
+        <!--        Create Extra Service Modal   -->
+        <transition
+            enter-active-class="transition ease-out duration-100"
+            enter-from-class="transform opacity-0 scale-95"
+            enter-to-class="transform opacity-100 scale-100"
+            leave-active-class="transition ease-in duration-75"
+            leave-from-class="transform opacity-100 scale-100"
+            leave-to-class="transform opacity-0 scale-95"
+        >
+            <Modal
+                v-if="showCreateExtraServiceModal"
+                title="Add New Add-ons"
+                max-width="max-w-[1139px]"
+                @close-modal="closeModal"
+            >
+                <form @submit.prevent="createExtraService">
+                    <p class="text-base-70 mt-1 text-sm">
+                        Add one or more of this add-on. Traveller will be able
+                        to select one of the option.
+                    </p>
+                    <div class="border-t border-base-20 my-6"></div>
+                    <input
+                        type="text"
+                        class="text-4xl openInput text-base-100 font-medium p-1 w-full"
+                        placeholder="Untitled"
+                        autofocus
+                        v-model="formExtraServiceTitle.title"
+                    />
+                    <ValidationError
+                        :errors="extraServiceValidationErrors.title"
+                    />
+
+                    <div class="border-t border-base-20 mb-6 mt-3"></div>
+                    <div
+                        class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                    >
+                        <table class="w-full rounded-lg">
+                            <thead class="w-full">
+                                <tr class="rounded-t-2xl bg-base-10">
+                                    <th
+                                        class="px-6 py-3 border-b w-[202px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                    >
+                                        Uploads
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
+                                    >
+                                        <span
+                                            class="align-middle inline-flex items-center gap-1"
+                                            >Title
+                                        </span>
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                    >
+                                        Price
+                                        <span v-if="currency.length > 0"
+                                            >({{ currency }})</span
+                                        >
+                                    </th>
+
+                                    <th
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                    >
+                                        Description
+                                    </th>
+
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
+                                    >
+                                        Actions
+                                    </th>
                                 </tr>
-                            </template>
-                        </tbody>
-                    </table>
-                </div>
-                <ButtonOutline
-                    class="py-[11px] px-6 mt-6"
-                    @click="addExtraService"
-                >
-                    <AddSvg />
-                    Add More Options
-                </ButtonOutline>
+                            </thead>
+                            <tbody class="w-full">
+                                <template
+                                    v-for="(service, index) in formData"
+                                    :key="index"
+                                >
+                                    <tr
+                                        class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
+                                    >
+                                        <td class="px-6 py-4 text-sm">
+                                            <div
+                                                class="w-16 h-16 overflow-hidden group rounded-lg relative"
+                                                v-if="service?.image"
+                                            >
+                                                <img
+                                                    class="w-full h-full"
+                                                    :src="service.image"
+                                                    alt=""
+                                                    srcset=""
+                                                />
+                                                <span
+                                                    @click="
+                                                        deleteImage(
+                                                            index,
+                                                            service.image_id,
+                                                        )
+                                                    "
+                                                    class="absolute opacity-0 group-hover:opacity-100 transition-all duration-300 ease-in-out top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 bg-white rounded-full p-1 text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                                    ><DeleteSvg
+                                                /></span>
+                                            </div>
+                                            <div
+                                                v-else
+                                                class="rounded-lg cursor-pointer text-center w-full"
+                                                @click="
+                                                    $refs.featuredImage.openDialog();
+                                                    serviceIndex = index;
+                                                "
+                                            >
+                                                <span
+                                                    class="inline-block text-center text-primary-100"
+                                                >
+                                                    <UploadSvg />
+                                                </span>
+                                                <p class="text-sm">
+                                                    <span
+                                                        class="font-semibold text-primary-100"
+                                                    >
+                                                        Click to upload
+                                                    </span>
+                                                </p>
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-[14px] text-base-100 text-left align-middle"
+                                        >
+                                            <textarea
+                                                class="XtraTitle openInput resize-none font-medium pt-5 w-full"
+                                                placeholder="Title here"
+                                                v-model="service.title"
+                                            ></textarea>
+                                            <ValidationError
+                                                :errors="
+                                                    errorMessage(index, 'title')
+                                                "
+                                            />
+                                        </td>
 
-                <div class="border-t border-base-20 mb-6 mt-6"></div>
+                                        <td class="px-6 py-4 text-[14px]">
+                                            <input
+                                                type="text"
+                                                class="openInput font-medium"
+                                                placeholder="250"
+                                                v-model="service.price"
+                                                v-numericOnly
+                                            />
+                                            <ValidationError
+                                                :errors="
+                                                    errorMessage(index, 'price')
+                                                "
+                                            />
+                                        </td>
 
-                <div class="flex gap-4 mt-6">
-                    <Button type="submit" class="py-[11px] px-6"> Save</Button>
-                </div>
-            </form>
-        </Modal>
+                                        <td class="px-6 py-4 text-[14px]">
+                                            <textarea
+                                                v-model="service.description"
+                                                class="w-full border p-2"
+                                            ></textarea>
+                                            <ValidationError
+                                                :errors="
+                                                    errorMessage(
+                                                        index,
+                                                        'description',
+                                                    )
+                                                "
+                                            />
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <span
+                                                class="inline-block relative hoverElement text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                                @click="
+                                                    deleteServiceItem(index)
+                                                "
+                                            >
+                                                <DeleteSvg />
+                                                <span
+                                                    class="invisible absolute left-1/2 -translate-x-1/2 py-2 px-3 hoveringElement bg-base-50 text-white text-xs top-[calc(100%_+_20px)] rounded-lg transition-all duration-300"
+                                                >
+                                                    <span
+                                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-50"
+                                                    ></span>
+                                                    Delete
+                                                </span>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ButtonOutline
+                        class="py-[11px] px-6 mt-6"
+                        @click="addExtraService"
+                    >
+                        <AddSvg />
+                        Add More Options
+                    </ButtonOutline>
+
+                    <div class="border-t border-base-20 mb-6 mt-6"></div>
+
+                    <div class="flex gap-4 mt-6">
+                        <Button type="submit" class="py-[11px] px-6">
+                            Save</Button
+                        >
+                    </div>
+                </form>
+            </Modal>
         </transition>
 
         <!--        Edit Extra Service Modal   -->
-        <transition enter-active-class="transition ease-out duration-100"
-                            enter-from-class="transform opacity-0 scale-95"
-                            enter-to-class="transform opacity-100 scale-100"
-                            leave-active-class="transition ease-in duration-75"
-                            leave-from-class="transform opacity-100 scale-100"
-                            leave-to-class="transform opacity-0 scale-95">
-                            <Modal
-                                v-if="showEditModal"
-                                title="Edit Add-on"
-                                max-width="max-w-[1139px]"
-                                @close-modal="closeModal"
-                            >
-                                <form @submit.prevent="updateExtraServiceData">
-                                    <div class="border-t border-base-20 my-6"></div>
-                                    <input
-                                        type="text"
-                                        class="text-4xl openInput text-base-100 font-medium p-1 w-full"
-                                        placeholder="Untitled"
-                                        autofocus
-                                        v-model="singleExtraService.title"
-                                    />
-                                    <ValidationError
-                                        :errors="
-                                            extraServiceValidationErrors.title
-                                        "
-                                    />
-                                    <div class="border-t border-base-20 mb-6 mt-3"></div>
-                                    <div
-                                        class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+        <transition
+            enter-active-class="transition ease-out duration-100"
+            enter-from-class="transform opacity-0 scale-95"
+            enter-to-class="transform opacity-100 scale-100"
+            leave-active-class="transition ease-in duration-75"
+            leave-from-class="transform opacity-100 scale-100"
+            leave-to-class="transform opacity-0 scale-95"
+        >
+            <Modal
+                v-if="showEditModal"
+                title="Edit Add-on"
+                max-width="max-w-[1139px]"
+                @close-modal="closeModal"
+            >
+                <form @submit.prevent="updateExtraServiceData">
+                    <div class="border-t border-base-20 my-6"></div>
+                    <input
+                        type="text"
+                        class="text-4xl openInput text-base-100 font-medium p-1 w-full"
+                        placeholder="Untitled"
+                        autofocus
+                        v-model="singleExtraService.title"
+                    />
+                    <ValidationError
+                        :errors="extraServiceValidationErrors.title"
+                    />
+                    <div class="border-t border-base-20 mb-6 mt-3"></div>
+                    <div
+                        class="text-left bg-white mt-8 border border-base-20 rounded-lg small-v-scroll max-[1200px]:overflow-x-auto max-[1200px]:overflow-y-hidden"
+                    >
+                        <table class="w-full rounded-lg">
+                            <thead class="w-full">
+                                <tr class="rounded-t-2xl bg-base-10">
+                                    <th
+                                        class="px-6 py-3 border-b w-[202px] text-left border-base-20 text-base-70 font-medium text-sm"
                                     >
-                                        <table class="w-full rounded-lg">
-                                            <thead class="w-full">
-                                                <tr class="rounded-t-2xl bg-base-10">
-                                                    <th
-                                                        class="px-6 py-3 border-b w-[202px] text-left border-base-20 text-base-70 font-medium text-sm"
-                                                    >
-                                                        Uploads
-                                                    </th>
-                                                    <th
-                                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
-                                                    >
-                                                        <span
-                                                            class="align-middle inline-flex items-center gap-1"
-                                                            >Title
-                                                        </span>
-                                                    </th>
-                                                    <th
-                                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
-                                                    >
-                                                        Price <span v-if="currency.length > 0">({{currency}})</span>
-                                                    </th>
+                                        Uploads
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
+                                    >
+                                        <span
+                                            class="align-middle inline-flex items-center gap-1"
+                                            >Title
+                                        </span>
+                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                    >
+                                        Price
+                                        <span v-if="currency.length > 0"
+                                            >({{ currency }})</span
+                                        >
+                                    </th>
 
-                                                    <th
-                                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
-                                                    >
-                                                        Description
-                                                    </th>
+                                    <th
+                                        class="px-6 py-3 border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                    >
+                                        Description
+                                    </th>
 
-                                                    <th
-                                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
-                                                    >
-                                                        Actions
-                                                    </th>
-                                                </tr>
-                                            </thead>
-                                            <tbody class="w-full">
-                                                <template
-                                                    v-for="(
-                                                        service, index
-                                                    ) in singleExtraService.extra_service_items"
-                                                    :key="index"
+                                    <th
+                                        class="px-6 py-3 border-b border-base-20 text-base-70 font-medium text-sm"
+                                    >
+                                        Actions
+                                    </th>
+                                </tr>
+                            </thead>
+                            <tbody class="w-full">
+                                <template
+                                    v-for="(
+                                        service, index
+                                    ) in singleExtraService.extra_service_items"
+                                    :key="index"
+                                >
+                                    <tr
+                                        class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
+                                    >
+                                        <td class="px-6 py-4 text-sm">
+                                            <div
+                                                class="w-16 h-16 overflow-hidden group rounded-lg relative"
+                                                v-if="service?.image"
+                                            >
+                                                <img
+                                                    class="w-full h-full"
+                                                    :src="service.image"
+                                                    alt=""
+                                                    srcset=""
+                                                />
+                                                <span
+                                                    @click="
+                                                        deleteImage(
+                                                            index,
+                                                            service.image_id,
+                                                        )
+                                                    "
+                                                    class="absolute opacity-0 group-hover:opacity-100 transition-all duration-300 ease-in-out top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 bg-white rounded-full p-1 text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                                    ><DeleteSvg
+                                                /></span>
+                                            </div>
+                                            <div
+                                                v-else
+                                                class="rounded-lg cursor-pointer text-center w-full"
+                                                @click="
+                                                    $refs.featuredImage.openDialog();
+                                                    serviceIndex = index;
+                                                "
+                                            >
+                                                <span
+                                                    class="inline-block text-center text-primary-100"
                                                 >
-                                                    <tr
-                                                        class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
+                                                    <UploadSvg />
+                                                </span>
+                                                <p class="text-sm">
+                                                    <span
+                                                        class="font-semibold text-primary-100"
                                                     >
-                                                    <td class="px-6 py-4 text-sm">
-                                                        <div class="w-16 h-16 overflow-hidden group rounded-lg relative" v-if="service?.image">
-                                                                <img  class="w-full h-full " :src="service.image" alt="" srcset="">
-                                                                <span @click="deleteImage(index, service.image_id)" class="absolute opacity-0 group-hover:opacity-100  transition-all duration-300 ease-in-out top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 bg-white rounded-full p-1 text-alert-red hover:text-alert-red/90 cursor-pointer"><DeleteSvg  /></span>
-                                                            </div>
-                                                            <div v-else
-                                                                    class="rounded-lg  cursor-pointer text-center  w-full"
-                                                                    @click="$refs.featuredImage.openDialog(); serviceIndex = index"
-                                                                >
-                                                                    <span
-                                                                        class="inline-block text-center text-primary-100"
-                                                                    >
-                                                                        
-                                                                        <UploadSvg />
-                                                                    </span>
-                                                                    <p class="text-sm">
-                                                                        <span class="font-semibold text-primary-100"> Click to upload </span>
-                                                                    </p>
-                                                                </div>
-                                                    </td>
-                                                        <td
-                                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-[14px] text-base-100 text-left align-middle"
-                                                        >
-                                                            <textarea
-                                                                type="text"
-                                                                class="XtraTitle openInput resize-none  font-medium pt-5"
-                                                                placeholder="Title here"
-                                                                v-model="service.title"
-                                                            ></textarea>
-                                                            <ValidationError
-                                                                :errors="
-                                                                    errorMessage(index, 'title')
-                                                                "
-                                                            />
-                                                        </td>
+                                                        Click to upload
+                                                    </span>
+                                                </p>
+                                            </div>
+                                        </td>
+                                        <td
+                                            class="px-6 py-4 tablet-md:min-w-[300px] whitespace-nowrap relative font-medium text-[14px] text-base-100 text-left align-middle"
+                                        >
+                                            <textarea
+                                                type="text"
+                                                class="XtraTitle openInput resize-none font-medium pt-5"
+                                                placeholder="Title here"
+                                                v-model="service.title"
+                                            ></textarea>
+                                            <ValidationError
+                                                :errors="
+                                                    errorMessage(index, 'title')
+                                                "
+                                            />
+                                        </td>
 
-                                                        <td class="px-6 py-4 text-[14px]">
-                                                            <input
-                                                                type="text"
-                                                                class="openInput font-medium"
-                                                                placeholder="250"
-                                                                v-model="service.price"
-                                                                v-numericOnly
-                                                            />
-                                                            <ValidationError
-                                                                :errors="
-                                                                    errorMessage(index, 'price')
-                                                                "
-                                                            />
-                                                        </td>
+                                        <td class="px-6 py-4 text-[14px]">
+                                            <input
+                                                type="text"
+                                                class="openInput font-medium"
+                                                placeholder="250"
+                                                v-model="service.price"
+                                                v-numericOnly
+                                            />
+                                            <ValidationError
+                                                :errors="
+                                                    errorMessage(index, 'price')
+                                                "
+                                            />
+                                        </td>
 
-                                                        <td class="px-6 py-4 text-[14px]">
-                                                            <textarea
-                                                                v-model="service.description"
-                                                                class="w-full border p-2"
-                                                            ></textarea>
-                                                            <ValidationError
-                                                                :errors="
-                                                                    errorMessage(
-                                                                        index,
-                                                                        'description',
-                                                                    )
-                                                                "
-                                                            />
-                                                        </td>
-                                                        <td class="px-6 py-4">
-                                                            <span
-                                                                class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
-                                                                @click="
-                                                                    deleteEditServiceItem(index)
-                                                                "
-                                                            >
-                                                                <DeleteSvg />
-                                                                <span
-                                                                        class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2  w-max max-w-[300px] shadow-9 py-2 px-3  text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg  block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]">
-                                                                        <span
-                                                                            class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"></span>
-                                                                        Delete
-                                                                    </span>
-                                                            </span>
-                                                        </td>
-                                                    </tr>
-                                                </template>
-                                            </tbody>
-                                        </table>
-                                    </div>
-                                    <ButtonOutline
-                                        class="py-[11px] px-6 mt-6"
-                                        @click="addEditExtraService"
-                                    >
-                                        Add More Options
-                                    </ButtonOutline>
+                                        <td class="px-6 py-4 text-[14px]">
+                                            <textarea
+                                                v-model="service.description"
+                                                class="w-full border p-2"
+                                            ></textarea>
+                                            <ValidationError
+                                                :errors="
+                                                    errorMessage(
+                                                        index,
+                                                        'description',
+                                                    )
+                                                "
+                                            />
+                                        </td>
+                                        <td class="px-6 py-4">
+                                            <span
+                                                class="inline-block relative group text-base-50 hover:text-alert-red cursor-pointer"
+                                                @click="
+                                                    deleteEditServiceItem(index)
+                                                "
+                                            >
+                                                <DeleteSvg />
+                                                <span
+                                                    class="invisible z-10 absolute opacity-0 origin-[50%_0] group-hover:visible group-hover:opacity-100 group-hover:scale-100 group-hover:translate-y-0 scale-[0.75] translate-y-[19px] left-1/2 -translate-x-1/2 w-max max-w-[300px] shadow-9 py-2 px-3 text-white bg-base-90 text-base-100 text-sm font-normal top-[calc(100%_+_20px)] rounded-lg block transition-[all_.2s_cubic-bezier(0.5,0,0,1.25),opacity_.15s_ease-out]"
+                                                >
+                                                    <span
+                                                        class="border-8 -top-4 inline-block w-[7.08px] h-2.5] absolute left-1/2 -translate-x-1/2 border-transparent border-b-base-90"
+                                                    ></span>
+                                                    Delete
+                                                </span>
+                                            </span>
+                                        </td>
+                                    </tr>
+                                </template>
+                            </tbody>
+                        </table>
+                    </div>
+                    <ButtonOutline
+                        class="py-[11px] px-6 mt-6"
+                        @click="addEditExtraService"
+                    >
+                        Add More Options
+                    </ButtonOutline>
 
-                                    <div class="border-t border-base-20 mb-6 mt-6"></div>
+                    <div class="border-t border-base-20 mb-6 mt-6"></div>
 
-                                    <div class="flex gap-4 mt-6">
-                                        <Button type="submit" class="py-[11px] px-6"> Save</Button>
-                                    </div>
-                                </form>
-                            </Modal>
-
-                        </transition>
-    <select-file ref="featuredImage" title="Featured Image apple" @file-selected="selectThisImage"/>
-   </div>
+                    <div class="flex gap-4 mt-6">
+                        <Button type="submit" class="py-[11px] px-6">
+                            Save</Button
+                        >
+                    </div>
+                </form>
+            </Modal>
+        </transition>
+        <select-file
+            ref="featuredImage"
+            title="Featured Image apple"
+            @file-selected="selectThisImage"
+        />
+    </div>
 </template>

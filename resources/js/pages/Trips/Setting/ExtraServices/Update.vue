@@ -151,7 +151,6 @@ function errorMessage(index: number, field: string): Array<string | null> {
 }
 
 const arrangeItemServices = async (event: any): void => {
-    console.log(extraService.value.extra_service_items.map((item) => item.slug));    
     try {
         await arrangeExtraService(extraService.value.extra_service_items.map((item) => item.slug));
         toast.success("Services arranged successfully.");
