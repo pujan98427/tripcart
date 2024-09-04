@@ -18,9 +18,9 @@
             </a>
         @endif
         <div class="">
-            <p class="">
+            <p class="leading-none">
                 @if ($show_site_title && $site_title)
-                    <a class="{{ $sticky_menu?'text-base-100':'text-[rgb(var(--siteTitleColor))]' }} font-semibold text-[clamp(24px,5vw,var(--siteTitleFontSize))]"
+                    <a class="{{ $sticky_menu?'text-base-100':'text-[rgb(var(--siteTitleColor))]' }} leading-none font-semibold text-[clamp(24px,5vw,var(--siteTitleFontSize))]"
                         href="{{ $location }}">
                         {{ $site_title }}
                     </a>
