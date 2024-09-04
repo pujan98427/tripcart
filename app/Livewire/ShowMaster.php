@@ -31,9 +31,9 @@ class ShowMaster extends Component
 
     // Typography setting variables
 
-    public $bodyFontFamily = "Inter, sans-serif";
+    public $bodyFontFamily = "Inter, sans-serif, 100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic";
     public $bodyTextSize = '18px';
-    public $headingFontFamily = "Inter, sans-serif";
+    public $headingFontFamily = "Inter, sans-serif, 100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic";
     public $h1Size = '56px';
     public $h2Size = '48px';
     public $h3Size = '42px';
@@ -60,8 +60,8 @@ class ShowMaster extends Component
         $colorSetting = $globalSetting ? json_decode($globalSetting->color_setting) : null;
         $scrollToTopSetting = $globalSetting ? json_decode($globalSetting->scroll_to_top_setting) : null;
         $this->bodyTextSize = $globalSetting && $typographySetting && $typographySetting->base_font && $typographySetting->base_font->font_size? $typographySetting->base_font->font_size->value . $typographySetting->base_font->font_size->unit : '18px';
-        $this->bodyFontFamily = $globalSetting && $typographySetting && $typographySetting->base_font && $typographySetting->base_font->font_family ? $typographySetting->base_font->font_family->value : 'Inter, sans-serif';
-        $this->headingFontFamily = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->font_family ? $typographySetting->heading_font->font_family->value : 'Inter, sans-serif';
+        $this->bodyFontFamily = $globalSetting && $typographySetting && $typographySetting->base_font && $typographySetting->base_font->font_family ? $typographySetting->base_font->font_family->value : 'Inter, sans-serif, 100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic';
+        $this->headingFontFamily = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->font_family ? $typographySetting->heading_font->font_family->value : 'Inter, sans-serif, 100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic';
         $this->h1Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h1 ? $typographySetting->heading_font->heading_type->h1->font_size->value . $typographySetting->heading_font->font->unit : '56px';
         $this->h2Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h2 ? $typographySetting->heading_font->heading_type->h2->font_size->value . $typographySetting->heading_font->font->unit : '48px';
         $this->h3Size = $globalSetting && $typographySetting && $typographySetting->heading_font && $typographySetting->heading_font->heading_type && $typographySetting->heading_font->heading_type->h3 ? $typographySetting->heading_font->heading_type->h3->font_size->value . $typographySetting->heading_font->font->unit : '42px';
@@ -90,14 +90,25 @@ class ShowMaster extends Component
         
         // Google font link
         if ($this->bodyFontFamily) {
-            $bodyFontFamilyOnly = explode(',', $this->bodyFontFamily)[0];
+            $bodyFontComponents = explode(',', $this->bodyFontFamily);
+            $bodyFontFamilyOnly = $bodyFontComponents[0];
+            $bodyFontFamilyVariants = "";
+            if(count($bodyFontComponents) > 2){
+                $bodyFontFamilyVariants = $this->getFontFamilyVariants($bodyFontComponents);
+            }
             $bodyFontFamilyOnly = str_replace(' ', '+', $bodyFontFamilyOnly);
-            $this->bodyFontLink = "https://fonts.googleapis.com/css2?family={$bodyFontFamilyOnly}&display=swap";
+            $this->bodyFontLink = "https://fonts.googleapis.com/css2?family={$bodyFontFamilyOnly}" . ($bodyFontFamilyVariants ? ":wght@" . str_replace(' ', '+', $bodyFontFamilyVariants) : '') . "&display=swap";
         }
         if($this->headingFontFamily){
-            $headingFontFamilyOnly = explode(',',$this->headingFontFamily)[0];
+            $headingFontComponents = explode(',', $this->headingFontFamily);
+            $headingFontFamilyOnly = $headingFontComponents[0];
             $headingFontFamilyOnly = str_replace(' ', '+', $headingFontFamilyOnly);
+            $headingFontFamilyVariants = "";
+            if(count($headingFontComponents) > 2){
+                $headingFontFamilyVariants = $this->getFontFamilyVariants($headingFontComponents);
+            }
             $this->headingFontLink = "https://fonts.googleapis.com/css2?family={$headingFontFamilyOnly}&display=swap";
+            $this->headingFontLink = "https://fonts.googleapis.com/css2?family={$headingFontFamilyOnly}" . ($headingFontFamilyVariants ? ":wght@" . str_replace(' ', '+', $headingFontFamilyVariants) : '') . "&display=swap";
         }
     }
     public function render()
@@ -109,5 +120,17 @@ class ShowMaster extends Component
     {
         list($r, $g, $b) = sscanf($hex, "#%02x%02x%02x");
         return "$r, $g, $b";
+    }
+
+    private function getFontFamilyVariants($components) : string
+    {
+        $variants = "";
+        for($i = 2; $i < count($components); $i++){
+            $variants .= trim($components[$i], ' ');
+            if ($i < count($components) - 1) {
+                $variants .= ',';
+            }
+        }
+        return $variants;
     }
 }
