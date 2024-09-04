@@ -96,7 +96,7 @@ class ExtraServiceController extends Controller
             if(request()->has('services')){
                 $services = request()->services;
                 foreach($services as $index => $service){
-                    ExtraServiceItem::where('slug', $service)->update(['order' => $index]);
+                    ExtraServiceItem::where(['slug'=> $service,'agency_id'=>userAgency('id')])->update(['order' => $index]);
                 }
                 return ApiResponse::success([], 'Services arranged successfully');
             }
@@ -177,12 +177,16 @@ class ExtraServiceController extends Controller
     public function getExtraServicesWithItems(string $slug): JsonResponse
     {
         $extraServiceSlugs = explode(',', $slug);
-        return ApiResponse::success([
-            'extraServices' => ExtraService::query()
-                ->with('extra_service_items')
-                ->where("agency_id", userAgency('id'))
-                ->whereIn('slug', $extraServiceSlugs)
-                ->get()
-        ]);
+
+        $extraServices = ExtraService::with('extra_service_items')
+            ->where('agency_id', userAgency('id'))
+            ->whereIn('slug', $extraServiceSlugs)
+            ->join('trip_extra_services', 'extra_services.id', '=', 'trip_extra_services.extra_service_id')
+            ->orderBy('trip_extra_services.order')
+            ->select('extra_services.*')
+            ->get();
+
+        return ApiResponse::success(['extraServices' => $extraServices]);
     }
+
 }
