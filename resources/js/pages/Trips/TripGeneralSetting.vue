@@ -21,6 +21,7 @@ import VSelect from "vue-select";
 import "vue-select/dist/vue-select.css";
 import { useDebounceFn } from "@vueuse/core";
 import { storeToRefs } from "pinia";
+import draggable from "vuedraggable";
 import {
     onMounted,
     onUnmounted,
@@ -52,6 +53,7 @@ import { Image } from "@/services/gallery/types.ts";
 import CrossSvg from "@/svgs/CrossSvg.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import CheckedSvg from "@/svgs/CheckedSvg.vue";
+import DragSvg from "@/svgs/DragSvg.vue";
 
 const authStore = useAuthStore();
 const tripStore = useTripStore();
@@ -394,8 +396,8 @@ function generateSlug(name: string): string {
 }
 
 const debouncedSlugGenerator = useDebounceFn(
-   async() => {
-       slugAvailableMessage.value = null;
+    async () => {
+        slugAvailableMessage.value = null;
         if (tripStore.isInitialTrip && generalTrip.value.name.length > 0) {
             const resp = await generateTripSlug(generalTrip.value.name);
             generalTrip.value.slug = resp.data.slug;
@@ -410,25 +412,25 @@ const debouncedSlugGenerator = useDebounceFn(
 );
 
 const checkSlugAvailability = async (slug) => {
-    if (slug){
+    if (slug) {
         checkingSlugAvailability.value = true;
         generalTrip.value.slug = generateSlug(slug);
-        try{
+        try {
             let response = await checkTripExists(generalTrip.value.slug);
-            if(response.data.status == "success"){
+            if (response.data.status == "success") {
                 slugAvailable.value = false;
                 slugAvailableMessage.value = "Url is not available";
             }
-        }catch (error) {
+        } catch (error) {
             slugAvailable.value = true;
             slugAvailableMessage.value = "Url is available";
         }
         checkingSlugAvailability.value = false;
-    }else{
+    } else {
         slugAvailable.value = false;
         slugAvailableMessage.value = null;
     }
-}
+};
 
 watch(() => generalTrip.value.name, debouncedSlugGenerator);
 watch(() => destinationFormData.value.name, debouncedSlugGenerator);
@@ -479,7 +481,10 @@ const fetchSeo = async (): void => {
 };
 
 const setDestinationParent = (parent, child) => {
-    if (!generalTrip.value.destinations.includes(parent.name) && !generalTrip.value.destinations.includes(child.name)) {
+    if (
+        !generalTrip.value.destinations.includes(parent.name) &&
+        !generalTrip.value.destinations.includes(child.name)
+    ) {
         generalTrip.value.destinations.push(parent.name);
     }
     if (!generalTrip.value.destinations.includes(child.name)) {
@@ -510,14 +515,18 @@ const createDestination = async (): void => {
         // push parent label if it is not already on the generalTrip.value.destinations
         if (
             response.data.data.parent_label &&
-            !generalTrip.value.destinations.includes(response.data.data.parent_label)
+            !generalTrip.value.destinations.includes(
+                response.data.data.parent_label,
+            )
         ) {
-            generalTrip.value.destinations.push(response.data.data.parent_label);
+            generalTrip.value.destinations.push(
+                response.data.data.parent_label,
+            );
         }
         toast.success("Created successfully");
     } catch (error) {
         destinationValidationErrors.value = error.response.data.errors;
-        if (destinationValidationErrors.value.slug[0]){
+        if (destinationValidationErrors.value.slug[0]) {
             toast.error(destinationValidationErrors.value.slug[0]);
         }
     }
@@ -679,7 +688,11 @@ const selectedEditorTools = getAllTools();
                         ><spinner-svg1 class="mr-1 mt-0.5" />Checking...</small
                     >
                     <small
-                        v-if="!checkingSlugAvailability && slugAvailable && slugAvailableMessage"
+                        v-if="
+                            !checkingSlugAvailability &&
+                            slugAvailable &&
+                            slugAvailableMessage
+                        "
                         class="flex text-green-700 mt-1"
                         ><span><checked-svg class="mr-1 mt-0.5 h-5" /></span
                         >{{ slugAvailableMessage }}</small
@@ -828,9 +841,11 @@ const selectedEditorTools = getAllTools();
                                 </p>
                                 <span
                                     :class="
-                                        showDropdown ? '[transform:rotate(180deg)_scale(0.75)] ' : '[transform:rotate(0deg)_scale(0.75)] '
+                                        showDropdown
+                                            ? '[transform:rotate(180deg)_scale(0.75)] '
+                                            : '[transform:rotate(0deg)_scale(0.75)] '
                                     "
-                                    class="absolute transition-all  duration-300 ease-in-out right-[14px] inline-block top-4 text-base-50"
+                                    class="absolute transition-all duration-300 ease-in-out right-[14px] inline-block top-4 text-base-50"
                                 >
                                     <ChevronFatDownSvg />
                                 </span>
@@ -860,7 +875,6 @@ const selectedEditorTools = getAllTools();
                                             "
                                             class="flex items-center p-4 hover:bg-gray-50 rounded-t-lg cursor-pointer"
                                             :for="destination.slug"
-
                                         >
                                             <span
                                                 class="inline-flex items-center"
@@ -1091,34 +1105,59 @@ const selectedEditorTools = getAllTools();
                                 </p>
                             </div>
                         </div>
-                        <div
+                        <ul
                             v-if="
                                 generalTrip.selectedImages &&
                                 generalTrip.selectedImages.length > 0
                             "
-                            class="grid tablet-md:grid-cols-4 mt-4 gap-2"
+                            class="grid tablet-md:grid-cols-3 mt-4 gap-4"
                         >
-                            <div
-                                v-for="(
-                                    selectedImage, index
-                                ) in generalTrip.selectedImages"
-                                :key="index"
-                                class="w-[82px] h-[58px] mx-auto group relative"
+                            <draggable
+                                v-model="generalTrip.selectedImages"
+                                item-key="id"
+                                handle=".handle"
+                                name="flip-list"
+                                :animation="200"
+                                tag="transition-group"
+                                @end="drag = false"
+                                @start="drag = true"
                             >
-                                <img
-                                    :alt="selectedImage.alt_text"
-                                    v-lazy="{ src: selectedImage.thumbnail }"
-                                    class="rounded-lg w-full h-full object-cover"
-                                />
-                                <button
-                                    class="bg-white absolute group-hover:opacity-100 opacity-0 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
-                                    type="button"
-                                    @click="() => removeSelectedImage(index)"
+                                <template
+                                    #item="{ element: selectedImage, index }"
                                 >
-                                    <DeleteSvg />
-                                </button>
-                            </div>
-                        </div>
+                                    <transition-group
+                                        tag="li"
+                                        class="mx-auto group relative"
+                                        name="slide-up"
+                                        :animation="200"
+                                        appear
+                                        :key="index"
+                                    >
+                                        <img
+                                            :alt="selectedImage.alt_text"
+                                            v-lazy="{
+                                                src: selectedImage.thumbnail,
+                                            }"
+                                            class="rounded-lg w-full h-full object-cover"
+                                        />
+                                        <button
+                                            class="bg-white absolute group-hover:opacity-100 opacity-0 top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 w-8 h-8 rounded-full flex items-center justify-center text-base-50 hover:text-alert-red"
+                                            type="button"
+                                            @click="
+                                                () => removeSelectedImage(index)
+                                            "
+                                        >
+                                            <DeleteSvg />
+                                        </button>
+                                        <span
+                                            class="text-base-50 handle hover:text-primary-100 absolute left-0 top-2/4 shadow-2 -translate-x-2/4 -translate-y-2/4 bg-white rounded cursor-pointer"
+                                        >
+                                            <DragSvg />
+                                        </span>
+                                    </transition-group>
+                                </template>
+                            </draggable>
+                        </ul>
                     </div>
                 </div>
             </div>
