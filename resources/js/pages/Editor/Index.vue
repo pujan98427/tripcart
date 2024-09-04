@@ -402,7 +402,7 @@ const styles = reactive<Styles>({
             font_family: {
                 type: "",
                 text: "",
-                value: "Inter, sans-serif, 100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic",
+                value: "Inter, sans-serif",
             },
             font_size: {
                 type: "",
@@ -419,7 +419,7 @@ const styles = reactive<Styles>({
             font_family: {
                 type: "",
                 text: "",
-                value: "Inter, sans-serif, 100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic",
+                value: "Inter, sans-serif",
             },
             font: {
                 type: "",
@@ -574,7 +574,7 @@ const getFormattedFontFamily = (font) => {
         }
     }
     if(fontVariants){
-        fontSplit += ":wght@" + fontVariants;
+        fontSplit += ":" + fontVariants;
     }
     
     return fontSplit;
@@ -622,8 +622,8 @@ watch(globalSettings, (newData) => {
         styles.scrollToTopSetting.bottom_offset.unit =
             globalSettings?.scroll_to_top_setting?.bottom_offset?.unit ?? "px";
         styles.typographySetting.base_font.font_family.value =
-            globalSettings?.typography_setting?.base_font?.font_family?.value ??
-            "Inter, sans-serif, 100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic";
+            globalSettings?.typography_setting?.base_font?.font_family?.value.split(", ")[0] ??
+            "Inter, sans-serif";
         styles.typographySetting.base_font.font_size.value =
             globalSettings?.typography_setting?.base_font?.font_size?.value ??
             18;
@@ -632,7 +632,7 @@ watch(globalSettings, (newData) => {
             "px";
         styles.typographySetting.heading_font.font_family.value =
             globalSettings?.typography_setting?.heading_font?.font_family
-                ?.value ?? "Inter, sans-serif, 100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic";
+                ?.value.split(", ")[0] ?? "Inter, sans-serif";
         styles.typographySetting.heading_font.font.unit =
             globalSettings?.typography_setting?.heading_font?.font?.unit ??
             "px";
@@ -669,14 +669,14 @@ watch(globalSettings, (newData) => {
     const bodyFontLink = document.createElement("link");
     bodyFontLink.type = "text/css";
     bodyFontLink.rel = "stylesheet";
-    bodyFontLink.href = `https://fonts.googleapis.com/css2?family=${getFormattedFontFamily(styles.typographySetting.base_font.font_family.value)}&display=swap`;
+    bodyFontLink.href = `https://fonts.googleapis.com/css?family=${getFormattedFontFamily(styles.typographySetting.base_font.font_family.value)}&display=swap`;
     bodyFontLink.setAttribute("data-font-link", "body-font");
     iframeDocument.head.appendChild(bodyFontLink);
 
     const headingFontLink = document.createElement("link");
     headingFontLink.type = "text/css";
     headingFontLink.rel = "stylesheet";
-    headingFontLink.href = `https://fonts.googleapis.com/css2?family=${getFormattedFontFamily(styles.typographySetting.heading_font.font_family.value)}&display=swap`;
+    headingFontLink.href = `https://fonts.googleapis.com/css?family=${getFormattedFontFamily(styles.typographySetting.heading_font.font_family.value)}&display=swap`;
     headingFontLink.setAttribute("data-font-link", "heading-font");
     iframeDocument.head.appendChild(headingFontLink);
 });
@@ -897,9 +897,9 @@ onMounted(() => {
                             styles.typographySetting.base_font.font_size.value +
                             styles.typographySetting.base_font.font_size.unit
                         }};
-                        <!-- --tripCart-heading-fontFamily:{{
+                        --tripCart-heading-fontFamily:{{
             styles.typographySetting.heading_font.font_family.value
-        }}; -->
+        }};
                         --heading-h1-size:{{
                             styles.typographySetting.heading_font.heading_type
                                 .h1.font_size.value +

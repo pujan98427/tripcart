@@ -96,19 +96,20 @@ class ShowMaster extends Component
             if(count($bodyFontComponents) > 2){
                 $bodyFontFamilyVariants = $this->getFontFamilyVariants($bodyFontComponents);
             }
+            $this->bodyFontFamily = $bodyFontFamilyOnly;
             $bodyFontFamilyOnly = str_replace(' ', '+', $bodyFontFamilyOnly);
-            $this->bodyFontLink = "https://fonts.googleapis.com/css2?family={$bodyFontFamilyOnly}" . ($bodyFontFamilyVariants ? ":wght@" . str_replace(' ', '+', $bodyFontFamilyVariants) : '') . "&display=swap";
+            $this->bodyFontLink = "https://fonts.googleapis.com/css?family={$bodyFontFamilyOnly}" . ($bodyFontFamilyVariants ? ":" . str_replace(' ', '+', $bodyFontFamilyVariants) : '') . "&display=swap";
         }
         if($this->headingFontFamily){
             $headingFontComponents = explode(',', $this->headingFontFamily);
             $headingFontFamilyOnly = $headingFontComponents[0];
+            $this->headingFontFamily = $headingFontFamilyOnly;
             $headingFontFamilyOnly = str_replace(' ', '+', $headingFontFamilyOnly);
             $headingFontFamilyVariants = "";
             if(count($headingFontComponents) > 2){
                 $headingFontFamilyVariants = $this->getFontFamilyVariants($headingFontComponents);
             }
-            $this->headingFontLink = "https://fonts.googleapis.com/css2?family={$headingFontFamilyOnly}&display=swap";
-            $this->headingFontLink = "https://fonts.googleapis.com/css2?family={$headingFontFamilyOnly}" . ($headingFontFamilyVariants ? ":wght@" . str_replace(' ', '+', $headingFontFamilyVariants) : '') . "&display=swap";
+            $this->headingFontLink = "https://fonts.googleapis.com/css?family={$headingFontFamilyOnly}" . ($headingFontFamilyVariants ? ":" . str_replace(' ', '+', $headingFontFamilyVariants) : '') . "&display=swap";
         }
     }
     public function render()
