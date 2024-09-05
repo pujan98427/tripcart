@@ -15,6 +15,31 @@
     .booking-container .booking-item:hover + .booking-item {
         z-index: 1;
     }
+
+    .editor-content
+        h1 {
+        font-size: clamp(1.75em, 5vw,  2.66em);
+    }
+
+    .editor-content h2 {
+        font-size: clamp(1.556em, 1vw + 1.25em, 1.778em) !important;
+    }
+
+    .editor-content h3 {
+        font-size: clamp(1.333em, 1vw + 1em, 1.556em) !important;
+    }
+
+    .editor-content h4 {
+        font-size: clamp(1.222em, 1vw + 0.75em, 1.333em) !important;
+    }
+
+    .editor-content h5 {
+        font-size: clamp(1.12em, 1vw + 0.75em,  1.223em) !important;
+    }
+
+    .editor-content h6 {
+        font-size: clamp(1em, 2vw + 0.5em, 1.111em) !important;
+    }
 </style>
 @section("content")
     @livewire("header", ["navigations" => $navigations])
@@ -80,7 +105,7 @@
                     @if ($hasTripDescription)
                         <section
                             id="overview"
-                            class="lg:mb-16 mb-8 scroll-mt-16"
+                            class="lg:mb-16 mb-8 scroll-mt-16 "
                         >
                             <x-overview
                                 :content="$tripDescription"
