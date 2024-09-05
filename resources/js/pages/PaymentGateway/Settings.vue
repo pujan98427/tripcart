@@ -199,12 +199,12 @@ watch(
                         <template #item="{ element: gatewayMethod, index: methodIndex }">
                             <transition-group
                                             tag="li"
-                                            class="flex items-center justify-between"   
+                                            class="flex items-center justify-between"
                                             name="slide-up"
                                             :animation="200"
                                             appear
                                         >
-                              
+
                                     <div class="inline-flex items-center gap-3">
                                         <CheckBox
                                             @click.prevent="
@@ -231,7 +231,7 @@ watch(
                                     >
                                         <DragSvg />
                                     </span>
-                    
+
                             </transition-group>
                             </template>
                         </draggable>
