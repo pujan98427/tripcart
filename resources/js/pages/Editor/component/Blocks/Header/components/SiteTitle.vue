@@ -40,8 +40,8 @@ const props = withDefaults(defineProps<PropsInterface>(), {
             />
         </a>
         <div class="">
-            <p class="">
-                <a class="inline-block text-[clamp(24px,5vw,var(--siteTitleFontSize))] font-semibold no-underline"
+            <p class="leading-none">
+                <a class="inline-block leading-none text-[clamp(24px,5vw,var(--siteTitleFontSize))] font-semibold no-underline"
                 :class="props.stickyMenu ? 'text-base-100':'text-[rgb(var(--siteTitleColor))]'"
                 v-if="props.show_title">
                     {{ props.site_title }}
