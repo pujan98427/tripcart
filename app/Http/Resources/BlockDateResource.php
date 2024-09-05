@@ -14,6 +14,10 @@ class BlockDateResource extends JsonResource
      */
     public function toArray(Request $request): array
     {
-        return parent::toArray($request);
+        return [
+            'start_date' => date('Y-m-d', strtotime($this->start_date)),
+            'end_date' => date('Y-m-d', strtotime($this->end_date)),
+            'trip_id' => $this->trip_id,
+        ];
     }
 }

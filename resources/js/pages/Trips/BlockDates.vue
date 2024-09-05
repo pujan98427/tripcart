@@ -17,8 +17,9 @@ import { createToaster } from "@/toast";
 const loading = ref(false);
 const dates=ref([
     {
-        start_date: "",
-        end_date: "",
+        start_date: null,
+        end_date: null,
+        trip_id: null,
     },
 ]);
 const toast = createToaster();
@@ -39,11 +40,10 @@ function __formatLocalDate(selectedDate: string): string {
 function createDate(date: string): void {
     const start = __formatLocalDate(date[0]);
     const end = __formatLocalDate(date[1]);
-    console.log(start, end);
-    
     dates.value.push({
         start_date: start,
         end_date: end,
+        trip_id: null,
     });
     
 }
@@ -62,7 +62,7 @@ async function fetchBlockDates() {
     try {
         const response = await getBlockDates();
         if (response) {
-            dates.value = response.data.data?.blockDates ?? dates.value;
+            dates.value = response.data.data;
         }
     } catch (e) {
         toast.error("Error fetching block dates");
@@ -76,7 +76,7 @@ async function fetchBlockDates() {
 async function saveBlockDates() {
     try {
         loading.value = true;
-        const response = await storeBlockDates(dates.value.slice(1));
+        const response = await storeBlockDates(dates.value.filter((date) => date.start_date && date.end_date));
         if (response) {
             toast.success("Block dates saved successfully");
         }
@@ -133,23 +133,26 @@ async function saveBlockDates() {
                         </div>
                     </div>
                         <div class="space-y-6 mt-8">
-                            <div class="flex items-start gap-4"  v-for="(date, index) in dates.slice(1)"
+                            <div class="flex items-start gap-4"  v-for="(date, index) in dates"
                             :key="index">
-                                <div
-                                    class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
-                                >
-                                    <p
-                                        class="text-base-100 ml-3 font-medium cursor-pointer"
+                                <template v-if="date.start_date && date.end_date">
+                                    <div
+                                        class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
+                                        
                                     >
-                                    {{ monthToReadableLabel(date.start_date) }} - {{ monthToReadableLabel(date.end_date) }}
-                                    </p>
-                                </div>
-                                <button
-                                    class="text-alert-red hover:text-alert-red/90 mt-6"
-                                    @click.prevent="removeDateFromList(index)"
-                                >
-                                    <DeleteSvg />
-                                </button>
+                                        <p
+                                            class="text-base-100 ml-3 font-medium cursor-pointer"
+                                        >
+                                        {{ monthToReadableLabel(date.start_date) }} - {{ monthToReadableLabel(date.end_date) }}
+                                        </p>
+                                    </div>
+                                    <button
+                                        class="text-alert-red hover:text-alert-red/90 mt-6"
+                                        @click.prevent="removeDateFromList(index)"
+                                    >
+                                        <DeleteSvg />
+                                    </button>
+                                </template>
                             </div>
                         </div>
                     <Button

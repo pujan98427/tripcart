@@ -6,18 +6,18 @@ use App\Http\Requests\BlockDateRequest;
 use App\Http\Resources\BlockDateResource;
 use App\Models\BlockDate;
 use App\Models\Trip;
+use Symfony\Component\HttpFoundation\Response;
 use App\Response\ApiResponse;
 
 class BlockDateController extends Controller
 {
     public function index($tripSlug = null)
     {
+        $tripId = null;
         if($tripSlug){
-            $tripId = Trip::where('slug', $tripSlug)->firstOrFail()->id;
-            $blockDates = BlockDate::where('agency_id', userAgency('id'))->where('trip_id', $tripId)->get();
-        } else{
-            $blockDates = BlockDate::where('agency_id', userAgency('id'))->get();
+            $tripId = Trip::where('slug', $tripSlug)->first()->id;
         }
+        $blockDates = BlockDate::select(['start_date', 'end_date', 'trip_id'])->where('agency_id', userAgency('id'))->where('is_global', $tripId ? false : true)->where('trip_id', $tripId)->get();
 
         return BlockDateResource::collection($blockDates);
     }
@@ -26,7 +26,8 @@ class BlockDateController extends Controller
     {
         $data = $request->date;
         $tripId = null;
-        if(array_key_exists('trip_slug', $data[0])){
+        // Check if the request is from a single trip or global
+        if(count($data) > 0 && !is_null($data[0]['trip_id'])){
             $trip = Trip::where('slug', $data['trip_slug'])->first();
             if(!$trip){
                 return ApiResponse::error([], 'Trip not found', 404);
