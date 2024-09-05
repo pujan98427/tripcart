@@ -344,3 +344,11 @@ export async function generateTripSlug(title) {
     return await Api().post("trips/generate-slug", { title: title });
 }
 
+// BLOCK DATES
+export async function getBlockDates(tripSlug = null) {
+    return await Api().get("block-dates", tripSlug);
+}
+
+export async function storeBlockDates(formData) {
+    return await Api().post("submit-block-dates", {date: formData});
+}
