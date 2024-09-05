@@ -1116,7 +1116,7 @@ const selectedEditorTools = getAllTools();
                                 item-key="id"
                                 handle=".handle"
                                 name="flip-list"
-                                class="grid tablet-md:grid-cols-3 mt-4 gap-4"
+                                class="grid tablet-md:grid-cols-4 mt-4 gap-4"
                                 :animation="200"
                                 tag="ul"
                                 @end="drag = false"
@@ -1127,7 +1127,7 @@ const selectedEditorTools = getAllTools();
                                 >
                                     <transition-group
                                         tag="li"
-                                        class="mx-auto group relative"
+                                        class="mx-auto group w-full max-h-[70px] relative"
                                         name="slide-up"
                                         :animation="200"
                                         :key="index"
