@@ -345,10 +345,14 @@ export async function generateTripSlug(title) {
 }
 
 // BLOCK DATES
-export async function getBlockDates(tripSlug = null) {
-    return await Api().get("block-dates", tripSlug);
+export async function getBlockDates(tripSlug?: string) {
+    if (tripSlug) {
+        return await Api().get(`block-dates/${tripSlug}`);
+    } else {
+        return await Api().get("block-dates");
+    }
 }
 
 export async function storeBlockDates(formData) {
-    return await Api().post("submit-block-dates", {date: formData});
+    return await Api().post("block-dates", {date: formData});
 }

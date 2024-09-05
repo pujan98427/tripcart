@@ -26,26 +26,25 @@ class BlockDateController extends Controller
     {
         $data = $request->date;
         $tripId = null;
+        // TODO: need to look in some scenarios the trip slug is not found when hit from the tripDateSetting
         // Check if the request is from a single trip or global
-        if(count($data) > 0 && !is_null($data[0]['trip_id'])){
-            $trip = Trip::where('slug', $data['trip_slug'])->first();
+        if(count($data) > 0 && !is_null($data[0]['trip_slug'])){
+            $trip = Trip::where('slug', $data[0]['trip_slug'])->first();
             if(!$trip){
                 return ApiResponse::error([], 'Trip not found', 404);
             } else{
                 $tripId = $trip->id;
             }
-            userAgency()?->blockDates()->where('is_global', false)->where('trip_id', $tripId)->delete();
-        }else{
-            userAgency()?->blockDates()->where('is_global', true)->delete();
         }
         foreach($data as $date){
-            BlockDate::create([
+            $savingData = [
                 'agency_id' => userAgency('id'),
                 'is_global' => $tripId ? false : true,
                 'trip_id' => $tripId,
                 'start_date' => $date['start_date'],
                 'end_date' => $date['end_date'],
-            ]);
+            ];
+            BlockDate::updateOrCreate($savingData,$savingData);
         }
 
         return ApiResponse::success([], 'Block dates added successfully');

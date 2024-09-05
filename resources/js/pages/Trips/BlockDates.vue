@@ -8,6 +8,7 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
 import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import monthToReadableLabel from "@/helpers/monthProvider";
 import Button from "@/components/Button.vue";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import {
     getBlockDates,
     storeBlockDates,
@@ -19,7 +20,7 @@ const dates=ref([
     {
         start_date: null,
         end_date: null,
-        trip_id: null,
+        trip_slug: null,
     },
 ]);
 const toast = createToaster();
@@ -43,7 +44,7 @@ function createDate(date: string): void {
     dates.value.push({
         start_date: start,
         end_date: end,
-        trip_id: null,
+        trip_slug: null,
     });
     
 }
@@ -60,7 +61,7 @@ function createDate(date: string): void {
  */
 async function fetchBlockDates() {
     try {
-        const response = await getBlockDates();
+        const response = await getBlockDates(null);
         if (response) {
             dates.value = response.data.data;
         }
