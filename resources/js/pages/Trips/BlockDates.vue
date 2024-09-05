@@ -9,12 +9,7 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import monthToReadableLabel from "@/helpers/monthProvider";
 import { createToaster } from "@/toast";
 
-const localDate = ref<string>("");
-const dates=ref([
-    {
-        startingDate: "",
-    },
-]);
+const dates=ref([]);
 
 
 function __formatLocalDate(selectedDate: string): string {
@@ -26,12 +21,9 @@ function __formatLocalDate(selectedDate: string): string {
 }
 
 function createDate(date: string): void {
-    const selectedDate = __formatLocalDate(date);
-    dates.value.push({
-        startingDate: selectedDate,
-      
-    });
-    
+    const startDate = __formatLocalDate(date[0]);
+    const endDate = __formatLocalDate(date[1]);
+    dates.value.push(startDate + " - " + endDate);
 }
 
 /**
@@ -66,7 +58,7 @@ function createDate(date: string): void {
                             for="email_address"
                             class="text-sm font-semibold text-base-100"
                         >
-                            Starting Dates</label
+                            Block Dates</label
                         >
                     </div>
                     <div class="flex items-center gap-1.5 flex-1">
@@ -75,15 +67,15 @@ function createDate(date: string): void {
                             placeholder="Select starting date..."
                             :enable-time-picker="false"
                             class="w-full max-w-[336px] text-sm"
-                            v-model="localDate"
                             format="yyyy-MM-dd"
+                            range
+                            utc
                              @update:model-value="createDate"
                         />
                     </div>
                 </div>
-                <template v-if="localDate">
                     <div class="space-y-6 mt-8">
-                        <div class="flex items-start gap-4"  v-for="(date, index) in dates.slice(1)"
+                        <div class="flex items-start gap-4"  v-for="(date, index) in dates"
                         :key="index">
                             <div
                                 class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
@@ -91,13 +83,7 @@ function createDate(date: string): void {
                                 <p
                                     class="text-base-100 ml-3 font-medium curso/r-pointer"
                                 >
-                              
-                                    
-                                {{
-                                            monthToReadableLabel(
-                                                date.startingDate,
-                                            )
-                                        }}
+                                {{ monthToReadableLabel(date.split(" - ")[0]) }} - {{ monthToReadableLabel(date.split(" - ")[1]) }}
                                 </p>
                             </div>
                             <button
@@ -108,7 +94,6 @@ function createDate(date: string): void {
                             </button>
                         </div>
                     </div>
-                </template>
             </section>
         </main>
     </Layout>
