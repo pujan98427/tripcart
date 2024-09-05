@@ -92,6 +92,11 @@ const allMenuItems = [
                 to: { name: "currency-setting" },
             },
             {
+                label: "Deposit Payment",
+                icon: false,
+                to: { name: "deposit-payment" },
+            },
+            {
                 label: "Miscellaneous",
                 icon: false,
                 to: { name: "miscellaneous" },
