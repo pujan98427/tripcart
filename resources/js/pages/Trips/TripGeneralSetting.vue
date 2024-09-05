@@ -1105,20 +1105,20 @@ const selectedEditorTools = getAllTools();
                                 </p>
                             </div>
                         </div>
-                        <ul
+                        <div
                             v-if="
                                 generalTrip.selectedImages &&
                                 generalTrip.selectedImages.length > 0
                             "
-                            class="grid tablet-md:grid-cols-3 mt-4 gap-4"
                         >
                             <draggable
                                 v-model="generalTrip.selectedImages"
                                 item-key="id"
                                 handle=".handle"
                                 name="flip-list"
+                                class="grid tablet-md:grid-cols-3 mt-4 gap-4"
                                 :animation="200"
-                                tag="transition-group"
+                                tag="ul"
                                 @end="drag = false"
                                 @start="drag = true"
                             >
@@ -1130,7 +1130,6 @@ const selectedEditorTools = getAllTools();
                                         class="mx-auto group relative"
                                         name="slide-up"
                                         :animation="200"
-                                        appear
                                         :key="index"
                                     >
                                         <img
@@ -1150,14 +1149,14 @@ const selectedEditorTools = getAllTools();
                                             <DeleteSvg />
                                         </button>
                                         <span
-                                            class="text-base-50 handle hover:text-primary-100 absolute left-0 top-2/4 shadow-2 -translate-x-2/4 -translate-y-2/4 bg-white rounded cursor-pointer"
+                                            class="text-base-50 handle hover:text-primary-100 absolute left-0 top-2/4 shadow-2 -translate-x-2/4 -translate-y-2/4 bg-white rounded cursor-move"
                                         >
                                             <DragSvg />
                                         </span>
                                     </transition-group>
                                 </template>
                             </draggable>
-                        </ul>
+                        </div>
                     </div>
                 </div>
             </div>

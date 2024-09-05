@@ -183,28 +183,33 @@ watch(
                                 name="slide-up"
                                 appear
                             > -->
-                            <ul  class="space-y-4 list-none">
-                    <draggable
-                        v-model="gatewayMethods"
-                        item-key="id"
-                        @update="arrangePaymentMethods"
-                        handle=".handle"
-                       name="flip-list"
-                        :animation="200"
-                        tag="transition-group"
-                        v-bind="dragOptions"
-                        @start="drag = true"
-                        @end="drag = false"
-                    >
-                        <template #item="{ element: gatewayMethod, index: methodIndex }">
-                            <transition-group
-                                            tag="li"
-                                            class="flex items-center justify-between"   
-                                            name="slide-up"
-                                            :animation="200"
-                                            appear
-                                        >
-                              
+                    <div>
+                        <draggable
+                            v-model="gatewayMethods"
+                            item-key="id"
+                            @update="arrangePaymentMethods"
+                            handle=".handle"
+                            name="flip-list"
+                            class="space-y-4 list-none"
+                            :animation="200"
+                            tag="ul"
+                            @start="drag = true"
+                            @end="drag = false"
+                        >
+                            <template
+                                #item="{
+                                    element: gatewayMethod,
+                                    index: methodIndex,
+                                }"
+                            >
+                                <transition-group
+                                    tag="li"
+                                    class="flex items-center justify-between"
+                                    name="slide-up"
+                                    :animation="200"
+                                    :key="index"
+                                >
+
                                     <div class="inline-flex items-center gap-3">
                                         <CheckBox
                                             @click.prevent="
@@ -231,11 +236,10 @@ watch(
                                     >
                                         <DragSvg />
                                     </span>
-                    
-                            </transition-group>
+                                </transition-group>
                             </template>
                         </draggable>
-                    </ul>
+                    </div>
                     <!-- </transition-group> -->
                 </div>
             </div>
