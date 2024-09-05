@@ -16,6 +16,11 @@ export const useGatewayStore = defineStore("useGatewayStore", () => {
         terms_condition_page: {},
         privacy_policy_page: {},
     });
+    const bookingFee = ref({
+        show_booking_fee: false,
+        booking_fee_label: "Booking Fee",
+        booking_fee_percentage: 3,
+    });
 
     const gatewayModal = ref({
         isOpen: false,
@@ -58,6 +63,7 @@ export const useGatewayStore = defineStore("useGatewayStore", () => {
 
     return {
         gateway,
+        bookingFee,
         gatewayModal,
         gatewayReset,
         gatewayMethodConsent,

@@ -45,3 +45,10 @@ export async function deletePaymentConfiguration(paymentGatewayType) {
 export async function saveConfirmBooking(formData) {
     return await Api().post("/payments/book", formData);
 }
+
+export async function bookingFeeData() {
+    return await Api().get("/payment-gateways/booking-fee");
+}
+export async function saveBookingFee(payload = {}) {
+    return await Api().post("/payment-gateways/booking-fee", { ...payload });
+}

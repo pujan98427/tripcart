@@ -26,6 +26,7 @@ use App\Http\Controllers\GlobalSettingController;
 use App\Http\Controllers\Page\PageController;
 use App\Http\Controllers\PageSeoSetting\PageSeoSettingController;
 use App\Http\Controllers\PageSocialSeoSetting\PageSocialSeoSettingController;
+use App\Http\Controllers\PaymentGateway\BookingFeeController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
 use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
@@ -280,6 +281,8 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post('/send-request', 'sendRequestPaymentGatewayMail')->name('send-request');
             Route::get('/agency-payment-gateways', 'getPaymentGateways')->name('get-payment-gateways');
             Route::post('/{type}/update-status', 'updateStatus')->name('update-status');
+            Route::get('/booking-fee', [BookingFeeController::class, 'index']);
+            Route::post('/booking-fee', [BookingFeeController::class, 'store']);
         });
     Route::prefix('user-payment-gateway-credentials')->group(function () {
         Route::get('{paymentGatewayType}', [UserPaymentGatewayCredentialController::class, 'show']);

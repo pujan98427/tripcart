@@ -248,4 +248,9 @@ class Agency extends Model
     {
         return $this->domain. '.' . env('HOSTING_DOMAIN_URL');
     }
+
+    public function bookingfee()
+    {
+        return $this->hasOne(BookingFee::class, 'agency_id');
+    }
 }

@@ -1,0 +1,48 @@
+<?php
+
+namespace App\Http\Controllers\PaymentGateway;
+
+use App\Models\BookingFee;
+use Illuminate\Http\Request;
+use App\Response\ApiResponse;
+use App\Http\Controllers\Controller;
+use App\Http\Resources\PaymentGateway\BookingFeeResource;
+use Spatie\FlareClient\Api;
+
+class BookingFeeController extends Controller
+{
+    public function index()
+    {
+        $agency = auth()->user()->agency;
+        $bookingFee = $agency->bookingfee;
+        if ($bookingFee) {
+            $bookingFee = new BookingFeeResource($bookingFee);
+            return ApiResponse::successObject($bookingFee,'Booking fee retrieved successfully.');
+        }
+        return ApiResponse::error([], 'Booking fee not found.',404);
+    }
+
+    public function store(Request $request)
+    {
+        $this->validate($request, [
+            'booking_fee_label' => 'required|string',
+            'booking_fee_percentage' => 'required|numeric|min:0|max:100',
+            'show_booking_fee' => 'required|boolean',
+        ]);
+
+        $agency = auth()->user()->agency;
+        $bookingFee = BookingFee::updateOrCreate([
+            'agency_id' => $agency->id,
+        ],
+        [
+            'user_id' => auth()->id(),
+            'booking_fee_label' => $request->booking_fee_label,
+            'booking_fee_percentage' => $request->booking_fee_percentage,
+            'show_booking_fee' => $request->show_booking_fee,
+        ]);
+        return ApiResponse::success(
+            [],
+            'Booking fee updated successfully.'
+        );
+    }
+}
