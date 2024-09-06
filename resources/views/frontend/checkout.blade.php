@@ -108,6 +108,7 @@
                             type="mobile"
                             :currency="$currency"
                             :oldData="old()"
+                            :bookingFee="$bookingFee"
                         />
                     </div>
 
@@ -319,6 +320,7 @@
                         type="desktop"
                         :currency="$currency"
                         :oldData="old()"
+                        :bookingFee="$bookingFee"
                     />
                 </div>
             </div>

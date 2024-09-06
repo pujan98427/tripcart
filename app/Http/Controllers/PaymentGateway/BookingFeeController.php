@@ -25,7 +25,7 @@ class BookingFeeController extends Controller
     public function store(Request $request)
     {
         $this->validate($request, [
-            'booking_fee_label' => 'required|string',
+            'booking_fee_label' => 'required|string|max:255',
             'booking_fee_percentage' => 'required|numeric|min:0|max:100',
             'show_booking_fee' => 'required|boolean',
         ]);

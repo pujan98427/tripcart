@@ -120,14 +120,25 @@
                 </span>
                 <input type="hidden" name="discount" value="{{ $travellerDiscount }}" form="checkout-form" />
             </div>
+            @if ($bookingFee && $bookingFee->show_booking_fee)
+                <div class="flex justify-between gap-4">
+                    <label class="font-semibold" for="">
+                        {{ $bookingFee->booking_fee_label }}
+                    </label>
+                    <span class="font-semibold text-tc_sm">
+                        {{ $currency }}{{ $this->travellerBookingFee }}
+                    </span>
+                    <input type="hidden" name="booking_fee" value="{{ $this->travellerBookingFee }}" form="checkout-form" />
+                </div>
+            @endif
         </div>
         <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div>
         <div class="flex r justify-between gap-4 ">
             <label class="font-semibold   " for="">
                 Total Price
             </label>
-            <span class=" font-semibold text-tc_lg">
-                {{ $currency }}{{ $this->travellerTotalPrice }}
+            <span class=" font-semibold text-tc_sm">
+                {{ $currency }}{{ $this->travellerTotalGrandPrice }}
             </span>
             <input type="hidden" name="amount" value="{{ $this->travellerTotalPrice }}" form="checkout-form" />
         </div>
