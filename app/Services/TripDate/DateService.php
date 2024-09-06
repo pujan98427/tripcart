@@ -40,7 +40,7 @@ class DateService extends RepeatDateService
 
         $tripHasGroupDiscount = collect($tripGroupDiscounts)->contains(true);
 
-        $expandedDate = static::expandDates($dates, $tripHasGroupDiscount);
+        $expandedDate = static::expandDates($dates, $tripHasGroupDiscount, $id);
         $expandIndex = -1;
         $selectionDate = array_map(function ($expanded) use (&$expandIndex) {
             $expandIndex++;
@@ -112,7 +112,7 @@ class DateService extends RepeatDateService
      * @param TripDate|Collection|null $dates
      * @return array
      */
-    private static function expandDates(TripDate|Collection|null $dates, bool $hasGroupDiscount = false): array
+    private static function expandDates(TripDate|Collection|null $dates, bool $hasGroupDiscount = false, $tripId = null): array
     {
         $expandedDates = collect();
 
@@ -143,7 +143,7 @@ class DateService extends RepeatDateService
         // Fetch trip-specific block dates for the current agency and trip
         $tripBlockDates = BlockDate::select(['start_date', 'end_date'])
             ->where('agency_id', agency('id'))
-            ->where('trip_id', $dates[0]->trip_id)
+            ->where('trip_id', $tripId)
             ->where('is_global', false)
             ->get();
 
