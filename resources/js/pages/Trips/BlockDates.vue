@@ -9,18 +9,26 @@ import DeleteSvg from "@/svgs/DeleteSvg.vue";
 import monthToReadableLabel from "@/helpers/monthProvider";
 import Button from "@/components/Button.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import DeleteModal from "@/components/DeleteModal.vue";
+
 import {
     getBlockDates,
     storeBlockDates,
+    deleteBlockDates,
 } from "@/services/trip";
 import { createToaster } from "@/toast";
 
 const loading = ref(false);
+const showDeleteModal = ref(false);
+const currentIndex = ref(null);
+const deleteId = ref(null);
+
 const dates=ref([
     {
         start_date: null,
         end_date: null,
         trip_slug: null,
+        identifier: null,
     },
 ]);
 const toast = createToaster();
@@ -45,6 +53,7 @@ function createDate(date: string): void {
         start_date: start,
         end_date: end,
         trip_slug: null,
+        identifier: null,
     });
     
 }
@@ -53,7 +62,9 @@ function createDate(date: string): void {
  * Remove date
  */
  function removeDateFromList(index: string | number) {
-    dates.value = dates.value.filter((date, __index) => index !== __index);
+    showDeleteModal.value = true;
+    currentIndex.value = index;
+    deleteId.value = dates.value[index].identifier;
 }
 
 /**
@@ -80,6 +91,7 @@ async function saveBlockDates() {
         const response = await storeBlockDates(dates.value.filter((date) => date.start_date && date.end_date));
         if (response) {
             toast.success("Block dates saved successfully");
+            dates.value = response.data.data.blockDates;
         }
     } catch (e) {
         toast.error("Error saving block dates");
@@ -88,6 +100,31 @@ async function saveBlockDates() {
     }
 }
 
+/**
+ * Confirm delete
+ */
+
+async function confirmDelete() {
+    if(!deleteId.value){
+        dates.value = dates.value.filter((date, __index) => currentIndex.value !== __index);
+        deleteId.value = null;
+        showDeleteModal.value = false;
+        toast.success("Block date deleted successfully");
+        return;
+    }
+    try {
+        const response = await deleteBlockDates(deleteId.value);
+        if (response) {            
+            toast.success("Block date deleted successfully");
+            dates.value = dates.value.filter((date) => date.identifier !== deleteId.value);
+        }
+    } catch (e) {
+        toast.error("Error deleting block date");
+    }finally{
+        showDeleteModal.value = false;
+        deleteId.value = null;
+    }
+}
 
 </script>
 
@@ -163,6 +200,14 @@ async function saveBlockDates() {
                         <spinner-svg1 v-if="loading" class="mr-1 mt-0.5" />Save
                     </Button>
                 </form>
+                <DeleteModal
+                    v-if="showDeleteModal"
+                    @confirm-delete="confirmDelete"
+                    @cancel-delete="
+                        showDeleteModal = false;
+                        deleteId = null;
+                    "
+                />
 
             </section>
         </main>

@@ -8,6 +8,7 @@ use App\Models\BlockDate;
 use App\Models\Trip;
 use Symfony\Component\HttpFoundation\Response;
 use App\Response\ApiResponse;
+use Illuminate\Support\Facades\Crypt;
 
 class BlockDateController extends Controller
 {
@@ -17,7 +18,7 @@ class BlockDateController extends Controller
         if($tripSlug){
             $tripId = Trip::where('slug', $tripSlug)->first()->id;
         }
-        $blockDates = BlockDate::select(['start_date', 'end_date', 'trip_id'])->where('agency_id', userAgency('id'))->where('is_global', $tripId ? false : true)->where('trip_id', $tripId)->get();
+        $blockDates = BlockDate::select(['id', 'start_date', 'end_date', 'trip_id'])->where('agency_id', userAgency('id'))->where('is_global', $tripId ? false : true)->where('trip_id', $tripId)->get();
 
         return BlockDateResource::collection($blockDates);
     }
@@ -26,7 +27,6 @@ class BlockDateController extends Controller
     {
         $data = $request->date;
         $tripId = null;
-        // TODO: need to look in some scenarios the trip slug is not found when hit from the tripDateSetting
         // Check if the request is from a single trip or global
         if(count($data) > 0 && !is_null($data[0]['trip_slug'])){
             $trip = Trip::where('slug', $data[0]['trip_slug'])->first();
@@ -36,7 +36,7 @@ class BlockDateController extends Controller
                 $tripId = $trip->id;
             }
         }
-        foreach($data as $date){
+        foreach($data as $index => $date){
             $savingData = [
                 'agency_id' => userAgency('id'),
                 'is_global' => $tripId ? false : true,
@@ -44,9 +44,21 @@ class BlockDateController extends Controller
                 'start_date' => $date['start_date'],
                 'end_date' => $date['end_date'],
             ];
-            BlockDate::updateOrCreate($savingData,$savingData);
+            $blockDate = BlockDate::updateOrCreate($savingData,$savingData);
+            $data[$index]['identifier'] = Crypt::encryptString($blockDate->id);
         }
 
-        return ApiResponse::success([], 'Block dates added successfully');
+        return ApiResponse::success(['blockDates' => $data], 'Block dates added successfully');
+    }
+
+    public function delete($identifier)
+    {
+        $id = Crypt::decryptString($identifier);
+        $blockDateId = BlockDate::where('id', $id)->first();
+        if(!$blockDateId){
+            return ApiResponse::error([], 'Block date not found', 404);
+        }
+        $blockDateId->delete();
+        return ApiResponse::success([], 'Block date deleted successfully');
     }
 }

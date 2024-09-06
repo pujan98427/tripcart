@@ -132,6 +132,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::post('currency', [AgencyController::class, 'saveCurrency']);
     Route::get('block-dates/{tripSlug?}', [BlockDateController::class, 'index']);
     Route::post('block-dates', [BlockDateController::class, 'store']);
+    Route::delete('block-dates/{identifier}', [BlockDateController::class, 'delete']);
     Route::get('/saved-currency', [AgencyController::class, 'getSavedCurrency']);
     Route::get('get-inquiry-form', [AgencyController::class, 'getInquiryForm']);
     Route::post('save-trip-highlight', [AgencyController::class, 'storeTripHighlight']);

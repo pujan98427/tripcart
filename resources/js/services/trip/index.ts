@@ -356,3 +356,7 @@ export async function getBlockDates(tripSlug?: string) {
 export async function storeBlockDates(formData) {
     return await Api().post("block-dates", {date: formData});
 }
+
+export async function deleteBlockDates(identifier) {
+    return await Api().delete(`block-dates/${identifier}`);
+}

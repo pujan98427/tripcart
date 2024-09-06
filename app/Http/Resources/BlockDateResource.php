@@ -5,6 +5,7 @@ namespace App\Http\Resources;
 use App\Models\Trip;
 use Illuminate\Http\Request;
 use Illuminate\Http\Resources\Json\JsonResource;
+use Illuminate\Support\Facades\Crypt;
 
 class BlockDateResource extends JsonResource
 {
@@ -24,6 +25,7 @@ class BlockDateResource extends JsonResource
             'start_date' => date('Y-m-d', strtotime($this->start_date)),
             'end_date' => date('Y-m-d', strtotime($this->end_date)),
             'trip_slug' => $tripSlug,
+            'identifier' => Crypt::encryptString($this->id),
         ];
     }
 }
