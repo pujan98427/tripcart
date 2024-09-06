@@ -20,17 +20,22 @@ class CounterComponent extends Component
     public $checkAddBtn = false;
 
     public $checkSubBtn = false;
-    
+
     public $isAddAllowed = true;
     public $isSubAllowed = true;
     public ?int $categoryId = null;
 
     public bool $isInitialCategory = false;
 
-    public $oldCount=0;
+    public $oldCount = 0;
+    public $categoryMaxPax = null;
+    public $categoryMinPax = null;
 
-    public function mount(int $categoryId, string $title, bool $isInitialCategory, Collection $tripPrices, $oldCount=0): void
+    public function mount(int $categoryId, string $title, bool $isInitialCategory, Collection $tripPrices, $oldCount = 0): void
     {
+        $priceCategory = collect($tripPrices)->where('trip_price_category_id', $categoryId)->first();
+        $this->categoryMaxPax = optional($priceCategory)->max_pax;
+        $this->categoryMinPax = optional($priceCategory)->min_pax;
         $this->checkAddBtn = false;
         $this->checkSubBtn = false;
         $this->btnClickCount = 0;
@@ -39,18 +44,18 @@ class CounterComponent extends Component
         $this->isSubAllowed = true;
         $this->categoryId = $categoryId;
         $this->title = $title;
-        if($isInitialCategory){
+        if ($isInitialCategory) {
             $this->travellerCount++;
             $this->dispatch('update-traveller-count-component', $this->title);
         }
         if ($oldCount && $oldCount > 0) {
             $this->travellerCount = $oldCount;
-            if($isInitialCategory){
-                for ($i=0; $i < ($oldCount-1); $i++) {
+            if ($isInitialCategory) {
+                for ($i = 0; $i < ($oldCount - 1); $i++) {
                     $this->dispatch('update-traveller-count-component', $this->title);
                 }
-            }else{
-                for ($i=0; $i < $oldCount; $i++) {
+            } else {
+                for ($i = 0; $i < $oldCount; $i++) {
                     $this->dispatch('update-traveller-count-component', $this->title);
                 }
             }
@@ -61,9 +66,9 @@ class CounterComponent extends Component
     #[On('update-is-allowed')]
     public function updateIsAllowed($val = true, $type = 'add'): void
     {
-        if($type === 'add'){
+        if ($type === 'add') {
             $this->isAddAllowed = $val;
-        }else{
+        } else {
             $this->isSubAllowed = $val;
         }
     }
@@ -77,14 +82,14 @@ class CounterComponent extends Component
     #[On('update-is-disabled')]
     public function updateIsDisabled($type = 'add', $value): void
     {
-        if($type === 'add'){
+        if ($type === 'add') {
             $this->checkAddBtn = $value;
-            if(!$value){
+            if (!$value) {
                 $this->btnClickCount = 0;
             }
-        }else{
+        } else {
             $this->checkSubBtn = $value;
-            if(!$value){
+            if (!$value) {
                 $this->btnClickCount = 0;
             }
         }
@@ -92,43 +97,42 @@ class CounterComponent extends Component
 
     public function addNum(): void
     {
-        if(!$this->checkAddBtn){
+        if (!$this->checkAddBtn || !$this->isAddAllowed) {
             return;
         }
-        if($this->isAddAllowed){
+        if(!$this->categoryMaxPax || ($this->travellerCount < $this->categoryMaxPax)){
             $this->travellerCount++;
             $this->dispatch('update-traveller-count-component', $this->title);
             $this->dispatch('update-traveller-count', type: 'add', id: $this->categoryId);
         }
+        
     }
 
     public function subNum(): void
     {
-        if(!$this->checkSubBtn){
+        if (!$this->checkSubBtn || !$this->isSubAllowed) {
             return;
         }
-        if($this->travellerCount > 0){
-            if ($this->isSubAllowed) {
-                $this->travellerCount--;
-                $this->dispatch('update-traveller-count-component', $this->title, 'sub');
-                $this->dispatch('update-traveller-count', type: 'sub', id: $this->categoryId);
-            } 
+        if ($this->travellerCount > 0) {
+            $this->travellerCount--;
+            $this->dispatch('update-traveller-count-component', $this->title, 'sub');
+            $this->dispatch('update-traveller-count', type: 'sub', id: $this->categoryId);
         }
     }
 
     public function checkBtnDisability($type)
     {
         $this->btnClickCount++;
-        if($type == 'sub' && $this->isMaxLimitReached){
+        if ($type == 'sub') {
             $this->btnClickCount = 1;
         }
-        if($this->btnClickCount > 1){
+        if ($this->btnClickCount > 1) {
             return;
         }
-        if($type == 'add'){
+        if ($type == 'add') {
             $this->checkAddBtn = true;
             $this->addNum();
-        } else{
+        } else {
             $this->checkSubBtn = true;
             $this->subNum();
         }
