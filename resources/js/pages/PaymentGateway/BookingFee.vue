@@ -4,6 +4,7 @@ import { createToaster } from "@/toast";
 import Input from "@/components/Input.vue";
 import { onMounted, ref, watch } from "vue";
 import Button from "@/components/Button.vue";
+import TableLoader from "@/components/TableLoader.vue";
 import SwitchToggle from "@/components/SwitchToggle.vue";
 import { useGatewayStore } from "@/store/paymentGateway";
 import ValidationError from "@/components/ValidationError.vue";
@@ -64,7 +65,10 @@ const saveBookingFeeData = async (): void => {
 </script>
 
 <template>
-    <div class="mt-8 space-y-6">
+    <div class="" v-if="loading">
+        <TableLoader />
+    </div>
+    <div class="mt-8 space-y-6" v-else>
         <div class="flex flex-col tablet-md:flex-row gap-4">
             <div class="basis-[248px] gap-1.5">
                 <label class="text-sm font-semibold text-base-100">
