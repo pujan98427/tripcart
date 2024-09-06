@@ -105,6 +105,7 @@ async function saveBlockDates() {
  */
 
 async function confirmDelete() {
+    // Delete the unsaved block date as the identifier is null
     if(!deleteId.value){
         dates.value = dates.value.filter((date, __index) => currentIndex.value !== __index);
         deleteId.value = null;

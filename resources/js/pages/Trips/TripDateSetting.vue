@@ -20,20 +20,26 @@ import { DateInterface } from "@/helpers/tripDateTypes.ts";
 import TheDiscountModal from "@/pages/Trips/components/TheDiscountModal.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
-import { checkTripExists, getCurrency, getTripDate, getTripPriceCategory, removeTripDate, saveTripDate, getBlockDates, storeBlockDates } from "@/services/trip";
+import { checkTripExists, getCurrency, getTripDate, getTripPriceCategory, removeTripDate, saveTripDate, getBlockDates, storeBlockDates, deleteBlockDates } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
+import DeleteModal from "@/components/DeleteModal.vue";
+
 const apiResource = apiResourceStatus();
 
 const useAuth = useAuthStore();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const router = useRouter();
 const currency = ref([]);
+const showDeleteModal = ref(false);
+const currentIndex = ref(null);
+const deleteId = ref(null);
 const blockDates=ref([
     {
         start_date: null,
         end_date: null,
         trip_slug: null,
+        identifier: null,
     },
 ]);
 
@@ -543,6 +549,7 @@ function createBlockDate(date: string): void {
         start_date: start,
         end_date: end,
         trip_slug: generalTrip.value.slug,
+        identifier: null,
     });
     
 }
@@ -551,7 +558,9 @@ function createBlockDate(date: string): void {
  * Remove block date
  */
  function removeBlockDateFromList(index: string | number) {
-    blockDates.value = blockDates.value.filter((date, __index) => index !== __index);
+    showDeleteModal.value = true;
+    currentIndex.value = index;
+    deleteId.value = blockDates.value[index].identifier;
 }
 
 
@@ -578,12 +587,38 @@ async function saveBlockDates() {
         const response = await storeBlockDates(blockDates.value.filter((date) => date.start_date && date.end_date));
         if (response) {
             toast.success("Block dates saved successfully");
+            blockDates.value = response.data.data.blockDates;
         }
     } catch (e) {
         toast.error("Error saving block dates");
     }
 }
 
+/**
+ * Confirm delete
+ */
+async function confirmDelete() {
+    // Delete the unsaved block date as the identifier is null
+    if(!deleteId.value){
+        blockDates.value = blockDates.value.filter((date, __index) => currentIndex.value !== __index);
+        deleteId.value = null;
+        showDeleteModal.value = false;
+        toast.success("Block date deleted successfully");
+        return;
+    }
+    try {
+        const response = await deleteBlockDates(deleteId.value);
+        if (response) {            
+            toast.success("Block date deleted successfully");
+            blockDates.value = blockDates.value.filter((date) => date.identifier !== deleteId.value);
+        }
+    } catch (e) {
+        toast.error("Error deleting block date");
+    }finally{
+        showDeleteModal.value = false;
+        deleteId.value = null;
+    }
+}
 
 </script>
 
@@ -1423,5 +1458,13 @@ async function saveBlockDates() {
                 </div>
             </div>
         </the-discount-modal>
+        <DeleteModal
+                v-if="showDeleteModal"
+                @confirm-delete="confirmDelete"
+                @cancel-delete="
+                    showDeleteModal = false;
+                    deleteId = null;
+                "
+            />
     </div>
 </template>
