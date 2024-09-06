@@ -537,8 +537,6 @@ function priceChange(
  * Block Date Related Methods
  */
 function createBlockDate(date: string): void {
-console.log(generalTrip.value.slug);
-
     const start = __formatLocalDate(date[0]);
     const end = __formatLocalDate(date[1]);
     blockDates.value.push({
@@ -576,8 +574,6 @@ console.log(generalTrip.value.slug);
  */
 
 async function saveBlockDates() {
-    console.log(generalTrip.value.slug);
-    
     try {
         const response = await storeBlockDates(blockDates.value.filter((date) => date.start_date && date.end_date));
         if (response) {
@@ -1309,7 +1305,7 @@ async function saveBlockDates() {
                                 for="email_address"
                                 class="text-sm font-semibold text-base-100"
                             >
-                                Block Dates</label
+                                Choose Dates</label
                             >
                         </div>
                         <div class="flex items-center gap-1.5 flex-1">
