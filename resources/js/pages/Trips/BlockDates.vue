@@ -2,6 +2,7 @@
 import { ref, onMounted } from "vue";
 import VueDatePicker from "@vuepic/vue-datepicker";
 import "@vuepic/vue-datepicker/dist/main.css";
+import Layout from "@/layouts/Layout.vue";
 import Header from "@/components/Header.vue";
 import Subdued from "@/components/Subdued.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
