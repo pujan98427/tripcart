@@ -215,6 +215,15 @@ export default [
         },
     },
     {
+        path: "/tours/global-room-setting",
+        name: "trip-global-room-setting",
+        component: importFromTripsSettingDir("GlobalRoomSetting", "Index"),
+        meta: {
+            title: "Global Room Setting",
+            auth: true,
+        },
+    },
+    {
         path: "/media-listing",
         name: "media",
         component: () => import("../pages/Gallery/Index.vue"),

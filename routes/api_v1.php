@@ -30,6 +30,7 @@ use App\Http\Controllers\PaymentGateway\PaymentGatewayController;
 use App\Http\Controllers\Post\PostCategoryController;
 use App\Http\Controllers\Post\PostController;
 use App\Http\Controllers\PaymentGateway\PaymentGatewayMethodsController;
+use App\Http\Controllers\GlobalRoomSettingController;
 use App\Http\Controllers\SendGridController;
 use App\Http\Controllers\SeoController;
 use App\Http\Controllers\SmtpController;
@@ -232,6 +233,11 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('get-trip-activities', [TripController::class, 'getActivities']);
     Route::post('arrange/extra-services', [ExtraServiceController::class, 'arrangeServices']);
     Route::apiResource('extra-services', ExtraServiceController::class);
+    Route::get('global-room-settings', [GlobalRoomSettingController::class, 'index']);
+    Route::get('selected-global-room-settings', [GlobalRoomSettingController::class, 'getSelectedRooms']);
+    Route::put('global-room-settings/update-status/{slug}', [GlobalRoomSettingController::class, 'updateStatus']);
+    Route::get('trip-room-settings/{tripSlug}', [TripController::class, 'getTripRooms']);
+
 
     /**
      * Trip SEO APIs

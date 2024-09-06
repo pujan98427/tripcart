@@ -216,4 +216,9 @@ class Trip extends Model
                 ->dates($this->id,3) : '';
         return $dates;
     }
+
+    public function rooms()
+    {
+        return $this->hasMany(TripRoomSetting::class, 'trip_id');
+    }
 }
