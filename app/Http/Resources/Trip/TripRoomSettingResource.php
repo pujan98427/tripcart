@@ -15,9 +15,11 @@ class TripRoomSettingResource extends JsonResource
     public function toArray(Request $request): array
     {
         return [
-            'price'        => $this->price,
-            'no_of_guests' => $this->name,
-            'status'       => $this->order,
+            'price'                  => $this->price,
+            'global_room_setting_id' => $this->global_room_setting_id,
+            'room_type'              => $this->globalRoomSetting->room_type,
+            'no_of_guests'           => $this->no_of_guests,
+            'status'                 => $this->status,
         ];
     }
 }

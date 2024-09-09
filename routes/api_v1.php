@@ -237,6 +237,7 @@ Route::middleware('auth:sanctum')->group(function () {
     Route::get('selected-global-room-settings', [GlobalRoomSettingController::class, 'getSelectedRooms']);
     Route::put('global-room-settings/update-status/{slug}', [GlobalRoomSettingController::class, 'updateStatus']);
     Route::get('trip-room-settings/{tripSlug}', [TripController::class, 'getTripRooms']);
+    Route::put('trip-room-settings/{tripSlug}', [TripController::class, 'updateTripRooms']);
 
 
     /**

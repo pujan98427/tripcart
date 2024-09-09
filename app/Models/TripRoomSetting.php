@@ -8,5 +8,22 @@ use Illuminate\Database\Eloquent\Model;
 class TripRoomSetting extends Model
 {
     use HasFactory;
-    public $timestamps = false;
+
+    protected $fillable = [
+        'trip_id',
+        'global_room_setting_id',
+        'price',
+        'no_of_guests',
+        'status',
+    ];
+
+    public function trip()
+    {
+        return $this->belongsTo(Trip::class);
+    }
+
+    public function globalRoomSetting()
+    {
+        return $this->belongsTo(GlobalRoomSetting::class);
+    }
 }

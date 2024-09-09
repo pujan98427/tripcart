@@ -297,6 +297,10 @@ export async function fetchTripRoomSetting(tripSlug) {
 export async function updateGlobalRoomSettingStatus(slug) {
     return await Api().put(`/global-room-settings/update-status/${slug}`);
 }
+
+export async function updateTripRoomSetting(slug, data) {
+    return await Api().put(`/trip-room-settings/${slug}`, data);
+}
 export async function arrangeExtraService(payload) {
     return await Api().post("/arrange/extra-services", {services:payload});
 }

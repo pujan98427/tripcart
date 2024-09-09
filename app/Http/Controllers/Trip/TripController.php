@@ -17,6 +17,7 @@ use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Models\TripDestinationTrip;
 use App\Models\TripExtraService;
+use App\Models\TripRoomSetting;
 use App\Repositories\TripRepository;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
@@ -417,5 +418,27 @@ class TripController extends Controller
         return ApiResponse::success([
             'rooms' => TripRoomSettingResource::collection($trip->rooms()->get())
         ]);
+    }
+
+    public function updateTripRooms(Request $request, $tripSlug)
+    {
+        $trip = Trip::query()
+            ->where('agency_id', userAgency('id'))
+            ->where('slug', $tripSlug)
+            ->first();
+        if (!$trip) {
+            return ApiResponse::error([], 'Trip not found');
+        }
+
+        foreach ($request->all() as $room) {
+            TripRoomSetting::updateOrCreate([
+                'trip_id'                => $trip->id,
+                'global_room_setting_id' => $room['global_room_setting_id'],
+            ], [
+                'price'        => $room['price'],
+                'no_of_guests' => $room['no_of_guests'],
+                'status'       => $room['status'],
+            ]);
+        }
     }
 }
