@@ -665,8 +665,6 @@ watch(globalSettings, (newData) => {
     });
 
     // Add new font links
-    const iframe = document.querySelector('.tripcart-iframe__body');
-    const iframeDocument = iframe.contentDocument || iframe.contentWindow.document;
     const bodyFontLink = document.createElement("link");
     bodyFontLink.type = "text/css";
     bodyFontLink.rel = "stylesheet";
