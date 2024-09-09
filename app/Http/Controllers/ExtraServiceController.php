@@ -181,9 +181,9 @@ class ExtraServiceController extends Controller
         $extraServices = ExtraService::with('extra_service_items')
             ->where('agency_id', userAgency('id'))
             ->whereIn('slug', $extraServiceSlugs)
-            ->leftJoin('trip_extra_services', 'extra_services.id', '=', 'trip_extra_services.extra_service_id')
-            ->orderBy('trip_extra_services.order')
-            ->select('extra_services.*')
+            // ->leftJoin('trip_extra_services', 'extra_services.id', '=', 'trip_extra_services.extra_service_id')
+            // ->orderBy('trip_extra_services.order')
+            // ->select('extra_services.*')
             ->get();
 
         return ApiResponse::success(['extraServices' => $extraServices]);
