@@ -1,39 +1,63 @@
 @extends('layouts.master', ['class' => 'trip-detail-page'])
 @section('meta')
-    @include('frontend.partials.meta-headers', ['section_title' => ucwords($tripTitle), 'dates'=> isset($dates['dates'])?$dates['dates']:[]])
+    @include('frontend.partials.meta-headers', [
+        'section_title' => ucwords($tripTitle),
+        'dates' => isset($dates['dates']) ? $dates['dates'] : [],
+    ])
 @endsection
 <style>
-    .trip-detail-page .sticky-menu{
+    .trip-detail-page .sticky-menu {
         display: none;
     }
-    .booking-container .booking-item{
+
+    .booking-container .booking-item {
         z-index: 2;
         position: relative;
 
     }
-    .booking-container .booking-item:hover ~ .booking-item ,
-    .booking-container .booking-item:hover + .booking-item {
+
+    .booking-container .booking-item:hover~.booking-item,
+    .booking-container .booking-item:hover+.booking-item {
         z-index: 1;
     }
+
+    .editor-content
+        h1 {
+        font-size: clamp(1.75em, 5vw,  2.66em);
+    }
+
+    .editor-content h2 {
+        font-size: clamp(1.556em, 1vw + 1.25em, 1.778em) !important;
+    }
+
+    .editor-content h3 {
+        font-size: clamp(1.333em, 1vw + 1em, 1.556em) !important;
+    }
+
+    .editor-content h4 {
+        font-size: clamp(1.222em, 1vw + 0.75em, 1.333em) !important;
+    }
+
+    .editor-content h5 {
+        font-size: clamp(1.12em, 1vw + 0.75em,  1.223em) !important;
+    }
+
+    .editor-content h6 {
+        font-size: clamp(1em, 2vw + 0.5em, 1.111em) !important;
+    }
 </style>
-@section("content")
-    @livewire("header", ["navigations" => $navigations])
+@section('content')
+    @livewire('header', ['navigations' => $navigations])
 
     {{-- Image gallery Section --}}
 
-    <livewire:trip-gallery
-        :galleries="$galleries"
-        :slide_galleries="$slide_galleries"
-    />
+    <livewire:trip-gallery :galleries="$galleries" :slide_galleries="$slide_galleries" />
 
     <div x-data="{ modal: @json($errors->any()) }">
         <div class="container-1320 mx-auto">
             <div class="mt-6">
-                @if ($breadcrumb_settings["enabled"])
-                    <livewire:bread-crumb
-                        :breadcrumbs="$breadcrumbs"
-                        :breadcrumb_settings="$breadcrumb_settings"
-                    />
+                @if ($breadcrumb_settings['enabled'])
+                    <livewire:bread-crumb :breadcrumbs="$breadcrumbs" :breadcrumb_settings="$breadcrumb_settings" />
                 @endif
             </div>
             <div class="mt-2 md:mt-4 flex flex-col lg:flex-row gap-10">
@@ -46,41 +70,36 @@
                         <livewire:trip-info :tripInfos="$tripInfos" />
 
                         <div class="lg:hidden mt-6">
-                            <livewire:trip-booking-widget
-                                :pricing="$pricing"
-                                :currency="$currency"
-                                :highlight="$highlight"
-                                :inquiryFormInfo="$inquiryFormInfo"
-                                :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
-                                :index="1"
-                            />
+                            <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency" :highlight="$highlight"
+                                :inquiryFormInfo="$inquiryFormInfo" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0" :index="1" />
                         </div>
                     </div>
 
                     @php
-                        $hasTripDescription = $tripDescription !== "" && $tripDescription !== '""' && $tripDescription !== null && $tripDescription !== "null";
+                        $hasTripDescription =
+                            $tripDescription !== '' &&
+                            $tripDescription !== '""' &&
+                            $tripDescription !== null &&
+                            $tripDescription !== 'null';
                     @endphp
 
                     <div
-                        class="mb-8 sticky pt-2 top-0 bg-[rgb(var(--white-color))] overflow-hidden scroll-mt-14 z-[9998] trip-nav"
-                    >
-                        <livewire:trip-detail-nav
-                            :trip="[
+                        class="mb-8 sticky pt-2 top-0 bg-[rgb(var(--white-color))] overflow-hidden scroll-mt-14 z-[9998] trip-nav">
+                        <livewire:trip-detail-nav :trip="[
                             'overview' => $hasTripDescription,
                             'itinerary' => $itineraries && count($itineraries) > 0 ? true : false,
                             'includeExclude' => $hasIncludeExcludes ? true : false,
                             'availability' => $dates && count($dates['dates']) > 0 ? true : false,
                             'faq' => $faqs && count($faqs) ? true : false,
                             'map' => $map ? true : false,
+                            'other_infos' => $other_info != 'null' ? true : false,
                             'reviews' => false,
-]"
-                        />
+                        ]" />
                     </div>
-
                     @if ($hasTripDescription)
                         <section
                             id="overview"
-                            class="lg:mb-16 mb-8 scroll-mt-16"
+                            class="lg:mb-16 mb-8 scroll-mt-16 "
                         >
                             <x-overview
                                 :content="$tripDescription"
@@ -90,39 +109,22 @@
                     @endif
 
                     @if ($itineraries && count($itineraries))
-                        <section
-                            id="itinerary"
-                            class="lg:mb-16 mb-8 scroll-mt-16 trip-itinerary"
-                        >
-                            <livewire:trip-detail-itinerary
-                                :tripItineraryTitle="$itinerary_title? :'Tour Itinerary'"
-                                :itineraries="$itineraries"
-                                :durationType="$durationType"
-                                :galleries="$galleries"
-                            />
+                        <section id="itinerary" class="lg:mb-16 mb-8 scroll-mt-16 trip-itinerary">
+                            <livewire:trip-detail-itinerary :tripItineraryTitle="$itinerary_title ?: 'Tour Itinerary'" :itineraries="$itineraries" :durationType="$durationType"
+                                :galleries="$galleries" />
                         </section>
                     @endif
 
                     @if ($hasIncludeExcludes)
-                        <section id="includeExclude" class="include-exclude lg:mb-16 mb-8 scroll-mt-16" >
-                            <livewire:trip-include-exclude
-                                :includeExcludes="$includeExcludes"
-                            />
+                        <section id="includeExclude" class="include-exclude lg:mb-16 mb-8 scroll-mt-16">
+                            <livewire:trip-include-exclude :includeExcludes="$includeExcludes" />
                         </section>
                     @endif
 
-                    @if ($dates && count($dates["dates"]) > 0)
-                        <section
-                            id="availability"
-                            class="lg:mb-16 mb-8 scroll-mt-16 trip-availability"
-                        >
-                            <livewire:departure-availability
-                                :dates="$dates"
-                                :currency="$currency"
-                                :groupDiscounts="$groupDiscounts"
-                                :cutOfTime="$cutOfDetail['cutoff_time']"
-                                :cutOfUnit="$cutOfDetail['cutoff_type']"
-                            />
+                    @if ($dates && count($dates['dates']) > 0)
+                        <section id="availability" class="lg:mb-16 mb-8 scroll-mt-16 trip-availability">
+                            <livewire:departure-availability :dates="$dates" :currency="$currency" :groupDiscounts="$groupDiscounts"
+                                :cutOfTime="$cutOfDetail['cutoff_time']" :cutOfUnit="$cutOfDetail['cutoff_type']" />
                         </section>
                     @endif
 
@@ -134,134 +136,107 @@
 
                     @if ($faqs && count($faqs))
                         <section id="faq" class="lg:mb-16 mb-8 scroll-mt-16">
-                            <livewire:trip-faqs
-                                :faqs="$faqs"
-                                :faqSectionTitle="$faq_section_title"
-                            />
+                            <livewire:trip-faqs :faqs="$faqs" :faqSectionTitle="$faq_section_title" />
                         </section>
                     @endif
 
                     @if ($other_info)
-                        <section
-                            id="other_infos"
-                            class="lg:mb-16 mb-8 scroll-mt-16"
-                        >
-                            <x-overview
-                                :content="$other_info"
-                                title=""
-                                page="other_info"
-                            />
+                        <section id="other_infos" class="lg:mb-16 mb-8 scroll-mt-16">
+                            <x-overview :content="$other_info" title="" page="other_info" />
                         </section>
                     @endif
                 </div>
 
                 <div class="flex-[0_0_380px] hidden lg:block">
                     <div class="sticky top-12">
-                        <livewire:trip-booking-widget
-                            :pricing="$pricing"
-                            :currency="$currency"
-                            :highlight="$highlight"
-                            :inquiryFormInfo="$inquiryFormInfo"
-                            :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0"
-                            :index="2"
-                        />
+                        <livewire:trip-booking-widget :pricing="$pricing" :currency="$currency" :highlight="$highlight"
+                            :inquiryFormInfo="$inquiryFormInfo" :isChooseDateButtonEnabled="$dates && count($dates['dates']) > 0" :index="2" />
                     </div>
                 </div>
             </div>
         </div>
         <div
-            class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]"
-        >
+            class="border-[rgb(var(--base-color-30))] lg:hidden border rounded-tl-[32px] rounded-tr-[32px] sticky bottom-0 w-full shadow-7 z-[9998] bg-[rgb(var(--white-color))]">
             <div class="flex py-4 px-5 items-center justify-between">
                 <div class="">
                     <span class="text-tc_xs font-semibold mb-1">
                         From
                         <del class="text-[rgb(var(--base-color-40))]">
-                            {{ $pricing["starting_price"] }}
+                            {{ $pricing['starting_price'] }}
                         </del>
                     </span>
                     <strong class="text-tc_lg block">
-                        {{ $pricing["discount_price"] }}
+                        {{ $pricing['discount_price'] }}
                     </strong>
                 </div>
                 <div class="">
-                    <a
-                        href="#availability"
-                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]"
-                    >
+                    <a href="#availability"
+                        class="px-6 py-2.5 inline-block text-center whitespace-nowrap max-[1024px]:w-full max-[1024px]:mt-5 group rounded-lg text-[rgb(var(--white-color))] bg-gradient-custom font-medium transition-all z-[9999]">
                         Choose your date
                     </a>
                 </div>
             </div>
         </div>
-    @if($inquiryFormInfo)    
-        <div class="fixed z-[99999] top-0 left-0 bottom-0 right-0"
-        x-transition:enter="transition ease-out duration-100"
-        x-transition:enter-start="transform opacity-0 scale-95"
-        x-transition:enter-end="transform opacity-100 scale-100"
-        x-transition:leave="transition ease-in duration-75"
-        x-transition:leave-start="transform opacity-100 scale-100"
-        x-transition:leave-end="transform opacity-0 scale-95"
-        x-cloak x-init="modal" x-show="modal">
-            <div class="flex justify-center relative z-1 items-center h-full w-full p-4">
-                <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
-                            x-on:click="modal = !modal"></div>
+        @if ($inquiryFormInfo)
+            <div class="fixed z-[99999] top-0 left-0 bottom-0 right-0" x-transition:enter="transition ease-out duration-100"
+                x-transition:enter-start="transform opacity-0 scale-95"
+                x-transition:enter-end="transform opacity-100 scale-100" x-transition:leave="transition ease-in duration-75"
+                x-transition:leave-start="transform opacity-100 scale-100"
+                x-transition:leave-end="transform opacity-0 scale-95" x-cloak x-init="modal" x-show="modal">
+                <div class="flex justify-center relative z-1 items-center h-full w-full p-4">
+                    <div class="overlay absolute z-0 top-0 left-0 right-0 bottom-0 bg-base-100 opacity-30 transition-all duration-400 ease-in-out h-full"
+                        x-on:click="modal = !modal"></div>
 
-                <div class=" w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]" >
-                    <div class="bg-white relative rounded-2xl p-8 min-h-[440px]"
-                        >
-                        <h3 class="text-tc_lg" >{{$inquiryFormInfo['title']}} </h3>
-                        <button class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]" 
-                        x-on:click="modal = !modal"  >
-                            <x-svgs.CrossSvg />
-                        </button>
-                        <div class="border-b border-[rgb(var(--base-color-30))] my-6">
+                    <div class=" w-full small-scroll max-w-[824px] overflow-y-auto max-h-[calc(100vh_-_30px)]">
+                        <div class="bg-white relative rounded-2xl p-8 min-h-[440px]">
+                            <h3 class="text-tc_lg">{{ $inquiryFormInfo['title'] }} </h3>
+                            <button class="text-alert-red hover:opacity-70 absolute top-[22px] right-[22px]"
+                                x-on:click="modal = !modal">
+                                <x-svgs.CrossSvg />
+                            </button>
+                            <div class="border-b border-[rgb(var(--base-color-30))] my-6">
 
+                            </div>
+
+                            {!! $inquiryFormInfo['form'] !!}
                         </div>
-                        
-                        {!! $inquiryFormInfo['form'] !!}
                     </div>
                 </div>
             </div>
-        </div>
-    @endif
-    @if ($related_trips && count($related_trips)>0)
-        <div class="container-1320 mx-auto mt-8 lg:mt-14">
-            <section id="related_trips" class="lg:mb-16 mb-8 scroll-mt-16">
-                <x-related-trips
-                    :trips="$related_trips"
-                    :seoTripSlug="$seo->trip"
-                    :seoDestinationSlug="$seo->destination"
-                    :currency="$currency"
-                    title="Related Tours"
-                />
-            </section>
-        </div>
-    @endif
-    @if(session('message'))
-        <div id="toast-body" class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]" style="display: block;">
-        <div class="rounded py-4 px-6 font-medium text-tc_xs bg-[#F6FEF9] border border-[#12B76A]">
-            <p>{{ session('message') }}</p>
-        </div>
-        </div>
-        <script>
-            setTimeout(function() {
-                var toastBody = document.getElementById('toast-body');
-                if (toastBody) {
-                    toastBody.style.display = 'none';
-                }
-            }, 5000);
-        </script>
-    @endif
- </div>
+        @endif
+        @if ($related_trips && count($related_trips) > 0)
+            <div class="container-1320 mx-auto mt-8 lg:mt-14">
+                <section id="related_trips" class="lg:mb-16 mb-8 scroll-mt-16">
+                    <x-related-trips :trips="$related_trips" :seoTripSlug="$seo->trip" :seoDestinationSlug="$seo->destination" :currency="$currency"
+                        title="Related Tours" />
+                </section>
+            </div>
+        @endif
+        @if (session('message'))
+            <div id="toast-body" class="fixed right-10 bottom-32 transition-transform duration-300 ease-in-out z-[99999]"
+                style="display: block;">
+                <div class="rounded py-4 px-6 font-medium text-tc_xs bg-[#F6FEF9] border border-[#12B76A]">
+                    <p>{{ session('message') }}</p>
+                </div>
+            </div>
+            <script>
+                setTimeout(function() {
+                    var toastBody = document.getElementById('toast-body');
+                    if (toastBody) {
+                        toastBody.style.display = 'none';
+                    }
+                }, 5000);
+            </script>
+        @endif
+    </div>
 @endsection
 
-@push("scripts")
+@push('scripts')
     <script src="https://www.google.com/recaptcha/api.js" defer></script>
     <script>
-        function onSubmit{{$formId}}(token) {
+        function onSubmit{{ $formId }}(token) {
             document.getElementById(`CustomForm{{ $formId }}`).submit();
         }
     </script>
 @endpush
-@vite("resources/js/multi_editor.js")
+@vite('resources/js/multi_editor.js')

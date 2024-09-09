@@ -84,9 +84,9 @@ class CheckoutController extends Controller
             })
             ->where('status', 1)
             ->whereIn('extra_services.id', $tripExtraServiceIds)
-            ->join('trip_extra_services', 'extra_services.id', '=', 'trip_extra_services.extra_service_id')
-            ->orderBy('trip_extra_services.order')
-            ->select('extra_services.*')
+            // ->join('trip_extra_services', 'extra_services.id', '=', 'trip_extra_services.extra_service_id')
+            // ->orderBy('trip_extra_services.order')
+            // ->select('extra_services.*')
             ->get();
         }
 

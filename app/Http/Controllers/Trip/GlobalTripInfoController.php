@@ -85,7 +85,7 @@ class GlobalTripInfoController extends Controller
         if ($customTripInfo) {
             $customTripInfo->delete();
             if ($customTripInfo->tripinfo) {
-                $customTripInfo->tripinfo->delete();
+                $customTripInfo->tripinfo()->delete();
             }
             return ApiResponse::created('Deleted successfully', Response::HTTP_OK);
         }
