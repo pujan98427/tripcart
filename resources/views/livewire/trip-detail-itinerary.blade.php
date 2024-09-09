@@ -8,7 +8,7 @@
                     class="relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none  "
                     :class="{'bg-[rgb(var(--primary-color-100))]': enable_switch, 'bg-primary-10': !enable_switch}"
                     role="switch"
-                    :aria-checked="{enable_switch}">
+                    :aria-checked="enable_switch">
                 <span class="sr-only">Use setting</span>
                 <span aria-hidden="true"
                       :class="{ 'translate-x-5':enable_switch, 'translate-x-0': !enable_switch}"
