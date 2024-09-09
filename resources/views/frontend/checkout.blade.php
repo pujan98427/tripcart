@@ -72,8 +72,29 @@
                                 :oldData="old()"
                                 :currency="$currency"
                             />
+                      
                         </div>
                     @endif
+
+                    <div
+                    class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
+                >
+                    <h3 class="text-tc_xl inline-flex items-center gap-4">
+                        <span
+                            class="bg-[rgb(var(--primary-color-100))]   text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                        >
+                            3
+                        </span>
+                        Accommodation Type
+                    </h3>
+
+                    <div
+                        class="border-b border-[rgb(var(--base-color-30))] my-4"
+                    ></div>
+              
+                    <livewire:accommodation
+                    />
+                </div>
 
                     <div
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
