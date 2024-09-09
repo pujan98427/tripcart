@@ -94,7 +94,7 @@
                                     @endif
                                 @endforeach
                             </p>
-                            <strong class=" font-semibold text-tc_sm">{{$currency}}{{ $booking->amount - $extraServiceSum }}</strong>
+                            <strong class=" font-semibold text-tc_sm">{{$currency}}{{ $booking->amount - $extraServiceSum - $bookingFeeAmount }}</strong>
                         </div>
                         <div class="flex  justify-between">
                             <p class="text-tc_sm text-[rgb(var(--base-color-100))] ">
@@ -110,6 +110,10 @@
                         </div>
                     </div>
                     <div class="block border-t  border-[rgb(var(--base-color-30))] mt-6 mb-8"></div>
+                    <div class="flex items-center   font-semibold justify-between">
+                        <p >Booking Fee</p>
+                        <p class="text-tc_lg">{{$currency}}{{ $bookingFeeAmount }}</p>
+                    </div>
                     <div class="flex items-center   font-semibold justify-between">
                         <p >Total Price</p>
                         <p class="text-tc_lg">{{$currency}}{{ $booking->amount }}</p>

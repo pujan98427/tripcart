@@ -20,7 +20,7 @@ class BookingService extends SetterService
      * @param string|null $discount
      * @return boolean
      */
-    public static function verifyDetails(string $total, ?string $discount): bool
+    public static function verifyDetails(string $total, ?string $discount, ?string $booking_fee): bool
     {
         $verification = new TotalVerificationService(static::$bookingAccounting, static::$tripDatePrice, static::$tripPrice);
         $verification->startProcess();
@@ -30,7 +30,7 @@ class BookingService extends SetterService
             return false;
         }
 
-        $formSubtotal = (int)$total;
+        $formSubtotal = (int)$total - (int)$booking_fee;
         if ($formSubtotal !== $generatedSubtotal) {
             return false;
         }

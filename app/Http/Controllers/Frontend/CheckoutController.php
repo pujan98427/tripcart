@@ -200,7 +200,7 @@ class CheckoutController extends Controller
         BookingService::setCategoryAccounting($request->category)->setExtraAccounting($request->extra);
 
 
-        if (!BookingService::verifyDetails($request->amount, $request->discount)) {
+        if (!BookingService::verifyDetails($request->amount, $request->discount, $request->booking_fee)) {
             return view('frontend.payment.fail', [
                 'error' => 'Verification of the tour price failed or is altered while requesting.',
                 'checkout' => $checkoutRoute,

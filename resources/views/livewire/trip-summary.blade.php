@@ -140,7 +140,7 @@
             <span class=" font-semibold text-tc_sm">
                 {{ $currency }}{{ $this->travellerTotalGrandPrice }}
             </span>
-            <input type="hidden" name="amount" value="{{ $this->travellerTotalPrice }}" form="checkout-form" />
+            <input type="hidden" name="amount" value="{{ $this->travellerTotalGrandPrice }}" form="checkout-form" />
         </div>
         {{--        <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div> --}}
         {{--        <div class="flex r justify-between gap-4 "> --}}
