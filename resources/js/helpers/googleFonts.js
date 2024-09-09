@@ -1,16868 +1,6194 @@
 export default [
     {
-        "family": "ABeeZee",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "ADLaM Display",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "AR One Sans",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Abel",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Abhaya Libre",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Aboreto",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Abril Fatface",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Abyssinica SIL",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Aclonica",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Acme",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Actor",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Adamina",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Advent Pro",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Afacad",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Agbalumo",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Agdasima",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Aguafina Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Akatab",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Akaya Kanadaka",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Akaya Telivigala",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Akronim",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Akshar",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Aladin",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Alata",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Alatsi",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Albert Sans",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Aldrich",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Alef",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Alegreya",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Alegreya SC",
-        "variants": [
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Alegreya Sans",
-        "variants": [
-            "100",
-            "100italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Alegreya Sans SC",
-        "variants": [
-            "100",
-            "100italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Aleo",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Alex Brush",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Alexandria",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Alfa Slab One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Alice",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Alike",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Alike Angular",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Alkalami",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Alkatra",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Allan",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Allerta",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Allerta Stencil",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Allison",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Allura",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Almarai",
-        "variants": [
-            "300",
-            "regular",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Almendra",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Almendra Display",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Almendra SC",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Alumni Sans",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Alumni Sans Collegiate One",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Alumni Sans Inline One",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Alumni Sans Pinstripe",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Amarante",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Amaranth",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Amatic SC",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Amethysta",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Amiko",
-        "variants": [
-            "regular",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Amiri",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Amiri Quran",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Amita",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Anaheim",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Andada Pro",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Andika",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Anek Bangla",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Anek Devanagari",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Anek Gujarati",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Anek Gurmukhi",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Anek Kannada",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Anek Latin",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Anek Malayalam",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Anek Odia",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Anek Tamil",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Anek Telugu",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Angkor",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Annapurna SIL",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Annie Use Your Telescope",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Anonymous Pro",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Anta",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Antic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Antic Didone",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Antic Slab",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Anton",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Anton SC",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Antonio",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Anuphan",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Anybody",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Aoboshi One",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Arapey",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Arbutus",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Arbutus Slab",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Architects Daughter",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Archivo",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Archivo Black",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Archivo Narrow",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Are You Serious",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Aref Ruqaa",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Aref Ruqaa Ink",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Arima",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Arimo",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Arizonia",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Armata",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Arsenal",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Arsenal SC",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Artifika",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Arvo",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Arya",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Asap",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Asap Condensed",
-        "variants": [
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Asar",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Asset",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Assistant",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Astloch",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Asul",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Athiti",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Atkinson Hyperlegible",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Atma",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Atomic Age",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Aubrey",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Audiowide",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Autour One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Average",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Average Sans",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Averia Gruesa Libre",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Averia Libre",
-        "variants": [
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Averia Sans Libre",
-        "variants": [
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Averia Serif Libre",
-        "variants": [
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Azeret Mono",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "B612",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "B612 Mono",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "BIZ UDGothic",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "BIZ UDMincho",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "BIZ UDPGothic",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "BIZ UDPMincho",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Babylonica",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Bacasime Antique",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Bad Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Bagel Fat One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Bahiana",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Bahianita",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Bai Jamjuree",
-        "variants": [
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Bakbak One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Ballet",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Baloo 2",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Baloo Bhai 2",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Baloo Bhaijaan 2",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Baloo Bhaina 2",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Baloo Chettan 2",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Baloo Da 2",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Baloo Paaji 2",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Baloo Tamma 2",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Baloo Tammudu 2",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Baloo Thambi 2",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Balsamiq Sans",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Balthazar",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Bangers",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Barlow",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Barlow Condensed",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Barlow Semi Condensed",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Barriecito",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Barrio",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Basic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Baskervville",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Baskervville SC",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Battambang",
-        "variants": [
-            "100",
-            "300",
-            "regular",
-            "700",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Baumans",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Bayon",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Be Vietnam Pro",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Beau Rivage",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Bebas Neue",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Beiruti",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Belanosima",
-        "variants": [
-            "regular",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Belgrano",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Bellefair",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Belleza",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Bellota",
-        "variants": [
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Bellota Text",
-        "variants": [
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "BenchNine",
-        "variants": [
-            "300",
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Benne",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Bentham",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Berkshire Swash",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Besley",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Beth Ellen",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Bevan",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "BhuTuka Expanded One",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Big Shoulders Display",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Big Shoulders Inline Display",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Big Shoulders Inline Text",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Big Shoulders Stencil Display",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Big Shoulders Stencil Text",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Big Shoulders Text",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Bigelow Rules",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Bigshot One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Bilbo",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Bilbo Swash Caps",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "BioRhyme",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "BioRhyme Expanded",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "700",
-            "800"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Birthstone",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Birthstone Bounce",
-        "variants": [
-            "regular",
-            "500"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Biryani",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Bitter",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Black And White Picture",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Black Han Sans",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Black Ops One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Blaka",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Blaka Hollow",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Blaka Ink",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Blinker",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Bodoni Moda",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Bodoni Moda SC",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Bokor",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Bona Nova",
-        "variants": [
-            "regular",
-            "italic",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Bona Nova SC",
-        "variants": [
-            "regular",
-            "italic",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Bonbon",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Bonheur Royale",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Boogaloo",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Borel",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Bowlby One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Bowlby One SC",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Braah One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Brawler",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Bree Serif",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Bricolage Grotesque",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Bruno Ace",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Bruno Ace SC",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Brygada 1918",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Bubblegum Sans",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Bubbler One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Buda",
-        "variants": [
-            "300"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Buenard",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Bungee",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Bungee Hairline",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Bungee Inline",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Bungee Outline",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Bungee Shade",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Bungee Spice",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Bungee Tint",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Butcherman",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Butterfly Kids",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Cabin",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Cabin Condensed",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Cabin Sketch",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Cactus Classical Serif",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Caesar Dressing",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Cagliostro",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Cairo",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Cairo Play",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Caladea",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Calistoga",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Calligraffitti",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Cambay",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Cambo",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Candal",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Cantarell",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Cantata One",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Cantora One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Caprasimo",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Capriola",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Caramel",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Carattere",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Cardo",
-        "variants": [
-            "regular",
-            "italic",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Carlito",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Carme",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Carrois Gothic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Carrois Gothic SC",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Carter One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Castoro",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Castoro Titling",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Catamaran",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Caudex",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Caveat",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Caveat Brush",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Cedarville Cursive",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Ceviche One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Chakra Petch",
-        "variants": [
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Changa",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Changa One",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Chango",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Charis SIL",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Charm",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Charmonman",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Chathura",
-        "variants": [
-            "100",
-            "300",
-            "regular",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Chau Philomene One",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Chela One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Chelsea Market",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Chenla",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Cherish",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Cherry Bomb One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Cherry Cream Soda",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Cherry Swash",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Chewy",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Chicle",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Chilanka",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Chivo",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Chivo Mono",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Chocolate Classical Sans",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Chokokutai",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Chonburi",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Cinzel",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Cinzel Decorative",
-        "variants": [
-            "regular",
-            "700",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Clicker Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Climate Crisis",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Coda",
-        "variants": [
-            "regular",
-            "800"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Codystar",
-        "variants": [
-            "300",
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Coiny",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Combo",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Comfortaa",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Comforter",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Comforter Brush",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Comic Neue",
-        "variants": [
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Coming Soon",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Comme",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Commissioner",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Concert One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Condiment",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Content",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Contrail One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Convergence",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Cookie",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Copse",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Corben",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Corinthia",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Cormorant",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Cormorant Garamond",
-        "variants": [
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Cormorant Infant",
-        "variants": [
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Cormorant SC",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Cormorant Unicase",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Cormorant Upright",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Courgette",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Courier Prime",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Cousine",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Coustard",
-        "variants": [
-            "regular",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Covered By Your Grace",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Crafty Girls",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Creepster",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Crete Round",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Crimson Pro",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Crimson Text",
-        "variants": [
-            "regular",
-            "italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Croissant One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Crushed",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Cuprum",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Cute Font",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Cutive",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Cutive Mono",
-        "variants": [
-            "regular"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "DM Mono",
-        "variants": [
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "DM Sans",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "DM Serif Display",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "DM Serif Text",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Dai Banna SIL",
-        "variants": [
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Damion",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Dancing Script",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Danfo",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Dangrek",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Darker Grotesque",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Darumadrop One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "David Libre",
-        "variants": [
-            "regular",
-            "500",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Dawning of a New Day",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Days One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Dekko",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Dela Gothic One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Delicious Handrawn",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Delius",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Delius Swash Caps",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Delius Unicase",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Della Respira",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Denk One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Devonshire",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Dhurjati",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Didact Gothic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Diphylleia",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Diplomata",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Diplomata SC",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Do Hyeon",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Dokdo",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Domine",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Donegal One",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Dongle",
-        "variants": [
-            "300",
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Doppio One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Dorsa",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Dosis",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "DotGothic16",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Dr Sugiyama",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Duru Sans",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "DynaPuff",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Dynalight",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "EB Garamond",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Eagle Lake",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "East Sea Dokdo",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Eater",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Economica",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Eczar",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Edu AU VIC WA NT Hand",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Edu NSW ACT Foundation",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Edu QLD Beginner",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Edu SA Beginner",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Edu TAS Beginner",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Edu VIC WA NT Beginner",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "El Messiri",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Electrolize",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Elsie",
-        "variants": [
-            "regular",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Elsie Swash Caps",
-        "variants": [
-            "regular",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Emblema One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Emilys Candy",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Encode Sans",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Encode Sans Condensed",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Encode Sans Expanded",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Encode Sans SC",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Encode Sans Semi Condensed",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Encode Sans Semi Expanded",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Engagement",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Englebert",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Enriqueta",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Ephesis",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Epilogue",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Erica One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Esteban",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Estonia",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Euphoria Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Ewert",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Exo",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Exo 2",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Expletus Sans",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Explora",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Fahkwang",
-        "variants": [
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Familjen Grotesk",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Fanwood Text",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Farro",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Farsan",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Fascinate",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Fascinate Inline",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Faster One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Fasthand",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Fauna One",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Faustina",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Federant",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Federo",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Felipa",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Fenix",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Festive",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Figtree",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Finger Paint",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Finlandica",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Fira Code",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Fira Mono",
-        "variants": [
-            "regular",
-            "500",
-            "700"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Fira Sans",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Fira Sans Condensed",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Fira Sans Extra Condensed",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Fjalla One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Fjord One",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Flamenco",
-        "variants": [
-            "300",
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Flavors",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Fleur De Leah",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Flow Block",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Flow Circular",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Flow Rounded",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Foldit",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Fondamento",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Fontdiner Swanky",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Forum",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Fragment Mono",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Francois One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Frank Ruhl Libre",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Fraunces",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Freckle Face",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Fredericka the Great",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Fredoka",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Freehand",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Freeman",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Fresca",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Frijole",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Fruktur",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Fugaz One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Fuggles",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Fustat",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Fuzzy Bubbles",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "GFS Didot",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "GFS Neohellenic",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Ga Maamli",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Gabarito",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Gabriela",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Gaegu",
-        "variants": [
-            "300",
-            "regular",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Gafata",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Gajraj One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Galada",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Galdeano",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Galindo",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Gamja Flower",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Gantari",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Gasoek One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Gayathri",
-        "variants": [
-            "100",
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Gelasio",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Gemunu Libre",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Genos",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Gentium Book Plus",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Gentium Plus",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Geo",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Geologica",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Georama",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Geostar",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Geostar Fill",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Germania One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Gideon Roman",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Gidugu",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Gilda Display",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Girassol",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Give You Glory",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Glass Antiqua",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Glegoo",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Gloock",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Gloria Hallelujah",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Glory",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Gluten",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Goblin One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Gochi Hand",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Goldman",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Golos Text",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Gorditas",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Gothic A1",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Gotu",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Goudy Bookletter 1911",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Gowun Batang",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Gowun Dodum",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Graduate",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Grand Hotel",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Grandiflora One",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Grandstander",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Grape Nuts",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Gravitas One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Great Vibes",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Grechen Fuemen",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Grenze",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Grenze Gotisch",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Grey Qo",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Griffy",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Gruppo",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Gudea",
-        "variants": [
-            "regular",
-            "italic",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Gugi",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Gulzar",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Gupter",
-        "variants": [
-            "regular",
-            "500",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Gurajada",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Gwendolyn",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Habibi",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Hachi Maru Pop",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Hahmlet",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Halant",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Hammersmith One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Hanalei",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Hanalei Fill",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Handjet",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Handlee",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Hanken Grotesk",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Hanuman",
-        "variants": [
-            "100",
-            "300",
-            "regular",
-            "700",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Happy Monkey",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Harmattan",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Headland One",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Hedvig Letters Sans",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Hedvig Letters Serif",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Heebo",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Henny Penny",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Hepta Slab",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Herr Von Muellerhoff",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Hi Melody",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Hina Mincho",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Hind",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Hind Guntur",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Hind Madurai",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Hind Siliguri",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Hind Vadodara",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Holtwood One SC",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Homemade Apple",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Homenaje",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Honk",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Hubballi",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Hurricane",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "IBM Plex Mono",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "IBM Plex Sans",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "IBM Plex Sans Arabic",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "IBM Plex Sans Condensed",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "IBM Plex Sans Devanagari",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "IBM Plex Sans Hebrew",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "IBM Plex Sans JP",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "IBM Plex Sans KR",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "IBM Plex Sans Thai",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "IBM Plex Sans Thai Looped",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "IBM Plex Serif",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "IM Fell DW Pica",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "IM Fell DW Pica SC",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "IM Fell Double Pica",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "IM Fell Double Pica SC",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "IM Fell English",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "IM Fell English SC",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "IM Fell French Canon",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "IM Fell French Canon SC",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "IM Fell Great Primer",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "IM Fell Great Primer SC",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Ibarra Real Nova",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Iceberg",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Iceland",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Imbue",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Imperial Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Imprima",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Inclusive Sans",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Inconsolata",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Inder",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Indie Flower",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Ingrid Darling",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Inika",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Inknut Antiqua",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Inria Sans",
-        "variants": [
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Inria Serif",
-        "variants": [
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Inspiration",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Instrument Sans",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Instrument Serif",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Inter",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Inter Tight",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Irish Grover",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Island Moments",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Istok Web",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Italiana",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Italianno",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Itim",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Jacquard 12",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jacquard 12 Charted",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jacquard 24",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jacquard 24 Charted",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jacquarda Bastarda 9",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jacquarda Bastarda 9 Charted",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jacques Francois",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Jacques Francois Shadow",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jaini",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jaini Purva",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jaldi",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Jaro",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Jersey 10",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jersey 10 Charted",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jersey 15",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jersey 15 Charted",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jersey 20",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jersey 20 Charted",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jersey 25",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jersey 25 Charted",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "JetBrains Mono",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Jim Nightshade",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Joan",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Jockey One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Jolly Lodger",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jomhuria",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jomolhari",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Josefin Sans",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Josefin Slab",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Jost",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Joti One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Jua",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Judson",
-        "variants": [
-            "regular",
-            "italic",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Julee",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Julius Sans One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Junge",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Jura",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Just Another Hand",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Just Me Again Down Here",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "K2D",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Kablammo",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Kadwa",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Kaisei Decol",
-        "variants": [
-            "regular",
-            "500",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Kaisei HarunoUmi",
-        "variants": [
-            "regular",
-            "500",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Kaisei Opti",
-        "variants": [
-            "regular",
-            "500",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Kaisei Tokumin",
-        "variants": [
-            "regular",
-            "500",
-            "700",
-            "800"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Kalam",
-        "variants": [
-            "300",
-            "regular",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Kalnia",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Kalnia Glaze",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Kameron",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Kanit",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Kantumruy Pro",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Karantina",
-        "variants": [
-            "300",
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Karla",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Karma",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Katibeh",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Kaushan Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Kavivanar",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Kavoon",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Kay Pho Du",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Kdam Thmor Pro",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Keania One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Kelly Slab",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Kenia",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Khand",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Khmer",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Khula",
-        "variants": [
-            "300",
-            "regular",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Kings",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Kirang Haerang",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Kite One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Kiwi Maru",
-        "variants": [
-            "300",
-            "regular",
-            "500"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Klee One",
-        "variants": [
-            "regular",
-            "600"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Knewave",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "KoHo",
-        "variants": [
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Kodchasan",
-        "variants": [
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Kode Mono",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Koh Santepheap",
-        "variants": [
-            "100",
-            "300",
-            "regular",
-            "700",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Kolker Brush",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Konkhmer Sleokchher",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Kosugi",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Kosugi Maru",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Kotta One",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Koulen",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Kranky",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Kreon",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Kristi",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Krona One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Krub",
-        "variants": [
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Kufam",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Kulim Park",
-        "variants": [
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Kumar One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Kumar One Outline",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Kumbh Sans",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Kurale",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "LXGW WenKai Mono TC",
-        "variants": [
-            "300",
-            "regular",
-            "700"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "LXGW WenKai TC",
-        "variants": [
-            "300",
-            "regular",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "La Belle Aurore",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Labrada",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Lacquer",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Laila",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Lakki Reddy",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Lalezar",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Lancelot",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Langar",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Lateef",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Lato",
-        "variants": [
-            "100",
-            "100italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "700",
-            "700italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Lavishly Yours",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "League Gothic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "League Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "League Spartan",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Leckerli One",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Ledger",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Lekton",
-        "variants": [
-            "regular",
-            "italic",
-            "700"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Lemon",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Lemonada",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Lexend",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Lexend Deca",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Lexend Exa",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Lexend Giga",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Lexend Mega",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Lexend Peta",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Lexend Tera",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Lexend Zetta",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Libre Barcode 128",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Libre Barcode 128 Text",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Libre Barcode 39",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Libre Barcode 39 Extended",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Libre Barcode 39 Extended Text",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Libre Barcode 39 Text",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Libre Barcode EAN13 Text",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Libre Baskerville",
-        "variants": [
-            "regular",
-            "italic",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Libre Bodoni",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Libre Caslon Display",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Libre Caslon Text",
-        "variants": [
-            "regular",
-            "italic",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Libre Franklin",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Licorice",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Life Savers",
-        "variants": [
-            "regular",
-            "700",
-            "800"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Lilita One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Lily Script One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Limelight",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Linden Hill",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Linefont",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Lisu Bosa",
-        "variants": [
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Literata",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Liu Jian Mao Cao",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Livvic",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Lobster",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Lobster Two",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Londrina Outline",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Londrina Shadow",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Londrina Sketch",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Londrina Solid",
-        "variants": [
-            "100",
-            "300",
-            "regular",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Long Cang",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Lora",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Love Light",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Love Ya Like A Sister",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Loved by the King",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Lovers Quarrel",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Luckiest Guy",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Lugrasimo",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Lumanosimo",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Lunasima",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Lusitana",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Lustria",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Luxurious Roman",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Luxurious Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "M PLUS 1",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "M PLUS 1 Code",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "M PLUS 1p",
-        "variants": [
-            "100",
-            "300",
-            "regular",
-            "500",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "M PLUS 2",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "M PLUS Code Latin",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "M PLUS Rounded 1c",
-        "variants": [
-            "100",
-            "300",
-            "regular",
-            "500",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Ma Shan Zheng",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Macondo",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Macondo Swash Caps",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Mada",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Madimi One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Magra",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Maiden Orange",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Maitree",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Major Mono Display",
-        "variants": [
-            "regular"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Mako",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Mali",
-        "variants": [
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Mallanna",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Maname",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Mandali",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Manjari",
-        "variants": [
-            "100",
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Manrope",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Mansalva",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Manuale",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Marcellus",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Marcellus SC",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Marck Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Margarine",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Marhey",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Markazi Text",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Marko One",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Marmelad",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Martel",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Martel Sans",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Martian Mono",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Marvel",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Mate",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Mate SC",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Matemasie",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Material Icons",
-        "variants": [
-            "regular"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Material Icons Outlined",
-        "variants": [
-            "regular"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Material Icons Round",
-        "variants": [
-            "regular"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Material Icons Sharp",
-        "variants": [
-            "regular"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Material Icons Two Tone",
-        "variants": [
-            "regular"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Material Symbols Outlined",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Material Symbols Rounded",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Material Symbols Sharp",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Maven Pro",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "McLaren",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Mea Culpa",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Meddon",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "MedievalSharp",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Medula One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Meera Inimai",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Megrim",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Meie Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Meow Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Merienda",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Merriweather",
-        "variants": [
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "700",
-            "700italic",
-            "900",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Merriweather Sans",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Metal",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Metal Mania",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Metamorphous",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Metrophobic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Michroma",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Micro 5",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Micro 5 Charted",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Milonga",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Miltonian",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Miltonian Tattoo",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Mina",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Mingzat",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Miniver",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Miriam Libre",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Mirza",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Miss Fajardose",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Mitr",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Mochiy Pop One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Mochiy Pop P One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Modak",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Modern Antiqua",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Moderustic",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Mogra",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Mohave",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Moirai One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Molengo",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Molle",
-        "variants": [
-            "italic"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Monda",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Monofett",
-        "variants": [
-            "regular"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Monomaniac One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Monoton",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Monsieur La Doulaise",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Montaga",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Montagu Slab",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "MonteCarlo",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Montez",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Montserrat",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Montserrat Alternates",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Montserrat Subrayada",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Moo Lah Lah",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Mooli",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Moon Dance",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Moul",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Moulpali",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Mountains of Christmas",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Mouse Memoirs",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Mr Bedfort",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Mr Dafoe",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Mr De Haviland",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Mrs Saint Delafield",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Mrs Sheppards",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Ms Madi",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Mukta",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Mukta Mahee",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Mukta Malar",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Mukta Vaani",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Mulish",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Murecho",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "MuseoModerno",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "My Soul",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Mynerve",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Mystery Quest",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "NTR",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Nabla",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Namdhinggo",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Nanum Brush Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Nanum Gothic",
-        "variants": [
-            "regular",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Nanum Gothic Coding",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Nanum Myeongjo",
-        "variants": [
-            "regular",
-            "700",
-            "800"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Nanum Pen Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Narnoor",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Neonderthaw",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Nerko One",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Neucha",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Neuton",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "italic",
-            "700",
-            "800"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "New Amsterdam",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "New Rocker",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "New Tegomin",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "News Cycle",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Newsreader",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Niconne",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Niramit",
-        "variants": [
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Nixie One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Nobile",
-        "variants": [
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Nokora",
-        "variants": [
-            "100",
-            "300",
-            "regular",
-            "700",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Norican",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Nosifer",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Notable",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Nothing You Could Do",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Noticia Text",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Color Emoji",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Emoji",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Kufi Arabic",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Music",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Naskh Arabic",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Nastaliq Urdu",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Rashi Hebrew",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Sans",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Adlam",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Adlam Unjoined",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Anatolian Hieroglyphs",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Arabic",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Armenian",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Avestan",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Balinese",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Bamum",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Bassa Vah",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Batak",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Bengali",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Bhaiksuki",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Brahmi",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Buginese",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Buhid",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Canadian Aboriginal",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Carian",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Caucasian Albanian",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Chakma",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Cham",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Cherokee",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Chorasmian",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Coptic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Cuneiform",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Cypriot",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Cypro Minoan",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Deseret",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Devanagari",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Display",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Duployan",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Egyptian Hieroglyphs",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Elbasan",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Elymaic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Ethiopic",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Georgian",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Glagolitic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Gothic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Grantha",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Gujarati",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Gunjala Gondi",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Gurmukhi",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans HK",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Hanifi Rohingya",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Hanunoo",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Hatran",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Hebrew",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Imperial Aramaic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Indic Siyaq Numbers",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Inscriptional Pahlavi",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Inscriptional Parthian",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans JP",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Javanese",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans KR",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Kaithi",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Kannada",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Kawi",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Kayah Li",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Kharoshthi",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Khmer",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Khojki",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Khudawadi",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Lao",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Lao Looped",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Lepcha",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Limbu",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Linear A",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Linear B",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Lisu",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Lycian",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Lydian",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Mahajani",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Malayalam",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Mandaic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Manichaean",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Marchen",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Masaram Gondi",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Math",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Mayan Numerals",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Medefaidrin",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Meetei Mayek",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Mende Kikakui",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Meroitic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Miao",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Modi",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Mongolian",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Mono",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Mro",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Multani",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Myanmar",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans NKo",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans NKo Unjoined",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Nabataean",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Nag Mundari",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Nandinagari",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans New Tai Lue",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Newa",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Nushu",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Ogham",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Ol Chiki",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Old Hungarian",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Old Italic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Old North Arabian",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Old Permic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Old Persian",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Old Sogdian",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Old South Arabian",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Old Turkic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Oriya",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Osage",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Osmanya",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Pahawh Hmong",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Palmyrene",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Pau Cin Hau",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Phags Pa",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Phoenician",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Psalter Pahlavi",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Rejang",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Runic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans SC",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Samaritan",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Saurashtra",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Sharada",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Shavian",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Siddham",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans SignWriting",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Sinhala",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Sogdian",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Sora Sompeng",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Soyombo",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Sundanese",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Syloti Nagri",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Symbols",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Symbols 2",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Syriac",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Syriac Eastern",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans TC",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Tagalog",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Tagbanwa",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Tai Le",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Tai Tham",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Tai Viet",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Takri",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Tamil",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Tamil Supplement",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Tangsa",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Telugu",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Thaana",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Thai",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Thai Looped",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Tifinagh",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Tirhuta",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Ugaritic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Vai",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Vithkuqi",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Wancho",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Warang Citi",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Yi",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Sans Zanabazar Square",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Serif",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Ahom",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Armenian",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Balinese",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Bengali",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Devanagari",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Display",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Dogra",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Ethiopic",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Georgian",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Grantha",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Gujarati",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Gurmukhi",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif HK",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Hebrew",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif JP",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif KR",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Kannada",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Khitan Small Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Khmer",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Khojki",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Lao",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Makasar",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Malayalam",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Myanmar",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif NP Hmong",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Old Uyghur",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Oriya",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Ottoman Siyaq",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif SC",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Sinhala",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif TC",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Tamil",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Tangut",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Telugu",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Thai",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Tibetan",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Toto",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Vithkuqi",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Serif Yezidi",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Noto Traditional Nushu",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Noto Znamenny Musical Notation",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Nova Cut",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Nova Flat",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Nova Mono",
-        "variants": [
-            "regular"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Nova Oval",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Nova Round",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Nova Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Nova Slim",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Nova Square",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Numans",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Nunito",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Nunito Sans",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Nuosu SIL",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Odibee Sans",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Odor Mean Chey",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Offside",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Oi",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Ojuju",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Old Standard TT",
-        "variants": [
-            "regular",
-            "italic",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Oldenburg",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Ole",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Oleo Script",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Oleo Script Swash Caps",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Onest",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Oooh Baby",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Open Sans",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Oranienbaum",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Orbit",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Orbitron",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Oregano",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Orelega One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Orienta",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Original Surfer",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Oswald",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Outfit",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Over the Rainbow",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Overlock",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic",
-            "900",
-            "900italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Overlock SC",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Overpass",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Overpass Mono",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Ovo",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Oxanium",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Oxygen",
-        "variants": [
-            "300",
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Oxygen Mono",
-        "variants": [
-            "regular"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "PT Mono",
-        "variants": [
-            "regular"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "PT Sans",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "PT Sans Caption",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "PT Sans Narrow",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "PT Serif",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "PT Serif Caption",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Pacifico",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Padauk",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Padyakke Expanded One",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Palanquin",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Palanquin Dark",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Palette Mosaic",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Pangolin",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Paprika",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Parisienne",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Passero One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Passion One",
-        "variants": [
-            "regular",
-            "700",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Passions Conflict",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Pathway Extreme",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Pathway Gothic One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Patrick Hand",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Patrick Hand SC",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Pattaya",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Patua One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Pavanam",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Paytone One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Peddana",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Peralta",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Permanent Marker",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Petemoss",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Petit Formal Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Petrona",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Philosopher",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Phudu",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Piazzolla",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Piedra",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Pinyon Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Pirata One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Pixelify Sans",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Plaster",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Platypi",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Play",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Playball",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Playfair",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Playfair Display",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Playfair Display SC",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic",
-            "900",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Playpen Sans",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite AR",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite AT",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite AU NSW",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite AU QLD",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite AU SA",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite AU TAS",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite AU VIC",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite BE VLG",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite BE WAL",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite BR",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite CA",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite CL",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite CO",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite CU",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite CZ",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite DE Grund",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite DE LA",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite DE SAS",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite DE VA",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite DK Loopet",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite DK Uloopet",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite ES",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite ES Deco",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite FR Moderne",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite FR Trad",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite GB J",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite GB S",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite HR",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite HR Lijeva",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite HU",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite ID",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite IE",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite IN",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite IS",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite IT Moderna",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite IT Trad",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite MX",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite NG Modern",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite NL",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite NO",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite NZ",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite PE",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite PL",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite PT",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite RO",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite SK",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite TZ",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite US Modern",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite US Trad",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite VN",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Playwrite ZA",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Plus Jakarta Sans",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Podkova",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Poetsen One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Poiret One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Poller One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Poltawski Nowy",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Poly",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Pompiere",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Pontano Sans",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Poor Story",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Poppins",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Port Lligat Sans",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Port Lligat Slab",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Potta One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Pragati Narrow",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Praise",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Prata",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Preahvihear",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Press Start 2P",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Pridi",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Princess Sofia",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Prociono",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Prompt",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Prosto One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Protest Guerrilla",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Protest Revolution",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Protest Riot",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Protest Strike",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Proza Libre",
-        "variants": [
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Public Sans",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Puppies Play",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Puritan",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Purple Purse",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Qahiri",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Quando",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Quantico",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Quattrocento",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Quattrocento Sans",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Questrial",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Quicksand",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Quintessential",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Qwigley",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Qwitcher Grypen",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "REM",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Racing Sans One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Radio Canada",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Radio Canada Big",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Radley",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Rajdhani",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Rakkas",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Raleway",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Raleway Dots",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Ramabhadra",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Ramaraja",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Rambla",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Rammetto One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rampart One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Ranchers",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rancho",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Ranga",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rasa",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Rationale",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Ravi Prakash",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Readex Pro",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Recursive",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Red Hat Display",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Red Hat Mono",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Red Hat Text",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Red Rose",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Redacted",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Redacted Script",
-        "variants": [
-            "300",
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Reddit Mono",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Reddit Sans",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Reddit Sans Condensed",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Redressed",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Reem Kufi",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Reem Kufi Fun",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Reem Kufi Ink",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Reenie Beanie",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Reggae One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rethink Sans",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Revalia",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rhodium Libre",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Ribeye",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Ribeye Marrow",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Righteous",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Risque",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Road Rage",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Roboto",
-        "variants": [
-            "100",
-            "100italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "700",
-            "700italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Roboto Condensed",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Roboto Flex",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Roboto Mono",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Roboto Serif",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Roboto Slab",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Rochester",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Rock 3D",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rock Salt",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "RocknRoll One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Rokkitt",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Romanesco",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Ropa Sans",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Rosario",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Rosarivo",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Rouge Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Rowdies",
-        "variants": [
-            "300",
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rozha One",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Rubik",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Rubik 80s Fade",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Beastly",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Broken Fax",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Bubbles",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Burned",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Dirt",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Distressed",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Doodle Shadow",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Doodle Triangles",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Gemstones",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Glitch",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Glitch Pop",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Iso",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Lines",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Maps",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Marker Hatch",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Maze",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Microbe",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Mono One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Rubik Moonrocks",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Pixels",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Puddles",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Scribble",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Spray Paint",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Storm",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Vinyl",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Rubik Wet Paint",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Ruda",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Rufina",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Ruge Boogie",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Ruluko",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Rum Raisin",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Ruslan Display",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Russo One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Ruthie",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Ruwudu",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Rye",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "STIX Two Text",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "SUSE",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sacramento",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Sahitya",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Sail",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Saira",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Saira Condensed",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Saira Extra Condensed",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Saira Semi Condensed",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Saira Stencil One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Salsa",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Sanchez",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Sancreek",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Sankofa Display",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sansita",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sansita Swashed",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Sarabun",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sarala",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sarina",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Sarpanch",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sassy Frass",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Satisfy",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Sawarabi Gothic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sawarabi Mincho",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Scada",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Scheherazade New",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Schibsted Grotesk",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Schoolbell",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Scope One",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Seaweed Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Secular One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sedan",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Sedan SC",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Sedgwick Ave",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Sedgwick Ave Display",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Sen",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Send Flowers",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Sevillana",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Seymour One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Shadows Into Light",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Shadows Into Light Two",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Shalimar",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Shantell Sans",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Shanti",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Share",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Share Tech",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Share Tech Mono",
-        "variants": [
-            "regular"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Shippori Antique",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Shippori Antique B1",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Shippori Mincho",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Shippori Mincho B1",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Shizuru",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Shojumaru",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Short Stack",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Shrikhand",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Siemreap",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sigmar",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Sigmar One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Signika",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Signika Negative",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Silkscreen",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Simonetta",
-        "variants": [
-            "regular",
-            "italic",
-            "900",
-            "900italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Single Day",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Sintony",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sirin Stencil",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Six Caps",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sixtyfour",
-        "variants": [
-            "regular"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Skranji",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Slabo 13px",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Slabo 27px",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Slackey",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Slackside One",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Smokum",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Smooch",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Smooch Sans",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Smythe",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Sniglet",
-        "variants": [
-            "regular",
-            "800"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Snippet",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Snowburst One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Sofadi One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Sofia",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Sofia Sans",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sofia Sans Condensed",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sofia Sans Extra Condensed",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sofia Sans Semi Condensed",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Solitreo",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Solway",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "700",
-            "800"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Sometype Mono",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Song Myung",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Sono",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sonsie One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Sora",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sorts Mill Goudy",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Source Code Pro",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Source Sans 3",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Source Serif 4",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Space Grotesk",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Space Mono",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Special Elite",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Spectral",
-        "variants": [
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Spectral SC",
-        "variants": [
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Spicy Rice",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Spinnaker",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Spirax",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Splash",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Spline Sans",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Spline Sans Mono",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Squada One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Square Peg",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Sree Krushnadevaraya",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Sriracha",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Srisakdi",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Staatliches",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Stalemate",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Stalinist One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Stardos Stencil",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Stick",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Stick No Bills",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Stint Ultra Condensed",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Stint Ultra Expanded",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Stoke",
-        "variants": [
-            "300",
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Strait",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Style Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Stylish",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sue Ellen Francisco",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Suez One",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Sulphur Point",
-        "variants": [
-            "300",
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sumana",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Sunflower",
-        "variants": [
-            "300",
-            "500",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Sunshiney",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Supermercado One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Sura",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Suranna",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Suravaram",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Suwannaphum",
-        "variants": [
-            "100",
-            "300",
-            "regular",
-            "700",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Swanky and Moo Moo",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Syncopate",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Syne",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Syne Mono",
-        "variants": [
-            "regular"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Syne Tactile",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Tac One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Tai Heritage Pro",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Tajawal",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Tangerine",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Tapestry",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Taprom",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Tauri",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Taviraj",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Teachers",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Teko",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Tektur",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Telex",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Tenali Ramakrishna",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Tenor Sans",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Text Me One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Texturina",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Thasadith",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "The Girl Next Door",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "The Nautigal",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Tienne",
-        "variants": [
-            "regular",
-            "700",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Tillana",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Tilt Neon",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Tilt Prism",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Tilt Warp",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Timmana",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Tinos",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Tiny5",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Tiro Bangla",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Tiro Devanagari Hindi",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Tiro Devanagari Marathi",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Tiro Devanagari Sanskrit",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Tiro Gurmukhi",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Tiro Kannada",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Tiro Tamil",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Tiro Telugu",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Titan One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Titillium Web",
-        "variants": [
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Tomorrow",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Tourney",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Trade Winds",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Train One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Trirong",
-        "variants": [
-            "100",
-            "100italic",
-            "200",
-            "200italic",
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic",
-            "900",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Trispace",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Trocchi",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Trochut",
-        "variants": [
-            "regular",
-            "italic",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Truculenta",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Trykker",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Tsukimi Rounded",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Tulpen One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Turret Road",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "700",
-            "800"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Twinkle Star",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Ubuntu",
-        "variants": [
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "700",
-            "700italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Ubuntu Condensed",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Ubuntu Mono",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Ubuntu Sans",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Ubuntu Sans Mono",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Uchen",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Ultra",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Unbounded",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Uncial Antiqua",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Underdog",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Unica One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "UnifrakturCook",
-        "variants": [
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "UnifrakturMaguntia",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Unkempt",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Unlock",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Unna",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Updock",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Urbanist",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "VT323",
-        "variants": [
-            "regular"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Vampiro One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Varela",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Varela Round",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Varta",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Vast Shadow",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Vazirmatn",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Vesper Libre",
-        "variants": [
-            "regular",
-            "500",
-            "700",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Viaoda Libre",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Vibes",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Vibur",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Victor Mono",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Vidaloka",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Viga",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Vina Sans",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Voces",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Volkhov",
-        "variants": [
-            "regular",
-            "italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Vollkorn",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Vollkorn SC",
-        "variants": [
-            "regular",
-            "600",
-            "700",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Voltaire",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Vujahday Script",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Waiting for the Sunrise",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Wallpoet",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Walter Turncoat",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Warnes",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Water Brush",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Waterfall",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Wavefont",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Wellfleet",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Wendy One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Whisper",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "WindSong",
-        "variants": [
-            "regular",
-            "500"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Wire One",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Wittgenstein",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Wix Madefor Display",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Wix Madefor Text",
-        "variants": [
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic",
-            "800",
-            "800italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Work Sans",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Workbench",
-        "variants": [
-            "regular"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Xanh Mono",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "monospace"
-    },
-    {
-        "family": "Yaldevi",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Yanone Kaffeesatz",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Yantramanav",
-        "variants": [
-            "100",
-            "300",
-            "regular",
-            "500",
-            "700",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Yarndings 12",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Yarndings 12 Charted",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Yarndings 20",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Yarndings 20 Charted",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Yatra One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Yellowtail",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Yeon Sung",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Yeseva One",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Yesteryear",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Yomogi",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Young Serif",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Yrsa",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Ysabeau",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Ysabeau Infant",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Ysabeau Office",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900",
-            "100italic",
-            "200italic",
-            "300italic",
-            "italic",
-            "500italic",
-            "600italic",
-            "700italic",
-            "800italic",
-            "900italic"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Ysabeau SC",
-        "variants": [
-            "100",
-            "200",
-            "300",
-            "regular",
-            "500",
-            "600",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Yuji Boku",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Yuji Hentaigana Akari",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Yuji Hentaigana Akebono",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Yuji Mai",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Yuji Syuku",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Yusei Magic",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "ZCOOL KuaiLe",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "ZCOOL QingKe HuangYou",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "ZCOOL XiaoWei",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Zain",
-        "variants": [
-            "200",
-            "300",
-            "regular",
-            "700",
-            "800",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Zen Antique",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Zen Antique Soft",
-        "variants": [
-            "regular"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Zen Dots",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Zen Kaku Gothic Antique",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "700",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Zen Kaku Gothic New",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "700",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Zen Kurenaido",
-        "variants": [
-            "regular"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Zen Loop",
-        "variants": [
-            "regular",
-            "italic"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Zen Maru Gothic",
-        "variants": [
-            "300",
-            "regular",
-            "500",
-            "700",
-            "900"
-        ],
-        "category": "sans-serif"
-    },
-    {
-        "family": "Zen Old Mincho",
-        "variants": [
-            "regular",
-            "500",
-            "600",
-            "700",
-            "900"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Zen Tokyo Zoo",
-        "variants": [
-            "regular"
-        ],
-        "category": "display"
-    },
-    {
-        "family": "Zeyada",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Zhi Mang Xing",
-        "variants": [
-            "regular"
-        ],
-        "category": "handwriting"
-    },
-    {
-        "family": "Zilla Slab",
-        "variants": [
-            "300",
-            "300italic",
-            "regular",
-            "italic",
-            "500",
-            "500italic",
-            "600",
-            "600italic",
-            "700",
-            "700italic"
-        ],
-        "category": "serif"
-    },
-    {
-        "family": "Zilla Slab Highlight",
-        "variants": [
-            "regular",
-            "700"
-        ],
-        "category": "serif"
+        family: "ABeeZee",
+        category: "sans-serif"
+    },
+    {
+        family: "Abel",
+        category: "sans-serif"
+    },
+    {
+        family: "Abhaya Libre",
+        category: "serif"
+    },
+    {
+        family: "Aboreto",
+        category: "cursive"
+    },
+    {
+        family: "Abril Fatface",
+        category: "cursive"
+    },
+    {
+        family: "Abyssinica SIL",
+        category: "serif"
+    },
+    {
+        family: "Aclonica",
+        category: "sans-serif"
+    },
+    {
+        family: "Acme",
+        category: "sans-serif"
+    },
+    {
+        family: "Actor",
+        category: "sans-serif"
+    },
+    {
+        family: "Adamina",
+        category: "serif"
+    },
+    {
+        family: "Advent Pro",
+        category: "sans-serif"
+    },
+    {
+        family: "Agdasima",
+        category: "sans-serif"
+    },
+    {
+        family: "Aguafina Script",
+        category: "cursive"
+    },
+    {
+        family: "Akatab",
+        category: "sans-serif"
+    },
+    {
+        family: "Akaya Kanadaka",
+        category: "cursive"
+    },
+    {
+        family: "Akaya Telivigala",
+        category: "cursive"
+    },
+    {
+        family: "Akronim",
+        category: "cursive"
+    },
+    {
+        family: "Akshar",
+        category: "sans-serif"
+    },
+    {
+        family: "Aladin",
+        category: "cursive"
+    },
+    {
+        family: "Alata",
+        category: "sans-serif"
+    },
+    {
+        family: "Alatsi",
+        category: "sans-serif"
+    },
+    {
+        family: "Albert Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Aldrich",
+        category: "sans-serif"
+    },
+    {
+        family: "Alef",
+        category: "sans-serif"
+    },
+    {
+        family: "Alegreya",
+        category: "serif"
+    },
+    {
+        family: "Alegreya SC",
+        category: "serif"
+    },
+    {
+        family: "Alegreya Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Alegreya Sans SC",
+        category: "sans-serif"
+    },
+    {
+        family: "Aleo",
+        category: "serif"
+    },
+    {
+        family: "Alex Brush",
+        category: "cursive"
+    },
+    {
+        family: "Alexandria",
+        category: "sans-serif"
+    },
+    {
+        family: "Alfa Slab One",
+        category: "cursive"
+    },
+    {
+        family: "Alice",
+        category: "serif"
+    },
+    {
+        family: "Alike",
+        category: "serif"
+    },
+    {
+        family: "Alike Angular",
+        category: "serif"
+    },
+    {
+        family: "Alkalami",
+        category: "serif"
+    },
+    {
+        family: "Alkatra",
+        category: "cursive"
+    },
+    {
+        family: "Allan",
+        category: "cursive"
+    },
+    {
+        family: "Allerta",
+        category: "sans-serif"
+    },
+    {
+        family: "Allerta Stencil",
+        category: "sans-serif"
+    },
+    {
+        family: "Allison",
+        category: "cursive"
+    },
+    {
+        family: "Allura",
+        category: "cursive"
+    },
+    {
+        family: "Almarai",
+        category: "sans-serif"
+    },
+    {
+        family: "Almendra",
+        category: "serif"
+    },
+    {
+        family: "Almendra cursive",
+        category: "cursive"
+    },
+    {
+        family: "Almendra SC",
+        category: "serif"
+    },
+    {
+        family: "Alumni Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Alumni Sans Collegiate One",
+        category: "sans-serif"
+    },
+    {
+        family: "Alumni Sans Inline One",
+        category: "cursive"
+    },
+    {
+        family: "Alumni Sans Pinstripe",
+        category: "sans-serif"
+    },
+    {
+        family: "Amarante",
+        category: "cursive"
+    },
+    {
+        family: "Amaranth",
+        category: "sans-serif"
+    },
+    {
+        family: "Amatic SC",
+        category: "cursive"
+    },
+    {
+        family: "Amethysta",
+        category: "serif"
+    },
+    {
+        family: "Amiko",
+        category: "sans-serif"
+    },
+    {
+        family: "Amiri",
+        category: "serif"
+    },
+    {
+        family: "Amiri Quran",
+        category: "serif"
+    },
+    {
+        family: "Amita",
+        category: "cursive"
+    },
+    {
+        family: "Anaheim",
+        category: "sans-serif"
+    },
+    {
+        family: "Andada Pro",
+        category: "serif"
+    },
+    {
+        family: "Andika",
+        category: "sans-serif"
+    },
+    {
+        family: "Anek Bangla",
+        category: "sans-serif"
+    },
+    {
+        family: "Anek Devanagari",
+        category: "sans-serif"
+    },
+    {
+        family: "Anek Gujarati",
+        category: "sans-serif"
+    },
+    {
+        family: "Anek Gurmukhi",
+        category: "sans-serif"
+    },
+    {
+        family: "Anek Kannada",
+        category: "sans-serif"
+    },
+    {
+        family: "Anek Latin",
+        category: "sans-serif"
+    },
+    {
+        family: "Anek Malayalam",
+        category: "sans-serif"
+    },
+    {
+        family: "Anek Odia",
+        category: "sans-serif"
+    },
+    {
+        family: "Anek Tamil",
+        category: "sans-serif"
+    },
+    {
+        family: "Anek Telugu",
+        category: "sans-serif"
+    },
+    {
+        family: "Angkor",
+        category: "cursive"
+    },
+    {
+        family: "Annie Use Your Telescope",
+        category: "cursive"
+    },
+    {
+        family: "Anonymous Pro",
+        category: "monospace"
+    },
+    {
+        family: "Antic",
+        category: "sans-serif"
+    },
+    {
+        family: "Antic Didone",
+        category: "serif"
+    },
+    {
+        family: "Antic Slab",
+        category: "serif"
+    },
+    {
+        family: "Anton",
+        category: "sans-serif"
+    },
+    {
+        family: "Antonio",
+        category: "sans-serif"
+    },
+    {
+        family: "Anuphan",
+        category: "sans-serif"
+    },
+    {
+        family: "Anybody",
+        category: "cursive"
+    },
+    {
+        family: "Aoboshi One",
+        category: "serif"
+    },
+    {
+        family: "Arapey",
+        category: "serif"
+    },
+    {
+        family: "Arbutus",
+        category: "cursive"
+    },
+    {
+        family: "Arbutus Slab",
+        category: "serif"
+    },
+    {
+        family: "Architects Daughter",
+        category: "cursive"
+    },
+    {
+        family: "Archivo",
+        category: "sans-serif"
+    },
+    {
+        family: "Archivo Black",
+        category: "sans-serif"
+    },
+    {
+        family: "Archivo Narrow",
+        category: "sans-serif"
+    },
+    {
+        family: "Are You Serious",
+        category: "cursive"
+    },
+    {
+        family: "Aref Ruqaa",
+        category: "serif"
+    },
+    {
+        family: "Aref Ruqaa Ink",
+        category: "serif"
+    },
+    {
+        family: "Arima",
+        category: "cursive"
+    },
+    {
+        family: "Arimo",
+        category: "sans-serif"
+    },
+    {
+        family: "Arizonia",
+        category: "cursive"
+    },
+    {
+        family: "Armata",
+        category: "sans-serif"
+    },
+    {
+        family: "Arsenal",
+        category: "sans-serif"
+    },
+    {
+        family: "Artifika",
+        category: "serif"
+    },
+    {
+        family: "Arvo",
+        category: "serif"
+    },
+    {
+        family: "Arya",
+        category: "sans-serif"
+    },
+    {
+        family: "Asap",
+        category: "sans-serif"
+    },
+    {
+        family: "Asap Condensed",
+        category: "sans-serif"
+    },
+    {
+        family: "Asar",
+        category: "serif"
+    },
+    {
+        family: "Asset",
+        category: "cursive"
+    },
+    {
+        family: "Assistant",
+        category: "sans-serif"
+    },
+    {
+        family: "Astloch",
+        category: "cursive"
+    },
+    {
+        family: "Asul",
+        category: "sans-serif"
+    },
+    {
+        family: "Athiti",
+        category: "sans-serif"
+    },
+    {
+        family: "Atkinson Hyperlegible",
+        category: "sans-serif"
+    },
+    {
+        family: "Atma",
+        category: "cursive"
+    },
+    {
+        family: "Atomic Age",
+        category: "cursive"
+    },
+    {
+        family: "Aubrey",
+        category: "cursive"
+    },
+    {
+        family: "Audiowide",
+        category: "cursive"
+    },
+    {
+        family: "Autour One",
+        category: "cursive"
+    },
+    {
+        family: "Average",
+        category: "serif"
+    },
+    {
+        family: "Average Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Averia Gruesa Libre",
+        category: "cursive"
+    },
+    {
+        family: "Averia Libre",
+        category: "cursive"
+    },
+    {
+        family: "Averia Sans Libre",
+        category: "cursive"
+    },
+    {
+        family: "Averia Serif Libre",
+        category: "cursive"
+    },
+    {
+        family: "Azeret Mono",
+        category: "monospace"
+    },
+    {
+        family: "B612",
+        category: "sans-serif"
+    },
+    {
+        family: "B612 Mono",
+        category: "monospace"
+    },
+    {
+        family: "BIZ UDGothic",
+        category: "sans-serif"
+    },
+    {
+        family: "BIZ UDMincho",
+        category: "serif"
+    },
+    {
+        family: "BIZ UDPGothic",
+        category: "sans-serif"
+    },
+    {
+        family: "BIZ UDPMincho",
+        category: "serif"
+    },
+    {
+        family: "Babylonica",
+        category: "cursive"
+    },
+    {
+        family: "Bacasime Antique",
+        category: "serif"
+    },
+    {
+        family: "Bad Script",
+        category: "cursive"
+    },
+    {
+        family: "Bagel Fat One",
+        category: "cursive"
+    },
+    {
+        family: "Bahiana",
+        category: "cursive"
+    },
+    {
+        family: "Bahianita",
+        category: "cursive"
+    },
+    {
+        family: "Bai Jamjuree",
+        category: "sans-serif"
+    },
+    {
+        family: "Bakbak One",
+        category: "cursive"
+    },
+    {
+        family: "Ballet",
+        category: "cursive"
+    },
+    {
+        family: "Baloo 2",
+        category: "cursive"
+    },
+    {
+        family: "Baloo Bhai 2",
+        category: "cursive"
+    },
+    {
+        family: "Baloo Bhaijaan 2",
+        category: "cursive"
+    },
+    {
+        family: "Baloo Bhaina 2",
+        category: "cursive"
+    },
+    {
+        family: "Baloo Chettan 2",
+        category: "cursive"
+    },
+    {
+        family: "Baloo Da 2",
+        category: "cursive"
+    },
+    {
+        family: "Baloo Paaji 2",
+        category: "cursive"
+    },
+    {
+        family: "Baloo Tamma 2",
+        category: "cursive"
+    },
+    {
+        family: "Baloo Tammudu 2",
+        category: "cursive"
+    },
+    {
+        family: "Baloo Thambi 2",
+        category: "cursive"
+    },
+    {
+        family: "Balsamiq Sans",
+        category: "cursive"
+    },
+    {
+        family: "Balthazar",
+        category: "serif"
+    },
+    {
+        family: "Bangers",
+        category: "cursive"
+    },
+    {
+        family: "Barlow",
+        category: "sans-serif"
+    },
+    {
+        family: "Barlow Condensed",
+        category: "sans-serif"
+    },
+    {
+        family: "Barlow Semi Condensed",
+        category: "sans-serif"
+    },
+    {
+        family: "Barriecito",
+        category: "cursive"
+    },
+    {
+        family: "Barrio",
+        category: "cursive"
+    },
+    {
+        family: "Basic",
+        category: "sans-serif"
+    },
+    {
+        family: "Baskervville",
+        category: "serif"
+    },
+    {
+        family: "Battambang",
+        category: "cursive"
+    },
+    {
+        family: "Baumans",
+        category: "cursive"
+    },
+    {
+        family: "Bayon",
+        category: "sans-serif"
+    },
+    {
+        family: "Be Vietnam Pro",
+        category: "sans-serif"
+    },
+    {
+        family: "Beau Rivage",
+        category: "cursive"
+    },
+    {
+        family: "Bebas Neue",
+        category: "sans-serif"
+    },
+    {
+        family: "Belanosima",
+        category: "sans-serif"
+    },
+    {
+        family: "Belgrano",
+        category: "serif"
+    },
+    {
+        family: "Bellefair",
+        category: "serif"
+    },
+    {
+        family: "Belleza",
+        category: "sans-serif"
+    },
+    {
+        family: "Bellota",
+        category: "cursive"
+    },
+    {
+        family: "Bellota Text",
+        category: "cursive"
+    },
+    {
+        family: "BenchNine",
+        category: "sans-serif"
+    },
+    {
+        family: "Benne",
+        category: "serif"
+    },
+    {
+        family: "Bentham",
+        category: "serif"
+    },
+    {
+        family: "Berkshire Swash",
+        category: "cursive"
+    },
+    {
+        family: "Besley",
+        category: "serif"
+    },
+    {
+        family: "Beth Ellen",
+        category: "cursive"
+    },
+    {
+        family: "Bevan",
+        category: "cursive"
+    },
+    {
+        family: "BhuTuka Expanded One",
+        category: "cursive"
+    },
+    {
+        family: "Big Shoulders cursive",
+        category: "cursive"
+    },
+    {
+        family: "Big Shoulders Inline cursive",
+        category: "cursive"
+    },
+    {
+        family: "Big Shoulders Inline Text",
+        category: "cursive"
+    },
+    {
+        family: "Big Shoulders Stencil cursive",
+        category: "cursive"
+    },
+    {
+        family: "Big Shoulders Stencil Text",
+        category: "cursive"
+    },
+    {
+        family: "Big Shoulders Text",
+        category: "cursive"
+    },
+    {
+        family: "Bigelow Rules",
+        category: "cursive"
+    },
+    {
+        family: "Bigshot One",
+        category: "cursive"
+    },
+    {
+        family: "Bilbo",
+        category: "cursive"
+    },
+    {
+        family: "Bilbo Swash Caps",
+        category: "cursive"
+    },
+    {
+        family: "BioRhyme",
+        category: "serif"
+    },
+    {
+        family: "BioRhyme Expanded",
+        category: "serif"
+    },
+    {
+        family: "Birthstone",
+        category: "cursive"
+    },
+    {
+        family: "Birthstone Bounce",
+        category: "cursive"
+    },
+    {
+        family: "Biryani",
+        category: "sans-serif"
+    },
+    {
+        family: "Bitter",
+        category: "serif"
+    },
+    {
+        family: "Black And White Picture",
+        category: "sans-serif"
+    },
+    {
+        family: "Black Han Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Black Ops One",
+        category: "cursive"
+    },
+    {
+        family: "Blaka",
+        category: "cursive"
+    },
+    {
+        family: "Blaka Hollow",
+        category: "cursive"
+    },
+    {
+        family: "Blaka Ink",
+        category: "cursive"
+    },
+    {
+        family: "Blinker",
+        category: "sans-serif"
+    },
+    {
+        family: "Bodoni Moda",
+        category: "serif"
+    },
+    {
+        family: "Bokor",
+        category: "cursive"
+    },
+    {
+        family: "Bona Nova",
+        category: "serif"
+    },
+    {
+        family: "Bonbon",
+        category: "cursive"
+    },
+    {
+        family: "Bonheur Royale",
+        category: "cursive"
+    },
+    {
+        family: "Boogaloo",
+        category: "cursive"
+    },
+    {
+        family: "Bowlby One",
+        category: "cursive"
+    },
+    {
+        family: "Bowlby One SC",
+        category: "cursive"
+    },
+    {
+        family: "Braah One",
+        category: "sans-serif"
+    },
+    {
+        family: "Brawler",
+        category: "serif"
+    },
+    {
+        family: "Bree Serif",
+        category: "serif"
+    },
+    {
+        family: "Bruno Ace",
+        category: "cursive"
+    },
+    {
+        family: "Bruno Ace SC",
+        category: "cursive"
+    },
+    {
+        family: "Brygada 1918",
+        category: "serif"
+    },
+    {
+        family: "Bubblegum Sans",
+        category: "cursive"
+    },
+    {
+        family: "Bubbler One",
+        category: "sans-serif"
+    },
+    {
+        family: "Buda",
+        category: "cursive"
+    },
+    {
+        family: "Buenard",
+        category: "serif"
+    },
+    {
+        family: "Bungee",
+        category: "cursive"
+    },
+    {
+        family: "Bungee Hairline",
+        category: "cursive"
+    },
+    {
+        family: "Bungee Inline",
+        category: "cursive"
+    },
+    {
+        family: "Bungee Outline",
+        category: "cursive"
+    },
+    {
+        family: "Bungee Shade",
+        category: "cursive"
+    },
+    {
+        family: "Bungee Spice",
+        category: "cursive"
+    },
+    {
+        family: "Butcherman",
+        category: "cursive"
+    },
+    {
+        family: "Butterfly Kids",
+        category: "cursive"
+    },
+    {
+        family: "Cabin",
+        category: "sans-serif"
+    },
+    {
+        family: "Cabin Condensed",
+        category: "sans-serif"
+    },
+    {
+        family: "Cabin Sketch",
+        category: "cursive"
+    },
+    {
+        family: "Caesar Dressing",
+        category: "cursive"
+    },
+    {
+        family: "Cagliostro",
+        category: "sans-serif"
+    },
+    {
+        family: "Cairo",
+        category: "sans-serif"
+    },
+    {
+        family: "Cairo Play",
+        category: "sans-serif"
+    },
+    {
+        family: "Caladea",
+        category: "serif"
+    },
+    {
+        family: "Calistoga",
+        category: "cursive"
+    },
+    {
+        family: "Calligraffitti",
+        category: "cursive"
+    },
+    {
+        family: "Cambay",
+        category: "sans-serif"
+    },
+    {
+        family: "Cambo",
+        category: "serif"
+    },
+    {
+        family: "Candal",
+        category: "sans-serif"
+    },
+    {
+        family: "Cantarell",
+        category: "sans-serif"
+    },
+    {
+        family: "Cantata One",
+        category: "serif"
+    },
+    {
+        family: "Cantora One",
+        category: "sans-serif"
+    },
+    {
+        family: "Caprasimo",
+        category: "cursive"
+    },
+    {
+        family: "Capriola",
+        category: "sans-serif"
+    },
+    {
+        family: "Caramel",
+        category: "cursive"
+    },
+    {
+        family: "Carattere",
+        category: "cursive"
+    },
+    {
+        family: "Cardo",
+        category: "serif"
+    },
+    {
+        family: "Carlito",
+        category: "sans-serif"
+    },
+    {
+        family: "Carme",
+        category: "sans-serif"
+    },
+    {
+        family: "Carrois Gothic",
+        category: "sans-serif"
+    },
+    {
+        family: "Carrois Gothic SC",
+        category: "sans-serif"
+    },
+    {
+        family: "Carter One",
+        category: "cursive"
+    },
+    {
+        family: "Castoro",
+        category: "serif"
+    },
+    {
+        family: "Castoro Titling",
+        category: "cursive"
+    },
+    {
+        family: "Catamaran",
+        category: "sans-serif"
+    },
+    {
+        family: "Caudex",
+        category: "serif"
+    },
+    {
+        family: "Caveat",
+        category: "cursive"
+    },
+    {
+        family: "Caveat Brush",
+        category: "cursive"
+    },
+    {
+        family: "Cedarville Cursive",
+        category: "cursive"
+    },
+    {
+        family: "Ceviche One",
+        category: "cursive"
+    },
+    {
+        family: "Chakra Petch",
+        category: "sans-serif"
+    },
+    {
+        family: "Changa",
+        category: "sans-serif"
+    },
+    {
+        family: "Changa One",
+        category: "cursive"
+    },
+    {
+        family: "Chango",
+        category: "cursive"
+    },
+    {
+        family: "Charis SIL",
+        category: "serif"
+    },
+    {
+        family: "Charm",
+        category: "cursive"
+    },
+    {
+        family: "Charmonman",
+        category: "cursive"
+    },
+    {
+        family: "Chathura",
+        category: "sans-serif"
+    },
+    {
+        family: "Chau Philomene One",
+        category: "sans-serif"
+    },
+    {
+        family: "Chela One",
+        category: "cursive"
+    },
+    {
+        family: "Chelsea Market",
+        category: "cursive"
+    },
+    {
+        family: "Chenla",
+        category: "cursive"
+    },
+    {
+        family: "Cherish",
+        category: "cursive"
+    },
+    {
+        family: "Cherry Bomb One",
+        category: "cursive"
+    },
+    {
+        family: "Cherry Cream Soda",
+        category: "cursive"
+    },
+    {
+        family: "Cherry Swash",
+        category: "cursive"
+    },
+    {
+        family: "Chewy",
+        category: "cursive"
+    },
+    {
+        family: "Chicle",
+        category: "cursive"
+    },
+    {
+        family: "Chilanka",
+        category: "cursive"
+    },
+    {
+        family: "Chivo",
+        category: "sans-serif"
+    },
+    {
+        family: "Chivo Mono",
+        category: "monospace"
+    },
+    {
+        family: "Chokokutai",
+        category: "cursive"
+    },
+    {
+        family: "Chonburi",
+        category: "cursive"
+    },
+    {
+        family: "Cinzel",
+        category: "serif"
+    },
+    {
+        family: "Cinzel Decorative",
+        category: "cursive"
+    },
+    {
+        family: "Clicker Script",
+        category: "cursive"
+    },
+    {
+        family: "Climate Crisis",
+        category: "cursive"
+    },
+    {
+        family: "Coda",
+        category: "cursive"
+    },
+    {
+        family: "Codystar",
+        category: "cursive"
+    },
+    {
+        family: "Coiny",
+        category: "cursive"
+    },
+    {
+        family: "Combo",
+        category: "cursive"
+    },
+    {
+        family: "Comfortaa",
+        category: "cursive"
+    },
+    {
+        family: "Comforter",
+        category: "cursive"
+    },
+    {
+        family: "Comforter Brush",
+        category: "cursive"
+    },
+    {
+        family: "Comic Neue",
+        category: "cursive"
+    },
+    {
+        family: "Coming Soon",
+        category: "cursive"
+    },
+    {
+        family: "Comme",
+        category: "sans-serif"
+    },
+    {
+        family: "Commissioner",
+        category: "sans-serif"
+    },
+    {
+        family: "Concert One",
+        category: "cursive"
+    },
+    {
+        family: "Condiment",
+        category: "cursive"
+    },
+    {
+        family: "Content",
+        category: "cursive"
+    },
+    {
+        family: "Contrail One",
+        category: "cursive"
+    },
+    {
+        family: "Convergence",
+        category: "sans-serif"
+    },
+    {
+        family: "Cookie",
+        category: "cursive"
+    },
+    {
+        family: "Copse",
+        category: "serif"
+    },
+    {
+        family: "Corben",
+        category: "cursive"
+    },
+    {
+        family: "Corinthia",
+        category: "cursive"
+    },
+    {
+        family: "Cormorant",
+        category: "serif"
+    },
+    {
+        family: "Cormorant Garamond",
+        category: "serif"
+    },
+    {
+        family: "Cormorant Infant",
+        category: "serif"
+    },
+    {
+        family: "Cormorant SC",
+        category: "serif"
+    },
+    {
+        family: "Cormorant Unicase",
+        category: "serif"
+    },
+    {
+        family: "Cormorant Upright",
+        category: "serif"
+    },
+    {
+        family: "Courgette",
+        category: "cursive"
+    },
+    {
+        family: "Courier Prime",
+        category: "monospace"
+    },
+    {
+        family: "Cousine",
+        category: "monospace"
+    },
+    {
+        family: "Coustard",
+        category: "serif"
+    },
+    {
+        family: "Covered By Your Grace",
+        category: "cursive"
+    },
+    {
+        family: "Crafty Girls",
+        category: "cursive"
+    },
+    {
+        family: "Creepster",
+        category: "cursive"
+    },
+    {
+        family: "Crete Round",
+        category: "serif"
+    },
+    {
+        family: "Crimson Pro",
+        category: "serif"
+    },
+    {
+        family: "Crimson Text",
+        category: "serif"
+    },
+    {
+        family: "Croissant One",
+        category: "cursive"
+    },
+    {
+        family: "Crushed",
+        category: "cursive"
+    },
+    {
+        family: "Cuprum",
+        category: "sans-serif"
+    },
+    {
+        family: "Cute Font",
+        category: "cursive"
+    },
+    {
+        family: "Cutive",
+        category: "serif"
+    },
+    {
+        family: "Cutive Mono",
+        category: "monospace"
+    },
+    {
+        family: "DM Mono",
+        category: "monospace"
+    },
+    {
+        family: "DM Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "DM Serif cursive",
+        category: "serif"
+    },
+    {
+        family: "DM Serif Text",
+        category: "serif"
+    },
+    {
+        family: "Damion",
+        category: "cursive"
+    },
+    {
+        family: "Dancing Script",
+        category: "cursive"
+    },
+    {
+        family: "Dangrek",
+        category: "cursive"
+    },
+    {
+        family: "Darker Grotesque",
+        category: "sans-serif"
+    },
+    {
+        family: "Darumadrop One",
+        category: "cursive"
+    },
+    {
+        family: "David Libre",
+        category: "serif"
+    },
+    {
+        family: "Dawning of a New Day",
+        category: "cursive"
+    },
+    {
+        family: "Days One",
+        category: "sans-serif"
+    },
+    {
+        family: "Dekko",
+        category: "cursive"
+    },
+    {
+        family: "Dela Gothic One",
+        category: "cursive"
+    },
+    {
+        family: "Delicious Handrawn",
+        category: "cursive"
+    },
+    {
+        family: "Delius",
+        category: "cursive"
+    },
+    {
+        family: "Delius Swash Caps",
+        category: "cursive"
+    },
+    {
+        family: "Delius Unicase",
+        category: "cursive"
+    },
+    {
+        family: "Della Respira",
+        category: "serif"
+    },
+    {
+        family: "Denk One",
+        category: "sans-serif"
+    },
+    {
+        family: "Devonshire",
+        category: "cursive"
+    },
+    {
+        family: "Dhurjati",
+        category: "sans-serif"
+    },
+    {
+        family: "Didact Gothic",
+        category: "sans-serif"
+    },
+    {
+        family: "Diphylleia",
+        category: "serif"
+    },
+    {
+        family: "Diplomata",
+        category: "cursive"
+    },
+    {
+        family: "Diplomata SC",
+        category: "cursive"
+    },
+    {
+        family: "Do Hyeon",
+        category: "sans-serif"
+    },
+    {
+        family: "Dokdo",
+        category: "cursive"
+    },
+    {
+        family: "Domine",
+        category: "serif"
+    },
+    {
+        family: "Donegal One",
+        category: "serif"
+    },
+    {
+        family: "Dongle",
+        category: "sans-serif"
+    },
+    {
+        family: "Doppio One",
+        category: "sans-serif"
+    },
+    {
+        family: "Dorsa",
+        category: "sans-serif"
+    },
+    {
+        family: "Dosis",
+        category: "sans-serif"
+    },
+    {
+        family: "DotGothic16",
+        category: "sans-serif"
+    },
+    {
+        family: "Dr Sugiyama",
+        category: "cursive"
+    },
+    {
+        family: "Duru Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "DynaPuff",
+        category: "cursive"
+    },
+    {
+        family: "Dynalight",
+        category: "cursive"
+    },
+    {
+        family: "EB Garamond",
+        category: "serif"
+    },
+    {
+        family: "Eagle Lake",
+        category: "cursive"
+    },
+    {
+        family: "East Sea Dokdo",
+        category: "cursive"
+    },
+    {
+        family: "Eater",
+        category: "cursive"
+    },
+    {
+        family: "Economica",
+        category: "sans-serif"
+    },
+    {
+        family: "Eczar",
+        category: "serif"
+    },
+    {
+        family: "Edu NSW ACT Foundation",
+        category: "cursive"
+    },
+    {
+        family: "Edu QLD Beginner",
+        category: "cursive"
+    },
+    {
+        family: "Edu SA Beginner",
+        category: "cursive"
+    },
+    {
+        family: "Edu TAS Beginner",
+        category: "cursive"
+    },
+    {
+        family: "Edu VIC WA NT Beginner",
+        category: "cursive"
+    },
+    {
+        family: "El Messiri",
+        category: "sans-serif"
+    },
+    {
+        family: "Electrolize",
+        category: "sans-serif"
+    },
+    {
+        family: "Elsie",
+        category: "cursive"
+    },
+    {
+        family: "Elsie Swash Caps",
+        category: "cursive"
+    },
+    {
+        family: "Emblema One",
+        category: "cursive"
+    },
+    {
+        family: "Emilys Candy",
+        category: "cursive"
+    },
+    {
+        family: "Encode Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Encode Sans Condensed",
+        category: "sans-serif"
+    },
+    {
+        family: "Encode Sans Expanded",
+        category: "sans-serif"
+    },
+    {
+        family: "Encode Sans SC",
+        category: "sans-serif"
+    },
+    {
+        family: "Encode Sans Semi Condensed",
+        category: "sans-serif"
+    },
+    {
+        family: "Encode Sans Semi Expanded",
+        category: "sans-serif"
+    },
+    {
+        family: "Engagement",
+        category: "cursive"
+    },
+    {
+        family: "Englebert",
+        category: "sans-serif"
+    },
+    {
+        family: "Enriqueta",
+        category: "serif"
+    },
+    {
+        family: "Ephesis",
+        category: "cursive"
+    },
+    {
+        family: "Epilogue",
+        category: "sans-serif"
+    },
+    {
+        family: "Erica One",
+        category: "cursive"
+    },
+    {
+        family: "Esteban",
+        category: "serif"
+    },
+    {
+        family: "Estonia",
+        category: "cursive"
+    },
+    {
+        family: "Euphoria Script",
+        category: "cursive"
+    },
+    {
+        family: "Ewert",
+        category: "cursive"
+    },
+    {
+        family: "Exo",
+        category: "sans-serif"
+    },
+    {
+        family: "Exo 2",
+        category: "sans-serif"
+    },
+    {
+        family: "Expletus Sans",
+        category: "cursive"
+    },
+    {
+        family: "Explora",
+        category: "cursive"
+    },
+    {
+        family: "Fahkwang",
+        category: "sans-serif"
+    },
+    {
+        family: "Familjen Grotesk",
+        category: "sans-serif"
+    },
+    {
+        family: "Fanwood Text",
+        category: "serif"
+    },
+    {
+        family: "Farro",
+        category: "sans-serif"
+    },
+    {
+        family: "Farsan",
+        category: "cursive"
+    },
+    {
+        family: "Fascinate",
+        category: "cursive"
+    },
+    {
+        family: "Fascinate Inline",
+        category: "cursive"
+    },
+    {
+        family: "Faster One",
+        category: "cursive"
+    },
+    {
+        family: "Fasthand",
+        category: "cursive"
+    },
+    {
+        family: "Fauna One",
+        category: "serif"
+    },
+    {
+        family: "Faustina",
+        category: "serif"
+    },
+    {
+        family: "Federant",
+        category: "cursive"
+    },
+    {
+        family: "Federo",
+        category: "sans-serif"
+    },
+    {
+        family: "Felipa",
+        category: "cursive"
+    },
+    {
+        family: "Fenix",
+        category: "serif"
+    },
+    {
+        family: "Festive",
+        category: "cursive"
+    },
+    {
+        family: "Figtree",
+        category: "sans-serif"
+    },
+    {
+        family: "Finger Paint",
+        category: "cursive"
+    },
+    {
+        family: "Finlandica",
+        category: "sans-serif"
+    },
+    {
+        family: "Fira Code",
+        category: "monospace"
+    },
+    {
+        family: "Fira Mono",
+        category: "monospace"
+    },
+    {
+        family: "Fira Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Fira Sans Condensed",
+        category: "sans-serif"
+    },
+    {
+        family: "Fira Sans Extra Condensed",
+        category: "sans-serif"
+    },
+    {
+        family: "Fjalla One",
+        category: "sans-serif"
+    },
+    {
+        family: "Fjord One",
+        category: "serif"
+    },
+    {
+        family: "Flamenco",
+        category: "cursive"
+    },
+    {
+        family: "Flavors",
+        category: "cursive"
+    },
+    {
+        family: "Fleur De Leah",
+        category: "cursive"
+    },
+    {
+        family: "Flow Block",
+        category: "cursive"
+    },
+    {
+        family: "Flow Circular",
+        category: "cursive"
+    },
+    {
+        family: "Flow Rounded",
+        category: "cursive"
+    },
+    {
+        family: "Foldit",
+        category: "cursive"
+    },
+    {
+        family: "Fondamento",
+        category: "cursive"
+    },
+    {
+        family: "Fontdiner Swanky",
+        category: "cursive"
+    },
+    {
+        family: "Forum",
+        category: "cursive"
+    },
+    {
+        family: "Fragment Mono",
+        category: "monospace"
+    },
+    {
+        family: "Francois One",
+        category: "sans-serif"
+    },
+    {
+        family: "Frank Ruhl Libre",
+        category: "serif"
+    },
+    {
+        family: "Fraunces",
+        category: "serif"
+    },
+    {
+        family: "Freckle Face",
+        category: "cursive"
+    },
+    {
+        family: "Fredericka the Great",
+        category: "cursive"
+    },
+    {
+        family: "Fredoka",
+        category: "sans-serif"
+    },
+    {
+        family: "Freehand",
+        category: "cursive"
+    },
+    {
+        family: "Fresca",
+        category: "sans-serif"
+    },
+    {
+        family: "Frijole",
+        category: "cursive"
+    },
+    {
+        family: "Fruktur",
+        category: "cursive"
+    },
+    {
+        family: "Fugaz One",
+        category: "cursive"
+    },
+    {
+        family: "Fuggles",
+        category: "cursive"
+    },
+    {
+        family: "Fuzzy Bubbles",
+        category: "cursive"
+    },
+    {
+        family: "GFS Didot",
+        category: "serif"
+    },
+    {
+        family: "GFS Neohellenic",
+        category: "sans-serif"
+    },
+    {
+        family: "Gabriela",
+        category: "serif"
+    },
+    {
+        family: "Gaegu",
+        category: "cursive"
+    },
+    {
+        family: "Gafata",
+        category: "sans-serif"
+    },
+    {
+        family: "Gajraj One",
+        category: "cursive"
+    },
+    {
+        family: "Galada",
+        category: "cursive"
+    },
+    {
+        family: "Galdeano",
+        category: "sans-serif"
+    },
+    {
+        family: "Galindo",
+        category: "cursive"
+    },
+    {
+        family: "Gamja Flower",
+        category: "cursive"
+    },
+    {
+        family: "Gantari",
+        category: "sans-serif"
+    },
+    {
+        family: "Gasoek One",
+        category: "sans-serif"
+    },
+    {
+        family: "Gayathri",
+        category: "sans-serif"
+    },
+    {
+        family: "Gelasio",
+        category: "serif"
+    },
+    {
+        family: "Gemunu Libre",
+        category: "sans-serif"
+    },
+    {
+        family: "Genos",
+        category: "sans-serif"
+    },
+    {
+        family: "Gentium Book Plus",
+        category: "serif"
+    },
+    {
+        family: "Gentium Plus",
+        category: "serif"
+    },
+    {
+        family: "Geo",
+        category: "sans-serif"
+    },
+    {
+        family: "Geologica",
+        category: "sans-serif"
+    },
+    {
+        family: "Georama",
+        category: "sans-serif"
+    },
+    {
+        family: "Geostar",
+        category: "cursive"
+    },
+    {
+        family: "Geostar Fill",
+        category: "cursive"
+    },
+    {
+        family: "Germania One",
+        category: "cursive"
+    },
+    {
+        family: "Gideon Roman",
+        category: "cursive"
+    },
+    {
+        family: "Gidugu",
+        category: "sans-serif"
+    },
+    {
+        family: "Gilda cursive",
+        category: "serif"
+    },
+    {
+        family: "Girassol",
+        category: "cursive"
+    },
+    {
+        family: "Give You Glory",
+        category: "cursive"
+    },
+    {
+        family: "Glass Antiqua",
+        category: "cursive"
+    },
+    {
+        family: "Glegoo",
+        category: "serif"
+    },
+    {
+        family: "Gloock",
+        category: "serif"
+    },
+    {
+        family: "Gloria Hallelujah",
+        category: "cursive"
+    },
+    {
+        family: "Glory",
+        category: "sans-serif"
+    },
+    {
+        family: "Gluten",
+        category: "cursive"
+    },
+    {
+        family: "Goblin One",
+        category: "cursive"
+    },
+    {
+        family: "Gochi Hand",
+        category: "cursive"
+    },
+    {
+        family: "Goldman",
+        category: "cursive"
+    },
+    {
+        family: "Golos Text",
+        category: "sans-serif"
+    },
+    {
+        family: "Gorditas",
+        category: "cursive"
+    },
+    {
+        family: "Gothic A1",
+        category: "sans-serif"
+    },
+    {
+        family: "Gotu",
+        category: "sans-serif"
+    },
+    {
+        family: "Goudy Bookletter 1911",
+        category: "serif"
+    },
+    {
+        family: "Gowun Batang",
+        category: "serif"
+    },
+    {
+        family: "Gowun Dodum",
+        category: "sans-serif"
+    },
+    {
+        family: "Graduate",
+        category: "cursive"
+    },
+    {
+        family: "Grand Hotel",
+        category: "cursive"
+    },
+    {
+        family: "Grandiflora One",
+        category: "serif"
+    },
+    {
+        family: "Grandstander",
+        category: "cursive"
+    },
+    {
+        family: "Grape Nuts",
+        category: "cursive"
+    },
+    {
+        family: "Gravitas One",
+        category: "cursive"
+    },
+    {
+        family: "Great Vibes",
+        category: "cursive"
+    },
+    {
+        family: "Grechen Fuemen",
+        category: "cursive"
+    },
+    {
+        family: "Grenze",
+        category: "serif"
+    },
+    {
+        family: "Grenze Gotisch",
+        category: "cursive"
+    },
+    {
+        family: "Grey Qo",
+        category: "cursive"
+    },
+    {
+        family: "Griffy",
+        category: "cursive"
+    },
+    {
+        family: "Gruppo",
+        category: "sans-serif"
+    },
+    {
+        family: "Gudea",
+        category: "sans-serif"
+    },
+    {
+        family: "Gugi",
+        category: "cursive"
+    },
+    {
+        family: "Gulzar",
+        category: "serif"
+    },
+    {
+        family: "Gupter",
+        category: "serif"
+    },
+    {
+        family: "Gurajada",
+        category: "serif"
+    },
+    {
+        family: "Gwendolyn",
+        category: "cursive"
+    },
+    {
+        family: "Habibi",
+        category: "serif"
+    },
+    {
+        family: "Hachi Maru Pop",
+        category: "cursive"
+    },
+    {
+        family: "Hahmlet",
+        category: "serif"
+    },
+    {
+        family: "Halant",
+        category: "serif"
+    },
+    {
+        family: "Hammersmith One",
+        category: "sans-serif"
+    },
+    {
+        family: "Hanalei",
+        category: "cursive"
+    },
+    {
+        family: "Hanalei Fill",
+        category: "cursive"
+    },
+    {
+        family: "Handlee",
+        category: "cursive"
+    },
+    {
+        family: "Hanken Grotesk",
+        category: "sans-serif"
+    },
+    {
+        family: "Hanuman",
+        category: "serif"
+    },
+    {
+        family: "Happy Monkey",
+        category: "cursive"
+    },
+    {
+        family: "Harmattan",
+        category: "sans-serif"
+    },
+    {
+        family: "Headland One",
+        category: "serif"
+    },
+    {
+        family: "Heebo",
+        category: "sans-serif"
+    },
+    {
+        family: "Henny Penny",
+        category: "cursive"
+    },
+    {
+        family: "Hepta Slab",
+        category: "serif"
+    },
+    {
+        family: "Herr Von Muellerhoff",
+        category: "cursive"
+    },
+    {
+        family: "Hi Melody",
+        category: "cursive"
+    },
+    {
+        family: "Hina Mincho",
+        category: "serif"
+    },
+    {
+        family: "Hind",
+        category: "sans-serif"
+    },
+    {
+        family: "Hind Guntur",
+        category: "sans-serif"
+    },
+    {
+        family: "Hind Madurai",
+        category: "sans-serif"
+    },
+    {
+        family: "Hind Siliguri",
+        category: "sans-serif"
+    },
+    {
+        family: "Hind Vadodara",
+        category: "sans-serif"
+    },
+    {
+        family: "Holtwood One SC",
+        category: "serif"
+    },
+    {
+        family: "Homemade Apple",
+        category: "cursive"
+    },
+    {
+        family: "Homenaje",
+        category: "sans-serif"
+    },
+    {
+        family: "Hubballi",
+        category: "cursive"
+    },
+    {
+        family: "Hurricane",
+        category: "cursive"
+    },
+    {
+        family: "IBM Plex Mono",
+        category: "monospace"
+    },
+    {
+        family: "IBM Plex Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "IBM Plex Sans Arabic",
+        category: "sans-serif"
+    },
+    {
+        family: "IBM Plex Sans Condensed",
+        category: "sans-serif"
+    },
+    {
+        family: "IBM Plex Sans Devanagari",
+        category: "sans-serif"
+    },
+    {
+        family: "IBM Plex Sans Hebrew",
+        category: "sans-serif"
+    },
+    {
+        family: "IBM Plex Sans JP",
+        category: "sans-serif"
+    },
+    {
+        family: "IBM Plex Sans KR",
+        category: "sans-serif"
+    },
+    {
+        family: "IBM Plex Sans Thai",
+        category: "sans-serif"
+    },
+    {
+        family: "IBM Plex Sans Thai Looped",
+        category: "sans-serif"
+    },
+    {
+        family: "IBM Plex Serif",
+        category: "serif"
+    },
+    {
+        family: "IM Fell DW Pica",
+        category: "serif"
+    },
+    {
+        family: "IM Fell DW Pica SC",
+        category: "serif"
+    },
+    {
+        family: "IM Fell Double Pica",
+        category: "serif"
+    },
+    {
+        family: "IM Fell Double Pica SC",
+        category: "serif"
+    },
+    {
+        family: "IM Fell English",
+        category: "serif"
+    },
+    {
+        family: "IM Fell English SC",
+        category: "serif"
+    },
+    {
+        family: "IM Fell French Canon",
+        category: "serif"
+    },
+    {
+        family: "IM Fell French Canon SC",
+        category: "serif"
+    },
+    {
+        family: "IM Fell Great Primer",
+        category: "serif"
+    },
+    {
+        family: "IM Fell Great Primer SC",
+        category: "serif"
+    },
+    {
+        family: "Ibarra Real Nova",
+        category: "serif"
+    },
+    {
+        family: "Iceberg",
+        category: "cursive"
+    },
+    {
+        family: "Iceland",
+        category: "cursive"
+    },
+    {
+        family: "Imbue",
+        category: "serif"
+    },
+    {
+        family: "Imperial Script",
+        category: "cursive"
+    },
+    {
+        family: "Imprima",
+        category: "sans-serif"
+    },
+    {
+        family: "Inconsolata",
+        category: "monospace"
+    },
+    {
+        family: "Inder",
+        category: "sans-serif"
+    },
+    {
+        family: "Indie Flower",
+        category: "cursive"
+    },
+    {
+        family: "Ingrid Darling",
+        category: "cursive"
+    },
+    {
+        family: "Inika",
+        category: "serif"
+    },
+    {
+        family: "Inknut Antiqua",
+        category: "serif"
+    },
+    {
+        family: "Inria Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Inria Serif",
+        category: "serif"
+    },
+    {
+        family: "Inspiration",
+        category: "cursive"
+    },
+    {
+        family: "Instrument Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Instrument Serif",
+        category: "serif"
+    },
+    {
+        family: "Inter",
+        category: "sans-serif"
+    },
+    {
+        family: "Inter Tight",
+        category: "sans-serif"
+    },
+    {
+        family: "Irish Grover",
+        category: "cursive"
+    },
+    {
+        family: "Island Moments",
+        category: "cursive"
+    },
+    {
+        family: "Istok Web",
+        category: "sans-serif"
+    },
+    {
+        family: "Italiana",
+        category: "serif"
+    },
+    {
+        family: "Italianno",
+        category: "cursive"
+    },
+    {
+        family: "Itim",
+        category: "cursive"
+    },
+    {
+        family: "Jacques Francois",
+        category: "serif"
+    },
+    {
+        family: "Jacques Francois Shadow",
+        category: "cursive"
+    },
+    {
+        family: "Jaldi",
+        category: "sans-serif"
+    },
+    {
+        family: "JetBrains Mono",
+        category: "monospace"
+    },
+    {
+        family: "Jim Nightshade",
+        category: "cursive"
+    },
+    {
+        family: "Joan",
+        category: "serif"
+    },
+    {
+        family: "Jockey One",
+        category: "sans-serif"
+    },
+    {
+        family: "Jolly Lodger",
+        category: "cursive"
+    },
+    {
+        family: "Jomhuria",
+        category: "cursive"
+    },
+    {
+        family: "Jomolhari",
+        category: "serif"
+    },
+    {
+        family: "Josefin Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Josefin Slab",
+        category: "serif"
+    },
+    {
+        family: "Jost",
+        category: "sans-serif"
+    },
+    {
+        family: "Joti One",
+        category: "cursive"
+    },
+    {
+        family: "Jua",
+        category: "sans-serif"
+    },
+    {
+        family: "Judson",
+        category: "serif"
+    },
+    {
+        family: "Julee",
+        category: "cursive"
+    },
+    {
+        family: "Julius Sans One",
+        category: "sans-serif"
+    },
+    {
+        family: "Junge",
+        category: "serif"
+    },
+    {
+        family: "Jura",
+        category: "sans-serif"
+    },
+    {
+        family: "Just Another Hand",
+        category: "cursive"
+    },
+    {
+        family: "Just Me Again Down Here",
+        category: "cursive"
+    },
+    {
+        family: "K2D",
+        category: "sans-serif"
+    },
+    {
+        family: "Kablammo",
+        category: "cursive"
+    },
+    {
+        family: "Kadwa",
+        category: "serif"
+    },
+    {
+        family: "Kaisei Decol",
+        category: "serif"
+    },
+    {
+        family: "Kaisei HarunoUmi",
+        category: "serif"
+    },
+    {
+        family: "Kaisei Opti",
+        category: "serif"
+    },
+    {
+        family: "Kaisei Tokumin",
+        category: "serif"
+    },
+    {
+        family: "Kalam",
+        category: "cursive"
+    },
+    {
+        family: "Kameron",
+        category: "serif"
+    },
+    {
+        family: "Kanit",
+        category: "sans-serif"
+    },
+    {
+        family: "Kantumruy Pro",
+        category: "sans-serif"
+    },
+    {
+        family: "Karantina",
+        category: "cursive"
+    },
+    {
+        family: "Karla",
+        category: "sans-serif"
+    },
+    {
+        family: "Karma",
+        category: "serif"
+    },
+    {
+        family: "Katibeh",
+        category: "cursive"
+    },
+    {
+        family: "Kaushan Script",
+        category: "cursive"
+    },
+    {
+        family: "Kavivanar",
+        category: "cursive"
+    },
+    {
+        family: "Kavoon",
+        category: "cursive"
+    },
+    {
+        family: "Kdam Thmor Pro",
+        category: "sans-serif"
+    },
+    {
+        family: "Keania One",
+        category: "cursive"
+    },
+    {
+        family: "Kelly Slab",
+        category: "cursive"
+    },
+    {
+        family: "Kenia",
+        category: "cursive"
+    },
+    {
+        family: "Khand",
+        category: "sans-serif"
+    },
+    {
+        family: "Khmer",
+        category: "cursive"
+    },
+    {
+        family: "Khula",
+        category: "sans-serif"
+    },
+    {
+        family: "Kings",
+        category: "cursive"
+    },
+    {
+        family: "Kirang Haerang",
+        category: "cursive"
+    },
+    {
+        family: "Kite One",
+        category: "sans-serif"
+    },
+    {
+        family: "Kiwi Maru",
+        category: "serif"
+    },
+    {
+        family: "Klee One",
+        category: "cursive"
+    },
+    {
+        family: "Knewave",
+        category: "cursive"
+    },
+    {
+        family: "KoHo",
+        category: "sans-serif"
+    },
+    {
+        family: "Kodchasan",
+        category: "sans-serif"
+    },
+    {
+        family: "Koh Santepheap",
+        category: "cursive"
+    },
+    {
+        family: "Kolker Brush",
+        category: "cursive"
+    },
+    {
+        family: "Konkhmer Sleokchher",
+        category: "cursive"
+    },
+    {
+        family: "Kosugi",
+        category: "sans-serif"
+    },
+    {
+        family: "Kosugi Maru",
+        category: "sans-serif"
+    },
+    {
+        family: "Kotta One",
+        category: "serif"
+    },
+    {
+        family: "Koulen",
+        category: "cursive"
+    },
+    {
+        family: "Kranky",
+        category: "cursive"
+    },
+    {
+        family: "Kreon",
+        category: "serif"
+    },
+    {
+        family: "Kristi",
+        category: "cursive"
+    },
+    {
+        family: "Krona One",
+        category: "sans-serif"
+    },
+    {
+        family: "Krub",
+        category: "sans-serif"
+    },
+    {
+        family: "Kufam",
+        category: "sans-serif"
+    },
+    {
+        family: "Kulim Park",
+        category: "sans-serif"
+    },
+    {
+        family: "Kumar One",
+        category: "cursive"
+    },
+    {
+        family: "Kumar One Outline",
+        category: "cursive"
+    },
+    {
+        family: "Kumbh Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Kurale",
+        category: "serif"
+    },
+    {
+        family: "La Belle Aurore",
+        category: "cursive"
+    },
+    {
+        family: "Labrada",
+        category: "serif"
+    },
+    {
+        family: "Lacquer",
+        category: "cursive"
+    },
+    {
+        family: "Laila",
+        category: "sans-serif"
+    },
+    {
+        family: "Lakki Reddy",
+        category: "cursive"
+    },
+    {
+        family: "Lalezar",
+        category: "cursive"
+    },
+    {
+        family: "Lancelot",
+        category: "cursive"
+    },
+    {
+        family: "Langar",
+        category: "cursive"
+    },
+    {
+        family: "Lateef",
+        category: "serif"
+    },
+    {
+        family: "Lato",
+        category: "sans-serif"
+    },
+    {
+        family: "Lavishly Yours",
+        category: "cursive"
+    },
+    {
+        family: "League Gothic",
+        category: "sans-serif"
+    },
+    {
+        family: "League Script",
+        category: "cursive"
+    },
+    {
+        family: "League Spartan",
+        category: "sans-serif"
+    },
+    {
+        family: "Leckerli One",
+        category: "cursive"
+    },
+    {
+        family: "Ledger",
+        category: "serif"
+    },
+    {
+        family: "Lekton",
+        category: "sans-serif"
+    },
+    {
+        family: "Lemon",
+        category: "cursive"
+    },
+    {
+        family: "Lemonada",
+        category: "cursive"
+    },
+    {
+        family: "Lexend",
+        category: "sans-serif"
+    },
+    {
+        family: "Lexend Deca",
+        category: "sans-serif"
+    },
+    {
+        family: "Lexend Exa",
+        category: "sans-serif"
+    },
+    {
+        family: "Lexend Giga",
+        category: "sans-serif"
+    },
+    {
+        family: "Lexend Mega",
+        category: "sans-serif"
+    },
+    {
+        family: "Lexend Peta",
+        category: "sans-serif"
+    },
+    {
+        family: "Lexend Tera",
+        category: "sans-serif"
+    },
+    {
+        family: "Lexend Zetta",
+        category: "sans-serif"
+    },
+    {
+        family: "Libre Barcode 128",
+        category: "cursive"
+    },
+    {
+        family: "Libre Barcode 128 Text",
+        category: "cursive"
+    },
+    {
+        family: "Libre Barcode 39",
+        category: "cursive"
+    },
+    {
+        family: "Libre Barcode 39 Extended",
+        category: "cursive"
+    },
+    {
+        family: "Libre Barcode 39 Extended Text",
+        category: "cursive"
+    },
+    {
+        family: "Libre Barcode 39 Text",
+        category: "cursive"
+    },
+    {
+        family: "Libre Barcode EAN13 Text",
+        category: "cursive"
+    },
+    {
+        family: "Libre Baskerville",
+        category: "serif"
+    },
+    {
+        family: "Libre Bodoni",
+        category: "serif"
+    },
+    {
+        family: "Libre Caslon cursive",
+        category: "serif"
+    },
+    {
+        family: "Libre Caslon Text",
+        category: "serif"
+    },
+    {
+        family: "Libre Franklin",
+        category: "sans-serif"
+    },
+    {
+        family: "Licorice",
+        category: "cursive"
+    },
+    {
+        family: "Life Savers",
+        category: "cursive"
+    },
+    {
+        family: "Lilita One",
+        category: "cursive"
+    },
+    {
+        family: "Lily Script One",
+        category: "cursive"
+    },
+    {
+        family: "Limelight",
+        category: "cursive"
+    },
+    {
+        family: "Linden Hill",
+        category: "serif"
+    },
+    {
+        family: "Literata",
+        category: "serif"
+    },
+    {
+        family: "Liu Jian Mao Cao",
+        category: "cursive"
+    },
+    {
+        family: "Livvic",
+        category: "sans-serif"
+    },
+    {
+        family: "Lobster",
+        category: "cursive"
+    },
+    {
+        family: "Lobster Two",
+        category: "cursive"
+    },
+    {
+        family: "Londrina Outline",
+        category: "cursive"
+    },
+    {
+        family: "Londrina Shadow",
+        category: "cursive"
+    },
+    {
+        family: "Londrina Sketch",
+        category: "cursive"
+    },
+    {
+        family: "Londrina Solid",
+        category: "cursive"
+    },
+    {
+        family: "Long Cang",
+        category: "cursive"
+    },
+    {
+        family: "Lora",
+        category: "serif"
+    },
+    {
+        family: "Love Light",
+        category: "cursive"
+    },
+    {
+        family: "Love Ya Like A Sister",
+        category: "cursive"
+    },
+    {
+        family: "Loved by the King",
+        category: "cursive"
+    },
+    {
+        family: "Lovers Quarrel",
+        category: "cursive"
+    },
+    {
+        family: "Luckiest Guy",
+        category: "cursive"
+    },
+    {
+        family: "Lusitana",
+        category: "serif"
+    },
+    {
+        family: "Lustria",
+        category: "serif"
+    },
+    {
+        family: "Luxurious Roman",
+        category: "cursive"
+    },
+    {
+        family: "Luxurious Script",
+        category: "cursive"
+    },
+    {
+        family: "M PLUS 1",
+        category: "sans-serif"
+    },
+    {
+        family: "M PLUS 1 Code",
+        category: "sans-serif"
+    },
+    {
+        family: "M PLUS 1p",
+        category: "sans-serif"
+    },
+    {
+        family: "M PLUS 2",
+        category: "sans-serif"
+    },
+    {
+        family: "M PLUS Code Latin",
+        category: "sans-serif"
+    },
+    {
+        family: "M PLUS Rounded 1c",
+        category: "sans-serif"
+    },
+    {
+        family: "Ma Shan Zheng",
+        category: "cursive"
+    },
+    {
+        family: "Macondo",
+        category: "cursive"
+    },
+    {
+        family: "Macondo Swash Caps",
+        category: "cursive"
+    },
+    {
+        family: "Mada",
+        category: "sans-serif"
+    },
+    {
+        family: "Magra",
+        category: "sans-serif"
+    },
+    {
+        family: "Maiden Orange",
+        category: "cursive"
+    },
+    {
+        family: "Maitree",
+        category: "serif"
+    },
+    {
+        family: "Major Mono cursive",
+        category: "monospace"
+    },
+    {
+        family: "Mako",
+        category: "sans-serif"
+    },
+    {
+        family: "Mali",
+        category: "cursive"
+    },
+    {
+        family: "Mallanna",
+        category: "sans-serif"
+    },
+    {
+        family: "Mandali",
+        category: "sans-serif"
+    },
+    {
+        family: "Manjari",
+        category: "sans-serif"
+    },
+    {
+        family: "Manrope",
+        category: "sans-serif"
+    },
+    {
+        family: "Mansalva",
+        category: "cursive"
+    },
+    {
+        family: "Manuale",
+        category: "serif"
+    },
+    {
+        family: "Marcellus",
+        category: "serif"
+    },
+    {
+        family: "Marcellus SC",
+        category: "serif"
+    },
+    {
+        family: "Marck Script",
+        category: "cursive"
+    },
+    {
+        family: "Margarine",
+        category: "cursive"
+    },
+    {
+        family: "Marhey",
+        category: "cursive"
+    },
+    {
+        family: "Markazi Text",
+        category: "serif"
+    },
+    {
+        family: "Marko One",
+        category: "serif"
+    },
+    {
+        family: "Marmelad",
+        category: "sans-serif"
+    },
+    {
+        family: "Martel",
+        category: "serif"
+    },
+    {
+        family: "Martel Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Martian Mono",
+        category: "monospace"
+    },
+    {
+        family: "Marvel",
+        category: "sans-serif"
+    },
+    {
+        family: "Mate",
+        category: "serif"
+    },
+    {
+        family: "Mate SC",
+        category: "serif"
+    },
+    {
+        family: "Material Icons",
+        category: "monospace"
+    },
+    {
+        family: "Material Icons Outlined",
+        category: "monospace"
+    },
+    {
+        family: "Material Icons Round",
+        category: "monospace"
+    },
+    {
+        family: "Material Icons Sharp",
+        category: "monospace"
+    },
+    {
+        family: "Material Icons Two Tone",
+        category: "monospace"
+    },
+    {
+        family: "Material Symbols Outlined",
+        category: "monospace"
+    },
+    {
+        family: "Material Symbols Rounded",
+        category: "monospace"
+    },
+    {
+        family: "Material Symbols Sharp",
+        category: "monospace"
+    },
+    {
+        family: "Maven Pro",
+        category: "sans-serif"
+    },
+    {
+        family: "McLaren",
+        category: "cursive"
+    },
+    {
+        family: "Mea Culpa",
+        category: "cursive"
+    },
+    {
+        family: "Meddon",
+        category: "cursive"
+    },
+    {
+        family: "MedievalSharp",
+        category: "cursive"
+    },
+    {
+        family: "Medula One",
+        category: "cursive"
+    },
+    {
+        family: "Meera Inimai",
+        category: "sans-serif"
+    },
+    {
+        family: "Megrim",
+        category: "cursive"
+    },
+    {
+        family: "Meie Script",
+        category: "cursive"
+    },
+    {
+        family: "Meow Script",
+        category: "cursive"
+    },
+    {
+        family: "Merienda",
+        category: "cursive"
+    },
+    {
+        family: "Merriweather",
+        category: "serif"
+    },
+    {
+        family: "Merriweather Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Metal",
+        category: "cursive"
+    },
+    {
+        family: "Metal Mania",
+        category: "cursive"
+    },
+    {
+        family: "Metamorphous",
+        category: "cursive"
+    },
+    {
+        family: "Metrophobic",
+        category: "sans-serif"
+    },
+    {
+        family: "Michroma",
+        category: "sans-serif"
+    },
+    {
+        family: "Milonga",
+        category: "cursive"
+    },
+    {
+        family: "Miltonian",
+        category: "cursive"
+    },
+    {
+        family: "Miltonian Tattoo",
+        category: "cursive"
+    },
+    {
+        family: "Mina",
+        category: "sans-serif"
+    },
+    {
+        family: "Mingzat",
+        category: "sans-serif"
+    },
+    {
+        family: "Miniver",
+        category: "cursive"
+    },
+    {
+        family: "Miriam Libre",
+        category: "sans-serif"
+    },
+    {
+        family: "Mirza",
+        category: "cursive"
+    },
+    {
+        family: "Miss Fajardose",
+        category: "cursive"
+    },
+    {
+        family: "Mitr",
+        category: "sans-serif"
+    },
+    {
+        family: "Mochiy Pop One",
+        category: "sans-serif"
+    },
+    {
+        family: "Mochiy Pop P One",
+        category: "sans-serif"
+    },
+    {
+        family: "Modak",
+        category: "cursive"
+    },
+    {
+        family: "Modern Antiqua",
+        category: "cursive"
+    },
+    {
+        family: "Mogra",
+        category: "cursive"
+    },
+    {
+        family: "Mohave",
+        category: "sans-serif"
+    },
+    {
+        family: "Moirai One",
+        category: "cursive"
+    },
+    {
+        family: "Molengo",
+        category: "sans-serif"
+    },
+    {
+        family: "Molle",
+        category: "cursive"
+    },
+    {
+        family: "Monda",
+        category: "sans-serif"
+    },
+    {
+        family: "Monofett",
+        category: "monospace"
+    },
+    {
+        family: "Monomaniac One",
+        category: "sans-serif"
+    },
+    {
+        family: "Monoton",
+        category: "cursive"
+    },
+    {
+        family: "Monsieur La Doulaise",
+        category: "cursive"
+    },
+    {
+        family: "Montaga",
+        category: "serif"
+    },
+    {
+        family: "Montagu Slab",
+        category: "serif"
+    },
+    {
+        family: "MonteCarlo",
+        category: "cursive"
+    },
+    {
+        family: "Montez",
+        category: "cursive"
+    },
+    {
+        family: "Montserrat",
+        category: "sans-serif"
+    },
+    {
+        family: "Montserrat Alternates",
+        category: "sans-serif"
+    },
+    {
+        family: "Montserrat Subrayada",
+        category: "sans-serif"
+    },
+    {
+        family: "Moo Lah Lah",
+        category: "cursive"
+    },
+    {
+        family: "Moon Dance",
+        category: "cursive"
+    },
+    {
+        family: "Moul",
+        category: "cursive"
+    },
+    {
+        family: "Moulpali",
+        category: "cursive"
+    },
+    {
+        family: "Mountains of Christmas",
+        category: "cursive"
+    },
+    {
+        family: "Mouse Memoirs",
+        category: "sans-serif"
+    },
+    {
+        family: "Mr Bedfort",
+        category: "cursive"
+    },
+    {
+        family: "Mr Dafoe",
+        category: "cursive"
+    },
+    {
+        family: "Mr De Haviland",
+        category: "cursive"
+    },
+    {
+        family: "Mrs Saint Delafield",
+        category: "cursive"
+    },
+    {
+        family: "Mrs Sheppards",
+        category: "cursive"
+    },
+    {
+        family: "Ms Madi",
+        category: "cursive"
+    },
+    {
+        family: "Mukta",
+        category: "sans-serif"
+    },
+    {
+        family: "Mukta Mahee",
+        category: "sans-serif"
+    },
+    {
+        family: "Mukta Malar",
+        category: "sans-serif"
+    },
+    {
+        family: "Mukta Vaani",
+        category: "sans-serif"
+    },
+    {
+        family: "Mulish",
+        category: "sans-serif"
+    },
+    {
+        family: "Murecho",
+        category: "sans-serif"
+    },
+    {
+        family: "MuseoModerno",
+        category: "cursive"
+    },
+    {
+        family: "My Soul",
+        category: "cursive"
+    },
+    {
+        family: "Mynerve",
+        category: "cursive"
+    },
+    {
+        family: "Mystery Quest",
+        category: "cursive"
+    },
+    {
+        family: "NTR",
+        category: "sans-serif"
+    },
+    {
+        family: "Nabla",
+        category: "cursive"
+    },
+    {
+        family: "Nanum Brush Script",
+        category: "cursive"
+    },
+    {
+        family: "Nanum Gothic",
+        category: "sans-serif"
+    },
+    {
+        family: "Nanum Gothic Coding",
+        category: "monospace"
+    },
+    {
+        family: "Nanum Myeongjo",
+        category: "serif"
+    },
+    {
+        family: "Nanum Pen Script",
+        category: "cursive"
+    },
+    {
+        family: "Neonderthaw",
+        category: "cursive"
+    },
+    {
+        family: "Nerko One",
+        category: "cursive"
+    },
+    {
+        family: "Neucha",
+        category: "cursive"
+    },
+    {
+        family: "Neuton",
+        category: "serif"
+    },
+    {
+        family: "New Rocker",
+        category: "cursive"
+    },
+    {
+        family: "New Tegomin",
+        category: "serif"
+    },
+    {
+        family: "News Cycle",
+        category: "sans-serif"
+    },
+    {
+        family: "Newsreader",
+        category: "serif"
+    },
+    {
+        family: "Niconne",
+        category: "cursive"
+    },
+    {
+        family: "Niramit",
+        category: "sans-serif"
+    },
+    {
+        family: "Nixie One",
+        category: "cursive"
+    },
+    {
+        family: "Nobile",
+        category: "sans-serif"
+    },
+    {
+        family: "Nokora",
+        category: "sans-serif"
+    },
+    {
+        family: "Norican",
+        category: "cursive"
+    },
+    {
+        family: "Nosifer",
+        category: "cursive"
+    },
+    {
+        family: "Notable",
+        category: "sans-serif"
+    },
+    {
+        family: "Nothing You Could Do",
+        category: "cursive"
+    },
+    {
+        family: "Noticia Text",
+        category: "serif"
+    },
+    {
+        family: "Noto Color Emoji",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Emoji",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Kufi Arabic",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Music",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Naskh Arabic",
+        category: "serif"
+    },
+    {
+        family: "Noto Nastaliq Urdu",
+        category: "serif"
+    },
+    {
+        family: "Noto Rashi Hebrew",
+        category: "serif"
+    },
+    {
+        family: "Noto Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Adlam",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Adlam Unjoined",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Anatolian Hieroglyphs",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Arabic",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Armenian",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Avestan",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Balinese",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Bamum",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Bassa Vah",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Batak",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Bengali",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Bhaiksuki",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Brahmi",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Buginese",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Buhid",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Canadian Aboriginal",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Carian",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Caucasian Albanian",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Chakma",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Cham",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Cherokee",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Chorasmian",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Coptic",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Cuneiform",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Cypriot",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Deseret",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Devanagari",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans cursive",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Duployan",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Egyptian Hieroglyphs",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Elbasan",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Elymaic",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Ethiopic",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Georgian",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Glagolitic",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Gothic",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Grantha",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Gujarati",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Gunjala Gondi",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Gurmukhi",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans HK",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Hanifi Rohingya",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Hanunoo",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Hatran",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Hebrew",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Imperial Aramaic",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Indic Siyaq Numbers",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Inscriptional Pahlavi",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Inscriptional Parthian",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans JP",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Javanese",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans KR",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Kaithi",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Kannada",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Kayah Li",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Kharoshthi",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Khmer",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Khojki",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Khudawadi",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Lao",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Lao Looped",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Lepcha",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Limbu",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Linear A",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Linear B",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Lisu",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Lycian",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Lydian",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Mahajani",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Malayalam",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Mandaic",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Manichaean",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Marchen",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Masaram Gondi",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Math",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Mayan Numerals",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Medefaidrin",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Meetei Mayek",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Mende Kikakui",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Meroitic",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Miao",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Modi",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Mongolian",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Mono",
+        category: "monospace"
+    },
+    {
+        family: "Noto Sans Mro",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Multani",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Myanmar",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans NKo",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Nabataean",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Nag Mundari",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Nandinagari",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans New Tai Lue",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Newa",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Nushu",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Ogham",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Ol Chiki",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Old Hungarian",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Old Italic",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Old North Arabian",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Old Permic",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Old Persian",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Old Sogdian",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Old South Arabian",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Old Turkic",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Oriya",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Osage",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Osmanya",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Pahawh Hmong",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Palmyrene",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Pau Cin Hau",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Phags Pa",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Phoenician",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Psalter Pahlavi",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Rejang",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Runic",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans SC",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Samaritan",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Saurashtra",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Sharada",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Shavian",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Siddham",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans SignWriting",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Sinhala",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Sogdian",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Sora Sompeng",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Soyombo",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Sundanese",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Syloti Nagri",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Symbols",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Symbols 2",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Syriac",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans TC",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Tagalog",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Tagbanwa",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Tai Le",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Tai Tham",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Tai Viet",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Takri",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Tamil",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Tamil Supplement",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Tangsa",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Telugu",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Thaana",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Thai",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Thai Looped",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Tifinagh",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Tirhuta",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Ugaritic",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Vai",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Wancho",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Warang Citi",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Yi",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Sans Zanabazar Square",
+        category: "sans-serif"
+    },
+    {
+        family: "Noto Serif",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Ahom",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Armenian",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Balinese",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Bengali",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Devanagari",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif cursive",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Dogra",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Ethiopic",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Georgian",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Grantha",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Gujarati",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Gurmukhi",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif HK",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Hebrew",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif JP",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif KR",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Kannada",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Khmer",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Khojki",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Lao",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Malayalam",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Myanmar",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif NP Hmong",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Oriya",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Ottoman Siyaq",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif SC",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Sinhala",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif TC",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Tamil",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Tangut",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Telugu",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Thai",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Tibetan",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Toto",
+        category: "serif"
+    },
+    {
+        family: "Noto Serif Yezidi",
+        category: "serif"
+    },
+    {
+        family: "Noto Traditional Nushu",
+        category: "sans-serif"
+    },
+    {
+        family: "Nova Cut",
+        category: "cursive"
+    },
+    {
+        family: "Nova Flat",
+        category: "cursive"
+    },
+    {
+        family: "Nova Mono",
+        category: "monospace"
+    },
+    {
+        family: "Nova Oval",
+        category: "cursive"
+    },
+    {
+        family: "Nova Round",
+        category: "cursive"
+    },
+    {
+        family: "Nova Script",
+        category: "cursive"
+    },
+    {
+        family: "Nova Slim",
+        category: "cursive"
+    },
+    {
+        family: "Nova Square",
+        category: "cursive"
+    },
+    {
+        family: "Numans",
+        category: "sans-serif"
+    },
+    {
+        family: "Nunito",
+        category: "sans-serif"
+    },
+    {
+        family: "Nunito Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Nuosu SIL",
+        category: "serif"
+    },
+    {
+        family: "Odibee Sans",
+        category: "cursive"
+    },
+    {
+        family: "Odor Mean Chey",
+        category: "serif"
+    },
+    {
+        family: "Offside",
+        category: "cursive"
+    },
+    {
+        family: "Oi",
+        category: "cursive"
+    },
+    {
+        family: "Old Standard TT",
+        category: "serif"
+    },
+    {
+        family: "Oldenburg",
+        category: "cursive"
+    },
+    {
+        family: "Ole",
+        category: "cursive"
+    },
+    {
+        family: "Oleo Script",
+        category: "cursive"
+    },
+    {
+        family: "Oleo Script Swash Caps",
+        category: "cursive"
+    },
+    {
+        family: "Oooh Baby",
+        category: "cursive"
+    },
+    {
+        family: "Open Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Oranienbaum",
+        category: "serif"
+    },
+    {
+        family: "Orbit",
+        category: "sans-serif"
+    },
+    {
+        family: "Orbitron",
+        category: "sans-serif"
+    },
+    {
+        family: "Oregano",
+        category: "cursive"
+    },
+    {
+        family: "Orelega One",
+        category: "cursive"
+    },
+    {
+        family: "Orienta",
+        category: "sans-serif"
+    },
+    {
+        family: "Original Surfer",
+        category: "cursive"
+    },
+    {
+        family: "Oswald",
+        category: "sans-serif"
+    },
+    {
+        family: "Outfit",
+        category: "sans-serif"
+    },
+    {
+        family: "Over the Rainbow",
+        category: "cursive"
+    },
+    {
+        family: "Overlock",
+        category: "cursive"
+    },
+    {
+        family: "Overlock SC",
+        category: "cursive"
+    },
+    {
+        family: "Overpass",
+        category: "sans-serif"
+    },
+    {
+        family: "Overpass Mono",
+        category: "monospace"
+    },
+    {
+        family: "Ovo",
+        category: "serif"
+    },
+    {
+        family: "Oxanium",
+        category: "cursive"
+    },
+    {
+        family: "Oxygen",
+        category: "sans-serif"
+    },
+    {
+        family: "Oxygen Mono",
+        category: "monospace"
+    },
+    {
+        family: "PT Mono",
+        category: "monospace"
+    },
+    {
+        family: "PT Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "PT Sans Caption",
+        category: "sans-serif"
+    },
+    {
+        family: "PT Sans Narrow",
+        category: "sans-serif"
+    },
+    {
+        family: "PT Serif",
+        category: "serif"
+    },
+    {
+        family: "PT Serif Caption",
+        category: "serif"
+    },
+    {
+        family: "Pacifico",
+        category: "cursive"
+    },
+    {
+        family: "Padauk",
+        category: "sans-serif"
+    },
+    {
+        family: "Padyakke Expanded One",
+        category: "cursive"
+    },
+    {
+        family: "Palanquin",
+        category: "sans-serif"
+    },
+    {
+        family: "Palanquin Dark",
+        category: "sans-serif"
+    },
+    {
+        family: "Palette Mosaic",
+        category: "cursive"
+    },
+    {
+        family: "Pangolin",
+        category: "cursive"
+    },
+    {
+        family: "Paprika",
+        category: "cursive"
+    },
+    {
+        family: "Parisienne",
+        category: "cursive"
+    },
+    {
+        family: "Passero One",
+        category: "cursive"
+    },
+    {
+        family: "Passion One",
+        category: "cursive"
+    },
+    {
+        family: "Passions Conflict",
+        category: "cursive"
+    },
+    {
+        family: "Pathway Extreme",
+        category: "sans-serif"
+    },
+    {
+        family: "Pathway Gothic One",
+        category: "sans-serif"
+    },
+    {
+        family: "Patrick Hand",
+        category: "cursive"
+    },
+    {
+        family: "Patrick Hand SC",
+        category: "cursive"
+    },
+    {
+        family: "Pattaya",
+        category: "sans-serif"
+    },
+    {
+        family: "Patua One",
+        category: "cursive"
+    },
+    {
+        family: "Pavanam",
+        category: "sans-serif"
+    },
+    {
+        family: "Paytone One",
+        category: "sans-serif"
+    },
+    {
+        family: "Peddana",
+        category: "serif"
+    },
+    {
+        family: "Peralta",
+        category: "cursive"
+    },
+    {
+        family: "Permanent Marker",
+        category: "cursive"
+    },
+    {
+        family: "Petemoss",
+        category: "cursive"
+    },
+    {
+        family: "Petit Formal Script",
+        category: "cursive"
+    },
+    {
+        family: "Petrona",
+        category: "serif"
+    },
+    {
+        family: "Philosopher",
+        category: "sans-serif"
+    },
+    {
+        family: "Phudu",
+        category: "cursive"
+    },
+    {
+        family: "Piazzolla",
+        category: "serif"
+    },
+    {
+        family: "Piedra",
+        category: "cursive"
+    },
+    {
+        family: "Pinyon Script",
+        category: "cursive"
+    },
+    {
+        family: "Pirata One",
+        category: "cursive"
+    },
+    {
+        family: "Plaster",
+        category: "cursive"
+    },
+    {
+        family: "Play",
+        category: "sans-serif"
+    },
+    {
+        family: "Playball",
+        category: "cursive"
+    },
+    {
+        family: "Playfair",
+        category: "serif"
+    },
+    {
+        family: "Playfair cursive",
+        category: "serif"
+    },
+    {
+        family: "Playfair cursive SC",
+        category: "serif"
+    },
+    {
+        family: "Plus Jakarta Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Podkova",
+        category: "serif"
+    },
+    {
+        family: "Poiret One",
+        category: "cursive"
+    },
+    {
+        family: "Poller One",
+        category: "cursive"
+    },
+    {
+        family: "Poltawski Nowy",
+        category: "serif"
+    },
+    {
+        family: "Poly",
+        category: "serif"
+    },
+    {
+        family: "Pompiere",
+        category: "cursive"
+    },
+    {
+        family: "Pontano Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Poor Story",
+        category: "cursive"
+    },
+    {
+        family: "Poppins",
+        category: "sans-serif"
+    },
+    {
+        family: "Port Lligat Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Port Lligat Slab",
+        category: "serif"
+    },
+    {
+        family: "Potta One",
+        category: "cursive"
+    },
+    {
+        family: "Pragati Narrow",
+        category: "sans-serif"
+    },
+    {
+        family: "Praise",
+        category: "cursive"
+    },
+    {
+        family: "Prata",
+        category: "serif"
+    },
+    {
+        family: "Preahvihear",
+        category: "sans-serif"
+    },
+    {
+        family: "Press Start 2P",
+        category: "cursive"
+    },
+    {
+        family: "Pridi",
+        category: "serif"
+    },
+    {
+        family: "Princess Sofia",
+        category: "cursive"
+    },
+    {
+        family: "Prociono",
+        category: "serif"
+    },
+    {
+        family: "Prompt",
+        category: "sans-serif"
+    },
+    {
+        family: "Prosto One",
+        category: "cursive"
+    },
+    {
+        family: "Proza Libre",
+        category: "sans-serif"
+    },
+    {
+        family: "Public Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Puppies Play",
+        category: "cursive"
+    },
+    {
+        family: "Puritan",
+        category: "sans-serif"
+    },
+    {
+        family: "Purple Purse",
+        category: "cursive"
+    },
+    {
+        family: "Qahiri",
+        category: "sans-serif"
+    },
+    {
+        family: "Quando",
+        category: "serif"
+    },
+    {
+        family: "Quantico",
+        category: "sans-serif"
+    },
+    {
+        family: "Quattrocento",
+        category: "serif"
+    },
+    {
+        family: "Quattrocento Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Questrial",
+        category: "sans-serif"
+    },
+    {
+        family: "Quicksand",
+        category: "sans-serif"
+    },
+    {
+        family: "Quintessential",
+        category: "cursive"
+    },
+    {
+        family: "Qwigley",
+        category: "cursive"
+    },
+    {
+        family: "Qwitcher Grypen",
+        category: "cursive"
+    },
+    {
+        family: "Racing Sans One",
+        category: "cursive"
+    },
+    {
+        family: "Radio Canada",
+        category: "sans-serif"
+    },
+    {
+        family: "Radley",
+        category: "serif"
+    },
+    {
+        family: "Rajdhani",
+        category: "sans-serif"
+    },
+    {
+        family: "Rakkas",
+        category: "cursive"
+    },
+    {
+        family: "Raleway",
+        category: "sans-serif"
+    },
+    {
+        family: "Raleway Dots",
+        category: "cursive"
+    },
+    {
+        family: "Ramabhadra",
+        category: "sans-serif"
+    },
+    {
+        family: "Ramaraja",
+        category: "serif"
+    },
+    {
+        family: "Rambla",
+        category: "sans-serif"
+    },
+    {
+        family: "Rammetto One",
+        category: "cursive"
+    },
+    {
+        family: "Rampart One",
+        category: "cursive"
+    },
+    {
+        family: "Ranchers",
+        category: "cursive"
+    },
+    {
+        family: "Rancho",
+        category: "cursive"
+    },
+    {
+        family: "Ranga",
+        category: "cursive"
+    },
+    {
+        family: "Rasa",
+        category: "serif"
+    },
+    {
+        family: "Rationale",
+        category: "sans-serif"
+    },
+    {
+        family: "Ravi Prakash",
+        category: "cursive"
+    },
+    {
+        family: "Readex Pro",
+        category: "sans-serif"
+    },
+    {
+        family: "Recursive",
+        category: "sans-serif"
+    },
+    {
+        family: "Red Hat cursive",
+        category: "sans-serif"
+    },
+    {
+        family: "Red Hat Mono",
+        category: "monospace"
+    },
+    {
+        family: "Red Hat Text",
+        category: "sans-serif"
+    },
+    {
+        family: "Red Rose",
+        category: "cursive"
+    },
+    {
+        family: "Redacted",
+        category: "cursive"
+    },
+    {
+        family: "Redacted Script",
+        category: "cursive"
+    },
+    {
+        family: "Redressed",
+        category: "cursive"
+    },
+    {
+        family: "Reem Kufi",
+        category: "sans-serif"
+    },
+    {
+        family: "Reem Kufi Fun",
+        category: "sans-serif"
+    },
+    {
+        family: "Reem Kufi Ink",
+        category: "sans-serif"
+    },
+    {
+        family: "Reenie Beanie",
+        category: "cursive"
+    },
+    {
+        family: "Reggae One",
+        category: "cursive"
+    },
+    {
+        family: "Revalia",
+        category: "cursive"
+    },
+    {
+        family: "Rhodium Libre",
+        category: "serif"
+    },
+    {
+        family: "Ribeye",
+        category: "cursive"
+    },
+    {
+        family: "Ribeye Marrow",
+        category: "cursive"
+    },
+    {
+        family: "Righteous",
+        category: "cursive"
+    },
+    {
+        family: "Risque",
+        category: "cursive"
+    },
+    {
+        family: "Road Rage",
+        category: "cursive"
+    },
+    {
+        family: "Roboto",
+        category: "sans-serif"
+    },
+    {
+        family: "Roboto Condensed",
+        category: "sans-serif"
+    },
+    {
+        family: "Roboto Flex",
+        category: "sans-serif"
+    },
+    {
+        family: "Roboto Mono",
+        category: "monospace"
+    },
+    {
+        family: "Roboto Serif",
+        category: "serif"
+    },
+    {
+        family: "Roboto Slab",
+        category: "serif"
+    },
+    {
+        family: "Rochester",
+        category: "cursive"
+    },
+    {
+        family: "Rock 3D",
+        category: "cursive"
+    },
+    {
+        family: "Rock Salt",
+        category: "cursive"
+    },
+    {
+        family: "RocknRoll One",
+        category: "sans-serif"
+    },
+    {
+        family: "Rokkitt",
+        category: "serif"
+    },
+    {
+        family: "Romanesco",
+        category: "cursive"
+    },
+    {
+        family: "Ropa Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Rosario",
+        category: "sans-serif"
+    },
+    {
+        family: "Rosarivo",
+        category: "serif"
+    },
+    {
+        family: "Rouge Script",
+        category: "cursive"
+    },
+    {
+        family: "Rowdies",
+        category: "cursive"
+    },
+    {
+        family: "Rozha One",
+        category: "serif"
+    },
+    {
+        family: "Rubik",
+        category: "sans-serif"
+    },
+    {
+        family: "Rubik 80s Fade",
+        category: "cursive"
+    },
+    {
+        family: "Rubik Beastly",
+        category: "cursive"
+    },
+    {
+        family: "Rubik Bubbles",
+        category: "cursive"
+    },
+    {
+        family: "Rubik Burned",
+        category: "cursive"
+    },
+    {
+        family: "Rubik Dirt",
+        category: "cursive"
+    },
+    {
+        family: "Rubik Distressed",
+        category: "cursive"
+    },
+    {
+        family: "Rubik Gemstones",
+        category: "cursive"
+    },
+    {
+        family: "Rubik Glitch",
+        category: "cursive"
+    },
+    {
+        family: "Rubik Iso",
+        category: "cursive"
+    },
+    {
+        family: "Rubik Marker Hatch",
+        category: "cursive"
+    },
+    {
+        family: "Rubik Maze",
+        category: "cursive"
+    },
+    {
+        family: "Rubik Microbe",
+        category: "cursive"
+    },
+    {
+        family: "Rubik Mono One",
+        category: "sans-serif"
+    },
+    {
+        family: "Rubik Moonrocks",
+        category: "cursive"
+    },
+    {
+        family: "Rubik Pixels",
+        category: "cursive"
+    },
+    {
+        family: "Rubik Puddles",
+        category: "cursive"
+    },
+    {
+        family: "Rubik Spray Paint",
+        category: "cursive"
+    },
+    {
+        family: "Rubik Storm",
+        category: "cursive"
+    },
+    {
+        family: "Rubik Vinyl",
+        category: "cursive"
+    },
+    {
+        family: "Rubik Wet Paint",
+        category: "cursive"
+    },
+    {
+        family: "Ruda",
+        category: "sans-serif"
+    },
+    {
+        family: "Rufina",
+        category: "serif"
+    },
+    {
+        family: "Ruge Boogie",
+        category: "cursive"
+    },
+    {
+        family: "Ruluko",
+        category: "sans-serif"
+    },
+    {
+        family: "Rum Raisin",
+        category: "sans-serif"
+    },
+    {
+        family: "Ruslan cursive",
+        category: "cursive"
+    },
+    {
+        family: "Russo One",
+        category: "sans-serif"
+    },
+    {
+        family: "Ruthie",
+        category: "cursive"
+    },
+    {
+        family: "Rye",
+        category: "cursive"
+    },
+    {
+        family: "STIX Two Text",
+        category: "serif"
+    },
+    {
+        family: "Sacramento",
+        category: "cursive"
+    },
+    {
+        family: "Sahitya",
+        category: "serif"
+    },
+    {
+        family: "Sail",
+        category: "cursive"
+    },
+    {
+        family: "Saira",
+        category: "sans-serif"
+    },
+    {
+        family: "Saira Condensed",
+        category: "sans-serif"
+    },
+    {
+        family: "Saira Extra Condensed",
+        category: "sans-serif"
+    },
+    {
+        family: "Saira Semi Condensed",
+        category: "sans-serif"
+    },
+    {
+        family: "Saira Stencil One",
+        category: "cursive"
+    },
+    {
+        family: "Salsa",
+        category: "cursive"
+    },
+    {
+        family: "Sanchez",
+        category: "serif"
+    },
+    {
+        family: "Sancreek",
+        category: "cursive"
+    },
+    {
+        family: "Sansita",
+        category: "sans-serif"
+    },
+    {
+        family: "Sansita Swashed",
+        category: "cursive"
+    },
+    {
+        family: "Sarabun",
+        category: "sans-serif"
+    },
+    {
+        family: "Sarala",
+        category: "sans-serif"
+    },
+    {
+        family: "Sarina",
+        category: "cursive"
+    },
+    {
+        family: "Sarpanch",
+        category: "sans-serif"
+    },
+    {
+        family: "Sassy Frass",
+        category: "cursive"
+    },
+    {
+        family: "Satisfy",
+        category: "cursive"
+    },
+    {
+        family: "Sawarabi Gothic",
+        category: "sans-serif"
+    },
+    {
+        family: "Sawarabi Mincho",
+        category: "serif"
+    },
+    {
+        family: "Scada",
+        category: "sans-serif"
+    },
+    {
+        family: "Scheherazade New",
+        category: "serif"
+    },
+    {
+        family: "Schibsted Grotesk",
+        category: "sans-serif"
+    },
+    {
+        family: "Schoolbell",
+        category: "cursive"
+    },
+    {
+        family: "Scope One",
+        category: "serif"
+    },
+    {
+        family: "Seaweed Script",
+        category: "cursive"
+    },
+    {
+        family: "Secular One",
+        category: "sans-serif"
+    },
+    {
+        family: "Sedgwick Ave",
+        category: "cursive"
+    },
+    {
+        family: "Sedgwick Ave cursive",
+        category: "cursive"
+    },
+    {
+        family: "Sen",
+        category: "sans-serif"
+    },
+    {
+        family: "Send Flowers",
+        category: "cursive"
+    },
+    {
+        family: "Sevillana",
+        category: "cursive"
+    },
+    {
+        family: "Seymour One",
+        category: "sans-serif"
+    },
+    {
+        family: "Shadows Into Light",
+        category: "cursive"
+    },
+    {
+        family: "Shadows Into Light Two",
+        category: "cursive"
+    },
+    {
+        family: "Shalimar",
+        category: "cursive"
+    },
+    {
+        family: "Shantell Sans",
+        category: "cursive"
+    },
+    {
+        family: "Shanti",
+        category: "sans-serif"
+    },
+    {
+        family: "Share",
+        category: "cursive"
+    },
+    {
+        family: "Share Tech",
+        category: "sans-serif"
+    },
+    {
+        family: "Share Tech Mono",
+        category: "monospace"
+    },
+    {
+        family: "Shippori Antique",
+        category: "sans-serif"
+    },
+    {
+        family: "Shippori Antique B1",
+        category: "sans-serif"
+    },
+    {
+        family: "Shippori Mincho",
+        category: "serif"
+    },
+    {
+        family: "Shippori Mincho B1",
+        category: "serif"
+    },
+    {
+        family: "Shizuru",
+        category: "cursive"
+    },
+    {
+        family: "Shojumaru",
+        category: "cursive"
+    },
+    {
+        family: "Short Stack",
+        category: "cursive"
+    },
+    {
+        family: "Shrikhand",
+        category: "cursive"
+    },
+    {
+        family: "Siemreap",
+        category: "cursive"
+    },
+    {
+        family: "Sigmar",
+        category: "cursive"
+    },
+    {
+        family: "Sigmar One",
+        category: "cursive"
+    },
+    {
+        family: "Signika",
+        category: "sans-serif"
+    },
+    {
+        family: "Signika Negative",
+        category: "sans-serif"
+    },
+    {
+        family: "Silkscreen",
+        category: "cursive"
+    },
+    {
+        family: "Simonetta",
+        category: "cursive"
+    },
+    {
+        family: "Single Day",
+        category: "cursive"
+    },
+    {
+        family: "Sintony",
+        category: "sans-serif"
+    },
+    {
+        family: "Sirin Stencil",
+        category: "cursive"
+    },
+    {
+        family: "Six Caps",
+        category: "sans-serif"
+    },
+    {
+        family: "Skranji",
+        category: "cursive"
+    },
+    {
+        family: "Slabo 13px",
+        category: "serif"
+    },
+    {
+        family: "Slabo 27px",
+        category: "serif"
+    },
+    {
+        family: "Slackey",
+        category: "cursive"
+    },
+    {
+        family: "Slackside One",
+        category: "cursive"
+    },
+    {
+        family: "Smokum",
+        category: "cursive"
+    },
+    {
+        family: "Smooch",
+        category: "cursive"
+    },
+    {
+        family: "Smooch Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Smythe",
+        category: "cursive"
+    },
+    {
+        family: "Sniglet",
+        category: "cursive"
+    },
+    {
+        family: "Snippet",
+        category: "sans-serif"
+    },
+    {
+        family: "Snowburst One",
+        category: "cursive"
+    },
+    {
+        family: "Sofadi One",
+        category: "cursive"
+    },
+    {
+        family: "Sofia",
+        category: "cursive"
+    },
+    {
+        family: "Sofia Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Sofia Sans Condensed",
+        category: "sans-serif"
+    },
+    {
+        family: "Sofia Sans Extra Condensed",
+        category: "sans-serif"
+    },
+    {
+        family: "Sofia Sans Semi Condensed",
+        category: "sans-serif"
+    },
+    {
+        family: "Solitreo",
+        category: "cursive"
+    },
+    {
+        family: "Solway",
+        category: "serif"
+    },
+    {
+        family: "Song Myung",
+        category: "serif"
+    },
+    {
+        family: "Sono",
+        category: "sans-serif"
+    },
+    {
+        family: "Sonsie One",
+        category: "cursive"
+    },
+    {
+        family: "Sora",
+        category: "sans-serif"
+    },
+    {
+        family: "Sorts Mill Goudy",
+        category: "serif"
+    },
+    {
+        family: "Source Code Pro",
+        category: "monospace"
+    },
+    {
+        family: "Source Sans 3",
+        category: "sans-serif"
+    },
+    {
+        family: "Source Serif 4",
+        category: "serif"
+    },
+    {
+        family: "Space Grotesk",
+        category: "sans-serif"
+    },
+    {
+        family: "Space Mono",
+        category: "monospace"
+    },
+    {
+        family: "Special Elite",
+        category: "cursive"
+    },
+    {
+        family: "Spectral",
+        category: "serif"
+    },
+    {
+        family: "Spectral SC",
+        category: "serif"
+    },
+    {
+        family: "Spicy Rice",
+        category: "cursive"
+    },
+    {
+        family: "Spinnaker",
+        category: "sans-serif"
+    },
+    {
+        family: "Spirax",
+        category: "cursive"
+    },
+    {
+        family: "Splash",
+        category: "cursive"
+    },
+    {
+        family: "Spline Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Spline Sans Mono",
+        category: "monospace"
+    },
+    {
+        family: "Squada One",
+        category: "cursive"
+    },
+    {
+        family: "Square Peg",
+        category: "cursive"
+    },
+    {
+        family: "Sree Krushnadevaraya",
+        category: "serif"
+    },
+    {
+        family: "Sriracha",
+        category: "cursive"
+    },
+    {
+        family: "Srisakdi",
+        category: "cursive"
+    },
+    {
+        family: "Staatliches",
+        category: "cursive"
+    },
+    {
+        family: "Stalemate",
+        category: "cursive"
+    },
+    {
+        family: "Stalinist One",
+        category: "cursive"
+    },
+    {
+        family: "Stardos Stencil",
+        category: "cursive"
+    },
+    {
+        family: "Stick",
+        category: "sans-serif"
+    },
+    {
+        family: "Stick No Bills",
+        category: "sans-serif"
+    },
+    {
+        family: "Stint Ultra Condensed",
+        category: "cursive"
+    },
+    {
+        family: "Stint Ultra Expanded",
+        category: "cursive"
+    },
+    {
+        family: "Stoke",
+        category: "serif"
+    },
+    {
+        family: "Strait",
+        category: "sans-serif"
+    },
+    {
+        family: "Style Script",
+        category: "cursive"
+    },
+    {
+        family: "Stylish",
+        category: "sans-serif"
+    },
+    {
+        family: "Sue Ellen Francisco",
+        category: "cursive"
+    },
+    {
+        family: "Suez One",
+        category: "serif"
+    },
+    {
+        family: "Sulphur Point",
+        category: "sans-serif"
+    },
+    {
+        family: "Sumana",
+        category: "serif"
+    },
+    {
+        family: "Sunflower",
+        category: "sans-serif"
+    },
+    {
+        family: "Sunshiney",
+        category: "cursive"
+    },
+    {
+        family: "Supermercado One",
+        category: "cursive"
+    },
+    {
+        family: "Sura",
+        category: "serif"
+    },
+    {
+        family: "Suranna",
+        category: "serif"
+    },
+    {
+        family: "Suravaram",
+        category: "serif"
+    },
+    {
+        family: "Suwannaphum",
+        category: "serif"
+    },
+    {
+        family: "Swanky and Moo Moo",
+        category: "cursive"
+    },
+    {
+        family: "Syncopate",
+        category: "sans-serif"
+    },
+    {
+        family: "Syne",
+        category: "sans-serif"
+    },
+    {
+        family: "Syne Mono",
+        category: "monospace"
+    },
+    {
+        family: "Syne Tactile",
+        category: "cursive"
+    },
+    {
+        family: "Tai Heritage Pro",
+        category: "serif"
+    },
+    {
+        family: "Tajawal",
+        category: "sans-serif"
+    },
+    {
+        family: "Tangerine",
+        category: "cursive"
+    },
+    {
+        family: "Tapestry",
+        category: "cursive"
+    },
+    {
+        family: "Taprom",
+        category: "cursive"
+    },
+    {
+        family: "Tauri",
+        category: "sans-serif"
+    },
+    {
+        family: "Taviraj",
+        category: "serif"
+    },
+    {
+        family: "Teko",
+        category: "sans-serif"
+    },
+    {
+        family: "Telex",
+        category: "sans-serif"
+    },
+    {
+        family: "Tenali Ramakrishna",
+        category: "sans-serif"
+    },
+    {
+        family: "Tenor Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Text Me One",
+        category: "sans-serif"
+    },
+    {
+        family: "Texturina",
+        category: "serif"
+    },
+    {
+        family: "Thasadith",
+        category: "sans-serif"
+    },
+    {
+        family: "The Girl Next Door",
+        category: "cursive"
+    },
+    {
+        family: "The Nautigal",
+        category: "cursive"
+    },
+    {
+        family: "Tienne",
+        category: "serif"
+    },
+    {
+        family: "Tillana",
+        category: "cursive"
+    },
+    {
+        family: "Tilt Neon",
+        category: "cursive"
+    },
+    {
+        family: "Tilt Prism",
+        category: "cursive"
+    },
+    {
+        family: "Tilt Warp",
+        category: "cursive"
+    },
+    {
+        family: "Timmana",
+        category: "sans-serif"
+    },
+    {
+        family: "Tinos",
+        category: "serif"
+    },
+    {
+        family: "Tiro Bangla",
+        category: "serif"
+    },
+    {
+        family: "Tiro Devanagari Hindi",
+        category: "serif"
+    },
+    {
+        family: "Tiro Devanagari Marathi",
+        category: "serif"
+    },
+    {
+        family: "Tiro Devanagari Sanskrit",
+        category: "serif"
+    },
+    {
+        family: "Tiro Gurmukhi",
+        category: "serif"
+    },
+    {
+        family: "Tiro Kannada",
+        category: "serif"
+    },
+    {
+        family: "Tiro Tamil",
+        category: "serif"
+    },
+    {
+        family: "Tiro Telugu",
+        category: "serif"
+    },
+    {
+        family: "Titan One",
+        category: "cursive"
+    },
+    {
+        family: "Titillium Web",
+        category: "sans-serif"
+    },
+    {
+        family: "Tomorrow",
+        category: "sans-serif"
+    },
+    {
+        family: "Tourney",
+        category: "cursive"
+    },
+    {
+        family: "Trade Winds",
+        category: "cursive"
+    },
+    {
+        family: "Train One",
+        category: "cursive"
+    },
+    {
+        family: "Trirong",
+        category: "serif"
+    },
+    {
+        family: "Trispace",
+        category: "sans-serif"
+    },
+    {
+        family: "Trocchi",
+        category: "serif"
+    },
+    {
+        family: "Trochut",
+        category: "cursive"
+    },
+    {
+        family: "Truculenta",
+        category: "sans-serif"
+    },
+    {
+        family: "Trykker",
+        category: "serif"
+    },
+    {
+        family: "Tsukimi Rounded",
+        category: "sans-serif"
+    },
+    {
+        family: "Tulpen One",
+        category: "cursive"
+    },
+    {
+        family: "Turret Road",
+        category: "cursive"
+    },
+    {
+        family: "Twinkle Star",
+        category: "cursive"
+    },
+    {
+        family: "Ubuntu",
+        category: "sans-serif"
+    },
+    {
+        family: "Ubuntu Condensed",
+        category: "sans-serif"
+    },
+    {
+        family: "Ubuntu Mono",
+        category: "monospace"
+    },
+    {
+        family: "Uchen",
+        category: "serif"
+    },
+    {
+        family: "Ultra",
+        category: "serif"
+    },
+    {
+        family: "Unbounded",
+        category: "cursive"
+    },
+    {
+        family: "Uncial Antiqua",
+        category: "cursive"
+    },
+    {
+        family: "Underdog",
+        category: "cursive"
+    },
+    {
+        family: "Unica One",
+        category: "cursive"
+    },
+    {
+        family: "UnifrakturCook",
+        category: "cursive"
+    },
+    {
+        family: "UnifrakturMaguntia",
+        category: "cursive"
+    },
+    {
+        family: "Unkempt",
+        category: "cursive"
+    },
+    {
+        family: "Unlock",
+        category: "cursive"
+    },
+    {
+        family: "Unna",
+        category: "serif"
+    },
+    {
+        family: "Updock",
+        category: "cursive"
+    },
+    {
+        family: "Urbanist",
+        category: "sans-serif"
+    },
+    {
+        family: "VT323",
+        category: "monospace"
+    },
+    {
+        family: "Vampiro One",
+        category: "cursive"
+    },
+    {
+        family: "Varela",
+        category: "sans-serif"
+    },
+    {
+        family: "Varela Round",
+        category: "sans-serif"
+    },
+    {
+        family: "Varta",
+        category: "sans-serif"
+    },
+    {
+        family: "Vast Shadow",
+        category: "cursive"
+    },
+    {
+        family: "Vazirmatn",
+        category: "sans-serif"
+    },
+    {
+        family: "Vesper Libre",
+        category: "serif"
+    },
+    {
+        family: "Viaoda Libre",
+        category: "cursive"
+    },
+    {
+        family: "Vibes",
+        category: "cursive"
+    },
+    {
+        family: "Vibur",
+        category: "cursive"
+    },
+    {
+        family: "Vidaloka",
+        category: "serif"
+    },
+    {
+        family: "Viga",
+        category: "sans-serif"
+    },
+    {
+        family: "Vina Sans",
+        category: "cursive"
+    },
+    {
+        family: "Voces",
+        category: "cursive"
+    },
+    {
+        family: "Volkhov",
+        category: "serif"
+    },
+    {
+        family: "Vollkorn",
+        category: "serif"
+    },
+    {
+        family: "Vollkorn SC",
+        category: "serif"
+    },
+    {
+        family: "Voltaire",
+        category: "sans-serif"
+    },
+    {
+        family: "Vujahday Script",
+        category: "cursive"
+    },
+    {
+        family: "Waiting for the Sunrise",
+        category: "cursive"
+    },
+    {
+        family: "Wallpoet",
+        category: "cursive"
+    },
+    {
+        family: "Walter Turncoat",
+        category: "cursive"
+    },
+    {
+        family: "Warnes",
+        category: "cursive"
+    },
+    {
+        family: "Water Brush",
+        category: "cursive"
+    },
+    {
+        family: "Waterfall",
+        category: "cursive"
+    },
+    {
+        family: "Wellfleet",
+        category: "cursive"
+    },
+    {
+        family: "Wendy One",
+        category: "sans-serif"
+    },
+    {
+        family: "Whisper",
+        category: "cursive"
+    },
+    {
+        family: "WindSong",
+        category: "cursive"
+    },
+    {
+        family: "Wire One",
+        category: "sans-serif"
+    },
+    {
+        family: "Wix Madefor cursive",
+        category: "sans-serif"
+    },
+    {
+        family: "Wix Madefor Text",
+        category: "sans-serif"
+    },
+    {
+        family: "Work Sans",
+        category: "sans-serif"
+    },
+    {
+        family: "Xanh Mono",
+        category: "monospace"
+    },
+    {
+        family: "Yaldevi",
+        category: "sans-serif"
+    },
+    {
+        family: "Yanone Kaffeesatz",
+        category: "sans-serif"
+    },
+    {
+        family: "Yantramanav",
+        category: "sans-serif"
+    },
+    {
+        family: "Yatra One",
+        category: "cursive"
+    },
+    {
+        family: "Yellowtail",
+        category: "cursive"
+    },
+    {
+        family: "Yeon Sung",
+        category: "cursive"
+    },
+    {
+        family: "Yeseva One",
+        category: "cursive"
+    },
+    {
+        family: "Yesteryear",
+        category: "cursive"
+    },
+    {
+        family: "Yomogi",
+        category: "cursive"
+    },
+    {
+        family: "Yrsa",
+        category: "serif"
+    },
+    {
+        family: "Ysabeau",
+        category: "sans-serif"
+    },
+    {
+        family: "Ysabeau Infant",
+        category: "sans-serif"
+    },
+    {
+        family: "Ysabeau Office",
+        category: "sans-serif"
+    },
+    {
+        family: "Ysabeau SC",
+        category: "sans-serif"
+    },
+    {
+        family: "Yuji Boku",
+        category: "serif"
+    },
+    {
+        family: "Yuji Hentaigana Akari",
+        category: "cursive"
+    },
+    {
+        family: "Yuji Hentaigana Akebono",
+        category: "cursive"
+    },
+    {
+        family: "Yuji Mai",
+        category: "serif"
+    },
+    {
+        family: "Yuji Syuku",
+        category: "serif"
+    },
+    {
+        family: "Yusei Magic",
+        category: "sans-serif"
+    },
+    {
+        family: "ZCOOL KuaiLe",
+        category: "sans-serif"
+    },
+    {
+        family: "ZCOOL QingKe HuangYou",
+        category: "sans-serif"
+    },
+    {
+        family: "ZCOOL XiaoWei",
+        category: "sans-serif"
+    },
+    {
+        family: "Zen Antique",
+        category: "serif"
+    },
+    {
+        family: "Zen Antique Soft",
+        category: "serif"
+    },
+    {
+        family: "Zen Dots",
+        category: "cursive"
+    },
+    {
+        family: "Zen Kaku Gothic Antique",
+        category: "sans-serif"
+    },
+    {
+        family: "Zen Kaku Gothic New",
+        category: "sans-serif"
+    },
+    {
+        family: "Zen Kurenaido",
+        category: "sans-serif"
+    },
+    {
+        family: "Zen Loop",
+        category: "cursive"
+    },
+    {
+        family: "Zen Maru Gothic",
+        category: "sans-serif"
+    },
+    {
+        family: "Zen Old Mincho",
+        category: "serif"
+    },
+    {
+        family: "Zen Tokyo Zoo",
+        category: "cursive"
+    },
+    {
+        family: "Zeyada",
+        category: "cursive"
+    },
+    {
+        family: "Zhi Mang Xing",
+        category: "cursive"
+    },
+    {
+        family: "Zilla Slab",
+        category: "serif"
+    },
+    {
+        family: "Zilla Slab Highlight",
+        category: "cursive"
     }
-];
+]

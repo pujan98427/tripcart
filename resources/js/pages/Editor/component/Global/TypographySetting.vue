@@ -33,7 +33,7 @@ const typographySettings = ref({
         font_family: {
             type: "select",
             text: "Font Family",
-            value: "Inter, sans-serif, 100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic",
+            value: "Inter, sans-serif",
         },
         font_size: {
             type: "slider",
@@ -50,7 +50,7 @@ const typographySettings = ref({
         font_family: {
             type: "select",
             text: "Font Family",
-            value: "Inter, sans-serif, 100,200,300,regular,500,600,700,800,900,100italic,200italic,300italic,italic,500italic,600italic,700italic,800italic,900italic",
+            value: "Inter, sans-serif",
         },
         font: {
             type: "text",

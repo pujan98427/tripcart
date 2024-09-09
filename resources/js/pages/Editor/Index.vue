@@ -561,22 +561,8 @@ const updateScrollToTopSettings = (scrollToTopSetting) => {
 };
 
 const getFormattedFontFamily = (font) => {
-    let fontComponents = font.split(",");
-    let fontSplit = fontComponents[0];
+    let fontSplit = font.split(",")[0];
     fontSplit = fontSplit.replace(/ /g, "+");
-    let fontVariants = "";
-    if(fontComponents.length > 2){
-        for(let i = 2; i < fontComponents.length; i++){
-            fontVariants += fontComponents[i].trim();
-            if(i < fontComponents.length - 1){
-                fontVariants += ",";
-            }
-        }
-    }
-    if(fontVariants){
-        fontSplit += ":" + fontVariants;
-    }
-    
     return fontSplit;
 };
 
@@ -622,7 +608,7 @@ watch(globalSettings, (newData) => {
         styles.scrollToTopSetting.bottom_offset.unit =
             globalSettings?.scroll_to_top_setting?.bottom_offset?.unit ?? "px";
         styles.typographySetting.base_font.font_family.value =
-            globalSettings?.typography_setting?.base_font?.font_family?.value.split(", ")[0] ??
+            globalSettings?.typography_setting?.base_font?.font_family?.value ??
             "Inter, sans-serif";
         styles.typographySetting.base_font.font_size.value =
             globalSettings?.typography_setting?.base_font?.font_size?.value ??
@@ -632,7 +618,7 @@ watch(globalSettings, (newData) => {
             "px";
         styles.typographySetting.heading_font.font_family.value =
             globalSettings?.typography_setting?.heading_font?.font_family
-                ?.value.split(", ")[0] ?? "Inter, sans-serif";
+                ?.value ?? "Inter, sans-serif";
         styles.typographySetting.heading_font.font.unit =
             globalSettings?.typography_setting?.heading_font?.font?.unit ??
             "px";
@@ -656,28 +642,25 @@ watch(globalSettings, (newData) => {
                 ?.font_size?.value ?? 24;
     }
     // Remove existing font links
-    const iframe = document.querySelector('.tripcart-iframe__body');
-    const iframeDocument = iframe.contentDocument || iframe.contentWindow.document;
-
-    const existingFontLinks = iframeDocument.querySelectorAll("link[data-font-link]");
+    const existingFontLinks = document.querySelectorAll("link[data-font-link]");
     existingFontLinks.forEach((link) => {
-        iframeDocument.head.removeChild(link);
+        document.head.removeChild(link);
     });
 
     // Add new font links
     const bodyFontLink = document.createElement("link");
     bodyFontLink.type = "text/css";
     bodyFontLink.rel = "stylesheet";
-    bodyFontLink.href = `https://fonts.googleapis.com/css?family=${getFormattedFontFamily(styles.typographySetting.base_font.font_family.value)}&display=swap`;
+    bodyFontLink.href = `https://fonts.googleapis.com/css2?family=${getFormattedFontFamily(styles.typographySetting.base_font.font_family.value)}&display=swap`;
     bodyFontLink.setAttribute("data-font-link", "body-font");
-    iframeDocument.head.appendChild(bodyFontLink);
+    document.head.appendChild(bodyFontLink);
 
     const headingFontLink = document.createElement("link");
     headingFontLink.type = "text/css";
     headingFontLink.rel = "stylesheet";
-    headingFontLink.href = `https://fonts.googleapis.com/css?family=${getFormattedFontFamily(styles.typographySetting.heading_font.font_family.value)}&display=swap`;
+    headingFontLink.href = `https://fonts.googleapis.com/css2?family=${getFormattedFontFamily(styles.typographySetting.heading_font.font_family.value)}&display=swap`;
     headingFontLink.setAttribute("data-font-link", "heading-font");
-    iframeDocument.head.appendChild(headingFontLink);
+    document.head.appendChild(headingFontLink);
 });
 
 function selectThisImage(image) {
@@ -896,9 +879,9 @@ onMounted(() => {
                             styles.typographySetting.base_font.font_size.value +
                             styles.typographySetting.base_font.font_size.unit
                         }};
-                        --tripCart-heading-fontFamily:{{
+                        <!-- --tripCart-heading-fontFamily:{{
             styles.typographySetting.heading_font.font_family.value
-        }};
+        }}; -->
                         --heading-h1-size:{{
                             styles.typographySetting.heading_font.heading_type
                                 .h1.font_size.value +
@@ -946,7 +929,7 @@ onMounted(() => {
                             styles.typographySetting.heading_font.font_family
                                 .value
                         }}; } h1,h2,h3,h4,h5,h6{
-                        font-family:var(--tripCart-heading-fontFamily); color:
+                        font-family:(--tripCart-heading-fontFamily); color:
                         rgb({{ styles.colorSettings.heading.color }}); }
                         .base-font-size{ font-size: var(--text-base); }
 
