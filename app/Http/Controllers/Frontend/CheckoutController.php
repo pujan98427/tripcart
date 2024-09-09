@@ -11,6 +11,7 @@ use App\Models\Trip;
 use App\Models\TripDate;
 use App\Models\TripExtraService;
 use App\Models\TripPriceCategory;
+use App\Models\TripRoomSetting;
 use App\Services\Booking\BookingService;
 use App\Services\Payment\PaymentService;
 use App\Services\TripDate\CheckoutDateExistsService;
@@ -117,7 +118,14 @@ class CheckoutController extends Controller
         $tripDates = CheckoutDurationService::generate($request->query('on'), $trip->duration_value_day, $trip->duration_type);
         $navigations = agency()->navigationMenuProvider();
 
-        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations'));
+        $tripRooms = TripRoomSetting::query()
+            ->join('global_room_settings', 'trip_room_settings.global_room_setting_id', '=', 'global_room_settings.id')
+            ->select('trip_room_settings.*', 'global_room_settings.room_type', 'global_room_settings.description')
+            ->where('trip_id', $trip->id)
+            ->where('trip_room_settings.status', 1)
+            ->get();
+
+        return view('frontend.checkout', compact('paymentGateways', 'defaultConsent', 'extraServices', 'priceCategories', 'trip', 'date', 'tripDates', 'currency', 'navigations', 'tripRooms'));
     }
 
     public function store(StoreBookingRequest $request)
@@ -210,7 +218,7 @@ class CheckoutController extends Controller
         }
 
         $booking = BookingService::save($request->amount, $request->discount, $request->query('on'), Carbon::createFromFormat('d M, Y (D)', $tripDates["end"])->format('Y-m-d'), $trip->id, $request->payment_type);
-        BookingService::bookingCount($trip,$date,$request);       
+        BookingService::bookingCount($trip,$date,$request);
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
     }

@@ -8,6 +8,7 @@
         $path = public_path("js/nationalities.json");
         $nationalities = \File::get($path);
         $_nationalities = json_decode($nationalities, true);
+        $order = 1;
     @endphp
 
     <div class="bg-base-20 min-h-full">
@@ -24,7 +25,7 @@
                             <span
                                 class="bg-[rgb(var(--primary-color-100))] text-tc_sm text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
                             >
-                                1
+                                {{ $order++ }}
                             </span>
                             Travellers
                         </h3>
@@ -49,6 +50,31 @@
                         </div>
                     </div>
 
+                    @if (count($tripRooms) > 0)
+                        <div
+                            class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
+                        >
+                            <h3 class="text-tc_xl inline-flex items-center gap-4">
+                            <span
+                                class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
+                            >
+                                {{ $order++ }}
+                            </span>
+                                Rooms
+                            </h3>
+
+                            <div
+                                class="border-b border-[rgb(var(--base-color-30))] my-4"
+                            ></div>
+
+                            <livewire:accommodation
+                                :trip-rooms="$tripRooms"
+                                :oldData="old()"
+                                :currency="$currency"
+                            />
+                        </div>
+                    @endif
+
                     @if (count($extraServices) > 0)
                         <div
                             class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
@@ -59,7 +85,7 @@
                                 <span
                                     class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
                                 >
-                                    2
+                                    {{ $order++ }}
                                 </span>
                                 Extra Services
                             </h3>
@@ -72,29 +98,13 @@
                                 :oldData="old()"
                                 :currency="$currency"
                             />
-                      
                         </div>
                     @endif
 
-                    <div
-                    class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
-                >
-                    <h3 class="text-tc_xl inline-flex items-center gap-4">
-                        <span
-                            class="bg-[rgb(var(--primary-color-100))]   text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
-                        >
-                            3
-                        </span>
-                        Accommodation Type
-                    </h3>
 
-                    <div
-                        class="border-b border-[rgb(var(--base-color-30))] my-4"
-                    ></div>
-              
-                    <livewire:accommodation
-                    />
-                </div>
+
+
+
 
                     <div
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]"
@@ -103,7 +113,7 @@
                             <span
                                 class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
                             >
-                                {{ count($extraServices) > 0 ? "3" : "2" }}
+                                {{ $order++ }}
                             </span>
                             Add Traveller Details
                         </h3>
@@ -141,7 +151,7 @@
                             <span
                                 class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full"
                             >
-                                {{ count($extraServices) > 0 ? "4" : "3" }}
+                                {{ $order++ }}
                             </span>
                             Add Payment Details
                         </h3>
@@ -185,15 +195,15 @@
                                     name="reference"
                                     value="{{ request()->has("reference") ? request()->reference : "" }}"
                                 />
-                             
-                              
+
+
                                 <div class="mt-8 flex items-center flex-wrap gap-3">
                                     <label class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg">
                                         Choose Payment Option
-                                       
+
                                     </label>
                                     <div class="flex items-center flex-wrap gap-6">
-                                     
+
                                             <span
                                                 class="inline-flex gap-2 items-center"
                                             >
@@ -213,11 +223,11 @@
                                                     class="text-[rgb(var(--base-color-100))] cursor-pointer"
                                                 >
                                                 Pay Full Amount
-                                                    
+
                                                 </label>
                                             </span>
-                                
-                                   
+
+
                                             <span
                                                 class="inline-flex gap-2 items-center"
                                             >
@@ -237,10 +247,10 @@
                                                     class="text-[rgb(var(--base-color-100))] cursor-pointer"
                                                 >
                                                 Pay Deposit
-                                                    
+
                                                 </label>
                                             </span>
-                                     
+
                                     </div>
                                 </div>
                                 <div class="border-t my-8 border-base-30"></div>
