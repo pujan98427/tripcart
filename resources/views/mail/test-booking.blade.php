@@ -319,8 +319,12 @@
                 <strong class=" w-2/4 text-right">- US$200</strong>
             </div>
             <div class="flex   bg-primary-10 rounded-lg p-4">
+                <strong class="w-2/4 ">Booking Fee</strong>
+                <strong class="w-2/4 text-right">US$10</strong>
+            </div>
+            <div class="flex   bg-primary-10 rounded-lg p-4">
                 <strong class="w-2/4 ">Total Price</strong>
-                <strong class="w-2/4 text-right">US$1400</strong>
+                <strong class="w-2/4 text-right">US$1410</strong>
             </div>
             <div class="flex    px-4">
                 <strong class="w-2/4 ">Deposit Today:</strong>
