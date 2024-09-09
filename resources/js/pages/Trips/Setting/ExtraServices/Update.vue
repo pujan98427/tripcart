@@ -14,10 +14,20 @@ import { onMounted, ref } from "vue";
 import { useRoute } from "vue-router";
 import ValidationError from "@/components/ValidationError.vue";
 import { useAuthStore } from "@/store/useAuthStore";
-import { deleteExtraServiceItem,deleteExtraServiceItemImage, getCurrency, getExtraServiceBySlug, updateExtraService } from "@/services/trip";
+import {
+    deleteExtraServiceItem,
+    deleteExtraServiceItemImage,
+    getCurrency,
+    getExtraServiceBySlug,
+    updateExtraService,
+    arrangeExtraService
+} from "@/services/trip";
 import AddSvg from "@/svgs/AddSvg.vue";
 import UploadSvg from "@/svgs/UploadSvg.vue";
 import SelectFile from "@/pages/Gallery/SelectFile.vue";
+import draggable from "vuedraggable";
+import DragSvg from "@/svgs/DragSvg.vue";
+
 const toast = createToaster();
 const route = useRoute();
 const useAuth = useAuthStore();
@@ -46,30 +56,32 @@ const extraServiceItemValidationErrors = ref<extraServiceItemValidationError>({
 
 const addExtraService = (): void => {
     extraService.value.extra_service_items.push({
-        gallery_id:"",
-        image:"",
+        gallery_id: "",
+        image: "",
         title: "",
         price: "",
-        description: ""
+        description: "",
     });
 };
 function selectThisImage(image, socialType = null) {
-    extraService.value.extra_service_items[serviceIndex.value].gallery_id=image.id;
-    extraService.value.extra_service_items[serviceIndex.value].image=image.path;
+    extraService.value.extra_service_items[serviceIndex.value].gallery_id =
+        image.id;
+    extraService.value.extra_service_items[serviceIndex.value].image =
+        image.path;
 }
 
-const deleteImage= async (index, image_id): void => {
-    try{
+const deleteImage = async (index, image_id): void => {
+    try {
         await deleteExtraServiceItemImage(image_id);
-        extraService.value.extra_service_items[index].gallery_id=null;
-        extraService.value.extra_service_items[index].image=null;
+        extraService.value.extra_service_items[index].gallery_id = null;
+        extraService.value.extra_service_items[index].image = null;
         toast.success("Deleted Successfully");
-    }catch (error) {
+    } catch (error) {
         toast.error("Error while deleting add-on item");
     }
-}
+};
 const getCurrencies = async () => {
-    try{
+    try {
         const response = await getCurrency();
         let currencies = response.data;
 
@@ -81,22 +93,22 @@ const getCurrencies = async () => {
                 }
             });
         }
-    }catch (error) {
+    } catch (error) {
         console.log(error.message);
     }
 };
 
 const fetchSingleExtraService = async () => {
-    try{
+    try {
         const response = await getExtraServiceBySlug(routeSlug.value);
         extraService.value = response.data;
-    }catch (error) {
+    } catch (error) {
         console.log(error.message);
     }
 };
 
 const updateExtraServiceItem = async () => {
-    try{
+    try {
         extraServiceItemValidationErrors.value = [];
         await updateExtraService(extraService.value.slug, {
             title: extraService.value.title,
@@ -104,18 +116,18 @@ const updateExtraServiceItem = async () => {
         });
         extraServiceItemValidationErrors.value = [];
         toast.success("Updated Successfully");
-    }catch (error) {
+    } catch (error) {
         extraServiceItemValidationErrors.value = error.response.data.errors;
         toast.error("Error while creating add-on item");
     }
 };
 const deleteServiceItem = async (index, slug = null) => {
     if (slug) {
-        try{
+        try {
             await deleteExtraServiceItem(slug);
             extraService.value.extra_service_items.splice(index, 1);
             toast.success("Deleted Successfully");
-        }catch (error) {
+        } catch (error) {
             toast.error("Error while deleting add-on item");
         }
     } else {
@@ -137,6 +149,16 @@ function errorMessage(index: number, field: string): Array<string | null> {
     }
     return [];
 }
+
+const arrangeItemServices = async (event: any): void => {
+    try {
+        await arrangeExtraService(extraService.value.extra_service_items.map((item) => item.slug));
+        toast.success("Services arranged successfully.");
+    } catch (error) {
+        toast.error("Error while arranging addon services.");
+    }
+};
+
 </script>
 
 <template>
@@ -148,14 +170,19 @@ function errorMessage(index: number, field: string): Array<string | null> {
                 <div class="max-w-[1139px] p-8 bg-white mx-auto">
                     <form @submit.prevent="updateExtraServiceItem">
                         <div class="flex items-baseline justify-left">
-                            <router-link :to="{ name: 'trip-extra-services' }" class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4">
+                            <router-link
+                                :to="{ name: 'trip-extra-services' }"
+                                class="hover:text-primary-100 border-r border-base-30 mr-4 pr-4"
+                            >
                                 <ArrowLeftSvg />
                             </router-link>
                             <div class="">
-                                <h2 class="text-xl text-base-90">Edit New Add-ons</h2>
+                                <h2 class="text-xl text-base-90">
+                                    Edit New Add-ons
+                                </h2>
                                 <subdued>
-                                    Add one or more of this add-on. Traveller will be
-                                    able to select one of the option.
+                                    Add one or more of this add-on. Traveller
+                                    will be able to select one of the option.
                                 </subdued>
                             </div>
                         </div>
@@ -175,65 +202,111 @@ function errorMessage(index: number, field: string): Array<string | null> {
                             <table class="w-full rounded-lg">
                                 <thead class="w-full">
                                     <tr class="rounded-t-2xl bg-base-10">
-                                    <th
-                                        class="px-6 py-3 border-b w-[202px] text-left border-base-20 text-base-70 font-medium text-sm"
-                                    >
-                                        Uploads
-                                    </th>
-                                    <th
-                                        class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
-                                    >
-                                            <span class="align-middle inline-flex items-center gap-1" > Title </span>
-                                    </th>
-                                    <th
-                                        class="px-6 py-3  text-center border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
-                                    >
-                                        Price
-                                        <span v-if="currency.length > 0"
-                                        >({{ currency }})</span
+                                        <th
+                                            class="px-6 py-3 border-b w-[202px] text-left border-base-20 text-base-70 font-medium text-sm"
                                         >
-                                    </th>
+                                            Uploads
+                                        </th>
+                                        <th
+                                            class="px-6 py-3 border-b border-base-20 text-base-70 text-left font-medium text-sm"
+                                        >
+                                            <span
+                                                class="align-middle inline-flex items-center gap-1"
+                                            >
+                                                Title
+                                            </span>
+                                        </th>
+                                        <th
+                                            class="px-6 py-3 text-center border-b max-w-[461px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                        >
+                                            Price
+                                            <span v-if="currency.length > 0"
+                                                >({{ currency }})</span
+                                            >
+                                        </th>
 
-                                    <th
-                                        class="px-6 py-3 border-b w-[400px] text-left border-base-20 text-base-70 font-medium text-sm"
-                                    >
-                                        Description
-                                    </th>
+                                        <th
+                                            class="px-6 py-3 border-b w-[400px] text-left border-base-20 text-base-70 font-medium text-sm"
+                                        >
+                                            Description
+                                        </th>
 
-                                    <th
-                                        class="px-6 py-3 text-center w-[150px] border-b border-base-20 text-base-70 font-medium text-sm"
-                                    >
-                                        Actions
-                                    </th>
-                                </tr>
+                                        <th
+                                            class="px-6 py-3 text-center w-[150px] border-b border-base-20 text-base-70 font-medium text-sm"
+                                        >
+                                            Actions
+                                        </th>
+                                    </tr>
                                 </thead>
-                                <tbody class="w-full">
-                                    <transition-group name="slide-up" appear>
-                                        <tr
-                                            v-for="(
-                                                service, index
-                                            ) in extraService.extra_service_items"
-                                            :key="index"
-                                            class="odd:bg-base-150 rounded-2xl border-b border-base-20 last:border-b-0"
-                                        >
 
-                                        <td class="px-6 py-4 text-sm">  
-                                            <div class="w-16 h-16 overflow-hidden group rounded-lg relative" v-if="service?.image">
-                                                <img  class="w-full h-full object-cover" :src="service.image" alt="" srcset="">
-                                                <span @click="deleteImage(index, service.image_id)" class="absolute opacity-0 group-hover:opacity-100  transition-all duration-300 ease-in-out top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 bg-white rounded-full p-1 text-alert-red hover:text-alert-red/90 cursor-pointer"><DeleteSvg  /></span>
-                                            </div>
-                                            <div v-else
-                                                    class="rounded-lg  cursor-pointer text-center  w-full"
-                                                    @click="$refs.featuredImage.openDialog(); serviceIndex = index"
+                                <draggable
+                                    tag="tbody"
+                                    v-model="extraService.extra_service_items"
+                                    class="w-full"
+                                    group="userBlockLayouts"
+                                    item-key="id"
+                                    @update="arrangeItemServices"
+                                    @end="drag = false"
+                                    @start="drag = true"
+                                    handle=".handle"
+                                >
+                                    <template
+                                        #item="{ element: service, index }"
+                                    >
+                                        <transition-group
+                                            tag="tr"
+                                            class="odd:bg-base-150 relative rounded-2xl border-b border-base-20 last:border-b-0"
+                                            name="slide-up"
+                                            appear
+                                        >
+                                            <td
+                                                class="px-6 py-4 text-sm w-[202px] whitespace-nowrap"
+                                            >
+                                                <span
+                                                    class="text-base-50 handle hover:text-primary-100 absolute left-0 top-2/4 -translate-x-2/4 -translate-y-2/4 bg-white cursor-pointer"
+                                                >
+                                                    <DragSvg />
+                                                </span>
+                                                <div
+                                                    class="w-16 h-16 overflow-hidden group rounded-lg relative"
+                                                    v-if="service?.image"
+                                                >
+                                                    <img
+                                                        class="w-full h-full object-cover"
+                                                        :src="service.image"
+                                                        alt=""
+                                                        srcset=""
+                                                    />
+                                                    <span
+                                                        @click="
+                                                            deleteImage(
+                                                                index,
+                                                                service.image_id,
+                                                            )
+                                                        "
+                                                        class="absolute opacity-0 group-hover:opacity-100 transition-all duration-300 ease-in-out top-2/4 left-2/4 -translate-x-2/4 -translate-y-2/4 bg-white rounded-full p-1 text-alert-red hover:text-alert-red/90 cursor-pointer"
+                                                        ><DeleteSvg
+                                                    /></span>
+                                                </div>
+                                                <div
+                                                    v-else
+                                                    class="rounded-lg cursor-pointer text-center w-full"
+                                                    @click="
+                                                        $refs.featuredImage.openDialog();
+                                                        serviceIndex = index;
+                                                    "
                                                 >
                                                     <span
                                                         class="inline-block text-center text-primary-100"
                                                     >
-                                                        
                                                         <UploadSvg />
                                                     </span>
-                                                    <p class="text-[14px]">
-                                                        <span class="font-semibold text-primary-100"> Click to upload </span>
+                                                    <p class="text-sm">
+                                                        <span
+                                                            class="font-semibold text-primary-100"
+                                                        >
+                                                            Click to upload
+                                                        </span>
                                                     </p>
                                                 </div>
                                             </td>
@@ -256,7 +329,9 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                 />
                                             </td>
 
-                                            <td class="px-6 py-4  text-center text-[14px]">
+                                            <td
+                                                class="px-6 py-4 text-center text-[14px]"
+                                            >
                                                 <input
                                                     type="text"
                                                     class="openInput text-center font-medium"
@@ -314,16 +389,16 @@ function errorMessage(index: number, field: string): Array<string | null> {
                                                     </span>
                                                 </span>
                                             </td>
-                                        </tr>
-                                    </transition-group>
-                                </tbody>
+                                        </transition-group>
+                                    </template>
+                                </draggable>
                             </table>
                         </div>
                         <ButtonOutline
                             class="py-[11px] px-6 mt-4"
                             @click="addExtraService"
                         >
-                        <AddSvg />
+                            <AddSvg />
                             Add More Options
                         </ButtonOutline>
                         <div class="border-t border-base-20 mb-6 mt-6"></div>
@@ -336,6 +411,10 @@ function errorMessage(index: number, field: string): Array<string | null> {
                 </div>
             </section>
         </main>
-        <select-file ref="featuredImage" title="Featured Image apple" @file-selected="selectThisImage"/>
+        <select-file
+            ref="featuredImage"
+            title="Featured Image apple"
+            @file-selected="selectThisImage"
+        />
     </layout>
 </template>

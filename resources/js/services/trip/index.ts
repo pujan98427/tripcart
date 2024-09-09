@@ -260,6 +260,10 @@ export async function getTripExtraService(slug) {
     return await Api().get(`/trip-extra-service/${slug}`);
 }
 
+export async function arrangeTripExtraService(payload) {
+    return await Api().put(`/arrange/trip-extra-service`,{...payload});
+}
+
 export async function getExtraServiceBySlug(slug) {
     return await Api().get(`/single-extra-service/${slug}`);
 }
@@ -277,6 +281,9 @@ export async function saveExtraService(formData) {
 }
 export async function updateExtraService(slug, formData) {
     return await Api().put(`/extra-services/${slug}`, formData);
+}
+export async function arrangeExtraService(payload) {
+    return await Api().post(`/arrange/extra-services`, {services:payload});
 }
 export async function updateExtraServiceStatus(slug) {
     return await Api().post(`/extra-services/${slug}/update-status`);
@@ -337,3 +344,19 @@ export async function generateTripSlug(title) {
     return await Api().post("trips/generate-slug", { title: title });
 }
 
+// BLOCK DATES
+export async function getBlockDates(tripSlug?: string) {
+    if (tripSlug) {
+        return await Api().get(`block-dates/${tripSlug}`);
+    } else {
+        return await Api().get("block-dates");
+    }
+}
+
+export async function storeBlockDates(formData) {
+    return await Api().post("block-dates", {date: formData});
+}
+
+export async function deleteBlockDates(identifier) {
+    return await Api().delete(`block-dates/${identifier}`);
+}

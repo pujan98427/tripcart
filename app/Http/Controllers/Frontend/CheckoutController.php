@@ -69,22 +69,27 @@ class CheckoutController extends Controller
         if (!$trip) {
             return abort(404, 'Tour not found');
         }
-        //Check if trip has extra services
+        // Retrieve extra service IDs for the given trip
         $tripExtraServiceIds = TripExtraService::where('trip_id', $trip->id)
-            ->pluck('extra_service_id')
-            ->toArray();
+        ->pluck('extra_service_id')
+        ->toArray();
 
         $extraServices = [];
 
-        if(count($tripExtraServiceIds) > 0){
-            $extraServices = ExtraService::query()
-                ->with('extra_service_items','extra_service_items.defaultImage')
-                ->where('agency_id', $agency->id)
-                ->has('extra_service_items', '>', '0')
-                ->where('status',1)
-                ->whereIn('id', $tripExtraServiceIds)
-                ->get();
+        if (!empty($tripExtraServiceIds)) {
+        $extraServices = ExtraService::with(['extra_service_items', 'extra_service_items.defaultImage'])
+            ->where('agency_id', $agency->id)
+            ->whereHas('extra_service_items', function ($query) {
+                $query->where('status', 1);
+            })
+            ->where('status', 1)
+            ->whereIn('extra_services.id', $tripExtraServiceIds)
+            // ->join('trip_extra_services', 'extra_services.id', '=', 'trip_extra_services.extra_service_id')
+            // ->orderBy('trip_extra_services.order')
+            // ->select('extra_services.*')
+            ->get();
         }
+
         $date = TripDate::with(['prices' => fn ($query) => $query->with('groupDiscounts')])
             ->where('trip_id', $trip->id)
             ->where('slug', $request->query('reference'))

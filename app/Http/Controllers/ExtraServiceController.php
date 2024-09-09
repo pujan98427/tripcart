@@ -90,6 +90,21 @@ class ExtraServiceController extends Controller
         return $extraService;
     }
 
+    public function arrangeServices()
+    {
+        try{
+            if(request()->has('services')){
+                $services = request()->services;
+                foreach($services as $index => $service){
+                    ExtraServiceItem::where(['slug'=> $service,'agency_id'=>userAgency('id')])->update(['order' => $index]);
+                }
+                return ApiResponse::success([], 'Services arranged successfully');
+            }
+        }catch(\Exception $e){
+            return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
+    }
+
     public function update(ExtraServiceItemRequest $request, string $slug)
     {
         $agency = userAgency();
@@ -162,12 +177,16 @@ class ExtraServiceController extends Controller
     public function getExtraServicesWithItems(string $slug): JsonResponse
     {
         $extraServiceSlugs = explode(',', $slug);
-        return ApiResponse::success([
-            'extraServices' => ExtraService::query()
-                ->with('extra_service_items')
-                ->where("agency_id", userAgency('id'))
-                ->whereIn('slug', $extraServiceSlugs)
-                ->get()
-        ]);
+
+        $extraServices = ExtraService::with('extra_service_items')
+            ->where('agency_id', userAgency('id'))
+            ->whereIn('slug', $extraServiceSlugs)
+            // ->leftJoin('trip_extra_services', 'extra_services.id', '=', 'trip_extra_services.extra_service_id')
+            // ->orderBy('trip_extra_services.order')
+            // ->select('extra_services.*')
+            ->get();
+
+        return ApiResponse::success(['extraServices' => $extraServices]);
     }
+
 }

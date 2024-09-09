@@ -11,8 +11,9 @@ class TripExtraService extends Model
     use HasFactory;
 
     protected $fillable = [
-        'services',
-        'trip_id'
+        'extra_service_id',
+        'trip_id',
+        'order'
     ];
 
     protected $table = 'trip_extra_services';
