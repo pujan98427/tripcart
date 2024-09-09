@@ -48,9 +48,14 @@ class EmailTemplateFormattingService
         $endsOn = $booking_details?$booking_details['ends_on']:null;
         $currency = $booking_details?$booking_details['currency']:null;
         $extraServiceSum = $booking_details?$booking_details['extra_service_sum_amount']:null;
+        $bookingFeeAmount = 0;
         $paymentProcessor = $booking_details?$booking_details['payment_processor']:null;
         $trip = $booking_details?$booking_details['trip']:null;
         $agency = Agency::where('user_id', $user->id)->first();
+        $bookingFee = $agency->bookingfee;
+        if ($bookingFee && $bookingFee->show_booking_fee == true) {
+            $bookingFeeAmount = ceil($booking->amount * $bookingFee->booking_fee_percentage / 100);
+        }
         $fillUpTable = [
             '{tour_name}' => $booking->trip->name,
             '{customer_first_name}' => $clientName['first_name'],
@@ -58,10 +63,10 @@ class EmailTemplateFormattingService
             '{customer_last_name}' => $clientName['last_name'],
             '{booking_details}' =>$sequenceEntryInstance->sequenceEmail->type=='admin'?Blade::render(
                 'mail.booking_details',
-                compact('booking','currency','extraServiceSum','trip','paymentProcessor','endsOn')
+                compact('booking','currency','extraServiceSum','trip','paymentProcessor','endsOn','bookingFeeAmount')
             ):Blade::render(
                 'mail.booking_details_customer',
-                compact('booking','currency','extraServiceSum','trip','paymentProcessor','endsOn')
+                compact('booking','currency','extraServiceSum','trip','paymentProcessor','endsOn','bookingFeeAmount')
             ),
             '{tour_booked_date}' => $booking->created_at->format('j M, Y (D)'),
             '{tour_start_date}' => $booking->starts_at->format('j M, Y (D)'),
