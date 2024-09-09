@@ -4,7 +4,6 @@ namespace App\Services\TripDate;
 
 
 use App\Models\Agency;
-use App\Models\BlockDate;
 use App\Models\TripDate;
 use App\Models\TripPrice;
 use App\Services\Dates\DatePeriodService;
@@ -40,7 +39,7 @@ class DateService extends RepeatDateService
 
         $tripHasGroupDiscount = collect($tripGroupDiscounts)->contains(true);
 
-        $expandedDate = static::expandDates($dates, $tripHasGroupDiscount, $id);
+        $expandedDate = static::expandDates($dates, $tripHasGroupDiscount);
         $expandIndex = -1;
         $selectionDate = array_map(function ($expanded) use (&$expandIndex) {
             $expandIndex++;
@@ -112,7 +111,7 @@ class DateService extends RepeatDateService
      * @param TripDate|Collection|null $dates
      * @return array
      */
-    private static function expandDates(TripDate|Collection|null $dates, bool $hasGroupDiscount = false, $tripId = null): array
+    private static function expandDates(TripDate|Collection|null $dates, bool $hasGroupDiscount = false): array
     {
         $expandedDates = collect();
 
@@ -134,39 +133,6 @@ class DateService extends RepeatDateService
             }
         });
 
-        // Fetch global block dates for the current agency
-        $globalBlockDates = BlockDate::select(['start_date', 'end_date'])
-            ->where('agency_id', agency('id'))
-            ->where('is_global', true)
-            ->get();
-
-        // Fetch trip-specific block dates for the current agency and trip
-        $tripBlockDates = BlockDate::select(['start_date', 'end_date'])
-            ->where('agency_id', agency('id'))
-            ->where('trip_id', $tripId)
-            ->where('is_global', false)
-            ->get();
-
-        // Combine global and trip-specific block dates into a single collection
-        $blockDates = collect($globalBlockDates)->merge($tripBlockDates);
-
-        // Iterate over each expanded date and filter out dates that fall within the block dates
-        foreach ($expandedDates as $expandedDate) {
-            $currentStartDate = Carbon::parse($expandedDate['start']['start_at']);
-
-            foreach ($blockDates as $blockDate) {
-                $blockStartDate = Carbon::parse($blockDate->start_date);
-                $blockEndDate = Carbon::parse($blockDate->end_date);
-
-                if ($currentStartDate->between($blockStartDate, $blockEndDate)) {
-                    $expandedDates = $expandedDates->reject(function ($expandedDate) use ($blockStartDate, $blockEndDate) {
-                        $dateToCheck = Carbon::parse($expandedDate['start']['start_at']);
-                        return $dateToCheck->between($blockStartDate, $blockEndDate);
-                    });
-                    break;
-                }
-            }
-        }
         $expandedDates = $expandedDates->reject(null)
             ->sortBy([fn (array $a, array $b) => Carbon::parse($a['start']['date']) <=> Carbon::parse($b['start']['date'])]);
 

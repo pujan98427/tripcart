@@ -92,11 +92,6 @@ const allMenuItems = [
                 to: { name: "currency-setting" },
             },
             {
-                label: "Blocks Dates",
-                icon: false,
-                to: { name: "block-dates" },
-            },
-            {
                 label: "Miscellaneous",
                 icon: false,
                 to: { name: "miscellaneous" },

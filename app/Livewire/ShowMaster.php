@@ -90,26 +90,14 @@ class ShowMaster extends Component
         
         // Google font link
         if ($this->bodyFontFamily) {
-            $bodyFontComponents = explode(',', $this->bodyFontFamily);
-            $bodyFontFamilyOnly = $bodyFontComponents[0];
-            $bodyFontFamilyVariants = "";
-            if(count($bodyFontComponents) > 2){
-                $bodyFontFamilyVariants = $this->getFontFamilyVariants($bodyFontComponents);
-            }
-            $this->bodyFontFamily = $bodyFontFamilyOnly;
+            $bodyFontFamilyOnly = explode(',', $this->bodyFontFamily)[0];
             $bodyFontFamilyOnly = str_replace(' ', '+', $bodyFontFamilyOnly);
-            $this->bodyFontLink = "https://fonts.googleapis.com/css?family={$bodyFontFamilyOnly}" . ($bodyFontFamilyVariants ? ":" . str_replace(' ', '+', $bodyFontFamilyVariants) : '') . "&display=swap";
+            $this->bodyFontLink = "https://fonts.googleapis.com/css2?family={$bodyFontFamilyOnly}&display=swap";
         }
         if($this->headingFontFamily){
-            $headingFontComponents = explode(',', $this->headingFontFamily);
-            $headingFontFamilyOnly = $headingFontComponents[0];
-            $this->headingFontFamily = $headingFontFamilyOnly;
+            $headingFontFamilyOnly = explode(',',$this->headingFontFamily)[0];
             $headingFontFamilyOnly = str_replace(' ', '+', $headingFontFamilyOnly);
-            $headingFontFamilyVariants = "";
-            if(count($headingFontComponents) > 2){
-                $headingFontFamilyVariants = $this->getFontFamilyVariants($headingFontComponents);
-            }
-            $this->headingFontLink = "https://fonts.googleapis.com/css?family={$headingFontFamilyOnly}" . ($headingFontFamilyVariants ? ":" . str_replace(' ', '+', $headingFontFamilyVariants) : '') . "&display=swap";
+            $this->headingFontLink = "https://fonts.googleapis.com/css2?family={$headingFontFamilyOnly}&display=swap";
         }
     }
     public function render()
@@ -121,17 +109,5 @@ class ShowMaster extends Component
     {
         list($r, $g, $b) = sscanf($hex, "#%02x%02x%02x");
         return "$r, $g, $b";
-    }
-
-    private function getFontFamilyVariants($components) : string
-    {
-        $variants = "";
-        for($i = 2; $i < count($components); $i++){
-            $variants .= trim($components[$i], ' ');
-            if ($i < count($components) - 1) {
-                $variants .= ',';
-            }
-        }
-        return $variants;
     }
 }

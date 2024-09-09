@@ -20,28 +20,15 @@ import { DateInterface } from "@/helpers/tripDateTypes.ts";
 import TheDiscountModal from "@/pages/Trips/components/TheDiscountModal.vue";
 import { useRoute, useRouter } from "vue-router";
 import { useAuthStore } from "@/store/useAuthStore";
-import { checkTripExists, getCurrency, getTripDate, getTripPriceCategory, removeTripDate, saveTripDate, getBlockDates, storeBlockDates, deleteBlockDates } from "@/services/trip";
+import { checkTripExists, getCurrency, getTripDate, getTripPriceCategory, removeTripDate, saveTripDate } from "@/services/trip";
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
-import DeleteModal from "@/components/DeleteModal.vue";
-
 const apiResource = apiResourceStatus();
 
 const useAuth = useAuthStore();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const router = useRouter();
 const currency = ref([]);
-const showDeleteModal = ref(false);
-const currentIndex = ref(null);
-const deleteId = ref(null);
-const blockDates=ref([
-    {
-        start_date: null,
-        end_date: null,
-        trip_slug: null,
-        identifier: null,
-    },
-]);
 
 const bufferTime = ref([
     // {
@@ -324,7 +311,6 @@ onMounted(() => {
     if (location.name === "trips-edit") {
         fetchDates();
         fetchPriceCategory();
-        fetchBlockDates();
     }
     useTrip.priceCategories.forEach(
         (category) => (categoryToObject[category.slug] = category.name),
@@ -332,7 +318,6 @@ onMounted(() => {
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripDateSetting'){
             saveDate({...data,is_toster:true});
-            saveBlockDates();
         }
       });
 });
@@ -340,7 +325,6 @@ onUnmounted(() => {
     offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         saveDate({is_toster:false});
-        saveBlockDates();
     }
 });
 async function fetchPriceCategory() {
@@ -538,88 +522,6 @@ function priceChange(
     dates.value[dateIndex].pricing[priceIndex].isSellingPriceChanged = true;
     return;
 }
-
-/**
- * Block Date Related Methods
- */
-function createBlockDate(date: string): void {
-    const start = __formatLocalDate(date[0]);
-    const end = __formatLocalDate(date[1]);
-    blockDates.value.push({
-        start_date: start,
-        end_date: end,
-        trip_slug: generalTrip.value.slug,
-        identifier: null,
-    });
-    
-}
-
-/**
- * Remove block date
- */
- function removeBlockDateFromList(index: string | number) {
-    showDeleteModal.value = true;
-    currentIndex.value = index;
-    deleteId.value = blockDates.value[index].identifier;
-}
-
-
-/**
- * Fetch block dates
- */
- async function fetchBlockDates() {
-    try {
-        const response = await getBlockDates(generalTrip.value.slug);
-        if (response) {
-            blockDates.value = response.data.data;
-        }
-    } catch (e) {
-        toast.error("Error fetching block dates");
-    }
-}
-
-/**
- * Store block dates
- */
-
-async function saveBlockDates() {
-    try {
-        const response = await storeBlockDates(blockDates.value.filter((date) => date.start_date && date.end_date));
-        if (response) {
-            toast.success("Block dates saved successfully");
-            blockDates.value = response.data.data.blockDates;
-        }
-    } catch (e) {
-        toast.error("Error saving block dates");
-    }
-}
-
-/**
- * Confirm delete
- */
-async function confirmDelete() {
-    // Delete the unsaved block date as the identifier is null
-    if(!deleteId.value){
-        blockDates.value = blockDates.value.filter((date, __index) => currentIndex.value !== __index);
-        deleteId.value = null;
-        showDeleteModal.value = false;
-        toast.success("Block date deleted successfully");
-        return;
-    }
-    try {
-        const response = await deleteBlockDates(deleteId.value);
-        if (response) {            
-            toast.success("Block date deleted successfully");
-            blockDates.value = blockDates.value.filter((date) => date.identifier !== deleteId.value);
-        }
-    } catch (e) {
-        toast.error("Error deleting block date");
-    }finally{
-        showDeleteModal.value = false;
-        deleteId.value = null;
-    }
-}
-
 </script>
 
 <template>
@@ -628,7 +530,6 @@ async function confirmDelete() {
            
             <div class="space-y-6">
                 <!-- field -->
-                <h2>Tour Dates</h2>
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label
@@ -1326,62 +1227,7 @@ async function confirmDelete() {
                     </div>
                 </template>
             </div>
-            
-            <div class="border-t border-base-30 mt-6 mx-[calc(50%_-_50vw)] w-screen"></div>
-            <!-- Block Dates -->
-            <div class="space-y-6 mt-6">
-                <h2>Block Dates</h2>
-
-                <form @submit.prevent="saveBlockDates">
-
-                    <div class="flex flex-col tablet-md:flex-row gap-4">
-                        <div class="basis-[248px] inline-flex items-center gap-1.5">
-                            <label
-                                for="email_address"
-                                class="text-sm font-semibold text-base-100"
-                            >
-                                Choose Dates</label
-                            >
-                        </div>
-                        <div class="flex items-center gap-1.5 flex-1">
-                            <vue-date-picker
-                                :min-date="new Date()"
-                                placeholder="Select starting date..."
-                                :enable-time-picker="false"
-                                class="w-full max-w-[336px] text-sm"
-                                format="yyyy-MM-dd"
-                                range
-                                utc
-                                @update:model-value="createBlockDate"
-                            />
-                        </div>
-                    </div>
-                    <div class="space-y-6 mt-8">
-                        <div class="flex items-start gap-4"  v-for="(date, index) in blockDates"
-                        :key="index">
-                            <template v-if="date.start_date && date.end_date">
-                                <div
-                                    class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
-                                    
-                                >
-                                    <p
-                                        class="text-base-100 ml-3 font-medium cursor-pointer"
-                                    >
-                                    {{ monthToReadableLabel(date.start_date) }} - {{ monthToReadableLabel(date.end_date) }}
-                                    </p>
-                                </div>
-                                <button
-                                    class="text-alert-red hover:text-alert-red/90 mt-6"
-                                    @click.prevent="removeBlockDateFromList(index)"
-                                >
-                                    <DeleteSvg />
-                                </button>
-                            </template>
-                        </div>
-                    </div>
-                </form>
-            
-            </div>
+          
             <!-- <Button
                 @button-clicked="saveDate"
                 classes=" mt-8"
@@ -1458,13 +1304,5 @@ async function confirmDelete() {
                 </div>
             </div>
         </the-discount-modal>
-        <DeleteModal
-                v-if="showDeleteModal"
-                @confirm-delete="confirmDelete"
-                @cancel-delete="
-                    showDeleteModal = false;
-                    deleteId = null;
-                "
-            />
     </div>
 </template>
