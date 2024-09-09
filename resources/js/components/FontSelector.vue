@@ -9,11 +9,13 @@ interface PropsInterface {
 }
 const props = defineProps<PropsInterface>();
 const selectedFontFamily = ref(props.modelValue);
+const displayValue = ref(props.modelValue.split(',')[0]);
 const emits = defineEmits(["update:modelValue"]);
 
 watch(() => selectedFontFamily.value, (newValue) => {
     if(newValue){
-        emits('update:modelValue', newValue.family + ', ' + newValue.category);
+        displayValue.value = newValue.family;
+        emits('update:modelValue', newValue.family + ', ' + newValue.category + ', ' + newValue.variants);
     }
 });
 </script>
@@ -29,6 +31,9 @@ watch(() => selectedFontFamily.value, (newValue) => {
             selectOnTab
             placeholder="Choose Font Family"
         >
+            <template #selected-option="{ selected }">
+                <span v-if="displayValue">{{ displayValue }}</span>
+            </template>
             <template #search="{ attributes, events }">
                 <input
                     v-bind="attributes"

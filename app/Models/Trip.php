@@ -205,6 +205,12 @@ class Trip extends Model
     {
         return $this->hasMany(UserTripInfo::class);
     }
+
+    public function blockDates() : HasMany
+    {
+        return $this->hasMany(BlockDate::class);
+    }
+    
     public function nextDepartures()
     {
         $pricing   = $this->prices->where('is_default', 1)->first();

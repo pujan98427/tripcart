@@ -1,0 +1,217 @@
+<script setup lang="ts">
+import { ref, onMounted } from "vue";
+import VueDatePicker from "@vuepic/vue-datepicker";
+import "@vuepic/vue-datepicker/dist/main.css";
+import Layout from "@/layouts/Layout.vue";
+import Header from "@/components/Header.vue";
+import Subdued from "@/components/Subdued.vue";
+import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import DeleteSvg from "@/svgs/DeleteSvg.vue";
+import monthToReadableLabel from "@/helpers/monthProvider";
+import Button from "@/components/Button.vue";
+import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
+import DeleteModal from "@/components/DeleteModal.vue";
+
+import {
+    getBlockDates,
+    storeBlockDates,
+    deleteBlockDates,
+} from "@/services/trip";
+import { createToaster } from "@/toast";
+
+const loading = ref(false);
+const showDeleteModal = ref(false);
+const currentIndex = ref(null);
+const deleteId = ref(null);
+
+const dates=ref([
+    {
+        start_date: null,
+        end_date: null,
+        trip_slug: null,
+        identifier: null,
+    },
+]);
+const toast = createToaster();
+
+onMounted(() => {
+    fetchBlockDates();
+});
+
+
+function __formatLocalDate(selectedDate: string): string {
+    const date = new Date(selectedDate);
+    return `${date.getFullYear()}-${String(date.getMonth() + 1).padStart(
+        2,
+        "0",
+    )}-${String(date.getDate()).padStart(2, "0")}`;
+}
+
+function createDate(date: string): void {
+    const start = __formatLocalDate(date[0]);
+    const end = __formatLocalDate(date[1]);
+    dates.value.push({
+        start_date: start,
+        end_date: end,
+        trip_slug: null,
+        identifier: null,
+    });
+    
+}
+
+/**
+ * Remove date
+ */
+ function removeDateFromList(index: string | number) {
+    showDeleteModal.value = true;
+    currentIndex.value = index;
+    deleteId.value = dates.value[index].identifier;
+}
+
+/**
+ * Fetch block dates
+ */
+async function fetchBlockDates() {
+    try {
+        const response = await getBlockDates(null);
+        if (response) {
+            dates.value = response.data.data;
+        }
+    } catch (e) {
+        toast.error("Error fetching block dates");
+    }
+}
+
+/**
+ * Store block dates
+ */
+
+async function saveBlockDates() {
+    try {
+        loading.value = true;
+        const response = await storeBlockDates(dates.value.filter((date) => date.start_date && date.end_date));
+        if (response) {
+            toast.success("Block dates saved successfully");
+            dates.value = response.data.data.blockDates;
+        }
+    } catch (e) {
+        toast.error("Error saving block dates");
+    }finally{
+        loading.value = false;
+    }
+}
+
+/**
+ * Confirm delete
+ */
+
+async function confirmDelete() {
+    // Delete the unsaved block date as the identifier is null
+    if(!deleteId.value){
+        dates.value = dates.value.filter((date, __index) => currentIndex.value !== __index);
+        deleteId.value = null;
+        showDeleteModal.value = false;
+        toast.success("Block date deleted successfully");
+        return;
+    }
+    try {
+        const response = await deleteBlockDates(deleteId.value);
+        if (response) {            
+            toast.success("Block date deleted successfully");
+            dates.value = dates.value.filter((date) => date.identifier !== deleteId.value);
+        }
+    } catch (e) {
+        toast.error("Error deleting block date");
+    }finally{
+        showDeleteModal.value = false;
+        deleteId.value = null;
+    }
+}
+
+</script>
+
+<template>
+    <Layout>
+        <Header />
+
+        <AsideMenu />
+        <main
+            class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
+        >
+            <section class="max-w-[1139px] p-8 bg-white mx-auto">
+                <h2 class="text-3xl text-base-90">Block Dates</h2>
+                <Subdued>
+                    Here, you can block specific dates to make your tours
+                    unavailable for booking during those times.
+                </Subdued>
+                <div
+                    class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
+                ></div>
+
+                <form @submit.prevent="saveBlockDates">
+
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div class="basis-[248px] inline-flex items-center gap-1.5">
+                            <label
+                                for="email_address"
+                                class="text-sm font-semibold text-base-100"
+                            >
+                                Block Dates</label
+                            >
+                        </div>
+                        <div class="flex items-center gap-1.5 flex-1">
+                            <vue-date-picker
+                                :min-date="new Date()"
+                                placeholder="Select starting date..."
+                                :enable-time-picker="false"
+                                class="w-full max-w-[336px] text-sm"
+                                format="yyyy-MM-dd"
+                                range
+                                utc
+                                @update:model-value="createDate"
+                            />
+                        </div>
+                    </div>
+                        <div class="space-y-6 mt-8">
+                            <div class="flex items-start gap-4"  v-for="(date, index) in dates"
+                            :key="index">
+                                <template v-if="date.start_date && date.end_date">
+                                    <div
+                                        class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
+                                        
+                                    >
+                                        <p
+                                            class="text-base-100 ml-3 font-medium cursor-pointer"
+                                        >
+                                        {{ monthToReadableLabel(date.start_date) }} - {{ monthToReadableLabel(date.end_date) }}
+                                        </p>
+                                    </div>
+                                    <button
+                                        class="text-alert-red hover:text-alert-red/90 mt-6"
+                                        @click.prevent="removeDateFromList(index)"
+                                    >
+                                        <DeleteSvg />
+                                    </button>
+                                </template>
+                            </div>
+                        </div>
+                    <Button
+                        type="submit"
+                        classes="py-[7px] px-6 block mt-6 inline-flex"
+                    >
+                        <spinner-svg1 v-if="loading" class="mr-1 mt-0.5" />Save
+                    </Button>
+                </form>
+                <DeleteModal
+                    v-if="showDeleteModal"
+                    @confirm-delete="confirmDelete"
+                    @cancel-delete="
+                        showDeleteModal = false;
+                        deleteId = null;
+                    "
+                />
+
+            </section>
+        </main>
+    </Layout>
+</template>
