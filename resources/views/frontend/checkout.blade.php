@@ -141,6 +141,7 @@
                             type="mobile"
                             :currency="$currency"
                             :oldData="old()"
+                            :trip-rooms="$tripRooms"
                         />
                     </div>
 
@@ -383,6 +384,7 @@
                         type="desktop"
                         :currency="$currency"
                         :oldData="old()"
+                        :trip-rooms="$tripRooms"
                     />
                 </div>
             </div>

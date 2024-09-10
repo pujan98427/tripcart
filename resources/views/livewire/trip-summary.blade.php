@@ -111,6 +111,22 @@
 
 
             </div>
+
+            <div class="space-y-2 ">
+                @foreach ($tripRoomsSummary as $tripRoom)
+                    <div class="flex justify-between gap-4 mt-4">
+                        <div class="max-w-[220px]">
+                            <div class="[rgb(var(--base-color-80))] text-tc_xs">
+                                {{ $tripRoom['room_type'] }}
+                                <span class="[rgb(var(--base-color-80))] pt-1">{{ $tripRoom['quantity'] }} x
+                                    {{ $currency }}{{ $tripRoom['price'] }}</span>
+                            </div>
+                        </div>
+                        <span class="font-semibold text-tc_sm">{{ $currency }}{{ $tripRoom['quantity'] * $tripRoom['price']}}</span>
+                    </div>
+                @endforeach
+            </div>
+
             <div class=" discount justify-between gap-4 text-tc_sm hidden">
                 <label class="max-w-[160px] text-alert-green w-full" for="">
                     Discount

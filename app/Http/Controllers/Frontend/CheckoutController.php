@@ -119,8 +119,7 @@ class CheckoutController extends Controller
         $navigations = agency()->navigationMenuProvider();
 
         $tripRooms = TripRoomSetting::query()
-            ->join('global_room_settings', 'trip_room_settings.global_room_setting_id', '=', 'global_room_settings.id')
-            ->select('trip_room_settings.*', 'global_room_settings.room_type', 'global_room_settings.description')
+            ->with("globalRoomSetting")
             ->where('trip_id', $trip->id)
             ->where('trip_room_settings.status', 1)
             ->get();

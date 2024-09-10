@@ -2,6 +2,7 @@
 
 namespace App\Livewire;
 
+use App\Models\GlobalRoomSetting;
 use App\Models\Trip;
 use App\Models\TripDate;
 use App\Services\Booking\BookingService;
@@ -39,6 +40,9 @@ class TripSummary extends Component
 
     public int $travellerDiscount = 0;
     public $extraServices = [];
+
+    public array $tripRoomsSummary = [];
+    public int $tripRoomPriceTotal = 0;
     public int $extraServiceSubtotal = 0;
     public $currency = '';
     public $oldData = [];
@@ -124,6 +128,24 @@ class TripSummary extends Component
         }
     }
 
+    #[On('update-total-rooms')]
+    public function updateTripRoomPrice(array $trip_rooms): void
+    {
+        $this->tripRoomsSummary = [];
+        $this->tripRoomPriceTotal = 0;
+        foreach ($trip_rooms as $trip_room) {
+            if ($trip_room['quantity'] > 0) {
+                $room["room_type"]        = $trip_room['global_room_setting']['room_type'];
+                $room["accountable_type"] = GlobalRoomSetting::class;
+                $room["accountable_id"]   = $trip_room['global_room_setting_id'];
+                $room["price"]            = $trip_room['price'];
+                $room["quantity"]         = $trip_room['quantity'];
+                $this->tripRoomsSummary[] = $room;
+                $this->tripRoomPriceTotal += intval($trip_room['price']) * $trip_room['quantity'];
+            }
+        }
+    }
+
     #[Computed]
     public function totalTraveller(): int
     {
@@ -132,7 +154,7 @@ class TripSummary extends Component
         foreach ($this->travellerDetail as $count) {
             $total += $count;
         }
-
+        $this->dispatch('update-total-traveller', $total);
         if($this->maxPax){
             if($total == $this->maxPax){
                 $this->dispatch('update-is-allowed', false, 'add');
