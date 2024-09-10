@@ -814,22 +814,24 @@
                                 <div class="px-6">
                                     <div class="flex md:flex-row flex-col gap-6">
                                         <div class="relative md:max-w-[321px] w-full ">
-                                            @if ($trip->galleries->count() > 1)
+                                            @if ($trip->galleries->count() > 0)
                                             <div id="carouselExampleCaptions{{ $trip->id }}"
                                                 class="relative slider-wrapper group z-[1] overflow-hidden"
                                                 data-te-carousel-init data-te-ride="false">
                                                 <!--Carousel indicators-->
-                                                <div class="absolute bottom-0 left-0 right-0 z-[2] mx-[15%] mb-4 flex list-none justify-center flex-wrap p-0"
-                                                    data-te-carousel-indicators>
-                                                    @foreach ($trip->galleries as $image)
-                                                    <button type="button"
-                                                        data-te-target="#carouselExampleCaptions{{ $trip->id }}"
-                                                        data-te-slide-to="{{ $loop->index }}" data-te-carousel-active
-                                                        class="mx-[3px] box-content rounded-full h-3 w-3 flex-initial cursor-pointer bg-[#ffffff] hover:opacity-100 opacity-60 bg-clip-padding p-0 -indent-[999px] transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] motion-reduce:transition-none"
-                                                        aria-current="{{ $loop->index < 1 ? 'true' : 'false' }}"
-                                                        aria-label="Slide {{ $loop->index + 1 }}"></button>
-                                                    @endforeach
-                                                </div>
+                                                @if ($trip->galleries->count() > 1)
+                                                    <div class="absolute bottom-0 left-0 right-0 z-[2] mx-[15%] mb-4 flex list-none justify-center flex-wrap p-0"
+                                                        data-te-carousel-indicators>
+                                                        @foreach ($trip->galleries as $image)
+                                                        <button type="button"
+                                                            data-te-target="#carouselExampleCaptions{{ $trip->id }}"
+                                                            data-te-slide-to="{{ $loop->index }}" data-te-carousel-active
+                                                            class="mx-[3px] box-content rounded-full h-3 w-3 flex-initial cursor-pointer bg-[#ffffff] hover:opacity-100 opacity-60 bg-clip-padding p-0 -indent-[999px] transition-opacity duration-[600ms] ease-[cubic-bezier(0.25,0.1,0.25,1.0)] motion-reduce:transition-none"
+                                                            aria-current="{{ $loop->index < 1 ? 'true' : 'false' }}"
+                                                            aria-label="Slide {{ $loop->index + 1 }}"></button>
+                                                        @endforeach
+                                                    </div>
+                                                @endif
                                                 {{-- overflow-hidden rounded-2xl pt-[75%] w-full h-full --}}
                                                 <!--Carousel items-->
                                                 <div
