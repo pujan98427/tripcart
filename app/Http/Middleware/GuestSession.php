@@ -35,7 +35,23 @@ class GuestSession
                 return redirect()->to($redirectUrl . ($query ? '?' . $query : ''));
             }
         }
-
+        /**
+         * adminSessionId is the hash of the site_password for the admin
+         * Set session id if request has a session ID and it matches the site password
+         */
+        if ($request->has('adminSessionId')) {
+            if ($request->get('adminSessionId')=== sha1(agency()->site_password??"admin")) {
+                session(['guest_session_id' => \Illuminate\Support\Str::uuid()->toString()]);
+                /**
+                 * Remove Session ID from the URL
+                 */
+                $redirectUrl = $request->url();
+                $queryParams = $request->query();
+                unset($queryParams['adminSessionId']);
+                $query = http_build_query($queryParams);
+                return redirect()->to($redirectUrl . ($query ? '?' . $query : ''));
+            }
+        }
         /**
          * Extract the host from the URL
          */
