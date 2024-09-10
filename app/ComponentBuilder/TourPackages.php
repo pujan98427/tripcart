@@ -29,7 +29,7 @@ class TourPackages extends ComponentBuilder
         $layout_settings = $settings?$settings[0]->layout_settings:null;
         $style_settings = $settings?$settings[1]->style_settings:null;
         if ($layout_settings && $layout_settings[2]) {
-            $count = $layout_settings[2]->value;
+            $count = (int)$layout_settings[2]->value;
         }
         if ($layout_settings && $layout_settings[3]) {
             $trips = [];
