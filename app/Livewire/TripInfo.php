@@ -10,9 +10,13 @@ class TripInfo extends Component
 
     public function mount($tripInfos): void
     {
-        $this->tripInfos = $tripInfos->filter(function($info) {
-            return $info['value'];
-        })->toArray();
+        if ($tripInfos->count()>0) {
+            $this->tripInfos = $tripInfos->filter(function($info) {
+                if($info && array_key_exists('value', $info)) {
+                    return $info['value'];
+                }
+            })->toArray();
+        }
     }
     public function render()
     {
