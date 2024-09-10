@@ -95,6 +95,10 @@ const allMenuItems = [
                 label: "Deposit Payment",
                 icon: false,
                 to: { name: "deposit-payment" },
+             },{
+                label: "Blocks Dates",
+                icon: false,
+                to: { name: "block-dates" },
             },
             {
                 label: "Miscellaneous",

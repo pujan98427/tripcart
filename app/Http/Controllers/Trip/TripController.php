@@ -16,6 +16,7 @@ use App\Models\Trip;
 use App\Models\TripActivity;
 use App\Models\TripDestination;
 use App\Models\TripDestinationTrip;
+use App\Models\TripExtraService;
 use App\Repositories\TripRepository;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
@@ -268,6 +269,27 @@ class TripController extends Controller
                 ->get()
         ], 'Fetched successfully');
     }
+
+    public function arrangeTripExtraService()
+    {
+        try{
+            if(request()->has('services')){
+                $services = request()->services;
+                $trip = request()->trip;
+                if($trip = Trip::where(['slug'=>$trip, 'agency_id'=> userAgency('id')])->first()){
+                    foreach($services as $index => $service){  
+                        if($extraService = ExtraService::where(['slug'=>$service, 'agency_id'=> userAgency('id')])->first()){
+                            TripExtraService::updateOrCreate(['trip_id'=>$trip->id, 'extra_service_id'=>$extraService->id], ['order'=>$index]);
+                        }
+                    }
+                }
+                return ApiResponse::success([], 'Services arranged successfully');
+            }
+        }catch(\Exception $e){
+            return ApiResponse::error([], $e->getMessage(), Response::HTTP_INTERNAL_SERVER_ERROR);
+        }
+    }
+
 
     public function storeOtherInfo(Request $request, string $slug)
     {

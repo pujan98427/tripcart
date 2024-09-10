@@ -169,6 +169,14 @@ export default [
             title: "Currency",
         },
     },
+    {
+        path: "/tours/settings/block-dates",
+        name: "block-dates",
+        component: importFromTrips("BlockDates"),
+        meta: {
+            title: "Block Dates",
+        },
+    },
 
     {
         path: "/tours/settings/price-categories",

@@ -23,7 +23,7 @@ class ExtraService extends Model
 
     public function extra_service_items() : HasMany
     {
-        return $this->hasMany(ExtraServiceItem::class);
+        return $this->hasMany(ExtraServiceItem::class)->orderBy('order');
     }
 
 }
