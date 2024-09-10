@@ -12,7 +12,7 @@ class TripInfo extends Component
     {
         if ($tripInfos->count()>0) {
             $this->tripInfos = $tripInfos->filter(function($info) {
-                if(array_key_exists('value', $info)) {
+                if($info && array_key_exists('value', $info)) {
                     return $info['value'];
                 }
             })->toArray();
