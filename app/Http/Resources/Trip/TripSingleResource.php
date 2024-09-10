@@ -54,7 +54,9 @@ class TripSingleResource extends JsonResource
                     ];
                 })
             ) : null,
-            'bufferTime' => $this->bufferTimeGenerator()
+            'bufferTime' => $this->bufferTimeGenerator(),
+            'deposit_type' => $this->deposit_type,
+            'deposit_value' => $this->deposit_value,
         ];
     }
 

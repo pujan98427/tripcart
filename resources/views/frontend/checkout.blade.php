@@ -12,7 +12,6 @@
 
     <div class="bg-base-20 min-h-full">
         @livewire('checkout-header')
-
         <div class="container-1200 pb-16 mx-auto mt-8" id="checkout-container">
             <h2 class="text-tc_4xl">Confirm & Pay</h2>
             <div class="flex flex-col-reverse lg:flex-row gap-8 mt-6">
@@ -21,7 +20,7 @@
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
-                                class="bg-[rgb(var(--primary-color-100))] text-tc_sm  text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
+                                class="bg-[rgb(var(--primary-color-100))] text-tc_sm text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 1
                             </span>
                             Travellers
@@ -42,7 +41,7 @@
                             class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                             <h3 class="text-tc_xl inline-flex items-center gap-4">
                                 <span
-                                    class="bg-[rgb(var(--primary-color-100))]   text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
+                                    class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                     2
                                 </span>
                                 Extra Services
@@ -57,7 +56,7 @@
                         class="bg-[rgb(var(--white-color))] shadow-6 rounded-2xl p-6 border border-[rgb(var(--base-color-30))]">
                         <h3 class="text-tc_xl inline-flex items-center gap-4">
                             <span
-                                class="bg-[rgb(var(--primary-color-100))]   text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
+                                class="bg-[rgb(var(--primary-color-100))] text-[rgb(var(--white-color))] flex items-center justify-center w-10 h-10 rounded-full">
                                 {{ count($extraServices) > 0 ? '3' : '2' }}
                             </span>
                             Add Traveller Details
@@ -84,7 +83,7 @@
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <div
-                            class="text-alert-green bg-alert-green/5 text-tc_sm  flex py-4 px-6 gap-4 border border-alert-green rounded-xl">
+                            class="text-alert-green bg-alert-green/5 text-tc_sm flex py-4 px-6 gap-4 border border-alert-green rounded-xl">
                             <span class="">
                                 <svg width="24" height="25" viewBox="0 0 24 25" fill="none"
                                     xmlns="http://www.w3.org/2000/svg">
@@ -165,7 +164,6 @@
                                                                 @if ($paymentGateway['id'] == $payment_gateway_id) checked @endif />
                                                             <span
                                                                 class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]">
-
                                                             </span>
                                                         </label>
                                                         <label class="  text-[rgb(var(--base-color-100))] cursor-pointer"

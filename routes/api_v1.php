@@ -162,6 +162,7 @@ Route::middleware('auth:sanctum')->group(function () {
             Route::post('/{tripSlug}/store_other_info', [TripController::class, 'storeOtherInfo']);
             Route::post('/{tripId}/clone', [TripCloneController::class, 'clone']);
             Route::post('/delete-selected-trips', [TripController::class, 'deleteSelectedTrips']);
+            Route::post('deposit-payment', [TripController::class, 'SaveDepositPayment']);
         });
     });
     Route::apiResource('trips', TripController::class)->middleware('can:manage_tours');
@@ -209,6 +210,7 @@ Route::middleware('auth:sanctum')->group(function () {
 
         Route::get('get-trip-info', [TripInfoController::class, 'index']);
         Route::post('save-trip-info', [TripInfoController::class, 'store']);
+        Route::get('deposit-payment', [PriceController::class, 'getTripDepositAmount']);
 
         Route::apiResource('prices', PriceController::class);
         Route::apiResource('dates', TripDateController::class);

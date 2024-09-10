@@ -1,6 +1,53 @@
 <script setup lang="ts">
 import Header from "@/components/Header.vue";
 import AsideMenu from "@/layouts/aside/AsideMenu.vue";
+import { onMounted, ref } from "vue";
+import Button from "@/components/Button.vue";
+import Input from "@/components/Input.vue";
+import RadioToggle from "@/components/RadioToggle.vue";
+import { saveDepositPayment, getDepositPayment } from "@/services/trip";
+import { createToaster } from "@/toast";
+import { useAccountStore } from "@/store/account.store";
+
+const toast = createToaster();
+const depositType = ref("percent");
+const depositValue = ref("");
+const submitting = ref(false);
+const store = useAccountStore();
+
+const storeDepositPayment = async () => {
+    try {
+        submitting.value = true;
+        const formData = {
+            depositType: depositType.value,
+            depositValue: depositValue.value,
+        };
+        const response = await saveDepositPayment(formData);
+        if (response.status === 200) {
+            toast.success(response.data.message);
+        }
+    } catch (error) {
+        toast.error(error.response.data.message);
+    } finally {
+        submitting.value = false;
+    }
+};
+
+onMounted(async () => {
+    await store.dispatchGetAgencyProfile();
+    if (
+        store.companyProfile.deposit_type &&
+        store.companyProfile.deposit_value
+    ) {
+        depositType.value = store.companyProfile.deposit_type;
+        depositValue.value = store.companyProfile.deposit_value;
+    }
+});
+
+const validationErrors = ref({
+    depositType: [],
+    depositValue: [],
+});
 </script>
 <template>
     <Layout>
@@ -10,9 +57,80 @@ import AsideMenu from "@/layouts/aside/AsideMenu.vue";
             class="pl-[282px] bg-white min-h-[calc(100vh_-_80px)] overflow-hidden"
         >
             <section class="max-w-[1139px] p-8 bg-white mx-auto">
-                <div class="">
-                    <h2 class="text-3xl">Deposit Payment</h2>
-                </div>
+                <h2 class="text-3xl text-base-90">Deposit Payment</h2>
+
+                <div
+                    class="border-t border-base-30 my-6 mx-[calc(50%_-_50vw)] w-screen"
+                ></div>
+
+                <form class="space-y-6" @submit.prevent="storeDepositPayment">
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div
+                            class="basis-[200px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                for="currency"
+                                class="text-sm font-semibold text-base-100"
+                            >
+                                Select Deposit Type
+                            </label>
+                        </div>
+                        <div class="w-full space-x-4">
+                            <RadioToggle
+                                v-model="depositType"
+                                name="customForm"
+                                label="Percent"
+                                value="percent"
+                            ></RadioToggle>
+                            <RadioToggle
+                                v-model="depositType"
+                                name="customForm"
+                                label="Fixed Amount"
+                                value="fixed_amount"
+                            ></RadioToggle>
+
+                            <ValidationError
+                                :errors="validationErrors.depositType"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="flex flex-col tablet-md:flex-row gap-4">
+                        <div
+                            class="basis-[200px] inline-flex items-center gap-1.5"
+                        >
+                            <label
+                                for="currency"
+                                class="text-sm font-semibold text-base-100"
+                            >
+                                Deposit
+                                <span
+                                    v-text="
+                                        depositType === 'percent'
+                                            ? 'Percent'
+                                            : 'Fixed Amount'
+                                    "
+                                ></span>
+                            </label>
+                        </div>
+                        <div class="w-full">
+                            <Input v-model="depositValue" />
+                            <ValidationError
+                                :errors="validationErrors.depositValue"
+                            />
+                        </div>
+                    </div>
+
+                    <div class="border-t border-base-20 mt-6 mb-8"></div>
+
+                    <Button
+                        :loading="submitting"
+                        type="submit"
+                        classes="py-[7px] px-6 block  inline-flex"
+                    >
+                        Save
+                    </Button>
+                </form>
             </section>
         </main>
     </Layout>

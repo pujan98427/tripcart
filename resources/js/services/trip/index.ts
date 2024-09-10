@@ -158,8 +158,8 @@ export async function getParentDestination() {
     return await Api().get("/trip/get-parent-destinations");
 }
 
-export async function getDestination(params={}) {
-    return await Api().get("/trip/destinations",{params:params});
+export async function getDestination(params = {}) {
+    return await Api().get("/trip/destinations", { params: params });
 }
 
 export async function getDestinationBySlug(slug) {
@@ -337,3 +337,10 @@ export async function generateTripSlug(title) {
     return await Api().post("trips/generate-slug", { title: title });
 }
 
+export async function saveDepositPayment(formData) {
+    return await Api().post("trips/deposit-payment", formData);
+}
+
+export async function getDepositAmount(slug) {
+    return await Api().get(`trip/${slug}/deposit-payment`);
+}
