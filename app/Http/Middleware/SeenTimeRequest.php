@@ -20,8 +20,8 @@ class SeenTimeRequest
             $user = auth()->user();
             $lastSeenAt = $user->last_seen_at;
 
-            // Check if the last seen time is null or if 5 minutes have passed
-            if ($lastSeenAt === null || $lastSeenAt->diffInMinutes(now()) >= 5) {
+            // Check if the last seen time is null or if 1 minutes have passed
+            if ($lastSeenAt === null || $lastSeenAt->diffInMinutes(now()) >= 1) {
                 $user->update(['last_seen_at' => now()]);
             }
         }
