@@ -81,12 +81,14 @@ const validationErrors = ref({
                                 name="customForm"
                                 label="Percent"
                                 value="percent"
+                                @change.prevent="depositValue = ''"
                             ></RadioToggle>
                             <RadioToggle
                                 v-model="depositType"
                                 name="customForm"
                                 label="Fixed Amount"
                                 value="fixed_amount"
+                                @change.prevent="depositValue = ''"
                             ></RadioToggle>
 
                             <ValidationError
@@ -114,7 +116,10 @@ const validationErrors = ref({
                             </label>
                         </div>
                         <div class="w-full">
-                            <Input v-model="depositValue" />
+                            <Input
+                                v-model.number="depositValue"
+                                type="number"
+                            />
                             <ValidationError
                                 :errors="validationErrors.depositValue"
                             />
