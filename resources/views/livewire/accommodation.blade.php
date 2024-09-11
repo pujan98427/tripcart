@@ -1,5 +1,4 @@
 <div class="">
-
     @foreach ($tripRooms as $index => $tripRoom)
         <div class="">
             <div
@@ -23,6 +22,7 @@
                     <input
                         wire:model="tripRooms.{{ $index }}.quantity"
                         wire:change="updateRoomQuantity({{ $index }}, $event.target.value)"
+                        {{!($tripRoom['enabled']) ? 'disabled' : ''}}
                         type="number"
                         class="max-w-32 sm:max-w-none rounded-xl shadow-1 h-14 border-2 border-[rgb(var(--base-color-30))] sm:w-full text-tc_xs text-[rgb(var(--base-color-80))] placeholder-[rgba(var(--base-color-70),0.6)] py-2.5 px-4"
                         min="0"
@@ -30,17 +30,10 @@
                 </div>
             </div>
 
-        </div>
-        @if (!$loop->last)
-            <div
-                class="border-b border-[rgb(var(--base-color-30))] my-4 md:my-6"
-            ></div>
-        @endif
-    @endforeach
-    @if($validationError)
-            <div
-                class="text-alert-yellow mt-6 bg-alert-yellow/5 text-tc_sm font-medium flex py-4 w-full px-6 gap-4 border border-alert-yellow rounded-xl"
-            >
+            @if(isset($tripRoom['validation_error_message']) && $tripRoom['validation_error_message'])
+                <div
+                    class="text-alert-yellow mt-6 bg-alert-yellow/5 text-tc_sm font-medium flex py-4 w-full px-6 gap-4 border border-alert-yellow rounded-xl"
+                >
             <span class="">
                 <svg
                     width="24"
@@ -58,9 +51,16 @@
                     />
                 </svg>
             </span>
-                <span>
-                {{ $validationError }}
+                    <span>
+                {{ $tripRoom['validation_error_message'] }}
             </span>
-            </div>
-    @endif
+                </div>
+            @endif
+        </div>
+        @if (!$loop->last)
+            <div
+                class="border-b border-[rgb(var(--base-color-30))] my-4 md:my-6"
+            ></div>
+        @endif
+    @endforeach
 </div>

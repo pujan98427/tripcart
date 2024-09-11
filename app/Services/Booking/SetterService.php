@@ -4,6 +4,7 @@ namespace App\Services\Booking;
 
 use App\Models\ExtraServiceItem;
 use App\Models\TripPriceCategory;
+use App\Models\TripRoomSetting;
 use Illuminate\Support\Collection;
 
 class SetterService
@@ -85,7 +86,7 @@ class SetterService
         return new static;
     }
 
-    public static function setExtraAccounting(array|null $extras): void
+    public static function setExtraAccounting(array|null $extras): static
     {
         if ($extras) {
             $extraSlugs = array_column($extras, 'extra');
@@ -107,6 +108,34 @@ class SetterService
                     'accountable_type' => ExtraServiceItem::class,
                     'base_price' => $extra['price'],
                     'quantity' => (int) $extra['quantity']
+                ]);
+            }
+        }
+        return new static;
+    }
+
+    public static function setRoomAccounting(array|null $rooms, $trip_id): void
+    {
+        if ($rooms) {
+            $globalRoomSettingSlugs = array_column($rooms, 'global');
+
+            $tripRoomSettings = TripRoomSetting::query()
+                ->join('global_room_settings', 'trip_room_settings.global_room_setting_id', '=', 'global_room_settings.id')
+                ->select('trip_room_settings.id', 'global_room_settings.slug')
+                ->where('trip_id', $trip_id)
+                ->whereIn('slug', $globalRoomSettingSlugs)
+                ->get();
+
+            if (!static::$bookingAccounting instanceof Collection) {
+                static::$bookingAccounting = collect();
+            }
+
+            foreach ($rooms as $room) {
+                static::$bookingAccounting->push([
+                    'accountable_id' => (int) $tripRoomSettings->where('slug', $room['global'])->first()->id,
+                    'accountable_type' => TripRoomSetting::class,
+                    'base_price' => $room['price'],
+                    'quantity' => (int) $room['quantity']
                 ]);
             }
         }

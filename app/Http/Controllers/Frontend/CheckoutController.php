@@ -204,7 +204,9 @@ class CheckoutController extends Controller
         BookingService::setTripDatePrice($date->prices);
         BookingService::setTripPrice($trip->prices);
         BookingService::setTraveller($request->person);
-        BookingService::setCategoryAccounting($request->category)->setExtraAccounting($request->extra);
+        BookingService::setCategoryAccounting($request->category)
+            ->setExtraAccounting($request->extra)
+            ->setRoomAccounting($request->trip_rooms, $trip->id);
 
 
         if (!BookingService::verifyDetails($request->amount, $request->discount)) {

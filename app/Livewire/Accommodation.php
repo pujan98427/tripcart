@@ -10,7 +10,7 @@ class Accommodation extends Component
 {
     public mixed $tripRooms = [];
     public string $currency = '';
-    public int $travellerCount = 0;
+    public int $travellerCount = 1;
     public string $validationError = '';
 
     /**
@@ -25,6 +25,7 @@ class Accommodation extends Component
         // Convert collection to array and add quantity = 0 to all trip rooms
         $this->tripRooms = $tripRooms->map(function ($tripRoom) {
             $tripRoom['quantity'] = 0;
+            $tripRoom['enabled']  = true;
             return $tripRoom;
         })->toArray();
 
@@ -34,19 +35,27 @@ class Accommodation extends Component
     /**
      * Update the traveller count and reset room quantities.
      *
-     * @param int $total
+     * @param  string  $type
+     * @param  mixed|null  $id
      * @return void
      */
-    #[On('update-total-traveller')]
-    public function updateTravellerCount(int $total): void
+    #[On('update-traveller-count')]
+    public function updateTravellerCount(string $type, mixed $id = null): void
     {
         // Make all trip rooms quantity = 0
         $this->tripRooms = array_map(function ($tripRoom) {
             $tripRoom['quantity'] = 0;
+            $tripRoom['enabled']  = true;
             return $tripRoom;
         }, $this->tripRooms);
 
-        $this->travellerCount = $total;
+        if ($type === 'add') {
+            $this->travellerCount++;
+        } else {
+            $this->travellerCount--;
+        }
+        $this->dispatch('update-total-rooms', $this->tripRooms);
+
     }
 
     /**
@@ -58,8 +67,7 @@ class Accommodation extends Component
      */
     public function updateRoomQuantity(int $index, int $value): void
     {
-//        $this->tripRooms[$index]['quantity'] = $value;
-        $this->validateQuantities();
+        $this->validateQuantities($index);
     }
 
     /**
@@ -67,16 +75,39 @@ class Accommodation extends Component
      *
      * @return void
      */
-    private function validateQuantities(): void
+    private function validateQuantities($index): void
     {
-        $totalQuantity = $this->getTotalQuantity();
+        $selectedRoomCapacity = $this->getTotalSelectedRoomCapacity();
 
-        if ($totalQuantity != $this->travellerCount && $totalQuantity != 0) {
-            $this->validationError = 'The selected rooms capacity does not match the number of travellers. Please adjust the quantities to fit within the allowed number of travellers.';
-        } else {
-            $this->dispatch('update-total-rooms', $this->tripRooms);
-            $this->validationError = '';
+        if ($this->tripRooms[$index]['no_of_guests'] > $this->travellerCount) {
+            $this->tripRooms[$index]['validation_error_message'] = 'This room needs ' . $this->tripRooms[$index]['no_of_guests'] . ' travellers. Please add ' . $this->tripRooms[$index]['no_of_guests'] . ' travellers or choose another room.';
+            $this->tripRooms[$index]['quantity'] = 0;
+            return;
         }
+
+        // disable rooms with capacity greater than the number of nomads Traveller
+        $this->tripRooms = array_map(function ($tripRoom) use ($selectedRoomCapacity) {
+            $nomadTraveller = $this->travellerCount - $selectedRoomCapacity;
+            $tripRoom['enabled'] = $tripRoom['no_of_guests'] <= $nomadTraveller;
+            $tripRoom['validation_error_message'] = '';
+            return $tripRoom;
+        }, $this->tripRooms);
+
+        $this->dispatch('update-total-rooms', $this->tripRooms);
+    }
+
+    /**
+     * Calculate the total selected room capacity.
+     *
+     * @return int
+     */
+    private function getTotalSelectedRoomCapacity(): int
+    {
+        $totalQuantity = 0;
+        foreach ($this->tripRooms as $tripRoom) {
+            $totalQuantity += $tripRoom['no_of_guests'] * $tripRoom['quantity'];
+        }
+        return $totalQuantity;
     }
 
     /**
@@ -89,17 +120,5 @@ class Accommodation extends Component
         return view('livewire.accommodation');
     }
 
-    /**
-     * Calculate the total quantity of guests.
-     *
-     * @return int
-     */
-    private function getTotalQuantity(): int
-    {
-        $totalQuantity = 0;
-        foreach ($this->tripRooms as $tripRoom) {
-            $totalQuantity += $tripRoom['no_of_guests'] * $tripRoom['quantity'];
-        }
-        return $totalQuantity;
-    }
+
 }

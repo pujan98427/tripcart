@@ -85,7 +85,7 @@
                         @endif
                     @endforeach
                 </label>
-                <span class=" font-semibold text-tc_sm">{{ $currency }}{{ $extraServiceSubtotal > 0 ? ($this->travellerTotalPrice - $extraServiceSubtotal) : $this->travellerTotalPrice  }}</span>
+                <span class=" font-semibold text-tc_sm">{{ $currency }}{{ $this->travellerSubTotalPrice  }}</span>
             </div>
             <div class="space-y-2 ">
                 @foreach ($initialServicesForReference as $service)
@@ -120,6 +120,14 @@
                                 {{ $tripRoom['room_type'] }}
                                 <span class="[rgb(var(--base-color-80))] pt-1">{{ $tripRoom['quantity'] }} x
                                     {{ $currency }}{{ $tripRoom['price'] }}</span>
+
+                                <input type="hidden" name="trip_rooms[{{ $loop->index }}][global]" form="checkout-form"
+                                       value="{{ $tripRoom['global_room_setting_slug'] }}" />
+                                <input type="hidden" name="trip_rooms[{{ $loop->index }}][price]" form="checkout-form"
+                                       value="{{ $tripRoom['price'] }}" />
+                                <input type="hidden" name="trip_rooms[{{ $loop->index }}][quantity]"
+                                       form="checkout-form" value="{{ $tripRoom['quantity'] }}" />
+
                             </div>
                         </div>
                         <span class="font-semibold text-tc_sm">{{ $currency }}{{ $tripRoom['quantity'] * $tripRoom['price']}}</span>
