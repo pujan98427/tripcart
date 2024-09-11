@@ -272,8 +272,8 @@ export async function getExtraServiceByParent() {
     return await Api().get("/extra-services-parent");
 }
 
-export async function getExtraServiceWithItem(value) {
-    return await Api().get(`/extra-services-with-items/${value}`);
+export async function getExtraServiceWithItem(trip, services) {
+    return await Api().post(`/extra-services-with-items/${trip}`,{services:services});
 }
 
 export async function saveExtraService(formData) {

@@ -208,9 +208,9 @@ const fetchExtraService = async () => {
     }
 };
 
-const fetchExtraServiceWithItems = async (value) => {
+const fetchExtraServiceWithItems = async (services) => {
     try {
-        const response = await getExtraServiceWithItem(value);
+        const response = await getExtraServiceWithItem(generalTrip.value.slug,services);
         extraServiceWithItems.value = response.data.data;
         if (extraServiceWithItems.value.extraServices.length > 0) {
             showData.value = true;

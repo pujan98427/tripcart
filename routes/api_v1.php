@@ -218,7 +218,7 @@ Route::middleware('auth:sanctum')->group(function () {
      * Trip Extra Service APIs
      */
     Route::get('extra-services-parent', [ExtraServiceController::class, 'getExtraService']);
-    Route::get('extra-services-with-items/{services}', [ExtraServiceController::class, 'getExtraServicesWithItems']);
+    Route::post('extra-services-with-items/{trip}', [ExtraServiceController::class, 'getExtraServicesWithItems']);
     Route::post('extra-services/{slug}/update-status', [ExtraServiceController::class, 'updateStatus']);
     Route::delete('extra-services-item/{slug}', [ExtraServiceItemController::class, 'destroy']);
     Route::post('extra-service-items/{service}', [ExtraServiceItemController::class, 'store']);
