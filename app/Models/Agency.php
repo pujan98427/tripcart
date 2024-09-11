@@ -30,6 +30,8 @@ class Agency extends Model
         'currency',
         'custom_domain',
         'trial_ends_at',
+        'deposit_type',
+        'deposit_value'
     ];
 
     public function seo(): HasOne
@@ -68,11 +70,11 @@ class Agency extends Model
         $linkService = new AgencyNavigationLinksService();
 
         // if ($this->defaultOfManyMenu) {
-            /**
-             * * Cache will be cleared
-             * ? 1. SEO settings updated => [SeoController::class, 'update']:43
-             * ? 2. Domain settings changed => [AgencyController::class, 'updateDomain']:129
-             */
+        /**
+         * * Cache will be cleared
+         * ? 1. SEO settings updated => [SeoController::class, 'update']:43
+         * ? 2. Domain settings changed => [AgencyController::class, 'updateDomain']:129
+         */
         //     return Cache::remember($this->domain . '__default_of_many_menu', config('travel-sass.cache_timing'), function () use ($linkService) {
         //         $slugService = new NavigationShowService($this->defaultOfManyMenu->menus);
 
@@ -96,20 +98,23 @@ class Agency extends Model
                     'name' => 'Home',
                     'link' => '/',
                     'links' => []
-                ], [
+                ],
+                [
                     'name' => 'Tours',
                     'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->trip),
                     'links' => []
-                ], [
+                ],
+                [
                     'name' => 'Destinations',
                     'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->destination),
                     'links' => []
-                ], [
+                ],
+                [
                     'name' => 'Activities',
                     'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->activity),
                     'links' => []
-                ]
-                , [
+                ],
+                [
                     'name' => 'Blog',
                     'link' => $linkService->urlPath($this->useAgencyHomePage($this) . '/' . $seo->post),
                     'links' => []
@@ -126,7 +131,7 @@ class Agency extends Model
     // Define the scope to handle both cases
     public function scopeFilterByDomain($query)
     {
-        if(!isDevEnv()){
+        if (!isDevEnv()) {
             $domain = domainName();
             return $query->when(isDomain(), function ($query) use ($domain) {
                 return $query->whenDomainPresent($domain);
@@ -161,7 +166,7 @@ class Agency extends Model
 
     public function defaultGatewayMethodConset(): HasOne
     {
-        return $this->hasOne(GatewayMethodConset::class, 'agency_id','id')->where('is_default', true);
+        return $this->hasOne(GatewayMethodConset::class, 'agency_id', 'id')->where('is_default', true);
     }
 
     public function emailIntegration(): HasMany
@@ -234,7 +239,7 @@ class Agency extends Model
         return $this->hasOne(EmailSequenceGlobal::class);
     }
 
-    public function countryDetails():BelongsTo
+    public function countryDetails(): BelongsTo
     {
         return $this->belongsTo(Country::class, 'country_id');
     }
@@ -246,6 +251,6 @@ class Agency extends Model
 
     public function getSubDomainAttribute()
     {
-        return $this->domain. '.' . env('HOSTING_DOMAIN_URL');
+        return $this->domain . '.' . env('HOSTING_DOMAIN_URL');
     }
 }

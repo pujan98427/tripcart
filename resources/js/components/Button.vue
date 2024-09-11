@@ -9,8 +9,8 @@ interface ButtonProps {
     danger?: boolean;
     outline?: boolean;
     disabled?: boolean;
-    primaryOutline?: boolean,
-    loading?: boolean,
+    primaryOutline?: boolean;
+    loading?: boolean;
 }
 
 const props = withDefaults(defineProps<ButtonProps>(), {
@@ -68,6 +68,9 @@ const emitElseSubmit = (): void => {
         @click="emitElseSubmit"
         :disabled="props.disabled"
     >
-       <span class="inline-block mr-1"  v-if="loading"><SpinnerSvg1 /></span> <slot></slot>
+        <span class="inline-block mr-1" v-if="loading"
+            ><SpinnerSvg1 class="mt-0.5"
+        /></span>
+        <slot></slot>
     </button>
 </template>
