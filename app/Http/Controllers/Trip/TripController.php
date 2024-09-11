@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers\Trip;
 
+use App\Enums\DepositType;
 use App\Enums\DurationType;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\TripRequest;
@@ -24,6 +25,8 @@ use Illuminate\Http\Request;
 use Illuminate\Support\Arr;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Str;
+use Illuminate\Validation\Rule;
+use Illuminate\Validation\Rules\Enum;
 use Symfony\Component\HttpFoundation\Response;
 
 class TripController extends Controller
@@ -341,7 +344,7 @@ class TripController extends Controller
         $layout_settings = $request->layout_settings ? ($request->layout_settings) : null;
 
         if ($layout_settings && $layout_settings[2]) {
-            $count = $layout_settings[2]['value']??6;
+            $count = $layout_settings[2]['value'] ?? 6;
         }
         if ($layout_settings && $layout_settings[3]) {
             if ($layout_settings[3]['value'] == 'tours_on_discount') {
@@ -384,5 +387,20 @@ class TripController extends Controller
         // Generate the new slug based on the maximum numeric value found
         $maxSlug = $maxNumericValue ? $slug . '-' . ($maxNumericValue + 1) : $slug;
         return response()->json(['slug' => $maxSlug]);
+    }
+
+    public function SaveDepositPayment(Request $request)
+    {
+        $request->validate([
+            'depositType' => ['required', Rule::enum(DepositType::class)],
+            'depositValue' => 'required|numeric|min:0',
+        ]);
+
+        $agency = auth()->user()->agency;
+        $agency->update([
+            'deposit_type' => $request->depositType,
+            'deposit_value' => $request->depositValue,
+        ]);
+        return ApiResponse::success([], 'Deposit payment settings saved successfully');
     }
 }
