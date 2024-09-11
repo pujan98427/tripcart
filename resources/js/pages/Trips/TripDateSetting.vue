@@ -24,6 +24,7 @@ import { checkTripExists, getCurrency, getTripDate, getTripPriceCategory, remove
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
 import DeleteModal from "@/components/DeleteModal.vue";
+import TableLoader from "@/components/TableLoader.vue";
 
 const apiResource = apiResourceStatus();
 
@@ -31,6 +32,7 @@ const useAuth = useAuthStore();
 const { emitEvent, onEvent, offEvent } = useEventBus();
 const router = useRouter();
 const currency = ref([]);
+const isDataLoading = ref(false);
 const showDeleteModal = ref(false);
 const currentIndex = ref(null);
 const deleteId = ref(null);
@@ -570,6 +572,7 @@ function createBlockDate(date: string): void {
  * Fetch block dates
  */
  async function fetchBlockDates() {
+    isDataLoading.value = true;
     try {
         const response = await getBlockDates(generalTrip.value.slug);
         if (response) {
@@ -577,6 +580,8 @@ function createBlockDate(date: string): void {
         }
     } catch (e) {
         toast.error("Error fetching block dates");
+    } finally{
+        isDataLoading.value = false;
     }
 }
 
@@ -600,6 +605,7 @@ async function saveBlockDates() {
  * Confirm delete
  */
 async function confirmDelete() {
+    isDataLoading.value = true;
     // Delete the unsaved block date as the identifier is null
     if(!deleteId.value){
         blockDates.value = blockDates.value.filter((date, __index) => currentIndex.value !== __index);
@@ -619,6 +625,7 @@ async function confirmDelete() {
     }finally{
         showDeleteModal.value = false;
         deleteId.value = null;
+        isDataLoading.value = false;
     }
 }
 
@@ -1358,42 +1365,47 @@ async function confirmDelete() {
                             />
                         </div>
                     </div>
-                    <div class="space-y-6 mt-8">
-                        <div class="flex items-start gap-4"  v-for="(date, index) in blockDates"
-                        :key="index">
-                            <template v-if="date.start_date && date.end_date">
-                                <div
-                                        class="border border-base-30 flex flex-1 justify-between shadow-1 rounded-xl p-5"
+                    <template v-if="isDataLoading">
+                        <TableLoader />
+                    </template>
+                    <template v-else>
+                        <div class="space-y-6 mt-8">
+                            <div class="flex items-start gap-4"  v-for="(date, index) in blockDates"
+                            :key="index">
+                                <template v-if="date.start_date && date.end_date">
+                                    <div
+                                            class="border border-base-30 flex flex-1 justify-between shadow-1 rounded-xl p-5"
+                                        >
+                                            <p
+                                                class="text-base-100 ml-3 inline font-medium cursor-pointer"
+                                                v-if="date.start_date && date.end_date && date.start_date !== date.end_date && date.repeat_every_year"
+                                            >
+                                            {{ monthToReadableLabel(date.start_date).split(',')[0] }} - {{ monthToReadableLabel(date.end_date).split(',')[0] }}
+                                            </p>
+                                            <p
+                                                class="text-base-100 ml-3 inline font-medium cursor-pointer"
+                                                v-else-if="date.start_date && date.end_date && date.start_date !== date.end_date"
+                                            >
+                                            {{ monthToReadableLabel(date.start_date) }} - {{ monthToReadableLabel(date.end_date) }}
+                                            </p>
+                                            <p
+                                                class="text-base-100 ml-3 inline font-medium cursor-pointer"
+                                                v-else
+                                            >
+                                            {{ monthToReadableLabel(date.start_date) }}
+                                            </p>
+                                            <SwitchToggle v-model="date.repeat_every_year" />
+                                        </div>
+                                    <button
+                                        class="text-alert-red hover:text-alert-red/90 mt-6"
+                                        @click.prevent="removeBlockDateFromList(index)"
                                     >
-                                        <p
-                                            class="text-base-100 ml-3 inline font-medium cursor-pointer"
-                                            v-if="date.start_date && date.end_date && date.start_date !== date.end_date && date.repeat_every_year"
-                                        >
-                                        {{ monthToReadableLabel(date.start_date).split(',')[0] }} - {{ monthToReadableLabel(date.end_date).split(',')[0] }}
-                                        </p>
-                                        <p
-                                            class="text-base-100 ml-3 inline font-medium cursor-pointer"
-                                            v-else-if="date.start_date && date.end_date && date.start_date !== date.end_date"
-                                        >
-                                        {{ monthToReadableLabel(date.start_date) }} - {{ monthToReadableLabel(date.end_date) }}
-                                        </p>
-                                        <p
-                                            class="text-base-100 ml-3 inline font-medium cursor-pointer"
-                                            v-else
-                                        >
-                                        {{ monthToReadableLabel(date.start_date) }}
-                                        </p>
-                                        <SwitchToggle v-model="date.repeat_every_year" />
-                                    </div>
-                                <button
-                                    class="text-alert-red hover:text-alert-red/90 mt-6"
-                                    @click.prevent="removeBlockDateFromList(index)"
-                                >
-                                    <DeleteSvg />
-                                </button>
-                            </template>
+                                        <DeleteSvg />
+                                    </button>
+                                </template>
+                            </div>
                         </div>
-                    </div>
+                    </template>
                 </form>
             
             </div>

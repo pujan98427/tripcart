@@ -12,6 +12,7 @@ import monthToReadableLabel from "@/helpers/monthProvider";
 import Button from "@/components/Button.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
+import TableLoader from "@/components/TableLoader.vue";
 
 import {
     getBlockDates,
@@ -21,6 +22,7 @@ import {
 import { createToaster } from "@/toast";
 
 const loading = ref(false);
+const isDataLoading = ref(false);
 const showDeleteModal = ref(false);
 const currentIndex = ref(null);
 const deleteId = ref(null);
@@ -75,6 +77,7 @@ function createDate(date: string): void {
  * Fetch block dates
  */
 async function fetchBlockDates() {
+    isDataLoading.value = true;
     try {
         const response = await getBlockDates(null);
         if (response) {
@@ -82,6 +85,8 @@ async function fetchBlockDates() {
         }
     } catch (e) {
         toast.error("Error fetching block dates");
+    } finally {
+        isDataLoading.value = false;
     }
 }
 
@@ -109,12 +114,14 @@ async function saveBlockDates() {
  */
 
 async function confirmDelete() {
+    isDataLoading.value = true;
     // Delete the unsaved block date as the identifier is null
     if(!deleteId.value){
         dates.value = dates.value.filter((date, __index) => currentIndex.value !== __index);
         deleteId.value = null;
         showDeleteModal.value = false;
         toast.success("Block date deleted successfully");
+        isDataLoading.value = false;
         return;
     }
     try {
@@ -128,6 +135,7 @@ async function confirmDelete() {
     }finally{
         showDeleteModal.value = false;
         deleteId.value = null;
+        isDataLoading.value = false;
     }
 }
 
@@ -159,7 +167,7 @@ async function confirmDelete() {
                                 for="email_address"
                                 class="text-sm font-semibold text-base-100"
                             >
-                                Block Dates</label
+                                Select Dates</label
                             >
                         </div>
                         <div class="flex items-center gap-1.5 flex-1">
@@ -175,6 +183,10 @@ async function confirmDelete() {
                             />
                         </div>
                     </div>
+                    <template v-if="isDataLoading">
+                        <TableLoader />
+                    </template>
+                    <template v-else>
                         <div class="space-y-6 mt-8">
                             <div class="flex items-start gap-4"  v-for="(date, index) in dates"
                             :key="index">
@@ -211,6 +223,7 @@ async function confirmDelete() {
                                 </template>
                             </div>
                         </div>
+                    </template>
                     <Button
                         type="submit"
                         classes="py-[7px] px-6 block mt-6 inline-flex"
