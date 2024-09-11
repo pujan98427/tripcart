@@ -49,7 +49,7 @@ function __formatLocalDate(selectedDate: string): string {
 
 function createDate(date: string): void {
     const start = __formatLocalDate(date[0]);
-    const end = __formatLocalDate(date[1]);
+    const end = __formatLocalDate(date[1] ?? date[0]);
     dates.value.push({
         start_date: start,
         end_date: end,

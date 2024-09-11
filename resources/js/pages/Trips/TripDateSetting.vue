@@ -544,7 +544,7 @@ function priceChange(
  */
 function createBlockDate(date: string): void {
     const start = __formatLocalDate(date[0]);
-    const end = __formatLocalDate(date[1]);
+    const end = __formatLocalDate(date[1] ?? date[0]);
     blockDates.value.push({
         start_date: start,
         end_date: end,
