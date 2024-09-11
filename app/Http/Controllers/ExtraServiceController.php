@@ -6,6 +6,7 @@ use App\Http\Requests\ExtraServiceItemRequest;
 use App\Http\Resources\ExtraServiceResource;
 use App\Models\ExtraService;
 use App\Models\ExtraServiceItem;
+use App\Models\Trip;
 use App\Response\ApiResponse;
 use App\Services\GalleryService;
 use Illuminate\Http\JsonResponse;
@@ -176,11 +177,22 @@ class ExtraServiceController extends Controller
 
     public function getExtraServicesWithItems($trip_slug): JsonResponse
     {
-        $extraServices = ExtraService::with('extra_service_items')
-            ->where('agency_id', userAgency('id'))
-            ->whereIn('slug', request('services'))
-            ->get();
-
+        $extraServices = [];
+        $trip = Trip::with('tripExtraServices')
+            ->whereHas('tripExtraServices')
+            ->where([
+                'slug' => $trip_slug,
+                'agency_id' => userAgency('id'),
+            ])->first();
+        if ($trip) {
+            $tripExtraServices = $trip->tripExtraServices;
+            if($tripExtraServices){
+                $extraServices = ExtraService::with('extra_service_items')
+                    ->where('agency_id', userAgency('id'))
+                    ->whereIn('slug', request('services'))
+                    ->get();
+            }
+        }
         return ApiResponse::success(['extraServices' => $extraServices]);
     }
 
