@@ -410,10 +410,10 @@ const createTripExtraService = (payload: any) => {
         apiResource.keepHit("tour-addons-update", { timeout: 0, state: true });
         axios
             .post(
-                `/trip-extra-service/${useTrip.getOldSlug}`,
+                `/trip-extra-service/${generalTrip.value.slug}`,
                 {
                     is_published: is_published,
-                    services:selectExtraServices.value.map((data) => data.slug)
+                    services:extraServiceWithItems.value.extraServices.map((item) => item.slug)
                 },
             )
             .then((response: AxiosResponse) => {

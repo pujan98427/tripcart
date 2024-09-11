@@ -185,13 +185,15 @@ class ExtraServiceController extends Controller
                 'agency_id' => userAgency('id'),
             ])->first();
         if ($trip) {
-            $tripExtraServices = $trip->tripExtraServices;
-            if($tripExtraServices){
-                $extraServices = ExtraService::with('extra_service_items')
-                    ->where('agency_id', userAgency('id'))
-                    ->whereIn('slug', request('services'))
-                    ->get();
-            }
+            $tripExtraServicesMap = $trip->tripExtraServices
+                ->pluck('order', 'extra_service_id');
+            $extraServices = ExtraService::with('extra_service_items')
+                ->where('agency_id', userAgency('id'))
+                ->whereIn('slug', request('services'))
+                ->get();
+            $extraServices = $extraServices->sort(function ($extraService) use ($tripExtraServicesMap) {
+                return $tripExtraServicesMap->get($extraService->id, PHP_INT_MAX);
+            })->values(); 
         }
         return ApiResponse::success(['extraServices' => $extraServices]);
     }

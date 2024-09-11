@@ -227,12 +227,11 @@ class TripController extends Controller
         return ApiResponse::noContent();
     }
 
-    public function saveTripExtraService()
+    public function saveTripExtraService($trip_slug)
     {
         try{
             if(request()->has('services')){
                 $services = request()->services;
-                $trip_slug = request()->trip;
                 if($trip = Trip::where(['slug'=>$trip_slug, 'agency_id'=> userAgency('id')])->first()){
                     DB::table('trip_extra_services')->where('trip_id', $trip->id)->delete();
                     foreach($services as $index => $service){  
