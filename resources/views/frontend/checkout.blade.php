@@ -27,11 +27,19 @@
                         </h3>
                         <div class="border-b border-[rgb(var(--base-color-30))] my-4"></div>
                         <div
-                            class="[&>*:not(:first-child)]:border-t md:[&>*:not(:first-child)]:border-0 border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pt-4 [&>*:not(:first-child)]:mt-4 lg:[&>*:not(:first-child)]:pt-0 lg:[&>*:not(:first-child)]:mt-6">
+                            class="[&>*:not(:first-child)]:border-t md:[&>*:not(:first-child)]:border-0 border-[rgb(var(--base-color-30))] [&>*:not(:first-child)]:pt-4 [&>*:not(:first-child)]:mt-4 lg:[&>*:not(:first-child)]:pt-0 lg:[&>*:not(:first-child)]:mt-6"
+                        >
                             @foreach ($priceCategories as $index => $category)
-                                <livewire:traveller-count :prices="$date->prices" :category="$category" :trip-prices="$trip->prices"
-                                    :currency="$currency" :show-category="count($priceCategories) > 1" :is-first-category="$loop->first" :loopIndex="$index"
-                                    :oldData="old()" />
+                                <livewire:traveller-count
+                                    :prices="$date->prices"
+                                    :category="$category"
+                                    :trip-prices="$trip->prices"
+                                    :currency="$currency"
+                                    :show-category="count($priceCategories) > 1"
+                                    :is-first-category="$loop->first"
+                                    :loopIndex="$index"
+                                    :oldData="old()"
+                                />
                             @endforeach
                         </div>
                     </div>
@@ -100,46 +108,73 @@
                         <div>
                             <form role="form" method="POST" wire:submit.prevent="store" id="checkout-form">
                                 @csrf
-                                <input type="hidden" name="reference"
-                                    value="{{ request()->has('reference') ? request()->reference : '' }}">
-                                <div class="mt-8">
-                                    {{-- <label class="font-semibold ">Choose Payment Option </label> --}}
-                                    <div class="mt-3">
-                                        {{-- <div class=" gap-4  relative"> --}}
-                                        {{-- <input type="radio" name="payment_option" id="pay-full" --}}
-                                        {{-- class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack openInput focus:outline-none absolute peer right-4 top-[18px]" /> --}}
-
-                                        {{-- <label for="pay-full" --}}
-                                        {{-- class="inline-block peer-checked:bg-primary-10 border shadow-10 peer-checked:border-base-100 border-[rgb(var(--base-color-20))] peer-checked:text-[rgb(var(--base-color-100))]  rounded-xl  p-4 pr-9 w-full cursor-pointer text-tc_xs font-semibold text-[rgb(var(--base-color-100))]"> --}}
-                                        {{-- Pay in full --}}
-                                        {{-- <span class="block font-normal mt-2">Pay the total ($6000).</span> --}}
-                                        {{-- </label> --}}
-                                        {{-- </div> --}}
-                                        {{--
-                                            <div class=" gap-4  relative">
-                                            <input type="radio" id="pay-later" name="payment_option"
-                                            class="h-5 w-5 cursor-pointer align-middle accent-base-100 radioUIBlack openInput focus:outline-none    absolute peer right-4 top-[18px]" />
-
-                                            <label for="pay-deposit"
-                                            class="inline-block peer-checked:bg-primary-10 border peer-checked:border-base-100 border-[rgb(var(--base-color-20))] peer-checked:text-[rgb(var(--base-color-100))]  rounded-bl-xl rounded-br-xl p-4 pr-9 w-full cursor-pointer text-tc_xs font-semibold text-[rgb(var(--base-color-100))]">
-                                            Pay part now, part later
-                                            <span class="block font-normal mt-2">$4,800 due today, pay it on Feb 23,
-                                            2024. No
-                                            extra fees.</span>
-                                            <button
-                                            class="underline-offset-4 hover:underline-offset-[6px] underline hover:text-[rgb(var(--primary-color-100))] mt-2">
-                                            More
-                                            info
-                                            </button>
-                                            </label>
-                                            </div>
-                                        --}}
+                                <input
+                                    type="hidden"
+                                    name="reference"
+                                    value="{{ request()->has("reference") ? request()->reference : "" }}"
+                                />
+                             
+                              
+                                <div class="mt-8 flex items-center flex-wrap gap-3">
+                                    <label class="font-semibold text-[rgb(var(--base-color-100))] text-tc_lg">
+                                        Choose Payment Option
+                                       
+                                    </label>
+                                    <div class="flex items-center flex-wrap gap-6">
+                                     
+                                            <span
+                                                class="inline-flex gap-2 items-center"
+                                            >
+                                                <label
+                                                    class="relative flex items-center rounded-full cursor-pointer"
+                                                >
+                                                    <input
+                                                        type="radio"
+                                                        name="payment_type"
+                                                        class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
+                                                    />
+                                                    <span
+                                                        class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"
+                                                    ></span>
+                                                </label>
+                                                <label
+                                                    class="text-[rgb(var(--base-color-100))] cursor-pointer"
+                                                >
+                                                Pay Full Amount
+                                                    
+                                                </label>
+                                            </span>
+                                
+                                   
+                                            <span
+                                                class="inline-flex gap-2 items-center"
+                                            >
+                                                <label
+                                                    class="relative flex items-center rounded-full cursor-pointer"
+                                                >
+                                                    <input
+                                                        type="radio"
+                                                        name="payment_type"
+                                                        class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
+                                                    />
+                                                    <span
+                                                        class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"
+                                                    ></span>
+                                                </label>
+                                                <label
+                                                    class="text-[rgb(var(--base-color-100))] cursor-pointer"
+                                                >
+                                                Pay Deposit
+                                                    
+                                                </label>
+                                            </span>
+                                     
                                     </div>
                                 </div>
-
+                                <div class="border-t my-8 border-base-30"></div>
                                 @if ($paymentGateways && count($paymentGateways) > 0)
-                                    <div class="mt-8">
-                                        <label class="font-semibold text-tc_lg">
+                                    <div class="">
+                                        <label class="font-semibold text-[rgb(var(--base-color-100))]  text-tc_lg">
                                             Select Your Payment Method
                                             <span class="text-alert-red">
                                                 *
@@ -155,22 +190,30 @@
                                                                 ? $defaultConsent['payment_gateway_id']
                                                                 : '';
                                                         @endphp
+
                                                         <label
-                                                            class="relative flex items-center rounded-full cursor-pointer">
-                                                            <input type="radio" name="payment_type"
-                                                                id="{{ $paymentGateway['type'] }}"
+                                                            class="relative flex items-center rounded-full cursor-pointer"
+                                                        >
+                                                            <input
+                                                                type="radio"
+                                                                name="payment_type"
+                                                                id="{{ $paymentGateway["type"] }}"
                                                                 value="{{ $paymentGateway->type }}"
-                                                                class=" peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all   checked:border-[rgb(var(--primary-color-100))]  "
-                                                                @if ($paymentGateway['id'] == $payment_gateway_id) checked @endif />
+                                                                class="peer relative h-5 w-5 cursor-pointer appearance-none openInput radioUI rounded-full border border-base-30 text-[rgb(var(--primary-color-100))] transition-all checked:border-[rgb(var(--primary-color-100))]"
+                                                                @if($paymentGateway['id']==$payment_gateway_id) checked @endif
+                                                            />
                                                             <span
-                                                                class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]">
-                                                            </span>
+                                                                class="absolute text-[rgb(var(--primary-color-100))] h-3 w-3 transition-opacity bg-white pointer-events-none top-2/4 left-2/4 -translate-y-2/4 -translate-x-2/4 rounded-full peer-checked:bg-[rgb(var(--primary-color-100))]"
+                                                            ></span>
                                                         </label>
-                                                        <label class="  text-[rgb(var(--base-color-100))] cursor-pointer"
-                                                            for="{{ $paymentGateway['type'] }}">
-                                                            @if ($paymentGateway->name == 'PayPal')
-                                                                Pay with {{ $paymentGateway->name }}
-                                                            @elseif($paymentGateway->name == 'Stripe')
+                                                        <label
+                                                            class="text-[rgb(var(--base-color-100))] cursor-pointer"
+                                                            for="{{ $paymentGateway["type"] }}"
+                                                        >
+                                                            @if ($paymentGateway->name == "PayPal")
+                                                                Pay with
+                                                                {{ $paymentGateway->name }}
+                                                            @elseif ($paymentGateway->name == "Stripe")
                                                                 Pay by Card
                                                             @else
                                                                 {{ $paymentGateway->name }}
@@ -188,13 +231,23 @@
                                 @if ($defaultConsent)
                                     <div class="mt-6">
                                         <div class="inline-flex items-center">
-                                            <span class="inline-flex items-center">
-                                                <input class="hidden simple-checkbox" type="checkbox" value="1"
-                                                    id="1-0-0" />
-                                                <label for="1-0-0"
-                                                    class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"></label>
+                                            <span
+                                                class="inline-flex items-center"
+                                            >
+                                                <input
+                                                    class="hidden simple-checkbox"
+                                                    type="checkbox"
+                                                    value="1"
+                                                    id="1-0-0"
+                                                />
+                                                <label
+                                                    for="1-0-0"
+                                                    class="rounded-md border bg-[rgb(var(--white-color))] border-[rgb(var(--base-color-30))] cursor-pointer w-5 h-5"
+                                                ></label>
                                             </span>
-                                            <label class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm ">
+                                            <label
+                                                class="text-[rgb(var(--base-color-100))] ml-3 font-medium text-tc_sm"
+                                            >
                                                 {{ $defaultConsent->privacy_consent }}
                                                 <a href="/{{ optional($defaultConsent->termsConditionPage)->slug }}"
                                                     class="text-[rgb(var(--primary-color-100))] underline transition-all duration-300 ease-in-out underline-offset-2 hover:underline-offset-4"
@@ -235,41 +288,55 @@
         </div>
     </div>
 @endsection
-@push('scripts')
+
+@push("scripts")
     <script>
-        document.querySelector(".booking-button button[type=submit]").addEventListener("click", function(event) {
-            // Get the container element
-            const container = document.getElementById("checkout-container");
-            // Get all input and select elements within the container
-            const elements = container.querySelectorAll('input, select');
-            // Iterate over each element to check if it is required and empty
-            elements.forEach(element => {
-                const elementID = element.getAttribute('id');
-                const span = container.querySelector(`span[data-for="${elementID}"]`);
-                const errorWrapperElement = document.getElementById(`error-${elementID}-wrapper`);
-                if (element.hasAttribute('required') && !element.value.trim()) {
-                    if (span) {
-                        span.textContent = `The ${formatLabelFromId(elementID)} field is required.`;
-                        errorWrapperElement.classList.remove('hidden');
+        document
+            .querySelector('.booking-button button[type=submit]')
+            .addEventListener('click', function (event) {
+                // Get the container element
+                const container = document.getElementById('checkout-container');
+                // Get all input and select elements within the container
+                const elements = container.querySelectorAll('input, select');
+                // Iterate over each element to check if it is required and empty
+                elements.forEach((element) => {
+                    const elementID = element.getAttribute('id');
+                    const span = container.querySelector(
+                        `span[data-for="${elementID}"]`,
+                    );
+                    const errorWrapperElement = document.getElementById(
+                        `error-${elementID}-wrapper`,
+                    );
+                    if (
+                        element.hasAttribute('required') &&
+                        !element.value.trim()
+                    ) {
+                        if (span) {
+                            span.textContent = `The ${formatLabelFromId(elementID)} field is required.`;
+                            errorWrapperElement.classList.remove('hidden');
+                        }
+                    } else {
+                        if (span) {
+                            span.textContent = '';
+                            errorWrapperElement.classList.add('hidden');
+                        }
                     }
-                } else {
-                    if (span) {
-                        span.textContent = '';
-                        errorWrapperElement.classList.add('hidden');
-                    }
-                }
+                });
             });
-        });
 
         function formatLabelFromId(id) {
             // Split the ID into parts using '-' as a delimiter
             const parts = id.split('-');
             // Filter out parts that are purely numeric
-            const filteredParts = parts.filter(part => isNaN(part));
+            const filteredParts = parts.filter((part) => isNaN(part));
             // Capitalize the first letter of each part and join them with a space
-            const formatted = filteredParts.map(part =>
-                part.charAt(0).toUpperCase() + part.slice(1).toLowerCase()
-            ).join(' ');
+            const formatted = filteredParts
+                .map(
+                    (part) =>
+                        part.charAt(0).toUpperCase() +
+                        part.slice(1).toLowerCase(),
+                )
+                .join(' ');
 
             return formatted;
         }
