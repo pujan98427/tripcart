@@ -26,6 +26,7 @@ class BlockDateResource extends JsonResource
             'end_date' => date('Y-m-d', strtotime($this->end_date)),
             'trip_slug' => $tripSlug,
             'identifier' => Crypt::encryptString($this->id),
+            'repeat_every_year' => $this->repeat_every_year,
         ];
     }
 }

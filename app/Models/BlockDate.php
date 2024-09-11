@@ -13,6 +13,7 @@ class BlockDate extends Model
         'trip_id',
         'start_date',
         'end_date',
+        'repeat_every_year',
     ];
 
     public function agency()

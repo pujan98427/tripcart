@@ -37,14 +37,20 @@ class BlockDateController extends Controller
             }
         }
         foreach($data as $index => $date){
-            $savingData = [
+            $blockDate = BlockDate::updateOrCreate([
                 'agency_id' => userAgency('id'),
                 'is_global' => $tripId ? false : true,
                 'trip_id' => $tripId,
                 'start_date' => $date['start_date'],
                 'end_date' => $date['end_date'],
-            ];
-            $blockDate = BlockDate::updateOrCreate($savingData,$savingData);
+            ],[
+                'agency_id' => userAgency('id'),
+                'is_global' => $tripId ? false : true,
+                'trip_id' => $tripId,
+                'start_date' => $date['start_date'],
+                'end_date' => $date['end_date'],
+                'repeat_every_year' => (bool) $date['repeat_every_year'],
+            ]);
             $data[$index]['identifier'] = Crypt::encryptString($blockDate->id);
         }
 

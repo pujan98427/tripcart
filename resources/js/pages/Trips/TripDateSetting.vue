@@ -40,6 +40,7 @@ const blockDates=ref([
         end_date: null,
         trip_slug: null,
         identifier: null,
+        repeat_every_year: false,
     },
 ]);
 
@@ -550,6 +551,7 @@ function createBlockDate(date: string): void {
         end_date: end,
         trip_slug: generalTrip.value.slug,
         identifier: null,
+        repeat_every_year: false,
     });
     
 }
@@ -1361,15 +1363,28 @@ async function confirmDelete() {
                         :key="index">
                             <template v-if="date.start_date && date.end_date">
                                 <div
-                                    class="border border-base-30 flex-1 shadow-1 rounded-xl p-5"
-                                    
-                                >
-                                    <p
-                                        class="text-base-100 ml-3 font-medium cursor-pointer"
+                                        class="border border-base-30 flex flex-1 justify-between shadow-1 rounded-xl p-5"
                                     >
-                                    {{ monthToReadableLabel(date.start_date) }} - {{ monthToReadableLabel(date.end_date) }}
-                                    </p>
-                                </div>
+                                        <p
+                                            class="text-base-100 ml-3 inline font-medium cursor-pointer"
+                                            v-if="date.start_date && date.end_date && date.start_date !== date.end_date && date.repeat_every_year"
+                                        >
+                                        {{ monthToReadableLabel(date.start_date).split(',')[0] }} - {{ monthToReadableLabel(date.end_date).split(',')[0] }}
+                                        </p>
+                                        <p
+                                            class="text-base-100 ml-3 inline font-medium cursor-pointer"
+                                            v-else-if="date.start_date && date.end_date && date.start_date !== date.end_date"
+                                        >
+                                        {{ monthToReadableLabel(date.start_date) }} - {{ monthToReadableLabel(date.end_date) }}
+                                        </p>
+                                        <p
+                                            class="text-base-100 ml-3 inline font-medium cursor-pointer"
+                                            v-else
+                                        >
+                                        {{ monthToReadableLabel(date.start_date) }}
+                                        </p>
+                                        <SwitchToggle v-model="date.repeat_every_year" />
+                                    </div>
                                 <button
                                     class="text-alert-red hover:text-alert-red/90 mt-6"
                                     @click.prevent="removeBlockDateFromList(index)"
