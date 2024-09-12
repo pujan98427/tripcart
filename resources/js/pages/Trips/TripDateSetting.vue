@@ -335,6 +335,7 @@ onMounted(() => {
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripDateSetting'){
             saveDate({...data,is_toster:true});
+            saveBlockDates();
         }
       });
 });
@@ -342,6 +343,7 @@ onUnmounted(() => {
     offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         saveDate({is_toster:false});
+        saveBlockDates();
     }
 });
 async function fetchPriceCategory() {
