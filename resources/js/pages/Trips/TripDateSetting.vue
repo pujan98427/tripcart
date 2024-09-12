@@ -611,6 +611,7 @@ async function confirmDelete() {
         blockDates.value = blockDates.value.filter((date, __index) => currentIndex.value !== __index);
         deleteId.value = null;
         showDeleteModal.value = false;
+        isDataLoading.value = false;
         toast.success("Block date deleted successfully");
         return;
     }
