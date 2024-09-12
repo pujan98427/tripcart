@@ -5,6 +5,7 @@ namespace App\Providers;
 use App\Listeners\UserVerified;
 use App\Models\User;
 use App\Observers\UserObserver;
+use Illuminate\Auth\Events\Login;
 use Illuminate\Auth\Events\Registered;
 use Illuminate\Auth\Events\Verified;
 use Illuminate\Auth\Listeners\SendEmailVerificationNotification;
@@ -24,6 +25,9 @@ class EventServiceProvider extends ServiceProvider
         ],
         Verified::class => [
              UserVerified::class
+        ],
+        Login::class => [
+            'App\Listeners\UpdateLastLoginAt',
         ],
     ];
 
