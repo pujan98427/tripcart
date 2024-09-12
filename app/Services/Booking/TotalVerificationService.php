@@ -6,6 +6,7 @@ use App\Models\ExtraServiceItem;
 use App\Models\TripDatePrice;
 use App\Models\TripPrice;
 use App\Models\TripPriceCategory;
+use App\Models\TripRoomSetting;
 use Illuminate\Support\Collection;
 
 class TotalVerificationService
@@ -31,6 +32,10 @@ class TotalVerificationService
             if ($account['accountable_type'] === TripPriceCategory::class) {
                 $this->tripPriceVerificationService($account);
             }
+
+            if ($account['accountable_type'] === TripRoomSetting::class) {
+                $this->roomPriceVerification($account);
+            }
         });
     }
 
@@ -44,6 +49,13 @@ class TotalVerificationService
         $item = $extraService['accountable_type']::where('id', $extraService['accountable_id'])->first('price');
 
         $this->total += $item->price * (int) $extraService['quantity'];
+    }
+
+    private function roomPriceVerification(array $tripRoom): void
+    {
+        $item = $tripRoom['accountable_type']::where('id', $tripRoom['accountable_id'])->first('price');
+
+        $this->total += $item->price * (int) $tripRoom['quantity'];
     }
 
     private function tripPriceVerificationService(array $travelers): void

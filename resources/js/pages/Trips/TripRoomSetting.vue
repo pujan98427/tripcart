@@ -79,7 +79,20 @@ const fetchTripRooms = async (tripSlug) => {
     try {
         const response = await fetchTripRoomSetting(tripSlug);
         if (response.data.data.rooms.length > 0) {
-            tripRooms.value = response.data.data.rooms;
+            tripRooms.value = globalRoomSettings.value.map((room) => {
+                let tripRoom = response.data.data.rooms.find(
+                    (tripRoom) => tripRoom.global_room_setting_id === room.id
+                );
+                return {
+                    global_room_setting_id: room.id,
+                    room_type: room.room_type,
+                    trip_id: generalTrip.value.id,
+                    price: tripRoom.price,
+                    no_of_guests: room.no_of_guests,
+                    status: tripRoom.status,
+                };
+            });
+            // tripRooms.value = response.data.data.rooms;
         }
     } catch (error) {
         console.log(error.message);
@@ -104,23 +117,6 @@ const fetchGlobalRoomSettings = async () => {
         console.log(error.message);
     }
 };
-const checkIfTripExists = async (slug = "") => {
-    try {
-        const response = await checkTripExists(slug);
-        if (response.status === 200) {
-            await router.push({
-                name: "trips-edit",
-                params: {
-                    slug: generalTrip.value.slug,
-                },
-            });
-        }
-    } catch (error) {
-        console.log(error);
-    }
-};
-const showEditModal = ref(false);
-const currentRoomSetting = ref();
 
 async function update(is_toaster = true) {
     try{
@@ -133,7 +129,6 @@ async function update(is_toaster = true) {
             toast.error("Unable to save room setting");
         }
     }
-    showEditModal.value = false;
 }
 </script>
 <template>

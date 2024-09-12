@@ -46,6 +46,7 @@ class Accommodation extends Component
         $this->tripRooms = array_map(function ($tripRoom) {
             $tripRoom['quantity'] = 0;
             $tripRoom['enabled']  = true;
+            $tripRoom['validation_error_message'] = '';
             return $tripRoom;
         }, $this->tripRooms);
 
@@ -77,21 +78,42 @@ class Accommodation extends Component
      */
     private function validateQuantities($index): void
     {
-        $selectedRoomCapacity = $this->getTotalSelectedRoomCapacity();
+        $totalSelectedRoomCapacity = $this->getTotalSelectedRoomCapacity();
+        $currentSelectedRoomCapacity = $this->tripRooms[$index]['no_of_guests'];
+        $alreadySelectedRoomCapacity = $totalSelectedRoomCapacity - $currentSelectedRoomCapacity;
+
+//        make all validation_error_message empty
+        $this->tripRooms = array_map(function ($tripRoom) {
+            $tripRoom['validation_error_message'] = '';
+            return $tripRoom;
+        }, $this->tripRooms);
+
+        if ($this->travellerCount == $alreadySelectedRoomCapacity){
+            $this->tripRooms[$index]['validation_error_message'] = 'You have already selected rooms for all the travellers.';
+            $this->tripRooms[$index]['quantity'] = max($this->tripRooms[$index]['quantity'] - 1, 0); // decrement the quantity
+            return;
+        }
 
         if ($this->tripRooms[$index]['no_of_guests'] > $this->travellerCount) {
             $this->tripRooms[$index]['validation_error_message'] = 'This room needs ' . $this->tripRooms[$index]['no_of_guests'] . ' travellers. Please add ' . $this->tripRooms[$index]['no_of_guests'] . ' travellers or choose another room.';
-            $this->tripRooms[$index]['quantity'] = 0;
+            $this->tripRooms[$index]['quantity'] = max($this->tripRooms[$index]['quantity'] - 1, 0);
+            return;
+        }
+
+        if (($this->tripRooms[$index]['no_of_guests'] > ($this->travellerCount + $currentSelectedRoomCapacity - $totalSelectedRoomCapacity))){
+            $this->tripRooms[$index]['validation_error_message'] = 'You can not select more number of this room as you have already selected rooms with total capacity of ' . $alreadySelectedRoomCapacity . ' travellers. Please choose another room.';
+            $this->tripRooms[$index]['quantity'] = max($this->tripRooms[$index]['quantity'] - 1, 0);
             return;
         }
 
         // disable rooms with capacity greater than the number of nomads Traveller
-        $this->tripRooms = array_map(function ($tripRoom) use ($selectedRoomCapacity) {
-            $nomadTraveller = $this->travellerCount - $selectedRoomCapacity;
-            $tripRoom['enabled'] = $tripRoom['no_of_guests'] <= $nomadTraveller;
-            $tripRoom['validation_error_message'] = '';
-            return $tripRoom;
-        }, $this->tripRooms);
+//        $this->tripRooms = array_map(function ($tripRoom) use ($totalSelectedRoomCapacity, $index) {
+//            $nomadTraveller = $this->travellerCount - $totalSelectedRoomCapacity;
+//            if ($tripRoom != $this->tripRooms[$index]) {
+//                $tripRoom['enabled'] = $tripRoom['no_of_guests'] <= $nomadTraveller;
+//            }
+//            return $tripRoom;
+//        }, $this->tripRooms);
 
         $this->dispatch('update-total-rooms', $this->tripRooms);
     }
