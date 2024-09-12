@@ -17,7 +17,7 @@ class BlockDateController extends Controller
         if($tripSlug){
             $tripId = Trip::where('slug', $tripSlug)->first()->id;
         }
-        $blockDates = BlockDate::select(['id', 'start_date', 'end_date', 'trip_id'])->where('agency_id', userAgency('id'))->where('is_global', $tripId ? false : true)->where('trip_id', $tripId)->get();
+        $blockDates = BlockDate::select(['id', 'start_date', 'end_date', 'trip_id', 'repeat_every_year'])->where('agency_id', userAgency('id'))->where('is_global', $tripId ? false : true)->where('trip_id', $tripId)->get();
 
         return BlockDateResource::collection($blockDates);
     }
