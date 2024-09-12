@@ -36,40 +36,33 @@ class SetterService
             if (!$filteredDatePrice->has_group_discount) {
                 if ($filteredDatePrice->selling_price === $filteredTripPrice->selling_price) {
                     if ($filteredTripPrice->groupDiscounts->count()) {
-                        foreach ($filteredTripPrice->groupDiscounts as $discount) {
-                            if ((int) $category['quantity'] >= $discount->min_person && $discount->max_person === null) {
-                                $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
-                            } else if ((int) $category['quantity'] >= $discount->min_person && (int) $category['quantity'] <= $discount->max_person) {
-                                $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
-                            } else {
-                                $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $filteredDatePrice->selling_price;
+                        foreach ($filteredTripPrice->groupDiscounts as $index=>$discount) {
+                            if($filteredTripPrice->groupDiscounts->count() === $index + 1 && (int) $category['quantity'] >= $discount->min_person && $discount->max_person !== null){
+                                $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $filteredTripPrice->selling_price;
+                            }else{
+                                if ((int) $category['quantity'] >= $discount->min_person && $discount->max_person === null) {
+                                    $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
+                                } else if ((int) $category['quantity'] >= $discount->min_person && (int) $category['quantity'] <= $discount->max_person) {
+                                    $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
+                                }
                             }
                         }
                     }
                 } else {
                     $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $filteredDatePrice->selling_price;
-                    if ($filteredTripPrice->groupDiscounts->count()) {
-                        foreach ($filteredTripPrice->groupDiscounts as $discount) {
-                            if ((int) $category['quantity'] >= $discount->min_person && $discount->max_person === null) {
-                                $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
-                            } else if ((int) $category['quantity'] >= $discount->min_person && (int) $category['quantity'] <= $discount->max_person) {
-                                $discountAmount = (int) $filteredTripPrice->crossed_price - (int) $discount->price;
-                            } else {
-                                $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $filteredDatePrice->selling_price;
-                            }
-                        }
-                    }
                 }
             }
 
             if ($filteredDatePrice->groupDiscounts->count()) {
-                foreach ($filteredDatePrice->groupDiscounts as $discount) {
-                    if ((int) $category['quantity'] >= $discount->min_person && $discount->max_person === null) {
+                foreach ($filteredDatePrice->groupDiscounts as $index=>$discount) {
+                    if($filteredDatePrice->groupDiscounts->count() === $index + 1 && (int) $category['quantity'] >= $discount->min_person && $discount->max_person !== null){
                         $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
-                    } else if ((int) $category['quantity'] >= $discount->min_person && (int) $category['quantity'] <= $discount->max_person) {
-                        $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
-                    } else {
-                        $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
+                    }else{
+                        if ((int) $category['quantity'] >= $discount->min_person && $discount->max_person === null) {
+                            $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
+                        } else if ((int) $category['quantity'] >= $discount->min_person && (int) $category['quantity'] <= $discount->max_person) {
+                            $discountAmount = (int) $filteredDatePrice->crossed_price - (int) $discount->price;
+                        }
                     }
                 }
             }
