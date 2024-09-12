@@ -1381,15 +1381,21 @@ async function confirmDelete() {
                                         >
                                             <p
                                                 class="text-base-100 ml-3 inline font-medium cursor-pointer"
-                                                v-if="date.start_date && date.end_date && date.start_date !== date.end_date && date.repeat_every_year"
+                                                v-if="date.start_date !== date.end_date && date.repeat_every_year"
                                             >
                                             {{ monthToReadableLabel(date.start_date).split(',')[0] }} - {{ monthToReadableLabel(date.end_date).split(',')[0] }}
                                             </p>
                                             <p
                                                 class="text-base-100 ml-3 inline font-medium cursor-pointer"
-                                                v-else-if="date.start_date && date.end_date && date.start_date !== date.end_date"
+                                                v-else-if="date.start_date !== date.end_date"
                                             >
                                             {{ monthToReadableLabel(date.start_date) }} - {{ monthToReadableLabel(date.end_date) }}
+                                            </p>
+                                            <p
+                                            class="text-base-100 ml-3 inline font-medium cursor-pointer"
+                                            v-else-if="date.start_date === date.end_date && date.repeat_every_year"
+                                            >
+                                            {{ monthToReadableLabel(date.start_date).split(", ")[0] }}
                                             </p>
                                             <p
                                                 class="text-base-100 ml-3 inline font-medium cursor-pointer"
