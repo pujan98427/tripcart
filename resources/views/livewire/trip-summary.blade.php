@@ -130,6 +130,8 @@
                     </span>
                     <input type="hidden" name="booking_fee" value="{{ $this->travellerBookingFee }}" form="checkout-form" />
                 </div>
+            @else
+                <input type="hidden" name="booking_fee" value="0" form="checkout-form" />
             @endif
         </div>
         <div class="border-b border-[rgb(var(--base-color-30))] my-6 "></div>

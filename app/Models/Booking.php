@@ -26,6 +26,7 @@ class Booking extends Model
         'ends_at',
         'is_payment_settled',
         'note',
+        'booking_fee',
     ];
 
     protected $casts = [

@@ -209,8 +209,8 @@ class CheckoutController extends Controller
             ]);
         }
 
-        $booking = BookingService::save($request->amount, $request->discount, $request->query('on'), Carbon::createFromFormat('d M, Y (D)', $tripDates["end"])->format('Y-m-d'), $trip->id, $request->payment_type);
-        BookingService::bookingCount($trip,$date,$request);       
+        $booking = BookingService::save($request->amount, $request->discount, $request->query('on'), Carbon::createFromFormat('d M, Y (D)', $tripDates["end"])->format('Y-m-d'), $trip->id, $request->payment_type, $request->booking_fee);
+        BookingService::bookingCount($trip,$date,$request);
 
         return redirect()->away($this->paymentService->processPayment($booking, $request->get('payment_type')));
     }
