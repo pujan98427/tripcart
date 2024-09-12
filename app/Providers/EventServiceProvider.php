@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Listeners\UpdateLastLoginAt;
 use App\Listeners\UserVerified;
 use App\Models\User;
 use App\Observers\UserObserver;
@@ -27,7 +28,7 @@ class EventServiceProvider extends ServiceProvider
              UserVerified::class
         ],
         Login::class => [
-            'App\Listeners\UpdateLastLoginAt',
+            UpdateLastLoginAt::class
         ],
     ];
 
