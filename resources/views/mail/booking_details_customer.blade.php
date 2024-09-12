@@ -44,12 +44,14 @@
             {{ $currency }}{{ $extraServiceSum }}
         </strong>
     </div>
-    <div class="flex   bg-primary-10 rounded-lg p-4">
-        <strong class="w-2/4">Booking Fee</strong>
-        <strong class="w-2/4 text-right">
-            {{ $currency }}{{ $bookingFeeAmount }}
-        </strong>
-    </div>
+    @if ($showBookingFee)
+        <div class="flex   bg-primary-10 rounded-lg p-4">
+            <strong class="w-2/4">Booking Fee</strong>
+            <strong class="w-2/4 text-right">
+                {{ $currency }}{{ $bookingFeeAmount }}
+            </strong>
+        </div>
+    @endif
     <div class="flex   bg-primary-10 rounded-lg p-4">
         <strong class="w-2/4">Total Price</strong>
         <strong class="w-2/4 text-right">
