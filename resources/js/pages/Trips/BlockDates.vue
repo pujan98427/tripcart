@@ -218,7 +218,10 @@ async function confirmDelete() {
                                         >
                                         {{ monthToReadableLabel(date.start_date) }}
                                         </p>
-                                        <SwitchToggle v-model="date.repeat_every_year" />
+                                        <div class="flex items-center gap-3">
+                                            <p class="text-base-100 text-sm inline  cursor-pointer">Repeat every year: </p>
+                                            <SwitchToggle v-model="date.repeat_every_year" />
+                                        </div>
                                     </div>
                                     <button
                                         class="text-alert-red hover:text-alert-red/90 mt-6"
