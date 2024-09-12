@@ -769,7 +769,7 @@ const scrollAside = () => {
 
 //iframe scroll to element
 const scrollToElement = (id) => {
-    const iframe = document.querySelector('.tripcart-iframe__body');
+    const iframe = document.querySelector('.tripcart-iframe__body') as HTMLIFrameElement | null;
     if (!iframe) return;
 
     const processIframeContent = () => {

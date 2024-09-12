@@ -26,4 +26,5 @@ class BlockDateRequest extends FormRequest
             'date.*.end_date' => ['required', 'date', 'after_or_equal:date.*.start_date'],
         ];
     }
+    
 }

@@ -30,3 +30,4 @@ class BlockDateResource extends JsonResource
         ];
     }
 }
+

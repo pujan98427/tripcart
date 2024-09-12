@@ -18,6 +18,7 @@ return new class extends Migration
             $table->foreignId('trip_id')->nullable()->constrained()->onDelete('cascade');
             $table->dateTime('start_date');
             $table->dateTime('end_date');
+            $table->boolean('repeat_every_year')->default(false);
             $table->timestamps();
         });
     }

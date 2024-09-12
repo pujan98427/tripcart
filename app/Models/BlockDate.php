@@ -25,4 +25,5 @@ class BlockDate extends Model
     {
         return $this->belongsTo(Trip::class);
     }
+    
 }

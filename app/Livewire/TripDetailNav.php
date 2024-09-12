@@ -35,6 +35,10 @@ class TripDetailNav extends Component
             'id' => 'faq',
         ],
         [
+            'name' => 'Other',
+            'id' => 'other_infos',
+        ],
+        [
             'name' => 'Reviews',
             'id' => 'reviews',
         ],
@@ -43,9 +47,9 @@ class TripDetailNav extends Component
 
     public function mount($trip): void
     {
-        foreach ($this->tripDetailMenu as $key=>$menu) {
-            if ($trip[$menu['id']]==true) {
-                array_push($this->finalMenu,$menu);
+        foreach ($this->tripDetailMenu as $key => $menu) {
+            if ($trip[$menu['id']] == true) {
+                array_push($this->finalMenu, $menu);
             }
         }
     }

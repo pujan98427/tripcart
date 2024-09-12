@@ -106,16 +106,18 @@ class TripFrontController extends Controller
                 ];
 
                 $savedInfos = UserTripInfo::with("infoable")->where('trip_id', $trip->id)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {
-                    return [
-                        'name'        => $item->infoable->name,
-                        'slug'        => $item->infoable->slug,
-                        'placeholder' => $item->infoable->placeholder,
-                        'type'        => $item->infoable->type,
-                        'tooltip'     => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
-                        'icon'        => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->infoable->icon,
-                        'value'       => $item->value ?: $this->getTripInfo($item->infoable->name, $trip),
-                        'link'        => $this->getTripInfoLink($item->infoable->name, $trip, $seo->destination, $seo->activity, $home_page_url),
-                    ];
+                    if ($item->infoable) {
+                        return [
+                            'name'        => $item->infoable->name,
+                            'slug'        => $item->infoable->slug,
+                            'placeholder' => $item->infoable->placeholder,
+                            'type'        => $item->infoable->type,
+                            'tooltip'     => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->description : null) : null,
+                            'icon'        => $item->infoable->name == 'Difficulty' ? ($trip->difficultyLevel ? $trip->difficultyLevel->icon : null) : $item->infoable->icon,
+                            'value'       => $item->value ?: $this->getTripInfo($item->infoable->name, $trip),
+                            'link'        => $this->getTripInfoLink($item->infoable->name, $trip, $seo->destination, $seo->activity, $home_page_url),
+                        ];
+                    }
                 });
                 if (count($savedInfos) < 1) {
                     $savedInfos = CustomTripInfo::where('agency_id', $agency->id)->whereStatus(true)->orderBy('order')->get()->map(function ($item) use ($trip, $seo, $home_page_url) {

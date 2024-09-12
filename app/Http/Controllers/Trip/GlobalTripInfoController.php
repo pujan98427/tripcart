@@ -10,7 +10,7 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\Trip\GlobalInfoRequest;
 use Symfony\Component\HttpFoundation\Response;
 use App\Http\Resources\Trip\GlobalTripInfoResource;
-
+use App\Models\Trip;
 
 class GlobalTripInfoController extends Controller
 {
@@ -28,6 +28,7 @@ class GlobalTripInfoController extends Controller
      */
     public function store(GlobalInfoRequest $request)
     {
+        $agencyTripIds = Trip::where('agency_id', userAgency('id'))->pluck('id');
         $infos = $request->validated();
         foreach ($infos['infos'] as $key => $info) {
             $slug = $info['slug'] ?: Str::slug($info['name']);
@@ -41,6 +42,17 @@ class GlobalTripInfoController extends Controller
                 'status' => $info['status'],
                 'user_id' => auth()->id()
             ]);
+            // Adding the trip info in the existing trips as well
+            foreach ($agencyTripIds as $tripId) {
+                $userTripInfo = $info->tripinfo()->updateOrCreate([
+                    'infoable_id' => $info->id,
+                    'infoable_type' => CustomTripInfo::class,
+                    'trip_id' => $tripId
+                ], [
+                    'value' => $info['value'],
+                    'order' => $key
+                ]);
+            }
         }
     }
     /**
@@ -71,10 +83,10 @@ class GlobalTripInfoController extends Controller
             ->first();
 
         if ($customTripInfo) {
-            $customTripInfo->delete();
             if ($customTripInfo->tripinfo) {
-                $customTripInfo->tripinfo->delete();
+                $customTripInfo->tripinfo()->delete();
             }
+            $customTripInfo->delete();
             return ApiResponse::created('Deleted successfully', Response::HTTP_OK);
         }
 

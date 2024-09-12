@@ -6,7 +6,6 @@ use App\Http\Requests\BlockDateRequest;
 use App\Http\Resources\BlockDateResource;
 use App\Models\BlockDate;
 use App\Models\Trip;
-use Symfony\Component\HttpFoundation\Response;
 use App\Response\ApiResponse;
 use Illuminate\Support\Facades\Crypt;
 

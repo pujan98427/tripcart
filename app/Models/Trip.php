@@ -103,9 +103,9 @@ class Trip extends Model
         return $this->hasMany(TripFaq::class)->orderBy('order');
     }
 
-    public function extra_service(): HasOne
+    public function tripExtraServices(): HasMany
     {
-        return $this->hasOne(TripExtraService::class);
+        return $this->hasMany(TripExtraService::class);
     }
 
     public function activities(): BelongsToMany
@@ -205,12 +205,6 @@ class Trip extends Model
     {
         return $this->hasMany(UserTripInfo::class);
     }
-
-    public function blockDates() : HasMany
-    {
-        return $this->hasMany(BlockDate::class);
-    }
-    
     public function nextDepartures()
     {
         $pricing   = $this->prices->where('is_default', 1)->first();

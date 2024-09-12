@@ -60,7 +60,7 @@ class CheckoutController extends Controller
         $payment_gateway_id = $defaultConsent?$defaultConsent->payment_gateway_id:0;
         $paymentGateways = $this->credentialService->paymentGatewaysWithDefaultTop($payment_gateway_id);
 
-        $trip = Trip::with(['prices' => fn ($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
+        $trip = Trip::with(["tripExtraServices",'prices' => fn ($query) => $query->with('groupDiscounts'), 'defaultImage.image'])
             ->where('slug', $request->query('trip'))
             ->where('agency_id', $agency->id)
             ->where('is_active', 1)
@@ -69,25 +69,22 @@ class CheckoutController extends Controller
         if (!$trip) {
             return abort(404, 'Tour not found');
         }
-        // Retrieve extra service IDs for the given trip
-        $tripExtraServiceIds = TripExtraService::where('trip_id', $trip->id)
-        ->pluck('extra_service_id')
-        ->toArray();
 
         $extraServices = [];
 
-        if (!empty($tripExtraServiceIds)) {
-        $extraServices = ExtraService::with(['extra_service_items', 'extra_service_items.defaultImage'])
-            ->where('agency_id', $agency->id)
-            ->whereHas('extra_service_items', function ($query) {
-                $query->where('status', 1);
-            })
-            ->where('status', 1)
-            ->whereIn('extra_services.id', $tripExtraServiceIds)
-            ->join('trip_extra_services', 'extra_services.id', '=', 'trip_extra_services.extra_service_id')
-            ->orderBy('trip_extra_services.order')
-            ->select('extra_services.*')
-            ->get();
+        if ($trip->tripExtraServices) {
+            $extraServices = ExtraService::with(['extra_service_items', 'extra_service_items.defaultImage'])
+                ->where('agency_id', $agency->id)
+                ->whereHas('extra_service_items', function ($query) {
+                    $query->where('status', 1);
+                })
+                ->where('status', 1)
+                ->whereIn('extra_services.id', collect($trip->tripExtraServices)->pluck('extra_service_id')->toArray())
+                ->get();
+            $tripExtraServicesMap = $trip->tripExtraServices->pluck('order', 'extra_service_id');
+            $extraServices = $extraServices->sort(function ($extraService) use ($tripExtraServicesMap) {
+                return $tripExtraServicesMap->get($extraService->id, PHP_INT_MAX);
+            })->values();
         }
 
         $date = TripDate::with(['prices' => fn ($query) => $query->with('groupDiscounts')])

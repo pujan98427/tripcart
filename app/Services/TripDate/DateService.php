@@ -40,7 +40,7 @@ class DateService extends RepeatDateService
 
         $tripHasGroupDiscount = collect($tripGroupDiscounts)->contains(true);
 
-        $expandedDate = static::expandDates($dates, $tripHasGroupDiscount, $id);
+        $expandedDate = static::expandDates($dates, $tripHasGroupDiscount);
         $expandIndex = -1;
         $selectionDate = array_map(function ($expanded) use (&$expandIndex) {
             $expandIndex++;
@@ -112,7 +112,7 @@ class DateService extends RepeatDateService
      * @param TripDate|Collection|null $dates
      * @return array
      */
-    private static function expandDates(TripDate|Collection|null $dates, bool $hasGroupDiscount = false, $tripId = null): array
+    private static function expandDates(TripDate|Collection|null $dates, bool $hasGroupDiscount = false): array
     {
         $expandedDates = collect();
 

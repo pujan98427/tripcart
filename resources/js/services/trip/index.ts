@@ -158,8 +158,8 @@ export async function getParentDestination() {
     return await Api().get("/trip/get-parent-destinations");
 }
 
-export async function getDestination(params={}) {
-    return await Api().get("/trip/destinations",{params:params});
+export async function getDestination(params = {}) {
+    return await Api().get("/trip/destinations", { params: params });
 }
 
 export async function getDestinationBySlug(slug) {
@@ -272,8 +272,8 @@ export async function getExtraServiceByParent() {
     return await Api().get("/extra-services-parent");
 }
 
-export async function getExtraServiceWithItem(value) {
-    return await Api().get(`/extra-services-with-items/${value}`);
+export async function getExtraServiceWithItem(trip, services) {
+    return await Api().post(`/extra-services-with-items/${trip}`,{services:services});
 }
 
 export async function saveExtraService(formData) {
@@ -344,8 +344,16 @@ export async function generateTripSlug(title) {
     return await Api().post("trips/generate-slug", { title: title });
 }
 
+export async function saveDepositPayment(formData) {
+    return await Api().post("trips/deposit-payment", formData);
+}
+
+export async function getDepositAmount(slug) {
+    return await Api().get(`trip/${slug}/deposit-payment`);
+}
+
 // BLOCK DATES
-export async function getBlockDates(tripSlug?: string) {
+export async function getBlockDates(tripSlug) {
     if (tripSlug) {
         return await Api().get(`block-dates/${tripSlug}`);
     } else {

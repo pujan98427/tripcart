@@ -335,7 +335,6 @@ onMounted(() => {
     onEvent('tripChangeEventHandler', (data) => {
         if(data.component== 'TripDateSetting'){
             saveDate({...data,is_toster:true});
-            saveBlockDates();
         }
       });
 });
@@ -343,7 +342,6 @@ onUnmounted(() => {
     offEvent('tripChangeEventHandler');
     if (!tripCheckerStack.value.is_back) {
         saveDate({is_toster:false});
-        saveBlockDates();
     }
 });
 async function fetchPriceCategory() {
@@ -638,7 +636,6 @@ async function confirmDelete() {
            
             <div class="space-y-6">
                 <!-- field -->
-                <h2>Tour Dates</h2>
                 <div class="flex flex-col tablet-md:flex-row gap-4">
                     <div class="basis-[248px] inline-flex items-center gap-1.5">
                         <label
@@ -1055,8 +1052,9 @@ async function confirmDelete() {
                                                 </span>
                                             </label>
                                             <!-- field -->
-                                            <label
-                                                :for="`dateWeekly-${index}`"
+                                            <div
+                                            @click="date.repeatIn = 'weekly'
+                                                        "
                                                 class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
                                             >
                                                 <span
@@ -1068,9 +1066,7 @@ async function confirmDelete() {
                                                         v-model="date.repeatIn"
                                                         :id="`dateWeekly-${index}`"
                                                         class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
-                                                        @click="
-                                                            date.repeatSpecific.length = 0
-                                                        "
+                                                        
                                                     />
                                                     <label
                                                         :for="`dateWeekly-${index}`"
@@ -1115,6 +1111,7 @@ async function confirmDelete() {
                                                                     v-model="
                                                                         date.repeatSpecific
                                                                     "
+                                                                    @click.stop
                                                                 />
                                                                 <label
                                                                     :for="
@@ -1134,88 +1131,91 @@ async function confirmDelete() {
                                                         </div>
                                                     </div>
                                                 </template>
-                                            </label>
+                                            </div>
                                             <!-- field -->
-                                            <label
-                                                :for="`dateMonthly-${index}`"
-                                                class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
-                                            >
-                                                <span
-                                                    class="inline-flex items-center gap-3"
-                                                >
-                                                    <input
-                                                        type="radio"
-                                                        v-model="date.repeatIn"
-                                                        value="monthly"
-                                                        :id="`dateMonthly-${index}`"
-                                                        class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
-                                                        @click="
-                                                            date.repeatSpecific.length = 0
-                                                        "
-                                                    />
-                                                    <label
-                                                        :for="`dateMonthly-${index}`"
-                                                        class="inline-block cursor-pointer text-sm font-medium text-base-100"
-                                                    >
-                                                        Monthly
-                                                    </label>
-                                                </span>
-                                                <template
-                                                    v-if="
-                                                        date.repeatIn ===
-                                                        'monthly'
-                                                    "
-                                                >
-                                                    <div
-                                                        class="border border-primary-60 mt-4 mb-6"
-                                                    ></div>
-                                                    <span
-                                                        class="text-primary-100 text-sm font-medium"
-                                                        >Select Months:</span
-                                                    >
-                                                    <div
-                                                        class="flex flex-wrap items-center gap-8 mt-4"
-                                                    >
-                                                        <div
-                                                            class="inline-flex items-center"
-                                                            v-for="month in months"
-                                                            :key="month.value"
-                                                        >
-                                                            <span
-                                                                class="inline-flex items-center"
-                                                            >
-                                                                <input
-                                                                    class="hidden simple-checkbox1"
-                                                                    type="checkbox"
-                                                                    :id="
-                                                                        month.value
-                                                                    "
-                                                                    :value="
-                                                                        month.value
-                                                                    "
-                                                                    v-model="
-                                                                        date.repeatSpecific
-                                                                    "
-                                                                />
-                                                                <label
-                                                                    :for="
-                                                                        month.value
-                                                                    "
-                                                                    class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
-                                                                ></label>
-                                                            </span>
-                                                            <label
-                                                                :for="
-                                                                    month.value
-                                                                "
-                                                                class="text-base-100 ml-3 font-medium text-sm cursor-pointer"
-                                                            >
-                                                                {{ month.name }}
-                                                            </label>
-                                                        </div>
-                                                    </div>
-                                                </template>
-                                            </label>
+                                           
+                                                 <div
+                                                     @click="date.repeatIn = 'monthly'"
+                                                     class="block border border-primary-60 bg-primary-10 flex-1 shadow-1 rounded-xl py-5 px-6 cursor-pointer"
+                                                   
+                                                 >
+                                                     <span
+                                                         class="inline-flex items-center gap-3"
+                                                     >
+                                                         <input
+                                                             type="radio"
+                                                             v-model="date.repeatIn"
+                                                             value="monthly"
+                                                             :id="`dateMonthly-${index}`"
+                                                             class="h-5 w-5 cursor-pointer align-middle accent-[rgb(var(--primary-color-100))] radioUI focus:outline-none focus:ring-2 focus:ring-primary-100 focus:ring-offset-2"
+                                                         
+                                                         />
+                                                         <label
+                                                             :for="`dateMonthly-${index}`"
+                                                             class="inline-block cursor-pointer text-sm font-medium text-base-100"
+                                                         >
+                                                             Monthly
+                                                         </label>
+                                                     </span>
+                                                     <template
+                                                         v-if="
+                                                             date.repeatIn ===
+                                                             'monthly'
+                                                         "
+                                                     >
+                                                         <div
+                                                             class="border border-primary-60 mt-4 mb-6"
+                                                         ></div>
+                                                         <span
+                                                             class="text-primary-100 text-sm font-medium"
+                                                             >Select Months:</span
+                                                         >
+                                                         <div
+                                                             class="flex flex-wrap items-center gap-8 mt-4"
+                                                         >
+                                                             <div
+                                                                 class="inline-flex items-center"
+                                                                 v-for="month in months"
+                                                                 :key="month.value"
+                                                             >
+                                                                 <span
+                                                                     class="inline-flex items-center"
+                                                                 >
+                                                                     <input
+                                                                         class="hidden simple-checkbox"
+                                                                         type="checkbox"
+                                                                         :id="
+                                                                             month.value
+                                                                         "
+                                                                         :value="
+                                                                             month.value
+                                                                         "
+                                                                         v-model="
+                                                                             date.repeatSpecific
+                                                                         "
+                                                                         @click.stop
+                                                                     />
+                                                                     <label
+                                                                         :for="
+                                                                             month.value
+                                                                         "
+                                                                         class="rounded border bg-white border-base-30 w-5 h-5 cursor-pointer"
+                                                                     ></label>
+                                                                 </span>
+                                                                 <label
+                                                                     :for="
+                                                                         month.value
+                                                                     "
+                                                                     class="text-base-100 ml-3 font-medium text-sm cursor-pointer"
+                                                                 >
+                                                                     {{ month.name }}
+                                                                 </label>
+                                                             </div>
+                                                         </div>
+                                                     </template>
+                                                 </div>
+
+                                           
                                             <!-- field -->
                                             <label
                                                 :for="`dateYearly-${index}`"

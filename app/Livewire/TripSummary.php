@@ -59,11 +59,11 @@ class TripSummary extends Component
         $this->generateInitialPrice();
         if ($oldData && $oldData['category']) {
             foreach ($oldData['category'] as $category) {
-                for ($i=0; $i < $category['quantity']; $i++) {
+                for ($i = 0; $i < $category['quantity']; $i++) {
                     $this->updateTravelerCount($category['category']);
                 }
             }
-        }else{
+        } else {
             $this->updateTravelerCount($categories[0]['id']);
         }
         if ($oldData && $oldData['extra']) {
@@ -133,17 +133,17 @@ class TripSummary extends Component
             $total += $count;
         }
 
-        if($this->maxPax){
-            if($total == $this->maxPax){
+        if ($this->maxPax) {
+            if ($total == $this->maxPax) {
                 $this->dispatch('update-is-allowed', false, 'add');
                 $this->dispatch('update-is-allowed', true, 'sub');
                 $this->dispatch('update-limit-status', true);
-            }else if($total < $this->maxPax){
+            } else if ($total < $this->maxPax) {
                 $this->dispatch('update-is-allowed', true, 'add');
                 $this->dispatch('update-is-allowed', true, 'sub');
                 $this->dispatch('update-limit-status', false);
             }
-        } else{
+        } else {
             $this->dispatch('update-is-allowed', true, 'add');
             $this->dispatch('update-is-allowed', true, 'sub');
             $this->dispatch('update-limit-status', false);
@@ -223,7 +223,7 @@ class TripSummary extends Component
     {
         foreach ($this->extraServices as $service) {
             $item = $service->extra_service_items->first();
-            array_push($this->initialServicesForReference, ['id' => $service->id, 'title' => $service->title, 'service_title' => $item->title, 'price' => $item->price, 'quantity' => 0,'service_item_slug'=>$item->slug]);
+            array_push($this->initialServicesForReference, ['id' => $service->id, 'title' => $service->title, 'service_title' => $item->title, 'price' => $item->price, 'quantity' => 0, 'service_item_slug' => $item->slug]);
         }
         foreach ($this->initialServicesForReference as $service) {
             $this->extraServiceSubtotal += intval($service['price']) * intval($service['quantity']);
