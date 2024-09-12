@@ -167,6 +167,9 @@ class TripSummary extends Component
     #[Computed]
     public function travellerBookingFee(): int
     {
+        if ($this->bookingFee->show_booking_fee == false) {
+            return 0;
+        }
         return ( $this->travellerSubtotal - $this->travellerDiscount + $this->extraServiceSubtotal) * $this->bookingFee->booking_fee_percentage / 100;
     }
 

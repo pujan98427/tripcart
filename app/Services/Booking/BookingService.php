@@ -107,6 +107,7 @@ class BookingService extends SetterService
     private static function bookkeeping(Booking $booking): void
     {
         foreach (static::$bookingAccounting as $accounting) {
+            \Log::info($accounting);
             Bookkeeping::create([
                 'booking_id'       => $booking->id,
                 'accountable_id'   => $accounting['accountable_id'],

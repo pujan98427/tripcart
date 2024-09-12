@@ -99,6 +99,7 @@ class PaymentController extends Controller
         $travellerSumAmount = 0;
         $extraServiceSumAmount = 0;
         $bookingFeeAmount = 0;
+        $showBookingFee = false;
         $booking->bookkeepings->each(function (Bookkeeping $b) use (&$travellerSumAmount, &$extraServiceSumAmount) {
             if ($b->accountable_type === TripPriceCategory::class) {
                 $travellerSumAmount += $b->quantity * $b->base_price;
@@ -113,7 +114,8 @@ class PaymentController extends Controller
             ->first(['duration_type', 'duration_value_day', 'name']);
         $bookingFee = $agency->bookingfee;
         if ($bookingFee && $bookingFee->show_booking_fee == true) {
-            $bookingFeeAmount = ceil($booking->amount * $bookingFee->booking_fee_percentage / 100);
+            $showBookingFee = true;
+            $bookingFeeAmount = ceil($booking->booking_fee);
         }
         $endsOn = Carbon::parse($booking->starts_at);
 
@@ -142,6 +144,7 @@ class PaymentController extends Controller
                 'trip' => $trip,
                 'travellerSum' => $travellerSumAmount,
                 'extraServiceSum' => $extraServiceSumAmount,
+                'showBookingFee' => $showBookingFee,
                 'bookingFeeAmount' => $bookingFeeAmount,
                 'currency' => $currency,
                 'navigations' => $navigations,
