@@ -351,3 +351,20 @@ export async function saveDepositPayment(formData) {
 export async function getDepositAmount(slug) {
     return await Api().get(`trip/${slug}/deposit-payment`);
 }
+
+// BLOCK DATES
+export async function getBlockDates(tripSlug) {
+    if (tripSlug) {
+        return await Api().get(`block-dates/${tripSlug}`);
+    } else {
+        return await Api().get("block-dates");
+    }
+}
+
+export async function storeBlockDates(formData) {
+    return await Api().post("block-dates", {date: formData});
+}
+
+export async function deleteBlockDates(identifier) {
+    return await Api().delete(`block-dates/${identifier}`);
+}
