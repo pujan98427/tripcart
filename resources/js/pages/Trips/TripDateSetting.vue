@@ -24,7 +24,7 @@ import { checkTripExists, getCurrency, getTripDate, getTripPriceCategory, remove
 import { useEventBus } from '@/eventBus';
 import { apiResourceStatus } from "@/store/apiResourceStatus";
 import DeleteModal from "@/components/DeleteModal.vue";
-import TableLoader from "@/components/TableLoader.vue";
+import ArticleLoader from "@/components/ArticleLoader.vue";
 
 const apiResource = apiResourceStatus();
 
@@ -1369,7 +1369,9 @@ async function confirmDelete() {
                         </div>
                     </div>
                     <template v-if="isDataLoading">
-                        <TableLoader />
+                        <div class="mt-8">
+                            <ArticleLoader :editor="true"/>
+                        </div>
                     </template>
                     <template v-else>
                         <div class="space-y-6 mt-8">

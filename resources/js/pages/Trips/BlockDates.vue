@@ -12,7 +12,6 @@ import monthToReadableLabel from "@/helpers/monthProvider";
 import Button from "@/components/Button.vue";
 import SpinnerSvg1 from "@/svgs/SpinnerSvg1.vue";
 import DeleteModal from "@/components/DeleteModal.vue";
-import TableLoader from "@/components/TableLoader.vue";
 
 import {
     getBlockDates,
@@ -20,6 +19,7 @@ import {
     deleteBlockDates,
 } from "@/services/trip";
 import { createToaster } from "@/toast";
+import ArticleLoader from "@/components/ArticleLoader.vue";
 
 const loading = ref(false);
 const isDataLoading = ref(false);
@@ -183,8 +183,11 @@ async function confirmDelete() {
                             />
                         </div>
                     </div>
+                    
                     <template v-if="isDataLoading">
-                        <TableLoader />
+                        <div class="mt-8">
+                            <ArticleLoader :editor="true"/>
+                        </div>
                     </template>
                     <template v-else>
                         <div class="space-y-6 mt-8">
